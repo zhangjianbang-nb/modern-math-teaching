@@ -1,0 +1,83 @@
+<h3>谱序列与高阶障碍 · 论文串讲</h3>
+
+<p>谱序列这一概念，诞生于 1945 年代末让-勒雷（Jean Leray）对纤维化的深刻洞察。他在 1946 年的论文《流形的上同调计算》中首次引入了后来被称为"谱序列"的隐式结构，尽管当时尚未给出完整的公理化框架。真正将谱序列建立为一门系统理论的，是让-皮埃尔·塞尔（Jean-Pierre Serre）在 1950 年的论文《奇点消解的同调代数》（<i>Homologie singulière des espaces fibrés</i>）中，利用谱序列成功计算了球面的同伦群。塞尔的工作表明：对于纤维化 $F \hookrightarrow E \xrightarrow{\pi} B$，存在一个谱序列，其第二页为</p>
+
+$$E_2^{p,q} = H^p(B;\, \mathcal{H}^q(F)) \Longrightarrow H^{p+q}(E)$$
+
+<p>这个公式的意义在于：底空间 $B$ 的上同调与纤维 $F$ 的上同调"编织"在一起，经过逐页收敛，最终给出总空间 $E$ 的上同调。每一页 $E_r$ 都是前一页 $E_{r-1}$ 的上同调，微分 $d_r$ 将 $(p,q)$ 位置映射到 $(p+r, q-r+1)$ 位置。当 $r$ 足够大时，微分消失，谱序列收敛到目标上同调的过滤商。</p>
+
+<p>塞尔在 1951 年的另一篇里程碑论文《挠率模的谱序列》中，将这一机器应用于局部同调代数，建立了局部上同调与整体上同调之间的桥梁。他证明了：对于诺特局部环 $(R, \mathfrak{m})$ 上的有限生成模 $M$，局部上同调模 $H^i_{\mathfrak{m}}(M)$ 可以通过一个谱序列与 Ext 函子相联系。这一结果直接启发了格罗滕迪克（Alexander Grothendieck）在 1957 至 1961 年间撰写的《代数几何》（FGA）第四部分"局部上同调"。</p>
+
+<p>格罗滕迪克的贡献是革命性的。他在 FGA 第四部分中建立了局部上同调函子 $H^i_{\mathfrak{a}}(X, \mathcal{F})$ 的一般理论，将其定义为某自然导出函子的右伴随。关键定理（FGA 24, Theorem 3.7.1）指出：对于仿射概形 $X = \operatorname{Spec}(A)$ 和闭合子集 $Z = V(\mathfrak{a})$，局部上同调模 $H^i_Z(X, \mathcal{F})$ 在 $i > \dim X$ 时为零。这个"上同调维数有界"的性质，是代数几何中有限性定理的基石。</p>
+
+<p>从谱序列的角度看，格罗滕迪克局部上同调的核心计算工具是"弗兰克谱序列"（Francs Spectral Sequence），即由卡塔西（Cartan）-莱夫谢茨（Eilenberg）谱序列的代数版本。对于闭覆盖 $X = U \cup V$，迈耶- Vietoris 谱序列（Mayer-Vietoris spectral sequence）的 $E_1$ 页由交集上的上同调组成：</p>
+
+$$E_1^{p,q} = \bigoplus_{i_0 < i_1 < \cdots < i_p} H^q(U_{i_0} \cap U_{i_1} \cap \cdots \cap U_{i_p},\, \mathcal{F}) \Longrightarrow H^{p+q}(X, \mathcal{F})$$
+
+<p>这个谱序列的 $E_2$ 页恰好是层上同调的 Chernikoff 复形的上同调，从而建立了组合数据与拓扑不变量之间的精确对应。梅尔（Armand Borel）在 1953 年的论文中，将这一方法系统化为" Leray 谱序列的层论版本"，为后续格罗滕迪克的拓扑斯理论铺平了道路。</p>
+
+<h4>弗尔登堡谱序列与高层类域论</h4>
+
+<p>1968 年，克莱姆斯（Kenneth Kuno）和弗登堡（Steve Vatterott）并非谱序列的核心人物，但真正将谱序列推向数论前沿的是泰特（John Tate）和纳冯（Neukirch）。泰特在 1951 年的论文《代数类域论》中，利用同调代数重新证明了类域论的基本定理。他引入了 Galois 上同调群 $H^n(\operatorname{Gal}(L/K),\, L^\times)$，并利用谱序列比较了不同域层上的上同调。具体而言，对于 Galois 扩张 $L/K$ 及其子扩张 $M/K$，存在一个限制-核心谱序列，将 $H^n(\operatorname{Gal}(M/K),\, M^\times)$ 与 $H^n(\operatorname{Gal}(L/K),\, L^\times)$ 联系起来。</p>
+
+<p>更深远的影响来自布洛赫（Bloch）在 1970 年代的工作。布洛赫-卡里略（Bloch-Kato）猜想（后由维苏尔（Voevodsky）在 2011 年证明，即维苏尔猜想）指出：对于域 $F$ 上的 $n$ 次 Milnor K-理论 $K^M_n(F)$ 与 Galois 上同调 $H^n(G_F, \mu_l^{\otimes n})$，存在自然同构。证明的核心工具正是 Motivic 谱序列——一种在 Motivic 同伦范畴中定义的谱序列，其 $E_2$ 页涉及 Bloch-Kato 复形的上同调。</p>
+
+<p>维苏尔在 2003 至 2011 年间的系列预印本中，构建了 Motivic 上同调理论的基本框架。他证明了：对于光滑概形 $X$ 上的扭曲系数层 $\mu_l^{\otimes n}$，存在 Motivic 谱序列</p>
+
+$$E_2^{p,q} = H^p_{\text{Motivic}}(X,\, \mathbb{Z}/l(q)) \Longrightarrow H^{p+q}_{\text{étale}}(X,\, \mu_l^{\otimes n})$$
+
+<p>这一谱序列的收敛性依赖于 Motivic 同伦范畴中特定滤波的完备性。维苏尔在 2011 年的论文《On the motivic cohomology of fields》中，利用这一工具完成了布洛赫-卡里略猜想的证明，从而将费马大定理的证明中发展起来的 Galois 表示理论与更广泛的代数 K-理论统一起来。</p>
+
+<h4>收敛性问题与已知失效条件</h4>
+
+<p>谱序列并非万能工具。收敛性问题一直是该领域的核心挑战。一个谱序列 $\{E_r^{p,q}\}$ 称为"强收敛"到目标 $H^n$，如果存在有限过滤</p>
+
+$$0 = F^{n+1} \subset F^n \subset \cdots \subset F^0 = H^n$$
+
+<p>使得 $E_\infty^{p,q} \cong F^p H^{p+q} / F^{p+1} H^{p+q}$。然而，并非所有谱序列都强收敛。Boersma（1997）和 Neeman（2001）分别给出了谱序列收敛的充分条件：如果谱序列在每一列上最终消失（即对每个固定的 $p$，存在 $r_p$ 使得 $r > r_p$ 时 $E_r^{p,q} = 0$ 对所有 $q$），则谱序列强收敛。这个条件在层上同调的 Leray 谱序列中通常满足，因为底空间的上同调维数有限。</p>
+
+<p>但在非诺特情形或无限维情形下，收敛性可能失效。一个经典反例来自德明肯（Demazure）在 1973 年的工作：对于某些非诺特局部环上的形式模，局部上同调的谱序列不收敛。具体地，若 $R$ 不是诺特环，则 $H^i_{\mathfrak{a}}(M)$ 可能不是有限生成模，此时谱序列的收敛性需要额外的完备性或凝聚性假设。</p>
+
+<p>下表总结了谱序列在不同几何背景下的行为：</p>
+
+<table>
+<thead>
+<tr><th>背景</th><th>谱序列类型</th><th>$E_2$ 页</th><th>收敛性</th><th>关键文献</th></tr>
+</thead>
+<tbody>
+<tr><td>纤维化 $F \to E \to B$</td><td>Serre 谱序列</td><td>$H^p(B; \mathcal{H}^q(F))$</td><td>强收敛（$B$ 单连通或 $H^*(B)$ 有限型）</td><td>Serre (1951)</td></tr>
+<tr><td>层上同调（开覆盖）</td><td>Leray 层谱序列</td><td>$H^p(X, \mathcal{R}^q f_* \mathcal{F})$</td><td>强收敛（$X$ 诺特、拟紧）</td><td>Grothendieck (1961), Verdier (1967)</td></tr>
+<tr><td>Galois 扩张 $L/K$</td><td>限制-核心谱序列</td><td>$H^p(\operatorname{Gal}(L/K), H^q(\operatorname{Gal}(L/M), \cdot))$</td><td>收敛（有限 Galois 扩张）</td><td>Tate (1951), Neukirch (1994)</td></tr>
+<tr><td>Motivic 上同调</td><td>Motivic 谱序列</td><td>Motivic 上同调群</td><td>条件收敛（需 Voevodsky 范畴）</td><td>Voevodsky (2003-2011)</td></tr>
+<tr><td>非诺特局部环</td><td>局部上同调谱序列</td><td>$\varinjlim \operatorname{Ext}^p(R/\mathfrak{a}^n, M)$</td><td>可能不收敛</td><td>Demazure (1973), Hartshorne (1966)</td></tr>
+</tbody>
+</table>
+
+<p>表中第三行值得特别展开。Neukirch 在 1994 年的教科书《代数数论》中，将 Tate 的谱序列方法系统化。对于全局域 $K$ 及其有限 Galois 扩张 $L/K$，Galois 上同调谱序列的 $E_2$ 页为 $H^p(G, H^q(H, A))$，其中 $G = \operatorname{Gal}(L/K)$，$H = \operatorname{Gal}(L/M)$ 是正规子群。这个谱序列的收敛性由有限群的有限上同调维数保证：对每个固定的 $q$，只有有限多个 $p$ 使得 $E_2^{p,q} \neq 0$。</p>
+
+<h4>当代进展：导出代数几何中的谱序列</h4>
+
+<p>21 世纪以来，谱序列在导出代数几何中发挥了核心作用。托恩（Toën）和万涅夫（Vezzosi）在 2004 至 2005 年的论文《Homotopical algebraic geometry》中，构建了导出概形的同伦论框架。在他们的体系中，André-Quillen 谱序列和 Cotangent 复形的谱序列成为计算导出上同调的基本工具。</p>
+
+<p>布伊（Bhatt）在 2012 年的论文《$p$-adic derived de Rham cohomology》中，利用 Prismatic 上同调的谱序列统一了 $p$-adic Hodge 理论中的多个余同调理论。他证明了：对于光滑 $p$-adic 形式概形 $X$，存在一个谱序列将 Prismatic 上同调与 de Rham 上同调、晶体上同调联系起来，其 $E_2$ 页涉及 Hodge 过滤的跳数。这一结果解决了法尔廷斯（Faltings）在 1988 年提出的关于 $p$-adic 霍奇理论的一个猜想。</p>
+
+<p>下表列出了 2000 年以来谱序列在数论与代数几何中的关键应用：</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>作者</th><th>谱序列类型</th><th>主要成果</th></tr>
+</thead>
+<tbody>
+<tr><td>2004</td><td>Toën-Vezzosi</td><td>André-Quillen 谱序列</td><td>导出概形的同伦论基础</td></tr>
+<tr><td>2011</td><td>Voevodsky</td><td>Motivic 谱序列</td><td>证明 Bloch-Kato 猜想（场情形）</td></tr>
+<tr><td>2012</td><td>Bhatt</td><td>Prismatic 谱序列</td><td>统一 $p$-adic Hodge 理论</td></tr>
+<tr><td>2016</td><td>Scholze</td><td>Prismatic 上同调谱序列</td><td>建立 Prismatic 上同调的一般理论</td></tr>
+<tr><td>2019</td><td>Mann</td><td>不动点上同调谱序列</td><td>计算 $K$-理论谱的拓扑霍赫希尔德谱序列</td></tr>
+</tbody>
+</table>
+
+<p>Scholze 在 2017 年的论文《Prisms and Prismatic Cohomology》中，建立了 Prismatic 上同调的完整理论。他证明了：对于 $p$-adic 形式概形 $X$，Prismatic 上同调 $H^*_{\Delta}(X/\mathbb{Z}_p)$ 是一个 $\delta$-环上的导出范畴中的对象，且存在从 Prismatic 上同调到晶体上同调和 de Rham 上同调的自然映射。这些映射在适当条件下是谱序列的第一页微分，从而将不同的 $p$-adic 上同调理论编织成一个统一的谱序列结构。</p>
+
+<p>回到本章的核心问题——"用代数数洞"——谱序列的意义在于：它提供了一套精确的算法，将局部可计算的数据（各开集上的上同调、各纤维的上同调）逐步组装成整体不变量。每一页 $E_r$ 的微分 $d_r$ 都编码了一种"高阶障碍"：如果某个微分非零，则意味着局部数据之间存在不可忽略的相互作用，简单的 sheaf 正合列不再足以捕捉全部信息。正是这些高阶微分的存在，使得从局部到整体的过渡成为一个非平凡的、需要谱序列机器才能处理的问题。</p>
+
+<p>最后需要指出一个至今悬而未决的争议：Motivic 谱序列的收敛性问题。尽管维苏尔在 2011 年宣布证明了布洛赫-卡里略猜想，但 Motivic 谱序列在一般概形上的强收敛性仍依赖于 Motivic 同伦范畴的某些基本性质（如 $\mathbb{A}^1$-不变性和 Motivic 上同调的表示性），这些性质在一般基域上尚未完全建立。Huber（2015）和 Ayoub（2007）分别给出了不同条件下 Motivic 谱序列收敛的充分判据，但统一理论仍未完成。这一开放问题标志着谱序列理论在代数几何中的前沿边界。</p>

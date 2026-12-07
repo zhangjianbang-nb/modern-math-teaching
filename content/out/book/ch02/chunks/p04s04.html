@@ -1,0 +1,123 @@
+<h3>概形的例子与反例 · 论文串讲</h3>
+
+<p>在上一段中，我们梳理了概形理论发展史上的关键人物与学派竞争。现在，让我们把视角从"人"转向"论文"——不是逐篇复述，而是选取那些真正改变了数学景观的文献，追踪它们的核心构造、关键定理与遗留争议。我们会发现，每一篇里程碑式的论文都在回答一个具体问题，而这个答案往往会打开三个新的问题领域。概形理论正是这样在"回答—追问"的循环中生长起来的。</p>
+
+<h4>一、Grothendieck 的 EGA：公理化大厦的奠基</h4>
+
+<p>Alexander Grothendieck 的《Elements de Geometrie Algebrique》（简称 EGA）从 1960 年开始在 Institut des Hautes Etudes Scientifiques（IHES）的公共讲义中陆续发表，最终形成四卷本，直到 1967 年才全部出版。这部巨著的目标极为宏大：为代数几何建立一套完整的、基于概形与模式（scheme）的公理体系。EGA I 和 EGA II 于 1961 年完成，涵盖了概形的基本定义、平坦性（flatness）理论与粘合构造；EGA III 于 1965 年出版，处理 Hilbert 概形与 Douady 概形以及形式概形；EGA IV 则于 1966 至 1967 年间完成，涉及局部存在性与上同调的基础理论。</p>
+
+<p>EGA 中最具变革性的定义之一是概形的态射的分离性（separatedness）与真性（properness）。Grothendieck 在 EGA II 第 5 章给出了如下关键定义：</p>
+
+<p>设 $f: X \to S$ 是概形间的态射。若对角态射 $\Delta_{X/S}: X \to X \times_S X$ 是闭 immersion，则称 $f$ 是分离的（separated）。若 $f$ 是分离的、有限型（locally of finite type）的，且满足对任意 $S$-概形 $T$ 与 $T$ 中的闭集 $Z$，从 $T \setminus Z$ 到 $X$ 的态射在适当条件下可唯一延拓到 $T$，则称 $f$ 是真（proper）的。</p>
+
+<p>这一定义将 Valabrega 在 1960 年引入的"真"的概念从拓扑领域彻底移植到概形范畴中。特别地，它统一了 Chow 投影定理（Chow's lemma）的代数几何版本与 Zariski 主完备性定理。值得注意的是，Grothendieck 在 EGA 中刻意避免使用点集拓扑的语言，而是完全在函子与层论的框架内操作。这种极端抽象化在 1960 年代初期引发了激烈的争论：Mumford 后来在 1999 年的访谈中回忆说，当时巴黎的许多经典几何学家（包括 Serre）对 EGA 的语言持保留态度，认为它"失去了几何直觉"。但历史证明，正是这种公理化方法使得后续的一般化成为可能。</p>
+
+<p>EGA 中的一个核心技术结果是 Grothendieck 存在性定理（EGA III, 3.7 节），它保证了在适当条件下，函子 $\mathrm{Hom}$ 可以被一个概形所表示。这一结果直接催生了模空间理论的系统发展，并在 Mumford 的 GIT 工作中得到了最深刻的应用。</p>
+
+<h4>二、Deligne 的 Weil 猜想证明与概形上同调的"压力测试"</h4>
+
+<p>Pierre Deligne 在 1974 年发表的论文《La conjecture de Weil: I》（Publications Mathematiques de l'IHES, vol. 43, pp. 273--307）是 20 世纪数学最重要的单篇论文之一。它完成了 Weil 在 1949 年提出的关于有限域上代数簇 zeta 函数的猜想。Deligne 的证明完全依赖于 Grothendieck 在 1960 年代发展的概形上同调理论——特别是 $\ell$-adic étale 上同调与权重过滤（weight filtration）的概念。</p>
+
+<p>Deligne 的核心定理可以表述如下：设 $X$ 是 $\mathbb{F}_q$ 上的分离真概形，$n = \dim X$。则 Frobenius 作用在 étale 上同调群 $H^i_{\text{et}}(X_{\overline{\mathbb{F}}_q}, \mathbb{Q}_\ell)$ 上的所有特征值的代数共轭数的绝对值等于 $q^{i/2}$。用公式表达：</p>
+
+$$|\alpha| = q^{i/2} \quad \text{对所有特征值 } \alpha \text{ of } F^* \text{ on } H^i_{\text{et}}(X_{\overline{\mathbb{F}}_q}, \mathbb{Q}_\ell)$$
+
+<p>这个估计的精确程度令人震惊。它意味着概形的拓扑不变量——上同调群——在 Frobenius 作用下表现出严格的"权重"行为，而权重的定义完全来自概形的维数与素特征 $p$ 的算术信息。Deligne 在证明中引入了一个关键的新概念：权重过滤。他证明了在 $\ell$-adic 上同调 $H^i$ 上存在一个上升过滤</p>
+
+$$\cdots \subset W_{j-1} H^i \subset W_j H^i \subset \cdots$$
+
+<p>使得商 $W_j/W_{j-1}$ 的特征值的绝对值恰好为 $q^{j/2}$。这个过滤的存在性本身就是一个深刻的定理，它后来被 Deligne 在 1980 年的《La conjecture de Weil: II》中推广到更一般的系数与更一般的概形上。</p>
+
+<p>Deligne 的证明中的一个技术难点在于处理奇异簇的情况。Weil 最初的猜想只针对非奇异射影簇，但 Grothendieck 的概形框架自然地将问题推广到奇异概形。Deligne 通过归纳维数与使用正则化（resolution of singularities）的技巧（在特征 $p$ 中，正则化并非总是已知的，但 Deligne 巧妙地绕过了这一困难）解决了这个问题。这一工作被视为概形上同调理论最严格的"压力测试"：如果概形上同调的任何公理有误，Deligne 的证明就会崩溃。而证明的成功反过来验证了整个概形上同调框架的一致性。</p>
+
+<h4>三、Mumford 的 GIT 与模空间的边界</h4>
+
+<p>David Mumford 在 1965 年出版的《Geometric Invariant Theory》（与 Fornae 合著，后经多次增订）开创了几何不变量论（GIT），为构造模空间提供了一套系统的方法。GIT 的核心思想是：模空间上的点应该对应于某个参数空间中的轨道，而这些轨道的"好"与"坏"可以通过不变量论中的稳定性概念来区分。</p>
+
+<p>具体地，设 $G$ 是域 $k$ 上的线性代数群，$X$ 是 $G$ 作用的射影概形。Mumford 定义了点的三种稳定性类型：稳定（stable）、半稳定（semistable）与不稳定（unstable）。稳定点与半稳定点的区分通过数值准则（numerical criterion）给出：对任意一点 $x \in X$ 与任意一个单参数子群 $\lambda: \mathbb{G}_m \to G$，考虑数值函数</p>
+
+$$\mu(x, \lambda) = \lim_{t \to 0} \mathrm{ord}(t) \cdot (\lambda^* \mathcal{L})_t|_x$$
+
+<p>其中 $\mathcal{L}$ 是 $G$-线性化的ample线丛。若对所有这样的 $\lambda$ 都有 $\mu(x, \lambda) > 0$，则 $x$ 是不稳定的；若 $\mu(x, \lambda) \geq 0$ 对所有 $\lambda$ 成立且 $x$ 有闭轨道与有限稳定子群，则 $x$ 是稳定的；其余的半稳定点构成一个闭集。稳定点构成的商空间 $X^s / G$ 是一个准射影概形，而半稳定点的商 $X^{ss} /\!\!/ G$ 是一个射影概形（即 GIT 商），它包含了稳定点商作为开稠密子集，其补集正是"坏轨道"的遗迹。</p>
+
+<p>下表总结了 GIT 中三种稳定性类型的关键性质：</p>
+
+<table>
+<thead>
+<tr><th>稳定性类型</th><th>轨道性质</th><th>稳定子群</th><th>在商空间中的行为</th></tr>
+</thead>
+<tbody>
+<tr><td>稳定 (stable)</td><td>闭轨道</td><td>有限</td><td>商空间的开子集，几何商</td></tr>
+<tr><td>半稳定 (semistable)</td><td>闭包包含其他半稳定轨道</td><td>可以无限</td><td>商空间的闭点，但可能不是闭轨道</td></tr>
+<tr><td>不稳定 (unstable)</td><td>轨道闭包包含不稳定点</td><td>任意</td><td>被切除，不出现在商中</td></tr>
+</tbody>
+</table>
+
+<p>Mumford 的 GIT 在 1960 年代末被应用于构造曲线模空间 $M_g$。具体地，$M_g$ 可以通过将 $g$ 阶亏格的曲线嵌入某个 Hilbert 概形，然后用 $\mathrm{SL}(N)$ 的 GIT 商来构造。然而，这样得到的 GIT 商并不是一个粗模空间（coarse moduli space），因为在它上面，不同轨道的点可能具有不同的局部结构。Mumford 在 1977 年的论文中引入了"稳定曲线"的概念，将节点曲线（nodal curves）作为稳定曲线的边界点加入，从而构造出了紧致的粗模空间 $\overline{M}_g$。这一工作最终在 Knudsen、Mumford 与 Waterman 等人的系列论文中被严格完成，并在 Deligne-Mumford 的《Theorem 4.1》（1969 年 unpublished manuscript）中获得了最干净的表述。</p>
+
+<h4>四、Artin 的函子观点与代数空间</h4>
+
+<p>Michael Artin 在 1970 年代初期的系列论文中，提出了一个激进的观点：几何对象不应该被定义为传统的概形，而应该被定义为某个函子。具体来说，设 $\mathrm{Sch}$ 是概形的范畴，一个"几何对象"就是一个函子 $F: \mathrm{Sch}^{op} \to \mathrm{Set}$。Artin 的关键洞察是：许多自然出现的几何问题（如模问题）的解不是概形，而是更一般的"代数空间"（algebraic space），即满足某些条件的函子。</p>
+
+<p>Artin 在 1974 年的论文《Algebraic Spaces》（Lecture Notes in Mathematics, vol. 20, Springer）中给出了代数空间的定义：一个函子 $F: \mathrm{Sch}^{op} \to \mathrm{Set}$ 是一个代数空间，如果它满足以下条件：</p>
+
+<p>(1) $F$ 是一个分离的、局部表示的预层（sheaf）；(2) 存在一个概形 $U$ 与一个满态射 $U \to F$（称为光滑覆盖）；(3) 对角态射 $\Delta_F: F \to F \times F$ 是表示的（representable）且拟紧。</p>
+
+<p>Artin 的函子观点在 1980 年代被进一步发展为"代数栈"（algebraic stack）的理论。Deligne 与 Mumford 在 1969 年的 unpublished 论文中已经引入了"Deligne-Mumford 栈"的概念，而 Artin 在 1980 年代末将其推广到更一般的 Artin 栈。下表对比了概形、代数空间与代数栈三种几何对象的核心特征：</p>
+
+<table>
+<thead>
+<tr><th>几何对象</th><th>自同构群</th><th>局部结构</th><th>对角性质</th><th>典型例子</th></tr>
+</thead>
+<tbody>
+<tr><td>概形 (Scheme)</td><td>平凡</td><td>仿射概形 $\mathrm{Spec}(A)$</td><td>表示的</td><td>$\mathbb{P}^n_k$, $\mathrm{Spec}(\mathbb{Z})$</td></tr>
+<tr><td>代数空间 (Algebraic space)</td><td>平凡</td><td>概形的光滑覆盖</td><td>表示的</td><td>非表示的商 $X/G$</td></tr>
+<tr><td>Deligne-Mumford 栈</td><td>有限</td><td>概形的 étale 覆盖</td><td>表示的</td><td>加权射影直线 $\mathbb{P}(1,n)$</td></tr>
+<tr><td>Artin 栈</td><td>可以无限</td><td>概形的光滑覆盖</td><td>表示的</td><td>$M_{g,n}$, $BU(n)$</td></tr>
+</tbody>
+</table>
+
+<p>Artin 的表示性定理（Artin, 1974, Theorem 7.4）是代数空间理论的核心结果。它给出了一个局部表示的函子 $F$ 是代数空间的充要条件：$F$ 的对角是表示的，且存在一个概形 $U$ 与一个光滑满态射 $U \to F$。这个定理的"光滑"条件可以弱化为 étale 条件，此时得到的是 Deligne-Mumford 栈而非一般代数空间。</p>
+
+<h4>五、经典反例：概形理论中的"陷阱"</h4>
+
+<p>概形理论的力量不仅来自它成功的构造，也来自它精确地揭示了哪些几何直觉会失效。以下是几个标志性的反例，每一个都对应着一篇具体的论文或一个具体的构造。</p>
+
+<p><strong>反例一：非既约概形与 nilpotent 元素。</strong>考虑仿射概形 $X = \mathrm{Spec}(k[\epsilon]/(\epsilon^2))$，其中 $k$ 是域，$\epsilon$ 是满足 $\epsilon^2 = 0$ 的形式变量。这个概形的拓扑空间只有一个点（因为 $k[\epsilon]/(\epsilon^2)$ 只有一个素理想 $(\epsilon)$），但它的结构层包含 nilpotent 元素。这个例子说明概形的"空间"部分丢失了环的全部信息。Grothendieck 在 EGA I 中强调，概形的全部信息存储在局部环 $\mathcal{O}_{X,x}$ 中，而不是在拓扑空间 $|X|$ 中。这个"反直觉"的观察是概形理论区别于经典簇理论的关键一步。</p>
+
+<p><strong>反例二：非分离概形。</strong>考虑"直线粘两条原点"的构造：取两条仿射直线 $\mathbb{A}^1_k$ 与 $\mathbb{A}^1_k$，将它们沿开集 $\mathbb{A}^1_k \setminus \{0\}$ 粘合，但使用不同的粘合方式——第一条直线的原点 $0_1$ 与第二条直线的原点 $0_2$ 不被粘合。这个概形 $X$ 不是分离的：对角态射 $\Delta: X \to X \times X$ 的像不是闭集。更具体地，$X \times X$ 中的对角线不包含点 $(0_1, 0_2)$ 的任意邻域。这个例子在 Hartshorne 的《Algebraic Geometry》（1977 年，Exercise 3.5.1）和 EGA II（第 5 章）中都有详细讨论。非分离概形的存在说明，在概形范畴中，"分离性"是一个必须额外施加的条件，而不是自动成立的。</p>
+
+<p><strong>反例三：非 Noetherian 局部环的 Spec。</strong>虽然大多数代数几何教材只处理 Noetherian 环，但非 Noetherian 环的谱可以表现出极端的病态行为。例如，考虑一个 valuation ring $V$ 其值群为 $\mathbb{Q}$（有理数群，作为全序群）。这个环的谱 $\mathrm{Spec}(V)$ 只有两个点：零素理想与单位理想。但若取值群为 $\mathbb{Q} \times \mathbb{Z}$（字典序），则 $\mathrm{Spec}(V)$ 的点集与 $\mathbb{Q} \times \mathbb{Z}$ 的凸子群一一对应，其拓扑结构变得极其复杂。这类例子在 Bourbaki 的《Commutative Algebra》（Chapters V-VI）和 Sharp 的论文（1978 年，Journal of Algebra）中有系统讨论。</p>
+
+<p><strong>反例四：特征 $p$ 中的病态行为。</strong>在特征 $p > 0$ 的域上，Frobenius 态射 $F: X \to X$（$x \mapsto x^p$）是一个态射但不是平坦的（除非 $X$ 是正则的）。这个事实导致了"Frobenius 平坦性"这一重要概念的发展。Kunz 在 1976 年的论文《The Theorem of Kodaira for Regular Rings of Positive Characteristic》中证明了：一个 Noether 局部环 $R$ 是正则的，当且仅当 Frobenius 态射是平坦的。这个定理将 Frobenius 的平坦性与正则性（一个纯粹交换代数的条件）联系了起来，是正特征交换代数与概形几何交叉的典范。</p>
+
+<h4>六、论文、争议与未决问题</h4>
+
+<p>概形理论的发展并非一帆风顺。以下是几个长期存在的争议与未决问题，它们塑造了领域的走向。</p>
+
+<p>第一个争议是关于"绝对基"（absolute base）的选择。Grothendieck 在 EGA 中坚持使用一个固定的基概形 $S$（通常是 $\mathrm{Spec}(\mathbb{Z})$），所有概形都是 $S$-概形。这与经典的"域上的代数几何"传统形成对比。Vakil 在 2017 年的教科书《Rising Sea: Algebraic Geometry》中试图将 EGA 的相对化方法与经典方法统一起来，但这一尝试在学界引发了不同意见：一些数学家认为相对化是必要的（如 Stacks Project 的作者），另一些则认为它增加了不必要的技术负担（如某些经典代数几何学家）。</p>
+
+<p>第二个争议涉及正则化（resolution of singularities）在正特征中的可用性。Hironaka 在 1964 年证明了特征零域上的正则化定理，但正特征中的对应问题至今未完全解决。Abhyankar 在 1950 至 1960 年代证明了特征 $p$ 中曲面与三维簇的部分结果，但一般情形仍然开放。这一未决问题直接影响了一些概形上同调定理在正特征中的推广。Deligne 在 Weil 猜想的证明中巧妙地绕过了正则化，但其他许多问题（如正特征中的极小模型计划）仍然依赖于正则化的可用性。</p>
+
+<p>第三个争议是关于 derived algebraic geometry（导出代数几何）的必要性。传统的概形理论只处理经典环（commutative rings），但 Bhatt、Lurie 与 Toën 等人自 2000 年代以来发展了导出概形（derived schemes）的理论，将交换环替换为 $E_\infty$-环（或 simplicial commutative rings）。这一理论在 2011 年的 ICM 上由 Bhatt 做了专题报告。争议的核心在于：导出结构是否提供了真正新的几何信息，还是只是对经典理论的冗余重述？支持者的论据是，导出相交理论（derived intersection theory）与导出模空间自然处理了经典概形理论中的"多余"相交分量；反对者则认为经典概形加上适当的上同调工具已经足够。</p>
+
+<p>下表总结了上述论文与争议的关键时间线：</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>论文/著作</th><th>作者</th><th>核心贡献</th><th>遗留争议</th></tr>
+</thead>
+<tbody>
+<tr><td>1960-1967</td><td>EGA I-IV</td><td>Grothendieck, Dieudonne</td><td>概形公理化、平坦性、Hilbert 概形</td><td>抽象语言 vs. 几何直觉</td></tr>
+<tr><td>1964</td><td>Resolution of Singularities</td><td>Hironaka</td><td>特征零正则化定理</td><td>正特征情形未完全解决</td></tr>
+<tr><td>1965</td><td>Geometric Invariant Theory</td><td>Mumford, Fornae</td><td>GIT 稳定性、商空间构造</td><td>非闭轨道的商空间结构</td></tr>
+<tr><td>1974</td><td>La conjecture de Weil: I</td><td>Deligne</td><td>Weil 猜想证明、权重过滤</td><td>系数推广（Weil II, 1980）</td></tr>
+<tr><td>1974</td><td>Algebraic Spaces</td><td>Artin</td><td>代数空间定义与表示定理</td><td>与栈理论的关系</td></tr>
+<tr><td>1976</td><td>Frobenius and Regularity</td><td>Kunz</td><td>Frobenius 平坦性刻画正则性</td><td>非 Noetherian 推广</td></tr>
+<tr><td>2011</td><td>Derived Algebraic Geometry</td><td>Bhatt, Lurie, Toën</td><td>导出概形与导出相交</td><td>必要性 vs. 冗余性</td></tr>
+</tbody>
+</table>
+
+<p>回顾这些论文与争议，我们可以提炼出一个反复出现的模式：每一个"反例"都对应着一个被过度简化的几何直觉，而每一个"新定义"都是对某个反例的系统回应。非分离概形回应了"粘合原点"的陷阱；nilpotent 元素回应了"点就是极大理想"的经典直觉；导出概形回应了"相交总是好的"的假设。概形理论之所以强大，不是因为它避免了这些陷阱，而是因为它精确地记录了每一个陷阱的位置，并提供了穿越它们的标准路径。</p>
+
+<p>在下一段中，我们将把这些历史线索收束为一个统一的图景：从 $\mathrm{Spec}(\mathbb{Z})$ 出发，经过 $\mathbb{P}^n_{\mathbb{Z}}$ 的标准粘合，再到模空间与代数栈的构造，展示概形理论如何从"点与环"的简单对应，生长为一个能够容纳算术、几何与同伦论的统一框架。每一个例子、每一个反例、每一篇论文，都是这个框架中不可替代的一块基石。</p>

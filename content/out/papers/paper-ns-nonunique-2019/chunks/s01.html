@@ -1,0 +1,122 @@
+<h3>一、问题史与上一代方法的瓶颈</h3>
+
+<p>三维不可压缩 Navier-Stokes 方程组的数学研究跨越了近一个世纪，其核心张力始终在于：方程解的存在性、唯一性与正则性三者之间存在着深刻的不对称。本节将追溯这一问题的历史脉络，剖析上一代方法在何处触及根本性瓶颈，从而说明为何必须引入 convex integration 这一全新的语言。</p>
+
+<h4>1.1 从物理方程到数学问题：Leray 的存在性定理与未竟之路</h4>
+
+<p>三维不可压缩 Navier-Stokes 方程组的标准形式为：</p>
+
+$$\partial_t v + \operatorname{div}(v \otimes v) - \nu \Delta v + \nabla p = 0, \quad \operatorname{div}\, v = 0, \quad v(x,0) = v_0(x)$$
+
+<p>其中 $v: \mathbb{R}^3 \times [0,T] \to \mathbb{R}^3$ 为速度场，$p: \mathbb{R}^3 \times [0,T] \to \mathbb{R}$ 为压力，$\nu > 0$ 为运动粘性系数。1934 年，Jean Leray 在其里程碑式的工作中，利用 Galerkin 逼近与紧性论证，证明了上述方程组在全空间 $\mathbb{R}^3$ 上全局弱解的存在性。Leray 所构造的弱解属于能量类，即满足：</p>
+
+$$v \in L^\infty(0,T; L^2(\mathbb{R}^3)) \cap L^2(0,T; \dot{H}^1(\mathbb{R}^3))$$
+
+<p>并且满足能量不等式。然而，Leray 本人清醒地指出，弱解的唯一性与光滑性是他的框架无法触及的问题。他在论文结尾写道，这些困难可能"源于解概念本身过于宽松"。这一预见性判断在八十五年后被 Buckmaster 与 Vicol 的工作以最激烈的方式所证实。</p>
+
+<h4>1.2 Leray-Hopf 框架：经典弱解的定义与结构</h4>
+
+<p>在 Leray 之后，Eberhard Hopf 在 1950 年代对弱解概念进行了精细化，形成了今天所称的 Leray-Hopf 弱解框架。一个向量场 $v$ 被称为 Leray-Hopf 弱解，若它满足以下条件：(i) $v \in L^\infty(0,T; L^2) \cap L^2(0,T; H^1)$；(ii) $\operatorname{div}\, v = 0$ 在分布意义下成立；(iii) 对任意测试函数 $\phi \in C_c^\infty(\mathbb{R}^3 \times [0,T))$，弱 formulation 成立；(iv) 能量不等式</p>
+
+$$\frac{1}{2}\|v(t)\|_{L^2}^2 + \nu \int_0^t \|\nabla v(s)\|_{L^2}^2 \, ds \leq \frac{1}{2}\|v_0\|_{L^2}^2$$
+
+<p>对所有 $t \in [0,T]$ 成立。能量不等式中的不等号正是问题的关键所在：它允许能量"凭空消失"，即所谓异常耗散（anomalous dissipation）。若等号成立，则称为能量守恒解；若不等号严格成立，则意味着在某个时间尺度上，动能被耗散为零正则性的极限过程所吞噬。</p>
+
+<p>在 Leray-Hopf 框架下，已知的重要部分正则性结果包括：Scheffer (1976) 与 Friedman (1964) 证明了若解在某个时空区域为零，则其奇点集的空间测度为零；Strain (2001) 将该结果改进为四维抛物测度为零；Caffarelli-Kohn-Nirenberg (1982) 的经典工作进一步证明了三维轴对称情形之外的部分正则性——即奇异集的一维抛物 Hausdorff 测度为零。具体而言，CKN 定理断言：若 $v$ 是 $\mathbb{R}^3 \times (0,T)$ 上的合适弱解（suitable weak solution，即逐点满足局部能量不等式），则存在开集 $\Omega \subset \mathbb{R}^3 \times (0,T)$，使得 $v$ 在 $\Omega$ 上光滑，且奇异集 $\Sigma = (\mathbb{R}^3 \times (0,T)) \setminus \Omega$ 满足 $\mathcal{H}^1(\Sigma) = 0$。</p>
+
+<p>然而，CKN 定理并未给出全局正则性，也未解决唯一性问题。事实上，即使施加了局部能量不等式（这比全局能量不等式强得多），唯一性仍然是开放的。这正是 Buckmaster-Vicol 论文要攻克的核心堡垒。</p>
+
+<h4>1.3 上一代方法的工具箱与各自的失效模式</h4>
+
+<p>在 Buckmaster-Vicol 之前，数学家们发展了多种策略来应对 Navier-Stokes 正则性与唯一性问题，但每种策略都在特定的结构性障碍前失效。下面通过一张对比表来梳理这些方法的核心机制与失效条件：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>代表人物与年代</th>
+<th>核心机制</th>
+<th>适用对象</th>
+<th>失效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能量方法</td>
+<td>Leray (1934), Hopf (1951)</td>
+<td>利用 $L^2$ 能量估计与 Gronwall 不等式控制解的范数</td>
+<td>小数据全局正则性；二维全局正则性</td>
+<td>三维大数据情形下能量级联不可控，Gronwall 闭合失败</td>
+</tr>
+<tr>
+<td>最大值原理</td>
+<td>Kiselev-Lehman 等</td>
+<td>利用 $L^\infty$ 估计控制非线性项</td>
+<td>临界范数较小的解</td>
+<td>无法获得 $L^\infty$ 的先验界，非线性项 $\|v\|_{L^\infty}\|v\|_{L^2}$ 不可闭合</td>
+</tr>
+<tr>
+<td>部分正则性</td>
+<td>CKN (1982)</td>
+<td>$\epsilon$-正则性准则与尺度不变量</td>
+<td>合适弱解的奇异集结构</td>
+<td>不排除有限时间奇点；不涉及唯一性</td>
+</tr>
+<tr>
+<td>临界空间方法</td>
+<td>Fujita-Kato (1964), Koch-Tataru (2001), Escauriaza-Seregin-Sverak (2003)</td>
+<td>在尺度不变函数空间中建立小数据全局正则性或先验估计</td>
+<td>$BMO^{-1}$、$\dot{H}^{1/2}$ 等临界空间中的小初值</td>
+<td>大初值情形无法处理；唯一性仅在临界空间中已知</td>
+</tr>
+<tr>
+<td>凸积分</td>
+<td>De Lellis-Szekelyhidi (2010-2017)</td>
+<td>通过高频振荡叠加构造弱解，绕过唯一性</td>
+<td>Euler 方程（$\nu = 0$）</td>
+<td>粘性项 $\nu \Delta v$ 产生交换误差，原始框架无法直接移植</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>上表中最后一行正是理解 Buckmaster-Vicol 贡献的关键入口。De Lellis 与 Szekelyhidi 从 2010 年起，将 convex integration 方法成功应用于三维不可压缩 Euler 方程，建立了一系列惊人的非唯一性结果。2014 年，他们证明了 Euler 方程在 $C^{1/3+\epsilon}$ 正则性类中弱解的非唯一性（结合 Isett 与 Buckmaster-De Lellis-Szekelyhidi 的工作）；2017 年，Buckmaster-De Lellis-Szekelyhidi 进一步在 $L^2$ 框架下建立了 Euler 方程弱解的非唯一性，同时给出了 Onsager 耗散猜想的一个反例。这些工作的核心思想可以概括为：将 Euler 方程改写为一个带有 Reynolds 应力项的"松弛"方程，然后通过逐层叠加高频振荡来逐步消去应力项。</p>
+
+<h4>1.4 Convex Integration 在 Euler 方程中的机制</h4>
+
+<p>为了理解 Buckmaster-Vicol 的技术增量，需要先把握 Euler 方程中 convex integration 的基本结构。三维不可压缩 Euler 方程为：</p>
+
+$$\partial_t v_E + \operatorname{div}(v_E \otimes v_E) + \nabla p_E = 0, \quad \operatorname{div}\, v_E = 0$$
+
+<p>De Lellis-Szekelyhidi 的关键观察是：若引入一个对称无迹矩阵值场 $R$（称为 Reynolds 应力），则方程可以松弛为</p>
+
+$$\partial_t v + \operatorname{div}(v \otimes v) + \nabla p = \operatorname{div}\, R, \quad \operatorname{div}\, v = 0$$
+
+<p>当 $R = 0$ 时，这恰好还原为 Euler 方程。Convex integration 的迭代方案如下：从近似解 $(v_0, R_0)$ 出发，构造修正 $(v_{q+1}, R_{q+1}) = (v_q + w_{q+1}, R_{q+1})$，使得新的 Reynolds 应力 $R_{q+1}$ 的范数严格小于 $R_q$ 的范数。修正场 $w_{q+1}$ 由高频 Mikado 流函数的有限叠加构成，其频率参数 $\lambda_{q+1}$ 远大于 $\lambda_q$。每一步迭代后，$\|R_q\|_{C^0}$ 以几何速率衰减，从而极限解满足 Euler 方程在分布意义下成立。</p>
+
+<p>然而，当试图将这一方案移植到 Navier-Stokes 方程时，遇到了根本性的技术障碍。Navier-Stokes 方程中的粘性项 $\nu \Delta v$ 在引入修正 $w_{q+1}$ 后会产生额外的交叉项。具体而言，若 $v_{q+1} = v_q + w_{q+1}$，则</p>
+
+$$\nu \Delta v_{q+1} = \nu \Delta v_q + \nu \Delta w_{q+1}$$
+
+<p>而 $w_{q+1}$ 是高频振荡场，其 Laplacian 的量级为 $\lambda_{q+1}^2$ 乘以振幅。这意味着粘性项不仅不会自动消去，反而会因为高频修正而产生巨大的误差。在 Euler 方程的 convex integration 中，不存在这一项，因此迭代可以相对干净地推进。Buckmaster-Vicol 的核心技术贡献正是发展了一套处理粘性交换误差的方法，使得 convex integration 能够"穿透"粘性项的阻碍。</p>
+
+<h4>1.5 唯一性问题的历史认知与范式转换</h4>
+
+<p>在 Buckmaster-Vicol 之前，数学界对 Navier-Stokes 弱解唯一性的认知经历了显著的演变。1930 年代至 1990 年代，主流观点认为弱解的唯一性可能成立，只是证明技术不足。支持这一观点的证据包括：(i) 二维 Navier-Stokes 方程的弱解已被 Ladyzhenskaya (1959) 证明唯一且正则；(ii) 三维情形下，若初值足够小，解全局唯一（Fujita-Kato 1964, Cannone-Kolicki 等）；(iii) CKN 的部分正则性定理暗示奇点集"很小"。</p>
+
+<p>然而，2000 年代以后，随着 Euler 方程非唯一性结果的逐步建立，一种新的范式开始浮现：也许弱解的非唯一性并非技术困难，而是弱解概念本身的内在缺陷。Tao (2016) 曾构造了一个平均化的 Navier-Stokes 模型，证明了该模型在某种弱解意义下存在有限时间爆破，这进一步削弱了"唯一性可能成立"的信念。</p>
+
+<p>正是在这一学术背景下，Buckmaster 与 Vicol 在 2016 年宣布（arXiv 预印本）并在 2019 年正式发表于 <em>Annals of Mathematics</em> 的工作，以无可辩驳的方式终结了关于 Leray 弱解唯一性的争论。他们证明的核心定理可以表述如下：</p>
+
+<p><strong>定理（非唯一性）。</strong>设 $v_0 \in L^2(\mathbb{T}^3)$，$\nu > 0$。则存在无穷多个分布意义下的弱解 $v \in C([0,T]; L^2(\mathbb{T}^3)) \cap L^2(0,T; H^1(\mathbb{T}^3))$，满足 Navier-Stokes 方程，且对任意给定的初始 Reynolds 应力，均可构造出具有不同动能行为的解。特别地，存在两个不同的弱解 $v^{(1)}$ 与 $v^{(2)}$，共享相同的初始数据 $v_0$。</p>
+
+<p>这一结果的深远意义在于：它表明 Clay 千禧年问题中"Navier-Stokes 弱解的唯一性与正则性"这一问题的唯一性一侧已被否定。弱解概念本身不足以唯一确定物理流体的演化，必须引入更强的约束条件（如 Leray-Hopf 能量不等式加上局部能量不等式，或更高正则性类）来恢复唯一性或正则性。然而，Buckmaster-Vicol 进一步证明，即使施加局部能量不等式，非唯一性仍然成立——这使得唯一性问题的前景变得更加复杂。</p>
+
+<h4>1.6 为什么此时必须换语言：从 PDE 分析到凸几何</h4>
+
+<p>回顾上述历史，可以清晰地看到上一代方法的共同瓶颈：它们都试图通过"控制"来解决问题——控制能量、控制范数、控制奇异集的维数。然而，控制策略的失效并非因为估计不够精细，而是因为被控制的对象（即弱解本身）可能根本不存在唯一性。换言之，问题不在于"估计不够好"，而在于"命题本身就是错的"。</p>
+
+<p>这一认知转换要求数学家放弃传统的能量估计与最大值原理，转而采用一种全新的构造性语言：不再试图证明"所有解都具有某种性质"，而是证明"存在解不具有某种性质"。Convex integration 正是这种构造性语言的极致体现。它不依赖于任何先验估计，而是通过显式构造反例来否定唯一性。Buckmaster-Vicol 的工作将这一方法从 Euler 方程（无粘性）推进到 Navier-Stokes 方程（有粘性），其技术难度不在于 convex integration 的框架本身，而在于粘性项带来的交换误差需要全新的估计工具来处理。这一技术突破的具体内容，将在后续各节中逐步展开。</p>
+
+<p>从更宏观的视角看，Buckmaster-Vicol 的工作代表了一种范式转换：Navier-Stokes 正则性理论从"估计驱动"转向"构造驱动"。这一转换不仅改变了人们对手头问题的理解，也为后续大量关于其他流体方程（如 Euler 漂移近似、量子 Navier-Stokes、可压缩 Euler 方程等）的研究提供了方法论模板。可以说，理解这一范式转换的历史必然性，是读懂本文技术细节的前提条件。弱解唯一性的否定不是一个孤立的定理，而是整个 Navier-Stokes 正则性理论在八十五年沉淀之后的一次根本性重构。</p>

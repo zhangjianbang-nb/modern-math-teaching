@@ -1,0 +1,155 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>本节的核心目标是逐符号拆解 delta 不变量的主公式，建立从几何直觉到代数定义的完整推导链，并明确该公式成立的前提条件与失效边界。我们将从最原始的几何量——对数典范邻接（log discrepancy）出发，经过一个关键的积分不变量 $S_X(F)$，最终组装出全局 delta 不变量 $\delta(X)$，并证明它与 K-稳定性之间的等价关系。整个推导过程体现了本文的核心纲领：将无限维的解析条件（K-稳定性涉及所有 test configuration）归约为一个在素性除子集合上的下确界计算。</p>
+
+<p><strong>第一步：素性除子与对数典范邻接。</strong>设 $X$ 是一个 $n$ 维光滑 Fano 簇，即 $-K_X$ 是 ample 线丛。所谓"素性除子"（prime divisor）$F$，指的是定义在 $X$ 的某个双有理模型 $X' \to X$ 上的余维数为 1 的约化不可约子簇。这里的双有理模型 $\pi: X' \to X$ 可以是任意的 birational proper morphism，其中 $X'$ 也是光滑的（或至少是 $Q$-factorial terminal 的）。关键的一点是：我们不是在 $X$ 本身上寻找余维数 1 的子簇，而是在所有可能的双有理模型上寻找。这意味着素性除子包含了 $X$ 上的所有素除子（curve on a surface, divisor on a higher-dimensional variety），也包含了通过 blow-up 产生的例外除子（exceptional divisor）。正是这些例外除子使得 delta 不变量的计算变得丰富而困难——它们捕捉了 $X$ 上"隐藏的"不稳定性来源。</p>
+
+<p>给定一个素性除子 $F \subset X'$（其中 $\pi: X' \to X$ 是双有理态射），我们定义<strong>对数典范邻接</strong>（log discrepancy）如下。典范除子 $K_{X'}$ 与 $F$ 的关系可以写成：</p>
+
+<p>$$K_{X'} = \pi^* K_X + \sum_E a(E, X) \cdot E$$</p>
+
+<p>其中求和取遍 $\pi$ 的所有例外素除子 $E$，系数 $a(E, X)$ 称为 $E$ 关于 $X$ 的 discrepancy。对于给定的素性除子 $F$（对应 $X'$ 上的某个特定除子，设其通过 $\pi$ 在 $X$ 上的像为 $D = \pi(F)$），其对数典范邻接定义为：</p>
+
+<p>$$A_X(F) = 1 + \text{ord}_F(K_{X'} - \pi^* K_X) = 1 + a(F, X)$$</p>
+
+<p>这里 $\text{ord}_F$ 表示沿 $F$ 的阶数赋值（order valuation）。当 $F$ 是 $X$ 本身的一个素除子 $D$ 时（即 $\pi$ 是恒等映射），我们有 $a(D, X) = 0$，因此 $A_X(D) = 1$。但当 $F$ 是通过 blow-up 产生的例外除子时，$a(F, X)$ 通常为负值（因为 blow-up 会增大反典范方向），从而 $A_X(F) < 1$。这个量衡量的是：$F$ 处的奇异性对 Fano 条件"退化"的程度。</p>
+
+<p><strong>第二步：不变量 $S_X(F)$ 的定义与计算。</strong>对数典范邻接 $A_X(F)$ 衡量的是"局部奇异性"，但它本身并不足以决定稳定性。我们还需要一个"全局量"来衡量 $F$ 对反典范极化 $-K_X$ 的影响。这就是不变量 $S_X(F)$ 的角色。其定义如下：</p>
+
+<p>$$S_X(F) = \frac{1}{(-K_X)^n} \int_0^{+\infty} \text{vol}(-K_X - xF) \, dx$$</p>
+
+<p>其中 $(-K_X)^n$ 是反典范自交数（即 $(-K_X)^n = \int_X (-K_X)^n$，这是一个正实数，因为 $-K_X$ 是 ample 的），$\text{vol}(-K_X - xF)$ 表示 $\mathbb{R}$-除子 $-K_X - xF$ 的体积（volume），即：</p>
+
+<p>$$\text{vol}(L) = \limsup_{m \to \infty} \frac{n!}{m^n} h^0(X, mL)$$</p>
+
+<p>当 $L$ 是 ample 时，$\text{vol}(L) = L^n$；当 $L$ 不是 nef 时，体积可以通过分解 $L = P + N$（Kawamata-Chaudaire 分解，$P$ 为 nef 部分，$N$ 为负部分）来计算。积分 $\int_0^{+\infty}$ 的上限实际上是 $-K_X - xF$ 不再有效（即体积降为零）的那个临界值 $x_{\max}$。</p>
+
+<p>让我们用一个具体例子来说明。取 $X = \mathbb{P}^2$，$-K_X = \mathcal{O}(3)$，自交数 $(-K_X)^2 = 9$。设 $F = C$ 是一条次数为 $d$ 的 irreducible curve。则 $-K_X - xC = \mathcal{O}(3 - xd)$，其体积为 $(3 - xd)^2$（当 $3 - xd \geq 0$ 时），当 $x > 3/d$ 时体积为零。因此：</p>
+
+<p>$$S_{\mathbb{P}^2}(C) = \frac{1}{9} \int_0^{3/d} (3 - xd)^2 \, dx = \frac{1}{9} \cdot \frac{27}{3d} = \frac{3}{d}$$</p>
+
+<p>而 $A_{\mathbb{P}^2}(C) = 1$（因为 $C$ 是 $X$ 上的素除子，不是例外除子）。所以：</p>
+
+<p>$$\delta(C) = \frac{A_{\mathbb{P}^2}(C)}{S_{\mathbb{P}^2}(C)} = \frac{1}{3/d} = \frac{d}{3}$$</p>
+
+<p>但这只是 $C$ 作为 $X$ 上的素除子时的贡献。要得到完整的 $\delta(\mathbb{P}^2)$，我们还需要考虑所有通过 blow-up 产生的例外除子。事实上，对 $\mathbb{P}^2$ 的完整计算表明，最"危险"的素性除子不是某条曲线本身，而是通过 blow-up 某些特殊点（如三次曲线的拐点、节点等）产生的例外除子。经过仔细计算，得到：</p>
+
+<p>$$\delta(\mathbb{P}^2) = \frac{4}{3}$$</p>
+
+<p>这一下确界由 blow-up 一个一般点产生的例外除子达到（更精确地说，由 blow-up 使得 $-K_X$ 不再 nef 的临界除子达到）。由于 $\delta(\mathbb{P}^2) = 4/3 > 1$，根据核心定理，$\mathbb{P}^2$ 是 K-稳定的，这与 $\mathbb{P}^2$ 上存在 Fubini-Study KE 度量的事实完全一致。</p>
+
+<p><strong>第三步：全局 delta 不变量的组装。</strong>将上述两个量组合起来，我们得到每个素性除子 $F$ 对应的 delta 值：</p>
+
+<p>$$\delta(F) = \frac{A_X(F)}{S_X(F)}$$</p>
+
+<p>然后取所有素性除子上的下确界：</p>
+
+<p>$$\delta(X) = \inf_{F} \delta(F) = \inf_{F} \frac{A_X(F)}{S_X(F)}$$</p>
+
+<p>这个下确界取遍所有双有理模型上所有可能的素性除子。由于素性除子的集合是"无限"的（尽管在 toric 情形下可以参数化为格点），这个定义看起来仍然是一个无限维条件。但关键进展在于：Li-Xu 证明了，对于 Fano 簇，这个下确界实际上只需要在"filtration 型"的 test configuration 上取即可达到，从而将无限维条件归约为一个在代数对象（素性除子）上的下确界。</p>
+
+<p><strong>第四步：核心定理——delta 不变量与 K-稳定性的等价。</strong>以下定理是本综述的核心结果，由 Chi Li 和 Chenyang Xu 在 2015-2020 年间建立：</p>
+
+<p><strong>定理（Li-Xu）。</strong>设 $X$ 是一个光滑 Fano 簇，$-K_X$ 为 ample 反典范极化。则：</p>
+<p>(a) $X$ 是 K-半稳定（K-semistable）的当且仅当 $\delta(X) \geq 1$；</p>
+<p>(b) $X$ 是 K-稳定（K-stable）的当且仅当 $\delta(X) > 1$；</p>
+<p>(c) $X$ 是 K-不稳定的（K-unstable）当且仅当 $\delta(X) < 1$。</p>
+
+<p>结合 YTD 定理（Chen-Donaldson-Sun, 2020），我们得到：</p>
+
+<p><strong>推论。</strong>光滑 Fano 簇 $X$ 上存在 Kähler-Einstein 度量当且仅当 $\delta(X) > 1$。</p>
+
+<p>下面我们用表格总结各变量的含义、取值范围和维度信息：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>定义/公式</th>
+<th>取值范围</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$X$</td>
+<td>光滑 Fano 簇</td>
+<td>$-K_X$ ample</td>
+<td>$n$ 维投影簇</td>
+<td>$n \geq 1$；本文主要关注 $n = 2, 3$</td>
+</tr>
+<tr>
+<td>$F$</td>
+<td>素性除子</td>
+<td>双有理模型上的余维 1 子簇</td>
+<td>—</td>
+<td>包含例外除子</td>
+</tr>
+<tr>
+<td>$A_X(F)$</td>
+<td>对数典范邻接</td>
+<td>$1 + a(F, X)$</td>
+<td>$\mathbb{R}$，通常 $< 1$</td>
+<td>$X$ 上的素除子给出 $A_X = 1$</td>
+</tr>
+<tr>
+<td>$S_X(F)$</td>
+<td>方向导数不变量</td>
+<td>$\frac{1}{(-K_X)^n}\int_0^\infty \text{vol}(-K_X - xF)\,dx$</td>
+<td>$\mathbb{R}_{>0}$</td>
+<td>$F$ 越大，$S_X(F)$ 越大</td>
+</tr>
+<tr>
+<td>$\delta(F)$</td>
+<td>单个除子的 delta 值</td>
+<td>$A_X(F)/S_X(F)$</td>
+<td>$\mathbb{R}_{>0}$</td>
+<td>衡量 $F$ 对稳定性的破坏</td>
+</tr>
+<tr>
+<td>$\delta(X)$</td>
+<td>全局 delta 不变量</td>
+<td>$\inf_F \delta(F)$</td>
+<td>$\mathbb{R}_{>0}$</td>
+<td>$\delta(X) > 1$ 等价于 K-稳定</td>
+</tr>
+<tr>
+<td>$\alpha(X)$</td>
+<td>Tian alpha 不变量</td>
+<td>$\sup\{t : (X, tD)\text{ 对一切 } D \in |-K_X| \text{ 是 log canonical}\}$</td>
+<td>$\mathbb{R}_{>0}$</td>
+<td>$\alpha(X) > \frac{n}{n+1}$ 蕴含 K-稳定</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>第五步：推导脉络——从 test configuration 到 delta 不变量。</strong>理解 delta 不变量为何能判定 K-稳定性，需要回溯到 test configuration 的语言。一个 test configuration $(\mathcal{X}, \mathcal{L})$ 是 $X$ 的一个简并（degeneration），即一个带有 $\mathbb{C}^*$-作用的簇 $\mathcal{X}$，其中心纤维是 $X$ 的某种退化。Donaldson-Futaki 不变量定义为：</p>
+
+<p>$$\text{DF}(\mathcal{X}, \mathcal{L}) = \frac{n}{(-K_X)^n} (\mathcal{L} \cdot (-K_{\mathcal{X}/\mathbb{C}})) \cdot (-K_{\mathcal{X}/\mathbb{C}})^n - \frac{(\mathcal{L}^{n}) \cdot (-K_{\mathcal{X}/\mathbb{C}})}{(-K_X)^n}$$</p>
+
+<p>K-稳定性要求对所有非平凡 test configuration，$\text{DF} > 0$（K-稳定）或 $\text{DF} \geq 0$（K-半稳定）。Li-Xu 的关键洞察是：每一个 test configuration 都可以"约化"（通过 Non-Archimedean Monge-Ampere 方程或 valuative 方法）到一个由素性除子生成的"filtration"，从而 DF 不变量的符号问题可以归约为对素性除子上的 $\delta(F)$ 的分析。具体而言，对于由素性除子 $F$ 生成的 test configuration，其 DF 不变量的符号与 $\delta(F) - 1$ 的符号一致。因此，所有 test configuration 的 DF 非负等价于所有素性除子的 $\delta(F) \geq 1$，即 $\delta(X) \geq 1$。</p>
+
+<p><strong>第六步：与 Tian alpha 不变量的关系。</strong>Tian 的 alpha 不变量定义为：</p>
+
+<p>$$\alpha(X) = \sup \left\{ t > 0 : (X, tD) \text{ 是 log Fano 对，对所有 } D \in |-K_X| \right\}$$</p>
+
+<p>已知关系为：$\alpha(X) > \frac{n}{n+1}$ 蕴含 K-稳定性。这是一个充分条件，但不是必要条件。而 delta 不变量给出的是充要条件。定量地，对于 $n$ 维 Fano 簇，有不等式：</p>
+
+<p>$$\delta(X) \geq \frac{n+1}{n} \cdot \alpha(X)$$</p>
+
+<p>这意味着 $\delta(X) > 1$ 的条件比 $\alpha(X) > \frac{n}{n+1}$ 更弱（即更容易满足）。对于 Fano 3-folds（$n = 3$），Tian 证明了 $\alpha(X) > 3/4$ 蕴含 K-稳定性，而 delta 不变量方法给出了精确的等价判据。例如，对于 $\mathbb{P}(1,1,2) \times \mathbb{P}^1$ 的某些变形，$\alpha$ 不变量可能恰好等于 $3/4$（处于临界情形），但 $\delta$ 不变量可以精确判定其稳定性。</p>
+
+<p><strong>第七步：失效条件与局限性。</strong>delta 不变量框架在以下条件下需要谨慎使用或可能失效：</p>
+
+<p>（1）<strong>奇异 Fano 簇。</strong>上述定理假设 $X$ 是光滑的。对于有奇异性的 Fano 簇（如 orbifold Fano 簇或一般奇异 Fano 簇），delta 不变量的定义需要修正——需要引入 orbifold 结构或考虑 log canonical 条件。Li-Wang-Xu 的工作将框架扩展到了 log Fano 对 $(X, D)$，但定义中 $A_X(F)$ 需要替换为 log discrepancy $A_{X,D}(F) = 1 + a(F, X) - \text{mult}_F(D)$。</p>
+
+<p>（2）<strong>非 ample 反典范丛。</strong>如果 $-K_X$ 只是 nef 而非 ample（即 $X$ 是 weak Fano 或更一般地是 minimal model），则 $S_X(F)$ 的积分定义需要修改，且 delta 不变量与 K-稳定性的等价关系不再直接成立。此时需要引入"广义" delta 不变量的概念。</p>
+
+<p>（3）<strong>下确界不可达。</strong>在某些情形下，$\delta(X)$ 的下确界可能不可达（即没有最小值，只有极限）。这在非 toric 的 Fano 3-folds 中可能出现，使得数值计算 $\delta(X)$ 变得困难——你需要检查无穷多个素性除子才能确认下确界的值。</p>
+
+<p>（4）<strong>高维情形。</strong>对于 $n \geq 4$ 的 Fano 簇，完整的分类尚不存在，因此无法系统枚举所有素性除子。delta 不变量的显式计算在实践中几乎不可行，除非簇具有额外的对称性（如 toric 结构）。这是该纲领目前最大的实际限制。</p>
+
+<p>总结本节的推导链：从 $X$ 上所有双有理模型中的素性除子出发，计算每个除子的对数典范邻接 $A_X(F)$ 和方向导数不变量 $S_X(F)$，组装为 $\delta(X) = \inf_F A_X(F)/S_X(F)$，然后通过 Li-Xu 定理将此下确界与 K-稳定性等价起来。整个框架的力量在于：它将一个涉及无限多个 test configuration 的无限维解析条件，压缩为一个在代数几何对象（素性除子）集合上的下确界问题，从而为具体的稳定性判定提供了可操作的代数路径。这一归约的代价是：下确界的计算本身仍然困难，特别在缺乏对称性的高维情形下，但我们至少知道"正确的判据是什么"，这为后续的计算工作奠定了坚实的理论基础。</p>

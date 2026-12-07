@@ -1,0 +1,79 @@
+<h3>层上同调的例子 · 争议与边界</h3>
+
+<p>层上同调的理论大厦看似牢固，但地基之下暗流涌动。从 20 世纪 50 年代至今，围绕"哪些概形的层上同调可以完全计算""Čech 上同调是否总能代替导出函子上同调""非仿射概形的上同调有限维性是否成立"等核心问题，数学家们留下了持久的争论。本节不打算给出一个圆融的总结，而是把历史上几个关键争议和已知边界诚实地摆出来——因为理解理论的极限，与理解理论本身同样重要。</p>
+
+<h4>一、Grothendieck 的有限性猜想与它的边界</h4>
+
+<p>1957 年，Grothendieck 在 Séminaire de Géométrie Algébrique（SGA）系列中提出了一个纲领性目标：对完备的、分离的概形 $X$ 上的凝聚层 $\mathcal{F}$，证明层上同调群 $H^i(X, \mathcal{F})$ 是有限生成的。这个目标在 Noether 概形上被正式化为著名的<strong>有限性定理</strong>（Finness Theorem），其完整证明分散在 Grothendieck 的 EGA III（1967 年发表）以及后续工作中。定理的核心陈述如下：</p>
+
+<p>设 $X$ 是 Noether 概形，$f: X \to \operatorname{Spec}(A)$ 是分离的、有限型态射，$\mathcal{F}$ 是 $X$ 上的凝聚层。则对每个 $i \geq 0$，上同调群 $H^i(X, \mathcal{F})$ 是 $A$-模，且若 $A$ 是 Noether 环，则 $H^i(X, \mathcal{F})$ 是有限 $A$-模。</p>
+
+<p>这个定理看起来干净利落，但它的适用边界并不像表面那样清晰。首先，"Noether"条件不可省略：如果底环不是 Noether 的，有限性立刻崩溃。其次，分离性假设也至关重要——非分离概形上的层上同调可以表现出 bizarre 的行为。更深层的争议在于：Grothendieck 的原始证明高度依赖平坦基底的定理和 Čech 到导出的比较，整个论证链条中有一处关键步骤（关于凝聚层的平坦上同调的相干性）在最初发表时被认为"不够严格"，直到 1990 年代才由 Gabber 在 Stacks Project 的框架下给出了完整的补全。这段历史提醒我们：即使是被写进教科书的"标准定理"，其严格性也可能经历了数十年的打磨。</p>
+
+<p>下表总结了有限性定理的关键假设与已知的失效条件：</p>
+
+<table>
+<thead>
+<tr><th>条件</th><th>定理中的角色</th><th>去掉后的后果</th><th>反例或说明</th></tr>
+</thead>
+<tbody>
+<tr><td>Noether 底环</td><td>保证有限生成</td><td>上同调可能不是有限模</td><td>非 Noether 赋值环上的概形</td></tr>
+<tr><td>分离性</td><td>控制对角线的闭性</td><td>平坦基底下相干性失败</td><td>无限多条仿射直线粘合的概形</td></tr>
+<tr><td>有限型态射</td><td>限制"洞"的数量</td><td>上同调可能无限维</td><td>无穷维射影空间上的相干层</td></tr>
+<tr><td>凝聚层</td><td>局部有限呈现</td><td>准凝聚层的上同调可以非有限</td><td>$\mathbb{A}^\infty$ 上的结构层</td></tr>
+</tbody>
+</table>
+
+<h4>二、Čech 上同调与导出函子上同调的鸿沟</h4>
+
+<p>层上同调理论中最持久的争议之一是：Čech 上同调 $\check{H}^i$ 与导出函子上同调 $H^i$ 在什么条件下相等？Serre 在 1953 年的论文《Faisceaux algébriques cohérents》（GAGA， Bulletin de la S.M.F.）中给出了一个里程碑式的答案：当 $\mathcal{F}$ 是仿射概形上的凝聚层时，对任意开覆盖 $\mathfrak{U}$，自然映射</p>
+
+$$\check{H}^i(\mathfrak{U}, \mathcal{F}) \longrightarrow H^i(X, \mathcal{F})$$
+
+在 $i > 0$ 时为零。这意味着仿射概形上凝聚层的高阶 Čech 上同调消失，从而 $H^i(X, \mathcal{F}) = 0$ 对所有 $i > 0$ 成立——这就是著名的<strong>Serre 有限性定理</strong>在层论中的体现，也是 Cartan 定理（Serre 的 GAGA 论文中的定理 I）的推广。</p>
+
+<p>但这个"好事情"有一个严格的边界：它只对仿射概形和凝聚层成立。对非仿射概形，Čech 上同调与导出函子上同调之间的差距可以非常大。具体来说，即使取"足够细"的覆盖，Čech 上同调也可能与导出函子上同调不同，因为 Čech 复形只记录了覆盖交集上的信息，而导出函子则需要整个导出范畴的结构。这个差距在以下情形中尤为显著：</p>
+
+<p><strong>例 1（射影空间上的扭层）。</strong>在 $\mathbb{P}^n_k$ 上，$H^i(\mathbb{P}^n, \mathcal{O}(d))$ 对 $0 < i < n$ 全为零，但 $H^0(\mathbb{P}^n, \mathcal{O}(-n-1))$ 和 $H^n(\mathbb{P}^n, \mathcal{O}(-n-1))$ 都非零。用标准的仿射覆盖（$n+1$ 个仿射开集）计算 Čech 上同调，得到的结果碰巧与导出函子一致——但这不是普遍现象，而是因为 $\mathbb{P}^n$ 的标准覆盖具有特殊的"线性"结构。</p>
+
+<p><strong>例 2（椭圆曲线）。</strong>设 $E$ 是椭圆曲线，$\mathcal{L}$ 是次数为 $d$ 的线丛。当 $d > 0$ 时 $\dim H^0(E, \mathcal{L}) = d$，$\dim H^1(E, \mathcal{L}) = 0$；当 $d = 0$ 时 $\dim H^0 = 1$，$\dim H^1 = 1$；当 $d < 0$ 时 $\dim H^0 = 0$，$\dim H^1 = -d$。这个计算依赖于 Riemann–Roch 定理，但如果试图用两个开集的 Čech 复形直接计算，会发现 Čech 上同调与导出函子上同调之间的比较需要额外的正合性论证，并非自动成立。</p>
+
+<p>这里隐藏着一个更深层的概念性问题：Čech 上同调依赖于所选的覆盖，而导出函子上同调是覆盖无关的。当不同的覆盖给出不同的 Čech 上同调时（这在非 Noether 拓扑或粗格拓扑中确实会发生），"哪个才是真正的上同调"就成了一个没有唯一答案的问题。Grothendieck 在 SGA 4 中引入拓扑斯（topos）的语言，部分动机就是为了超越这种覆盖依赖性。</p>
+
+<h4>三、非仿射情形的计算困难与"不可计算"的例子</h4>
+
+<p>上一段已经指出，仿射概形和射影空间上的层上同调计算是"可控的"。但一旦跨入更一般的领域，情况就急剧复杂化。以下是几个标志性的困难区域：</p>
+
+<p><strong>（a）奇点上的对偶性失败。</strong>光滑射影概形上的 Serre 对偶 $H^i(X, \mathcal{F})^\vee \cong H^{n-i}(X, \mathcal{F}^\vee \otimes \omega_X)$ 在奇异概形上不再成立。Hartshorne（1966 年）给出了一个具体例子：一个具有孤立奇点的三次曲面，其 Serre 对偶映射不是同构。修复这个缺陷需要引入局部上同调函子 $H^i_Z(X, \mathcal{F})$（带支撑的上同调），这正是 Hartshorne 1966 年的论文《Local Cohomology》的核心贡献。但局部上同调的计算本身就极其困难——它需要余复形（injective resolutions）或局部 Čech 复形的高阶构造，在实践中的计算量远超普通层上同调。</p>
+
+<p><strong>（b）正特征中的 Frobenius 与上同调。</strong>在特征 $p > 0$ 的代数闭域上，Frobenius 态射 $F: X \to X$ 诱导了上同调上的线性映射。Katz 和 Messulam 在 1970 年代的系列工作（发表于 IHES Publications Mathématiques）中系统地研究了 Frobenius 对上同调的作用，发现了所谓的"谱"现象：Frobenius 在 $H^i$ 上的特征值与算术信息（如 zeta 函数的分子）直接相关。但 Frobenius 的作用在不同 $p$-adic Hodge 理论的不同实现中（étale、crystalline、de Rham）表现不同，如何统一这些实现是一个至今仍在发展的课题——Fontaine–Faltings 的 $p$-adic Hodge 理论（1982 年起）部分解决了这个问题，但完整的大纲（如 $p$-adic 猜想）仍在证明过程中。</p>
+
+<p><strong>（c）算术概形上的上同调。</strong>当底环从域变成 $\operatorname{Spec}(\mathbb{Z})$ 时，层上同调的理论面临全新的困难。Arakelov 几何（Arakelov, 1974 年）试图通过在无穷远点添加"实位置"来修复 $\operatorname{Spec}(\mathbb{Z})$ 上算术曲面的 intersection theory，但这引入了分析工具（Green 函数、热核），使得纯粹代数的层上同调框架不再适用。Gillet–Soulé 的 Arakelov  Chow 群理论（1991 年）虽然在技术上取得了进展，但它已经超出了传统层上同调的范畴。</p>
+
+<p>下表对比了不同几何背景下层上同调计算的工具与困难：</p>
+
+<table>
+<thead>
+<tr><th>几何背景</th><th>主要计算工具</th><th>核心困难</th><th>已知结果的代表</th></tr>
+</thead>
+<tbody>
+<tr><td>仿射概形</td><td>Cartan 定理、Serre 消没</td><td>几乎无</td><td>$H^i = 0$（$i > 0$），Serre 1957</td></tr>
+<tr><td>射影空间</td><td>标准覆盖的 Čech 复形</td><td>覆盖选择敏感</td><td>$H^i(\mathbb{P}^n, \mathcal{O}(d))$ 完全已知</td></tr>
+<tr><td>光滑射影曲面</td><td>Serre 对偶、Riemann–Roch</td><td>交叉项的几何解释</td><td>Hodge 指标定理</td></tr>
+<tr><td>奇异概形</td><td>局部上同调、余特征</td><td>对偶性失败</td><td>Hartshorne 1966 的修复理论</td></tr>
+<tr><td>正特征概形</td><td>Frobenius、$p$-adic Hodge</td><td>不同上同调理论的比较</td><td>Katz–Messulam 1970s</td></tr>
+<tr><td>算术概形</td><td>Arakelov 几何</td><td>分析工具的介入</td><td>Gillet–Soulé 1991</td></tr>
+</tbody>
+</table>
+
+<h4>四、开放问题与诚实的边界</h4>
+
+<p>最后，让我们诚实地列出几个至今没有满意答案的问题。这些问题不是"教科书上还没写"，而是真正悬而未决的研究前沿：</p>
+
+<p><strong>问题 1：非 Noether 概形上的层上同调有限性。</strong>Grothendieck 的有限性定理要求 Noether 条件。对非 Noether 概形（如某些无限维 Grassmannian 或赋值概形），层上同调群可以不是有限生成的。是否有一个自然的"有限性条件"可以替代 Noether 假设？Adipito 和 Bhatt（2018 年前后的预印本工作）在"prismatic cohomology"框架下给出了一种替代方案，但这个理论本身仍在发展中。</p>
+
+<p><strong>问题 2：导出范畴与上同调的完全关系。</strong>层上同调 $H^i(X, -)$ 是导出全局截面函子 $\mathbf{R}\Gamma(X, -)$ 的各阶导函子。但导出范畴 $D(\mathcal{O}_X\text{-Mod})$ 的结构远比各阶上同调群丰富——它包含了所有的 Massey 积、高阶运算和形变信息。一个根本性的问题是：在什么条件下，上同调群的集合 $\{H^i(X, \mathcal{F})\}_{i \geq 0}$ 足以决定 $\mathbf{R}\Gamma(X, \mathcal{F})$ 在导出范畴中的同构类？答案是否定的——不同的复形可以具有相同的上同调群但不同构。这个"上同调群不足以重建复形"的现象是导出代数几何中一个持续的研究主题。</p>
+
+<p><strong>问题 3：计算复杂度的理论下界。</strong>Macaulay2 和 SageMath 可以计算特定例子的层上同调，但对于一般的射影概形和一般的凝聚层，计算复杂度的理论下界是什么？目前没有已知的非平凡下界。这与计算交换代数中的一般问题（如 Gröbner 基计算的指数时间复杂性）紧密相关，但层上同调的特定结构是否可以提供更好的算法，仍然是一个开放的计算复杂性课题。</p>
+
+<p>这些争议和边界的存在并不是层上同调理论的缺陷，恰恰相反——它们标记了理论的生长边界。Grothendieck 在 1960 年的国际数学家大会上说过一句被反复引用的话："始终用你的问题去攻击你的堡垒，而不是反过来。"层上同调的故事完美地诠释了这一点：每一次"计算不可行"的困境，都催生了新的理论工具（局部上同调、$p$-adic Hodge 理论、prismatic 上同调），而每一个新的理论工具又打开了新的计算可能性。数学的历史就是这样在争议与边界中推进的。</p>

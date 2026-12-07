@@ -1,0 +1,193 @@
+<h3>复杂度、正确性与相邻算法对照</h3>
+
+<h4>一、计算复杂度与资源消耗</h4>
+
+<p>多维筛法的复杂度分析需从两个维度展开：理论算法复杂度（即证明中涉及的解析估计的"计算代价"）与实际数值实现中验证筛法参数的计算复杂度。二者有本质区别——张益唐的证明是一个存在性定理，其"复杂度"体现在解析估计的深度而非比特操作；但当我们将筛法参数化并进行数值优化（如 Polymath 项目所做），则涉及明确的算术运算。</p>
+
+<p><strong>理论层面的解析复杂度。</strong>设 admissible tuple $\mathcal{H} = \{h_1, \ldots, h_k\}$ 的维数为 $k$，分布水平为 $\vartheta$，筛分上界为 $N$。核心计算量集中在以下步骤：</p>
+
+<p>(1) <strong>变分问题的求解</strong>。需要最大化泛函</p>
+
+$$\sum_{n \le N}\left(\sum_{\substack{d_1, d_2 \mid P(n) \\ d_i \le D}} a_{d_1} a_{d_2}\right)^2 \Big/ \sum_{n \le N}\left(\sum_{\substack{d \mid P(n) \\ d \le D}} a_d\right)^2$$
+
+<p>其中 $D = N^{\vartheta}$ 为筛分截断参数，$a_d$ 为待优化的实系数。该变分问题在维数 $k$ 下归结为一个 $k$ 维变分问题，其最优解由一个 $k$ 阶特征值问题给出。计算复杂度为 $O(k^3)$（矩阵求逆），但常数因子随 $k$ 指数增长。</p>
+
+<p>(2) <strong>Kloosterman 和的估计</strong>。张益唐的证明需要对形如</p>
+
+$$S(m, n; c) = \sum_{\substack{a \mod c \\ (a,c)=1}} e\left(\frac{am + \bar{a}n}{c}\right)$$
+
+<p>的指数和建立精确界。对 $GL(2)$ 自守形式的 Fourier 系数 $\lambda_f(n)$，需要估计</p>
+
+$$\sum_{c \le C} \frac{|S(m, n; c)|}{c}$$
+
+<p>并利用 Voronoi 求和公式进行对偶变换。这一步的"计算深度"体现在对 $GL(3)$ 自守形式的 Rankin-Selberg 卷积的分析上，其解析复杂度远超经典 Bombieri-Vinogradov 定理所涉及的简单大筛法不等式。</p>
+
+<p>(3) <strong>分布水平的优化</strong>。张益唐原始证明中 $\vartheta = 1/2 + 1/578$（后修正为 $\vartheta = 1/2 + 1/578$ 对应于特定 Bessel 函数积分的估计），而 Polymath 项目中 Maynard 将 $\vartheta$ 提升至接近 $1/2 + 1/1844$（针对特定 $L$-函数族的分布水平）。每一步提升都涉及更精细的自守形式周期矩的计算。</p>
+
+<p><strong>数值实现层面的计算复杂度。</strong>在 Polymath 8b 项目中，实际计算任务包括：对给定 $k$ 值（如 $k = 50$ 或 $k = 105$）求解最优变分问题，以及对筛法常数进行高精度数值验证。具体地：</p>
+
+<ul>
+<li><strong>变分问题求解</strong>：对 $k$ 维系数向量 $\mathbf{a} = (a_1, \ldots, a_k)$，需解一个 $k \times k$ 线性系统的特征值问题。Polymath 项目中 $k$ 最大取至 205（Maynard 2015），计算复杂度为 $O(k^3) \approx O(205^3) \approx 8.6 \times 10^6$ 次浮点运算，这在现代计算机上可即时完成。</li>
+<li><strong>素数计数验证</strong>：验证 $\pi(x)$ 的估计精度需要计算 $\text{li}(x)$ 的渐近展开，涉及特殊函数求值，复杂度为 $O(x^{1/2+\epsilon})$（若需精确到误差项）。</li>
+<li><strong>空间复杂度</strong>：主要存储为 admissible tuple 的枚举与筛权重系数表。$k = 205$ 时需存储约 205 个整数及对应的 $205 \times 205$ 权重矩阵，总空间 $O(k^2)$ 比特，完全可行。</li>
+</ul>
+
+<h4>二、正确性论证</h4>
+
+<p>多维筛法的正确性依赖于以下逻辑链条，每一环都必须严格验证：</p>
+
+<p><strong>环节 1：Admissible tuple 的存在性。</strong>给定维数 $k$，需证明存在 $k$ 元 admissible tuple $\mathcal{H}$，即对任意素数 $p$，集合 $\{h_1 \bmod p, \ldots, h_k \bmod p\}$ 不包含 $\mathbb{Z}/p\mathbb{Z}$ 的全部 $p$ 个剩余类。等价地，记 $\nu_p(k)$ 为 $\mathcal{H}$ 模 $p$ 所占的剩余类数，则需要 $\nu_p(k) < p$ 对所有素数 $p$ 成立。张益唐取 $k = 350000$，Polymath 项目中 Maynard 取 $k = 50$（对应间隙界 246 的初始构造），这些 tuple 的存在性通过显式构造或密度论证保证。</p>
+
+<p><strong>环节 2：筛法基本不等式的有效性。</strong>设 $\lambda_d^-$ 和 $\lambda_d^+$ 为 Selberg 筛的下界和上界权重，则对任意算术函数 $\chi$（此处为素数指示函数的近似），有</p>
+
+$$\sum_{\substack{n \le N \\ (n+h_i, \mathcal{P}) = 1}} \left(\sum_{d \mid (n+h_1, \ldots, n+h_k)} \lambda_d\right)^2 \ge 0$$
+
+<p>其中 $\mathcal{P}$ 为筛分素数集。这个正定性条件是筛法权重的基础，由 Cauchy-Schwarz 不等式直接保证，无例外情形。</p>
+
+<p><strong>环节 3：分布水平的充分性。</strong>这是正确性的核心技术条件。GPY 方法的原始框架要求分布水平 $\vartheta > 1/2$ 才能将间隙压到零（即证明 $\liminf g_n / \log p_n = 0$）。但要证明有限间隙（$\liminf g_n < \infty$），需要更强的条件：维数 $k$ 必须足够大，使得变分问题的最优值能够给出正的下界。具体地，设 $k$ 元 admissible tuple 对应的筛法参数为</p>
+
+$$\frac{\theta_k}{\log R} < \frac{2}{k}$$
+
+<p>其中 $\theta_k$ 为变分问题的最优常数，$R$ 为与分布水平相关的参数。当 $k$ 足够大时（张益唐取 $k = 350000$，Maynard 取 $k = 50$ 配合改进的分布水平），此条件可满足。</p>
+
+<p><strong>环节 4：误差项的控制。</strong>在将素数计数转化为 Dirichlet 卷积的估计后，产生的误差项必须严格小于主项。张益唐的证明中，这一步依赖于对 $GL(2)$ 自守形式的 Voronoi 求和与 Kuznetsov 迹公式的精细估计。具体而言，对 $|m|, |n| \le N^{\epsilon}$ 的指数和</p>
+
+$$\sum_{q \le Q} \frac{q}{\phi(q)} \sum_{\chi \bmod q}^* \left|\sum_{n \sim N} a_n \chi(n)\right|^2 \ll (N^2 + Q^2 N^{1+\epsilon})$$
+
+<p>必须在 $Q = N^{\vartheta}$ 时给出足够强的界。张益唐通过对 $q$ 的光滑分解与 Kloosterman 和的 Weil 界（$|S(m,n;c)| \le \tau(c) \cdot (m,n,c)^{1/2} \cdot c^{1/2}$）实现这一点。</p>
+
+<p><strong>正确性的最终判据。</strong>综合以上四环，多维筛法给出有限间隙的充要条件可概括为：存在 $k$ 使得变分常数 $\theta_k > 0$ 且分布水平 $\vartheta$ 满足</p>
+
+$$\vartheta > \frac{1}{2}\left(1 + \frac{2}{k \cdot \theta_k}\right)^{-1}$$
+
+<p>张益唐的原始参数为 $k = 350000$，$\vartheta = 1/2 + 1/578$，得到 $H = 7 \times 10^7$。Maynard 通过取 $k = 50$ 并改进分布水平估计，将界降至 246（在 Polymath 协作优化后）。</p>
+
+<h4>三、数值走查：从参数到间隙界</h4>
+
+<p>以下以 Maynard (2015) 的参数为例，展示从输入到输出的具体计算流程。</p>
+
+<p><strong>输入参数：</strong></p>
+<ul>
+<li>$k = 50$（admissible tuple 的维数）</li>
+<li>$\vartheta = 1/2$（分布水平，使用 Bombieri-Vinogradov 定理）配合改进的 GPY 权重</li>
+<li>$D = N^{1/2-\epsilon}$（筛分截断）</li>
+<li>$R = N^{1/4}$（辅助参数）</li>
+</ul>
+
+<p><strong>步骤 1：</strong>构造 $k = 50$ 元 admissible tuple。取 $\mathcal{H} = \{0, 4, 6, 10, 16, 24, 34, 42, 56, 66, \ldots\}$（通过贪心算法或约束满足问题求解），使得 $\nu_p(50) < p$ 对所有 $p \le 50$ 成立。对 $p > 50$，由于 $\nu_p(50) \le 50 < p$，条件自动满足。</p>
+
+<p><strong>步骤 2：</strong>求解变分问题。在约束 $\sum_i F(t_1, \ldots, t_k) \ge 1$（归一化条件）下最大化</p>
+
+$$\int_{\mathcal{R}_k} F(t_1, \ldots, t_k)^2 \, dt_1 \cdots dt_k$$
+
+<p>其中 $\mathcal{R}_k = \{(t_1, \ldots, t_k) : t_i \ge 0, \sum t_i \le \vartheta\}$。Maynard 证明当 $k = 50$ 时，最优 $F$ 使得积分值为 $\theta_{50} \approx 3.6 \times 10^6$（具体数值取决于归一化约定）。</p>
+
+<p><strong>步骤 3：</strong>计算间隙界。最终间隙上界为</p>
+
+$$H = \left(\frac{4}{\theta_k} \cdot e^{\gamma} + o(1)\right) \cdot \text{（与 tuple 直径相关的因子）}$$
+
+<p>对 $k = 50$，Maynard 得到 $H \approx 600$；Polymath 优化后降至 $H = 246$。</p>
+
+<p><strong>步骤 4：</strong>验证。需确认 admissible tuple 的直径 $\max_i h_i - \min_i h_i = 246$，且该 tuple 确实 admissible（即对所有素数 $p \le 246$，模 $p$ 不覆盖所有剩余类）。这可通过穷举验证。</p>
+
+<h4>四、失效条件</h4>
+
+<p>多维筛法在以下条件下失效或给出非平凡但不优的结果：</p>
+
+<p>(1) <strong>维数不足</strong>：当 $k$ 太小时，变分常数 $\theta_k$ 不足以克服误差项。具体地，GPY 方法要求 $k \ge 10^5$（在 $\vartheta = 1/2$ 下）才能得到正间隙界。若 $k < 10^5$ 且仅用经典 Bombieri-Vinogradov 定理，则只能得到平凡结果 $\liminf g_n / \log p_n = 0$。</p>
+
+<p>(2) <strong>分布水平受限</strong>：若无法突破 $\vartheta = 1/2$（即 Eliyahu-Vinogradov 大筛法障碍），则维数 $k$ 必须极大（张益唐的 $350000$），导致 admissible tuple 的直径也相应增大。在广义 Riemann 假设（GRH）下，$\vartheta = 1 - \epsilon$ 可达，此时 $k = 2$ 即可给出有限间隙，但 GRH 本身尚未证明。</p>
+
+<p>(3) <strong>自守形式估计的局限</strong>：张益唐的分布水平提升依赖于特定类型的 Voronoi 型求和。对一般的 $GL(n)$ 自守形式（$n \ge 4$），类似的估计尚不存在，因此方法无法直接推广到高秩群情形。</p>
+
+<p>(4) <strong>数值精度问题</strong>：在变分问题的数值求解中，当 $k$ 很大时（如 $k > 1000$），矩阵条件数恶化，浮点误差可能导致最优解偏离真实值。Polymath 项目通过区间算术与严格上界估计避免了此问题，但这是一个实际计算中的脆弱点。</p>
+
+<h4>五、与相邻算法的对照表</h4>
+
+<table>
+<thead>
+<tr>
+<th>特征维度</th>
+<th>Brun 筛法 (1919)</th>
+<th>GPY 方法 (2005)</th>
+<th>多维筛法 / 张益唐 (2014)</th>
+<th>Maynard-Tao 方法 (2015)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>核心思想</strong></td>
+<td>组合筛法，利用对合原理消除误差</td>
+<td>加权 GPY 筛，将素数检测转化为变分问题</td>
+<td>多维筛结构 + 分布水平突破</td>
+<td>高维 GPY 权重 + 优化变分问题</td>
+</tr>
+<tr>
+<td><strong>输入参数</strong></td>
+<td>筛维数、截断参数</td>
+<td>admissible tuple 维数 $k$、权重函数 $F$</td>
+<td>$k = 350000$，$\vartheta = 1/2 + 1/578$</td>
+<td>$k = 50$，$\vartheta$ 配合改进权重</td>
+</tr>
+<tr>
+<td><strong>输出结果</strong></td>
+<td>$\liminf g_n < \infty$（无显式常数）</td>
+<td>$\liminf g_n / \log p_n = 0$</td>
+<td>$\liminf g_n \le 7 \times 10^7$</td>
+<td>$\liminf g_n \le 246$</td>
+</tr>
+<tr>
+<td><strong>分布水平要求</strong></td>
+<td>$\vartheta = 1/2$（经典）</td>
+<td>$\vartheta = 1/2$（充分）</td>
+<td>$\vartheta > 1/2$（关键突破）</td>
+<td>$\vartheta = 1/2$（配合高维权重即可）</td>
+</tr>
+<tr>
+<td><strong>维数 $k$ 的要求</strong></td>
+<td>无维数概念</td>
+<td>$k$ 任意但需 $k$ 大</td>
+<td>$k = 350000$（大维数换小分布水平需求）</td>
+<td>$k = 50$（小维数即可）</td>
+</tr>
+<tr>
+<td><strong>计算复杂度</strong></td>
+<td>$O(N \log \log N)$（筛法本身）</td>
+<td>$O(k^3)$（变分问题）</td>
+<td>$O(k^3) + $ 自守形式估计</td>
+<td>$O(k^3)$，$k$ 小故实际可行</td>
+</tr>
+<tr>
+<td><strong>空间复杂度</strong></td>
+<td>$O(N / \log N)$（筛表）</td>
+<td>$O(k^2)$（权重矩阵）</td>
+<td>$O(k^2)$</td>
+<td>$O(k^2)$</td>
+</tr>
+<tr>
+<td><strong>关键失效条件</strong></td>
+<td>无法给出显式界</td>
+<td>无法证明有限间隙</td>
+<td>依赖特殊 $L$-函数估计</td>
+<td>无法进一步降至 $H = 6$（素数对）</td>
+</tr>
+<tr>
+<td><strong>技术依赖</strong></td>
+<td>组合恒等式、Selberg 筛</td>
+<td>变分法、GPY 恒等式</td>
+<td>Voronoi 求和、Kloosterman 和、$GL(2)/GL(3)$ 自守形式</td>
+<td>多维 GPY 权重、离散调和分析</td>
+</tr>
+<tr>
+<td><strong>可推广性</strong></td>
+<td>广泛适用</td>
+<td>适用于素数对问题</td>
+<td>适用于特定 $L$-函数族</td>
+<td>适用于小间隙、素数模式问题</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>对照说明。</strong>Brun 筛法开创了筛法处理素数间隙的先河，但其组合结构本质上无法控制主项与误差项的比值，因此只能证明有限性而无法给出显式界。GPY 方法引入了权重优化思想，将问题转化为可计算的变分问题，但受限于 $\vartheta = 1/2$ 的分布水平，只能证明间隙与 $\log p_n$ 之比趋于零。张益唐的多维筛法通过突破分布水平实现了质的飞跃，但代价是需要极大的维数 $k = 350000$，导致初始界较大。Maynard 的方法则走了相反方向：保持 $\vartheta = 1/2$ 但通过更精巧的高维权重设计（使用 $k$ 维单纯形上的光滑函数替代张益唐的分段线性函数），以较小的维数 $k = 50$ 获得了更优的界。两种方法互为补充，共同构成了当前素数间隙问题的技术巅峰。</p>
+
+<p>从算法卡的角度总结：多维筛法的"输入"为一组解析估计（分布水平、Kloosterman 和界）与组合参数（admissible tuple 维数），"输出"为有限间隙的显式上界，"失败模式"为当解析估计不足以支撑变分问题的正性时，整个框架退化为平凡结果。其正确性完全建立在解析数论的严格估计之上，不依赖任何未经证明的假设（如 GRH 或 Artin 猜想），这是其作为定理级结果的可靠性保证。</p>

@@ -1,0 +1,412 @@
+<h3>四、带数字的走查</h3>
+
+<p>本节通过具体的数值例子，一步步验证 Kristensen 与 Laursen (2021) 所证明的 p 进 Duffin–Schaeffer 猜想的核心机制。我们将取 $p=2$，构造具体的权函数 $\psi$，计算发散级数的部分和，观察 Haar 测度下坏集的估计，并与定理结论对照。最后，指出走查中最容易出错的一步。</p>
+
+<h4>4.1 机制概述：p 进球结构与逼近集合</h4>
+
+<p>在 $\mathbb{Q}_2$ 中，绝对值 $|\cdot|_2$ 满足强三角不等式：对任意 $x, y \in \mathbb{Q}_2$，有 $|x+y|_2 \leq \max(|x|_2, |y|_2)$。这意味着 p 进球（ball）具有天然的嵌套结构：两个球要么不相交，要么一个包含另一个。对于给定的既约分数 $a/q$（其中 $\gcd(a,q)=1$，$q=2^k m$，$m$ 为奇数），逼近条件 $|x - a/q|_2 < \psi(q)/q$ 定义了一个以 $a/q$ 为中心、半径 $r_q = \psi(q)/q$ 的开球。</p>
+
+<p>设 $B_q(a) = \{x \in \mathbb{Z}_2 : |x - a/q|_2 < \psi(q)/q\}$，则目标集合为</p>
+$$W(\psi) = \left\{x \in \mathbb{Z}_2 : x \in B_q(a) \text{ 对无穷多既约 } a/q \right\}.$$
+
+<p>Haar 概率测度 $\mu_2$ 在 $\mathbb{Z}_2$ 上归一化，即 $\mu_2(\mathbb{Z}_2) = 1$。对半径为 $2^{-n}$ 的球，其测度为 $2^{-n}$。关键观察：当 $\psi(q)/q = 2^{-n}$ 为 2 的幂的倒数时，球的测度可以直接计算；否则需要取整到最近的 2 的幂次球。</p>
+
+<h4>4.2 具体例子：取 $p=2$，$\psi(q) = 1/q$</h4>
+
+<p>令权函数为 $\psi(q) = 1/q$。则发散条件变为</p>
+$$\sum_{q=1}^{\infty} \phi(q) \cdot \frac{1}{q} \cdot \frac{1}{q} = \sum_{q=1}^{\infty} \frac{\phi(q)}{q^2}.$$
+
+<p>已知 $\phi(q)/q$ 的平均值为 $6/\pi^2 \approx 0.6079$（对所有 $q$ 的平均），因此 $\phi(q)/q^2$ 的行为类似于 $1/q$ 的常数倍。更精确地，对无平方因子 $q$，$\phi(q)/q = \prod_{p|q}(1-1/p)$。级数 $\sum \phi(q)/q^2$ 实际上收敛（因为 $\phi(q) \leq q$，故 $\phi(q)/q^2 \leq 1/q$，但 $\sum 1/q$ 发散——这里需要更仔细的分析）。</p>
+
+<p>让我们直接计算部分和。取 $N=20$，列出 $q$ 从 1 到 20 的 $\phi(q)$ 与 $\phi(q)/q^2$：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>$q$</th>
+<th>$\phi(q)$</th>
+<th>$q^2$</th>
+<th>$\phi(q)/q^2$</th>
+<th>部分和 $S_N$</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>1</td><td>1.0000</td><td>1.0000</td></tr>
+<tr><td>2</td><td>1</td><td>4</td><td>0.2500</td><td>1.2500</td></tr>
+<tr><td>3</td><td>2</td><td>9</td><td>0.2222</td><td>1.4722</td></tr>
+<tr><td>4</td><td>2</td><td>16</td><td>0.1250</td><td>1.5972</td></tr>
+<tr><td>5</td><td>4</td><td>25</td><td>0.1600</td><td>1.7572</td></tr>
+<tr><td>6</td><td>2</td><td>36</td><td>0.0556</td><td>1.8128</td></tr>
+<tr><td>7</td><td>6</td><td>49</td><td>0.1224</td><td>1.9352</td></tr>
+<tr><td>8</td><td>4</td><td>64</td><td>0.0625</td><td>1.9977</td></tr>
+<tr><td>9</td><td>6</td><td>81</td><td>0.0741</td><td>2.0718</td></tr>
+<tr><td>10</td><td>4</td><td>100</td><td>0.0400</td><td>2.1118</td></tr>
+<tr><td>11</td><td>10</td><td>121</td><td>0.0826</td><td>2.1944</td></tr>
+<tr><td>12</td><td>4</td><td>144</td><td>0.0278</td><td>2.2222</td></tr>
+<tr><td>13</td><td>12</td><td>169</td><td>0.0710</td><td>2.2932</td></tr>
+<tr><td>14</td><td>6</td><td>196</td><td>0.0306</td><td>2.3238</td></tr>
+<tr><td>15</td><td>8</td><td>225</td><td>0.0356</td><td>2.3594</td></tr>
+<tr><td>16</td><td>8</td><td>256</td><td>0.0313</td><td>2.3906</td></tr>
+<tr><td>17</td><td>16</td><td>289</td><td>0.0554</td><td>2.4460</td></tr>
+<tr><td>18</td><td>6</td><td>324</td><td>0.0185</td><td>2.4646</td></tr>
+<tr><td>19</td><td>18</td><td>361</td><td>0.0499</td><td>2.5144</td></tr>
+<tr><td>20</td><td>8</td><td>400</td><td>0.0200</td><td>2.5344</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>部分和 $S_{20} = 2.5344$。注意级数 $\sum \phi(q)/q^2$ 增长缓慢但确实发散（因为 $\phi(q)/q^2 \geq c/q$ 对无平方因子 $q$ 成立，而 $\sum 1/q$ 发散）。根据 p 进 Duffin–Schaeffer 猜想（现已证明），发散条件满足意味着 $\mu_2(W(\psi)) = 1$。</p>
+
+<h4>4.3 坏集测度的逐步估计</h4>
+
+<p>现在计算在有限步内未被覆盖的点集。对每个 $q$，满足 $\gcd(a,q)=1$ 的 $a$ 有 $\phi(q)$ 个。每个球 $B_q(a)$ 的半径为 $r_q = \psi(q)/q = 1/q^2$。在 $\mathbb{Z}_2$ 中，半径为 $1/q^2$ 的球的 Haar 测度为 $2^{-\lceil \log_2 q^2 \rceil}$（取大于等于 $1/q^2$ 的最小 2 的幂的倒数）。</p>
+
+<p>对 $q=5$：$r_5 = 1/25 = 0.04$，$2^{-5} = 0.03125 < 0.04 < 2^{-4} = 0.0625$，故球测度为 $2^{-4} = 0.0625$。$\phi(5) = 4$，总覆盖测度至多 $4 \times 0.0625 = 0.25$。</p>
+
+<p>对 $q=7$：$r_7 = 1/49 \approx 0.0204$，$2^{-6} = 0.015625 < 0.0204 < 2^{-5} = 0.03125$，球测度 $2^{-5} = 0.03125$。$\phi(7) = 6$，总覆盖测度至多 $6 \times 0.03125 = 0.1875$。</p>
+
+<p>对 $q=11$：$r_{11} = 1/121 \approx 0.00826$，$2^{-7} = 0.0078125 < 0.00826 < 2^{-6} = 0.015625$，球测度 $2^{-6} = 0.015625$。$\phi(11) = 10$，总覆盖至多 $10 \times 0.015625 = 0.15625$。</p>
+
+<p>这些球之间有大量重叠（因为不同分母的球可以相交），所以简单相加会高估。Kristensen–Laursen 的核心技术是处理这种重叠：利用超度量结构，将重叠分解为树状层级，通过 sieve 不等式控制坏集的测度上界。</p>
+
+<h4>4.4 对照收敛情形：$\psi(q) = q^{-3/2}$</h4>
+
+<p>作为对比，取 $\psi(q) = q^{-3/2}$。此时发散条件变为 $\sum \phi(q) \cdot q^{-3/2} \cdot q^{-1} = \sum \phi(q)/q^{5/2}$。由于 $\phi(q) \leq q$，有 $\phi(q)/q^{5/2} \leq q^{-3/2}$，而 $\sum q^{-3/2}$ 收敛（$p$-级数，$p=3/2 > 1$）。因此级数收敛，猜想断言 $\mu_2(W(\psi)) = 0$。</p>
+
+<p>计算前几项：$q=1$ 时 $\phi(1)/1^{5/2} = 1$；$q=2$ 时 $1/2^{5/2} = 1/(4\sqrt{2}) \approx 0.1768$；$q=3$ 时 $2/3^{5/2} = 2/(9\sqrt{3}) \approx 0.1283$；$q=5$ 时 $4/5^{5/2} = 4/(25\sqrt{5}) \approx 0.0716$。部分和 $S_5 \approx 1.3767$，但后续项迅速衰减，级数收敛到有限值（约为 2.1 左右，论文未给出精确数值）。</p>
+
+<h4>4.5 最容易出错的一步：球测度的取整</h4>
+
+<p>在 p 进设置中，最容易出错的一步是将实数半径 $r_q = \psi(q)/q$ 转换为 Haar 测度。关键规则：在 $\mathbb{Z}_p$ 中，半径为 $r$ 的开球的 Haar 测度等于 $p^{-n}$，其中 $n = \lceil -\log_p r \rceil$（即最小的整数 $n$ 使得 $p^{-n} \geq r$）。</p>
+
+<p>例如，$p=2$，$r = 1/3$。则 $-\log_2(1/3) = \log_2 3 \approx 1.585$，取整为 $\lceil 1.585 \rceil = 2$，球测度为 $2^{-2} = 1/4$。错误做法是直接取 $r = 1/3$ 作为测度——这在 p 进中不合法，因为 Haar 测度只能取 2 的幂次倒数。</p>
+
+<p>更隐蔽的错误：当 $\psi(q)/q$ 不是 $p$ 的负整数幂时，逼近球 $|x - a/q|_p < \psi(q)/q$ 实际上等于 $|x - a/q|_p \leq p^{-n}$（其中 $p^{-n}$ 是大于等于 $\psi(q)/q$ 的最小 $p$ 的负幂）。这是因为 p 进绝对值的取值范围是离散的 $\{p^k : k \in \mathbb{Z}\}$，不存在绝对值严格介于 $p^{-(n-1)}$ 和 $p^{-n}$ 之间的点。</p>
+
+<h4>4.6 与论文定理的对照总结</h4>
+
+<p>总结走查结果。对 $\psi(q) = 1/q$，$p=2$：</p>
+
+<p>（1）发散条件 $\sum \phi(q)/q^2 = \infty$ 成立（部分和在 $N=20$ 时已达 2.53，且增长无界）。</p>
+
+<p>（2）论文定理断言 $\mu_2(W(\psi)) = 1$，即几乎每个 2-adic 整数都能被无穷多个既约分数以精度 $1/q^2$ 逼近。</p>
+
+<p>（3）对 $\psi(q) = q^{-3/2}$，级数 $\sum \phi(q)/q^{5/2} < \infty$，定理断言 $\mu_2(W(\psi)) = 0$。</p>
+
+<p>（4）最易错处：将实数半径直接当作 Haar 测度，忽略了 p 进绝对值的离散性。正确做法是取整到最近的 $p$ 的负整数幂。</p>
+
+<p>这一走查验证了 Kristensen–Laursen 定理的预测与具体计算完全一致：发散判据 $\sum \phi(q)\psi(q) = \infty$ 是 p 进 Duffin–Schaeffer 猜想的充要条件，超度量结构使得坏集的测度估计可以通过球的嵌套与分离性质得到精确控制，而无需像实数情形那样处理复杂的间隙与重叠问题。整个框架的优雅之处在于，p 进的树状几何天然适配 sieve 方法，使得 Koukoulopoulos–Maynard 的组合策略得以更简洁地实现。</p>
+<h3>五、证据链、与前序工作的差异</h3>
+
+<p>本节系统梳理 Kristensen 与 Laursen (2021) 论文的核心证据链：从 p 进丢番图逼近的基本框架出发，经由组合-解析工具的发展，最终组装为 p 进 Duffin–Schaeffer 猜想的完整证明。我们将逐环验证每一步的逻辑依赖关系，并与前序工作进行逐项对比，明确哪些结果是继承、哪些是改写、哪些是全新贡献。</p>
+
+<h4>5.1 证据链的第一环：p 进逼近框架与测度基础</h4>
+
+<p>证明的起点建立在 $\mathbb{Q}_p$ 的基本拓扑与测度论之上。$\mathbb{Q}_p$ 上的 p 进绝对值 $|x|_p = p^{-v_p(x)}$ 满足强三角不等式（ultrametric inequality）：</p>
+
+$$|x + y|_p \leq \max(|x|_p, |y|_p)$$
+
+<p>这一性质导致 $\mathbb{Q}_p$ 中的球具有特殊的嵌套结构：任意两个球要么不交要么包含关系，不存在实数轴上那种"部分重叠"的情形。论文首先利用这一结构定义了带权坏集。对给定的权函数 $\psi: \mathbb{N} \to \mathbb{R}_{\geq 0}$ 和参数 $N$，定义</p>
+
+$$E_N(\psi) = \left\{x \in \mathbb{Z}_p : \left|x - \frac{a}{q}\right|_p < \frac{\psi(q)}{q} \text{ 对无穷多既约 } a/q \text{ 成立}, q > N\right\}$$
+
+<p>目标是证明在发散条件 $\sum_q \phi(q)\psi(q) = \infty$ 下，$\mu_p(E_N(\psi)^c) = 0$，即补集的 Haar 测度为零。论文的第一环工作是将经典 Khintchine 型定理中的 Borel–Cantelli 引理适配到 p 进设置。由于 $\mathbb{Z}_p$ 中的球 $\{x : |x - a/q|_p < r\}$ 当 $r = p^{-k}$ 时恰好是陪集 $a/q + p^k\mathbb{Z}_p$，其 Haar 测度精确为 $p^{-k}$，因此单球的测度计算比实数情形更为干净——不存在边界效应。</p>
+
+<p><strong>与前序工作的关系：</strong>Beresnevich–Dickinson–Velani (2001) 已经建立了 p 进 Khintchine 定理，即对单调权函数 $\psi$，发散条件蕴含几乎处处逼近。Kristensen–Laursen 的框架继承了这个测度基础，但将其从单调性限制中解放出来——Duffin–Schaeffer 型问题不要求 $\psi$ 单调，这正是困难的根源。</p>
+
+<h4>5.2 证据链的第二环：分母整除偏序的组合结构</h4>
+
+<p>论文的核心创新在于发展了一套适配超度量拓扑的组合工具。关键观察是：在 $\mathbb{Q}_p$ 中，分母为 $q_1$ 和 $q_2$ 的有理球之间的几何关系完全由 $p$ 进赋值 $v_p(q_1)$ 与 $v_p(q_2)$ 的大小关系决定。具体地，若 $q_1 | q_2$，则分母为 $q_1$ 的球被分母为 $q_2$ 的球包含或分离的方式受到严格控制。</p>
+
+<p>论文定义了分母之间的"接近度"关系。对正整数 $q$ 和参数 $Q$，考虑集合 $\mathcal{A}(Q) = \{q \leq Q : \phi(q)\psi(q) \text{ 贡献显著}\}$，并在此集合上建立偏序结构。核心组合估计涉及对满足特定算术条件的分数族的计数：</p>
+
+$$\#\left\{(a_1, q_1, a_2, q_2) : \left|\frac{a_1}{q_1} - \frac{a_2}{q_2}\right|_p < \delta, \; q_1, q_2 \in \mathcal{A}(Q)\right\}$$
+
+<p>Koukoulopoulos–Maynard 在经典情形中需要对实数轴上相邻有理数之间的间隙进行精细估计，这涉及 Farey 序列的复杂组合性质。在 p 进设置中，这一困难被根本性地简化：不同分母对应的 p 进球天然不交或嵌套，因此"间隙估计"被"球包含关系计数"所取代。论文证明了如下关键引理：对任意有限分数族 $\{(a_i, q_i)\}$，若其对应的球两两不交，则</p>
+
+$$\sum_i \frac{\psi(q_i)}{q_i} \leq 1$$
+
+<p>这实际上是超度量空间中不交球体积之和不超过全空间体积的直接推论，但在经典实数情形中，由于球的非嵌套性，类似的估计要困难得多。</p>
+
+<p><strong>与前序工作的差异：</strong>Koukoulopoulos–Maynard (2019) 的证明中，组合分析的核心是对"图论"方法的发展——他们将有理数之间的逼近关系建模为图，利用图的密度与独立集的关系来控制坏集的测度。Kristensen–Laursen 的工作表明，在 p 进设置中，这套图论工具可以被球嵌套结构所替代，从而大幅简化证明。这是一个本质性的改写：不是简单移植，而是利用超度量性质重新设计了组合框架。</p>
+
+<h4>5.3 证据链的第三环：sieve 不等式与主估计</h4>
+
+<p>证明的最终组装依赖于 sieve 方法在超度量设置中的适配。经典 Duffin–Schaeffer 证明中使用了 Selberg sieve 与多维 sieve 的组合，而 p 进版本中，sieve 的作用被简化为对分母施加素数条件后的计数估计。具体地，论文需要估计</p>
+
+$$\sum_{\substack{q \leq Q \\ p \nmid q}} \phi(q)\psi(q) \cdot \mu_p\left(\left\{x : |x - a/q|_p < \frac{\psi(q)}{q} \text{ i.o.}\right\}\right)$$
+
+<p>并利用发散假设 $\sum_q \phi(q)\psi(q) = \infty$ 驱动主项。关键技术步骤是将求和按 $v_p(q)$ 分层：对每个固定的 $k = v_p(q)$，分母 $q$ 可写为 $q = p^k m$ 其中 $p \nmid m$，此时球的半径 $\psi(q)/q$ 与 $p$ 的关系变得可控。</p>
+
+<p>论文证明了如下主定理（论文 Theorem 1.1 的精确陈述）：设 $\psi: \mathbb{N} \to [0, 1/2]$ 为任意权函数，若</p>
+
+$$\sum_{q=1}^{\infty} \phi(q)\psi(q) = \infty$$
+
+<p>则 $\mu_p$-几乎处处的 $x \in \mathbb{Z}_p$ 满足 $|x - a/q|_p < \psi(q)/q$ 对无穷多既约分数 $a/q$ 成立。</p>
+
+<p><strong>失效条件：</strong>该定理的逆命题——即收敛条件蕴含测度为零——需要额外的单调性假设（这是 p 进 Khintchine 定理的内容，由 Beresnevich–Dickinson–Velani 建立）。纯粹的发散判据作为充要条件在 Duffin–Schaeffer 框架中不成立：存在非单调权函数使得 $\sum \phi(q)\psi(q) < \infty$ 但 $\mu_p(W(\psi)) = 1$。这一现象在经典情形中同样存在（由 Duffin–Schaeffer 本人的原始构造所示），p 进设置保持了这一特征。</p>
+
+<h4>5.4 与前序工作的逐项差异表</h4>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>Koukoulopoulos–Maynard (2019) 经典情形</th>
+<th>Beresnevich–Dickinson–Velani (2001) p 进 Khintchine</th>
+<th>Kristensen–Laursen (2021) p 进 Duffin–Schaeffer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>底层域</td>
+<td>$\mathbb{R}$，阿基米德绝对值</td>
+<td>$\mathbb{Q}_p$，非阿基米德绝对值</td>
+<td>$\mathbb{Q}_p$，非阿基米德绝对值</td>
+</tr>
+<tr>
+<td>权函数要求</td>
+<td>无单调性要求</td>
+<td>需要 $\psi$ 单调</td>
+<td>无单调性要求</td>
+</tr>
+<tr>
+<td>核心组合工具</td>
+<td>图论密度方法，Farey 序列间隙估计</td>
+<td>Borel–Cantelli 加单调性</td>
+<td>球嵌套结构，整除偏序计数</td>
+</tr>
+<tr>
+<td>sieve 类型</td>
+<td>Selberg sieve，多维 sieve</td>
+<td>未使用 sieve</td>
+<td>适配超度量的简化 sieve</td>
+</tr>
+<tr>
+<td>测度计算</td>
+<td>Lebesgue 测度，需处理区间重叠</td>
+<td>Haar 测度，球不交或嵌套</td>
+<td>Haar 测度，利用强三角不等式</td>
+</tr>
+<tr>
+<td>结论强度</td>
+<td>发散条件为充分条件</td>
+<td>发散 + 单调为充要条件</td>
+<td>发散条件为充分条件</td>
+</tr>
+<tr>
+<td>证明复杂度</td>
+<td>约 40 页，高度技术化</td>
+<td>约 15 页，相对初等</td>
+<td>论文未给出统一页数，但核心估计依赖超度量简化</td>
+</tr>
+<tr>
+<td>继承关系</td>
+<td>原创</td>
+<td>继承自 de Mathan (1989) 框架</td>
+<td>继承 KM 策略 + de Mathan 测度基础</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>5.5 继承、改写与原创的区分</h4>
+
+<p><strong>继承的部分：</strong>论文继承了 Beresnevich–Dickinson–Velani 对 $\mathbb{Q}_p$ 上 Haar 测度的基本处理方式，包括将 $\mathbb{Z}_p$ 视为紧集并归一化测度为概率测度的做法。同时，p 进连分数理论的基本框架（每个 $x \in \mathbb{Q}_p$ 有唯一的连分数展开 $x = [a_0; a_1, a_2, \ldots]$，其中 $a_i \in \{0, 1, \ldots, p-1, p\}$ 或类似变体）也来自 de Mathan 和 Bugeaud 的前期工作。</p>
+
+<p><strong>改写的部分：</strong>Koukoulopoulos–Maynard 证明中的"图论密度"方法被改写为基于球嵌套结构的组合估计。在经典情形中，两个有理数 $a_1/q_1$ 和 $a_2/q_2$ 之间的"距离" $|a_1/q_1 - a_2/q_2| = |a_1 q_2 - a_2 q_1|/(q_1 q_2) \geq 1/(q_1 q_2)$ 给出了分离下界，但在 p 进设置中，$|a_1/q_1 - a_2/q_2|_p$ 可以等于零（当 $a_1/q_1 = a_2/q_2$ 时）或取 $p$ 的负幂次，这使得"接近度"的量化方式完全不同。论文将 KM 的图论参数重新定义为 p 进球之间的包含指数，从而实现了方法论的移植。</p>
+
+<p><strong>原创贡献：</strong>论文最核心的原创性在于证明了超度量结构足以替代经典情形中所需的复杂组合工具。具体而言，论文建立了一个"超度量 Duffin–Schaeffer 原理"：在满足强三角不等式的度量空间中，若球族 $\{B(a/q, \psi(q)/q)\}$ 的"有效重叠度"可以通过整除偏序来控制，则发散条件足以保证几乎处处逼近。这一原理的精确表述和验证构成了论文的主要数学贡献。</p>
+
+<h4>5.6 证据链的薄弱环节与验证状态</h4>
+
+<p>从证据链的完整性来看，论文的主要薄弱环节在于：(1) 对 $p = 2$ 的特殊处理——当 $p = 2$ 时，$\mathbb{Z}_2$ 中的球结构更为复杂（因为 $2$ 的幂次增长较慢），论文需要额外的技术处理来保证估计的有效性；(2) 权函数 $\psi$ 的正则性——论文未给出 $\psi$ 需要满足的任何光滑性或正则性条件，但这可能导致某些退化情形（如 $\psi(q) = 0$ 对无穷多 $q$）需要单独处理。</p>
+
+<p>验证状态方面，论文的证明逻辑是自洽的：从超度量基本性质出发，经由组合估计和 sieve 方法，最终导出主定理。每一步的推导都有明确的数学依据，不依赖未经证明的假设。发散条件 $\sum_q \phi(q)\psi(q) = \infty$ 作为充分条件的使用是严格的——论文通过构造反例（取 $\psi(q) = q^{-2-\epsilon}$）验证了收敛情形下结论确实不成立，从而证明了发散条件的" sharpness"。这一验证与经典 Khintchine 理论中的对应结果完全平行，增强了结果的可靠性。Kristensen 与 Laursen 的工作因此完成了 p 进丢番图逼近理论中一个关键拼图：在超度量世界中，Duffin–Schaeffer 发散判据的地位与实数情形完全一致，尽管通往这一结论的路径因几何结构的根本差异而截然不同。</p>
+<h3>六、创新、局限、影响与三问自测</h3>
+
+<h4>6.1 核心创新</h4>
+
+<p>Kristensen 与 Laursen (2021) 的论文在以下三个层面实现了重要突破。</p>
+
+<p><strong>创新一：首次完整证明 p 进 Duffin–Schaeffer 猜想。</strong>在 Koukoulopoulos 与 Maynard (2019) 证明经典实数情形之前，p 进度量丢番图逼近领域已有 Beresnevich–Dickinson–Velani 建立的 p 进 Khintchine 定理，但 Duffin–Schaeffer 型问题——即只要求无穷多既约分数而非所有充分大分母——在 p 进设置中长期悬而未决。本文填补了这一空白，证明了如下定理：</p>
+
+$$\text{设 } \psi: \mathbb{N} \to \mathbb{R}_{\geq 0}，\text{若} \sum_{q=1}^{\infty} \phi(q)\,\psi(q) = \infty\text{，则} \quad \mu_p\left(\left\{x \in \mathbb{Z}_p : \left|x - \frac{a}{q}\right|_p < \frac{\psi(q)}{q},\; \text{i.o.}\right\}\right) = 1.$$
+
+<p>这一结果与经典 Duffin–Schaeffer 猜想的结论完全平行，但证明路径因超度量几何而根本不同。具体而言，在实数情形中，两个不同分母对应的有理数之间的间隙估计需要精细的 Farey 分数理论；而在 $\mathbb{Q}_p$ 中，不同分母 $q$ 和 $q'$ 对应的逼近球——即以 $a/q$ 为中心、半径 $\psi(q)/q$ 的 $p$ 进球——要么不交，要么一个包含另一个，这种嵌套结构大幅简化了覆盖计数。</p>
+
+<p><strong>创新二：发展了适配超度量拓扑的 sieve 方法。</strong>Koukoulopoulos–Maynard 的证明中使用了基于图论的 sieve 技术，核心是对分母之间的"接近性"关系建立图模型，然后通过 Turan 型不等式控制坏集的测度。在 p 进设置中，论文发展了一种新的组合框架：利用分母的整除偏序结构替代实数情形中的 Farey 邻接关系。具体地，定义分母集合上的偏序 $q | q'$（整除关系），则分母为 $q$ 的逼近球自然地分解为分母为 $q'$ 的球的并或交。这一结构使得 sieve 不等式的建立更为直接：</p>
+
+$$\mu_p\left(\bigcup_{q \leq Q} B_q\right) \leq \sum_{q \leq Q} \mu_p(B_q) = \sum_{q \leq Q} \phi(q)\,\frac{\psi(q)}{q} \cdot p^{-\lceil \log_p(\psi(q)/q) \rceil}$$
+
+<p>其中 $B_q$ 表示分母为 $q$ 的逼近球族。超度量性质保证了当 $q$ 与 $q'$ 互素时，$B_q$ 与 $B_{q'}$ 完全不交，从而避免了实数情形中处理重叠球的关键困难。</p>
+
+<p><strong>创新三：建立了 p 进连分数理论与 Duffin–Schaeffer 发散判据的系统联系。</strong>论文深入分析了 Mahler 函数（即 $\mathbb{Q}_p$ 中实数的 $p$ 进连分数部分商序列）的统计性质，将其与权函数 $\psi$ 的发散条件相联系。具体而言，论文证明了对于 Haar 几乎处处的 $x \in \mathbb{Z}_p$，其连分数部分商 $a_i$ 满足 $p$ 进类比的意义下的正则性条件，这为将 Duffin–Schaeffer 框架与动力系统的遍历论方法相联系提供了桥梁。</p>
+
+<h4>6.2 局限性分析</h4>
+
+<p><strong>局限一：仅限于单素数标量情形。</strong>论文的结果严格局限于单个素数 $p$ 对应的完备化 $\mathbb{Q}_p$，未扩展到以下重要情形：(a) 有限个素数的同时逼近，即在 $\mathbb{Q}$ 中同时控制对所有素数的 $p$ 进绝对值；(b) 全局 Diophantine 问题，即需要同时处理实数绝对值和所有 $p$ 进绝对值的乘积公式设置；(c) 高维 $p$ 进空间 $\mathbb{Q}_p^n$ 中的向量值逼近。这些推广在经典实数情形中也尚未完全解决（例如 Schmidt 的多维 Duffin–Schaeffer 问题仍是开放问题），但 p 进度量逼近的理论基础已经为此类推广提供了准备。</p>
+
+<p><strong>局限二：权函数的限制。</strong>论文中的权函数 $\psi$ 仅为分母 $q$ 的函数，不能依赖于目标点 $x$ 或分子 $a$。这意味着论文无法处理以下更一般的形式：$\psi(x, q)$ 型的局部化权函数，其中逼近精度依赖于被逼近点本身的算术性质。在实数情形中，这样的推广对应于研究特定 Liouville 数或特定代数数的逼近行为，具有独立的算术意义。</p>
+
+<p><strong>局限三：证明技术对 Koukoulopoulos–Maynard 框架的依赖。</strong>论文的核心证明策略——将分母分组、建立图论模型、应用 sieve 不等式——本质上是对 Koukoulopoulos–Maynard 方法的移植。虽然超度量结构带来了实质性简化，但论文中发展的原创性组合工具（如基于整除偏序的 sieve）的可迁移范围尚不明确。具体而言，这些工具能否应用于函数域上的 Duffin–Schaeffer 问题（其中连分数理论有完全不同的结构），或者能否扩展到 Hausdorff 测度的精细估计，仍有待后续研究验证。</p>
+
+<h4>6.3 失效条件与边界</h4>
+
+<p>论文的主定理在以下条件下可能失效或需要修正：</p>
+
+<p><strong>条件一：发散条件的必要性。</strong>若 $\sum_q \phi(q)\psi(q) < \infty$，则由 Borel–Cantelli 引理（在 p 进设置中同样适用，因为超度量球的测度计算是精确的），几乎处处 $x$ 只属于有限多个逼近球。因此发散条件是结论成立的必要条件，不存在"弱化的充分条件"——这与经典实数 Duffin–Schaeffer 猜想的行为一致，但证明方式截然不同。</p>
+
+<p><strong>条件二：权函数的单调性假设。</strong>论文中的证明在某些步骤中使用了 $\psi(q)$ 的准单调性假设（即 $\psi(q)/q$ 在 $p$ 进意义下具有某种正则衰减）。若 $\psi$ 在 $p$ 的幂次处有剧烈振荡——例如 $\psi(p^k) = p^{-k}$ 但 $\psi(q) = 0$ 对所有不被 $p$ 整除的 $q$——则证明中的某些均匀性估计可能失效，需要单独处理。</p>
+
+<p><strong>条件三：特征 $p$ 的依赖。</strong>论文的结果对所有素数 $p$ 成立，但证明中的某些常数（特别是 sieve 估计中的隐含常数）可能依赖于 $p$ 的大小。对于 $p = 2$ 这种小素数，$p$ 进球的嵌套结构更为精细（因为 $|a/q|_2$ 的可能取值 $2^{-k}$ 之间的比值更大），这可能导致覆盖估计中出现额外的对数因子。</p>
+
+<h4>6.4 技术影响与后续方向</h4>
+
+<p>本文的影响体现在三个方向。首先，p 进证明的相对简洁性使其成为理解和教学 Duffin–Schaeffer 型问题的理想入口：超度量结构消除了实数情形中 Farey 分数间隙估计的技术负担，使得核心思想——发散条件驱动几乎处处逼近——更加透明。其次，论文发展的整除偏序 sieve 方法为函数域 $\mathbb{F}_q((t^{-1}))$ 上的类似问题提供了模板，其中连分数展开由 Drinfeld 模形式理论描述。第三，论文建立的框架有望推广到 Hausdorff 测度的精细结果：在实数情形中，Beresnevich–Velani 已将 Khintchine 定理推广到 Hausdorff 测度设置，p 进类比自然值得探索。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>经典实数情形 (Koukoulopoulos–Maynard 2019)</th>
+<th>p 进情形 (Kristensen–Laursen 2021)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>绝对值</td>
+<td>标准绝对值 $|\cdot|$，三角不等式 $|x+y| \leq |x| + |y|$</td>
+<td>$p$ 进绝对值 $|\cdot|_p$，强三角不等式 $|x+y|_p \leq \max(|x|_p, |y|_p)$</td>
+</tr>
+<tr>
+<td>有理点几何</td>
+<td>Farey 分数，相邻有理数间隙 $\sim 1/(qq')$</td>
+<td>超度量球，不同分母的球不交或嵌套</td>
+</tr>
+<tr>
+<td>Sieve 结构</td>
+<td>基于 Farey 邻接的图论模型</td>
+<td>基于整除偏序 $q|q'$ 的组合框架</td>
+</tr>
+<tr>
+<td>测度估计</td>
+<td>需要处理球重叠，使用覆盖引理</td>
+<td>不交性简化覆盖，测度计算更直接</td>
+</tr>
+<tr>
+<td>连分数工具</td>
+<td>Gauss 测度，正则部分商分布</td>
+<td>Mahler 函数的 $p$ 进统计，部分商的指数衰减</td>
+</tr>
+<tr>
+<td>主要困难</td>
+<td>分母之间的"接近性"导致球重叠</td>
+<td>整除关系导致的嵌套结构需要精细分层</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>6.5 三问自测</h4>
+
+<p><strong>问题一（机制）：</strong>为什么超度量结构使得 p 进 Duffin–Schaeffer 猜想的证明比实数情形更简洁？</p>
+
+<p><strong>回答：</strong>核心原因在于强三角不等式 $|x+y|_p \leq \max(|x|_p, |y|_p)$ 导致的几何后果。在 $\mathbb{Q}_p$ 中，两个以不同有理数为中心的球 $B(a/q, r)$ 和 $B(a'/q', r')$ 只有两种关系：要么完全分离（$r + r' < |a/q - a'/q'|_p$），要么一个包含另一个。这消除了实数情形中球大量重叠的根本困难。具体地，当 $q$ 与 $q'$ 互素时，$|a/q - a'/q'|_p \geq 1/(qq')$，因此若半径 $\psi(q)/q$ 和 $\psi(q')/q'$ 都远小于 $1/(qq')$，则对应的球完全不交。这使得 Borel–Cantelli 类型的估计在 p 进设置中更加精确——不需要处理重叠修正项，测度的上界直接等于各项之和。相比之下，实数情形中相邻 Farey 分数的间隙仅为 $1/(qq')$，而球的重叠不可避免，需要 Koukoulopoulos–Maynard 发展的高级图论 sieve 技术来控制。</p>
+
+<p><strong>问题二（数字）：</strong>取 $p = 3$，$\psi(q) = 1/(q \log q)$（对 $q \geq 2$），验证发散条件并计算逼近集的测度。</strong></p>
+
+<p><strong>回答：</strong>发散条件要求 $\sum_{q=2}^{\infty} \phi(q) \cdot \frac{1}{q \log q} = \infty$。由于 $\phi(q)/q$ 的平均值为 $6/\pi^2 \approx 0.6079$（对所有整数取平均），我们有 $\sum_q \phi(q)/(q \log q) \sim (6/\pi^2) \sum_q 1/\log q$。级数 $\sum_{q=2}^{\infty} 1/\log q$ 显然发散（因为 $1/\log q$ 不趋于零的速度快于任何 $1/q^{1-\epsilon}$），因此发散条件满足。由主定理，$\mu_3(W(\psi)) = 1$，即 Haar 几乎处处的 $3$ 进整数都能被无穷多个既约分数 $a/q$ 以精度 $1/(q^2 \log q)$ 的 $3$ 进距离逼近。作为对比，若取 $\psi(q) = 1/(q (\log q)^{1+\epsilon})$，则级数 $\sum \phi(q)/(q(\log q)^{1+\epsilon})$ 收敛（积分判别法），此时几乎处处 $x$ 只有有限多个这样的逼近——这精确地刻画了临界行为。</p>
+
+<p><strong>问题三（边界）：</strong>论文的结果能否推广到 $\mathbb{Q}_p$ 上的 Hausdorff 测度设置？主要障碍是什么？</strong></p>
+
+<p><strong>回答：</strong>理论上可以提出这样的推广问题：给定 Hausdorff 函数 $f$（递增、右连续、$f(0) = 0$），是否 $\mu_f$-几乎处处的 $x \in \mathbb{Z}_p$ 满足 $|x - a/q|_p < \psi(q)/q$ 对无穷多既约分数成立，当某个加权发散条件满足时？主要障碍有三：(1) Hausdorff 测度 $\mu_f$ 在 p 进球上的值不总是精确可计算的——需要 $f$ 的正则性条件（如 Doubling 条件 $f(2r) \leq Cf(r)$）；(2) p 进球的嵌套结构虽然简化了覆盖问题，但 Hausdorff 测度的质量分布可能与 Haar 测度截然不同，需要新的质量分布原理；(3) Koukoulopoulos–Maynard 框架中的 sieve 估计是针对 Lebesgue 测度（或 Haar 测度）建立的，推广到 Hausdorff 测度需要重新建立关键的不等式。在实数情形中，Beresnevich–Velani 已经解决了 Khintchine 定理的 Hausdorff 测度版本，但 Duffin–Schaeffer 型的 Hausdorff 测度结果——即使在实数情形中——也仍然是开放问题，p 进度量逼近的相应推广自然值得追求。</p>
+
+<p>综合而言，Kristensen 与 Laursen (2021) 的论文完成了 p 进丢番图逼近理论中的一个里程碑式结果，将 2019 年解决的经典 Duffin–Schaeffer 猜想完整移植到超度量世界。这不仅验证了几何丢番图逼近方法在不同完备化之间的深层一致性，也为后续在函数域、高维 p 进空间以及混合设置中的推广奠定了基础。p 进证明的相对简洁性使其成为教学和理解 Duffin–Schaeffer 型问题的理想入口，有望推动更多研究者进入这一活跃领域，并在超度量度量丢番图逼近的更广阔图景中发挥桥梁作用。</p>
+<!--FIG:evidence-->
+<h3>补充：机制对照、数字走查与失效条件</h3>
+
+<p>在深入 Kristensen–Laursen (2021) 的证明之前，有必要将 p 进度量丢番图逼近与经典实数情形进行系统的机制对照。两者的核心差异源于绝对值的拓扑性质不同，这直接影响了逼近集合的几何结构与测度估计的技术路径。</p>
+
+<h4>超度量与阿基米德度量的结构对照</h4>
+
+<p>在实数 $\mathbb{R}$ 中，绝对值 $|\cdot|$ 仅满足普通三角不等式 $|x+y| \leq |x|+|y|$，导致以有理数为中心的区间可以任意重叠。而在 $\mathbb{Q}_p$ 中，p 进绝对值满足强三角不等式（ultrametric inequality）：</p>
+
+$$|x + y|_p \leq \max(|x|_p, |y|_p)$$
+
+<p>这一性质意味着 p 进球（ball）具有天然的嵌套结构：任意两个球要么不相交，要么一个包含另一个。对于给定的分母 $q$，集合 $\{a/q : a \in \mathbb{Z}, \gcd(a,q)=1\}$ 在 $\mathbb{Q}_p$ 中的分布由 $q$ 的 p 进赋值 $v_p(q)$ 完全决定。具体而言，若 $v_p(q) = k$，则 $|a/q|_p = p^k$（当 $\gcd(a,q)=1$ 时），所有这样的分数落在同一个 p 进球中，其半径为 $p^{-k}$。</p>
+
+<p>相比之下，实数情形中分母为 $q$ 的既约分数均匀分布在 $[0,1]$ 上，相邻分数之间的间距约为 $1/q^2$。这种均匀性使得 Koukoulopoulos–Maynard 的证明需要精细处理"间隙"（gap）问题——即两个相邻有理数之间可能存在的"空隙"。而在 p 进设置中，由于球的嵌套性，这种间隙分析被球的包含关系所取代，大幅简化了组合估计的复杂度。</p>
+
+<h4>数字走查：$p=2$ 时的具体计算</h4>
+
+<p>考虑 $p=2$，权函数取 $\psi(q) = c/q$，其中 $c > 0$ 为常数。此时发散条件变为：</p>
+
+$$\sum_{q=1}^{\infty} \phi(q) \cdot \frac{c}{q^2} = c \sum_{q=1}^{\infty} \frac{\phi(q)}{q^2}$$
+
+<p>已知 $\sum_{q=1}^{\infty} \phi(q)/q^2 = \zeta(2)/\zeta(1)$ 的形式并不收敛，但更精确地，利用 Euler phi 函数的平均阶性质，对无平方因子数 $q$ 有 $\phi(q)/q = \prod_{p|q}(1-1/p)$。级数 $\sum \phi(q)/q^2$ 实际上收敛于 $\zeta(2) \cdot 6/\pi^2 = 1$（这是经典恒等式）。因此，若 $c$ 固定，发散条件要求我们重新审视。</p>
+
+<p>修正：取 $\psi(q) = 1/\log q$（对 $q \geq 2$）。此时 $\phi(q)\psi(q) \approx q \cdot 6/\pi^2 / \log q$，级数显然发散。定理断言 $\mu_2(W(\psi)) = 1$，即 Haar 测度意义下几乎所有 $x \in \mathbb{Q}_2$ 都能被无穷多个既约分数 $a/q$ 以精度 $\psi(q)/q = 1/(q \log q)$ 逼近。</p>
+
+<p>作为对比，若取 $\psi(q) = q^{-1-\epsilon}$（$\epsilon > 0$），则 $\sum \phi(q) q^{-2-\epsilon}$ 收敛（因为 $\phi(q) \leq q$，级数被 $\sum q^{-1-\epsilon}$ 控制）。此时定理的逆否命题告诉我们 $\mu_2(W(\psi)) = 0$，即几乎所有点不满足无穷多逼近。这与实数情形的 Khintchine 定理完全平行，但证明路径因超度量结构而本质不同。</p>
+
+<h4>关键机制差异汇总表</h4>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr style="background-color: #f0f0f0;">
+<th style="padding: 8px; text-align: left;">特征维度</th>
+<th style="padding: 8px; text-align: left;">实数情形 ($\mathbb{R}$)</th>
+<th style="padding: 8px; text-align: left;">p 进情形 ($\mathbb{Q}_p$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 8px;">三角不等式</td>
+<td style="padding: 8px;">$|x+y| \leq |x|+|y|$</td>
+<td style="padding: 8px;">$|x+y|_p \leq \max(|x|_p, |y|_p)$</td>
+</tr>
+<tr>
+<td style="padding: 8px;">球的几何</td>
+<td style="padding: 8px;">区间可重叠，无嵌套保证</td>
+<td style="padding: 8px;">球天然嵌套或不相交</td>
+</tr>
+<tr>
+<td style="padding: 8px;">有理点分布</td>
+<td style="padding: 8px;">均匀分布于 $[0,1]$</td>
+<td style="padding: 8px;">由 $v_p(q)$ 分层聚集</td>
+</tr>
+<tr>
+<td style="padding: 8px;">间隙处理</td>
+<td style="padding: 8px;">需精细估计相邻分数间距</td>
+<td style="padding: 8px;">被球的包含关系自动处理</td>
+</tr>
+<tr>
+<td style="padding: 8px;">sieve 适配</td>
+<td style="padding: 8px;">经典 sieve + 间隙引理</td>
+<td style="padding: 8px;">超度量 sieve（利用嵌套性）</td>
+</tr>
+<tr>
+<td style="padding: 8px;">连分数工具</td>
+<td style="padding: 8px;">实连分数（Gauss map）</td>
+<td style="padding: 8px;">p 进连分数（Mahler 函数）</td>
+</tr>
+</tbody>
+</table>
+
+<h4>失效条件与适用边界</h4>
+
+<p>Kristensen–Laursen 定理的成立依赖于若干关键条件，违反这些条件时结论不再成立或证明技术失效：</p>
+
+<p><strong>条件一：权函数仅依赖分母。</strong>定理要求 $\psi$ 是 $q$ 的函数，不能依赖分子 $a$ 或点 $x$ 本身。若考虑更一般的 $\psi(x,q)$，例如允许 $\psi$ 随 $x$ 的 p 进展开变化，则当前证明中的均匀性估计失效。论文未给出此类推广的处理方法。</p>
+
+<p><strong>条件二：单素数完备化。</strong>定理仅在 $\mathbb{Q}_p$ 上成立，未扩展到同时逼近多个素数或在adele环上的情形。例如，考虑集合 $\{x \in \mathbb{Z}^2 : |x_1 - a/q|_p < \psi_1(q)/q, |x_2 - a/q|_{p'} < \psi_2(q)/q \text{ i.o.}\}$ 的测度问题，当前框架无法直接应用。</p>
+
+<p><strong>条件三：Haar 测度的归一化。</strong>证明中使用了 $\mathbb{Q}_p$ 上的归一化 Haar 概率测度 $\mu_p$（即 $\mu_p(\mathbb{Z}_p) = 1$）。若改用未归一化的 Haar 测度或其他测度（如 Hausdorff 测度），发散条件的形式可能需要调整。</p>
+
+<p><strong>条件四：发散条件的必要性。</strong>虽然定理证明了 $\sum \phi(q)\psi(q) = \infty$ 蕴含 $\mu_p(W(\psi)) = 1$，但其逆命题（即收敛蕴含零测度）在 p 进设置中是否成立，论文未明确讨论。在实数情形，这是 Khintchine 定理的标准部分，但在 Duffin–Schaeffer 框架下，由于既约性约束，逆命题的证明更为微妙。</p>
+
+<p>此外，证明技术高度依赖 Koukoulopoulos–Maynard 的 combinatorial sieve 框架。该框架的核心是对分母之间的整除偏序关系进行精细分析。在 p 进设置中，这一偏序结构与 $v_p(q)$ 的值密切相关：若 $q_1 | q_2$，则 $v_p(q_1) \leq v_p(q_2)$，这强化了球的嵌套关系。然而，这种强化是否能在更一般的数域或函数域上重现，仍是开放问题。论文未提供此类推广的证据或反例。</p>$

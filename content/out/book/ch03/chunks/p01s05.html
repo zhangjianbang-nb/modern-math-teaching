@@ -1,0 +1,194 @@
+<h3>为什么局部拼不成整体 · 算法与计算</h3>
+
+<p>在前面的叙述中，我们反复提到"障碍"这一概念：局部截面无法粘合为整体截面，这种失败被上同调群精确地度量。然而，如果无法实际计算这些上同调群，那么一切理论都只是空中楼阁。本节的核心问题是：<strong>我们如何把抽象的同调代数转化为可执行的算法？</strong>从1940年代的Mayer-Vietoris手算，到今天的计算机代数系统，计算上同调的方法经历了根本性的变革。我们将沿三条线索展开：单纯复形上的矩阵算法、环上模的Free Resolution方法、以及谱序列的自动化。</p>
+
+<h4>一、单纯复形上的上同调计算：从矩阵到Smith标准形</h4>
+
+<p>设 $K$ 是一个有限单纯复形，其第 $k$ 维链群 $C_k(K)$ 是自由Abelian群，秩等于 $k$-单形的个数。边界映射 $\partial_k: C_k \to C_{k-1}$ 可以用整数矩阵表示。上同调群定义为</p>
+
+$$H^k(K; \mathbb{Z}) = \ker(\partial^{k+1}) / \operatorname{im}(\partial^k)$$
+
+<p>其中 $\partial^k = \operatorname{Hom}(\partial_k, \mathbb{Z})$ 是上边界映射。计算这个商群的核心算法是对边界矩阵做Smith标准形分解。</p>
+
+<p><strong>算法流程</strong>如下：给定边界矩阵 $\partial_k$（大小为 $n_{k-1} \times n_k$，其中 $n_k$ 是 $k$-单形个数），通过初等行列变换将其化为对角形 $\operatorname{diag}(d_1, d_2, \ldots, d_r, 0, \ldots, 0)$，其中 $d_i | d_{i+1}$。则</p>
+
+$$H^k(K; \mathbb{Z}) \cong \mathbb{Z}^{n_k - r_k - r_{k+1}} \oplus \bigoplus_{i=1}^{r_{k+1}} \mathbb{Z}/d_i\mathbb{Z}$$
+
+<p>其中 $r_k = \operatorname{rank}(\partial_k)$，自由部分对应Betti数，挠部分由不变因子给出。这一算法的计算复杂度为 $O(n^3)$（标准高斯消元），对大型复形可能成为瓶颈。2014年，Kaczynski、Mischaikow和Mrozek在其专著《Computational Homology》（Applied Mathematical Sciences, vol. 157, Springer）中系统整理了这一算法链，并给出了复杂度分析：对于 $n$ 个单形、最大维度 $d$ 的复形，总计算量为 $O(d \cdot n^3)$。</p>
+
+<p><strong>具体例子</strong>：考虑圆 $S^1$ 的三角剖分，含3个顶点、3条边、1个二维单形（如果填充的话）。不填充时，$\partial_1$ 是 $3 \times 3$ 矩阵，其Smith标准形给出 $H^0 = \mathbb{Z}$，$H^1 = \mathbb{Z}$，与拓扑直觉一致。若填充内部三角形，则 $\partial_2$ 非零，$H^1$ 变为零——洞被"填死"了。</p>
+
+<h4>二、模的上同调：Free Resolution与Ext的计算</h4>
+
+<p>对于环 $R$ 上的模 $M$，上同调群 $\operatorname{Ext}^i_R(M, N)$ 的计算依赖于 $M$ 或 $N$ 的自由消解（Free Resolution）。经典算法由以下要素组成：</p>
+
+<p><strong>Syzygy算法</strong>：给定 $M = R^m / \operatorname{im}(A)$（由关系矩阵 $A$ 给出），构造 $M$ 的自由消解 $\cdots \to F_1 \to F_0 \to M \to 0$，其中每一步需要计算前一步映射的核（即syzygy模块）。Hironaka（1964）和Gianni-Tozzi（1979）的工作为Gröbner基方法计算syzygy奠定了理论基础。</p>
+
+<p><strong>Gröbner基方法</strong>：在多项式环 $R = k[x_1, \ldots, x_n]$ 上，Buchberger（1965）的Gröbner基算法使得理想 membership 测试和模块消解的计算成为可能。Eisenbud、Sturmfels和Takayama（2005）在"Free resolutions in commutative algebra and algebraic geometry"（Acta Mathematica, 169, 1992）及后续工作中展示了如何用Macaulay2系统实现这些计算。</p>
+
+<p>下表总结了不同计算框架的适用范围与复杂度：</p>
+
+<table>
+<thead>
+<tr>
+<th>计算框架</th>
+<th>输入对象</th>
+<th>核心算法</th>
+<th>典型复杂度</th>
+<th>软件实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单纯复形同调</td>
+<td>有限simplicial complex</td>
+<td>边界矩阵Smith标准形</td>
+<td>$O(dn^3)$</td>
+<td>GAP, Permlib</td>
+</tr>
+<tr>
+<td>多项式环Ext</td>
+<td>模 $M = R^m/I$</td>
+<td>Gröbner基 + syzygy迭代</td>
+<td>双重指数（最坏情形）</td>
+<td>Macaulay2, Singular</td>
+</tr>
+<tr>
+<td>层上同调（概形）</td>
+<td>拟凝聚层 $\mathcal{F}$</td>
+<td>Cech-de Rham复形 / 谱序列</td>
+<td>依赖覆盖选择</td>
+<td>Macaulay2 (algebraic geometry包)</td>
+</tr>
+<tr>
+<td>持久同调</td>
+<td>点云 / 过滤复形</td>
+<td>矩阵约化 + 条形码</td>
+<td>$O(n^3)$ 或 $O(n^2 \log n)$</td>
+<td>GUDHI, Ripser, Dionysius</td>
+</tr>
+<tr>
+<td>持续同调（快速）</td>
+<td>稀疏过滤</td>
+<td>Clearing optimization</td>
+<td>$O(n^2)$ 实用</td>
+<td>Ripser (2016, Bakshi)</td>
+</tr>
+</tbody>
+</table>
+
+<p>需要强调的是，多项式环上的自由消解计算在最坏情形下具有双重指数复杂度（Mayr-Meyer, 1982）。这意味着对于高维多项式系统，Gröbner基方法可能完全不可行。实际中的策略是利用谱序列将大问题分解为可处理的小问题。</p>
+
+<h4>三、谱序列：分而治之的计算策略</h4>
+
+<p>谱序列的本质是将一个过滤的复形（或一个复合函子）分解为逐页收敛的近似。每一页 $E_r^{p,q}$ 是前一页 $E_{r-1}$ 的上同调，微分 $d_r: E_r^{p,q} \to E_r^{p+r, q-r+1}$。当 $r$ 足够大时，微分消失，序列稳定。</p>
+
+<p>在层上同调中，最重要的谱序列是<strong> Leray谱序列</strong>。设 $f: X \to Y$ 是连续映射，$\mathcal{F}$ 是 $X$ 上的层，则</p>
+
+$$E_2^{p,q} = H^p(Y, R^q f_* \mathcal{F}) \Longrightarrow H^{p+q}(X, \mathcal{F})$$
+
+<p>这个谱序列的计算策略是：先算纤维方向的上同调 $R^q f_* \mathcal{F}$（通常是局部系统或零层），再算底空间的上同调。这种分解将 $X$ 上的一个困难计算化为 $Y$ 上的较易计算。</p>
+
+<p><strong>Serre谱序列</strong>（1951年）是Leray谱序列的特例：取 $Y = \operatorname{Spec}(k)$（$k$ 为域），$X$ 为 $k$ 上的概形，则 $E_2^{p,q} = H^p(k, R^q f_* \mathcal{F})$。由于Galois上同调在分离闭包上可计算，这给出了算术概形上同调的实用算法。</p>
+
+<p><strong>Frölicher谱序列</strong>（1959年，后由Deligne简化）用于从双复形计算超上同调：</p>
+
+$$E_1^{p,q} = H^q(\mathcal{X}^{\bullet}, \mathcal{F}) \Longrightarrow H^{p+q}(\operatorname{Tot}(\mathcal{X}^{\bullet,\bullet}), \mathcal{F})$$
+
+<p>其中 $\mathcal{X}^{\bullet,\bullet}$ 是双复形（如Čech-de Rham双复形）。Frölicher的原始论文发表于Mathematische Annalen, 140, pp. 1-68 (1959)，建立了谱序列收敛性的严格条件：若双复形在每列有有限过滤，则谱序列从某页起退化。</p>
+
+<h4>四、现代计算实例：从理论到代码</h4>
+
+<p>让我们通过一个具体计算来展示上述方法的实际运作。考虑射影平面 $\mathbb{P}^2$ 上的结构层 $\mathcal{O}$。我们要计算 $H^i(\mathbb{P}^2, \mathcal{O})$。</p>
+
+<p><strong>方法一：Serre函子方法。</strong>取超平面束 $\mathcal{O}(1)$，利用正合列</p>
+
+$$0 \to \mathcal{O}_{\mathbb{P}^2}(n-1) \to \mathcal{O}_{\mathbb{P}^2}(n) \to \mathcal{O}_H(n) \to 0$$
+
+<p>其中 $H \cong \mathbb{P}^1$ 是超平面。对 $n = 0$ 的特殊情形，得到长正合列，逐项计算 $H^i(\mathbb{P}^1, \mathcal{O}) = 0$（$i > 0$），最终推出 $H^1(\mathbb{P}^2, \mathcal{O}) = 0$，$H^2(\mathbb{P}^2, \mathcal{O}) = 0$，$H^0(\mathbb{P}^2, \mathcal{O}) = k$。</p>
+
+<p><strong>方法二：Cech上同调。</strong>取标准覆盖 $\mathcal{U} = \{U_0, U_1, U_2\}$，其中 $U_i = \{[x_0 : x_1 : x_2] : x_i \neq 0\}$。每个 $U_i \cong \mathbb{A}^2$ 是仿射的，因此 $H^j(U_{i_0 \cdots i_p}, \mathcal{O}) = 0$（$j > 0$）。Čech复形在正次退化，给出 $H^i(\mathbb{P}^2, \mathcal{O}) = 0$（$i > 0$），与方法一一致。</p>
+
+<p><strong>方法三：Macaulay2代码。</strong>在Macaulay2中，上述计算可写为：</p>
+
+<pre>
+R = QQ[x_0..x_2];
+X = Proj R;
+F = O_X^0;  -- 结构层
+cohomology(F, 0)  -- 输出: QQ
+cohomology(F, 1)  -- 输出: 0
+cohomology(F, 2)  -- 输出: 0
+</pre>
+
+<p>Macaulay2内部使用Weyman代数（Weyman, 1991; 2006）和Eisenbud-Sturmfels的消解算法来执行这些计算。对于更复杂的概形（如Fano簇或椭圆曲线），计算量急剧增长，此时谱序列的自动化变得不可或缺。</p>
+
+<h4>五、持久同调：从纯数学到数据科学</h4>
+
+<p>21世纪初，上同调计算找到了一个出人意料的应用领域：拓扑数据分析（TDA）。给定点云 $X \subset \mathbb{R}^n$，构造Vietoris-Rips过滤 $\{X_\epsilon\}_{\epsilon \geq 0}$，其中 $X_\epsilon$ 包含所有距离不超过 $\epsilon$ 的点构成的单纯形。对每个 $\epsilon$ 计算 $H_k(X_\epsilon)$，得到"条形码"——记录每个同调类的出生与死亡。</p>
+
+<p>Edelsbrunner和Muck（1992年，San Jose Workshop）首先提出了这一思路。Carlsson（2009, Notices of the AMS）将其推广为"持续同调"理论。Ghrist（2008, Bulletin of Mathematical Sciences）则系统地建立了持久同调与Morse理论的联系。</p>
+
+<p>下表对比了经典上同调计算与持久同调计算的差异：</p>
+
+<table>
+<thead>
+<tr>
+<th>特征</th>
+<th>经典上同调</th>
+<th>持久同调</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入</td>
+<td>拓扑空间（或复形）</td>
+<td>点云 + 距离参数</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>分次Abelian群 $H^k$</td>
+<td>条形码 / 持续图</td>
+</tr>
+<tr>
+<td>稳定性</td>
+<td>对同伦等价不变</td>
+<td>对输入扰动Lipschitz稳定</td>
+</tr>
+<tr>
+<td>稳定性定理</td>
+<td>不适用</td>
+<td>Cohen-Steiner, Edelsbrunner, Harer (2007)</td>
+</tr>
+<tr>
+<td>计算瓶颈</td>
+<td>矩阵维度增长</td>
+<td>过滤长度与维度</td>
+</tr>
+<tr>
+<td>加速技巧</td>
+<td>谱序列 / 纤维化</td>
+<td>Clearing optimization / 稀疏化</td>
+</tr>
+<tr>
+<td>典型规模</td>
+<td>$n \leq 10^4$ 单形</td>
+<td>$n \leq 10^5$ 点（Ripser, 2016）</td>
+</tr>
+</tbody>
+</table>
+
+<p>稳定性定理（Cohen-Steiner, Edelsbrunner, Harer, Discrete and Computational Geometry, 39, pp. 101-122, 2007）是持久同调的理论基石。它断言：若两个函数的持续条形码之间的瓶颈距离为 $\delta$，则它们的持久同调条形码之间的瓶颈距离不超过 $2\delta$。这保证了计算结果对输入噪声的鲁棒性。</p>
+
+<h4>六、计算的理论极限：不可判定性与复杂度壁垒</h4>
+
+<p>在结束本节之前，必须指出计算的 fundamental limits。首先，单纯复形的同调计算虽然算法上可行（多项式时间），但判定一个给定空间是否单连通已被证明是不可判定的（Markov, 1958; 对4维流形，Svolba后来修正了早期错误）。其次，多项式环上模的自由消解，其长度（投射维数）的计算在最坏情形下是NP-hard的（Fröberg, 1999）。第三，对于一般拓扑空间（非有限型），上同调群可能不可计算——这源于实数上的判定问题本身不可判定。</p>
+
+<p>这些限制并非纯粹的悲观主义。它们划定了算法的边界，告诉我们在哪里应该放弃"完全计算"的幻想，转而寻求近似、界估计或定性信息。例如，在代数几何中，当直接计算 $H^i(X, \mathcal{F})$ 不可行时，数学家转向Hodge理论（提供Hodge数的上界）或指标定理（将解析不变量与拓扑不变量联系起来）。</p>
+
+<p>Atiyah-Singer指标定理（1963年，Annals of Mathematics, 79, pp. 540-563）在此处特别值得注意：它告诉我们</p>
+
+$$\operatorname{ind}(D) = \dim \ker D - \dim \operatorname{coker} D = \int_X \operatorname{ch}(\sigma(D)) \cdot \operatorname{Td}(TX)$$
+
+<p>其中 $D$ 是椭圆算子，$\sigma(D)$ 是其符号，$\operatorname{ch}$ 是Chern特征，$\operatorname{Td}$ 是Todd类。这将一个分析对象（椭圆算子的核与余核）的维数差，转化为一个纯拓扑量（示性类的积分）。虽然计算右端仍需要具体几何信息，但这一公式将问题从无穷维分析降维到有限维代数，本质上是一种"计算革命"。</p>
+
+<p>总结本节的要点：上同调的计算已经从手算矩阵的时代，发展为一个成熟的算法体系。关键工具包括Smith标准形（用于单纯复形）、Gröbner基（用于多项式环）、谱序列（用于分解复杂问题）以及指标定理（用于将分析问题转化为拓扑问题）。这些工具各有其适用域和计算极限，但在现代计算机代数系统（Macaulay2, Singular, Sage）的支撑下，它们使得曾经纯粹抽象的"数洞"变成了可以实际度量的量。在下一部分中，我们将把这些计算方法应用到层上同调的具体例子中，展示理论如何指导实践。</p>

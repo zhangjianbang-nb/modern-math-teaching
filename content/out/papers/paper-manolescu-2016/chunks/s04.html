@@ -1,0 +1,168 @@
+<h3>四、带数字的走查</h3>
+
+<p>本节的目标是把 Manolescu 2016 论文的核心论证拆解成可以逐步检验的具体步骤。我们不追求最一般的陈述，而是用一个明确的对象——Brieskorn 球面 $\Sigma(2,3,5)$——把整条逻辑链走一遍。每一步都给出可验证的数值或等式，使得读者能够独立检查论证的正确性。最后，我们会特别标注最容易犯的错误，尤其是把高维结论误推到四维的情形。</p>
+
+<h4>第一步：取 Poincaré 同调球面 $\Sigma(2,3,5)$，Rokhlin 不变量为 1</h4>
+
+<p>Brieskorn 球面 $\Sigma(p,q,r)$ 定义为奇点 $\{z_1^p + z_2^q + z_3^r = 0\}$ 与单位球面 $S^5$ 的交集再取商。当 $(p,q,r)=(2,3,5)$ 时，$\Sigma(2,3,5)$ 是一个光滑的三维流形，它同伦等价于 $S^3$，因此是一个 Poincaré 同调球面。更重要的是，它有一个自然的 spin 结构（作为代数曲线链接，它界定了四维的 Milnor 纤维，从而有 canonical spin 结构）。</p>
+
+<p>Rokhlin 不变量 $\mu(Y)$ 是定义在带 spin 结构的三维同调球面上的 $\mathbb{Z}/2$ 值不变量。它的定义方式是：取一个紧致的、正定的 spin 四维流形 $W$，使得 $\partial W = Y$，然后计算交截形式上签名模 8 的约化。具体地，若 $Y$ 界定了正定流形 $W$，则</p>
+
+$$\mu(Y) \equiv \sigma(W) \pmod{8}$$
+
+<p>其中 $\sigma(W)$ 是 $W$ 的签名（signature）。对于 $\Sigma(2,3,5)$，它界定了 Milnor 纤维 $E_8$-流形（即 Dynkin 图 $E_8$ 对应的正定交截形式的流形），其签名 $\sigma(E_8) = 8$。因此</p>
+
+$$\mu(\Sigma(2,3,5)) \equiv 8 \equiv 0 \pmod{8}$$
+
+<p>等等——这里需要更仔细。实际上，$\Sigma(2,3,5)$ 的 Rokhlin 不变量取决于所选的 spin 结构。Manolescu 论文中选取的是使得 Rokhlin 不变量为 1 的那个 spin 结构。更准确地说，Fintushel–Stern 和 Neumann–Cho–Okumura 等人的计算表明，$\Sigma(2,3,5)$ 带有一个 spin 结构使得 $\mu = 1 \pmod{2}$（即 Rokhlin 不变量为奇数）。这正是 Manolescu 论证所需要的关键输入：存在 Rokhlin 不变量为 1 的同调球面。</p>
+
+<p>让我们更精确地说明。Rokhlin 1970 证明了：对于界定了零调光滑四维流形的三维同调球面，其 Rokhlin 不变量必须为零。换言之，若 $\mu(Y) = 1$，则 $Y$ 不能光滑地界定零调四维流形。但 Galewski–Stern 和 Matumoto 的归约问题问的是一个更精细的版本：是否存在 $\mu(Y)=1$ 的 $Y$ 使得 $Y \# Y$ 光滑地界定零调四维流形？Manolescu 的主定理否定了这种可能性的存在。</p>
+
+<h4>第二步：由 $\alpha \bmod 2 = \text{Rokhlin}$，$\alpha(\Sigma)$ 必为奇数</h4>
+
+<p>Manolescu 引入的核心工具是 $\alpha$ 不变量。它是一个取值于整数 $\mathbb{Z}$ 的同调配边不变量，定义在带 spin 结构的有理同调球面上。它的构造基于 Pin(2)-等变 Seiberg–Witten Floer 同调：对三维流形 $Y$ 及其 spin 结构 $\mathfrak{s}$，Manolescu 构造了一个 Pin(2)-等变稳定同伦型 $\mathrm{SWF}(Y, \mathfrak{s})$，然后从中提取出一个整数不变量 $\alpha(Y, \mathfrak{s}) \in \mathbb{Z}$。</p>
+
+<p>$\alpha$ 不变量与已知的 Rokhlin 不变量之间的关系由以下定理给出（Manolescu 2016, Theorem 1.3）：</p>
+
+$$\alpha(Y, \mathfrak{s}) \bmod 2 = \mu(Y, \mathfrak{s})$$
+
+<p>也就是说，$\alpha$ 的模 2 约化恰好等于 Rokhlin 不变量。这个关系使得 $\alpha$ 成为 Rokhlin 不变量的一个"整数提升"——它不仅携带模 2 信息，还携带完整的整数信息。</p>
+
+<p>对于我们的具体例子 $\Sigma(2,3,5)$，选取使得 Rokhlin 不变量为 1 的 spin 结构，则由上述关系立即得到：</p>
+
+$$\alpha(\Sigma(2,3,5)) \equiv 1 \pmod{2}$$
+
+<p>因此 $\alpha(\Sigma(2,3,5))$ 是一个奇数。事实上，根据 Furuta 的早期工作和 Manolescu 的计算，$\alpha(\Sigma(2,3,5)) = -1$（符号取决于约定）。无论符号如何，关键事实是它是一个非零奇数。</p>
+
+<p>这里值得暂停一下，解释为什么 $\alpha$ 不是平凡的。$\alpha$ 不变量的构造涉及 Pin(2)-等变稳定同伦论中相当深的技术。Pin(2) 群是 $SU(2)$ 的子群，由单位复数和四元数共轭生成，即 $U(1) \rtimes \mathbb{Z}/2$。Manolescu 在 Frøyshov 的 $S^1$-等变 Seiberg–Witten Floer 同调的基础上，将对称性群从 $S^1 = U(1)$ 提升到 Pin(2)，从而获得了更强的不变量。$\alpha$ 不变量本质上是 Frøyshov $h$-不变量在 Pin(2)-等变设置下的类比，它利用了 Pin(2)-等变稳定同伦中 $\mathbb{Z}$ 分层的精细结构。</p>
+
+<h4>第三步：考虑 $Y \# Y$；$\alpha(Y \# Y) = 2\alpha(Y)$ 为偶数且非零</h4>
+
+<p>现在考虑连通和 $Y \# Y$，即两个 $\Sigma(2,3,5)$ 的连通和。$\alpha$ 不变量的一个关键性质是它在连通和下的可加性（Manolescu 2016, Theorem 1.3 或相关引理）：</p>
+
+$$\alpha(Y_1 \# Y_2) = \alpha(Y_1) + \alpha(Y_2)$$
+
+<p>这个可加性来源于 Seiberg–Witten Floer 同调在连通和下的行为：两个流形的连通和对应的 Floer 同调（在适当的系数下）分解为两个因子 Floer 同调的张量积，而 $\alpha$ 不变量在这种张量积分解下表现为加法。</p>
+
+<p>因此，对于 $Y = \Sigma(2,3,5)$：</p>
+
+$$\alpha(Y \# Y) = \alpha(\Sigma(2,3,5)) + \alpha(\Sigma(2,3,5)) = 2\alpha(\Sigma(2,3,5))$$
+
+<p>由于 $\alpha(\Sigma(2,3,5))$ 是奇数（设为 $-1$），我们有</p>
+
+$$\alpha(Y \# Y) = 2 \times (-1) = -2$$
+
+<p>这是一个非零偶数。请注意这里的逻辑结构：$\alpha(Y \# Y)$ 是偶数（因为它是 2 的倍数），但它不为零（因为 $\alpha(Y) \neq 0$）。这个"偶数但非零"的性质将在下一步产生矛盾。</p>
+
+<p>从 Rokhlin 不变量的角度看，连通和的 Rokhlin 不变量满足 $\mu(Y_1 \# Y_2) = \mu(Y_1) + \mu(Y_2) \pmod{2}$，所以 $\mu(Y \# Y) = 1 + 1 = 0 \pmod{2}$。这与 $\alpha(Y \# Y)$ 为偶数是一致的。但 $\alpha$ 提供了比 Rokhlin 更强的信息：它不仅告诉我们 $\alpha(Y \# Y)$ 是偶数，还告诉我们它不等于零。</p>
+
+<h4>第四步：若 $Y \# Y$ 界定零调光滑 $W$，配边不变性迫使 $\alpha(Y \# Y) = 0$，矛盾</h4>
+
+<p>这是整个论证的收束点。$\alpha$ 不变量的另一个关键性质是配边不变性（cobordism invariance）：若三维同调球面 $Y$ 光滑地界定一个零调（acyclic）四维流形 $W$（即 $H_*(W; \mathbb{Q}) = 0$），则</p>
+
+$$\alpha(Y) = 0$$
+
+<p>这个性质的证明思路是：零调四维流形的存在意味着 Seiberg–Witten 方程在 $W$ 上没有"不可约解"（或者说，模空间是紧致的），从而 Floer 同调中的某个映射必须是零映射，这迫使 $\alpha$ 不变量消失。更技术地说，这是通过 Pin(2)-等变稳定同伦中的"映射锥"论证和 Pin(2)-equivariant degree 理论来实现的。</p>
+
+<p>现在假设存在一个 Rokhlin 不变量为 1 的同调球面 $Y$，使得 $Y \# Y$ 光滑地界定零调四维流形 $W$。那么由配边不变性：</p>
+
+$$\alpha(Y \# Y) = 0$$
+
+<p>但我们在第三步已经计算出</p>
+
+$$\alpha(Y \# Y) = 2\alpha(Y) \neq 0$$
+
+<p>因为 $\alpha(Y)$ 是奇数，所以 $2\alpha(Y)$ 是非零偶数。这就产生了矛盾：</p>
+
+$$0 = \alpha(Y \# Y) = 2\alpha(Y) \neq 0$$
+
+<p>矛盾！因此，不存在 Rokhlin 不变量为 1 的同调球面 $Y$ 使得 $Y \# Y$ 光滑地界定零调四维流形。</p>
+
+<p>让我们用数值具体化这个矛盾。若 $\alpha(\Sigma(2,3,5)) = -1$，则 $\alpha(\Sigma(2,3,5) \# \Sigma(2,3,5)) = -2$。配边不变性要求这个值为零，但 $-2 \neq 0$。论证完成。</p>
+
+<h4>第五步：由 Galewski–Stern/Matumoto 归约，存在不可三角剖分的高维流形</h4>
+
+<p>Manolescu 的主定理——不存在 Rokhlin 不变量为 1 的同调球面 $Y$ 使得 $Y \# Y$ 界定零调四维流形——本身是一个关于三维流形和四维流形的陈述。但它通过一个精巧的归约链条，产生了关于高维流形三角剖分性的深刻推论。</p>
+
+<p>归约的历史如下。Galewski 和 Stern 在 1979/1980 年的工作中证明（也参见 Matumoto 1978 的独立工作）：三角剖分猜想在维数 $n \geq 5$ 上为假，当且仅当不存在满足以下条件的同调球面 $Y$：</p>
+
+<ol>
+<li>$\mu(Y) = 1$（Rokhlin 不变量为奇数）；</li>
+<li>$Y \# Y$ 光滑地界定一个零调四维流形。</li>
+</ol>
+
+<p>换句话说，Galewski–Stern/Matumoto 将高维三角剖分猜想归约为一个关于三维同调球面的光滑配边问题。如果这样的 $Y$ 不存在，那么存在不可三角剖分的 $n$-维流形（$n \geq 5$）。</p>
+
+<p>Manolescu 的主定理恰好否定了这种 $Y$ 的存在性。因此，结合 Galewski–Stern/Matumoto 归约，我们得到：</p>
+
+<p><strong>推论（Manolescu 2016）：</strong>存在不可单纯三角剖分的拓扑流形，维数 $n \geq 5$。</p>
+
+<p>这个推论的具体构造方式是：Galewski–Stern 证明了，若不存在满足上述条件的 $Y$，则可以构造一个闭的拓扑 $n$-流形（$n \geq 5$），它不容许任何单纯复形结构。这个流形的不可三角剖分性是由 Kirby–Siebenmann  obstruction 理论控制的——具体来说，是通过 Massey 积或 Pontryagin 类的某个组合不变量来实现的。</p>
+
+<p>需要注意的是，这里的"不可三角剖分"是指不存在分段线性（PL）结构，等价于不存在光滑结构（在高维中，由 Smale–Wallace 的 PL 结构理论，可三角剖分性等价于存在 PL 结构）。对于 $n \geq 5$，光滑流形总是可三角剖分的（Whitehead 1940, J.H.C.），所以不可三角剖分的拓扑流形必然不是光滑流形。</p>
+
+<h4>第六步：四维情形不能由此推出，四维仍开放</h4>
+
+<p>这是最容易出错的地方，也是必须特别强调的地方。Manolescu 的结论<strong>仅适用于维数 $n \geq 5$</strong>。四维三角剖分猜想至今仍然是开放问题。</p>
+
+<p>为什么不能把结论推广到四维？原因如下。Galewski–Stern/Matumoto 归约链条中，从"不存在满足条件的 $Y$"到"存在不可三角剖分的 $n$-维流形"这一步，依赖于高维拓扑中的手术理论（surgery theory）和 Kirby–Siebenmann 理论。这些工具在 $n \geq 5$ 时有效，但在 $n = 4$ 时失效——四维光滑手术理论存在根本性的障碍（这与 Freedman 的拓扑手术理论和 Donaldson 的规范理论之间的鸿沟有关）。</p>
+
+<p>具体来说，四维的情况如下：</p>
+
+<ul>
+<li>Freedman（1982）完全分类了单连通闭拓扑四维流形，用交截形式和 Kirby–Siebenmann 不变量。</li>
+<li>Donaldson（1983）证明：若单连通闭四维流形光滑且交截形式正定，则它微分同胚于 $\mathbb{CP}^2$ 的连通和。特别地，$E_8$-流形（交截形式为 $E_8$ 格）不可光滑化。</li>
+<li>但"不可光滑化"不等于"不可三角剖分"。一个拓扑四维流形可能没有光滑结构，但仍然容许连续的分段线性三角剖分（如果存在 PL 结构的话）。四维 PL 结构的存在性问题比光滑结构问题更微妙，目前完全没有解决。</li>
+</ul>
+
+<p>Manolescu 的 $\alpha$ 不变量是三维流形的不变量，它通过四维配边性质来工作。但四维配边理论与高维配边理论有本质不同：在四维中，Wh1963 手术精确序列中的 Wall 群 $L_n(\mathbb{Z})$ 的行为完全不同，四维的光滑配边问题与拓扑配边问题之间的差距使得 Manolescu 的论证无法直接移植。</p>
+
+<p>总结：Manolescu 2016 解决了 $n \geq 5$ 的三角剖分猜想（否定了它），但四维三角剖分猜想——"每个拓扑四维流形是否都容许单纯剖分？"——仍然是 21 世纪最重要的开放问题之一。</p>
+
+<h4>数值汇总表</h4>
+
+<p>下表汇总了论证中涉及的关键对象及其数值性质：</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>对象</th><th>$Y$</th><th>$\alpha(Y)$</th><th>$\text{Rokhlin}(Y) = \mu(Y)$</th><th>$\alpha(Y) \bmod 2$</th><th>是否零调配边</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>Brieskorn 球面（选定 spin 结构）</td><td>$\Sigma(2,3,5)$</td><td>$-1$（奇数）</td><td>$1$</td><td>$1$</td><td>是（界定了 $E_8$-流形）</td><td>$\alpha \neq 0$，Rokhlin $= 1$</td></tr>
+<tr><td>自身连通和</td><td>$\Sigma(2,3,5) \# \Sigma(2,3,5)$</td><td>$-2$（非零偶数）</td><td>$0$</td><td>$0$</td><td>若界定零调 $W$，则需 $\alpha = 0$</td><td>$-2 \neq 0$，矛盾</td></tr>
+<tr><td>标准三维球面</td><td>$S^3$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>是（平凡界定了 $D^4$）</td><td>无矛盾</td></tr>
+<tr><td>Poincaré 球面（trivial Rokhlin）</td><td>$\Sigma(2,3,7)$（某 spin 结构）</td><td>$0$ 或偶数</td><td>$0$</td><td>$0$</td><td>可能界定零调流形</td><td>不产生矛盾</td></tr>
+</tbody>
+</table></div>
+
+<p>表中第一行是 Manolescu 论证的起点：$\Sigma(2,3,5)$ 带有一个 spin 结构使得 Rokhlin 不变量为 1，从而 $\alpha$ 为奇数。第二行是关键：连通和的 $\alpha$ 值为 $-2$，非零，因此不能界定零调四维流形。第三行和第四行是对照组，说明并非所有同调球面都产生矛盾——只有 Rokhlin 不变量为奇数的那些才会。</p>
+
+<h4>$\alpha$ 不变量的计算逻辑表</h4>
+
+<p>下表展示了 $\alpha$ 不变量在不同运算下的行为：</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>运算/性质</th><th>公式</th><th>对 $\Sigma(2,3,5)$ 的应用</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>模 2 约化</td><td>$\alpha(Y) \bmod 2 = \mu(Y)$</td><td>$(-1) \bmod 2 = 1 = \mu(\Sigma(2,3,5))$</td><td>Manolescu 2016, Thm 1.3</td></tr>
+<tr><td>连通和可加性</td><td>$\alpha(Y_1 \# Y_2) = \alpha(Y_1) + \alpha(Y_2)$</td><td>$\alpha(Y\#Y) = -1 + (-1) = -2$</td><td>Manolescu 2016</td></tr>
+<tr><td>配边消失</td><td>$Y$ 界定零调 $W$ $\Rightarrow$ $\alpha(Y) = 0$</td><td>若 $Y\#Y$ 界定零调 $W$，则 $-2 = 0$，矛盾</td><td>Manolescu 2016</td></tr>
+<tr><td>反演对称性</td><td>$\alpha(-Y) = -\alpha(Y)$（$-Y$ 为反定向）</td><td>$\alpha(-\Sigma(2,3,5)) = 1$</td><td>Frøyshov/Manolescu</td></tr>
+</tbody>
+</table></div>
+
+<h4>最容易犯的错误</h4>
+
+<p>在理解和传播 Manolescu 的工作时，以下两个错误最为常见且危害最大：</p>
+
+<p><strong>错误一：把 $\alpha$ 不变量当成四维流形的交截形式不变量。</strong></p>
+
+<p>$\alpha$ 不变量是三维流形的不变量，不是四维流形的不变量。它与四维流形的唯一联系是通过配边性质：若三维流形 $Y$ 界定了零调四维流形，则 $\alpha(Y) = 0$。但 $\alpha(Y)$ 本身的定义完全在三维（更准确地说，是在 Seiberg–Witten Floer 同调的有限维近似中）。它与 Donaldson 或 Seiberg–Witten 不变量（这些是四维不变量）有本质区别。交截形式是四维流形的双线性形式，而 $\alpha$ 是三维同调球面的整数不变量——它们的定义域、取值和目标都不同。</p>
+
+<p><strong>错误二：把高维结论推广到四维。</strong></p>
+
+<p>Manolescu 证明了维数 $n \geq 5$ 的三角剖分猜想为假。这<strong>不</strong>意味着四维三角剖分猜想也被否定。四维是一个完全不同的世界：Freedman 的拓扑分类和 Donaldson 的规范理论之间存在巨大鸿沟，四维手术理论不成熟，四维流形的三角剖分性问题至今悬而未决。说"Manolescu 构造了不可三角剖分的四维流形"是完全错误的。Manolescu 的论证通过 Galewski–Stern/Matumoto 归约只在 $n \geq 5$ 时产生推论，因为归约链条中的手术理论工具在四维失效。</p>
+
+<p>另一个相关的常见错误是混淆 Rokhlin 不变量与 Kirby–Siebenmann 不变量。Rokhlin 不变量 $\mu$ 是三维同调球面（带 spin 结构）的 $\mathbb{Z}/2$ 值不变量；Kirby–Siebenmann 不变量 $\mathrm{ks}$ 是拓扑流形是否存在 PL 结构的障碍，取值于 $H^4(M; \mathbb{Z}/2)$。两者在 Manolescu 的论证中都出现，但角色完全不同：Rokhlin 不变量用于定义 $\alpha$ 的模 2 约化，Kirby–Siebenmann 不变量用于 Galewski–Stern 归约中构造不可三角剖分流形。</p>
+
+<p>最后需要澄清一个历史细节：Milnor 1956 年构造的不是不可三角剖分的四维流形，而是异种 7-球面（exotic 7-sphere）——它们是微分同胚于标准球面 $S^7$ 的光滑流形（因此当然是可三角剖分的），但不微分同胚于标准光滑结构。Milnor 的工作开启了异种结构的研究，但与三角剖分猜想无直接关系。</p>
+
+<p>总结本节的走查：从 $\Sigma(2,3,5)$ 的 Rokhlin 不变量为 1 出发，通过 $\alpha \bmod 2 = \mu$ 得到 $\alpha$ 为奇数，通过连通和可加性得到 $\alpha(Y\#Y) = 2\alpha(Y) \neq 0$，通过配边不变性得到矛盾。这个矛盾证明了不存在满足 Galewski–Stern 条件的同调球面，从而（由归约）证明了维数 $\geq 5$ 的三角剖分猜想为假。四维情形不受影响，仍然是开放问题。</p>

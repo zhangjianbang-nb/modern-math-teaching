@@ -1,0 +1,95 @@
+<h3>现代数学年表（第三部分：边界、争议与现代发展）</h3>
+
+<p>本部分聚焦 1960 年代至今数学基础领域的边界争议、重大猜想进展以及当代数学发展的关键节点。与前两部分不同，这里记录的不只是"完成了什么"，更是"争论了什么""失败了什么""至今悬而未决的是什么"。理解这些边界与争议，才能把握现代数学的真实面貌——它并非一条从公理直通定理的光滑道路，而是充满歧路、僵局与范式转换的复杂历程。</p>
+
+<h4>一、基础论争的三个战场</h4>
+
+<p>二十世纪数学基础的研究围绕三大纲领展开：逻辑主义（Logicism）、直觉主义（Intuitionism）与形式主义的竞争。逻辑主义以罗素（B. Russell）与怀特海（A. N. Whitehead）的《数学原理》（<i>Principia Mathematica</i>，1910—1913）为代表，试图将全部数学归约为逻辑。该书第二卷 Proposition *110.643 给出了基数算术的核心推导，但全书完成朴素的算术已需数百页，暴露出逻辑主义在效率与可读性上的根本困难。更致命的是，哥德尔不完备定理（1931）表明：任何包含初等算术的一致形式系统 $S$，都存在命题 $G_S$ 使得 $S$ 既不能证明 $G_S$ 也不能证明 $\neg G_S$。用形式语言写为：</p>
+
+$$\text{若 } S \text{ 一致，则 } S \nvdash G_S \text{ 且 } S \nvdash \neg G_S.$$
+
+<p>这一结果直接终结了希尔伯特纲领中"用有限方法证明算术一致性"的原始方案。哥德尔在 1938 年进一步证明选择公理（AC）与连续统假设（CH）相对于 ZF 系统的一致性， Cohen 在 1963 年用forcing方法证明 CH 相对于 ZF 的独立性：</p>
+
+$$\text{ZF} \nvdash \text{CH}, \quad \text{ZF} \nvdash \neg \text{CH}.$$
+
+<p>这意味着连续统假设在 ZFC 框架内是一个"无真值"的命题——除非我们接受新的公理。Woodin 等人提出的大公理纲领（Large Axiom Program）试图通过引入大基数公理来"确定"集合论的真值，但至今未获共识。这一争论至今未决，构成了现代集合论的核心张力。</p>
+
+<p>直觉主义由布劳威尔（L. E. J. Brouwer）在 1907 年创立，其核心立场是：数学对象是心智构造，排中律在中推理中不普遍有效。形式化为：对任意命题 $P$，$P \lor \neg P$ 并非先验为真。Heyting 在 1930 年给出了直觉主义命题逻辑的形式系统（Heyting 代数），Bishop 在 1967 年的《构造性分析》（<i>Foundations of Constructive Analysis</i>）中展示了大量经典分析可在直觉主义框架内重建，但代价是必须放弃某些非构造性存在性证明。例如，经典证明中"存在不可列子集的幂集"这类论证在构造主义中无效。</p>
+
+<p>形式主义由希尔伯特（D. Hilbert）在 1922 年的演讲《论无穷》中系统阐述，主张数学理论是符号操作的形式系统，其"真实性"归结为一致性。哥德尔不完备定理虽击碎了希尔伯特的原始计划，但形式化方法本身已成为现代数学的标准语言。值得强调的是：不完备定理的失效条件是系统必须包含足够强的算术（至少 Robinson 算术 $Q$）且递归公理化。对于 weaker theories如 Presburger 算术（只有加法无乘法），哥德尔定理不适用，因为 Presburger 算术是可判定的。</p>
+
+<h4>二、重大猜想的攻守简史</h4>
+
+<p>以下表格整理了二十世纪至当代最重要的数学猜想及其状态，特别标注了证明中的关键步骤与失败教训：</p>
+
+<table>
+<thead>
+<tr><th>猜想</th><th>提出年份</th><th>提出者</th><th>状态</th><th>关键进展</th></tr>
+</thead>
+<tbody>
+<tr><td>费马大定理</td><td>1637</td><td>Fermat</td><td>已证（1995）</td><td>Wiles 1995 年证明所有 $n \geq 3$ 时 $x^n + y^n = z^n$ 无正整数解；证明依赖椭圆曲线的模性猜想与 Taniyama-Shimura 联络</td></tr>
+<tr><td>庞加莱猜想</td><td>1904</td><td>Poincaré</td><td>已证（2003）</td><td>Perelman 2003 年利用 Ricci 流与手术（surgery）证明三维 Poincaré 猜想；Richman 批注指出 Perelman 的工作可完全基于 Hamilton 的 Ricci 流框架</td></tr>
+<tr><td>黎曼假设</td><td>1859</td><td>Riemann</td><td>未证</td><td>Hardy-Littlewood 证明临界线上有无穷多零点；Conrey 2003 年证明前 40% 的非平凡零点恰在临界线上；函数方程为 $\zeta(s) = 2^s \pi^{s-1} \sin(\pi s/2) \Gamma(1-s)\zeta(1-s)$</td></tr>
+<tr><td>BSD 猜想</td><td>1965</td><td>Birch, Swinnerton-Dyer</td><td>部分进展</td><td>Gross-Zagier 公式联系 $L$-函数导数与 Heegner 点；Iwasawa 理论给出 $p$-adic 方向的深层结果</td></tr>
+<tr><td>Hodge 猜想</td><td>1950</td><td>Hodge</td><td>未证</td><td>Deligne 1974 年证明 Weill 猜想（Hodge 猜想的类比），但 Hodge 猜想本身在一般情形仍开放</td></tr>
+<tr><td>abc 猜想</td><td>1985</td><td>Oesterlé, Masser</td><td>声称已证（2012）</td><td>Mochizuki 2012 年发布基于 Inter-universal Teichmüller 理论的证明；Scholze-Stix 等学者对证明的可读性与正确性存疑，社区尚未达成共识</td></tr>
+</tbody>
+</table>
+
+<p>费马大定理的证明历程特别值得教学关注。Frey 在 1984 年指出：若存在费马方程的非平凡解 $(a, b, c)$，则可构造一条椭圆曲线 $y^2 = x(x - a^p)(x + b^p)$，该曲线不可能是模的（non-modular）。Serre 将 Frey 的猜想精确化为 epsilon 猜想。Wiles 在 1986 年首次宣布证明，但在 1993 年审稿时发现 Taylor-Wiles 方法中的 Euler 系统构造有缺口。Wiles 与 Taylor 合作修复了这一缺陷，于 1995 年在《Annals of Mathematics》发表最终版本。这一案例说明：即使最终正确的证明，也可能在同行评审中暴露关键错误。</p>
+
+<p>Poincaré 猜想的 Perelman 证明同样充满戏剧性。Perelman 在 2002—2003 年在 arXiv 上发布三篇预印本，提出了两种熵泛函（$\mathcal{F}$-熵与 $\mathcal{W}$-熵）来证明 Ricci 流的良行为。2006 年获得菲尔兹奖但拒绝接受，2014 年获得克雷数学研究所千禧年大奖。克莱研究所经过四年审查后确认证明正确，但 Perelman 声明不打算在同行评审期刊上正式发表。这一事件引发了关于数学验证机制的深层讨论：当证明过于复杂而无法被个人完全审查时，社区共识是否足够？</p>
+
+<h4>三、计算革命与形式化验证</h4>
+
+<p>计算机辅助证明是当代数学最具争议的发展之一。1976 年 Appel 与 Haken 用计算机辅助证明四色定理，引发了"计算机证明是否算数学证明"的持久争论。他们的证明依赖大量穷举检查，无法被人类逐行验证。四色定理的陈述为：任何平面图可以用四种颜色着色使得相邻顶点颜色不同。等价地，对于简单连通平面图 $G = (V, E)$，其色数 $\chi(G) \leq 4$。</p>
+
+<p>形式化验证运动在此背景下兴起。de Bruijn 在 1960 年代开发了 Automath 系统，是交互式定理证明器的先驱。此后 Mizar、Coq、Isabelle、Lean 等系统相继问世。2017 年 Flyspeck 项目完成了 Hales 对 Kepler 猜想的证明的形式化验证。Kepler 猜想断言：三维空间中等密度球体的堆积密度不超过 $\pi/(3\sqrt{2}) \approx 0.7404$。Hales 在 2005 年宣布证明，但直到 2014 年 Flyspeck 项目才用 Isabelle/HOL 完全验证了所有 45000 多个不等式与几何情形。</p>
+
+<p>Lean 数学(formal mathlib)项目是当前最活跃的形式化工程之一。其目标是构建一个完整的形式化数学库，使得高等数学定理可以在 Lean 证明助手中被机器验证。截至 2024 年，mathlib 已包含超过一百万行 Lean 代码，覆盖了群论、环论、拓扑、分析等核心领域。这一项目的哲学意义在于：它试图终结"证明是否可信"的争论，用机器可检验性取代人类主观判断。</p>
+
+<h4>四、范畴论与同伦类型论的崛起</h4>
+
+<p>范畴论由 Eilenberg 与 Mac Lane 在 1945 年的《General Theory of Natural Equivalences》中奠基。该文引入了自然变换的概念，其核心定义为：给定函子 $F, G: \mathcal{C} \to \mathcal{D}$，自然变换 $\eta: F \Rightarrow G$ 是对每个对象 $X \in \mathcal{C}$ 的态射 $\eta_X: F(X) \to G(X)$，使得对任意态射 $f: X \to Y$ 下图交换：</p>
+
+$$G(f) \circ \eta_X = \eta_Y \circ F(f).$$
+
+<p>Mac Lane 在 1971 年的《Categories for the Working Mathematician》中将范畴论系统化为现代数学的通用语言。Lawvere 在 1960 年代提出 elementary topos 公理化，将集合论、逻辑与几何统一在 topos 理论框架下。Topos 中的内部逻辑是直觉主义的，这为不同基础纲领提供了统一的比较平台。</p>
+
+<p>同伦类型论（Homotopy Type Theory, HoTT）由 Voevodsky 在 2000 年代末提出，将 Martin-Löf 类型论与同伦论深度融合。其核心思想是：类型解释为空间，等式 $a =_A b$ 解释为路径空间。Voevodsky 在 2014 年因未命中定理（Univalent Foundations）获得菲尔兹奖。未命中公理（Univalence Axiom）的陈述为：对任意类型 $A$ 和 $B$，从 $A$ 到 $B$ 的等价到 $A = \mathcal{U}$ 的路径存在等价：</p>
+
+$$(A \simeq B) \simeq (A =_{\mathcal{U}} B).$$
+
+<p>HoTT 的哲学意义在于：它为数学基础提供了一种同时兼容构造主义与同伦直觉的新框架，且天然适合计算机形式化。Voevodsky 在 Cornell 大学的"Voevodsky 计划"试图用 HoTT 重建全部数学，但进展缓慢，目前主要完成了同伦论的部分基础。</p>
+
+<h4>五、当代数学的结构性危机与出路</h4>
+
+<p>二十一世纪数学面临若干结构性挑战。首先是"证明膨胀"问题：随着证明复杂度增加，人类独立验证能力下降。Szpiro 不等式相关的 abc 猜想证明、Mochizuki 的 Inter-universal Teichmüller 理论（IUT）都面临可读性危机。IUT 引入了全新的数论框架，包括 log-shells、theta-functions、Hodge theaters 等概念，其证明长达 500 多页，且使用了高度原创的技术。2018 年在京都举办的会议上，Mochizuki 拒绝回答关键质疑，Scholze 与 Stix 随后在 arXiv 上发布了详细分析，指出证明中存在无法修复的缺口。数学社区至今未接受 abc 猜想的证明。</p>
+
+<p>其次是数学知识碎片化问题。现代数学论文数量爆炸式增长，每年 arXiv 数学预印本超过 15000 篇。数学家能精通的子领域越来越窄。Gowers 在 2000 年的文章《The Two Cultures of Mathematics》中区分了"理论数学家"与"无结构数学家"，预言两种文化的融合是出路。这一观察在当代仍然有效：几何表示论、算术几何、数学物理等交叉领域的繁荣，正是对碎片化的回应。</p>
+
+<p>第三个挑战是人工智能对数学研究的介入。2023 年 DeepMind 的 AlphaTensor 发现了矩阵乘法的更快算法；2024 年 Large Language Models 在数学推理基准测试中表现显著提升。虽然 AI 尚未能独立完成原创数学研究，但它已在以下方面展现价值：(1) 辅助寻找反例与构造性证明；(2) 自动化文献检索与概念关联；(3) 形式化验证中的证明搜索。数学家需要思考的问题不再是"AI 能否替代数学家"，而是"人机协作的数学研究范式将如何演进"。</p>
+
+<h4>六、关键年表（1960—2024）</h4>
+
+<table>
+<thead>
+<tr><th>年份</th><th>事件</th><th>人物/机构</th><th>意义</th></tr>
+</thead>
+<tbody>
+<tr><td>1963</td><td>Forcing 证明 CH 独立性</td><td>Cohen</td><td>集合论独立性的里程碑</td></tr>
+<tr><td>1964</td><td>Grothendieck 发展概形理论</td><td>Grothendieck, Dieudonné</td><td>代数几何的范式革命</td></tr>
+<tr><td>1974</td><td>Deligne 证明 Weill 猜想</td><td>Deligne</td><td>代数几何与数论的深层联结</td></tr>
+<tr><td>1976</td><td>四色定理计算机辅助证明</td><td>Appel, Haken</td><td>引发计算机证明争议</td></tr>
+<tr><td>1983</td><td>Faltings 证明 Mordell 猜想</td><td>Faltings</td><td>算术几何的核心成果</td></tr>
+<tr><td>1994</td><td>Wiles 首次宣布费马大定理证明</td><td>Wiles</td><td>后被发现缺口并修复</td></tr>
+<tr><td>1995</td><td>费马大定理最终发表</td><td>Wiles, Taylor</td><td>Annals of Mathematics 142, 443-551</td></tr>
+<tr><td>2000</td><td>千禧年大奖问题公布</td><td>Clay Mathematics Institute</td><td>七个百万美元问题</td></tr>
+<tr><td>2003</td><td>Perelman 证明 Poincaré 猜想</td><td>Perelman</td><td>arXiv 预印本，拒绝正式发表</td></tr>
+<tr><td>2014</td><td>Voevodsky 获菲尔兹奖</td><td>Voevodsky</td><td>同伦类型论与未命中定理</td></tr>
+<tr><td>2017</td><td>Flyspeck 完成 Kepler 猜想验证</td><td>Hales et al.</td><td>形式化验证的标杆项目</td></tr>
+<tr><td>2018</td><td>京都会议讨论 IUT</td><td>Mochizuki, Scholze, Stix</td><td>abc 猜想证明争议公开化</td></tr>
+</tbody>
+</table>
+
+<p>总结本部分的核心信息：现代数学的基础格局已从单一范式竞争转向多元共存。形式化方法成为标准语言，但哥德尔定理划定了其内在边界；计算工具极大扩展了数学能力，但也带来了验证危机；范畴论与 HoTT 提供了统一框架，但尚未完全取代传统集合论语言。对于学习者而言，理解这些边界与争议不是可有可无的"背景知识"，而是进入现代数学研究的核心素养。一个只知道定理而不知道定理为何可信、在何种条件下失效的学习者，尚未真正踏入数学的大门。</p>

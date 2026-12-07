@@ -1,0 +1,144 @@
+<h3>一、问题史与上一代方法的瓶颈</h3>
+
+<p>二十世纪上半叶，代数几何经历了一场深刻的语言革命。从 Weil 的概型前身到 Zariski 的形式化代数几何，数学家们逐渐认识到：代数簇上的几何对象——函数、微分形式、上同调群——其本质并非孤立的计算对象，而是某种更深层的"层"结构在不同开集上的局部数据与整体截面之间的协调。这一认识直接催生了层上同调（sheaf cohomology）理论的需求：给定拓扑空间 $X$ 上的 Abel 层范畴 $\operatorname{Sh}(X, \mathbb{Z})$ 或 $\operatorname{Mod}(X, \mathcal{O}_X)$，我们需要一种系统的方法来计算函子 $H^i(X, -)$，即全局截面函子的右导出函子。问题在于，这个导出函子的定义与计算，在 Grothendieck 之前，并没有一个足够一般的理论框架来支撑。</p>
+
+<h4>1.1 层上同调的原始困难</h4>
+
+<p>层上同调的概念最早由 Leray 在 1940 年代末至 1950 年代初提出，其动机来自复解析几何中的 Dolbeault 上同调与 de Rham 定理的推广。Leray 的核心观察是：对于拓扑空间 $X$ 上的连续映射 $f: X \to Y$，推前像函子 $f_*$ 一般不是正合的，因此需要导出函子来度量其"非正合性"。具体而言，若 $\mathcal{F}$ 是 $X$ 上的 Abel 层，则 $f_*\mathcal{F}$ 的导出函子 $R^i f_*(\mathcal{F})$ 应当捕捉 $\mathcal{F}$ 在纤维 $f^{-1}(y)$ 上的局部信息与整体截面之间的偏差。</p>
+
+<p>然而，要系统地定义这些导出函子，Grothendieck 面临一个根本性的技术障碍。经典同调代数——无论是 Eilenberg–MacLane 的相对同调代数还是 Cartan–Eilenberg 在 1956 年出版的 <em>Homological Algebra</em> 中的框架——都是在具体模范畴（如 $\mathbb{Z}$-模范畴 $R\text{-}\operatorname{Mod}$ 或群范畴）中发展的。在这些范畴中，每个对象都有自由消解或投射消解，因此可以显式地构造链复形来计算导出函子。但层范畴 $\operatorname{Sh}(X)$ 或 $\operatorname{Mod}(X, \mathcal{O}_X)$ 一般没有足够多的投射对象，甚至没有足够多的自由对象。这意味着，经典方法中的核心工具——投射消解——在层范畴中不可用。</p>
+
+<p>更具体地说，在 $R\text{-}\operatorname{Mod}$ 中，任意模 $M$ 都有一个满射 $P \to M$，其中 $P$ 是自由模（从而是投射模）。利用这个消解，我们可以定义左导出函子 $\operatorname{Tor}_i^R(M, N)$ 为链复形 $P_\bullet \otimes_R N$ 的第 $i$ 个同调群。但在层范畴中，"自由层"的概念并不自然存在。一个层可能没有任何非零的映射从它到某个"投射对象"的满射。这就迫使人们寻找一种不依赖于具体消解的、纯粹范畴论意义上的导出函子定义方式。</p>
+
+<h4>1.2 Cartan–Eilenberg 框架的成就与局限</h4>
+
+<p>Cartan 与 Eilenberg 在 1956 年的著作中建立了相对同调代数的基本构造，包括相对射影分解、超同调代数（hyperhomological algebra）以及谱序列的初步理论。他们的框架可以处理如下情形：给定一个 Abel 范畴 $\mathcal{A}$ 和一个加性函子 $F: \mathcal{A} \to \mathcal{B}$，若 $\mathcal{A}$ 中每个对象都有某种"足够好"的消解（例如相对于 $F$ 的 $F$-消解），则可以定义右导出函子 $R^iF$。</p>
+
+<p>但这个框架有明确的适用边界。首先，它要求范畴 $\mathcal{A}$ 具有某种形式的消解存在性，这在具体模范畴中通常通过自由模或投射模来实现。其次，Cartan–Eilenberg 的处理主要集中在有限维或有限生成情形，对于涉及无穷直和与过滤极限的交换性问题——这正是层上同调中从局部到整体迁移的核心——他们没有给出系统的一般性定理。第三，谱序列在他们的工作中仍然是一种辅助计算工具，尚未被提升为导出函子复合的结构性定理。</p>
+
+<p>让我们用一个具体的失效场景来说明问题。设 $X$ 是一个拓扑空间，$\{U_\alpha\}$ 是 $X$ 的一个开覆盖。层上同调的计算通常需要通过 Mayer–Vietoris 序列或 Čech 上同调来将整体信息分解为局部信息。这个过程涉及过滤极限：我们考虑更细的覆盖，取极限，然后期望上同调函子与这个极限交换。用公式表达，若 $\{\mathcal{F}_\lambda\}$ 是层范畴中的一个过滤系统，我们希望：</p>
+
+$$H^n(X, \varprojlim \mathcal{F}_\lambda) \cong \varprojlim H^n(X, \mathcal{F}_\lambda)$$
+
+<p>这个交换性成立的条件是什么？Cartan–Eilenberg 的框架无法回答这个问题，因为它没有建立导出函子与极限运算之间的一般关系。Grothendieck 在 Tohoku 论文中引入的 AB5 公理，正是为了填补这个空白。</p>
+
+<h4>1.3 Abel 范畴公理化的必要性</h4>
+
+<p>Grothendieck 的核心洞察是：要解决上述问题，必须将同调代数从具体模范畴提升到一个抽象的公理化层面。这个公理化体系的基础是 Abel 范畴的概念。一个 Abel 范畴 $\mathcal{A}$ 需要满足以下条件：它是加性范畴（Hom 集是 Abel 群，复合是双线性的，存在有限积与余积）；每个态射都有核与余核；每个单态射是正规单态射，每个满态射是正规满态射；每个对象有有限长度的 Jordan–Hölder 过滤（或者更准确地说，$\mathcal{A}$ 中的每个态射可以分解为有限个单态射与满态射的复合，且满足 Schur 引理的类比）。</p>
+
+<p>但仅有 Abel 范畴的公理还不够。Grothendieck 进一步引入了 Grothendieck 范畴公理（AB 系列），其中最关键的是：</p>
+
+<ul>
+<li><strong>AB3</strong>：范畴 $\mathcal{A}$ 具有任意小直和（无穷直和）。</li>
+<li><strong>AB4</strong>：无穷直和函子正合，即 $\bigoplus$ 作为从 $\mathcal{A}^I$ 到 $\mathcal{A}$ 的函子保持正合序列。</li>
+<li><strong>AB5</strong>：过滤极限正合，即 $\varprojlim$ 在过滤系统中保持正合序列。</li>
+</ul>
+
+<p>AB4 与 AB5 的引入并非纯粹的形式化。它们直接对应于层范畴中的具体需求。AB4 保证了局部数据的直和仍然是正合的，这使得我们可以将局部计算拼合为整体信息。AB5 则保证了过滤极限的正合性，使得从仿射覆盖到整体概型的上同调迁移成为可能。在 Cartan–Eilenberg 的框架中，这些条件要么隐含在模范畴的具体结构中而未被明确分离，要么根本没有被考虑。</p>
+
+<h4>1.4 导出函子的泛性质定义</h4>
+
+<p>在 Abel 范畴的公理化框架下，Grothendieck 给出了右导出函子的泛性质定义，彻底摆脱了对具体消解的依赖。核心思路如下：设 $F: \mathcal{A} \to \mathcal{B}$ 是左正合加性函子，$\mathcal{A}$ 具有足够多内射对象（即每个对象都可以嵌入某个内射对象）。则 $F$ 的右导出函子 $R^iF$ 可以通过以下方式定义：对每个对象 $A \in \mathcal{A}$，取一个内射消解 $0 \to A \to I^0 \to I^1 \to \cdots$，然后计算复形 $F(I^\bullet)$ 的上同调。</p>
+
+<p>但 Grothendieck 的关键创新在于证明了：这个定义不依赖于内射消解的选择，并且 $R^iF$ 构成一个从 $\mathcal{A}$ 到 $\mathcal{B}$ 的正合函子的万有扩张。更精确地说，存在一个自然同构：</p>
+
+$$\operatorname{Ext}^i_{\mathcal{A}}(A, N) \cong R^i(\operatorname{Hom}_{\mathcal{A}}(A, -))(N)$$
+
+<p>其中 $\operatorname{Ext}^i$ 可以通过 Yoneda 扩张类来解释：$\operatorname{Ext}^1_{\mathcal{A}}(A, N)$ 分类 $A$ 由 $N$ 扩张的等价类，而 $\operatorname{Ext}^i$ 则可以通过 $i$ 次扩张的 Yoneda 复合来定义。这个解释将导出函子从纯粹的同调构造提升为范畴论意义上的分类工具。</p>
+
+<p>然而，这个定义仍然需要内射对象的存在性。对于一般的 Abel 范畴，这不一定成立。Grothendieck 在论文中处理了这种情况：他证明了在满足 AB3 的 Abel 范畴中，若存在生成对象（generating object），则可以通过 Freyd 的投射对象存在定理来保证足够多投射对象的存在，从而定义左导出函子。但对于右导出函子，内射对象的存在性是一个额外的假设，这在层范畴中是成立的（因为层范畴具有足够多内射层，尽管它们通常不是"自由"的）。</p>
+
+<h4>1.5 谱序列：从辅助工具到结构性定理</h4>
+
+<p>在 Grothendieck 之前，谱序列主要被视为一种计算技巧，最早由 Leray 在 1946 年引入，用于计算纤维化的上同调。Cartan–Eilenberg 在 1956 年给出了谱序列的公理化处理，但他们的表述仍然局限于具体范畴。Grothendieck 的核心贡献是将谱序列提升为导出函子复合的结构性定理：</p>
+
+$$E_2^{p,q} = R^pG(R^qF(A)) \Longrightarrow R^{p+q}(G \circ F)(A)$$
+
+<p>这个公式的含义是：若 $F: \mathcal{A} \to \mathcal{B}$ 与 $G: \mathcal{B} \to \mathcal{C}$ 是左正合加性函子，且 $\mathcal{A}$ 与 $\mathcal{B}$ 都有足够多内射对象，则存在一个谱序列，其 $E_2$ 页由复合函子的"分项"导出函子给出，收敛到复合函子的导出函子。</p>
+
+<p>这个定理的抽象程度远超 Cartan–Eilenberg 的处理。它不仅适用于模范畴中的张量积与 Hom 函子的复合，还适用于层范畴中的推前像与全局截面函子的复合，甚至适用于更一般的 Abel 范畴之间的函子复合。谱序列因此成为连接不同范畴、不同函子的通用桥梁。</p>
+
+<p>但谱序列的收敛性需要额外的条件。Grothendieck 在论文中给出了充分条件，但这些条件并非最一般的陈述。具体而言，收敛性要求双复形满足某种有界性或完备性条件，例如每个双复形在固定总次数上只有有限多个非零项，或者满足某种过滤的完备性。论文未给出统一数值化的收敛速度估计，这意味着在实际计算中，谱序列的收敛性需要逐例验证。</p>
+
+<h4>1.6 为什么此时必须换语言</h4>
+
+<p>Tohoku 论文的历史时机并非偶然。1950 年代初，代数几何正处于一个关键的转折点。Weil 的猜想（特别是 Riemann 假设的有限域类比）需要一种更强大的上同调理论来证明。Hodge 理论在复代数簇上的成功暗示了类似的结构应该在算术几何中存在，但具体的工具——étale 上同调、crystalline 上同调——尚未发展。Grothendieck 意识到，要构建这些新的上同调理论，首先需要一套足够一般的同调代数工具，使得导出函子、谱序列与对偶理论可以在任意 Abel 范畴中统一处理。</p>
+
+<p>具体来说，旧框架的瓶颈体现在以下几个方面：</p>
+
+<p><strong>第一，消解的存在性。</strong>在模范畴中，自由消解总是存在的，但在层范畴中，内射消解的存在性需要额外的论证（尽管最终被证明成立）。Grothendieck 的公理化框架将这个问题明确分离出来：我们不需要知道消解具体是什么，只需要知道它存在。</p>
+
+<p><strong>第二，极限与 colimit 的交换性。</strong>层上同调的计算涉及从局部到整体的迁移，这需要导出函子与过滤极限交换。Cartan–Eilenberg 的框架没有处理这个问题，而 Grothendieck 的 AB5 公理提供了精确的条件。</p>
+
+<p><strong>第三，复合导出函子的结构。</strong>在概型上同调中，我们经常需要计算复合函子 $R^i(\Gamma \circ f_*)$，其中 $f_*$ 是推前像，$\Gamma$ 是全局截面。谱序列将这个问题分解为可迭代的步骤，但 Grothendieck 之前，这种分解只在具体情形下被验证过。</p>
+
+<p><strong>第四，对偶理论与平坦维数。</strong>Grothendieck 在论文中引入了平坦维数（flat dimension）与正演算子（positive operator）的概念，为交换代数的同调分类奠基。这些概念在旧框架中无法定义，因为它们需要 Abel 范畴的抽象语言。</p>
+
+<h4>1.7 新旧框架的对比</h4>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Cartan–Eilenberg (1956)</th>
+<th>Grothendieck Tohoku (1957)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础范畴</td>
+<td>具体模范畴（$R$-$\operatorname{Mod}$，群范畴）</td>
+<td>抽象 Abel 范畴，满足 AB3–AB5 公理</td>
+</tr>
+<tr>
+<td>导出函子定义</td>
+<td>依赖具体消解（自由消解、投射消解）</td>
+<td>泛性质定义，不依赖具体消解选择</td>
+</tr>
+<tr>
+<td>极限交换性</td>
+<td>未系统处理</td>
+<td>AB5 公理保证过滤极限正合</td>
+</tr>
+<tr>
+<td>谱序列地位</td>
+<td>辅助计算工具</td>
+<td>导出函子复合的结构性定理</td>
+</tr>
+<tr>
+<td>Ext 解释</td>
+<td>通过消解计算</td>
+<td>Yoneda 扩张类的自然同构</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>有限维模范畴为主</td>
+<td>层范畴、概型上同调、任意 Abel 范畴</td>
+</tr>
+<tr>
+<td>对偶理论</td>
+<td>未涉及</td>
+<td>平坦维数、正演算子、抽象对偶框架</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>这张表格清晰地展示了 Grothendieck 的工作相对于前代方法的系统性提升。Cartan–Eilenberg 的框架在模范畴中是完备的，但它无法自然地扩展到层范畴或概型上同调。Grothendieck 的公理化方法不仅解决了这个问题，还揭示了同调代数的深层结构：导出函子的本质是泛性质的，而非具体消解的产物；谱序列的本质是导出函子复合的内在结构，而非外在的计算技巧。</p>
+
+<h4>1.8 走查：从具体计算验证公理化定义</h4>
+
+<p>为了说明 Grothendieck 的公理化定义与经典计算的一致性，我们考虑一个具体的走查。设 $A = \mathbb{Z}$，考虑 $\mathbb{Z}$-模范畴 $\mathbb{Z}\text{-}\operatorname{Mod}$。取 $M = \mathbb{Z}/2\mathbb{Z}$ 与 $N = \mathbb{Z}/3\mathbb{Z}$。由于 $\gcd(2,3)=1$，这两个模互素，因此 $\mathbb{Z}/2 \otimes_{\mathbb{Z}} \mathbb{Z}/3 = 0$，且 $\operatorname{Ext}^i_{\mathbb{Z}}(\mathbb{Z}/2, \mathbb{Z}/3) = 0$ 对所有 $i \geq 0$。这可以通过周期消解直接验证：$\mathbb{Z}/2$ 的消解为 $\cdots \to \mathbb{Z} \xrightarrow{2} \mathbb{Z} \xrightarrow{2} \mathbb{Z} \to 0$，应用 $\operatorname{Hom}_{\mathbb{Z}}(-, \mathbb{Z}/3)$ 后，由于 $2$ 在 $\mathbb{Z}/3$ 中是可逆的，复形是可缩的，因此所有上同调为零。</p>
+
+<p>若换为 $\operatorname{Ext}^1_{\mathbb{Z}}(\mathbb{Z}/2, \mathbb{Z}/2)$，则利用同样的周期消解，应用 $\operatorname{Hom}_{\mathbb{Z}}(-, \mathbb{Z}/2)$ 后得到复形 $\cdots \to \mathbb{Z}/2 \xrightarrow{0} \mathbb{Z}/2 \xrightarrow{0} \mathbb{Z}/2 \to \cdots$（因为 $2 \equiv 0 \pmod{2}$），其上同调为 $\mathbb{Z}/2$ 在每个位置。因此 $\operatorname{Ext}^n_{\mathbb{Z}}(\mathbb{Z}/2, \mathbb{Z}/2) = \mathbb{Z}/2$ 对所有 $n \geq 0$。这与 Grothendieck 的公理化定义一致：在 $\mathbb{Z}\text{-}\operatorname{Mod}$ 中，内射对象恰好是可除群，而 $\mathbb{Q}/\mathbb{Z}$ 是内射的，因此任何 $\mathbb{Z}$-模都可以嵌入某个 $\mathbb{Q}/\mathbb{Z}$ 的幂中，从而内射消解存在。</p>
+
+<p>这个走查验证了导出函子在具体范畴中的计算与公理化定义的一致性，但也揭示了旧框架的局限：在 $\mathbb{Z}\text{-}\operatorname{Mod}$ 中，我们可以显式地写出消解并计算，但在层范畴中，内射消解的存在性是一个非平凡的定理（尽管最终成立），而消解的具体形式通常无法显式写出。Grothendieck 的泛性质定义正是为了应对这种"存在但不可构造"的情形。</p>
+
+<h4>1.9 失效条件与后续发展</h4>
+
+<p>Grothendieck 的 Abel 范畴框架有其明确的适用边界。首先，它要求范畴具有足够多内射对象（或投射对象）才能构造消解。对于不满足此条件的范畴——例如某些三角范畴或非加性范畴——需要 Verdier 的导出范畴理论来替代。其次，谱序列的收敛性需要额外的有界性或完备性条件，论文未给出统一数值化的收敛速度估计。第三，Grothendieck 未发展导出范畴（derived category）的语言，复合导出函子的同伦不变性需要后续补充（这正是 Verdier 在 1960 年代末的工作所完成的）。</p>
+
+<p>此外，对于非 Abel 范畴（如 dg-范畴、稳定无穷范畴）的适用性，Tohoku 论文未涉及。这些范畴在现代代数几何与数学物理中扮演着越来越重要的角色，但它们的同调代数需要比 Abel 范畴更一般的框架。Lurie 的无穷范畴理论、Tabuada 的导出代数几何，都是在这一方向上的后续发展。</p>
+
+<p>尽管如此，Grothendieck 的 Tohoku 论文仍然是二十世纪数学最具影响力的基础文献之一。它直接催生了 EGA 与 SGA 系列，使概型上同调理论成为可能。谱序列如今是代数几何、代数拓扑与表示论的标准工具。Abel 范畴的公理化定义已成为现代数学语言的基本词汇，其影响远超代数几何本身，渗透到数学物理、数论等多个领域。理解这篇论文的历史背景与问题动机，是掌握现代同调代数与代数几何的必经之路。Grothendieck 的核心贡献在于将同调代数从具体模范畴提升为 Abel 范畴上的公理化理论，用内射消解的泛性质定义右导出函子，引入 AB4/AB5 公理刻画极限的正合性，建立从双复形到复合导出函子的谱序列收敛定理，并给出 Ext 函子的 Yoneda 扩张类解释——这些工具直接支撑了概型上同调、对偶理论与六运算演算的构建，构成了整个现代代数几何的语言基础。</p>

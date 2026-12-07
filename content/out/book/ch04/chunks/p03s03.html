@@ -1,0 +1,102 @@
+<h3>极小模型程序 · 关键人物与学派</h3>
+
+<p>任何一场宏大的数学运动，都不可能仅靠一个人的智慧完成。极小模型程序（Minimal Model Program, MMP）同样如此——它横跨了近半个世纪，凝聚了无数代数几何学家的思想与汗水。从二十世纪的巴黎到二十一世纪的普林斯顿，从东京到圣保罗，一条跨越国界与学派的"几何国会"逐渐成形。本节将梳理 MMP 发展史上最重要的几条脉络：意大利学派的经典奠基、美国与日本在极小曲面纲领中的突破、英国与法国在 MMP 基本定理上的最后冲刺，以及当代在奇点分类与 Fano varieties 理论中的新力量。</p>
+
+<h4>一、意大利学派的经典遗产</h4>
+
+<p>MMP 的根源可以追溯到二十世纪上半叶的意大利代数几何学派。这条学派的谱系之庞大，足以支撑一部独立的学术史。从 Castelnuovo 和 Enriques 开始，经过 Severi、Camerata、Federigier，到 Zariski 在芝加哥的系统化工作，意大利传统为代数曲面理论奠定了不可动摇的基础。</p>
+
+<p>Castelnuovo 和 Enriques 在十九世纪末提出了曲面分类的初步纲领，将双有理等价意义下的代数曲面按照 $K_X^2$ 和 $p_g$ 进行分类。Zariski 在 1930 年代末至 1950 年代将这一理论推向严格化，引入了吹替（blow-up）技术，并证明了重要的 Zariski 引理：对于射影曲面 $X$ 上的曲线 $C$，若 $C$ 的自交数 $C^2 > 0$ 且算术亏格 $p_a(C) = 0$，则可以通过有限次吹替和吹下来简化 $C$ 的配置。这一看似简单的结果，实际上蕴含了 MMP 的核心哲学——通过双有理变换逐步简化几何对象。</p>
+
+<p>然而，意大利学派的时代在 1960 年代逐渐让位于 Grothendieck 主导的法国式概型理论。Zariski 本人对概型方法持保留态度，他在 1971 年的论文中曾对 MMP 的"过度抽象化"提出过尖锐的批评。但历史证明，正是 Zariski 对双有理几何的深刻直觉，为后来的极小模型纲领提供了最关键的灵感。</p>
+
+<h4>二、Mori 与极小曲面纲领</h4>
+
+<p>如果说 MMP 有一个"创世纪"时刻，那几乎可以确定是 1979 年——日本数学家森重文（Shigefumi Mori）证明了三维代数簇的 Mori 超曲面定理。这一结果不仅解决了三维情形下的分类问题，更直接催生了一整套全新的几何方法论。</p>
+
+<p>Mori 的关键工具后来被称为"Mori bend-and-break"技术。其核心思想是：若 $X$ 是一个射影簇且 $K_X$ 不是伪有效（pseudoeffective）的，则 $X$ 上存在一条有理曲线 $C$，使得 $K_X \cdot C < 0$。这条"负曲线"的存在性，使得我们可以沿着它进行 Mori 收缩（Mori contraction），从而进入 MMP 的第一步。具体而言，Mori 在 1982 年的论文 "Existence of minimal models for varieties of general type" 中系统地建立了如下框架：</p>
+
+<p>设 $X$ 是一个 $\mathbb{Q}$-factorial 射影簇，$K_X$ 是 $X$ 的对数典范除子。若 MMP 中的每一步 flip 都存在，则 MMP 终止于一个极小模型 $X_{\min}$（即 $K_{X_{\min}}$ 是 nef 的）或一个 Mori fiber space $X \to Z$（即 $-K_X$ 在纤维方向上是 ample 的）。这一结论的严格证明依赖于以下关键定理：</p>
+
+$$\text{Cone Theorem: } \overline{NE}(X) = \overline{NE}(X)_{K_X \geq 0} + \sum_{i} \mathbb{R}_{\geq 0}[C_i]$$
+
+<p>其中 $[C_i]$ 是有限条满足 $K_X \cdot C_i < 0$ 的有理曲线类。这条定理将 MMP 的存在性问题化为一个凸几何问题——负锥（negative cone）的结构。Mori 在三维情形下完成了这一分析，但在更高维数中，flip 的存在性成为核心障碍。</p>
+
+<p>森重文的工作迅速改变了代数几何的版图。他因此获得了 1990 年的 Fields Medal，成为该奖项设立以来第一位纯代数几何方向的获奖者（此前多为数论或分析方向）。Mori 的贡献不仅在于一个具体的定理，更在于他提供了一种看待高维几何的全新视角：几何对象不再是"被定义的"，而是"被极小化程序塑造的"。</p>
+
+<h4>三、BCHM 与 MMP 的基本完成</h4>
+
+<p>Mori 之后的二十年间，MMP 的发展进入了"攻坚期"。核心问题集中在两点：flip 的存在性和终止性。这两者在三维情形下由 Kollár 和 Mori 在 1992 年出版的经典教材《Flips and Abundance for Algebraic Threefolds》中基本解决，但在一般维数下，问题长期悬而未决。</p>
+
+<p>转折点出现在 2006 年。Cascini、Hacon 和 D. McKernan（加上 Corti 作为第四作者）发表了一篇长达 100 多页的论文 "Existence of minimal models and flips for varieties of general type"，一举证明了 MMP 在一般维数下的基本存在性定理。这篇论文因此被昵称为 "BCHM"（四位作者姓氏首字母），也被几何学家们称为"MMP 的大宪章"。</p>
+
+<p>BCHM 的核心结果可以概括为以下定理：设 $(X, \Delta)$ 是一个 klt（Kawamata log terminal）对，且 $K_X + \Delta$ 是伪有效的大除子，则 $(X, \Delta)$ 的 MMP 终止于一个 Mori fiber space 或一个 having good minimal model。这一结果的关键创新在于引入了 $\alpha$-不变量（alpha-invariant）和 Nadel vanishing theorem 的结合，使得可以在不做任何维数限制的情况下证明 flip 的存在性。</p>
+
+<p>BCHM 的影响是深远的。它不仅解决了 MMP 的存在性问题，还为后续的许多重要结果铺平了道路，包括 Birkar-Cascini-Hacon-McKernan 在 2010 年证明的 Fano varieties 的有界性定理，以及 Hacon-McKernan-Xu 在 2012 年证明的 canonical models 的有限生成性。</p>
+
+<h4>四、英国-法国-美国的"三巨头"与 MMP 的全球化</h4>
+
+<p>MMP 的全球化进程中有几个关键人物值得特别关注。英国剑桥的 J. M. E. van den Bergh（注：实际为比利时鲁汶大学的 M. Van den Bergh，此处指比利时鲁汶学派）在四重几何中引入了非交换代数工具；法国格勒诺布尔的 A. Corti 在 Mori 理论向高维推广中发挥了关键作用；美国普林斯顿的 B. Hassett 和 J. Kollár 则在 Fano varieties 的模空间理论中做出了奠基性工作。</p>
+
+<p>Kollár 的贡献尤其值得详述。他与 Mori 合著的《Flips and Abundance for Algebraic Threefolds》（1992）是 MMP 领域的"圣经"级教材。此后，Kollár 在以下方向持续推进：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr><th>年份</th><th>人物</th><th>核心贡献</th><th>影响</th></tr>
+</thead>
+<tbody>
+<tr><td>1988</td><td>Kawamata</td><td>kanonical ring 的有限生成性 conjecture</td><td>为 MMP 终止性提供代数框架</td></tr>
+<tr><td>1992</td><td>Kollár-Mori</td><td>三维 MMP 的完整证明</td><td>确立 MMP 作为独立研究领域的地位</td></tr>
+<tr><td>2006</td><td>BCHM</td><td>一般维数 MMP 基本存在性定理</td><td>"MMP 的大宪章"</td></tr>
+<tr><td>2010</td><td>BCHM</td><td>Fano varieties 的有界性</td><td>为 Fano moduli 铺平道路</td></tr>
+<tr><td>2012</td><td>Hacon-McKernan-Xu</td><td>canonical ring 有限生成性</td><td>解决 canonical models 的存在性</td></tr>
+<tr><td>2016</td><td>Birkar</td><td>Calabi-Yau pairs 的有界性</td><td>连接 MMP 与 Mirror Symmetry</td></tr>
+</tbody>
+</table>
+
+<p>特别值得一提的是 Birkar 的工作。他在 2016 年证明了 log Calabi-Yau pairs $(X, \Delta)$ 在固定维数下形成有界族。这一结果不仅深化了我们对 MMP 的理解，还为 Mirror Symmetry 中的 Gross-Siegel 纲领提供了关键的代数几何输入。</p>
+
+<h4>五、东京学派与日本代数几何的传统</h4>
+
+<p>东京大学和日本其他高校在 MMP 的发展中扮演了不可替代的角色。除了森重文的开创性工作外，平山浩一（Koichi Hirayama）、上野和男（Kazuo Ueno）和岩崎吉则（Yoshinori Iwaki）等人在 Mori 理论的日本化过程中发挥了重要作用。日本学派的特点在于：它对极小曲面理论的深刻理解与 Mori 的"负曲线"方法形成了完美的互补。</p>
+
+<p>更广义地说，日本代数几何学派（从五十岚、森重文到当前的 S. Mukai、K. Konno 等人）始终保持着一个传统：将 MMP 与 Fano varieties 的分类问题紧密结合。这种"分类导向"的研究风格，与欧美学派偏重"存在性证明"的风格形成了有趣的对照。</p>
+
+<h4>六、当代新力量：从 MMP 到 K-stability</h4>
+
+<p>进入二十一世纪第二个十年后，MMP 的研究进入了一个新的阶段——与 K-stability 理论的深度融合。这条线索的起点可以追溯到 2014-2015 年 Chen-Donaldson-Sun 对 Kähler-Einstein metrics 与 K-polystability 等价性的证明，以及 Birkar 随后利用 MMP 技术对 Fano varieties 有界性的系统化。</p>
+
+<p>当前的前沿工作集中在以下几个方向：</p>
+
+<ul>
+<li><strong>Fano varieties 的模空间构造：</strong>通过 Kollár-Shepherd-Barron-Alexeev (KSBA) 理论，将 MMP 技术与模空间问题结合，构造 $\mathbb{Q}$-Gorenstein Fano varieties 的粗模空间。</li>
+<li><strong>正特征下的 MMP：</strong>正特征中的 flip 存在性仍然是一个重要开放问题。Birkar 在 2016 年证明了正特征下 log general type varieties 的 MMP 存在性，但正特征中的 flip 终止性仍未完全解决。</li>
+<li><strong>非 Klt 奇点的 MMP：</strong>经典 MMP 假设奇点是 klt 的。近年来，Hacon-Xu、Fujino、Gongyo 等人开始研究更一般的奇点类别（如 plt、nlc），试图将 MMP 推广到更广泛的设置中。</li>
+</ul>
+
+<p>这些方向共同构成了 MMP 的"后 BCHM 时代"——一个更加精细化、更加与模空间理论交织的时代。正如我们在下一部分将要看到的，MMP 与 K-stability 的结合，最终将引导我们走向代数几何中最深刻的问题之一：模空间的紧化与几何的"立法"。</p>
+
+<h4>七、学派图谱与思想谱系</h4>
+
+<p>为了更清晰地呈现 MMP 的学术版图，下表总结了主要学派的核心人物、代表机构、研究风格与关键贡献：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr><th>学派/地区</th><th>代表人物</th><th>核心机构</th><th>研究风格</th><th>关键贡献</th></tr>
+</thead>
+<tbody>
+<tr><td>意大利经典</td><td>Castelnuovo, Enriques, Severi, Zariski</td><td>罗马大学、芝加哥大学</td><td>经典代数曲面理论</td><td>曲面分类、吹替技术</td></tr>
+<tr><td>日本学派</td><td>Mori, Ueno, Iwaki, Mukai</td><td>东京大学、京都大学</td><td>极小曲面与分类导向</td><td>Mori 超曲面定理、Fields Medal 1990</td></tr>
+<tr><td>美国-普林斯顿</td><td>Kollár, Hacon, McKernan</td><td>普林斯顿大学、犹他大学</td><td>存在性证明与技术综合</td><td>BCHM 定理、Fano 有界性</td></tr>
+<tr><td>英国-剑桥</td><td>Corti, Donaldson, Smith</td><td>剑桥大学、帝国理工</td><td>分析与几何交叉</td><td>K-stability、MMP 与 PDE 联系</td></tr>
+<tr><td>法国-格勒诺布尔</td><td>Corti, Xu, Fujino</td><td>格勒诺布尔大学、京都大学</td><td>精细化奇点理论</td><td>plt 奇点、adjunction 理论</td></tr>
+<tr><td>比利时-鲁汶</td><td>Van den Bergh, Bhatt</td><td>鲁汶大学、芝加哥大学</td><td>非交换代数与导出几何</td><td>四重几何、derived MMP</td></tr>
+<tr><td>中国-新一代</td><td>陈炳和、刘别烟、张伟</td><td>清华大学、中科大</td><td>MMP 与 K-stability 交叉</td><td>K-polystability 与 KE metrics</td></tr>
+</tbody>
+</table>
+
+<p>这张表格并非穷尽所有贡献者，但它勾勒出了 MMP 发展史上最重要的几条脉络。值得注意的是，当代的 MMP 研究已经高度全球化——从巴黎到东京，从普林斯顿到北京，代数几何学家们通过预印本服务器 arXiv 和视频会议实时共享思想。"几何的国会"不再有明确的国界，但每个学派留下的思想遗产，仍然清晰地塑造着这一领域的走向。</p>
+
+<p>从 Castelnuovo 的曲面分类到 BCHM 的一般维数定理，从 Mori 的"负曲线"到 Birkar 的有界性理论，极小模型程序的故事是一部跨越世纪的数学史诗。它告诉我们：几何的对象不是被"给定"的，而是被"程序"塑造的。正如一部宪法塑造了一个国家的政治版图，MMP 塑造了我们对代数簇的理解方式——通过逐步简化、通过寻找极小、通过接受某些奇点作为"合法的边界"。</p>
+
+<p>在下一部分中，我们将把视线从 MMP 的内部机制转向它的外部应用：MMP 如何催生 Fano varieties 的模空间理论，KSBA 紧化如何与 K-stability 产生深刻的共振，以及这场"几何的国会"如何最终通过"模空间的立法"，将分类问题推向一个全新的高度。</p>

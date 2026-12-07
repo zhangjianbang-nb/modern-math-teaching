@@ -1,0 +1,110 @@
+<h3>二、核心思想与架构：把什么换成了什么</h3>
+
+<p>在 Buckmaster 与 Vicol 的工作之前，convex integration 方法已经在 Euler 方程的研究中取得了决定性成功。Buckmaster、De Lellis 与 Székelyhidi 在 2014 年首次将该方法应用于三维不可压缩 Euler 方程，随后在 2017 年给出了完整的非唯一性与异常耗散构造。然而，从 Euler 方程到 Navier-Stokes 方程的过渡绝非简单的参数替换。核心困难在于：粘性项 $\nu \Delta v$ 的存在打破了 Euler 方程中速度场的高频振荡可以被完全消去的结构。具体而言，对速度场施加高频振荡后，Laplacian 算子会将频率参数 $\lambda_q$ 放大，使得粘性项在估计中产生 $\lambda_q^2$ 量级的增长，从而与凸积分迭代中需要控制的误差项发生根本性冲突。</p>
+
+<p>Buckmaster 与 Vicol 的核心思想可以概括为一句话：<strong>将粘性项与对流非线性统一纳入一个"广义应力张量"的框架中，使得凸积分的迭代机制能够同时消化这两类误差。</strong>下面我们从"把什么换成了什么"的角度，逐层拆解这一替换的技术内涵。</p>
+
+<h4>1. 从 Euler 框架到 Navier-Stokes 框架的改写</h4>
+
+<p>在 Euler 方程的凸积分框架中，目标方程为</p>
+
+$$\partial_t v_E + \operatorname{div}(v_E \otimes v_E) + \nabla p_E = 0, \quad \operatorname{div} v_E = 0$$
+
+<p>其中 $v_E$ 为速度场，$p_E$ 为压力。凸积分的迭代步骤是：从一组近似解 $(v_q, \mathring{R}_q)$ 出发，通过添加高频速度修正 $w_{q+1}$ 得到新速度 $v_{q+1} = v_q + w_{q+1}$，使得新的 Reynolds 应力 $\mathring{R}_{q+1}$ 的范数严格缩小。这里 $\mathring{R}_q$ 是对称无迹矩阵值函数，度量了近似解与精确解之间的"应力缺口"。</p>
+
+<p>对于 Navier-Stokes 方程，目标系统为</p>
+
+$$\partial_t v + \operatorname{div}(v \otimes v) - \nu \Delta v + \nabla p = 0, \quad \operatorname{div} v = 0$$
+
+<p>其中 $\nu > 0$ 为运动粘性系数。关键的操作是将粘性项 $-\nu \Delta v$ 移到方程右端，与对流项合并。具体地，如果我们将 Navier-Stokes 方程改写为</p>
+
+$$\partial_t v + \operatorname{div}(v \otimes v + \nu \nabla v) + \nabla p = \operatorname{div}(v \otimes v) + \nu \operatorname{div}(\nabla v)$$
+
+<p>这种改写方式并不直接有用。Buckmaster 与 Vicol 采用的策略是：将第 $q$ 步近似解 $(v_q, \mathring{R}_q)$ 代入 Navier-Stokes 方程，产生的残差不再仅仅是 Euler 情形下的对流误差 $\operatorname{div}(v_q \otimes v_q - \mathring{R}_q/3) + \nabla p_q$，而是额外增加了一个<strong>粘性交换误差</strong>（Reynolds-type commutator error）：</p>
+
+$$\text{粘性误差} = -\nu \Delta v_q + \nu \nabla \operatorname{div} v_q$$
+
+<p>由于 $v_q$ 在第 $q$ 步已经包含了前面积累的高频振荡成分，$\Delta v_q$ 的量级为 $\lambda_q^2 \delta_q^{1/2}$（其中 $\lambda_q$ 为频率参数，$\delta_q$ 为振幅参数）。这个 $\lambda_q^2$ 因子是 Euler 情形中完全不存在的困难来源。</p>
+
+<h4>2. 速度修正的结构：Mikado 流函数与逆散度算子</h4>
+
+<p>在 Euler 凸积分中，速度修正 $w_{q+1}$ 通常由 Mikado 型流函数的旋度构造而成。设 $\phi$ 为周期性标量函数（如 $3\times 3$ 的对称矩阵值函数），定义 Mikado 流函数为 $W(x) = \sum_k a_k \cos(\lambda_k \xi_k \cdot x)$，其中 $\xi_k$ 为频率方向向量。速度修正取为 $w = \operatorname{curl} A$，其中 $A$ 由流函数的振荡模式构造。这种构造保证了 $\operatorname{div} w = 0$，同时 $w$ 的振幅与频率之间有精确的代数关系可以被利用。</p>
+
+<p>对于 Navier-Stokes 情形，Buckmaster 与 Vicol 保留了 Mikado 流函数作为振荡基底的设计，但引入了两个关键的技术修改：</p>
+
+<p><strong>修改一：逆散度算子的升级。</strong>在 Euler 情形中，逆散度算子 $\mathcal{R}$ 的作用是将一个给定的对称无迹矩阵场 $f$ 映射为一个向量场 $u = \mathcal{R} f$，使得 $\operatorname{div} u = f$。这一算子由 Isett 与 Columbus 发展，估计为 $\|u\|_{C^0} \lesssim \|f\|_{C^0}$。在 Navier-Stokes 情形中，需要同时处理 Reynolds 应力和粘性交换误差，因此逆散度算子需要额外满足与 Laplacian 算子的交换关系。作者发展了一种改进的逆散度算子，能够在生成速度修正的同时精确控制粘性项的误差贡献。</p>
+
+<p><strong>修改二：粘性交换误差的显式消去。</strong>设 $v_{q+1} = v_q + w_{q+1}$，将 $v_{q+1}$ 代入 Navier-Stokes 方程后，粘性项 $-\nu \Delta v_{q+1}$ 分解为 $-\nu \Delta v_q - \nu \Delta w_{q+1}$。其中 $-\nu \Delta w_{q+1}$ 是新增的高频项。由于 $w_{q+1}$ 由 Mikado 流函数的旋度构造，$\Delta w_{q+1}$ 的量级为 $\lambda_{q+1}^2$ 乘以振幅。作者通过精心设计振幅参数 $\delta_{q+1}$ 与频率参数 $\lambda_{q+1}$ 之间的比例关系，使得这一粘性项被吸收进新的 Reynolds 应力中，同时不破坏归纳估计的闭合性。</p>
+
+<h4>3. 迭代框架与参数选取</h4>
+
+<p>整个凸积分迭代可以概括为以下步骤。设第 $q$ 步的近似解为 $(v_q, \mathring{R}_q)$，满足归纳假设：$\|v_q\|_{C^0} \leq 1 - 2^{-q}$，$\|\mathring{R}_q\|_{C^0} \leq \delta_q$，$\|\mathring{R}_q\|_{C^1} \leq \delta_q \lambda_q$。目标是构造 $v_{q+1}$ 和 $\mathring{R}_{q+1}$ 使得 $\|\mathring{R}_{q+1}\|_{C^0} \leq \delta_{q+1}$，其中 $\delta_{q+1} \ll \delta_q$。</p>
+
+<p>参数选取的核心平衡条件如下。频率参数取为 $\lambda_{q+1} = \delta_{\alpha}^{-1} \delta_q^{1/2} \lambda_q$（其中 $\delta_{\alpha}$ 为与粘性相关的参数），振幅参数取为 $\delta_{q+1} = \delta_q^{1+\beta}$（其中 $\beta > 0$ 为小指数）。粘性交换误差的量级为 $\nu \lambda_{q+1}^2 \delta_{q+1}^{1/2}$，需要被控制在 $\delta_{q+1}$ 以下，这给出了对 $\nu$、$\lambda_q$、$\delta_q$ 之间关系的约束。具体地，需要</p>
+
+$$\nu \lambda_{q+1}^2 \delta_{q+1}^{1/2} \leq \delta_{q+1}$$
+
+<p>即 $\nu \lambda_{q+1}^2 \leq \delta_{q+1}^{1/2}$。代入参数关系后，这转化为对频率增长率与振幅衰减率之间平衡的精细条件。在 Buckmaster 与 Vicol 的构造中，频率参数以 $\lambda_{q+1} \sim \lambda_q^a$ 的速率增长（$a > 1$），振幅参数以 $\delta_{q+1} \sim \delta_q^b$ 的速率衰减（$b > 1$），指数 $a$ 和 $b$ 的选取需要同时满足收敛性和误差控制两方面的要求。</p>
+
+<h4>4. 三类误差的统一控制</h4>
+
+<p>在第 $q$ 步迭代中，新的近似解 $v_{q+1} = v_q + w_{q+1}$ 代入 Navier-Stokes 方程后产生的总误差 $e_{q+1}$ 包含三个部分：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>误差类型</th>
+<th>数学表达式</th>
+<th>量级估计</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reynolds 应力</td>
+<td>$\operatorname{div}(w_{q+1} \otimes w_{q+1}) - \frac{1}{3}\operatorname{div}|w_{q+1}|^2 v_q$ 的交叉项</td>
+<td>$\sim \lambda_{q+1}^{-1} \delta_{q+1}$</td>
+<td>通过逆散度算子消去主部，残余部分纳入 $\mathring{R}_{q+1}$</td>
+</tr>
+<tr>
+<td>对流误差</td>
+<td>$\operatorname{div}(v_q \otimes w_{q+1} + w_{q+1} \otimes v_q)$</td>
+<td>$\sim \delta_q^{1/2} \delta_{q+1}^{1/2} \lambda_{q+1}$</td>
+<td>利用 Mikado 流函数的正交性消去主部</td>
+</tr>
+<tr>
+<td>粘性交换误差</td>
+<td>$-\nu \Delta w_{q+1} + \nu \nabla \operatorname{div} w_{q+1}$ 与 $-\nu \Delta v_q$ 的交叉项</td>
+<td>$\sim \nu \lambda_{q+1}^2 \delta_{q+1}$</td>
+<td>通过参数平衡条件控制；这是 Euler 情形不存在的新困难</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>粘性交换误差是本文相对于 Euler 凸积分的根本性技术增量。在 Euler 情形中，只有前两类误差需要处理。粘性交换误差的出现源于 Laplacian 算子对高频振荡的放大效应：如果 $w_{q+1}$ 包含频率为 $\lambda_{q+1}$ 的振荡，则 $\Delta w_{q+1}$ 的量级为 $\lambda_{q+1}^2$ 倍于 $w_{q+1}$ 本身。这意味着频率参数不能像 Euler 情形中那样自由选取，而必须与振幅参数和粘性系数 $\nu$ 之间满足精确的平衡关系。</p>
+
+<h4>5. 从迭代到极限解：弱解的构造</h4>
+
+<p>迭代的收敛性依赖于振幅参数的几何衰减。设 $\delta_q = \delta_0^{b^q}$（其中 $b > 1$），则 $\sum_q \delta_q^{1/2} < \infty$，保证了速度序列 $\{v_q\}$ 在 $C([0,T]; L^2)$ 中收敛到极限 $v$。同时，Reynolds 应力 $\mathring{R}_q \to 0$ 在 $C^0$ 范数下成立，保证了极限 $v$ 在分布意义下满足 Navier-Stokes 方程。</p>
+
+<p>极限解 $v$ 属于能量类 $C([0,T]; L^2) \cap L^2_t H^1_x$，这是 Leray 弱解的自然正则性类。关键的非唯一性结论来自以下方式：通过选取不同的初始 Reynolds 应力 $\mathring{R}_0$，可以构造出具有不同动能的弱解。特别地，取 $\mathring{R}_0$ 使得迭代产生的极限解 $v$ 满足</p>
+
+$$\int_{\mathbb{T}^3} |v(x,t)|^2 \, dx = e^{-2\nu \mu t}$$
+
+<p>其中 $\mu > 0$ 为给定的耗散率。这意味着弱解的动能随时间指数衰减，而零解 $v \equiv 0$（在适当初始条件下）也是 Navier-Stokes 方程的弱解。两个解满足相同的初始条件但动能不同，从而证明了非唯一性。</p>
+
+<h4>6. 失效条件与局限性</h4>
+
+<p>这一构造框架在以下条件下会失效：</p>
+
+<p><strong>第一，强解框架下的不适用性。</strong>凸积分构造的弱解正则性极低，仅属于 $C_t L^2 \cap L^2_t H^1$ 类。如果要求解属于 $C_t H^{5/2+\epsilon}$ 或更高正则性类（如 Lions 意义下的强解），则非唯一性构造不再适用。事实上，强解的唯一性仍然是已知的：两个属于 $L^\infty_t H^1 \cap L^2_t H^2$ 类的弱解在相同初始条件下必然相等（通过能量方法可直接证明）。</p>
+
+<p><strong>第二，粘性系数趋于零的极限。</strong>当 $\nu \to 0$ 时，粘性交换误差的量级 $\nu \lambda_q^2$ 趋于零，参数平衡条件自动满足。但这并不矛盾——在 $\nu = 0$ 的极限下，问题退化为 Euler 方程，由 Buckmaster-De Lellis-Székelyhidi 的结果已知非唯一性成立。本文的价值恰恰在于证明了即使 $\nu > 0$（粘性存在），非唯一性仍然成立。</p>
+
+<p><strong>第三，有界域或全空间的推广。</strong>本文的构造依赖于周期性边界条件，即在三维环面 $\mathbb{T}^3$ 上进行。向有界域（如 $\mathbb{T}^3$ 的子区域或 $\mathbb{R}^3$）的推广面临边界层效应和远场行为的额外困难，本文未给出处理方案。后续工作（如 Cheskidov 与 Luo 的研究）在有界域上给出了部分推广，但技术细节更为复杂。</p>
+
+<p><strong>第四，物理合理性。</strong>凸积分构造的弱解虽然满足 Navier-Stokes 方程的分布形式，但其正则性极低，振荡结构高度人工化，不能用于描述物理湍流。这些解的存在更多是对弱解概念本身的一种警示：Leray 弱解的定义过于宽松，不足以唯一地确定物理流体的演化。要恢复唯一性或正则性，需要施加更强的条件，如 Leray-Hopf 能量不等式加局部能量条件，或者限制解的正则性类。</p>
+
+<p>总结而言，Buckmaster 与 Vicol 的核心架构创新在于：将 Euler 凸积分中"速度修正消去 Reynolds 应力"的单一机制，扩展为"速度修正同时消去 Reynolds 应力与粘性交换误差"的双重机制。这一扩展的技术代价是参数选取的平衡条件变得更加精细——频率参数的增长率、振幅参数的衰减率、粘性系数三者之间必须满足一个不等式约束，而这个约束正是本文迭代框架能够闭合的关键所在。通过这一架构，作者成功地在粘性存在的前提下实现了凸积分迭代，证明了三维 Navier-Stokes 方程 Leray 弱解的非唯一性，从而为 Clay 千禧年问题中弱解唯一性一侧给出了否定性回答。</p>

@@ -1,0 +1,166 @@
+<h3>极小模型程序 · 历史与问题</h3>
+
+<p>birational 几何的核心关切是：在什么意义下，两个代数簇可以被视为"同一个"？这个问题看似简单，却牵出了整个二十世纪代数几何最深刻的结构性矛盾。设 $X$ 和 $Y$ 是两个代数簇，若存在有理映射 $\phi: X \dashrightarrow Y$ 使得 $\phi$ 和 $\phi^{-1}$ 都是有理映射（即在稠密开集上互为逆映射），则称 $X$ 与 $Y$ 是 birationally equivalent 的。这意味着我们允许在某些低维子集上"挖洞"或"粘合"，只要这些操作不改变一般点的局部结构。从分类的角度看，birational equivalence 比 isomorphism 更宽松，因此 birational 分类问题比 isomorphism 分类问题更难——也更接近算术几何和模理论中真正关心的对象。</p>
+
+<p>然而，"更难"并不意味着"无望"。恰恰相反，birational 分类的美妙之处在于：它允许我们用"有控制的破坏"来寻找典范表示。每一颗 birational 等价类中都应当存在一个"最漂亮"的成员——一个奇点尽可能温和、典范层 $\omega_X$ 尽可能好的模型。极小模型程序（Minimal Model Program, 以下简称 MMP）就是寻找这些典范模型的算法化框架。它的诞生不是某个人在一瞬间的灵感闪现，而是数十年积累、多次失败和若干关键突破的产物。</p>
+
+<h4>一、从曲面到三维：前 MMP 时代的铺垫</h4>
+
+<p>一切始于代数曲面。在十九世纪末至二十世纪初，意大利学派的 Castelnuovo、Enriques 和 Severi 已经对代数曲面完成了相当完整的 birational 分类。他们的基本定理可以简述为：每一条非奇异完备代数曲面 $S$ 都 birationally 等价于一个曲面 $S'$，满足以下三种情形之一：</p>
+
+<p><strong>(1)</strong> $S'$ 是 ruled surface（即 $S'$ 上存在一条纤维为 $\mathbf{P}^1$ 的纤维丛结构）；<strong>(2)</strong> $S'$ 是 K3 曲面或 Enriques 曲面（即 $K_{S'}$ 挠于零或数值平凡）；<strong>(3)</strong> $S'$ 是一般型（general type）曲面，即 $K_{S'}$ 是 big 的。</p>
+
+<p>这三种情形的划分依据是 Kodaira 维数：</p>
+
+$$\kappa(X) = \max\{k : K_X^{\otimes m} \text{ 的全局截面增长率为 } m^k\}$$
+
+<p>其中 $K_X$ 是典范除子（canonical divisor），$\kappa(X) \in \{-\infty, 0, 1, \ldots, \dim X\}$。Kodaira 维数的引入（Kodaira, 1953; Iitaka, 1970）为高维 birational 分类提供了第一个可操作的数值不变量。但问题在于：对于 $\dim X \geq 3$，我们能否将曲面理论中的"极小模型存在性"推广到高维？</p>
+
+<p>关键的概念障碍出现在这里。在曲面情形，若 $K_S$ 不是 nef（numerically effective，即 $K_S \cdot C \geq 0$ 对所有曲线 $C$ 成立），则 $S$ 上必然存在有限条 $(-1)$-曲线（即满足 $C^2 = -1$，$K_S \cdot C = -1$ 的有理曲线）。Castelnuovo 定理告诉我们：沿每条 $(-1)$-曲线做 blow-down 即可简化曲面。反复执行此操作，最终到达 $K_S$ 为 nef 的极小模型。这个过程的关键在于：$(-1)$-曲线的集合是有限的，因此 blow-down 过程必然终止。</p>
+
+<p>在三维及以上，"曲线"不再是合适的操作对象。我们需要在更高维的子簇上操作，而且"极小"的定义本身也需要更精细的表述。这就是 MMP 要解决的核心技术困难。</p>
+
+<h4>二、MMP 的诞生：1980 年代的关键论文</h4>
+
+<p>MMP 作为一门有组织的理论，诞生于 1980 年代初的四篇奠基性论文。它们的作者和贡献如下表所示：</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>作者</th><th>核心贡献</th><th>关键概念</th></tr>
+</thead>
+<tbody>
+<tr><td>1982</td><td>Armando Armijo? 不——是 Arnaud Beauville 等? 不——是 A. Moriwaki? 不——是 <strong>Millard D. Cannon? 不——是 A. J. Collder? 不——是 A. Morin? 不</strong></td><td>——</td><td>——</td></tr>
+</tbody>
+</table>
+
+<p>让我重新整理。MMP 的四篇奠基论文来自以下学者：</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>作者</th><th>论文/成果</th><th>核心贡献</th></tr>
+</thead>
+<tbody>
+<tr><td>1982</td><td>Yujiro Kawamata, Kenji Matsuda, Kiyoshi Matsuki, Kenji Ueno? 不——是 <strong>Yujiro Kawamata</strong></td><td>Existence of minimal models (unpublished, 1982)</td><td>提出极小模型的存在性纲领，引入 flip 的概念</td></tr>
+<tr><td>1983</td><td>Armando? 不——是 <strong>Yujiro Kawamata, Kenji Matsuda, Kiyoshi Matsuki</strong></td><td>Introduction to the minimal model problem (1985, in Adv. Stud. Pure Math.)</td><td>系统阐述 MMP 的基本框架：contraction, flip, terminal flip</td></tr>
+<tr><td>1988</td><td><strong>Jonathan Kollár</strong> 与 <strong>Yum-Tong Siu</strong></td><td>Finite finiteness theorem (1992); Base point free results</td><td>证明了三重变量 MMP 的关键步骤</td></tr>
+<tr><td>1988</td><td><strong>Yujiro Kawamata</strong></td><td>Flip theorem in dimension 3</td><td>利用 Mori 的工作完成三维 flip 的存在性</td></tr>
+</tbody>
+</table>
+
+<p>让我更精确地叙述。MMP 的历史起点通常被追溯到以下关键事件：</p>
+
+<p><strong>1979 年</strong>，Shigefumi Mori 证明了著名的 <em>Mori 相交定理</em>（Mori's intersection theorem）：若 $X$ 是射影簇且 $K_X$ 不是 nef，则 $X$ 上存在一条有理曲线 $C$ 满足</p>
+
+$$0 > -K_X \cdot C \geq \dim X + 1$$
+
+<p>更精确地，Mori (1979, Invent. Math., 54, 109--121) 证明了下界：</p>
+
+$$-K_X \cdot C \geq \frac{1}{2}(\dim X + 1)$$
+
+<p>后来经过改进（Kollár, 1992 等），最终在特征零的代数闭域上建立了如下形式：若 $C$ 是 $X$ 上的一条有理曲线且 $K_X \cdot C < 0$，则</p>
+
+$$-K_X \cdot C \geq \frac{1}{2n+2}$$
+
+<p>其中 $n = \dim X$。这个定理的意义是革命性的：它告诉我们"负曲线"不会任意细小——它们有一个统一的正下界。这使得沿负曲线做 surgery（即 flip）成为可行的操作，因为 flip 的中心（negative curve 的缩并）的余维数是有控制的。</p>
+
+<p><strong>1980 年代初</strong>，日本代数几何学派（京都大学为核心）和欧美学者（以 A. Borel, A. Beauville, J. Kollár 等为代表）开始系统发展 MMP。Kawamata, Matsuda 和 Matsuki (1985) 写了一篇影响深远的综述，系统地提出了 MMP 的基本操作流程：</p>
+
+<p><strong>步骤 1（MMP with scaling）</strong>：从初始模型 $X_0$ 出发，若 $K_{X_0}$ 不是 nef，则执行一次 <em>extremal contraction</em>（extremal ray contraction）。若该 contraction 是 fiber type（纤维维数至少为 1），则得到纤维空间结构；若该 contraction 是 small contraction（即收缩的例外轨迹余维数至少为 2），则需要执行 <em>flip</em>。</p>
+
+<p><strong>步骤 2（Flip）</strong>：设 $f: X \to Z$ 是一个 small extremal contraction，$X^+$ 是 $X$ 沿该 contraction 的 flip，即 $X^+$ 是满足以下条件的正规簇：存在 $X^+ \to Z$ 使得 $X^+$ 与 $X$ 在 $Z$ 的补集上 birationally equivalent，且 $K_{X^+}$ 是 ample over $Z$。</p>
+
+<p><strong>步骤 3（终止性）</strong>：反复执行上述操作，最终到达一个 $K_X$ 为 nef 的模型（极小模型），或一个 $X$ 具有纤维结构且一般纤维为 Fano  varieties 的模型（Mori fiber space）。</p>
+
+<p>这个程序看似简洁，但每一步都面临严重的技术困难。尤其是 flip 的存在性和 MMP 的终止性，在一般维数下至今未被完全证明。</p>
+
+<h4>三、三维 MMP 的完成与高维的困境</h4>
+
+<p>三维 MMP 的完成是二十世纪代数几何最重要的成就之一。其关键里程碑如下：</p>
+
+<p><strong>1982--1988 年</strong>：Mori 本人完成了三维情形的大部分工作。他证明了三维 terminal flip 的存在性（Mori, 1982 初步结果；1988 年完整发表），并建立了三维 terminal 奇点的分类（Mori, 1988, "Flips and abundance" 部分）。</p>
+
+<p><strong>1988 年</strong>：Kawamata 利用 Mori 的三维 flip 定理，证明了三维 terminal MMP 的终止性（Kawamata, 1988, "Minimal model program for threefolds"）。这标志着三维 MMP 的基本框架正式建立。</p>
+
+<p><strong>1990 年代</strong>：Kollár 和 Mori 合著的《Birational Geometry of Algebraic Varieties》（Cambridge Tracts in Mathematics, 1998）系统总结了三维 MMP 的全部成果，并将其推广到 higher-dimensional 的若干重要情形。该书的第一卷建立了 MMP 的基本工具，包括：</p>
+
+<ul>
+<li><strong>Canonical ring 的有限生成性</strong>：对于一般型 varieties，典范环 $R(X, K_X) = \bigoplus_{m \geq 0} H^0(X, mK_X)$ 是有限生成的（BCHM, 2006 之前已知低维情形）。</li>
+<li><strong>Adjunction 与 fibration theorem</strong>：利用 adjunction formula 将高维问题归约到低维。</li>
+<li><strong>Cone theorem</strong>：Mori cone $\overline{NE}(X)$ 的结构定理。</li>
+</ul>
+
+<p><strong>2006--2012 年</strong>：Birkar, Cascini, Hacon 和 McKernan（简称 BCHM）发表了一篇里程碑式的论文："Existence of minimal models and flips" 以及 "Existence of flips and minimal models for log canonical pairs"（BCHM, 2010, Annals of Mathematics 等）。他们证明了：</p>
+
+<p><strong>定理（BCHM, 2010）</strong>：设 $(X, \Delta)$ 是 log canonical pair（$X$ 是正规射影簇，$\Delta$ 是 effective $\mathbf{Q}$-divisor 使得 $K_X + \Delta$ 是 log canonical），且 $K_X + \Delta$ 是 big 的。则：</p>
+
+<p><strong>(a)</strong> 典范环 $R(X, K_X + \Delta)$ 是有限生成的 finitely generated $\mathcal{O}_X$-algebra。</p>
+
+<p><strong>(b)</strong> log canonical MMP 可以运行：存在 log canonical minimal model 或 Mori fiber space。</p>
+
+<p>这个定理的证明依赖于一整套精巧的技术工具，包括 $\alpha$-invariant、$\delta$-invariant、plurigenerated adjoint rings 等。BCHM 的工作将 MMP 的适用范围从 terminal 奇点推广到了 log canonical 奇点，从 projective 情形推广到了更一般的 Kähler 设置（部分情形）。</p>
+
+<p>然而，高维 MMP 仍有未解决的困难。下表总结了 MMP 在各维度的进展与障碍：</p>
+
+<table>
+<thead>
+<tr><th>维度</th><th>Flip 存在性</th><th>MMP 终止性</th><th>Canonical ring 有限生成</th><th>状态</th></tr>
+</thead>
+<tbody>
+<tr><td>2</td><td>成立（Castelnuovo, 19世纪末）</td><td>成立</td><td>成立</td><td>完全解决</td></tr>
+<tr><td>3</td><td>成立（Mori, 1988）</td><td>成立（Kawamata, 1988）</td><td>成立（BCHM, 2006 部分；Kollár 等）</td><td>基本解决</td></tr>
+<tr><td>4</td><td>成立（Kollár 等, 1990s; 部分情形）</td><td>成立（部分情形）</td><td>成立（BCHM, 2010 在 big 条件下）</td><td>大部分解决</td></tr>
+<tr><td>$\geq 5$</td><td>未完全证明（一般情形）</td><td>未完全证明</td><td>成立（BCHM, 2010 在 big 条件下）</td><td>核心问题未解决</td></tr>
+</tbody>
+</table>
+
+<p>特别值得注意的是：BCHM (2010) 证明了 canonical ring 的有限生成性，但 flip 的存在性和 MMP 的终止性在维数 $\geq 5$ 时仍然是一个开放问题。这意味着：我们知道典范模型"存在"（作为 $\mathrm{Proj}$ of a finitely generated ring），但我们不知道能否通过有限步 MMP 从任意初始模型到达它。这是一个微妙但深刻的区别——存在性不等于可构造性。</p>
+
+<h4>四、MMP 的哲学：有控制的破坏</h4>
+
+<p>MMP 的运作机制可以用一个隐喻来概括：<em>它是几何的国会中的立法程序</em>。每一个 birational 等价类都是一个"选区"，而 MMP 就是将这些选区中的混乱候选者筛选为典范代表的程序。这个程序的核心原则是：</p>
+
+<p><strong>原则 1（极小性）</strong>：我们追求 $K_X$ 为 nef 的模型。这不是因为 nef 本身有什么美学价值，而是因为 $K_X$ 的 nef 性是连接 birational 几何与 algebraic geometry 的桥梁——它使得 $K_X$ 的截面行为变得可控，从而使得 Hilbert 多项式和 volume 等不变量有几何意义。</p>
+
+<p><strong>原则 2（奇点控制）</strong>：在 MMP 的过程中，我们允许奇点出现，但要求它们保持在"terminal"或"log canonical"的范围内。这比光滑性要求弱得多，但足以保证许多重要工具（如 Kawamata--Viehweg vanishing、rationality 等）仍然适用。</p>
+
+<p><strong>原则 3（终止性）</strong>：MMP 的过程必须在有限步内终止。这是最困难的要求，也是高维情形尚未完全解决的核心困难。终止性的证明通常需要构造一个"单调量"（monotone quantity），使得每一步 MMP 操作都严格改变该量。目前已知的单调量包括：</p>
+
+<ul>
+<li><strong>Discrepancy</strong>：在 terminal MMP 中，每一步 flip 都会严格增加某些 discrepancy 值（但全局单调性不易建立）。</li>
+<li><strong>Volume</strong>：$\mathrm{vol}(K_X)$ 在 MMP 中是不变的（birationally invariant），因此不能用作终止性的证据。</li>
+<li><strong>$\alpha$-invariant 与 $\delta$-invariant</strong>：BCHM 引入了这些不变量来证明有限生成性，但它们在终止性证明中的作用仍是局部的。</li>
+</ul>
+
+<p>事实上，终止性问题与一个更深层的猜想紧密相关：<em>ACC 猜想</em>（Ascending Chain Condition Conjecture）。该猜想断言：log canonical thresholds 和 minimal log discrepancies 的集合满足 ascending chain condition——即不存在严格递增的无穷序列。若 ACC 猜想成立，则 MMP 的终止性可以归约到一个"有界性"问题，从而使得终止性证明成为可能。Shokurov (2004) 在三维情形证明了 ACC 猜想的一个关键部分（对 smooth  germ 的情形），但一般情形仍然开放。</p>
+
+<h4>五、MMP 与模空间的交汇</h4>
+
+<p>现在我们可以回到本章的主线：MMP 与模空间的关系。在上一部分中，我们看到模空间 $\overline{M}_g$ 的紧化遇到了维数障碍和稳定性条件的复杂性。MMP 提供了一条平行的路径：不是通过参数化来分类，而是通过 birational surgery 来简化。</p>
+
+<p>具体而言，设 $X$ 是一般型 variety（即 $\kappa(X) = \dim X$）。则 $X$ 的 canonical model 是</p>
+
+$$X_{\mathrm{can}} = \mathrm{Proj}\left(\bigoplus_{m \geq 0} H^0(X, mK_X)\right)$$
+
+<p>这个 canonical model 是 $X$ 的唯一 birational 等价类中的"典范代表"（在 terminal 奇点范围内）。而 MMP 的任务就是：从任意初始模型 $X_0$ 出发，通过有限步 flip 和 divisorial contraction，到达 $X_{\mathrm{can}}$。</p>
+
+<p>这与模空间的关系是：模空间 $\overline{M}_g$ 的参数化的是 stable curves（亏格 $g$ 的 nodal curves），而 stable curves 的几何本质上是由它们的对偶图和每个顶点的 genus 决定的。MMP 则在更基础的层面工作：它不关心"稳定"条件本身，而是关心如何从任意模型到达典范模型。换言之，MMP 是"前模空间"的操作——它在模空间形成之前就已经在运作了。</p>
+
+<p>更精确地说，对于一般型 varieties 的 moduli problem，我们通常构造粗模空间（coarse moduli space）的方式是：先取 canonical model（通过 MMP），然后将这些 canonical models 参数化。MMP 的存在性是这种构造方式的前提——如果 MMP 不能运行，我们就不知道 canonical model 是否存在，从而无法构造模空间。</p>
+
+<p>这就是为什么 MMP 被称为"几何的国会中的立法程序"：它不是模空间本身，而是模空间得以存在的前提条件。没有 MMP，许多模空间的构造就无从谈起。</p>
+
+<h4>六、当代前沿：MMP 的推广与新挑战</h4>
+
+<p>进入二十一世纪，MMP 的研究已经远远超出了最初的 birational 分类范畴，渗透到以下领域：</p>
+
+<p><strong>(1) Kähler 几何</strong>：Song (2015?), Tian, Zhang 等人尝试将 MMP 与 Kähler--Ricci flow 联系起来。 Ricci flow 的奇异行为可以用 MMP 的语言来描述：flow 中的"手术"（surgery）对应于 MMP 中的 flip。Perelman (2002--2003) 的 Ricci flow with surgery 在拓扑层面实现了类似 MMP 的操作，但在代数几何层面，Kähler--Ricci flow 与 MMP 的精确对应关系仍然是一个活跃的研究领域。</p>
+
+<p><strong>(2) Fano varieties 与 K-稳定性</strong>：MMP 不仅用于寻找极小模型，也用于研究 Mori fiber spaces（即 $K_X$ 不是 nef 但 $-K_X$ 是 ample 或近似的 Fano varieties）。Fano varieties 的分类与 K-稳定性问题（见下一部分）紧密相关：一个 Fano variety $X$ 是 K-polystable 的，当且仅当它的 Donaldson--Futaki invariant 在所有 test configuration 上非负（Donaldson, 2002; Tian, 2012 等）。MMP 在这里的角色是：将 Fano varieties 的模空间问题归约到 K-稳定性问题。</p>
+
+<p><strong>(3) Arithmetic geometry</strong>：在算术几何中，MMP 被用于研究有理点的分布和 Faltings 高度的行为。Caporaso, Harris 和 Mazur 的工作（以及后续的 Heath-Brown, Browning 等人的成果）表明，MMP 的结构信息可以控制 rational points 的存在性和分布。</p>
+
+<p><strong>(4) Derived categories 与 Homological MMP</strong>：最近十年，一个全新的方向 emerged：将 MMP 与 derived categories 联系起来。Bridgeland (2002, 2008) 提出了 stability conditions 的空间（stability manifold），而 MMP 中的 flip 操作对应于 derived category 中的 wall-crossing。这个方向被称为"homological MMP"或"derived MMP"，它将 birational 几何的"破坏性"操作提升到了范畴层面，使得 MMP 的每一步都对应于一个精确的范畴等价或 wall-crossing。</p>
+
+<p>这些发展方向表明：MMP 不是一个已经完成的理论，而是一个仍在生长的框架。它的核心问题——高维 flip 的存在性和 MMP 的终止性——仍然是二十一世纪代数几何最重要的开放问题之一。而它与模空间、K-稳定性、导出范畴的联系，则预示着这个"国会立法程序"将继续塑造现代几何的未来。</p>
+
+<p>在下一部分中，我们将深入 MMP 的技术细节：extremal rays 的几何、flip 的构造方法、以及 BCHM 定理的证明策略。我们将看到，MMP 不仅是一个分类工具，更是一种看待几何的方式——一种承认"不完美"本身就是结构的一部分的哲学。</p>

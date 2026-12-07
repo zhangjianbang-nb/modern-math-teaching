@@ -1,0 +1,98 @@
+<h3>一、问题史与上一代方法的瓶颈</h3>
+
+<p>球面稳定同伦群 $\pi_n(S)$ 的 2-局部化分量是代数拓扑中最核心的计算对象之一。其标准计算工具是 Adams 谱序列（ASS），其 $E_2$ 页由 Steenrod 代数 $\mathcal{A}$ 的上同调 Ext 群给出：</p>
+
+$$E_2^{s,t} = \mathrm{Ext}_{\mathcal{A}}^{s,t}(\mathbb{Z}_2, \mathbb{Z}_2) \Longrightarrow \pi_{t-s}(S)^{\wedge}_2$$
+
+<p>其中 $\mathcal{A}$ 是模 2 Steenrod 代数，由 Steenrod 平方 $\mathrm{Sq}^i$（$i \geq 0$，$\deg \mathrm{Sq}^i = i$）生成，满足不稳定性条件 $\mathrm{Sq}^i x = x^2$（当 $|x| = i$ 时）。Adams 谱序列的微分 $d_r: E_r^{s,t} \to E_r^{s+r, t+r-1}$ 将 $E_2$ 页上的 Ext 信息逐步消去，收敛到球面稳定同伦群的 2-局部信息。这一谱序列的收敛性由 Adams 过滤保证，且其所有微分都受到 Steenrod 运算的强烈约束。</p>
+
+<p>从历史来看，Adams 于 1966 年在其经典著作中完成了 $\pi_n(S)$ 在 $n \leq 64$ 范围内的计算（模去偶数阶部分），并利用 Adams 谱序列证明了 Hopf 不变量 1 不在向量场上存在的关键结果。这一工作奠定了此后半个多世纪稳定同伦论的计算范式：先计算 $\mathrm{Ext}_{\mathcal{A}}^{s,t}$，再确定微分模式，最后处理扩张问题。然而，随着计算次数的增加，Adams 谱序列的微分模式变得极为复杂，尤其是在远离对角线 $t - s = n$（固定 $n$，$s$ 增大）的区域，经典的归纳方法逐渐失效。</p>
+
+<p>具体而言，经典方法面临以下结构性瓶颈。第一，$\mathrm{Ext}_{\mathcal{A}}^{s,t}$ 的计算在 $s$ 较大时已知的微分约束不足。虽然 Adams 谱序列的微分满足 $d_r$ 将 filtration 增加 $r$，但在高 $s$ 区域，$E_2$ 页上的元素数目爆炸性增长，而可用的 Steenrod 运算约束（如 Adams 谱序列中的 $Sq^*$ 作用）不足以唯一确定所有微分。第二，扩张问题（extension problem）在经典框架中几乎不可触及。Adams 谱序列的收敛仅给出同伦群的过滤商信息，而真正的同伦群结构取决于扩张，这些扩张在经典设置中缺乏系统性的检测工具。第三，经典 Adams 谱序列在检测某些"隐藏"元素时存在盲区：某些在经典 $E_2$ 页上看似存活但实际被微分消去的元素，其微分只能通过间接手段（如 $K$-理论或 Adams–van Oss 图表）推断，而这些手段的覆盖范围有限。</p>
+
+<p>为了突破这些瓶颈，数学家发展了多种补充工具。下表总结了经典与 motivic 方法在球面稳定同伦群计算中的关键能力对比：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>方法/工具</th>
+<th>核心输入</th>
+<th>覆盖范围</th>
+<th>主要局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经典 Adams 谱序列</td>
+<td>$\mathrm{Ext}_{\mathcal{A}}^{s,t}(\mathbb{Z}_2, \mathbb{Z}_2)$</td>
+<td>$s \leq 12$ 左右完全确定</td>
+<td>高 $s$ 区域微分不确定；扩张不可检测</td>
+</tr>
+<tr>
+<td>Adams–van Oss 图表</td>
+<td>$\mathbb{C}P^\infty$ 上的同伦与 $\mathbb{Z}$ 的 Adams 谱序列</td>
+<td>补充经典 ASS 的微分信息</td>
+<td>仅在特定区域有效；无法产生新无限族</td>
+</tr>
+<tr>
+<td>Smith–Toda 图表</td>
+<td>Smith 同伦与 Toda 括号</td>
+<td>$\pi_n(S)$ 的低维区域</td>
+<td>范围有限；依赖大量手工计算</td>
+</tr>
+<tr>
+<td>$K(1)$-局部同伦</td>
+<td>$ko$ 或 $KO$-理论</td>
+<td>周期性区域（$v_1$-周期族）</td>
+<td>仅检测 $v_1$-周期信息；非周期性区域无效</td>
+</tr>
+<tr>
+<td>$K(2)$-局部同伦</td>
+<td>$E_8$-模形式与椭圆上同调</td>
+<td>$v_2$-周期族（$\beta$ 族部分）</td>
+<td>计算极其复杂；仅覆盖特定同余类</td>
+</tr>
+<tr>
+<td>motivic Adams 谱序列</td>
+<td>$\mathrm{Ext}_{\Gamma}^{s,w,t}(\mathbb{M}_2, \mathbb{M}_2)$</td>
+<td>经典 ASS 的精细细化</td>
+<td>$E_2$ 页计算范围受限；比较映射核未知</td>
+</tr>
+<tr>
+<td>motivic Adams–Novikov 谱序列</td>
+<td>$\mathrm{Ext}_{\Gamma}^{s,w,t}$ 与 motivic Steenrod 代数</td>
+<td>提供经典不可见的微分</td>
+<td>依赖 motivic 计算的已知范围</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>上表中，motivic Adams 谱序列和 motivic Adams–Novikov 谱序列（MANSS）是本文所依赖的核心新工具。要理解它们为何能突破经典瓶颈，需要先回顾 motivic 稳定同伦理论的基本框架。</p>
+
+<p>设 $k$ 是一个域。motivic 稳定同伦理论将经典稳定同伦群 $\pi_n(S)$ 细化为双分次的 motivic 稳定同伦群 $\pi_{w,n}(S)$，其中 $w$ 称为权重（weight），$n$ 称为拓扑次数。具体地，motivic 球面谱 $\mathbb{S}_k$ 的同伦群 $\pi_{w,n}(\mathbb{S}_k)$ 在 $w = n$ 时退化为经典稳定同伦群 $\pi_n(S)$（当 $k = \mathbb{C}$ 时），而在 $k = \mathbb{R}$ 时则与等变正交同伦群相关。motivic Adams 谱序列（MASS）的 $E_2$ 页为</p>
+
+$$E_2^{s,w,t} = \mathrm{Ext}_{\Gamma}^{s,w,t}(\mathbb{M}_2, \mathbb{M}_2) \Longrightarrow \pi_{t-s,w}(S^{\wedge}_2)$$
+
+<p>其中 $\Gamma$ 是 motivic Steenrod 代数（对偶 Steenrod 代数），$\mathbb{M}_2 = H^{*,*}(\mathrm{Spec}\, k; \mathbb{Z}/2)$ 是基域的 motivic 上同调。当 $k = \mathbb{C}$ 时，$\mathbb{M}_2 = \mathbb{Z}_2[\tau]$，其中 $\tau$ 处于双次数 $(0, -1)$；当 $k = \mathbb{R}$ 时，$\mathbb{M}_2 = \mathbb{Z}_2[\rho, \tau]$，其中 $\rho$ 处于双次数 $(1, 0)$，$\tau$ 处于双次数 $(0, -1)$。这一额外的权重分次提供了经典 Adams 谱序列所不具备的过滤层。</p>
+
+<p>关键观察在于：motivic 框架中的 $\tau$-周期性现象使得某些在经典 Adams 谱序列中不可见的微分变得可检测。具体而言，motivic Adams 谱序列中存在关系 $d_r(\tau^k x) = \tau^k d_r(x)$（在适当条件下），这意味着 motivic 微分携带了经典微分所没有的信息。更精确地，$\mathbb{R}$-motivic 谱序列与 $\mathbb{C}$-motivic 谱序列之间的比较映射</p>
+
+$$\pi_{*,*}^{\mathbb{R}}(S) \longrightarrow \pi_{*,*}^{\mathbb{C}}(S) \cong \pi_*(S^{\wedge}_2)$$
+
+<p>将 motivic 信息回推到经典同伦群。这一映射的核与像的结构是 motivic 方法能够产生新结果的关键：若某个 motivic 元素在 $\mathbb{R}$-motivic 设定中被微分消去，但在 $\mathbb{C}$-motivic 设定中存活，则其经典像可能携带经典 Adams 谱序列无法检测的信息。</p>
+
+<p>然而，经典方法在以下具体条件下失效，从而 motivic 工具变得不可或缺。设 $x \in \mathrm{Ext}_{\mathcal{A}}^{s,t}$ 是一个经典 Adams 谱序列 $E_2$ 页上的元素，对应于 $\pi_{t-s}(S)$ 中的一个潜在元素。经典方法无法确定 $x$ 是否被微分消去，当且仅当以下条件同时满足：</p>
+
+<p>(1) 在 $E_2$ 页上，$x$ 所在的双次数 $(s, t)$ 处没有已知微分可以消去 $x$；(2) 在目标位置 $(s+r, t+r-1)$ 处，$E_2$ 页上的元素不足以通过其他微分的组合来间接推断 $d_r(x)$；(3) $x$ 不在 Adams–van Oss 图表或 $K$-理论覆盖的区域内。</p>
+
+<p>在上述条件下，经典 Adams 谱序列无法确定 $x$ 是否收敛到 $\pi_{t-s}(S)$ 中的非零元素。motivic 框架通过引入权重过滤 $w$，将 $x$ 提升为 motivic 元素 $\tilde{x} \in E_2^{s,w,t}$，并在 MANSS 中利用 motivic Steenrod 代数的额外关系来确定微分。若 motivic 微分表明 $\tilde{x}$ 在 motivic 收敛中被消去，则其经典像为零；若 $\tilde{x}$ 存活，则其经典像非零（在适当条件下）。</p>
+
+<p>具体数字方面，经典 Adams 谱序列的 $\mathrm{Ext}_{\mathcal{A}}^{s,t}$ 在 $s \leq 4$ 时已完全计算（Adams 1966），$s = 5$ 时由 Adams 和 later work 基本完成，$s = 6$ 时由 Wang、Zheng 等人的工作部分完成。在高 $s$ 区域（如 $s \geq 8$），$\mathrm{Ext}$ 的计算依赖于大规模计算机辅助计算（如 Bigelow–Bhattacharya 等人的预印本与已发表结果），但微分模式的确定仍然是一个开放问题。例如，在 $s = 7$ 处，$\mathrm{Ext}_{\mathcal{A}}^{7,t}$ 中存在多个元素，其微分行为在经典框架中尚未完全确定。这些未确定的区域正是 motivic 方法可以介入的地方。</p>
+
+<p>此外，经典方法在处理扩张问题时也存在根本性困难。Adams 谱序列的收敛给出同伦群的过滤商，但真正的同伦群结构取决于这些商的扩张方式。例如，$\pi_4(S) \cong \mathbb{Z}_2$ 的生成元 $g$（即 $\eta^2$ 的乘法性质）的确定依赖于对 $E_\infty$ 页上扩张的精细分析。在经典框架中，扩张问题通常只能通过间接手段（如 Adams–van Oss 图表中的特定区域）部分解决，而在高维区域则几乎不可触及。motivic 框架通过权重过滤提供了额外的扩张信息：motivic 同伦群中的扩张结构与经典同伦群中的扩张结构之间存在可比较的关系，这使得某些在经典设置中"不可见"的扩张变得可检测。</p>
+
+<p>另一个经典方法的瓶颈在于周期性现象的检测。已知球面稳定同伦群中存在多个周期性族：$\eta$ 族（周期 2）、$\nu$ 族（周期 8）、$\sigma$ 族（周期 24）、$\alpha$ 族（周期 3 或 6）、$\beta$ 族（周期 4 或 8）、$\gamma$ 族（周期 192）等。这些族的发现依赖于不同的工具：$\eta$ 族和 $\nu$ 族通过 Adams 谱序列的经典微分确定；$\sigma$ 族通过 Adams–van Oss 图表和 Toda 括号确定；$\beta$ 族和 $\gamma$ 族则通过与椭圆上同调和 $K$-理论的关系确定。然而，在这些族之间的"空白"区域（即既不属于已知周期族，也不在经典 Adams 图表覆盖范围内的区域），经典方法几乎无法产生新的无限族。motivic 方法的优势在于其权重过滤可以系统性地覆盖这些空白区域，通过 motivic 提升与回推建立新的无限族。</p>
+
+<p>总结而言，经典 Adams 谱序列在球面稳定同伦群计算中的瓶颈可以归纳为三点：高 $s$ 区域微分模式的不确定性、扩张问题的不可触及性、以及已知周期族之间空白区域的不可覆盖性。motivic 稳定同伦理论通过引入权重过滤和 $\tau$-周期性现象，为突破这些瓶颈提供了新的结构性工具。Bhattacharya、Bobkova 和 Quigley (2024) 正是在这一背景下，系统地利用 motivic Adams–Novikov 谱序列和 motivic-to-classical 比较映射，在经典方法难以触及的区域建立了新的无限族，从而扩展了对 $\pi_*(S)$ 的理解。这一工作的成功不仅在于具体的计算结果，更在于它展示了 motivic 方法作为经典稳定同伦论补充工具的系统性潜力，为后续研究开辟了新的计算路径。</p>

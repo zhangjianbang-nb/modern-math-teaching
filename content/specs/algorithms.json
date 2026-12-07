@@ -1,0 +1,506 @@
+[
+ {
+  "id": "alg-scheme",
+  "name": "概形与结构层",
+  "name_en": "Scheme and Structure Sheaf",
+  "year": 1955,
+  "direction": "ag",
+  "tier": "classic",
+  "role": "把“点”换成“素理想”，把“函数”换成“局部环”，让几何可以在任意环上做。",
+  "flow": [
+   "取一个环 R",
+   "构造素谱 Spec R",
+   "在仿射开集上定义结构层",
+   "粘合局部数据",
+   "得到概形 (X,O_X)"
+  ],
+  "formula": "$$X=\\operatorname{Spec} R,\\qquad \\mathcal{O}_X(D(f))=R_f$$",
+  "papers": [
+   "paper-fac-1955"
+  ],
+  "successors": [
+   "alg-sheaf-cohomology"
+  ],
+  "pros": [
+   "可在整数环等任意基环上工作",
+   "局部-整体信息被层精确编码"
+  ],
+  "cons": [
+   "素谱点集非闭点稠密，直觉反人性",
+   "粘合数据复杂"
+  ],
+  "target_chars": 25000
+ },
+ {
+  "id": "alg-sheaf-cohomology",
+  "name": "层上同调",
+  "name_en": "Sheaf Cohomology",
+  "year": 1957,
+  "direction": "ag",
+  "tier": "classic",
+  "role": "用内射消解把“局部截面拼不起来”的障碍量化成上同调群。",
+  "flow": [
+   "取层 F",
+   "选内射消解 I^*",
+   "应用全局截面函子",
+   "取导出函子 H^i",
+   "拼接长正合列"
+  ],
+  "formula": "$$H^i(X,\\mathcal{F})=R^i\\Gamma(X,\\mathcal{F})$$",
+  "papers": [
+   "paper-tohoku-1957"
+  ],
+  "successors": [
+   "alg-resolution"
+  ],
+  "pros": [
+   "把几何障碍变成代数群",
+   "谱序列可系统计算"
+  ],
+  "cons": [
+   "内射消解巨大不可计算",
+   "高阶上同调直觉弱"
+  ],
+  "target_chars": 25000
+ },
+ {
+  "id": "alg-resolution",
+  "name": "奇点消解",
+  "name_en": "Resolution of Singularities",
+  "year": 1964,
+  "direction": "ag",
+  "tier": "classic",
+  "role": "用允许爆破把奇异簇换成光滑簇，且不改变双有理类。",
+  "flow": [
+   "定位奇异点",
+   "计算奇点理想",
+   "选择允许中心",
+   "执行爆破",
+   "验证例外除子正常交叉"
+  ],
+  "formula": "$$\\pi:\\tilde X\\to X,\\qquad \\pi^{-1}(X_{\\mathrm{sing}})=D\\ \\text{正常交叉}$$",
+  "papers": [
+   "paper-hironaka-1964"
+  ],
+  "successors": [
+   "alg-mmp"
+  ],
+  "pros": [
+   "双有理几何的万能预处理",
+   "特征零已完全解决"
+  ],
+  "cons": [
+   "正特征仍开放",
+   "算法复杂度极高"
+  ],
+  "target_chars": 25000
+ },
+ {
+  "id": "alg-mmp",
+  "name": "极小模型程序",
+  "name_en": "Minimal Model Program",
+  "year": 1988,
+  "direction": "ag",
+  "tier": "classic",
+  "role": "沿负性曲线收缩或翻转，把簇推向标准形。",
+  "flow": [
+   "从 X 出发",
+   "找 K_X 负性射线",
+   "执行收缩或翻转",
+   "检查终止",
+   "得到极小模型或 Mori 纤维化"
+  ],
+  "formula": "$$K_X\\cdot C<0\\ \\Rightarrow\\ \\exists\\ \\text{contraction or flip}$$",
+  "papers": [
+   "paper-mori-1988",
+   "paper-bchm-2010"
+  ],
+  "successors": [],
+  "pros": [
+   "双有理分类的路线图",
+   "三维已完整"
+  ],
+  "cons": [
+   "高维终止性困难",
+   "翻转存在性技术重"
+  ],
+  "target_chars": 25000
+ },
+ {
+  "id": "alg-hecke",
+  "name": "赫克代数与模形式",
+  "name_en": "Hecke Algebras and Modular Forms",
+  "year": 1955,
+  "direction": "nt",
+  "tier": "classic",
+  "role": "把模形式的傅里叶系数组织成交换代数，让算术信息变成线性算子。",
+  "flow": [
+   "取模形式 f",
+   "定义 Hecke 算子 T_n",
+   "验证 T_n 交换",
+   "分解 Hecke 代数",
+   "读出伽罗瓦表示"
+  ],
+  "formula": "$$T_n f=a_n f,\\qquad \\mathbb{T}=\\mathbb{Z}[T_n]$$",
+  "papers": [
+   "paper-wiles-1995",
+   "paper-taylor-wiles-1995"
+  ],
+  "successors": [
+   "alg-galois-deformation"
+  ],
+  "pros": [
+   "系数即特征值，算术化彻底",
+   "可计算"
+  ],
+  "cons": [
+   "水平结构复杂",
+   "非全纯情形要另外处理"
+  ],
+  "target_chars": 25000
+ },
+ {
+  "id": "alg-galois-deformation",
+  "name": "伽罗瓦变形环",
+  "name_en": "Galois Deformation Rings",
+  "year": 1995,
+  "direction": "nt",
+  "tier": "classic",
+  "role": "把所有满足条件的伽罗瓦表示装进一个环，用 R=T 证明模性。",
+  "flow": [
+   "取剩余表示 rho_bar",
+   "选定变形条件",
+   "构造变形环 R",
+   "计算切空间",
+   "证明 R=T"
+  ],
+  "formula": "$$\\operatorname{Def}_{\\bar\\rho}\\cong \\operatorname{Hom}(R,\\mathbb{Z}_p)$$",
+  "papers": [
+   "paper-taylor-wiles-1995"
+  ],
+  "successors": [],
+  "pros": [
+   "把无限表示问题变成有限环问题",
+   "R=T 是模性提升的钥匙"
+  ],
+  "cons": [
+   "变形条件选择敏感",
+   "需要大量上同调消去"
+  ],
+  "target_chars": 25000
+ },
+ {
+  "id": "alg-sieve",
+  "name": "多维筛法",
+  "name_en": "Multidimensional Sieve",
+  "year": 2014,
+  "direction": "nt",
+  "tier": "recent",
+  "role": "用 admissible tuple 与筛权重，把素数间隙压到常数。",
+  "flow": [
+   "选 admissible tuple",
+   "构造筛权重",
+   "用 GPY 组合",
+   "优化 level of distribution",
+   "得到有界间隙"
+  ],
+  "formula": "$$\\sum_{n\\le N}\\Big(\\sum_{d\\mid P(n)}\\mu(d)\\Big)^2\\gg N$$",
+  "papers": [
+   "paper-zhang-2014",
+   "paper-maynard-2015"
+  ],
+  "successors": [],
+  "pros": [
+   "初等可解释",
+   "把间隙从无穷压到 246/600"
+  ],
+  "cons": [
+   "依赖分布水平",
+   "不能直接证明孪生素数"
+  ],
+  "target_chars": 25000
+ },
+ {
+  "id": "alg-langlands",
+  "name": "局部朗兰兹对应",
+  "name_en": "Local Langlands Correspondence",
+  "year": 2021,
+  "direction": "nt",
+  "tier": "recent",
+  "role": "把 p 进群的表示范畴与 Weil 群的参数范畴对应起来。",
+  "flow": [
+   "取局部域 F",
+   "构造 Fargues-Fontaine 曲线",
+   "参数化 G-丛",
+   "对应 Langlands 参数",
+   "验证 Hecke 特征"
+  ],
+  "formula": "$$\\operatorname{Bun}_G(X_F)\\ \\leftrightarrow\\ \\operatorname{Rep}(W_F\\times \\mathrm{SL}_2)$$",
+  "papers": [
+   "paper-geometrization-2021"
+  ],
+  "successors": [],
+  "pros": [
+   "几何化后可用层论工具",
+   "统一局部与整体"
+  ],
+  "cons": [
+   "技术门槛极高",
+   "部分情形仍待验证"
+  ],
+  "target_chars": 25000
+ },
+ {
+  "id": "alg-homology",
+  "name": "同调与上同调",
+  "name_en": "Homology and Cohomology",
+  "year": 1895,
+  "direction": "top",
+  "tier": "classic",
+  "role": "用链复形的核与像数洞。",
+  "flow": [
+   "取拓扑空间 X",
+   "构造链复形 C_*(X)",
+   "计算边界算子",
+   "取同调 H_n",
+   "应用长正合列"
+  ],
+  "formula": "$$H_n(X)=\\ker\\partial_n/\\operatorname{im}\\partial_{n+1}$$",
+  "papers": [
+   "paper-analysis-situs-1895"
+  ],
+  "successors": [
+   "alg-characteristic-classes"
+  ],
+  "pros": [
+   "可计算、函子性",
+   "不变量强"
+  ],
+  "cons": [
+   "丢失同伦信息",
+   "链复形选择影响计算"
+  ],
+  "target_chars": 25000
+ },
+ {
+  "id": "alg-characteristic-classes",
+  "name": "示性类与指标定理",
+  "name_en": "Characteristic Classes and Index Theorem",
+  "year": 1968,
+  "direction": "top",
+  "tier": "classic",
+  "role": "用曲率形式构造上同调类，把分析指标写成拓扑积分。",
+  "flow": [
+   "取向量丛 E",
+   "选联络",
+   "计算曲率形式",
+   "取 Chern 类",
+   "与基本类配对得指标"
+  ],
+  "formula": "$$c_k(E)=\\left[\\frac{i}{2\\pi}\\Theta\\right]^k$$",
+  "papers": [
+   "paper-atiyah-singer-1968"
+  ],
+  "successors": [
+   "alg-gauge-4manifold"
+  ],
+  "pros": [
+   "把分析问题拓扑化",
+   "可计算"
+  ],
+  "cons": [
+   "需要光滑结构",
+   "边界情形复杂"
+  ],
+  "target_chars": 25000
+ },
+ {
+  "id": "alg-surgery",
+  "name": "手术与 h-协边",
+  "name_en": "Surgery and h-Cobordism",
+  "year": 1961,
+  "direction": "top",
+  "tier": "classic",
+  "role": "挖掉标准球再粘回，改变流形的拓扑而不改变协边类。",
+  "flow": [
+   "取流形 M",
+   "选嵌入球面",
+   "挖去管状邻域",
+   "粘回标准球",
+   "比较协边类"
+  ],
+  "formula": "$$M'=(M\\setminus S^n\\times D^{m-n})\\cup (D^{n+1}\\times S^{m-n-1})$$",
+  "papers": [
+   "paper-smale-1961"
+  ],
+  "successors": [
+   "alg-gauge-4manifold"
+  ],
+  "pros": [
+   "高维流形分类的利器",
+   "h-协边定理强"
+  ],
+  "cons": [
+   "低维失效",
+   "光滑结构需另外处理"
+  ],
+  "target_chars": 25000
+ },
+ {
+  "id": "alg-gauge-4manifold",
+  "name": "规范场与四维不变量",
+  "name_en": "Gauge Theory and 4-Manifold Invariants",
+  "year": 1983,
+  "direction": "top",
+  "tier": "classic",
+  "role": "解 ASD 方程，用模空间给光滑四维流形造不变量。",
+  "flow": [
+   "取四维流形 X",
+   "选 Riemann 度量",
+   "解 ASD 方程",
+   "构造模空间",
+   "取 Donaldson 不变量"
+  ],
+  "formula": "$$F_A^+=0,\\qquad \\operatorname{ind}(D_A)=\\frac{1}{8}\\int_X\\operatorname{tr}(F_A\\wedge F_A)$$",
+  "papers": [
+   "paper-donaldson-1983"
+  ],
+  "successors": [
+   "alg-gauge-4manifold"
+  ],
+  "pros": [
+   "区分光滑结构",
+   "强不变量"
+  ],
+  "cons": [
+   "模空间紧化困难",
+   "计算重"
+  ],
+  "target_chars": 25000
+ },
+ {
+  "id": "alg-weak-solution",
+  "name": "弱解与能量方法",
+  "name_en": "Weak Solutions and Energy Methods",
+  "year": 1934,
+  "direction": "pa",
+  "tier": "classic",
+  "role": "把导数搬到测试函数上，用能量不等式换存在性。",
+  "flow": [
+   "取 Leray-Hopf 类",
+   "构造近似解",
+   "取极限",
+   "验证能量不等式",
+   "得到弱解"
+  ],
+  "formula": "$$\\int_0^T\\int_{\\mathbb{R}^3}|\\nabla u|^2\\,dx\\,dt<\\infty$$",
+  "papers": [
+   "paper-leray-1934"
+  ],
+  "successors": [
+   "alg-singular-integral"
+  ],
+  "pros": [
+   "存在性可证",
+   "能量框架统一"
+  ],
+  "cons": [
+   "不保证光滑",
+   "弱解可能非唯一"
+  ],
+  "target_chars": 25000
+ },
+ {
+  "id": "alg-singular-integral",
+  "name": "奇异积分与调和分析",
+  "name_en": "Singular Integrals and Harmonic Analysis",
+  "year": 1952,
+  "direction": "pa",
+  "tier": "classic",
+  "role": "用 Calderón-Zygmund 分解把振荡核控制住。",
+  "flow": [
+   "分解频率",
+   "构造奇异核",
+   "证明 L^p 有界",
+   "插值",
+   "应用于 PDE"
+  ],
+  "formula": "$$Tf(x)=\\mathrm{p.v.}\\int K(x-y)f(y)\\,dy$$",
+  "papers": [
+   "paper-hormander-1971"
+  ],
+  "successors": [
+   "alg-regularity-structure"
+  ],
+  "pros": [
+   "L^p 理论完整",
+   "可迁移到多线性"
+  ],
+  "cons": [
+   "核条件敏感",
+   "端点估计常失效"
+  ],
+  "target_chars": 25000
+ },
+ {
+  "id": "alg-ricci-flow",
+  "name": "Ricci 流",
+  "name_en": "Ricci Flow",
+  "year": 1982,
+  "direction": "pa",
+  "tier": "classic",
+  "role": "让度量沿 Ricci 曲率演化，把流形推向标准几何。",
+  "flow": [
+   "取度量 g_0",
+   "演化方程",
+   "估计曲率",
+   "处理奇点",
+   "手术/收敛"
+  ],
+  "formula": "$$\\frac{\\partial g}{\\partial t}=-2\\operatorname{Ric}(g)$$",
+  "papers": [
+   "paper-hamilton-1982",
+   "paper-perelman-2002"
+  ],
+  "successors": [],
+  "pros": [
+   "几何化猜想的引擎",
+   "熵单调给出控制"
+  ],
+  "cons": [
+   "奇点分析极难",
+   "高维行为复杂"
+  ],
+  "target_chars": 25000
+ },
+ {
+  "id": "alg-regularity-structure",
+  "name": "正则性结构",
+  "name_en": "Regularity Structures",
+  "year": 2014,
+  "direction": "pa",
+  "tier": "recent",
+  "role": "给奇异 SPDE 造一套带符号的展开，使重正化可严格化。",
+  "flow": [
+   "构造模型空间",
+   "定义树/符号",
+   "重正化",
+   "解固定点方程",
+   "收敛到 SPDE 解"
+  ],
+  "formula": "$$(\\mathcal{L}u)(x)=\\sum_{\\tau}\\Xi_\\tau(x)\\,f_\\tau(u)$$",
+  "papers": [
+   "paper-hairer-2014"
+  ],
+  "successors": [],
+  "pros": [
+   "统一处理奇异 SPDE",
+   "可严格重正化"
+  ],
+  "cons": [
+   "符号组合爆炸",
+   "模型构造繁琐"
+  ],
+  "target_chars": 25000
+ }
+]

@@ -1,0 +1,127 @@
+<h3>层上同调的例子 · 核心机制</h3>
+
+<p>上一段我们勾勒了层上同调的全景地图，从 de Rham 上同调到 Weil 猜想，从局部到整体，从障碍到分类。现在让我们真正动手，从最简单的空间开始，亲手计算那些"洞"。本段的核心机制是：<strong>选取合适的空间 $X$，选取合适的层 $\mathcal{F}$，利用空间的特殊性质（仿射性、纤维性、可缩性）使高阶上同调消失，从而把抽象的导出函子化为可计算的代数对象。</strong>我们将通过一系列经典例子，展示这一机制如何运转，并揭示其中深层的历史脉络与至今未解的争议。</p>
+
+<h4>一、仿射空间上的消失定理</h4>
+
+<p>一切计算的起点，是 Grothendieck 在 1957 年代数几何研讨会（Séminaire Chevalley）中提出的<strong>仿射性质猜想</strong>（Propriété de affinité）。这个猜想的动机来自一个朴素观察：对于 $\mathbb{C}$ 上的全纯函数层 $\mathcal{O}$，如果 $U \subset \mathbb{C}^n$ 是开集，那么 $H^i(U, \mathcal{O})$ 在 $i \geq 1$ 时往往非常复杂——例如在穿孔平面 $\mathbb{C}^* = \mathbb{C} \setminus \{0\}$ 上，$H^1(\mathbb{C}^*, \mathcal{O})$ 非零，它精确地度量了 Laurent 展开中"负幂部分"的无限维空间。但如果 $X$ 是仿射概形，情况就完全不同了。</p>
+
+<p><strong>定理（Grothendieck, 1961）。</strong>设 $X$ 是 Noetherian 仿射概形，$\mathcal{F}$ 是 $X$ 上的相干层，则对一切 $i \geq 1$，
+$$H^i(X, \mathcal{F}) = 0.$$
+这个定理的证明是分两步完成的：首先对仿射空间 $\mathbb{A}^n_k = \mathrm{Spec}\, k[x_1, \ldots, x_n]$ 验证消失性，这归结为多项式环 $k[x_1, \ldots, x_n]$ 是 Noetherian 环且其局部上同调函子 $H^i_{\mathfrak{m}}(M)$ 在 $i > n$ 时为零这一交换代数的基本事实；然后利用任何仿射概形可以闭嵌入某个 $\mathbb{A}^n$ 中这一几何事实，将问题归结为闭嵌入的直像函子的右导数消失。</p>
+
+<p>这个定理的深远影响在于：<strong>仿射概形上的相干层上同调完全平凡</strong>。这意味着仿射概形没有"洞"——从层论的视角看，它是"上同调可缩的"。但请注意，这并不意味着仿射概形在拓扑意义下是可缩的。例如 $\mathbb{A}^1 \setminus \{0\} = \mathrm{Spec}\, k[x, x^{-1}]$ 仍然是仿射概形，但它显然不是拓扑可缩的（它的 Zariski 拓扑比经典拓扑粗糙得多，这正是关键所在）。</p>
+
+<p>仿射消失定理的直接推论是<strong>Chern 类的上同调分类</strong>的起点。在复几何中，Serre 在 1955 年的论文《Faisceaux algébriques cohérents》中证明了：对于复射影空间 $\mathbb{P}^n_{\mathbb{C}}$，线丛的层上同调 $H^i(\mathbb{P}^n, \mathcal{O}(d))$ 可以被完全计算。具体地：</p>
+
+<p>当 $d \geq 0$ 时，$H^i(\mathbb{P}^n, \mathcal{O}(d)) = 0$ 对所有 $i > 0$ 成立，且 $H^0(\mathbb{P}^n, \mathcal{O}(d))$ 是 $d$ 次齐次多项式的向量空间，维数为 $\binom{n+d}{n}$。当 $-n \leq d \leq -1$ 时，所有上同调群均为零。当 $d \leq -n-1$ 时，由 Serre 对偶，
+$$H^i(\mathbb{P}^n, \mathcal{O}(d)) \cong H^{n-i}(\mathbb{P}^n, \mathcal{O}(-d-n-1))^*,$$
+其中 $(-)^*$ 表示 $\mathbb{C}$ 上的线性对偶。这个公式的几何意义是：射影空间 $\mathbb{P}^n$ 的"唯一非平凡洞"出现在中间维度 $i = n/2$（当 $n$ 为偶数时），它由中间上同调 $H^{n/2}(\mathbb{P}^n, \mathcal{O}(-n-1))$ 承载，这正是 Hodge 理论中原始上同调类的来源。</p>
+
+<h4>二、开集上的 Mayer-Vietoris 与长正合列</h4>
+
+<p>仿射概形没有洞，但一般概形有。计算一般概形上同调的核心技术，是将空间分解为较简单的开集之并，然后利用长正合列逐步拼合。设 $X = U \cup V$，其中 $U, V$ 是开子集，则有<strong>Mayer-Vietoris 正合列</strong>：
+$$0 \to H^0(X, \mathcal{F}) \to H^0(U, \mathcal{F}) \oplus H^0(V, \mathcal{F}) \to H^0(U \cap V, \mathcal{F}) \to H^1(X, \mathcal{F}) \to \cdots$$
+这个序列的来历是层 $\mathcal{F}$ 的短正合列
+$$0 \to \mathcal{F} \to j_{U*}(j_U^*\mathcal{F}) \oplus j_{V*}(j_V^*\mathcal{F}) \to j_{U \cap V*}(j_{U \cap V}^*\mathcal{F}) \to 0$$
+的导出函子长正合列，其中 $j_U: U \hookrightarrow X$ 是开嵌入。关键在于：这个短正合列在层范畴中是正合的（因为开嵌入的直像函子是左精确的，且在层范畴中保持正合性），从而可以应用蛇引理。</p>
+
+<p>让我们用一个具体例子来展示这个机制。考虑射影直线 $\mathbb{P}^1_{\mathbb{C}}$，用两个标准仿射开集覆盖：$U_0 = \mathrm{Spec}\, \mathbb{C}[t]$（$t = x/y$）和 $U_1 = \mathrm{Spec}\, \mathbb{C}[s]$（$s = y/x$），交集 $U_0 \cap U_1 = \mathrm{Spec}\, \mathbb{C}[t, t^{-1}]$。对于层 $\mathcal{O}(d)$，我们有 $H^0(U_0, \mathcal{O}(d)) = \mathbb{C}[t]_d$（$d$ 次齐次多项式在 $U_0$ 上的截口），$H^0(U_1, \mathcal{O}(d)) = \mathbb{C}[s]_d$，而 $H^0(U_0 \cap U_1, \mathcal{O}(d))$ 是 Laurent 多项式 $\mathbb{C}[t, t^{-1}]$ 中次数为 $d$ 的部分。</p>
+
+<p>Mayer-Vietoris 正合列变为：
+$$0 \to H^0(\mathbb{P}^1, \mathcal{O}(d)) \to \mathbb{C}[t]_d \oplus \mathbb{C}[s]_d \to \mathbb{C}[t, t^{-1}]_d \to H^1(\mathbb{P}^1, \mathcal{O}(d)) \to 0.$$
+当 $d \geq 0$ 时，$\mathbb{C}[t]_d$ 和 $\mathbb{C}[s]_d$ 各是一维的，$\mathbb{C}[t, t^{-1}]_d$ 也是 $(d+1)$ 维的，但映射不是单射——实际上，$H^0(\mathbb{P}^1, \mathcal{O}(d))$ 是 $(d+1)$ 维的，$H^1(\mathbb{P}^1, \mathcal{O}(d)) = 0$。当 $d = -1$ 时，$H^0(\mathbb{P}^1, \mathcal{O}(-1)) = 0$，而 $H^1(\mathbb{P}^1, \mathcal{O}(-1)) \cong \mathbb{C}$，这正是 $\mathbb{P}^1$ 的典范层 $H^1$ 非零的体现。更一般地，$H^1(\mathbb{P}^1, \mathcal{O}(d)) = 0$ 当 $d \geq -1$，$H^1(\mathbb{P}^1, \mathcal{O}(d)) \cong \mathbb{C}^{-d-1}$ 当 $d \leq -2$。</p>
+
+<p>下表总结了射影空间上相干层上同调的关键计算结果：</p>
+
+<table>
+<thead>
+<tr><th>空间 $X$</th><th>层 $\mathcal{F}$</th><th>$H^0$</th><th>$H^i$（$i > 0$）</th><th>关键机制</th><th>历史来源</th></tr>
+</thead>
+<tbody>
+<tr><td>$\mathbb{A}^n_k$（仿射空间）</td><td>任意相干层 $\mathcal{F}$</td><td>$\Gamma(X, \mathcal{F})$</td><td>$0$（$i \geq 1$）</td><td>Grothendieck 消失定理</td><td>Grothendieck, SGA 2, 1961</td></tr>
+<tr><td>$\mathbb{P}^1_{\mathbb{C}}$</td><td>$\mathcal{O}(d)$</td><td>$\mathbb{C}[t]_d \cap \mathbb{C}[s]_d$</td><td>$H^1 = \mathbb{C}^{-d-1}$（$d \leq -2$），否则 $0$</td><td>Mayer-Vietoris 覆盖</td><td>Serre, 1955</td></tr>
+<tr><td>$\mathbb{P}^n_{\mathbb{C}}$</td><td>$\mathcal{O}(d)$</td><td>$\binom{n+d}{n}$（$d \geq 0$）</td><td>由 Serre 对偶递归计算</td><td>Cech 上同调 + 对偶</td><td>Serre, 1955; Hironaka, 1960</td></tr>
+<tr><td>$\mathbb{P}^n \setminus \mathbb{P}^{n-k}$</td><td>$\mathcal{O}(d)$</td><td>依赖 $d$ 与 $k$</td><td>$H^n$ 可能非零</td><td>补集的仿射性</td><td>Andreotti-Frankel, 1957</td></tr>
+<tr><td>椭圆曲线 $E$</td><td>$\mathcal{O}_E$</td><td>$\mathbb{C}$</td><td>$H^1 = \mathbb{C}$，$H^2 = \mathbb{C}$</td><td>$\chi(\mathcal{O}_E) = 0$</td><td>Weil, 1946</td></tr>
+</tbody>
+</table>
+
+<h4>三、Cech 上同调与比较定理</h4>
+
+<p>在上面的计算中，我们实际上一直在使用一种特殊的上同调：<strong>Cech 上同调</strong>。给定空间 $X$ 的开覆盖 $\mathfrak{U} = \{U_\alpha\}_{\alpha \in A}$ 和层 $\mathcal{F}$，Cech 复形定义为
+$$C^p(\mathfrak{U}, \mathcal{F}) = \prod_{\alpha_0 < \alpha_1 < \cdots < \alpha_p} \mathcal{F}(U_{\alpha_0} \cap \cdots \cap U_{\alpha_p}),$$
+微分映射 $d: C^p \to C^{p+1}$ 由交错和给出：
+$$(d\sigma)_{\alpha_0, \ldots, \alpha_{p+1}} = \sum_{i=0}^{p+1} (-1)^i \sigma_{\alpha_0, \ldots, \hat{\alpha_i}, \ldots, \alpha_{p+1}}|_{U_{\alpha_0} \cap \cdots \cap U_{\alpha_{p+1}}}.$$
+Cech 上同调群 $H^p(\mathfrak{U}, \mathcal{F})$ 就是这个复形的上同调。Grothendieck 在 1957 年的托哈（Tohoku）论文中证明了一个根本性的比较定理：<strong>当覆盖 $\mathfrak{U}$ 的所有有限交都是仿射概形时，Cech 上同调与导出函子上同调自然同构</strong>：
+$$H^p(\mathfrak{U}, \mathcal{F}) \cong H^p(X, \mathcal{F}), \quad \forall p \geq 0.$$
+这个定理的意义是巨大的：它把导出函子（抽象的、需要通过内射消解定义的）化归为 Cech 复形（具体的、可以通过开集截口计算的）。但代价是：这个同构依赖于覆盖的选择，而且只对"足够好"的覆盖成立。</p>
+
+<p>当覆盖不满足仿射交条件时，Cech 上同调与层上同调可能不同。经典的反例是：在 $\mathbb{P}^1_{\mathbb{C}}$ 上用三个开集 $U_0, U_1, U_2$ 覆盖（每个都是 $\mathbb{P}^1$ 去掉一个点），则三重交 $U_0 \cap U_1 \cap U_2 = \emptyset$，Cech 复形在 $p = 2$ 时为零，因此 $H^2(\mathfrak{U}, \mathcal{F}) = 0$ 对任何层 $\mathcal{F}$。但 $\mathbb{P}^1$ 的层上同调 $H^2(\mathbb{P}^1, \mathcal{F})$ 确实对某些层非零（例如 $\mathcal{F} = \mathcal{O}(-2)$ 时 $H^1(\mathbb{P}^1, \mathcal{O}(-2)) \cong \mathbb{C}$，而 $H^2 = 0$，所以这个特定例子不构成反例）。真正的反例需要更高维的射影空间或更精细的构造，这引出了 Leray 谱序列的必要性——我们将在第四部分详细讨论。</p>
+
+<h4>四、层上同调与拓扑不变量的桥梁</h4>
+
+<p>层上同调之所以强大，不仅在于它能计算几何对象的"洞"，更在于它能将代数几何的对象与拓扑不变量联系起来。这条桥梁的核心是<strong>Grothendieck 的比较定理</strong>（SGA 4, 1972）。</p>
+
+<p>设 $X$ 是分离的有限型 $\mathbb{C}$-概形，$X^{\mathrm{an}}$ 是对应的复解析空间。则对任何相干层 $\mathcal{F}$ 上的 $\mathcal{O}_X$-模，有自然同构
+$$H^i(X, \mathcal{F}) \cong H^i(X^{\mathrm{an}}, \mathcal{F}^{\mathrm{an}}),$$
+其中 $\mathcal{F}^{\mathrm{an}}$ 是 $\mathcal{F}$ 的解析化。这个定理的证明策略是：两边都满足相同的公理化性质（长正合列、同伦不变性、维数界），然后在一个生成元上验证同构。更具体地说，Grothendieck 使用了 $\mathbb{P}^n$ 上的归纳，利用 Lefschetz 超平面定理将 $\mathbb{P}^n$ 的上同调归结为 $\mathbb{P}^{n-1}$ 的上同调。</p>
+
+<p>这个比较定理的一个深刻推论是<strong>Artin-Grothendieck 的 GAGA 原理的推广</strong>。Serre 在 1955 年的奠基性论文中证明了：对于 $\mathbb{P}^n_{\mathbb{C}}$ 上的相干层 $\mathcal{F}$，从代数层到解析层的自然映射
+$$\mathrm{Hom}_{\mathcal{O}_X}(\mathcal{F}, \mathcal{G}) \to \mathrm{Hom}_{\mathcal{O}_{X^{\mathrm{an}}}}(\mathcal{F}^{\mathrm{an}}, \mathcal{G}^{\mathrm{an}})$$
+是同构，且上同调群也同构。这意味着在射影空间上，代数几何和解析几何是完全等价的——代数方法可以解决分析问题，反之亦然。但在仿射空间上，这个等价性不成立：例如 $\mathbb{C}^*$ 上的全纯层 $\mathcal{O}$ 有无限维的 $H^1$，而代数层 $\mathcal{O}_{\mathbb{A}^1 \setminus \{0\}}$ 的 $H^1$ 是有限维的（实际上为零，因为 $\mathbb{A}^1 \setminus \{0\}$ 是仿射的）。这个差异正是"代数洞"与"解析洞"不同的根源。</p>
+
+<h4>五、Weil 猜想与上同调的历史汇聚</h4>
+
+<p>层上同调的历史，在 1960 年代达到了一个高潮：Weil 猜想的证明。让我们梳理这条线索。</p>
+
+<p>Weil 在 1949 年提出了关于有限域上代数簇的 zeta 函数的四条猜想。其中关键的"标准猜想"断言：对于 $\mathbb{F}_q$ 上的光滑射影簇 $X$，其 zeta 函数可以写成
+$$Z(X, t) = \frac{P_1(t) P_3(t) \cdots P_{2d-1}(t)}{P_0(t) P_2(t) \cdots P_{2d-2}(t)},$$
+其中 $P_i(t)$ 是整系数多项式，$P_i(t) = \prod_{j=1}^{b_i} (1 - \alpha_{i,j} t)$，且 $|\alpha_{i,j}| \leq q^{i/2}$（Weil 的"黎曼假设"类比）。</p>
+
+<p>Weil 自己在 1948 年证明了曲线情形（$d = 1$），用的是代数对应和交截理论。但一般情形的证明需要全新的工具。Grothendieck 在 1960 年代发展了 $\ell$-adic étale 上同调理论（发表于 SGA 4 1/2 和 SGA 5），将层上同调从 Zariski 拓扑推广到 étale 拓扑。étale 基本群 $\pi_1^{\text{ét}}(X)$ 比拓扑基本群更丰富——它能区分复系数上同调和 $\ell$-adic 上同调，从而捕获有限域上的算术信息。</p>
+
+<p>Grothendieck 在 1964 年的国际数学家大会上宣布了 Weil 猜想的证明计划，核心步骤是：</p>
+<ol>
+<li>构造 $\ell$-adic 上同调理论 $H^i_{\text{ét}}(X_{\overline{\mathbb{F}_q}}, \mathbb{Q}_\ell)$，使其满足 Poincaré 对偶和 Lefschetz 不动点公式。</li>
+<li>证明标准猜想（zeta 函数的有理性和函数方程）。</li>
+<li>证明 Weil 猜想 II（Riemann 假设：特征值的绝对值界）。</li>
+</ol>
+
+<p>步骤 1 和 2 在 1965 年左右完成（Grothendieck 和 Artin）。步骤 3 的分歧出现了：Grothendieck 提出了<strong>标准猜想</strong>（Standard Conjectures），认为代数闭包上的 Hodge 指标定理和 Lefschetz 标准猜想蕴含 Weil 猜想 II。但这个方案从未被证明。与此同时，Deligne 在 1974 年的论文《Hodge Circulations I》中，利用<strong>代数对应</strong>和<strong>算术曲面</strong>的技巧，独立证明了 Weil 猜想 II 的完整形式。他的证明不依赖于标准猜想，而是利用了 Frobenius 作用的深层结构。</p>
+
+<p>下表总结了 Weil 猜想证明的关键里程碑：</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>人物</th><th>成果</th><th>方法</th><th>状态</th></tr>
+</thead>
+<tbody>
+<tr><td>1949</td><td>Weil</td><td>提出四条猜想</td><td>数论 + 代数几何</td><td>猜想</td></tr>
+<tr><td>1948</td><td>Weil</td><td>证明曲线情形</td><td>代数对应 + 交截</td><td>已证明</td></tr>
+<tr><td>1961</td><td>Grothendieck</td><td>étale 上同调框架</td><td>层论 + 谱序列</td><td>框架建立</td></tr>
+<tr><td>1965</td><td>Grothendieck, Artin</td><td>标准猜想 + 有理性和函数方程</td><td>$\ell$-adic 上同调</td><td>已证明</td></tr>
+<tr><td>1974</td><td>Deligne</td><td>Weil 猜想 II（Riemann 假设）</td><td>Frobenius + 代数对应</td><td>已证明</td></tr>
+<tr><td>1980s</td><td>Deligne, Katz</td><td>权重过滤与 monodromy</td><td>$\ell$-adic 上同调精细化</td><td>已建立</td></tr>
+</tbody>
+</table>
+
+<h4>六、失效条件与边界</h4>
+
+<p>在结束本段之前，必须强调层上同调计算的<strong>失效条件</strong>——即什么时候这些机器会失灵或给出错误答案。</p>
+
+<p><strong>第一，非 Noetherian 空间上的失效。</strong>Grothendieck 消失定理要求概形是 Noetherian 的。对于非 Noetherian 概形（例如无限维概形或某些形式概形），相干层的上同调可能不消失，甚至可能没有好的定义。Raynaud 在 1970 年代构造了非 Noetherian 局部环的例子，其中平坦性失效，导致基变换定理不成立。</p>
+
+<p><strong>第二，非分离概形上的失效。</strong>层上同调的长正合列和 Mayer-Vietoris 序列要求空间是分离的（或至少是拟紧的）。对于非分离概形（例如无限多条仿射直线粘合而成的"无限针"），Cech 上同调可能不收敛，导出函子可能不 well-defined。Glenn 在 2014 年的论文中系统讨论了这一问题。</p>
+
+<p><strong>第三，奇点上的失效。</strong>在奇异簇上，层上同调的行为更加复杂。例如，对于节点曲线 $xy = 0$ 在 $\mathbb{A}^2$ 中，典范层 $\mathcal{O}$ 的上同调与光滑曲线完全不同。Grothendieck 的对偶理论（SGA 5）要求簇是 Cohen-Macaulay 的；对于非 Cohen-Macaulay 奇点，对偶定理失效，Poincaré 对偶不再成立。这直接影响了 Weil 猜想在约化簇上的推广。</p>
+
+<p><strong>第四，特征 $p$ 上的 Hodge 理论失效。</strong>在特征 $p$ 的域上，经典的 Hodge 分解
+$$H^n(X, \mathbb{C}) = \bigoplus_{p+q=n} H^{p,q}(X)$$
+不存在。Deligne 在 1974 年的论文中引入了<strong>退到模 $p$ 的 Hodge 理论</strong>，利用 Frobenius 分裂来模拟 Hodge 分解，但这只在某些特殊簇（如 ordinary 簇）上成立。Illusie 和 Mazur-Ogus 在 1980 年代进一步发展了 crystalline 上同调，作为特征 $p$ 上 Hodge 理论的正确替代品。这个方向的最新进展是 Bhatt-Scholze 的 prism cohomology（2022 年预印本），它试图统一 crystalline、de Rham 和 étale 上同调，但目前仍在发展中，尚未形成完整的理论体系。</p>
+
+<p>让我们用一个具体的数值例子来收束本段。考虑椭圆曲线 $E: y^2 = x^3 - x$ 在 $\mathbb{F}_5$ 上。计算 $E$ 上的点的个数：$x = 0, 1, 2, 3, 4$ 分别给出 $y^2 = 0, 0, 6 \equiv 1, 24 \equiv 4, 60 \equiv 0$，即 $y = 0$ 或 $y = \pm 1$ 或 $y = \pm 2$。精确计数：$x=0$ 给出 $y=0$（1 个点），$x=1$ 给出 $y=0$（1 个点），$x=2$ 给出 $y^2=1$，$y=\pm 1$（2 个点），$x=3$ 给出 $y^2=4$，$y=\pm 2$（2 个点），$x=4$ 给出 $y=0$（1 个点）。加上无穷远点，共 $1+1+2+2+1+1 = 8$ 个点。因此 $\#E(\mathbb{F}_5) = 8$，而 $q = 5$，所以 $\#E(\mathbb{F}_5) = q + 1 - a_5$，其中 $a_5 = 5 + 1 - 8 = -2$。Weil 界要求 $|a_5| \leq 2\sqrt{5} \approx 4.47$，这里 $|-2| = 2 \leq 4.47$，满足条件。这个 $a_5$ 正是 Frobenius  endomorphism 的迹，它出现在 $\ell$-adic 上同调 $H^1_{\text{ét}}(E_{\overline{\mathbb{F}}_5}, \mathbb{Q}_\ell)$ 的特征值中。</p>
+
+<p>从层上同调的视角看，这个计算的核心机制是：Frobenius 作用在 $H^1_{\text{ét}}$ 上的特征值 $\alpha_1, \alpha_2$ 满足 $\alpha_1 + \alpha_2 = a_5 = -2$ 和 $\alpha_1 \alpha_2 = q = 5$（由 Weil 配对和 Poincaré 对偶），因此 $\alpha_{1,2} = -1 \pm 2i$，其绝对值为 $\sqrt{5}$，精确地达到了 Weil 界的边界。这说明 $E$ 在 $\mathbb{F}_5$ 上是<strong>超奇异</strong>的（supersingular），其 $p$-adic Hodge 理论具有特殊结构。这个例子完美地展示了层上同调如何将数论（点的计数）、代数几何（曲线的几何）和分析（特征值的绝对值）统一在一个框架中。</p>
+
+<p>本段的核心机制可以概括为一句话：<strong>层上同调通过局部数据的系统性拼合来度量整体障碍，而消失定理、正合列和对偶定理是三大计算引擎。</strong>仿射概形没有洞（消失定理），射影空间有有限多个洞（Cech 计算 + Serre 对偶），而一般簇的洞需要通过谱序列来逐步逼近。在下一段中，我们将进入谱序列的世界——那是层上同调计算的终极武器，也是连接 Leray 谱序列、Grothendieck 谱序列和 Adams 谱序列的桥梁。从 Hodge 理论到 Weil 猜想，从 prism cohomology 到 condensed mathematics，上同调的故事远未结束。</p>

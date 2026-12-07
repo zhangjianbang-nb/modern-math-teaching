@@ -1,0 +1,98 @@
+<h3>概形的例子与反例 · 未来与自测</h3>
+
+<p>概形理论的第一个重大成果，是格罗滕迪克在 1960 年出版的《代数几何基础》(IHES, Publications Mathématiques No. 7 and No. 11) 中建立的完整框架。然而，格罗滕迪克本人并未在这部巨著中给出概形理论的所有推论——他更关注的是公理化体系的建立。真正将概形理论推向具体应用的工作，在此后数十年中由多位数学家接力完成。理解这些后续发展的脉络，有助于我们把握概形理论的未来方向，也能帮助我们设计更有效的自测题目来检验自身的理解深度。</p>
+
+<p>从历史线索来看，概形理论的后续发展可以大致分为三个浪潮。第一个浪潮发生在 1960 年代末到 1970 年代，核心人物是格罗滕迪克的学生们。1970 年代，Deligne 与 Mumford 在《Irreducibility of Moduli Spaces of Algebraic Curves》(1969) 中首次系统地使用了堆(Stack)的概念来处理模空间的粗劣性。这一工作直接源于对概形层 $\mathcal{M}$ 的自同构群无法被概形态射充分捕捉这一观察：存在概形 $X$ 和一族 $X$ 上的曲线，其自同构群是非平凡的有限群，使得模问题在概形范畴内没有解。Mumford 在 1983 年的几何不变量论论文集(GIT)中进一步展示了如何通过商构造来绕过这一困难。</p>
+
+<p>第二个浪潮发生在 1990 年代到 2000 年代，以导出代数几何(Derived Algebraic Geometry)的诞生为标志。1990 年代，Cibulka、Hovey、Lydinsky 等人在同伦论中发展了模型范畴(Model Category)技术。2006 年，Toën 与 Vezzosi 发表了里程碑式的论文 "Homotopical Algebraic Geometry I: Topological Stacks"，将模型范畴与概形理论系统地融合在一起。在导出概形(Derived Scheme)的框架中，交换环 $A$ 被更一般的 $E_\infty$-环(或等价地，谱范畴中的交换代数对象)所取代。关键的替换是：经典概形中的结构层 $\mathcal{O}_X$ 取值于交换环，而导出概形中的结构层取值于谱。这意味着我们不再只关心 $\text{Ext}$ 群的零次项，而是把所有高阶 $\text{Ext}$ 群都纳入几何对象本身。</p>
+
+<p>第三个浪潮始于 2011 年前后，以 Scholze 的完备型拓扑余模(Perfectoid Spaces)理论为标志。2012 年，Scholze 在 "Perfectoid Spaces" (Publications Mathématiques de l'IHÉS, Vol. 116) 中建立了这一理论。其核心思想是：考虑 $\mathbb{Z}_p$ 上某些完备赋值环的 Frobenius 的"完美化"。具体而言，若 $K$ 是 $p$-进域，$\mathcal{O}_K$ 是其整数环，则完美化过程产生一个特征 $p$ 的完美环 $R$，使得 $\mathcal{O}_K/p$ 的 Frobenius 自同态在极限意义下变成同构。这一构造的概形论表述是：存在一个从完美空间范畴到经典概形范畴的自然遗忘函子，它保留了大部分算术信息但丢失了 Frobenius 的作用。完美空间理论在 2019 年之后被 Fargues 与 Scholze 用于局部朗兰兹对应(Local Langlands Correspondence)的证明工作。</p>
+
+<p>下面这张表格总结了概形理论的主要扩展方向及其关键年份与代表人物：</p>
+
+<table>
+<thead>
+<tr><th>扩展方向</th><th>关键年份</th><th>代表人物</th><th>核心替换</th><th>典型应用</th></tr>
+</thead>
+<tbody>
+<tr><td>堆理论(Stacks)</td><td>1969</td><td>Deligne, Mumford</td><td>概形 $\to$ 群胚</td><td>模空间 $\overline{M}_g$</td></tr>
+<tr><td>代数空间(Algebraic Spaces)</td><td>1995</td><td>Knutson</td><td>分离性条件放宽</td><td>非表示模问题</td></tr>
+<tr><td>导出概形(Derived Schemes)</td><td>2006</td><td>Toën, Vezzosi; Lurie</td><td>交换环 $\to$ $E_\infty$-环</td><td>相交理论</td></tr>
+<tr><td>凝聚态几何(Condensed)</td><td>2019</td><td>Clausen, Scholze</td><td>拓扑环 $\to$ 凝聚集合</td><td>解析几何的纯代数化</td></tr>
+<tr><td>完美空间(Perfectoid)</td><td>2012</td><td>Scholze</td><td>$p$-进域 $\to$ 特征 $p$ 环</td><td>$p$-进 Hodge 理论</td></tr>
+<tr><td>解析概形(Berkovich)</td><td>1990</td><td>Berkovich</td><td>赋值环 $\to$ 广义点</td><td>算术曲线上限</td></tr>
+</tbody>
+</table>
+
+<p>在这些扩展中，导出概形理论对经典概形理论的"修正"是最为深刻的。让我们用一个具体的公式来说明这种修正的机制。设 $X = \text{Spec}(A)$ 是一个仿射概形，$M$ 和 $N$ 是 $A$-模。在经典概形理论中，$\text{Ext}^i_A(M, N)$ 只在 $i = 0$ 时有直接的几何解释(整体截面)，而 $i \geq 1$ 的高阶扩张群被视为"同调代数"的对象。但在导出概形的框架中，整个映射空间 $\text{Map}(M, N)$ 被提升为一个谱，其同伦群恰好是这些 $\text{Ext}$ 群：</p>
+
+$$\pi_i \text{Map}_{\text{Sp}(A)}(M, N) = \text{Ext}^i_A(M, N), \quad i \geq 0$$
+
+<p>这个公式的含义是：在导出概形世界中，所有同调信息都被几何化了。相交理论中的虚拟基本类(Virtual Fundamental Class)不再需要通过复杂的完美障碍锥(Perfect Obstruction Cone)构造来定义——它直接就是导出概形的基本类。Behrend 与 Fan 在 2007 年的工作，以及 Joyce 在 2014 年的 $d$-堆理论，都是这一思想的具体实现。</p>
+
+<p>现在，让我们转向自测环节。以下设计了一组从基础到前沿的检验题，覆盖本章全部四部分的核心内容。每道题都标注了考察的知识点和难度等级。</p>
+
+<p><strong>第一组：基础验证题</strong></p>
+
+<p>题 1.1 设 $A = \mathbb{Z}[x]/(x^2)$，求 $\text{Spec}(A)$ 的所有素理想，并指出哪个是闭点，哪个是开点。</p>
+
+<p>题 1.2 验证 $\text{Spec}(\mathbb{Z})$ 中，素数 $p$ 对应的点 $(p)$ 的闭包恰好是 $\{(0), (p)\}$，而零理想 $(0)$ 对应的点的闭包是整个 $\text{Spec}(\mathbb{Z})$。这个事实的几何直觉是什么？</p>
+
+<p>题 1.3 计算 $\text{Spec}(k[x,y]/(xy))$ 的拓扑空间，画出其 Hasse 图，并指出原点处的不可约分支交叉如何被概形语言捕捉。</p>
+
+<p><strong>第二组：结构层与局部环</strong></p>
+
+<p>题 2.1 设 $X = \text{Spec}(\mathbb{C}[x])$，$U = X \setminus \{(0)\}$。计算 $U$ 上的结构层 $\mathcal{O}_X(U)$，并解释为什么 $\mathcal{O}_X(U) = \mathbb{C}[x, x^{-1}]$ 而非 $\mathbb{C}[x]$。</p>
+
+<p>题 2.2 设 $f: X \to Y$ 是概形态射，$x \in X$，$y = f(x)$。证明 $f$ 诱导局部环同态 $f_y^\#: \mathcal{O}_{Y,y} \to \mathcal{O}_{X,x}$，并说明这一同态不保持极大理想的性质是什么(即为什么它不是局部环范畴中的态射)。</p>
+
+<p>题 2.3 验证仿射直线 $\mathbb{A}^1_k = \text{Spec}(k[t])$ 的自同构群同构于 $k$-自同构群 $\text{Aut}_k(k[t])$，并计算这个群的具体结构。</p>
+
+<p><strong>第三组：粘合与粘合图</strong></p>
+
+<p>题 3.1 用两个仿射概形粘合出射影直线 $\mathbb{P}^1_k$。具体地，取 $U_0 = \text{Spec}(k[x])$，$U_1 = \text{Spec}(k[y])$，粘合映射为 $x \mapsto y^{-1}$。验证粘合后的概形的结构层良定义。</p>
+
+<p>题 3.2 构造一个非分离的概形：取两条仿射直线，沿开集 $\mathbb{A}^1 \setminus \{0\}$ 粘合。证明这个概形不是分离的(即对角态射不是闭浸入)，并解释这与簇的 Zariski 主定理的区别。</p>
+
+<p>题 3.3 设 $X$ 是由无穷多个仿射概形 $\text{Spec}(k[x_1/x_2^n])$ ($n = 0, 1, 2, \ldots$) 沿适当开集粘合而成的概形(即"无限针"概形)。证明这个概形的拓扑空间不是 Noetherian 空间，但它是局部 Noetherian 的概形。</p>
+
+<p><strong>第四组：反例与边界</strong></p>
+
+<p>题 4.1 设 $A$ 是赋值环但不是离散赋值环(例如 $\mathbb{Z}_p$ 的整数环的某个扩张)。计算 $\text{Spec}(A)$ 的拓扑，验证它不是谱(即不满足 Alexander 子基性质在仿射概形中的对应条件)。</p>
+
+<p>题 4.2 构造一个概形 $X$ 和一个闭子概形 $Z \subset X$，使得 $Z$ 作为拓扑空间的闭集不能由任何理想层(Quasi-coherent Sheaf of Ideals)定义。这是否可能？若不可能，解释为什么。</p>
+
+<p>题 4.3 设 $k$ 是特征 $p > 0$ 的域，$X = \text{Spec}(k[x]/(x^p))$。计算 $X$ 的切层(Tangent Sheaf) $\Theta_X = \mathcal{H}om_{\mathcal{O}_X}(\Omega_X, \mathcal{O}_X)$，并解释为什么这个概形在特征 $p$ 下表现出与特征 $0$ 截然不同的行为。</p>
+
+<p>下面这张表格列出了上述自测题对应的核心概念、常见错误以及建议的参考章节：</p>
+
+<table>
+<thead>
+<tr><th>题号</th><th>核心概念</th><th>常见错误</th><th>难度</th><th>参考</th></tr>
+</thead>
+<tbody>
+<tr><td>1.1</td><td>素理想的对应</td><td>遗漏零理想对应的泛型点</td><td>基础</td><td>第二部分</td></tr>
+<tr><td>1.3</td><td>不可约分支与极小素理想</td><td>混淆闭点与极小素理想</td><td>基础</td><td>第二部分</td></tr>
+<tr><td>2.1</td><td>开集上的正则函数</td><td>误认为 $\mathcal{O}_X(U) = \mathcal{O}_X(X)$</td><td>中等</td><td>第二部分</td></tr>
+<tr><td>2.2</td><td>局部环同态的方向</td><td>搞混 $f^\#$ 的定义域与值域</td><td>中等</td><td>第三部分</td></tr>
+<tr><td>3.2</td><td>分离性与对角态射</td><td>用簇的直觉判断概形的分离性</td><td>较高</td><td>第三部分</td></tr>
+<tr><td>3.3</td><td>非 Noetherian 概形</td><td>误认为局部 Noetherian 蕴含整体 Noetherian</td><td>较高</td><td>第四部分</td></tr>
+<tr><td>4.3</td><td>特征 $p$ 的非约化结构</td><td>忽略 Frobenius 的影响</td><td>前沿</td><td>第四部分</td></tr>
+</tbody>
+</table>
+
+<p>在自测过程中，一个常见的陷阱是过度依赖经典代数几何的直觉。概形理论与簇理论的根本区别在于：簇的点总是闭点(在 Zariski 拓扑下)，而概形的点可以有任意深的"层叠"结构。例如，$\text{Spec}(\mathbb{Z})$ 中的零理想 $(0)$ 对应的点不是闭点——它的闭包是整个空间。这种"泛型点"(Generic Point)的概念在经典簇理论中没有对应物，但在概形理论中却是理解算术几何的关键。数论中的素数 $p$ 对应于 $\text{Spec}(\mathbb{Z})$ 中的闭点，而整数环本身对应于唯一的泛型点，这为"算术曲面"的直觉提供了严格的几何基础。</p>
+
+<p>另一个需要警惕的陷阱是对"粘合"操作的滥用。在概形范畴中，粘合两个概形 $X$ 和 $Y$ 沿开集 $U \subset X$，$V \subset Y$ 需要给定一个同构 $\varphi: U \to V$。但这个同构必须是概形态射——即它必须同时是拓扑空间的同胚和结构层的相容同构。如果只考虑拓扑空间的粘合而忽略结构层，结果可能不是概形。一个经典的反例是：将 $\text{Spec}(k[x])$ 的两条平行线沿 $x \neq 0$ 的部分粘合，得到的拓扑空间虽然良定义，但结构层的截面可能不是层(即粘合映射在层论意义下不协调)。</p>
+
+<p>关于概形理论的未来方向，有三个值得关注的趋势。第一个趋势是"导出化"(Derivedification)的全面推进。Lurie 在其未完成的巨著《Spectral Algebraic Geometry》(预计 2024 年前完成)中，试图将导出概形理论建立在更坚实的 $\infty$-范畴基础之上。这一工作的目标是：让所有同调代数构造自动成为几何构造，从而消除"导出"与"经典"之间的鸿沟。第二个趋势是凝聚态数学(Condensed Mathematics)的发展。Clausen 与 Scholze 在 2019-2022 年间的一系列预印本中，提出用凝聚集合(Condensed Sets)作为拓扑 Abel 群的替代范畴。这一框架的几何版本——凝聚态概形——有望统一解析几何与代数几何。第三个趋势是算术几何中的"几何化"：Bhatt 与 Scholze 在 2022 年合作的 "Prisms and Prismatic Cohomology" 中，将 prismatic 上同调建立在完美空间理论的基础之上，为 $p$-进 Hodge 理论提供了全新的概形论框架。</p>
+
+<p>让我们用一个具体的定理来说明概形理论如何连接看似不相关的数学领域。Berthelot、Ogus 在 1996 年的专著《Crystalline Cohomology》中证明了一个基本定理：设 $X_0$ 是特征 $p$ 的光滑真概形，$W$ 是 Witt 向量环，则 $X_0$ 的结晶上同调(Crystalline Cohomology)满足 Poincaré 对偶：</p>
+
+$$H^i_{\text{crys}}(X_0/W) \times H^{2d-i}_{\text{crys}}(X_0/W) \to W \to W/\mathfrak{m}_W = \mathbb{F}_p$$
+
+<p>这个非退化配对的存在，使得我们可以用特征 $p$ 的几何来推断特征 $0$ 的算术信息。具体而言，若 $X$ 是 $\mathbb{Z}_p$ 上的光滑真概形，$X_0$ 是其模 $p$ 约化，则结晶上同调与 de Rham 上同调之间存在比较同构(在适当条件下)：$H^i_{\text{crys}}(X_0/W) \cong H^i_{\text{dR}}(X/W)$。这一结果(称为 Grothendieck 的结晶比较定理)是 $p$-进 Hodge 理论的基石，而它的证明完全依赖于概形语言的精确性——特别是 Witt 向量概形 $W(-)$ 作为函子的性质，以及提升(Lifting)的存在性理论。</p>
+
+<p>在自测的最后，我们提出一个开放性问题来检验对概形理论边界的理解：是否存在一个"自然的"范畴，它同时包含经典概形、导出概形、完美空间和凝聚态概形作为全子范畴？目前的候选答案是 Lurie 的"预层范畴" $\mathcal{P}(\text{CAlg}^{cn})$ 的某个局部化，但这个范畴的具体几何性质——特别是它的"点"的概念——仍然是活跃的研究课题。Scholze 在 2023 年的 ICM 演讲中暗示，答案可能涉及"液体"$\mathbb{R}$-向量空间的概念，但这仍然属于"预印本主张"的范畴。</p>
+
+<p>总结本章的学习路径：从"点与素理想的对应"出发，经过"结构层与局部环"的深化，到达"粘合与态射"的构造，最终在"例子与反例"中完成对概形理论全景的把握。每一个概念都不是孤立的——素谱的拓扑性质决定了结构层的存在性，粘合的可行性依赖于态射的相容性，而反例的存在则揭示了理论的自然边界。掌握概形理论的关键，不在于记住尽可能多的定义和定理，而在于培养一种"概形直觉"：能够看到一个交换环时，立即在脑中构建其素谱的拓扑图像；能够看到一个几何对象时，立即识别其对应的函子表示。这种直觉的建立没有捷径——它只能通过反复计算、反复验证、反复犯错来获得。正如 Serre 在 1955 年的《Faisceaux Algébriques Cohérents》中所展示的：最深刻的几何真理，往往隐藏在最朴素的环论计算之中。</p>

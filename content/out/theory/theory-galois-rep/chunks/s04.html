@@ -1,0 +1,124 @@
+<h3>失效条件与常见误用</h3>
+
+<p>变形环 $R_{\mathcal{D}}$ 的几何性质——光滑性、正规性、不可约性——并非无条件成立。本节系统梳理 Taylor–Wiles 方法及其推广中各关键假设的失效情形，配以具体数字例子与反例，帮助读者理解"什么时候坏、为什么坏、坏到什么程度"。</p>
+
+<p><strong>直觉图像。</strong>将变形环想象为一个参数空间：每个闭点对应一个满足特定变形条件的伽罗瓦表示。如果这个空间光滑、正规、不可约，那么"每个表示都来自模形式"的模性提升定理就容易证明。但当空间出现奇点、非正规成分或多余分支时，环同构 $\mathbb{T} \cong R_{\mathcal{D}}$ 可能退化为单向映射甚至完全断裂。以下逐一讨论导致这些退化的具体机制。</p>
+
+<h4>一、剩余表示像太小的失效</h4>
+
+<p>设 $\bar{\rho}: G_{\mathbb{Q}} \to \operatorname{GL}_2(\mathbb{F}_q)$。Taylor–Wiles 方法要求 $\bar{\rho}$ 的像足够大，具体而言需要满足以下"大像"条件之一：</p>
+
+<p>(a) $\operatorname{SL}_2(\mathbb{F}_q) \subseteq \operatorname{Im}(\bar{\rho})$（即 $q$-大像条件）；</p>
+<p>(b) $\bar{\rho}$ 的射影像包含 $\operatorname{PSL}_2(\mathbb{F}_q)$ 且 $q \geq 5$；</p>
+<p>(c) 更弱的：$\bar{\rho}$ 不可约且非二面体（对 $q = 2, 3$ 需额外分析）。</p>
+
+<p>这些条件的核心作用是保证变形问题的局部余切空间维度可控。由 Galois 上同调的 Euler 特征公式，全局变形函子的切空间维度为</p>
+
+$$\dim_k H^1(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar{\rho}) = [k:\mathbb{F}_q]\cdot\left(\frac{3}{2}[S] - 1\right)$$
+
+<p>其中 $\operatorname{ad}^0\bar{\rho}$ 是 $\bar{\rho}$ 的伴随表示（迹零部分），$S$ 为包含 $p$ 和所有分歧素数的有限集。但当 $\bar{\rho}$ 可解时，$H^1$ 可能异常大，导致变形环维度远超预期，Patching 所需的"维度匹配"条件 $\dim R_{\mathcal{D}} = \dim \mathbb{T}$ 不再成立。</p>
+
+<p><strong>具体反例。</strong>考虑 $p = 3$，$\bar{\rho}$ 为一个可解表示，其像为 $\begin{pmatrix} 1 & * \\ 0 & 1 \end{pmatrix}$ 形式的上三角幺幂矩阵群。此时 $\bar{\rho}$ 的上同调 $H^1(G_{\mathbb{Q}}, \operatorname{ad}^0\bar{\rho})$ 维度可能达到 $5$ 或更大，而对应的 Hecke 代数秩仅为 $2$ 或 $3$。多余维度来自变形环中的"无用方向"——这些方向对应的变形不来自任何模形式，使得 $\mathbb{T} \to R_{\mathcal{D}}$ 不可能是同构。</p>
+
+<h4>二、Patching 论证中辅助素数选择的失败</h4>
+
+<p>Taylor–Wiles Patching 的核心技术步骤是选择辅助素数集 $Q_n = \{q_1^{(n)}, \ldots, q_{r_n}^{(n)}\}$，使得对每个 $q_i^{(n)}$，$\det(\bar{\rho}(\operatorname{Frob}_{q_i}))= 1$ 且 $q_i \equiv 1 \pmod{p}$。这些辅助素数的作用是在 $p$-adic 极限中"消耗"多余维度。</p>
+
+<p>维度匹配的关键公式为：</p>
+
+$$\dim R_{\mathcal{D}} = \dim H^1_{\mathcal{L}^\perp}(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar{\rho}) + |Q|$$
+
+<p>其中 $\mathcal{L}^\perp$ 为由局部条件确定的正交补。当无法找到足够多的合格辅助素数时（例如在特定数域上而非 $\mathbb{Q}$ 上，Chebotarev 密度条件更难满足），Patching 无法执行。</p>
+
+<p><strong>失效情形。</strong>在实二次域 $K = \mathbb{Q}(\sqrt{d})$ 上的 Taylor–Wiles 方法（如 Taylor 对 Heegner 点的研究）需要额外的 Hecke 可约性假设。若 $K$ 的类数大于 $1$ 且不含合适的辅助素数，则 Patching 框架需要替换为 Thorne 的"自守性提升"方法，但后者仅在更弱的结论（如存在性而非唯一性）下成功。</p>
+
+<h4>三、变形环非正规与零因子</h4>
+
+<p>即使剩余表示像足够大，变形环 $R_{\mathcal{D}}$ 也可能不是正规环（即不是 $\operatorname{Spec}$ 上正规概形的坐标环）。非正规性意味着环中存在"交叉"或"自交"的奇点，此时 $\mathbb{T} \cong R_{\mathcal{D}}$ 的同构虽然作为环成立，但几何信息（如 irreducible components 的计数）变得复杂。</p>
+
+<p><strong>数字例子。</strong>取 $p = 2$，$\bar{\rho}$ 为来自模 $2$ 椭圆曲线的表示，其判别式在 $2$ 处有加法约化。此时局部变形条件"在 $2$ 处半稳定"对应的理想 $I$ 可能不是素理想，导致 $R_{\mathcal{D}} = R_\emptyset/I$ 含有幂零元素。具体地，$R_{\mathcal{D}}$ 中可能出现 $T_1^2 = 0$ 但 $T_1 \neq 0$ 的元素，这在几何上对应一个"二重点"。</p>
+
+<p>更极端的例子来自 $p = 3$ 时的"非 $1$-crystalline"情形：若强行要求变形同时满足 crystalline 和 Fontaine–Laffaille 条件（当 Hodge–Tate 权超出 Fontaine–Laffaille 范围时），变形条件本身可能是矛盾的，即 $R_{\mathcal{D}} = 0$（零环），此时整个模性提升论证退化为空洞。</p>
+
+<h4>四、常见误用与易混淆概念</h4>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>误用类型</th>
+<th>错误表述</th>
+<th>正确理解</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>混淆万有变形环与变形函子</td>
+<td>"变形环的参数就是所有提升"</td>
+<td>万有变形环的点参数化的是严格等价类下的提升，而非所有提升；自同构群的作用会压缩参数空间</td>
+<td>维度计算错误，可能多出 $\dim H^0$ 个多余维度</td>
+</tr>
+<tr>
+<td>忽略变形条件的表示论约束</td>
+<td>"任意固定行列式都给出非零变形环"</td>
+<td>行列式条件 $\det\rho = \chi_{\text{cyc}}^k$ 必须与 $\bar{\rho}$ 的行列式 $\det\bar{\rho} = \chi_{\text{cyc}}^{k_0}$ 在模 $p$ 意义下相容，即 $k \equiv k_0 \pmod{q-1}$</td>
+<td>变形环为零环</td>
+</tr>
+<tr>
+<td>误用 Patching 结论</td>
+<td>"$\mathbb{T} \cong R_{\mathcal{D}}$ 对所有 Hecke 代数成立"</td>
+<td>Patching 给出的是满 Hecke 代数（或特定本征分支）与变形环的同构，非满子代数的情况需要额外论证</td>
+<td>同构不成立，仅有包含关系</td>
+</tr>
+<tr>
+<td>混淆 $p$-adic 族与经典点</td>
+<td>"变形环上的每个点都对应一个椭圆曲线"</td>
+<td>变形环的闭点对应伽罗瓦表示，不一定对应椭圆曲线；需要额外的自守性提升定理才能从表示回到曲线</td>
+<td>过度推断几何对象的存在性</td>
+</tr>
+</tbody>
+</table>
+
+<h4>五、高维表示的结构性障碍</h4>
+
+<p>对于 $n \geq 3$ 的伽罗瓦表示 $\bar{\rho}: G_{\mathbb{Q}} \to \operatorname{GL}_n(\mathbb{F}_q)$，变形理论的困难呈指数增长。Taylor–Wiles 方法在高维情形的根本障碍来自两个方面：</p>
+
+<p><strong>第一，局部–全局相容性条件过强。</strong>$n$ 维表示的局部变形条件（如 crystalline、semistable）涉及 $p$-adic Hodge 理论中的弱容许过滤，其维度约束随 $n$ 增长。对于 $n = 3$，全局变形环的期望维度为</p>
+
+$$\dim R_{\mathcal{D}} = \sum_{v | p} \dim H^1(G_{\mathbb{Q}_v}, \operatorname{ad}^0\bar{\rho}) - \dim H^0(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar{\rho})$$
+
+<p>但相应的自守形式理论（如 $\operatorname{GL}_3$ 的 Hecke 代数）的维度公式并不总是与之匹配，尤其在非正则情形下。</p>
+
+<p><strong>第二，Patching 中的"维度消耗"机制失效。</strong>在 $n = 2$ 情形，辅助素数 $q_i$ 引入的变形方向恰好可以"消耗"多余维度。但对 $n \geq 3$，每个辅助素数引入的额外维度为 $n-1$（而非 $n=2$ 时的 $1$），这与 Hecke 代数中对应的维度增长不同步。Thorne（2011）和 Newton–Thorne（2019）的工作通过施加"$R = \mathbb{T}$ 在 Stechkin 意义下"的弱化条件部分绕过了此问题，但完整的 $R = \mathbb{T}$ 定理仅在 $n = 2$ 且附加强假设下成立。</p>
+
+<h4>六、函数域情形的本质差异</h4>
+
+<p>在函数域 $F = \mathbb{F}_q(X)$ 上，伽罗瓦表示的变形理论与数域情形有根本不同。关键差异包括：</p>
+
+<p>(1) **Frobenius twists 的存在。**函数域上的几何 Frobenius 自同构 $\operatorname{Frob}_q$ 作用于表示空间，产生额外的对称性。这使得变形环可能具有"额外结构"（如 $\mathbb{F}_q$-代数结构），标准数域方法不直接适用。</p>
+
+<p>(2) **等度单性条件的弱化。**在函数域上，Drinfeld 模块的形变理论（Drinfeld, 1974; Hartl–Yoo, 2018）表明，变形环可以是非正规的，甚至不是整环。这是因为函数域上的"无穷远点"处的局部条件比数域上的 $p$-adic Hodge 条件更灵活。</p>
+
+<p>(3) **L. Laffarga（2021）与 X. Zhu 的工作**表明，函数域上的模性提升定理（如 Drinfeld 模形式的完备 $R = \mathbb{T}$ 定理）需要"全局"假设（如 $\bar{\rho}$ 在无穷远处 regular），这些假设在数域情形没有直接对应物。</p>
+
+<h4>七、$p$-adic $L$-函数与特殊值的桥接失效</h4>
+
+<p>变形理论给出的 $p$-adic 族信息（如 Hida 族中的特征形式）与经典 $L$-函数的特殊值之间的联系，依赖于 Iwasawa 理论中的插值公式。但当变形环非正规时，$p$-adic $L$-函数的 $p$-adic 解析延拓可能不存在（出现"自然边界"），此时无法通过变形环的几何性质推断 $L$-函数的解析行为。</p>
+
+<p><strong>具体例子。</strong>考虑 $p = 5$ 时来自权 $2$、level $37$ 的新形式的变形。Hida 理论保证存在无穷大 Iwasawa 代数的同态 $\lambda: \Lambda_{\text{Iw}} \to \mathbb{Z}_5$ 使得 $\lambda$ 的零点编码 $p$-adic $L$-函数的零点。但若变形环 $R_{\mathcal{D}}$ 在 $\lambda = 0$ 处有奇点（如节点），则 $L$-函数在该点的消失阶数与变形环的局部上同调维度之间的预期关系（如 Mazur–Tate–Teitelbaum 猜想）可能不成立。</p>
+
+<h4>八、总结：失效条件清单</h4>
+
+<p>综合以上分析，Taylor–Wiles 变形理论的失效条件可归纳为以下几类：</p>
+
+<p><strong>条件 A（大像条件失效）：</strong>若 $\bar{\rho}$ 的像包含于 Borel 子群或二面体群，则 $H^1$ 过大，Patching 维度不匹配。典型情形：$p = 2, 3$ 时的可解表示。</p>
+
+<p><strong>条件 B（辅助素数不存在）：</strong>在特定数域上，满足 $\det\bar{\rho}(\operatorname{Frob}_q) = 1$ 且 $q \equiv 1 \pmod{p}$ 的分裂素数 $q$ 可能不足。此时需替换为其他 Patching 变体或放弃唯一性结论。</p>
+
+<p><strong>条件 C（局部条件矛盾）：</strong>同时施加不相容的局部条件（如 crystalline 加 Fontaine–Laffaille 但 Hodge–Tate 权超出范围）导致 $R_{\mathcal{D}} = 0$。</p>
+
+<p><strong>条件 D（非正规环上的几何推断失效）：</strong>$R_{\mathcal{D}}$ 非正规时，不可约分支的计数、余维数公式、以及 $p$-adic $L$-函数的解析延拓均可能失败。</p>
+
+<p><strong>条件 E（高维无完整框架）：</strong>$n \geq 3$ 时，当前文献中不存在完整的 $R = \mathbb{T}$ 定理；仅有部分结果（如 Thorne 2011 在自守性假设下的等式）。</p>
+
+<p>理解这些失效边界，对于正确使用变形理论至关重要。在实际应用中，研究者必须首先验证所有假设条件是否满足，然后才能引用 Taylor–Wiles 方法的结论。忽视任何一条假设都可能导致错误的模性提升声明。</p>

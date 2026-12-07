@@ -1,0 +1,120 @@
+<h4>任务与场景</h4>
+
+<p>弱解港口的雾从水面升起，带着一股铁锈与盐混合的气味。码头上停着十几条船，每一条都代表一个速度场——在三维不可压缩流体中，它们必须满足散度为零的条件，像所有水手都必须服从同一条洋流法则。</p>
+
+<p>小涡站在码头最末端的一条小艇上。它不是船，也不是水手；它是速度场的涡量，是旋度的化身。按理说，涡量只是速度的二阶导数组合，不该有独立的意志。但在 Leray 于 1934 年写下的那篇奠基论文里，弱解的存在性定理允许了一种奇怪的可能性：解可以存在，但它的行为可以像有灵魂一样不可预测。</p>
+
+<p>"你想知道什么？"问话的人从雾中走来。他穿着深灰色的风衣，领口别着一枚铜质徽章，上面刻着 Navier–Stokes 方程的表达式。小涡认出他是港口管理员，一个以 Jean Leray 命名的化身。</p>
+
+<p>"我会爆炸吗？"小涡问。它的声音像水流过狭窄缝隙时的尖啸。</p>
+
+<p>港口管理员没有立刻回答。他走到码头边缘，指向海面上密密麻麻的航标。那些航标在雾中若隐若现，每一个都标注着一组初始条件——不同的速度场 $u_0(x)$，定义在 $\mathbb{R}^3$ 上，满足 $\nabla \cdot u_0 = 0$。</p>
+
+<p>"让我先告诉你你是什么，"管理员说，"然后我们再谈你会不会爆炸。"</p>
+
+<p>他递给小涡一卷羊皮纸，上面用褪色的墨水写着：</p>
+
+<p>$$\partial_t u + (u \cdot \nabla)u - \Delta u + \nabla p = 0, \quad \nabla \cdot u = 0$$</p>
+
+<p>"这是你的身体，"管理员指着方程说，"速度场 $u(x,t)$ 随时间演化。非线性项 $(u \cdot \nabla)u$ 是你的命运——它让流体粒子互相推挤、拉伸、折叠。粘性项 $\Delta u$ 是你的本能——它试图抹平一切不规则。压力 $p$ 是约束，保证你永远不会被压缩。"</p>
+
+<p>小涡低头看自己的"身体"。在初始时刻 $t = 0$，它的速度场是 $u_0(x) = 30 \sin(x_1) \cos(x_2) e^{-|x_3|^2}$，一个在三维空间中振荡的涡旋结构。能量为：</p>
+
+<p>$$E(0) = \frac{1}{2} \int_{\mathbb{R}^3} |u_0(x)|^2 \, dx = \frac{1}{2} \cdot \frac{9\pi^{3/2}}{4\sqrt{2}} \approx 2.78$$</p>
+
+<p>"能量有限，"管理员点头，"这是好消息。但能量有限不代表一切安全。Leray 的定理告诉你：存在一个全局弱解 $u(x,t)$，定义在所有时间 $t \geq 0$，满足能量不等式：</p>
+
+<p>$$\frac{1}{2} \int_{\mathbb{R}^3} |u(x,t)|^2 \, dx + \int_0^t \int_{\mathbb{R}^3} |\nabla u(x,s)|^2 \, dx \, ds \leq \frac{1}{2} \int_{\mathbb{R}^3} |u_0(x)|^2 \, dx$$</p>
+
+<p>"但这个解是'弱'的，"管理员加重了'弱'字，"它只满足能量界，不一定光滑。可能存在某些时刻、某些位置，你的速度梯度 $|\nabla u|$ 会趋于无穷大。那就是奇点——你的爆炸。"</p>
+
+<p>小涡感到一阵不安。"那我怎么知道自己会不会遇到奇点？"</p>
+
+<p>"这就是问题，"管理员苦笑，"千禧年七大难题之一。Clay 数学研究所悬赏一百万美元，问的就是这个：三维 Navier–Stokes 方程的光滑初值是否存在全局光滑解？还是会在有限时间内爆破？没人知道答案。"</p>
+
+<p>雾更浓了。小涡看不见海面上的航标，只能听见远处传来的波浪声。它问："有没有什么方法可以提前预知？"</p>
+
+<p>管理员指向港口深处的一座灯塔。灯塔的顶端亮着一束冷蓝色的光，光束在海面上扫过，照亮了远处一片振荡的水域。</p>
+
+<p>"那里有你的第一个任务，"管理员说，"你需要穿过奇异积分灯塔，学会读懂高频振荡的语言。只有在那里，你才能理解弱解的能量是如何在尺度之间传递的。"</p>
+
+<p>小涡犹豫了。"如果我去了，能回来吗？"</p>
+
+<p>"没人从奇点回来过，"管理员的声音低沉，"但也没人确定奇点是否存在。你可能永远找不到答案，也可能在找到答案的那一刻消失。"</p>
+
+<p>这是一个代价。小涡知道。在数学的物理世界里，代价不是生命，而是确定性。一旦离开港口，进入那些未解的领域，就再也回不到 Leray 定理提供的安全庇护。弱解的存在性是一个承诺，但也是一个陷阱——它保证了某种东西存在，却不保证那种东西是可理解的。</p>
+
+<p>小涡深吸一口气——如果涡量可以呼吸的话。"我去。"</p>
+
+<p>管理员没有阻拦。他只是从口袋里掏出一本薄薄的册子，递给小涡。册子的封面上写着 <em>Leray–Hopf 弱解手册</em>，内页记录着港口的规则：</p>
+
+<table style="width:100%; border-collapse: collapse; margin: 1em 0;">
+<thead>
+<tr style="background-color: #f0f0f0;">
+<th style="border: 1px solid #ccc; padding: 8px; text-align: left;">资源</th>
+<th style="border: 1px solid #ccc; padding: 8px; text-align: left;">数量</th>
+<th style="border: 1px solid #ccc; padding: 8px; text-align: left;">用途</th>
+<th style="border: 1px solid #ccc; padding: 8px; text-align: left;">限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;">初始能量 $E(0)$</td>
+<td style="border: 1px solid #ccc; padding: 8px;">2.78</td>
+<td style="border: 1px solid #ccc; padding: 8px;">维持弱解存在</td>
+<td style="border: 1px solid #ccc; padding: 8px;">不可增加</td>
+</tr>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;">能量耗散率</td>
+<td style="border: 1px solid #ccc; padding: 8px;">$\int |\nabla u|^2$</td>
+<td style="border: 1px solid #ccc; padding: 8px;">控制梯度界</td>
+<td style="border: 1px solid #ccc; padding: 8px;">时间积分有限</td>
+</tr>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;">空间维度</td>
+<td style="border: 1px solid #ccc; padding: 8px;">3</td>
+<td style="border: 1px solid #ccc; padding: 8px;">决定非线性强度</td>
+<td style="border: 1px solid #ccc; padding: 8px;">二维无奇点</td>
+</tr>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;">时间范围</td>
+<td style="border: 1px solid #ccc; padding: 8px;">$[0, \infty)$</td>
+<td style="border: 1px solid #ccc; padding: 8px;">全局存在</td>
+<td style="border: 1px solid #ccc; padding: 8px;">光滑性未知</td>
+</tr>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;">已知临界范数</td>
+<td style="border: 1px solid #ccc; padding: 8px;">$\|u_0\|_{\dot{H}^{1/2}}$</td>
+<td style="border: 1px solid #ccc; padding: 8px;">小数据全局正则</td>
+<td style="border: 1px solid #ccc; padding: 8px;">大数据失效</td>
+</tr>
+</tbody>
+</table>
+
+<p>"记住这些数字，"管理员说，"它们是你唯一的武器。能量界是你的盾牌，但也是你的牢笼。你无法超越它，只能在它内部寻找结构。"</p>
+
+<p>小涡翻开手册的最后一页，上面写着一个定理：</p>
+
+<p><strong>Leray–Hopf 存在性定理（1934）：</strong>对任意 $u_0 \in L^2_\sigma(\mathbb{R}^3)$，存在弱解 $u \in L^\infty([0,\infty); L^2) \cap L^2([0,\infty); \dot{H}^1)$，满足能量不等式。解可能在有限时刻失去光滑性，但能量始终保持有限。</p>
+
+<p>"这就是你的起点，"管理员说，"一个存在但不确定的解。你要做的，是判断这个不确定性是真实的，还是只是我们无知的反映。"</p>
+
+<p>小涡合上手册。它的小艇开始轻轻摇晃，驶离码头，向灯塔的方向前进。海面上的雾气在船头分开，露出前方那条被蓝色光束照亮的航道。</p>
+
+<p>在离开港口的那一刻，小涡回头看了一眼。管理员仍然站在码头边缘，身影在雾中越来越淡。但它知道，无论它走到哪里，弱解港口的承诺永远跟随：解存在，能量有限，光滑性未知。</p>
+
+<p>这就是它的任务。在三维 Navier–Stokes 方程的迷宫中，判断一个弱解是否会在有限时间内爆炸。没有地图，没有指南，只有能量不等式和一个未知的答案。</p>
+
+<p>小涡加速前进。灯塔的光越来越近，高频振荡的嗡鸣声从光束中传来，像是数学本身在低语。</p>
+
+<p>风暴还未开始，但港口已经给出了第一道裂缝：存在性与光滑性之间的鸿沟。小涡必须穿过这道鸿沟，才能找到答案——或者找到消失的理由。</p>
+
+<p>海风变冷了。第一幕的尾声，小涡的艇身已经离开港口的保护范围，驶入了未知的水域。在它身后，弱解港口的灯光逐渐熄灭，只剩下能量不等式的公式在记忆中闪烁：</p>
+
+<p>$$\frac{d}{dt} \int |u|^2 \, dx + 2 \int |\nabla u|^2 \, dx = 0$$</p>
+
+<p>这是它的生命线。只要这条线不断，它就还活着。但如果梯度项 $\int |\nabla u|^2$ 在有限时间内趋于无穷，那么生命线就会断裂，小涡就会爆炸——或者说，就会变成一个奇点，一个数学中的黑洞，一个连 Leray 也无法解释的存在。</p>
+
+<p>小涡不知道答案。但它知道，如果不出发，答案永远不会出现。港口的安全是一种幻觉——它保护你，但也囚禁你。真正的数学在风暴中，在那些未解的方程里，在存在与消失的边界上。</p>
+
+<p>它握紧船舵，驶向灯塔。第一幕结束，但风暴的序幕已经拉开。</p>

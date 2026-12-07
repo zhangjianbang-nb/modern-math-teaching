@@ -1,0 +1,168 @@
+<h3>问题与边界</h3>
+
+<p>局部朗兰兹对应（Local Langlands Correspondence）是数论与表示论交叉的核心猜想之一，其目标是在局部域上重约群的表示范畴与 Galois 表示范畴之间建立自然的、函子性的对应。本节精确陈述该对应的输入、输出、适用边界与已知失效条件，为后续几何化框架的展开提供基础坐标。</p>
+
+<h4>一、问题的精确陈述</h4>
+
+<p>设 $F$ 为一个局部域。在特征零情形下，$F$ 是 $\mathbb{Q}_p$ 的有限扩张，完备且离散赋值；在正特征情形下，$F = \mathbb{F}_q((t))$，即有限域上的形式 Laurent 级数域。对每个局部域 $F$，存在 Weil 群 $W_F$，它是绝对 Galois 群 $\Gamma_F$ 与惯性子群的半直积推广：</p>
+
+$$W_F = \Gamma_F \ltimes I_F$$
+
+<p>其中 $I_F$ 是惯性 subgroup。在 $p$ 进情形下，$W_F$ 通过精确列 $1 \to I_F \to W_F \to \Gamma_{F^{nr}} \to 1$ 定义，其中 $\Gamma_{F^{nr}} \cong \mathbb{Z}$ 由 Frobenius 自同构 $\varphi$ 生成。</p>
+
+<p>设 $G$ 为定义在 $F$ 上的连通重约代数群。记 $G(F)$ 为其 $F$ 上点构成的 $p$ 进 Lie 群（在拓扑群意义下）。Langlands 对偶群 $\hat{G}$ 是复系数连通约代数群，其根数据是 $G$ 的根数据的对偶（根置换为余根，字符格互偶）。Langlands 参数的定义如下：</p>
+
+<p><strong>定义（Langlands 参数）。</strong>一个 $L$-参数是连续同态</p>
+
+$$\phi: W_F \times \mathrm{SL}_2(\mathbb{C}) \to \hat{G}$$
+
+<p>满足：(1) $\phi$ 在 $W_F$ 分量上是代数表示（即半单的）；(2) $\phi$ 在 $\mathrm{SL}_2(\mathbb{C})$ 分量上是代数表示；(3) $\phi$ 的整体限制是连续的（在 $p$ 进拓扑下）。所有此类参数的集合记为 $\Phi(G)$。</p>
+
+<p>局部朗兰兹对应的核心断言是：对每个不可容许（admissible）光滑表示 $\pi$ of $G(F)$（在复向量空间上），存在唯一的 $L$-参数 $\phi_\pi \in \Phi(G)$ 以及不可容许表示的有限维表示空间 $N_\phi$（称为 Plancherel 测度的因子），使得映射 $\pi \mapsto (\phi_\pi, N_\phi)$ 建立了如下双射：</p>
+
+$$\{\text{不可容许表示 } \pi \text{ of } G(F)\} / \cong \quad \longleftrightarrow \quad \{(\phi, N_\phi) : \phi \in \Phi(G),\; N_\phi \text{ 不可容许}\} / \cong$$
+
+<p>这里 $N_\phi$ 是中心化子群 $S_\phi = Z_{\hat{G}}(\mathrm{Im}\,\phi)$ 的不可容许表示，且该对应与 $L$-嵌入相容（即若 $G \hookrightarrow G'$ 是 $L$-嵌入，则对应图中的三角交换）。</p>
+
+<h4>二、输入与输出的形式化</h4>
+
+<p>下表给出局部朗兰兹对应在输入端与输出端的精确数学对象：</p>
+
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>数学对象</th>
+<th>结构要求</th>
+<th>典型示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入：局部域</td>
+<td>$F$</td>
+<td>特征零完备离散赋值域或 $\mathbb{F}_q((t))$</td>
+<td>$\mathbb{Q}_p$，$\mathbb{Q}_p(\sqrt{p})$，$\mathbb{F}_q((t))$</td>
+</tr>
+<tr>
+<td>输入：群</td>
+<td>$G$</td>
+<td>$F$ 上连通重约代数群</td>
+<td>$\mathrm{GL}_n$，$\mathrm{SO}_{2n+1}$，$\mathrm{Sp}_{2n}$</td>
+</tr>
+<tr>
+<td>输出侧 A：表示</td>
+<td>$\pi$</td>
+<td>$G(F)$ 的不可容许光滑表示（复向量空间）</td>
+<td>主系列表示，超尖表示，离散系列</td>
+</tr>
+<tr>
+<td>输出侧 B：参数</td>
+<td>$\phi$</td>
+<td>$W_F \times \mathrm{SL}_2(\mathbb{C}) \to \hat{G}$ 的 $L$-参数</td>
+<td>未扭转参数，椭圆参数，离散参数</td>
+</tr>
+<tr>
+<td>桥梁：Hecke 特征标</td>
+<td>$\Theta_\pi$</td>
+<td>球面 Hecke 代数上的特征标</td>
+<td>Satake 变换值</td>
+</tr>
+</tbody>
+</table>
+
+<p>输入端的关键数据是三元组 $(F, G, \hat{G})$。输出端是一对范畴：左侧是 $G(F)$ 的光滑表示的 Abel 范畴（或其导出范畴），右侧是 $L$-参数的模空间上的层范畴。Fargues–Scholze 的几何化方法正是将右侧重新解释为 $\mathrm{Bun}_G(X_F)$ 上的 $l$-进层范畴。</p>
+
+<h4>三、数字走查：$\mathrm{GL}_2(\mathbb{Q}_p)$ 的情形</h4>
+
+<p>为具体化上述抽象框架，取 $F = \mathbb{Q}_p$（$p$ 为奇素数），$G = \mathrm{GL}_2$。此时对偶群 $\hat{G} = \mathrm{GL}_2(\mathbb{C})$，Langlands 参数是同态</p>
+
+$$\phi: W_{\mathbb{Q}_p} \times \mathrm{SL}_2(\mathbb{C}) \to \mathrm{GL}_2(\mathbb{C})$$
+
+<p>考虑最简情形：$\phi$ 在 $\mathrm{SL}_2$ 分量上平凡，在 $W_{\mathbb{Q}_p}$ 分量上不可分解。此时 $\phi|_{W_{\mathbb{Q}_p}}$ 是二维 Galois 表示，由局部类域论（Local Class Field Theory）对应于 $\mathbb{Q}_p^*$ 的一个特征标 $\chi$（通过互反同构 $W_{\mathbb{Q}_p}^{ab} \cong \mathbb{Q}_p^*$）。对应的表示 $\pi$ 是 $\mathrm{GL}_2(\mathbb{Q}_p)$ 的主系列表示</p>
+
+$$\pi = \mathrm{Ind}_B^{G}(\chi_1 \otimes \chi_2)$$
+
+<p>其中 $\chi_1, \chi_2$ 是 $\mathbb{Q}_p^*$ 的特征标，满足 $\chi_1 \cdot \chi_2 = \chi \circ \mathrm{rec}^{-1}$（这里 $\mathrm{rec}$ 是互反同构）。Hecke 特征标由 Satake 变换给出：对未分支球面 Hecke 代数 $\mathcal{H}(\mathrm{GL}_2(\mathbb{Z}_p), \mathrm{GL}_2(\mathbb{Q}_p))$，其特征标值为</p>
+
+$$c(\pi) = (\chi_1(p) p^{1/2} + \chi_2(p) p^{-1/2},\; \chi_1(p) p^{-1/2} + \chi_2(p) p^{1/2})$$
+
+<p>这恰好是 $\phi(\varphi)$（$\varphi$ 为算术 Frobenius）的特征值。取 $p = 3$，$\chi_1 = |\cdot|^{1/2}$，$\chi_2 = |\cdot|^{-1/2}$，则 $\pi$ 是 Steinberg 表示，对应的 Galois 表示是 $\phi = \begin{pmatrix} \chi_{\mathrm{cyc}} & 0 \\ 0 & 1 \end{pmatrix} \otimes |\cdot|^{1/2}$，其中 $\chi_{\mathrm{cyc}}$ 是分圆特征。Hecke 特征值为 $(3^{1/2} + 3^{-1/2},\; 3^{1/2} + 3^{-1/2})$ 的归一化形式，即 $(2/\sqrt{3} \cdot \sqrt{3},\; 0)$ 的适当缩放——这直接对应于 $\phi(\mathrm{Frob}_3)$ 的特征值比 $3:1$。</p>
+
+<h4>四、适用边界与已知失效条件</h4>
+
+<p>局部朗兰兹对应并非在所有情形下都已完全建立。以下是精确的适用边界：</p>
+
+<p><strong>已完全证明的情形：</strong></p>
+<ul>
+<li>$G = \mathrm{GL}_1$：即局部类域论（Local Class Field Theory），由 Tate、Hasegawa 等人的工作完全建立。此时 $\hat{G} = \mathbb{C}^*$，对应是 $F^*$ 的光滑特征标与 $W_F^{ab}$ 的一维 Galois 表示之间的互反同构。</li>
+<li>$G = \mathrm{GL}_n$：由 Harris–Taylor（$p$ 进情形，全实域辅助）和 Henniart（等特征情形）完成。对偶群 $\hat{G} = \mathrm{GL}_n(\mathbb{C})$，对应是 Langlands 的经典结果。</li>
+<li>$G = \mathrm{GL}_n \times \mathrm{GL}_m$ 的 Levi 子群：通过 Zelevinsky 的余对合与诱导数据组合得到。</li>
+</ul>
+
+<p><strong>部分证明的情形：</strong></p>
+<ul>
+<li>经典群（$\mathrm{SO}$，$\mathrm{Sp}$）的超尖表示局部对应：依赖 Harris–Taylor、Scholze 等人的全局方法（Taylor–Waldspurger 势），即通过全局朗兰兹对应的已证情形与局部–全局兼容性来推导局部结果。纯局部证明尚未完全建立。</li>
+<li>$p$ 进情形下非 $\mathrm{GL}_n$ 群的超尖表示的局部 Langlands 参数化：Vigneiras 等人的工作正在扩展此范围。</li>
+</ul>
+
+<p><strong>已知失效或不适用的条件：</strong></p>
+<ul>
+<li><strong>非连通群：</strong>对应要求 $G$ 连通。若 $G$ 不连通（如 $\mathrm{GO}$，正交群与相似群的延伸），需额外处理外自同构与 $\hat{G}$ 的延伸问题，当前框架不直接适用。</li>
+<li><strong>非重约群：</strong>若 $G$ 含正规单模（如 Borel 子群或抛物子群的 Levi 商），表示范畴退化为更简单的结构，Langlands 参数化需改用抛物诱导的形式语言，而非直接应用本对应。</li>
+<li><strong>特征 $p$ 系数：</strong>上述讨论均基于复系数（特征零系数）。若取 $\bar{\mathbb{F}}_l$ 系数（$l \neq p$），对应关系发生根本变化：超尖表示可能消失，模 $l$ 朗兰兹对应是独立的开放问题，当前框架不覆盖。</li>
+<li><strong>正特征局部域上的 $p$ 进 Hodge 理论：</strong>当 $F$ 的特征为正时，Fargues–Fontaine 曲线的构造需要不同的处理（此时 $X_F$ 不再有 Frobenius 的拓扑作用问题），Fargues–Scholze 框架在正特征情形下反而更自然，但经典方法（如 Bushnell–Henniart 的等特征对应）在正特征下已完全建立，几何化方法的增量价值较小。</li>
+</ul>
+
+<h4>五、与相邻问题的分界</h4>
+
+<p>局部朗兰兹对应需与以下问题明确区分：</p>
+
+<p><strong>全局朗兰兹对应：</strong>全局对应处理数域或函数域上的自守表示与 Galois 表示的对应，涉及 Euler 积、$L$-函数、$\epsilon$-因子等全局分析对象。局部对应是全局对应的"局部因子"，但两者之间的桥梁（局部–全局兼容性）本身是独立且困难的问题。Fargues–Scholze 的几何化方法旨在建立局部层面的独立证明，从而不依赖全局方法。</p>
+
+<p><strong>几何朗兰兹对应：</strong>由 Frenkel、Gaitsgory、V. Drinfeld、Nguyen 等人发展的几何朗兰兹对应处理的是曲线上的层（D-模或 $l$-进层）与 Galois 表示的对应，其"局部域"被替换为代数曲线，"群表示"被替换为 $\mathrm{Bun}_G$ 上的层范畴。Fargues–Scholze 的工作正是将几何朗兰兹对应的思想"算术化"到 $p$ 进局部域上，因此两者之间的关系是"类比"而非"同一"。</p>
+
+<p><strong>模 $l$ 朗兰兹对应：</strong>当系数取 $\bar{\mathbb{F}}_l$（$l$ 为素数）时，表示范畴的结构发生质变：不可分解表示可能出现 Jordan–Holder 滤过长度大于 1，超尖表示可能不存在（如 $\mathrm{GL}_2(\mathbb{Q}_p)$ 在 $l = p$ 时），对应关系更加复杂。Emerton–Helm 等人的 Hecke 特征标方法在此框架下给出了部分结果，但完整猜想仍开放。</p>
+
+<h4>六、失败模式总结</h4>
+
+<p>下表列举了几种典型的失效模式及其数学根源：</p>
+
+<table>
+<thead>
+<tr>
+<th>失效模式</th>
+<th>触发条件</th>
+<th>数学根源</th>
+<th>当前状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>超尖表示未参数化</td>
+<td>$G$ 非 $\mathrm{GL}_n$，$F$ 特征零，纯局部方法</td>
+<td>缺乏局部trace formula的局部支撑</td>
+<td>依赖全局方法，纯局部证明进行中</td>
+</tr>
+<tr>
+<td>系数域不匹配</td>
+<td>系数取 $\bar{\mathbb{F}}_l$（$l \neq p$）</td>
+<td>模 $l$ 表示范畴非半单，Hecke 特征标退化</td>
+<td>独立开放问题</td>
+</tr>
+<tr>
+<td>非连通群的外自同构</td>
+<td>$G$ 不连通，如 $\mathrm{GSp}$，$\mathrm{GO}$</td>
+<td>$\hat{G}$ 的延伸与 $\pi_0$ 的作用不协调</td>
+<td>需扩展框架</td>
+</tr>
+<tr>
+<td>正特征域上的 Frobenius 退化</td>
+<td>$F = \mathbb{F}_q((t))$，使用经典 $p$ 进 Hodge 理论</td>
+<td>无拓扑 Frobenius，需改用完美空间语言</td>
+<td>Fargues–Scholze 框架已覆盖</td>
+</tr>
+</tbody>
+</table>
+
+<p>综上，局部朗兰兹对应的适用边界由三个维度决定：群的类型（连通重约 vs. 非连通/非重约）、系数的选择（复系数 vs. 模 $l$ 系数）、以及证明方法的完备性（纯局部 vs. 依赖全局）。Fargues–Scholze 的几何化框架在第一个维度上具有最广泛的适用性（适用于任意连通重约群），但在第二个维度上仍需与模 $l$ 理论分离处理，在第三个维度上目前主要在系数层面建立了等价性，完全独立的纯局部证明仍在积极发展中。这些边界条件决定了后续章节在展开几何化构造时必须始终注意的约束范围。</p>

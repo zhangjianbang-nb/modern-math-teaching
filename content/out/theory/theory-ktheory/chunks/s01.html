@@ -1,0 +1,170 @@
+<h3>直觉与严格定义</h3>
+
+<p>拓扑 K-理论的核心动机可以用一句话概括：用向量丛的稳定等价类来构造一种上同调理论。在展开严格定义之前，我们先建立几何直觉。</p>
+
+<p>想象你面前有一个拓扑空间 $X$，比如一个球面或者一个环面。你可以问：$X$ 上有多少种不同的"纤维结构"？这里所说的纤维结构，最具体的实例就是向量丛——想象把一条线或一个平面"捆绑"在 $X$ 的每一点上，使得这些线或平面随位置连续变化。最简单的例子是平凡丛：每一点上都放着同一个向量空间，整体看起来像一个圆柱体。但如果空间有"洞"，就可能出现无法全局平凡化的非平凡丛。最经典的例子是莫比乌斯带上的线丛：沿圆周走一圈后，纤维的方向翻转了，这个丛不能分解为两个平凡丛的直和。</p>
+
+<p>向量丛最重要的运算之一是直和 $\oplus$：给定两个丛 $E$ 和 $F$，它们的直和 $E \oplus F$ 在每一点上取纤维的直和。这个运算使向量丛的集合形成一个交换幺半群——有结合律、交换律和单位元（零丛），但缺少逆元：你不能"减去"一个向量丛。Grothendieck 的天才之处在于，他通过形式差 $[E] - [F]$ 来弥补这个缺陷，构造出一个交换群。这个群就是 $K^0(X)$，即空间 $X$ 的第零阶拓扑 K-理论群。</p>
+
+<p>为什么需要"稳定化"？因为两个向量丛 $E$ 和 $F$ 即使不同构，它们的稳定等价类可能相同。具体来说，如果存在某个辅助丛 $W$ 使得 $E \oplus W \cong F \oplus W$，我们就认为 $E$ 和 $F$ 在 K-理论中代表同一个元素。这类似于代数中的局部化：我们关心的是"稳定现象"，而不是单个丛的精细结构。这种稳定化思想与 Bott 周期性紧密相连，后者告诉我们 $K^0(X)$ 和 $K^0(X \times S^2)$ 之间存在自然的同构关系。</p>
+
+<h4>严格定义</h4>
+
+<p>现在给出拓扑 K-理论的严格构造。设 $X$ 为紧 Hausdorff 空间（这是保证向量丛分类定理成立的最小正则性条件）。</p>
+
+<p><strong>定义 1（向量丛的幺半群）。</strong>记 $\mathrm{Vect}_{\mathbb{C}}(X)$ 为 $X$ 上所有有限维复向量丛在同构意义下的集合。定义加法运算为直和：
+$$[E] + [F] = [E \oplus F]$$
+其中 $E, F$ 是 $X$ 上的复向量丛。零元为零维丛（每一点上纤维为零向量空间）。这个运算满足结合律和交换律，因此 $(\mathrm{Vect}_{\mathbb{C}}(X), \oplus)$ 构成交换幺半群。</p>
+
+<p>这个幺半群不是群，因为不存在向量丛 $F$ 使得 $E \oplus F$ 为零丛（除非 $E$ 本身就是零丛）。向量丛的"秩"（纤维的维数）在直和运算下是加法单调的：$\mathrm{rank}(E \oplus F) = \mathrm{rank}(E) + \mathrm{rank}(F)$，所以秩越大的丛越难"抵消"。</p>
+
+<p><strong>定义 2（Grothendieck 群完备化）。</strong>定义 $K^0(X)$ 为幺半群 $(\mathrm{Vect}_{\mathbb{C}}(X), \oplus)$ 的 Grothendieck 群完备化。具体地，$K^0(X)$ 的元素是形式差 $[E] - [F]$ 的等价类，其中等价关系定义为：
+$$(E, F) \sim (E', F') \iff \exists W \in \mathrm{Vect}_{\mathbb{C}}(X) \text{ 使得 } E \oplus F' \oplus W \cong E' \oplus F \oplus W$$
+加法由 $([E] - [F]) + ([E'] - [F']) = [E \oplus E'] - [F \oplus F']$ 诱导。零元为 $[E] - [E]$（任意向量丛与自身的差），逆元为 $[F] - [E]$（交换被减数与减数的位置）。</p>
+
+<p>这个等价关系的关键在于"存在 $W$"这一条件。它允许我们通过添加辅助丛来"稳定化"形式差。不同的向量丛对 $(E, F)$ 可能代表同一个 K-理论类，只要它们可以通过添加相同的辅助丛变得同构。</p>
+
+<p><strong>定义 3（相对 K-理论）。</strong>对于紧子空间对 $(X, A)$（即 $A$ 是 $X$ 的紧子空间），定义相对群 $K^0(X, A)$ 为包含映射 $i: A \hookrightarrow X$ 诱导的映射 $i^*: K^0(X) \to K^0(A)$ 的商群：
+$$K^0(X, A) = K^0(X) / \mathrm{Im}(i^*)$$
+这个定义与奇异上同调中的相对群 $H^n(X, A)$ 平行，但 K-理论中的商群结构更为复杂，因为 $i^*$ 未必是满射。</p>
+
+<h4>与相邻概念的分界</h4>
+
+<p>拓扑 K-理论与通常的上同调理论（如奇异上同调、De Rham 上同调）既有联系又有区别。下表总结了关键差异：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr style="background-color: #f0f0f0;">
+<th>性质</th>
+<th>奇异上同调 $H^n(X; \mathbb{Z})$</th>
+<th>拓扑 K-理论 $K^0(X)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定义域</td>
+<td>任意拓扑空间</td>
+<td>紧 Hausdorff 空间（或适当范畴）</td>
+</tr>
+<tr>
+<td>系数</td>
+<td>任意阿贝尔群 $G$</td>
+<td>固定为 $\mathbb{Z}$（复情形）或 $\mathbb{H}$（四元数情形）</td>
+</tr>
+<tr>
+<td>周期性</td>
+<td>无（Poincaré 对偶需要流形条件）</td>
+<td>Bott 周期性：$K^0(X) \cong K^0(X \times S^2)$</td>
+</tr>
+<tr>
+<td>环结构</td>
+<td>杯积 $H^p \otimes H^q \to H^{p+q}$</td>
+<td>张量积 $K^0(X) \otimes K^0(X) \to K^0(X)$</td>
+</tr>
+<tr>
+<td>可表性</td>
+<td>$H^n(X) \cong [X, K(\mathbb{Z}, n)]$</td>
+<td>$K^0(X) \cong [X, \mathbb{Z} \times BU]$</td>
+</tr>
+<tr>
+<td>挠率行为</td>
+<td>整系数上同调可能包含挠率</td>
+<td>K-理论同样包含挠率，但 Chern 特征仅在有理系数下为同构</td>
+</tr>
+</tbody>
+</table>
+
+<p>关键区别在于：K-理论是"广义上同调理论"（generalized cohomology theory），它满足 Eilenberg-Steenrod 公理中除维度公理之外的所有公理。维度公理要求 $H^n(\mathrm{pt}) = 0$ 当 $n \neq 0$，但 K-理论中 $K^0(\mathrm{pt}) = \mathbb{Z}$ 且 $K^1(\mathrm{pt}) = 0$，而 $K^0(S^2) = \mathbb{Z} \neq 0$，这违反了维度公理。Bott 周期性正是这种"非维度性"的体现。</p>
+
+<h4>表示定理与推导</h4>
+
+<p>拓扑 K-理论最深刻的结果之一是它的可表性定理。这个定理将抽象的 Grothendieck 群与具体的同伦论对象联系起来。</p>
+
+<p><strong>定理（Atiyah-Jänich, 1968）。</strong>对于紧 Hausdorff 空间 $X$，存在自然同构
+$$K^0(X) \cong [X, \mathbb{Z} \times BU]$$
+其中 $BU = \varinjlim Gr_n(\mathbb{C}^\infty)$ 是复 Grassmann 流在 $n \to \infty$ 时的极限空间，即复向量丛的分类空间。$\mathbb{Z} \times BU$ 上的 H-空间结构由直和运算诱导。</p>
+
+<p>推导思路如下。首先，Grassmann 流 $Gr_n(\mathbb{C}^\infty)$ 具有 universal bundle：存在一个秩 $n$ 的复向量丛 $\gamma_n \to Gr_n(\mathbb{C}^\infty)$，使得 $X$ 上任意秩 $n$ 复向量丛 $E$ 都唯一地（至同伦）对应于一个连续映射 $f: X \to Gr_n(\mathbb{C}^\infty)$，满足 $E \cong f^* \gamma_n$。这个对应关系是 K-理论可表性的基础。</p>
+
+<p>其次，取极限 $n \to \infty$ 得到 $BU$，此时所有有限维复向量丛都可以通过稳定化映射到同一个分类空间中。直和运算 $\oplus$ 在 $BU$ 上诱导 H-空间结构，使得 $[X, BU]$ 成为交换幺半群。为了得到群结构，我们需要添加连通分支群 $\mathbb{Z}$（记录向量丛的秩），得到 $\mathbb{Z} \times BU$。</p>
+
+<p>Swan 定理提供了另一个视角：对于紧 Hausdorff 空间 $X$，范畴 $\mathrm{Vect}_{\mathbb{C}}(X)$ 中的向量丛等价于某个有限维复向量空间上代数 $C(X)$（$X$ 上连续复值函数代数）的有限生成投射模。Grothendieck 群 $K^0(X)$ 就是这个投射模范畴的 Grothendieck 群。这个代数视角在算子代数和非交换几何中尤为重要。</p>
+
+<h4>数字例子：球面的 K-理论</h4>
+
+<p>让我们计算最简单的非平凡空间——球面 $S^n$ 的 K-理论群。</p>
+
+<p><strong>例 1：$S^2$ 的 K-理论。</strong>由 Bott 周期性，$K^0(S^2) \cong K^0(\mathrm{pt}) \cong \mathbb{Z}$。具体地，$S^2 = \mathbb{CP}^1$ 上的重言线丛（tautological line bundle）$H$ 满足 $[H] - [\mathbf{1}]$ 生成 $K^0(S^2) \cong \mathbb{Z}$，其中 $\mathbf{1}$ 是平凡线丛。Chern 特征同构 $\mathrm{ch}: K^0(S^2) \to H^{\mathrm{even}}(S^2; \mathbb{Z}) \cong \mathbb{Z} \oplus \mathbb{Z}$ 将生成元映到第二 Chern 类 $c_1(H) = -1$（在 $H^2(S^2; \mathbb{Z}) \cong \mathbb{Z}$ 中）。</p>
+
+<p><strong>例 2：$S^1$ 的 K-理论。</strong>$K^0(S^1) \cong \mathbb{Z}$，由线丛的绕数（winding number）分类。具体地，$S^1$ 上的线丛由整数 $n$ 参数化，对应于映射 $z \mapsto z^n$ 的缠绕数。$K^1(S^1) \cong \mathbb{Z}$ 由映射 $S^1 \to U(1)$ 的同伦类给出。</p>
+
+<p><strong>例 3：复射影空间 $\mathbb{CP}^n$ 的 K-理论。</strong>$K^0(\mathbb{CP}^n) \cong \mathbb{Z}^{n+1}$，秩为 $n+1$。生成元由重言线丛 $H$ 的幂次给出：$\{[H^k] - [\mathbf{1}] : k = 1, \ldots, n\}$ 加上秩的生成元。这个结果的证明使用 $\mathbb{CP}^n$ 的细胞结构：$\mathbb{CP}^n$ 有 $n+1$ 个胞腔，维数分别为 $0, 2, 4, \ldots, 2n$。</p>
+
+<p>下表总结了常见空间的 K-理论群：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr style="background-color: #f0f0f0;">
+<th>空间 $X$</th>
+<th>$K^0(X)$</th>
+<th>$K^1(X)$</th>
+<th>生成元描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单点 $\mathrm{pt}$</td>
+<td>$\mathbb{Z}$</td>
+<td>$0$</td>
+<td>向量丛的秩</td>
+</tr>
+<tr>
+<td>$S^1$</td>
+<td>$\mathbb{Z}$</td>
+<td>$\mathbb{Z}$</td>
+<td>线丛绕数 / 映射 $S^1 \to U(1)$</td>
+</tr>
+<tr>
+<td>$S^2$</td>
+<td>$\mathbb{Z}$</td>
+<td>$0$</td>
+<td>$[H] - [\mathbf{1}]$，$H$ 为重言线丛</td>
+</tr>
+<tr>
+<td>$S^3$</td>
+<td>$0$</td>
+<td>$\mathbb{Z}$</td>
+<td>Bott 周期性</td>
+</tr>
+<tr>
+<td>$\mathbb{CP}^n$</td>
+<td>$\mathbb{Z}^{n+1}$</td>
+<td>$0$</td>
+<td>$\{[H^k] : k = 0, \ldots, n\}$</td>
+</tr>
+<tr>
+<td>$T^2 = S^1 \times S^1$</td>
+<td>$\mathbb{Z}^4$</td>
+<td>$\mathbb{Z}^2$</td>
+<td>Kunneth 公式</td>
+</tr>
+</tbody>
+</table>
+
+<h4>失效条件与边界</h4>
+
+<p>拓扑 K-理论的严格定义依赖于若干关键条件，这些条件在推广时必须小心处理。</p>
+
+<p><strong>条件 1：紧 Hausdorff 性。</strong>K-理论的标准定义要求 $X$ 是紧 Hausdorff 空间。对于非紧空间，我们需要使用带紧支集的 K-理论（compactly supported K-theory）或者 C*-代数 K-理论。例如，对于开集 $U \subset \mathbb{R}^n$，$K^0_c(U)$ 定义为带紧支集的向量丛的 Grothendieck 群，这与通常的 $K^0(U)$ 不同。C*-代数方法（Atiyah-Segal 框架）允许我们处理更一般的空间，但需要额外的代数结构。</p>
+
+<p><strong>条件 2：Grothendieck 构造的信息丢失。</strong>K-理论不是向量丛的完全不变量。不同构的向量丛可能代表相同的 K-理论类。具体来说，如果两个向量丛 $E$ 和 $F$ 满足 $[E] = [F]$ 在 $K^0(X)$ 中，它们未必同构。一个经典例子是：在某个空间 $X$ 上，秩为 2 的非平凡丛 $E$ 可能满足 $[E] - [\mathbf{1}] = 0$ 在 $K^0(X)$ 中，但 $E$ 与平凡丛 $\mathbf{1}^2$ 不同构。这意味着 K-理论只能检测向量丛的"稳定"性质，无法捕捉其"不稳定"结构。</p>
+
+<p><strong>条件 3：Chern 特征的系数限制。</strong>Chern 特征同构 $\mathrm{ch}: K^0(X) \otimes \mathbb{Q} \to H^{\mathrm{even}}(X; \mathbb{Q})$ 仅在张量乘积与有理系数下成立。整系数情形存在挠率问题：$K^0(X)$ 可能包含挠率元素，而这些挠率在有理系数下消失。例如，对于某些透镜空间，$K^0$ 包含 $\mathbb{Z}/p$ 挠率，但 Chern 特征在有理系数下无法检测这些挠率。</p>
+
+<p><strong>条件 4：计算复杂性。</strong>对于一般空间，直接计算 $K^0(X)$ 非常困难。通常需要谱序列工具，如 Atiyah-Hirzebruch 谱序列：
+$$E_2^{p,q} = H^p(X; K^0(\mathrm{pt})) \Rightarrow K^{p+q}(X)$$
+这个谱序列将 K-理论计算归约为上同调计算，但收敛过程可能涉及微分 $d_r$ 的复杂行为，特别是当空间有非平凡基本群时。</p>
+
+<p><strong>条件 5：实向量丛与复向量丛的区别。</strong>上述定义针对复向量丛。对于实向量丛，我们需要使用 $KO$-理论（正交 K-理论），其分类空间为 $BO$ 而非 $BU$。$KO$-理论的 Bott 周期性周期为 8 而非 2：$KO^n(X) \cong KO^{n+8}(X)$。这使得实 K-理论的计算更为复杂，但也提供了更丰富的拓扑信息（如向量场上的 Poincaré-Hopf 定理）。</p>
+
+<p>拓扑 K-理论的这些边界条件提醒我们：虽然它是一个强大的工具，但在应用时必须仔细检查假设条件。特别是从紧 Hausdorff 空间推广到更一般的空间时，需要选择合适的 K-理论变体（带紧支集、C*-代数、等变 K-理论等），并确保所关心的几何或物理现象在这些变体中有良好的对应。</p>

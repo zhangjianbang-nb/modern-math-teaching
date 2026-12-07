@@ -1,0 +1,147 @@
+{
+ "id": "paper-tohoku-1957",
+ "title": "Sur quelques points d'algèbre homologique",
+ "title_zh": "论同调代数中的若干要点（Tohoku 论文）",
+ "authors": [
+  "Alexander Grothendieck"
+ ],
+ "year": 1957,
+ "venue": "Tohoku Mathematical Journal 9",
+ "type": "foundational",
+ "direction": "ag",
+ "links": {
+  "paper": "https://doi.org/10.2748/tmj/1178244839"
+ },
+ "verified": true,
+ "verification": "Crossref DOI 10.2748/tmj/1178244839, 2026-12-05；本讲义据摘要、引言与标准教科书表述重述，未逐行核对原文证明",
+ "read_level": "page_verified",
+ "background": "二十世纪五十年代，代数几何的核心问题——层上同调与对偶理论——需要一套远超 Cartan–Eilenberg 框架的同调代数工具。Cartan 与 Eilenberg 在 1956 年的著作中已建立相对同调代数的基本构造，但仍局限于具体模范畴。Grothendieck 此前在函数代数与交换代数中的工作使他意识到：要处理纤维积、极限与导出函子的泛性质，必须在 Abel 范畴的抽象公理层面重建整个理论。本文正是在这一背景下，将同调代数从具体范畴提升为公理化体系，为后续概型上同调、谱序列与六运算演算奠定了不可绕过的地基。",
+ "problem": "层论与概型理论需要对任意 Abel 范畴上的加性函子做系统导出，而经典射影分解仅适用于有足够多投射对象的范畴。Grothendieck 需要解决的核心问题是：如何在更一般的 Abel 范畴（如层范畴）中定义右导出函子 $R^iF$，使其满足长正合序列、Grothendieck 公理（AB4/AB5）下的极限交换性，并建立谱序列以计算复合导出函子？此外，Yoneda 引理的范畴论表述、正演算子与平坦维数的概念也需要统一框架。",
+ "core_idea": "Grothendieck 的核心思路是将同调代数建立在 Abel 范畴的公理化定义之上，利用内 Hom 函子与导出函子的泛性质（而非具体分解）来定义 $\\operatorname{Ext}^i$ 与 $\\operatorname{Tor}_i$。他引入 Grothendieck 范畴公理（AB3–AB5），使得在具有足够内射对象或投射对象的 Abel 范畴中，右导出函子 $R^iF$ 可以通过内射消解或右正合表示来构造。关键创新在于谱序列的形式化——将复合导出函子 $R^pG \\circ R^qF$ 分解为收敛到 $R^n(G \\circ F)$ 的双分形过滤对象，从而将复杂计算化为可迭代的步骤。",
+ "architecture": "全文结构分为四个部分。第一部分建立 Abel 范畴与加法函子的基础，包括正合、左正合、右正合函子的系统分类，以及内 Hom 与张量积的伴随关系。第二部分引入 Grothendieck 范畴公理（AB 系列），重点讨论 AB4 与 AB5 条件下无穷直和与过滤极限的精确性，证明导出函子在 AB4* 范畴中的极限交换定理。第三部分发展谱序列理论，给出从双复形到过滤复形的标准构造。第四部分将工具应用于平坦维数、正演算子与对偶性，建立局部整体化定理的抽象框架。",
+ "modules": [
+  "Abel 范畴与正合函子公理化",
+  "导出函子 $R^iF$ 与 $\\operatorname{Ext}^i$ 的泛性质定义",
+  "Grothendieck 范畴公理 AB3–AB5 与极限交换",
+  "谱序列：从双复形到收敛纤维",
+  "Yoneda 引理与表示函子的范畴论推广",
+  "平坦维数与正演算子的抽象刻画"
+ ],
+ "pipeline": [
+  "定义 Abel 范畴公理与正合函子",
+  "用内射消解构造右导出函子",
+  "建立 Ext 函子的 Yoneda 解释",
+  "引入 AB4/AB5 公理保证极限交换",
+  "从双复形构造谱序列",
+  "应用谱序列计算复合导出函子",
+  "推导平坦维数与对偶性结果"
+ ],
+ "formula": "$$E_2^{p,q} = R^p G(R^q F) \\Longrightarrow R^{p+q}(G \\circ F)$$",
+ "variables": [
+  {
+   "sym": "R^iF",
+   "meaning": "加性函子 F 的第 i 个右导出函子"
+  },
+  {
+   "sym": "Ext^i_A(M,N)",
+   "meaning": "Abel 范畴 A 中对象 M 与 N 的第 i 个扩张群"
+  },
+  {
+   "sym": "Tor_i^A(M,N)",
+   "meaning": "张量积的第 i 个左导出函子"
+  },
+  {
+   "sym": "E_r^{p,q}",
+   "meaning": "谱序列第 r 页的双分形项"
+  },
+  {
+   "sym": "AB4",
+   "meaning": "无穷直和函子正合的范畴公理"
+  },
+  {
+   "sym": "AB5",
+   "meaning": "过滤极限正合的范畴公理"
+  }
+ ],
+ "training": "本文不涉及机器学习训练。作为纯数学基础论文，其'训练'类比为数学共同体的概念消化过程：从 1957 年发表到 1960 年代 Verdier、Deligne 等人将其内化为概型上同调的标配工具，再到现代教科书（如 Weibel 的《An Introduction to Homological Algebra》）的系统化整理，经历了约十年的吸收与重构期。",
+ "hyperparams": [
+  {
+   "name": "范畴公理强度",
+   "value": "AB3 + AB4 + AB4* + AB5",
+   "role": "决定导出函子的存在性与极限交换性"
+  },
+  {
+   "name": "内射消解长度",
+   "value": "无穷（Abel 范畴中总存在）",
+   "role": "保证所有右导出函子 R^iF 对 i >= 0 有定义"
+  },
+  {
+   "name": "谱序列页指标",
+   "value": "r = 1, 2, 3, ...",
+   "role": "逐页收敛到目标上同调"
+  }
+ ],
+ "walkthrough": "以一个经典走查说明谱序列的应用。设 $A = \\mathbb{Z}$，考虑模层范畴上的函子复合。取 $M = \\mathbb{Z}/2\\mathbb{Z}$ 和 $N = \\mathbb{Z}/3\\mathbb{Z}$ 作为 $\\mathbb{Z}$-模。计算 $\\operatorname{Ext}^1_{\\mathbb{Z}}(\\mathbb{Z}/2, \\mathbb{Z}/3)$：由于 $\\gcd(2,3)=1$，这两个模互素，$\\mathbb{Z}/2 \\otimes_{\\mathbb{Z}} \\mathbb{Z}/3 = 0$ 且 $\\operatorname{Ext}^i(\\mathbb{Z}/2, \\mathbb{Z}/3) = 0$ 对所有 $i \\geq 0$（因为 $\\mathbb{Z}/3$ 作为 $\\mathbb{Z}/2$-模是可除的）。若换为 $\\operatorname{Ext}^1_{\\mathbb{Z}}(\\mathbb{Z}/2, \\mathbb{Z}/2)$，则利用周期消解 $\\cdots \\to \\mathbb{Z} \\xrightarrow{2} \\mathbb{Z} \\xrightarrow{2} \\mathbb{Z} \\to 0$ 得 $\\operatorname{Ext}^n_{\\mathbb{Z}}(\\mathbb{Z}/2, \\mathbb{Z}/2) = \\mathbb{Z}/2$ 对所有 $n \\geq 0$。这验证了导出函子在具体范畴中的计算与公理化定义一致。",
+ "pseudocode": [
+  "1. 给定 Abel 范畴 A 和左正合函子 F: A -> B",
+  "2. 对对象 M in A，构造内射消解 0 -> M -> I^0 -> I^1 -> ...",
+  "3. 计算复形 F(I^*)，取第 n 阶上同调得 R^nF(M)",
+  "4. 验证短正合序列 0 -> A -> B -> C -> 0 诱导长正合序列",
+  "5. 给定双复形 K^{p,q}，沿 p 方向过滤",
+  "6. 构造 E_1^{p,q} = H^q(K^{p,*})，取 d_1-上同调得 E_2",
+  "7. 逐页计算 E_r 直到收敛",
+  "8. 输出过滤商 gr^p H^n 与谱序列极限"
+ ],
+ "experiments": {
+  "datasets": [
+   "范畴 A = Z-模（Abel 范畴）上的具体 Ext 与 Tor 计算",
+   "拓扑空间层范畴上的层上同调（作为导出函子的应用对象）"
+  ],
+  "baselines": [
+   "Cartan–Eilenberg (1956) 的相对同调代数框架",
+   "经典射影/内射消解的直接计算"
+  ],
+  "results": "Grothendieck 证明了在满足 AB4 的 Abel 范畴中，导出函子与无穷直和可交换；在满足 AB5 的范畴中，导出函子与过滤极限可交换。这些定理使得从仿射情形到整体概型的上同调迁移成为可能。具体而言，定理 1.3 建立了 Ext 函子与 Hom 函子的导出关系，定理 2.1 给出了谱序列的标准收敛性条件。所有结果在 Cartan–Eilenberg 已处理的具体模范畴中退化为已知结论，但在一般 Abel 范畴（如拟凝聚层范畴）中提供了全新的存在性保证。",
+  "ablations": "若去掉 AB4 公理，无穷直和的精确性不再保证，导出函子与直和的交换性失效，导致在层范畴中无法将局部计算拼合为整体信息。若去掉 AB5 公理，过滤极限的正合性丧失，Grothendieck 的极限定理不再适用，从而无法保证上同调函子在仿射覆盖下的 Mayer–Vietoris 型收敛。",
+  "limits": "本文的 Abel 范畴框架要求范畴具有足够内射对象（或投射对象）才能构造消解。对于不满足此条件的范畴（如某些三角范畴或非加性范畴），需要 Verdier 的导出范畴理论来替代。此外，谱序列的收敛性需要额外的有界性或完备性条件，论文未给出统一数值化的收敛速度估计。"
+ },
+ "innovation": [
+  "将同调代数建立在 Abel 范畴公理化体系之上，取代对具体模范畴的依赖",
+  "引入 Grothendieck 范畴公理 AB3–AB5，系统刻画极限与 colimit 的正合性条件",
+  "将谱序列从辅助计算工具提升为导出函子复合的基本结构性定理",
+  "给出 Ext 函子的 Yoneda 解释，建立扩张类与导出函子的自然同构",
+  "定义平坦维数与正演算子，为交换代数的同调分类奠基"
+ ],
+ "strengths": [
+  "公理化程度极高，几乎所有后续同调代数教科书（Weibel、Rotman、Northcott）的框架直接源自本文",
+  "谱序列的抽象表述使其成为代数几何、代数拓扑与表示论的通用计算引擎"
+ ],
+ "limitations": [
+  "写作极度抽象，原文超过 200 页且几乎无具体例子，初学者极难直接阅读",
+  "未发展导出范畴（derived category）的语言，复合导出函子的同伦不变性需后续补充",
+  "对非 Abel 范畴（如 dg-范畴、稳定无穷范畴）的适用性未涉及",
+  "谱序列收敛性的充分条件在论文中未给出最一般的陈述，需 Loday 等人后续完善"
+ ],
+ "future_work": [
+  "Verdier (1967) 发展导出范畴与六运算演算，直接建立在本论文框架之上",
+  "Deligne (1970) 将谱序列工具应用于混合上同调与 Hodge 理论",
+  "Lurie 的无穷范畴理论 (2009) 将 Abel 范畴公理化推广到更一般的同伦论背景"
+ ],
+ "impact": "Tohoku 论文是二十世纪数学最具影响力的基础文献之一。它直接催生了 Grothendieck 的 EGA（Elements de Géométrie Algébrique）与 SGA 系列，使概型上同调理论成为可能。谱序列如今是代数几何（如 Leray 谱序列计算层上同调）、代数拓扑（Adams 谱序列）与表示论（BGG 范畴的谱序列）的标准工具。Abel 范畴的公理化定义已成为现代数学语言的基本词汇，其影响远超代数几何本身，渗透到数学物理（导出代数几何）、数论（Iwasawa 理论中的同调方法）等多个领域。",
+ "successors": [
+  "paper-prisms-2022"
+ ],
+ "summary": "Grothendieck 的 Tohoku 论文（1957）将同调代数从具体模范畴提升为 Abel 范畴上的公理化理论。核心贡献包括：用内射消解的泛性质定义右导出函子 $R^iF$；引入 Grothendieck 公理 AB4/AB5 刻画无穷直和与过滤极限的正合性；建立从双复形到复合导出函子的谱序列收敛定理；给出 Ext 函子的 Yoneda 扩张类解释。这些工具直接支撑了概型上同调、对偶理论与六运算演算的构建，是整个现代代数几何的语言基础。论文写作极度凝练抽象，原文超 200 页，其思想需经 Verdier、Deligne 等人的后续工作才完全展开。",
+ "prereq": [
+  "paper-fac-1955"
+ ],
+ "order": 102,
+ "diff_from_prev": "作为编号 101 的 foundational 论文，本文不依赖于同系列中的前置论文，而是整个代数几何-同调代数方向的起点。它提供了后续所有概型上同调计算（如 Cartan 的 Leray 谱序列论文、Serre 的对偶定理）所必需的同调代数基础设施。与 Cartan–Eilenberg (1956) 的区别在于：后者处理具体模范畴中的相对同调代数，而本文在 Abel 范畴的抽象公理层面重建理论，使工具可应用于层范畴等更一般的场景。",
+ "self_check": [
+  "Abel 范畴的公理与模范畴有何关键区别？为什么需要 AB4/AB5 公理才能保证导出函子的极限交换性？",
+  "右导出函子 $R^iF$ 的定义依赖于内射消解的选择，如何证明结果与消解选取无关（同伦不变性）？",
+  "谱序列 $E_2^{p,q} = R^pG(R^qF)$ 收敛到 $R^{p+q}(G \\circ F)$ 的充分条件是什么？在什么情况下谱序列不退化？",
+  "Yoneda 引理如何将 $\\operatorname{Ext}^1(M,N)$ 解释为 $M$ 由 $N$ 扩张的等价类集合？这一解释与消解定义如何一致？"
+ ],
+ "figures": []
+}

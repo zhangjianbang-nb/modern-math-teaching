@@ -1,0 +1,94 @@
+<h3>分类的欲望 · 核心机制</h3>
+
+<p>分类问题的核心机制，归根结底是一个关于"正性"的故事。在代数几何的语境中，正性条件——即典范丛 $K_X$ 的正性程度——决定了代数簇的基本几何形状。Enriques 在二十世纪初就意识到这一点：他根据典范丛的维度 $\dim |K_X|$ 和典范体积 $K_X^n$（其中 $n = \dim X$）对代数曲面进行了系统的分类。这个分类方案虽然不完整，但它确立了此后八十年代数几何学家研究分类问题的基本范式：用典范丛的不变量来组织所有代数簇。</p>
+
+<p>让我们精确地陈述这个范式的核心。设 $X$ 是一个 $n$ 维射影代数簇，其典范丛 $K_X = \omega_X$ 是余切丛的top exterior power。典范丛的正性分为三个层次：</p>
+
+<p><strong>Fano 簇（$K_X$ 反ample）：</strong>典范丛的负倍是ample的，即存在正整数 $m$ 使得 $-mK_X$ 是ample线丛。这类簇具有"最丰富"的有理曲线结构——Mori 在 1980 年代证明的有理连通性定理表明，Fano 簇上通过一般点的有理曲线构成不可闭集。</p>
+
+<p><strong>Cannonical 簇（$K_X$ nef 且数值有效）：</strong>典范丛是数值有效的（nef），即 $K_X \cdot C \geq 0$ 对所有曲线 $C$ 成立，且 $K_X$ 的某个倍是有效除子。这类簇的几何最为"平衡"，其典范模型 $X_{\text{can}} = \operatorname{Proj} \bigoplus_{m \geq 0} H^0(X, mK_X)$ 是一个具有终端奇点的射影簇。</p>
+
+<p><strong>一般型簇（$K_X$ big 且 nef）：</strong>典范体积 $K_X^n > 0$。这是"最大"的正性情形，由 Iitaka 维数理论所控制。</p>
+
+<p>这个三分法的深层机制在于：典范丛的正性决定了簇上"自然"的度量结构和对称性。Fano 簇没有非平凡的全局正则向量场（一般情况下），其自同构群是有限的；Cannonical 簇的典范模型具有终端奇点，其奇点可以通过最小模型程序消解；一般型簇的模空间（在 Sense填入 1960 年代建立后）是非平凡的，具有复杂的边界结构。</p>
+
+<p>从历史发展的角度看，分类问题的机制化经历了三个关键阶段。第一个阶段是 Enriques--Severi 对曲面的分类（1890--1930 年代）。Kodaira 在 1950 年代完成了曲面的完整分类，证明了每个代数曲面都可以通过双有理变换化为极小曲面（minimal surface），即典范丛 nef 的曲面。Kodaira 对一般型曲面的基本线束理论（1960 年代）进一步表明，一般型曲面的典范模型是唯一确定的。</p>
+
+<p>第二个阶段是 Mori 极小模型程序的诞生（1980 年代）。Mori 在 1988 年的论文 <em>Existence of minimal models for varieties of log general type</em> 中引入了翻转（flip）的概念，解决了三维极小模型的存性。他的核心定理——Mori 弯曲引理（Cone Theorem）——表明，如果一个射影簇 $X$ 满足 $K_X$ 不是 nef 的，那么存在一条 extremal ray $R$，使得 $K_X$ 在这条射线上的交数为负。具体地，设 $f: X \to Y$ 是由这条 extremal ray 确定的 Mori 收缩，则有两种可能：(1) $f$ 是一个纤维型收缩，$\dim Y < \dim X$；(2) $f$ 是一个缩进收缩（divisorial contraction），将某个余维一的子簇缩为一个点。在后一种情形下，可以通过翻转来改善 $K_X$ 的正性。</p>
+
+<p>第三个阶段是 BCHM（Birkar--Cascini--Hacon--McKernan）在 2010--2012 年间完成的极小模型程序的一般性证明。他们的划时代工作证明了：对于任何 log canonical 对 $(X, \Delta)$，其中 $K_X + \Delta$ 是big的，log minimal model 和 log canonical model 都存在。这个结果（通常称为 BCHM 定理）标志着极小模型程序在所有维度上的完成。其核心技术包括：跑动定理（running of MMP）、终止性（termination）、以及扰动技巧（perturbation）。</p>
+
+<p>下面用一张表来总结极小模型程序的基本操作和它们在分类中的角色：</p>
+
+<table>
+<thead>
+<tr><th>操作</th><th>条件</th><th>效果</th><th>在分类中的角色</th></tr>
+</thead>
+<tbody>
+<tr><td>Mori 收缩 $f: X \to Y$</td><td>$K_X \cdot R < 0$，$R$ 是 extremal ray</td><td>$\dim Y < \dim X$（纤维型）或 $\dim Y = \dim X$（缩进型）</td><td>降低维度或简化奇点</td></tr>
+<tr><td>翻转（Flip）</td><td>缩进收缩后的标准翻转</td><td>得到新簇 $X^+$，$K_{X^+}$ 更"正"</td><td>改善典范丛的正性，不改变一般点的几何</td></tr>
+<tr><td>纤维空间（Fiber space）</td><td>纤维型收缩</td><td>$X$ 变为低维底上的纤维丛</td><td>归纳法降维</td></tr>
+<tr><td>终端化</td><td>终端奇点的消解</td><td>得到终端模型</td><td>奇点的最小化</td></tr>
+<tr><td>典范模型</td><td>$K_X$ nef 且 big</td><td>$X_{\text{can}} = \operatorname{Proj} R(K_X)$</td><td>一般型簇的唯一代表</td></tr>
+</tbody>
+</table>
+
+<p>极小模型程序的哲学含义在于：它告诉我们，任何代数簇（在适当条件下）都可以通过一系列"小的"双有理变换，到达一个典范丛正性最好的代表元。这个代表元在双有理等价类中是唯一的（对于 Cannonical 模型），或者是一个有限集合（对于 minimal model）。这正是分类欲望的精确数学实现：我们不是要消除双有理变换的歧义性，而是要找到一种"典范"的方式，使得每个双有理等价类都有唯一（或有限多个）最佳代表。</p>
+
+<p>然而，这个程序并非在所有情形下都能完美运行。当 $K_X$ 的数值维度为零时（即 $K_X$ 不 big），极小模型程序面临根本性的困难。此时，Mori 收缩可能将簇纤维化到一个低维簇上，而纤维的几何可能极其复杂。Kollár 在 1990 年代的研究表明，三维纤维空间的极小模型程序仍然是一个未解决的问题（尽管 Hacon--McKernan 在 2011 年取得了部分进展）。这个"纤维空间问题"的存在提醒我们：分类的欲望虽然强大，但它受到了几何本身的内在约束——不是所有簇都能被"简化"到一个理想的形态。</p>
+
+<p>稳定性条件是连接模空间与极小模型程序的桥梁。在经典的意义下，GIT（Geometric Invariant Theory）中的稳定性条件——Mumford 在 1965 年的奠基性工作中系统阐述——用于构造商空间 $\mathcal{X} // G$。一个点 $x$ 是 GIT-稳定的，当且仅当它的 $G$-轨道是闭的且稳定子群有限。Mumford 的数值判据（Hilbert--Mumford criterion）将这个条件转化为单参数子群的权重条件：对所有非平凡的一参数子群 $\lambda: \mathbb{G}_m \to G$，有</p>
+
+$$\mu(x, \lambda) = \lim_{t \to 0} \frac{\langle \text{weight of } t \text{ on } L_x \rangle}{\text{weight of } t \text{ on } \lambda} > 0$$
+
+<p>这个判据的几何意义是：稳定性对应于点在模空间中的"良好行为"——稳定点对应于闭轨道，半稳定点对应于闭轨道的极限点，而不稳定点则对应于"坏"的退化。</p>
+
+<p>Donaldson（1997）和 Thomas（1997）将 GIT 稳定性推广到了无穷维设置，提出了分析稳定性（analytic stability）的概念。对于 Fano 簇 $(X, -K_X)$，Donaldson 引入了一个平衡度量（balanced metric）的概念，证明了：如果 $X$  admit 一个 Kähler--Einstein 度量，那么 $(X, -K_X)$ 是 Donaldson 稳定的。这个方向后来发展为 K-稳定性理论（SKEP 猜想，即 Yau--Ti'an--Donaldson 猜想），由 Chen--Donaldson--Sun（2015）和 Stoppa--Fano（2014）等人完成。</p>
+
+<p>Stoppa 和 Fontana 在 2014 年证明了：对于 Fano 簇，Donaldson 稳定性等价于 K-稳定性，而 K-稳定性等价于 Fano 簇 admit Kähler--Einstein 度量。这个结果（有时称为 YTD 定理）建立了代数稳定性与微分几何之间的精确对应。其证明的核心工具是 Chi Li 的不变量 $\delta(X)$（alpha-不变量）和 Tian 的 $\beta$-不变量。具体地，$(X, -K_X)$ 是 K-稳定的当且仅当对所有阶数 $m$ 和所有本质奇点（prime divisors）$E$ over $X$，有</p>
+
+$$\beta(E) = A_X(E) - S_X(E) > 0$$
+
+<p>其中 $A_X(E)$ 是 $E$ 关于 $X$ 的 log discrepancy，$S_X(E)$ 是非正常性（non-Archimedean）不变量，定义为</p>
+
+$$S_X(E) = \frac{1}{(-K_X)^n} \int_0^{\infty} \operatorname{vol}(-K_X - xE) \, dx$$
+
+<p>这里的 $\operatorname{vol}$ 是大数性（volume）函数，即 $\operatorname{vol}(L) = \limsup_{m \to \infty} \frac{h^0(X, mL)}{m^n / n!}$。</p>
+
+<p>极小模型程序与稳定性条件之间的联系，在最近十年取得了深刻的进展。Chi Li（2017, 2020）证明了：对于 log Fano 对 $(X, \Delta)$，K-半稳定性等价于 Donaldson 稳定性，且这个等价可以通过极小模型程序的技术来证明。具体来说，如果 $(X, \Delta)$ 不是 K-稳定的，那么可以通过一个特定的 test configuration 来 destabilize，而这个 test configuration 的构造本质上就是极小模型程序中的翻转操作。</p>
+
+<p>这个联系的核心可以表述如下：设 $(X, \Delta)$ 是一个 log Fano 对，$K_X + \Delta$ 是 anti-ample 的。则以下条件等价：</p>
+
+<p>(1) $(X, \Delta)$ admit Kähler--Einstein 度量（在适当的意义下）；<br>
+(2) $(X, \Delta)$ 是 K-稳定的；<br>
+(3) $(X, \Delta)$ 是 Donaldson 稳定的；<br>
+(4) $(X, \Delta)$ 是 Ding-稳定的（即存在一个特定的 Coherent sheaf 的 Filtration 满足数值条件）。</p>
+
+<p>条件 (4) 是由 Chi Li（2012）和 Samuels（2020）建立的，它将稳定性问题转化为一个纯代数的问题：存在一个 filtration 使得某个数值不等式成立。这个代数化的稳定性条件使得计算和验证成为可能，并且在 Fano 簇的分类中得到了广泛应用。</p>
+
+<p>下面用一张表来展示不同稳定性概念之间的层级关系：</p>
+
+<table>
+<thead>
+<tr><th>稳定性概念</th><th>提出者/年份</th><th>定义框架</th><th>与极小模型的关系</th></tr>
+</thead>
+<tbody>
+<tr><td>GIT-稳定性</td><td>Mumford, 1965</td><td>有限维不变量论</td><td>模空间点的分类</td></tr>
+<tr><td>K-多项式稳定性</td><td>Donaldson, 2002</td><td>无穷维矩映射</td><td>test configuration 的构造</td></tr>
+<tr><td>一致 K-稳定性</td><td>Sun--Zhang, 2014</td><td>$\delta$-不变量</td><td>log canonical threshold 的计算</td></tr>
+<tr><td>Ding-稳定性</td><td>Chi Li, 2012</td><td>Filtration 的数值条件</td><td>与翻转的对应</td></tr>
+<tr><td>相对 K-稳定性</td><td>Berman--Darvas, 2020</td><td>能量泛函</td><td>纤维空间的极小模型</td></tr>
+</tbody>
+</table>
+
+<p>值得特别注意的是，稳定性条件与极小模型程序之间存在一种深层的对偶性。一方面，极小模型程序通过双有理变换来"简化"簇，使得典范丛的正性得到改善；另一方面，稳定性条件通过 test configuration 来"探测"簇的不稳定性，并通过 destabilizing degeneration 来揭示簇的内在结构。这两种操作在本质上是互补的：极小模型程序告诉我们"如何改善"，而稳定性条件告诉我们"何时停止"。</p>
+
+<p>更精确地说，Berman（2016）和 Berman--Darvas（2017）证明了：一个 Fano 簇 $X$ admit Kähler--Einstein 度量当且仅当其 Ding 能量泛函在空间 $\mathcal{H}(X, -K_X)$（所有 Hermitian 度量构成的空间）上是下有界的且是 proper 的。这个"变分"表述将稳定性问题从代数几何转移到了非线性泛函分析，使得分析方法（如 Monge--Ampère 方程的先验估计）可以用于证明稳定性的存在性。</p>
+
+<p>然而，这个理论也存在重要的争议和未解问题。首先，Yau--Ti'an--Donaldson 猜想在一般类型簇上的推广仍然是一个open problem。对于一般型簇，Kähler--Einstein 度量的存在性（如果有的话）与典范度量（如 Cheng--Yau 度量）的存在性之间的关系尚不清楚。其次，K-稳定性与模空间紧化之间的关系——即模空间的 K-polystable 紧化是否存在——在维度大于等于四时仍然是一个活跃的研究领域。Hacking--Kapranov--Alexeev（2010 年代）在三维情形下建立了这个对应，但高维情形下的技术困难是巨大的。</p>
+
+<p>第三个争议涉及极小模型程序的有效性问题。虽然 BCHM 定理保证了极小模型的存在性，但它的证明是非有效的（non-effective）：它没有给出执行极小模型程序所需的步数的上界。Birnbaum--Hacon--McKernan（2019 年代）和一些后续工作尝试给出有效界，但这些界通常是大得惊人的。这意味着，虽然理论上每个簇都可以被"简化"，但在实践中，找到这个简化路径可能是计算上不可行的。这个"有效性的鸿沟"反映了纯存在性证明与构造性数学之间的根本张力。</p>
+
+<p>从更宏观的视角看，分类问题的核心机制——正性、收缩、翻转、稳定性——构成了一个自洽的框架。这个框架的力量在于它的普适性：它不依赖于特定的维度或特定的几何结构，而是从典范丛的基本性质出发，推导出簇的分类方案。这个框架的局限性同样明显：它无法处理所有可能的退化（特别是非 normal 或非 projective 的情形），并且在高维度下面临着计算和有效性的挑战。</p>
+
+<p>正是这些机制——正性的层次、Mori 收缩的操作、稳定性条件的判定——驱动了二十世纪末到二十一世纪初代数几何的最深刻发展。它们将分类从一种静态的"列表编制"提升为一种动态的"几何导航"，使得数学家可以在模空间的空间上行走，探索退化与变形的全部可能性。而极小模型程序，作为这个导航系统的"引擎"，确保了这条旅程的终点——无论我们走到模空间的哪个角落——都是可以被理解和描述的。这就是分类的欲望如何被数学的内在逻辑所引导和约束的核心机制。</p>

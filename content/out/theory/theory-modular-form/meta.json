@@ -1,0 +1,53 @@
+{
+ "id": "theory-modular-form",
+ "title": "模形式与赫克算子",
+ "direction": "nt",
+ "prereq": [],
+ "plain": "模形式是定义在上半复平面上的特殊全纯函数，它们在一类离散子群（如模群 SL(2,Z)）的变换下具有严格的对称性。每个模形式都可以展开为关于 $q = e^{2\\pi i \\tau}$ 的 $q$-级数，其傅里叶系数 $a_n$ 编码了深刻的算术信息，例如与素数分解、椭圆曲线的秩以及 Galois 表示密切相关。赫克算子 $T_n$ 作用在模形式空间上，将傅里叶系数进行线性组合，保持模形式性质不变。赫克算子的本征值与 $L$-函数的特殊值之间存在精确对应，这一联系构成了现代数论中朗兰兹纲领和椭圆曲线模性定理的基石。",
+ "definition": "设 $k$ 为正偶整数，$\\Gamma = \\mathrm{SL}(2,\\mathbb{Z})$ 为模群，$\\mathbb{H} = \\{\\tau \\in \\mathbb{C} \\mid \\mathrm{Im}(\\tau) > 0\\}$ 为上半平面。权 $k$ 的模形式是满足以下条件的全纯函数 $f: \\mathbb{H} \\to \\mathbb{C}$：(1) 对一切 $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\in \\Gamma$，有 $f\\!\\left(\\frac{a\\tau+b}{c\\tau+d}\\right) = (c\\tau+d)^k f(\\tau)$；(2) $f$ 在 $\\mathbb{H}$ 上全纯且在 cusps 处全纯（即 $q$-展开中 $n \\geq 0$ 从整数开始）。全纯模形式可唯一展开为 $f(\\tau) = \\sum_{n \\geq 0} a_n q^n$，其中 $q = e^{2\\pi i \\tau}$。若 $a_0 = 0$，则称为尖形式（cusp form）。赫克算子 $T_n$ 定义为 $(f|T_n)(\\tau) = \\sum_{n \\geq 1} \\left(\\sum_{d|n} d^{k-1} a_{nd/d^2}\\right) q^n$，其中求和取遍 $n$ 的全部正因子 $d$。",
+ "formula": "$$f(\\tau) = \\sum_{n \\geq 0} a_n q^n, \\qquad q = e^{2\\pi i \\tau}$$$$f\\!\\left(\\frac{a\\tau+b}{c\\tau+d}\\right) = (c\\tau+d)^k\\, f(\\tau), \\quad \\forall\\, \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\in \\mathrm{SL}(2,\\mathbb{Z})$$$$T_n: f \\mapsto \\sum_{m \\geq 1}\\left(\\sum_{d|\\gcd(m,n)} d^{k-1}\\, a_{mn/d^2}\\right) q^m$$$$\\Delta(\\tau) = q\\prod_{n=1}^{\\infty}(1-q^n)^{24} = \\sum_{\\tau \\geq 1} \\tau(n)\\, q^n$$",
+ "variables": [
+  {
+   "sym": "\\tau",
+   "meaning": "上半复平面上的变量，$\\mathrm{Im}(\\tau) > 0$"
+  },
+  {
+   "sym": "q",
+   "meaning": "$q = e^{2\\pi i \\tau}$，将 $\\tau$ 映射到去心单位圆盘"
+  },
+  {
+   "sym": "k",
+   "meaning": "模形式的权，必须为正偶整数"
+  },
+  {
+   "sym": "a_n",
+   "meaning": "模形式 $f$ 的第 $n$ 个傅里叶系数，携带算术信息"
+  },
+  {
+   "sym": "T_n",
+   "meaning": "第 $n$ 个赫克算子，作用于模形式空间并保持权 $k$ 不变"
+  },
+  {
+   "sym": "\\Delta",
+   "meaning": "权 12 的唯一的尖形式判别式，其系数 $\\tau(n)$ 为拉马努杰 $\\tau$ 函数"
+  },
+  {
+   "sym": "\\Gamma",
+   "meaning": "模群 $\\mathrm{SL}(2,\\mathbb{Z})$，由整数矩阵 $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$（$ad-bc=1$）组成"
+  }
+ ],
+ "derivation": "模形式理论的出发点在于理解函数方程 $f\\!\\left(\\frac{a\\tau+b}{c\\tau+d}\\right) = (c\\tau+d)^k f(\\tau)$ 对一切整数矩阵成立的约束。取生成元 $T: \\tau \\mapsto \\tau+1$ 可得 $f(\\tau+1) = f(\\tau)$，这意味着 $f$ 具有周期 1，从而允许 $q$-展开 $f(\\tau) = \\sum a_n q^n$。取生成元 $S: \\tau \\mapsto -1/\\tau$ 则给出更强的变换约束，通过 Fourier 分析可推导出 $a_n$ 之间的对偶关系。赫克算子的构造源于 Hecke 在 1937 年前后的工作：他需要一种算子来在模形式空间中保持子空间稳定的同时操控傅里叶系数。具体地，设 $f = \\sum a_n q^n$ 为权 $k$ 的模形式，定义 $(f|T_n)(\\tau) = n^{k-1}\\sum_{d|n} d^{-k}\\, f(d\\tau)|_k \\gamma_d$ 的适当组合，展开后得到 $(f|T_n) = \\sum_{m \\geq 1}\\left(\\sum_{d|\\gcd(m,n)} d^{k-1} a_{mn/d^2}\\right)q^m$。关键性质是：若 $f$ 是本征形式（即对所有 $T_n$ 同时本征），则 $a_n$ 为乘性函数，即 $a_{mn} = a_m a_n$（$\\gcd(m,n)=1$），且 $a_p^m$ 与 $a_{p^m}$ 之间满足递推关系。这一乘性结构直接导致了 Euler 乘积展开，将模形式与 Dirichlet $L$-函数联系起来。",
+ "example": "考虑权 12 的模形式 $\\Delta(\\tau) = q\\prod_{n=1}^{\\infty}(1-q^n)^{24}$，它是权 12 模形式空间中唯一的尖形式（维数为 1）。展开前几项：$$\\Delta(\\tau) = q - 24q^2 + 252q^3 - 1472q^4 + 4830q^5 + \\cdots$$ 因此 $\\tau(1)=1$，$\\tau(2)=-24$，$\\tau(3)=252$，$\\tau(4)=-1472$，$\\tau(5)=4830$。赫克算子作用于 $\\Delta$ 给出 $\\Delta|T_2 = -24\\Delta$，$\\Delta|T_3 = 252\\Delta$，$\\Delta|T_5 = 4830\\Delta$，说明 $\\Delta$ 是赫克本征形式，本征值恰为 $\\tau(p)$。拉马努杰猜想（由 Petersson 猜测、Bounds 于 1974 年证明的部分结果，以及 Deligne 于 1974 年完全证明的结果）指出 $|\\tau(p)| \\leq 2p^{11/2}$。例如 $p=2$ 时 $|\\tau(2)|=24 \\leq 2\\cdot 2^{5.5} \\approx 90.5$；$p=5$ 时 $|\\tau(5)|=4830 \\leq 2\\cdot 5^{5.5} \\approx 11180$。对应的 $L$-函数 $L(s,\\Delta) = \\sum \\tau(n) n^{-s}$ 满足函数方程，其特殊值 $L(6,\\Delta)/\\Omega$ 为有理数，其中 $\\Omega$ 为适当周期。",
+ "pseudocode": "# 计算 q-级数截断的前 N 个赫克本征值\n# 输入: 权 k, 截断阶数 N\n# 输出: 赫克算子 T_n 作用后的系数\n\ndef hecke_Tn(coeffs, k, n):\n    # coeffs: 列表 [a_0, a_1, ..., a_M]\n    N = len(coeffs) - 1\n    result = [0] * (N + 1)\n    for m in range(1, N + 1):\n        s = 0\n        for d in divisors(gcd(m, n)):\n            idx = m * n // (d * d)\n            if idx <= N:\n                s += d ** (k - 1) * coeffs[idx]\n        result[m] = s\n    return result\n\n# 验证 Delta 是 T_p 的本征形式\n# Delta 系数: [0, 1, -24, 252, -1472, 4830, ...]\n# T_2 作用于 Delta 应得 -24 * Delta",
+ "limits": [
+  "模形式的全纯性要求排除了非全纯的弱模形式（如拟模形式和调和 Maass 形式），后者需要不同的算子理论（如 Maass 赫克算子）来处理",
+  "赫克算子 $T_n$ 与 Atkin-Lehner 算子 $U_n$ 不等价：$U_p$ 截断而非混合系数，对本征性的保持不如 $T_p$ 完整，且 $U_p$ 不是正规算子",
+  "当权 $k$ 非正偶整数时，模形式概念需要推广到模函数或 Jacobi 形式，标准赫克算子的构造不再直接适用",
+  "赫克本征值与 Galois 表示的对应（由 Deligne 建立）仅对归一化本征形式成立，且要求系数为代数数；非本征形式需先分解为本征分量",
+  "计算 $q$-级数展开时，乘积公式 $\\prod(1-q^n)^{24}$ 的收敛速度在 $\\mathrm{Im}(\\tau)$ 较小时极慢，实际数值计算需利用模变换将 $\\tau$ 映射到标准基本域"
+ ],
+ "system_note": "本理论卡假设读者具备复变函数和群作用的基本概念。赫克算子的矩阵描述（通过双陪集分解）与傅里叶系数描述等价，后者更适合计算。",
+ "papers": [
+  "paper-wiles-1995"
+ ]
+}

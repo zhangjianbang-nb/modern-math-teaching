@@ -1,0 +1,153 @@
+<h3>失效条件、调参与三问自测</h3>
+
+<h4>一、方法机制的结构性失效条件</h4>
+
+<p>多维筛法虽然成功证明了素数间隙有界，但其有效性依赖于若干关键参数的协同配合。以下三条失效条件直接决定了方法在何种参数范围内丧失结论。</p>
+
+<p><strong>失效条件 1：分布水平不足。</strong> 设分布水平为 $\vartheta$，即筛法能够处理的模数范围上界为 $N^{\vartheta}$。GPY 方法的根本瓶颈在于 Bombieri-Vinogradov 定理仅给出 $\vartheta = 1/2$。在该水平下，张益唐 2014 年论文证明的间隙界约为 $7 \times 10^7$，Polymath 项目优化后为 246。但若 $\vartheta$ 无法突破 $1/2$，则无论怎样优化 admissible tuple 的维数 $k$ 和权重系数 $a_d$，都不可能将间隙界压到 1（即证明孪生素数猜想）。具体而言，GPY 方法要得到 $\liminf(p_{n+1} - p_n) = 0$，需要分布水平满足条件：</p>
+
+$$\vartheta > \frac{1}{2} \cdot \frac{k}{k + 2}$$
+
+<p>当 $k = 2$ 时（即最基本的素数对检测），要求 $\vartheta > 1/3$，这在 $\vartheta = 1/2$ 下已满足，但 GPY 方法在 $\vartheta = 1/2$ 时仅能证明 $\liminf g_n / \log p_n = 0$，无法给出有限间隙。张益唐的突破正是通过引入新的分布水平估计（对特定 $L$-函数族达到 $\vartheta = 1/2 + \epsilon$），使得有限间隙成为可能。若后续无法将 $\vartheta$ 进一步提升，则方法在证明孪生素数猜想方面存在根本性失效。</p>
+
+<p><strong>失效条件 2：admissible tuple 的维数与计算复杂度失衡。</strong> 设 admissible tuple $\mathcal{H} = \{h_1, \ldots, h_k\}$ 的维数为 $k$。维数越大，筛权重可捕获的素数对信息越丰富，但变分问题的复杂度呈指数增长。张益唐原始论文中使用的 tuple 维数约为 $k \approx 10^6$ 量级（经 Polymath 优化），对应的变分问题需要数值求解大规模凸优化。当 $k$ 超过 $10^7$ 时，当前计算资源已无法完成精确优化，只能依赖渐近估计，此时显式常数界将退化。</p>
+
+<p><strong>失效条件 3：Kloosterman 和估计的适用范围限制。</strong> 张益唐方法中突破 $1/2$ 障碍的关键技术之一是对 Kloosterman 和的精细估计。该估计依赖于模数的特殊算术结构（如光滑数、特定形式的因子分解）。当模数 $q$ 的因子结构过于复杂（如含有大量大素因子）时，Kloosterman 和的标准界 $|S(m, n; q)| \leq \tau(q) \cdot (m, n, q)^{1/2} \cdot q^{1/2}$ 不再足以提供超越平凡估计的改进，导致分布水平的提升失效。</p>
+
+<h4>二、调参策略与具体步骤</h4>
+
+<p>多维筛法的实现涉及多个可调参数的协同优化。以下按操作顺序给出各参数的选取原则与数值范围。</p>
+
+<p><strong>步骤 1：选取 admissible tuple。</strong> 目标是选取维数 $k$ 尽可能大、同时满足 admissibility 条件（对任意素数 $p$，$\mathcal{H}$ 模 $p$ 不覆盖所有剩余类）的整数集合。实践中常从已知 admissible tuple 数据库出发，例如取 $\mathcal{H} = \{0, 2\}$ 对应孪生素数，或取 $\mathcal{H} = \{0, 2, 6\}$ 对应三元组。维数 $k$ 的选取需平衡：$k$ 越大，最终间隙界越小，但变分问题越难。Polymath 项目中使用的最优 tuple 维数约为 $k = 5 \times 10^4$（经严格筛选），对应间隙界 246。</p>
+
+<p><strong>步骤 2：构造筛权重系数 $a_d$。</strong> 权重系数的选取是变分问题的核心。设 $D = N^{\vartheta}$ 为筛法截断参数，定义权重向量 $\mathbf{a} = (a_{d_1, d_2})_{d_1, d_2 \leq D}$，约束条件为支撑在光滑数上（即 $d$ 的所有素因子不超过 $D^{1/\log\log D}$）。变分问题的目标函数为：</p>
+
+$$\max_{\mathbf{a}} \frac{\sum_{i,j} a_{d_i} a_{d_j} W^{(2)}_{ij}}{\sum_{i,j} a_{d_i} a_{d_j} W^{(1)}_{ij}}$$
+
+<p>其中 $W^{(1)}$ 和 $W^{(2)}$ 分别为一阶和二阶相关和，由素数在算术级数中的分布决定。数值求解时，通常将连续优化离散化为半正定规划（SDP），利用内点法求解。当维数超过 $10^5$ 时，需采用矩阵低秩近似或随机化算法。</p>
+
+<p><strong>步骤 3：确定分布水平 $\vartheta$ 的具体值。</strong> 张益唐 2014 年论文对 $GL(2)$ 自守形式的 $L$-函数证明了 $\vartheta = 1/2 + 1/578$（后经修正为 $1/2 + 1/578$ 或类似值，论文中具体数值依赖于 Voronoi 求和的精度）。Polymath 项目利用 Maynard-Tao 筛法的简化框架，将问题转化为对单一 $L$-函数族的估计，最终在 $\vartheta = 1/2$ 水平下（不突破 BV 障碍）通过增大 $k$ 得到有限间隙。两种路径的调参策略截然不同：前者需要深度自守形式理论，后者需要更大的 tuple。</p>
+
+<p><strong>步骤 4：估计误差项与控制余项。</strong> 筛法的主项与余项之比决定了最终界的质量。设 $R_d$ 为余项，需证明 $\sum_{d \leq D} |R_d| = o(N / \log^A N)$ 对所有 $A > 0$ 成立。这要求 $D$ 不能太大，通常取 $D = N^{\vartheta - \epsilon}$。$\epsilon$ 的选取影响显式常数：$\epsilon$ 过小则余项估计不足，$\epsilon$ 过大则主项损失过多。</p>
+
+<h4>三、数字走查：从参数到间隙界</h4>
+
+<p>以下以张益唐 2014 年论文的原始参数为例，展示从输入到输出的完整数值流程。</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>参数</th>
+<th>符号</th>
+<th>张益唐 2014 原始值</th>
+<th>Polymath 优化值</th>
+<th>影响说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分布水平</td>
+<td>$\vartheta$</td>
+<td>$1/2 + 1/578$</td>
+<td>$1/2$（不突破 BV）</td>
+<td>决定可处理的模数范围</td>
+</tr>
+<tr>
+<td>Tuple 维数</td>
+<td>$k$</td>
+<td>$\approx 1.3 \times 10^6$</td>
+<td>$\approx 5 \times 10^4$</td>
+<td>维数越大间隙界越小</td>
+</tr>
+<tr>
+<td>筛法截断</td>
+<td>$D$</td>
+<td>$N^{\vartheta}$</td>
+<td>$N^{1/2 - \epsilon}$</td>
+<td>控制余项大小</td>
+</tr>
+<tr>
+<td>光滑度参数</td>
+<td>$u = \log D / \log D_0$</td>
+<td>$\approx 10^3$</td>
+<td>$\approx 3.5 \times 10^4$</td>
+<td>变分问题的有效维数</td>
+</tr>
+<tr>
+<td>最终间隙界</td>
+<td>$H$</td>
+<td>$7 \times 10^7$</td>
+<td>$246$</td>
+<td>$\liminf g_n \leq H$</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>具体走查：</strong>在 Polymath 框架下，Maynard 引入了新的权重函数设计，使得即使不突破 $\vartheta = 1/2$，也能通过增大 $k$ 得到有限间隙。关键数值关系为：设 $k$ 为 tuple 维数，$\vartheta = 1/2$，则间隙界 $H$ 满足隐式关系 $H \approx C(k) \cdot \log p_n$，其中 $C(k)$ 随 $k$ 增大而减小。当 $k$ 从 2 增大到 $5 \times 10^4$ 时，$C(k)$ 从无穷大（GPY 方法只能得到零间隙的相对结果）降至有限值，最终给出 $H = 246$。张益唐的原始路径则通过提升 $\vartheta$ 来补偿 $k$ 的不足，两条路径的数值权衡完全不同。</p>
+
+<p>具体而言，张益唐方法中分布水平的提升量 $\delta = \vartheta - 1/2 = 1/578$ 看似微小，但对最终界的影响是指数级的。设 $M$ 为变分问题的最优值，则间隙界 $H$ 与 $M$ 的关系近似为 $H \sim \exp(c/M)$，其中 $c$ 为与 tuple 结构相关的常数。$\delta$ 的微小提升使得 $M$ 可以取到更大的值，从而将 $H$ 从无穷大压到有限值。</p>
+
+<h4>四、常见误用与输入/输出/失败模式对照</h4>
+
+<p><strong>误用 1：混淆张益唐方法与 Maynard-Tao 方法的适用条件。</strong> 张益唐方法依赖 $\vartheta > 1/2$ 的突破，适用于 Bombieri-Vinogradov 定理不足以给出有限间隙的场景。Maynard-Tao 方法在 $\vartheta = 1/2$ 下即可工作，但需要更大的 tuple 维数 $k$。将两者混用（如在 $\vartheta = 1/2$ 下套用张益唐的估计）会导致分布水平条件不满足，结论失效。</p>
+
+<p><strong>误用 2：忽略 admissibility 条件的严格性。</strong> 若 tuple $\mathcal{H}$ 对某个素数 $p$ 覆盖了所有 $p$ 个剩余类，则 $P(n) = \prod_{i}(n + h_i)$ 必然被 $p$ 整除，筛权重将系统性地高估或低估素数计数，导致主项估计失效。实践中需用程序验证 admissibility，而非仅凭直觉构造。</p>
+
+<p><strong>误用 3：将筛法界误读为精确间隙值。</strong> 多维筛法给出的是 $\liminf g_n \leq H$ 的上界，而非 $g_n$ 的精确值。例如 $H = 246$ 仅意味着存在无穷多对素数间隙不超过 246，并不排除实际间隙可能远小于此值。</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>输入</th>
+<th>输出</th>
+<th>失败模式</th>
+<th>失败原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathcal{H}$ 不满足 admissibility</td>
+<td>无有效输出</td>
+<td>主项消失</td>
+<td>$P(n)$ 被固定素数整除</td>
+</tr>
+<tr>
+<td>$\vartheta \leq 1/2$ 且 $k$ 过小</td>
+<td>仅得 $\liminf g_n/\log p_n = 0$</td>
+<td>无法得到有限界</td>
+<td>GPY 方法的理论极限</td>
+</tr>
+<tr>
+<td>$k > 10^7$ 且无高效优化器</td>
+<td>数值溢出或精度损失</td>
+<td>变分问题求解失败</td>
+<td>SDP 规模超出计算能力</td>
+</tr>
+<tr>
+<td>模数 $q$ 含大量大素因子</td>
+<td>分布水平估计退化</td>
+<td>$\vartheta$ 无法突破 $1/2$</td>
+<td>Kloosterman 和估计失效</td>
+</tr>
+<tr>
+<td>余项估计 $\epsilon$ 选取不当</td>
+<td>显式常数界退化</td>
+<td>$H$ 过大或无意义</td>
+<td>主项与余项失衡</td>
+</tr>
+</tbody>
+</table>
+
+<h4>五、三问自测</h4>
+
+<p><strong>问题 1（机制）：多维筛法相比 GPY 方法的核心机制改进是什么？为什么单一维数的筛权重无法突破 $\liminf g_n / \log p_n = 0$ 的瓶颈？</strong></p>
+
+<p>答：GPY 方法使用单一权重函数 $(\sum_{d | P(n)} \mu(d))^2$，其有效性受限于 Bombieri-Vinogradov 定理给出的分布水平 $\vartheta = 1/2$。在 $\vartheta = 1/2$ 下，无论 tuple 维数 $k$ 多大，GPY 方法只能证明 $\liminf g_n / \log p_n = 0$，无法给出有限间隙。多维筛法的核心改进在于：(1) 引入多维参数空间的筛结构，对不同素数幂次进行分层筛分，使得筛权重能够更精细地捕捉素数对的分布信息；(2) 通过自守形式理论将分布水平从 $1/2$ 提升到 $1/2 + \epsilon$，从而绕过 GPY 方法的理论极限。单一维数方法失败的根本原因是：在 $\vartheta = 1/2$ 水平下，筛权重的变分最优值 $M$ 满足 $M \leq 2$（对应间隙界为零的相对结果），无法达到有限间隙所需的 $M > 2$ 条件。</p>
+
+<p><strong>问题 2（数字）：张益唐 2014 年论文给出的间隙界是多少？Polymath 项目将其优化到了多少？两者使用的分布水平有何不同？</strong></p>
+
+<p>答：张益唐 2014 年论文证明 $\liminf g_n \leq 7 \times 10^7$（七千万），使用的分布水平为 $\vartheta = 1/2 + 1/578$（通过 $GL(2)$ 自守形式的 Kloosterman 和估计实现）。Polymath 项目将界优化至 246，其路径略有不同：Maynard 引入了新的权重函数设计，在 $\vartheta = 1/2$ 水平下（不突破 Bombieri-Vinogradov 障碍）通过增大 tuple 维数 $k$ 至约 $5 \times 10^4$ 得到有限间隙。两条路径的数值权衡体现了"提升分布水平"与"增大 tuple 维数"之间的策略选择：前者依赖深度解析数论工具，后者依赖组合优化与计算。</p>
+
+<p><strong>问题 3（边界）：多维筛法在什么条件下无法证明孪生素数猜想？即使分布水平 $\vartheta$ 进一步提升，该方法能否最终解决孪生素数问题？</strong></p>
+
+<p>答：多维筛法无法证明孪生素数猜想的根本原因在于筛法的"奇偶性问题"（parity problem）。Selberg 的奇偶性原理指出：仅基于同余条件的筛法（无论维数多高、分布水平多大）无法区分素数与两个素数之积。具体到孪生素数问题，筛法的主项估计对 $\Lambda(n)$ 和 $\Lambda(n) \cdot \Omega(n)$（其中 $\Omega(n)$ 为素因子个数函数）给出相同的渐近，因此无法单独检测 $n$ 和 $n+2$ 同时为素数的情形。即使分布水平 $\vartheta$ 提升到任意接近 1，这一结构性障碍仍然存在。要最终解决孪生素数猜想，需要超越筛法的信息来源，例如利用 $L$-函数的零点分布（如广义黎曼猜想）或全新的算术几何工具。当前多维筛法的极限在于：它能证明有限间隙，但无法将间隙压缩到 1。</p>

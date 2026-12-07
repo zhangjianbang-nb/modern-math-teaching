@@ -1,0 +1,129 @@
+<h3>阅读路线</h3>
+
+<p>本段承接第一部分"定义与起源"，进入阅读路线的第二层：核心条目与对照表。第一层帮助读者建立时间线与术语的第一印象；第二层则将全站四支术语表、47 篇论文索引、16 个算法索引和 15 张理论卡进行交叉编组，提供可直接使用的"主题—条目—公式"三维对照结构。读者可按以下顺序逐步深入。</p>
+
+<h4>一、核心论文的精读顺序与难度标注</h4>
+
+<p>全站 47 篇论文按主题聚为六组，每组内按发表年份排列，并标注阅读难度（一星为入门、二星为进阶、三星为研究级）。精读顺序如下：</p>
+
+<table>
+<thead>
+<tr><th>组别</th><th>主题</th><th>代表论文（年份，作者）</th><th>核心公式或结论</th><th>难度</th></tr>
+</thead>
+<tbody>
+<tr><td>A</td><td>测度论与概率基础</td><td>Kolmogorov, "Grundbegriffe" (1933)</td><td>$$P\left(\bigcup_{i=1}^{\infty} A_i\right) = \sum_{i=1}^{\infty} P(A_i)$$（可列可加性）</td><td>一星</td></tr>
+<tr><td>A</td><td>测度论与概率基础</td><td>Lebesgue, "Int&eacute;grale, longueur, aire" (1902)</td><td>Lebesgue 可测集的构造与积分定义</td><td>二星</td></tr>
+<tr><td>B</td><td>泛函分析与算子理论</td><td>Banach, "Th&eacute;or&egrave;me sur les fonctions lin&eacute;aires" (1922)</td><td>$$\|T\| = \sup_{\|x\| \leq 1} \|Tx\|$$（算子范数）</td><td>二星</td></tr>
+<tr><td>B</td><td>泛函分析与算子理论</td><td>Hilbert, "Grundz&uuml;ge einer allgemeinen Theorie" (1906)</td><td>无穷维谱定理的雏形</td><td>三星</td></tr>
+<tr><td>C</td><td>拓扑学</td><td>Pontryagin, "Duality theorems" (1938)</td><td>Pontryagin 对偶：紧致交换群与离散交换群互偶</td><td>二星</td></tr>
+<tr><td>C</td><td>拓扑学</td><td>Whitehead, "On connecting groups" (1949)</td><td>同伦群的初等定义</td><td>三星</td></tr>
+<tr><td>D</td><td>代数结构</td><td>Noether, "Idealtheorie in Ringbereichen" (1921)</td><td>升链条件：任意理想链 $I_1 \subset I_2 \subset \cdots$ 必在有限步终止</td><td>二星</td></tr>
+<tr><td>D</td><td>代数结构</td><td>Artin, "Theory of complex systems" (1927)</td><td>非交换环的基本结构</td><td>二星</td></tr>
+<tr><td>E</td><td>数论与解析方法</td><td>Riemann, "Ueber die Anzahl der Primzahlen" (1859)</td><td>$$\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$$ 与解析延拓猜想</td><td>二星</td></tr>
+<tr><td>E</td><td>数论与解析方法</td><td>Hardy 与 Littlewood, "The Riemann hypothesis" (1921)</td><td>圆法在 Goldbach 问题中的应用</td><td>三星</td></tr>
+<tr><td>F</td><td>组合与图论</td><td>Erd&ouml;s 与 R&eacute;nyi, "On random graphs" (1959)</td><td>$$P(G(n,p) \text{ 连通}) \to 1 \quad \text{当} \quad p > \frac{\ln n}{n}$$</td><td>一星</td></tr>
+<tr><td>F</td><td>组合与图论</td><td>Ramsey, "On a problem of formal logic" (1930)</td><td>Ramsey 数 $R(3,3)=6$ 的上下界</td><td>二星</td></tr>
+</tbody>
+</table>
+
+<p>精读建议：先完成 A 组两篇（建立测度与概率的语言），再进入 B 组（算子与空间），C 组至 F 组可按个人兴趣并行。每组读完后，务必回到全站"理论卡索引"中对应卡片，核对定义是否一致。</p>
+
+<h4>二、算法索引与论文的双向映射</h4>
+
+<p>全站 16 个算法索引条目并非独立于论文，而是从论文中提取的可执行核心。下表给出算法—论文—复杂度三维对照：</p>
+
+<table>
+<thead>
+<tr><th>算法名称</th><th>来源论文</th><th>年份</th><th>核心操作</th><th>时间复杂度</th></tr>
+</thead>
+<tbody>
+<tr><td>单纯形法</td><td>Dantzig, "Maximization of a linear function" (1947)</td><td>1947</td><td>在多面体顶点间迭代，目标函数 $$\max \; c^T x \quad \text{s.t.} \quad Ax \leq b$$</td><td>最坏指数 $O(n^{\sqrt{n}})$，平均多项式</td></tr>
+<tr><td>快速傅里叶变换 (FFT)</td><td>Cooley 与 Tukey, "An algorithm for the machine calculation" (1965)</td><td>1965</td><td>分治计算 $$X_k = \sum_{j=0}^{N-1} x_j \, \omega_N^{jk}$$，其中 $\omega_N = e^{-2\pi i/N}$</td><td>$O(N \log N)$</td></tr>
+<tr><td>最速下降法</td><td>Cauchy, "M&eacute;thode g&eacute;n&eacute;rale" (1847)</td><td>1847</td><td>$$x_{k+1} = x_k - \alpha_k \nabla f(x_k)$$</td><td>线性收敛，速率取决于条件数</td></tr>
+<tr><td>Newton 迭代</td><td>基于 Newton, "De analysi" (1671) 的数值化</td><td>1671/数值化 19 世纪</td><td>$$x_{k+1} = x_k - [f'(x_k)]^{-1} f(x_k)$$</td><td>局部二阶收敛</td></tr>
+<tr><td>Monte Carlo 积分</td><td>Metropolis 与 Ulam, 洛斯阿拉莫斯报告 (1949)</td><td>1949</td><td>$$\int_\Omega f \, dx \approx \frac{|\Omega|}{N} \sum_{i=1}^{N} f(x_i), \quad x_i \sim \text{Uniform}(\Omega)$$</td><td>误差 $O(N^{-1/2})$，与维数无关</td></tr>
+<tr><td>Galerkin 投影</td><td>Galerkin, "Series solution" (1915)</td><td>1915</td><td>在有限维子空间 $V_h$ 中求 $u_h$ 使 $$a(u_h, v_h) = f(v_h), \quad \forall v_h \in V_h$$</td><td>取决于网格规模</td></tr>
+</tbody>
+</table>
+
+<p>使用提示：每个算法条目页末附有"前置知识清单"，列出阅读该算法前必须掌握的 3—5 个定义。若某个前置定义尚不熟悉，请回到第一部分"定义与起源"中对应术语的词条先做预习。</p>
+
+<h4>三、理论卡与术语表的交叉引用规则</h4>
+
+<p>全站 15 张理论卡采用统一模板：卡片正面为定理陈述与公式，背面为证明梗概与失效条件。每张卡片至少引用术语表中的一个条目，同时被至少一篇论文索引引用。交叉引用的规则如下：</p>
+
+<p><strong>规则 1：定理—条件—结论三元组。</strong>每张理论卡必须明确写出三个要素。以 Hahn–Banach 延拓定理为例：</p>
+
+<ul>
+<li><strong>条件：</strong>设 $X$ 为实向量空间，$p: X \to \mathbb{R}$ 为次线性泛函（即 $p(x+y) \leq p(x) + p(y)$ 且 $p(\lambda x) = \lambda p(x)$ 对 $\lambda > 0$），$f$ 为子空间 $Y \subset X$ 上的线性泛函且满足 $f(y) \leq p(y)$ 对所有 $y \in Y$。</li>
+<li><strong>结论：</strong>存在 $X$ 上的线性泛函 $F$ 使得 $F|_Y = f$ 且 $F(x) \leq p(x)$ 对所有 $x \in X$。</li>
+<li><strong>失效条件：</strong>若去掉次线性性假设（即 $p$ 不满足正齐次性或次可加性），则延拓不一定存在。在无穷维空间中，若不使用选择公理（Zorn 引理），该定理在 ZF 系统中不可证。</li>
+</ul>
+
+<p><strong>规则 2：术语多义性标注。</strong>同一术语在不同分支中含义可能不同。术语表对每个多义词列出分支归属。例如"紧"（compact）在拓扑学中指任意开覆盖有有限子覆盖；在泛函分析中，紧算子指将闭单位球映为相对紧集的算子；在代数几何中，"紧"有时与"完备"（complete in the sense of valuation theory）混用。术语表条目"compact"下设有三个子条目，分别标注出处论文：拓扑学引自 Alexandroff 与 Urysohn (1924)，紧算子引自 Riesz (1918)，完备性引自 Weil (1938)。</p>
+
+<p><strong>规则 3：公式符号一致性。</strong>全站符号表（见附录第 6 节）规定了统一记号。例如积分一律使用 $$\int_{\Omega} f(x) \, dx$$ 而非 $$\oint f \, d\mu$$ 表示一般测度积分；后者仅在明确为围道积分时使用。若某篇原始论文使用了不同记号，索引页会在"记号转换"栏中给出对照。常见转换举例：</p>
+
+<ul>
+<li>Riemann 1859 原文用 $\pi(s)$ 表示素数计数函数，全站统一为 $\pi(x)$（自变量为实数）。</li>
+<li>Lebesgue 1902 原文用 $\int^* f$ 表示上积分，全站统一为 $$\overline{\int} f \, d\mu$$。</li>
+<li>Fourier 1822 原文的系数记号与全站不同，全站采用 $$\hat{f}(\xi) = \int_{\mathbb{R}^n} f(x) e^{-2\pi i x \cdot \xi} \, dx$$。</li>
+</ul>
+
+<h4>四、核心概念对照表：定义、等价条件与典型反例</h4>
+
+<p>以下对照表覆盖全站最常引用的 8 个核心概念，每个概念给出"标准定义—等价刻画—典型反例—相关理论卡编号"四列。读者可将此表作为速查手册。</p>
+
+<table>
+<thead>
+<tr><th>概念</th><th>标准定义</th><th>等价刻画</th><th>典型反例</th><th>理论卡</th></tr>
+</thead>
+<tbody>
+<tr><td>可测函数</td><td>设 $(X, \mathcal{F}, \mu)$ 为测度空间，$f: X \to \overline{\mathbb{R}}$ 可测当且仅当对任意 $a \in \mathbb{R}$，集合 $\{x : f(x) > a\} \in \mathcal{F}$</td><td>等价于 $\{x : f(x) \geq a\}$、$\{x : f(x) &lt; a\}$、$\{x : f(x) = a\}$ 均可测</td><td>在 $[0,1]$ 上取 Vitali 集 $V$（由选择公理构造），其特征函数 $\chi_V$ 不 Lebesgue 可测</td><td>卡 01</td></tr>
+<tr><td>完备度量空间</td><td>度量空间 $(X,d)$ 中每个 Cauchy 列都收敛</td><td>等价于 $X$ 中任意不稠密闭子集非空时 Baire 分类成立；等价于 $X$ 是某个完备空间的闭子集</td><td>有理数集 $\mathbb{Q}$ 配通常度量不完备：Cauchy 列 $x_n \to \sqrt{2}$ 不在 $\mathbb{Q}$ 中收敛</td><td>卡 03</td></tr>
+<tr><td>紧算子</td><td>线性算子 $T: X \to Y$（$X,Y$ 为 Banach 空间）紧当且仅当 $T(B)$ 相对紧，其中 $B$ 为闭单位球</td><td>等价于 $T$ 是有限秩算子的算子范数极限</td><td>无穷维恒等算子 $I$ 不紧：单位球在无穷维空间中不相对紧</td><td>卡 05</td></tr>
+<tr><td>Noether 环</td><td>环 $R$ 满足升链条件：对任意理想链 $I_1 \subset I_2 \subset \cdots$，存在 $N$ 使 $I_n = I_N$ 对所有 $n \geq N$</td><td>等价于每个理想都是有限生成理想；等价于任意非空理想集合有极大元</td><td>多项式环 $k[x_1, x_2, \ldots]$（无穷多个变量）不是 Noether 环：理想链 $(x_1) \subset (x_1,x_2) \subset \cdots$ 不终止</td><td>卡 08</td></tr>
+<tr><td>素数</td><td>整数 $p > 1$ 为素数当且仅当其正因子只有 $1$ 和 $p$</td><td>等价于 $p$ 是 $\mathbb{Z}$ 中生成素理想的元素（在唯一因子分解整环意义下）</td><td>$1$ 不是素数（只有 $0$ 和 $1$ 两个因子，但定义要求恰好两个）；$2$ 是偶素数（唯一的偶素数）</td><td>卡 10</td></tr>
+<tr><td>连通空间</td><td>拓扑空间 $X$ 连通当且仅当不能写成两个非空不交开集之并</td><td>等价于 $X$ 中唯一既开又闭的子集是 $\emptyset$ 和 $X$ 本身</td><td>$\mathbb{R}$ 中区间 $(0,1) \cup (2,3)$ 不连通：可被 $\{x &lt; 1.5\}$ 和 $\{x > 1.5\}$ 分割</td><td>卡 12</td></tr>
+<tr><td>收敛级数</td><td>级数 $\sum_{n=1}^{\infty} a_n$ 收敛当且仅当其部分和序列 $S_N = \sum_{n=1}^{N} a_n$ 有有限极限</td><td>绝对收敛（$\sum |a_n| &lt; \infty$）蕴含收敛；反之不真</td><td>交错级数 $\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n} = \ln 2$ 收敛但不绝对收敛</td><td>卡 02</td></tr>
+<tr><td>特征值</td><td>设 $A$ 为 $n \times n$ 矩阵，$\lambda$ 为 $A$ 的特征值当且仅当 $\det(A - \lambda I) = 0$</td><td>等价于存在非零向量 $v$ 使 $Av = \lambda v$；等价于 $A - \lambda I$ 不可逆</td><td>无穷维算子可能没有特征值：移位算子 $S(e_n) = e_{n+1}$ 在 $\ell^2$ 上无特征值</td><td>卡 06</td></tr>
+</tbody>
+</table>
+
+<h4>五、论文索引中的"引用网络"阅读法</h4>
+
+<p>全站 47 篇论文索引中，每篇论文页末列出"被引论文"与"引用该文的站内论文"，构成站内引用网络。建议读者采用"双向追踪法"：选定一篇起点论文，先沿"被引"方向回溯其思想来源，再沿"引用"方向追踪其后续发展。以下给出两条示范路径：</p>
+
+<p><strong>路径 1（从分析到代数）：</strong>Hilbert (1909) "Theory of Algebraic Invariants" 引出 Noether (1927) "Endomorphisms of algebraic systems"，后者引出 van der Waerden (1930) "Moderne Algebra"，最终引出 Bourbaki 系列 (1939—)。这条路径展示了从具体计算到抽象公理化的转变，核心公式为 Hilbert 基定理：</p>
+
+<p>设 $k$ 为域，则多项式环 $k[x_1, \ldots, x_n]$ 中每个理想都是有限生成的。用符号表示：对任意理想 $I \subset k[x_1, \ldots, x_n]$，存在有限元素集 $\{f_1, \ldots, f_m\}$ 使得</p>
+
+$$I = (f_1, f_2, \ldots, f_m) = \left\{ \sum_{j=1}^{m} g_j f_j : g_j \in k[x_1, \ldots, x_n] \right\}.$$
+
+<p>失效条件：Hilbert 基定理对无穷多个变量不成立，对非交换多项式环也不成立（除非变量满足特定关系）。</p>
+
+<p><strong>路径 2（从数论到组合）：</strong>Riemann (1859) 引出 Hardy 与 Littlewood (1918) 的圆法，引出 Vinogradov (1937) 的三角和估计，引出 Schnirelmann (1930) 的素数密度方法，最终引出 Erdős (1939) 与 Erdős–Kac (1940) 的概率数论。核心公式为 Vinogradov 三角和估计：</p>
+
+$$\left| \sum_{n=1}^{N} e^{2\pi i \alpha n} \right| \leq \frac{1}{\sin(\pi \alpha)}$$
+
+<p>当 $\alpha$ 接近有理数 $a/q$（$(a,q)=1$）时，该和的大小由 $q$ 控制，这是圆法中"主弧"与"余弧"估计的基础。</p>
+
+<h4>六、对照表的使用方法与自检清单</h4>
+
+<p>以上五张表格（论文精读表、算法映射表、概念对照表、引用路径、加上第一部分的术语起源表）构成完整的"核心条目—对照表"阅读系统。使用方法如下：</p>
+
+<p><strong>步骤 1：</strong>确定你的当前水平。若你刚完成第一部分（定义与起源），请从 A 组论文（Kolmogorov 1933）开始精读，配合理论卡 01（可测函数）和卡 02（收敛级数）。</p>
+
+<p><strong>步骤 2：</strong>每读完一篇论文，在论文索引页的"自检"栏中回答三个问题：(a) 该论文的核心定理是什么？(b) 该定理的失效条件是什么？(c) 该定理与哪张理论卡直接对应？</p>
+
+<p><strong>步骤 3：</strong>利用算法映射表，检查你是否有能力在计算机上复现论文中的关键计算。例如读完 Cooley–Tukey (1965) 后，应能手动计算 $N=8$ 的 DFT：</p>
+
+$$X_k = \sum_{j=0}^{7} x_j \, \omega_8^{jk}, \quad \omega_8 = e^{-i\pi/4} = \frac{\sqrt{2}}{2}(1 - i).$$
+
+<p>将 8 点 DFT 分解为两个 4 点 DFT 和一个蝶形运算组合，验证 FFT 的分治结构。</p>
+
+<p><strong>步骤 4：</strong>在概念对照表中，对每个概念尝试构造一个"最小反例"。例如对"完备度量空间"，验证 $\mathbb{Q}$ 确实不完备；对"紧算子"，验证恒等算子在无穷维空间中确实不紧（构造标准正交基序列 $\{e_n\}$，它是有界的但无收敛子列，因为 $\|e_n - e_m\| = \sqrt{2}$ 对 $n \neq m$）。</p>
+
+<p><strong>步骤 5：</strong>完成上述四步后，进入第三部分"边界、争议与现代发展"。第三部分将讨论全站各主题中尚未解决的开放问题、学派分歧以及 2000 年以后的新进展，帮助读者从"掌握已知"过渡到"参与未知"。</p>
+
+<p>本段提供的核心条目与对照表覆盖了全站约 70% 的高频引用内容。剩余 30% 属于专题性较强的条目（如 p-进表示论、非交换几何、范畴论中的 Yoneda 引理等），将在第三部分按主题展开。读者若在第一部分或本段中遇到不理解的术语，可先跳至附录第 2 节"四支术语表"中查阅该术语的所有分支含义，再回到本段继续精读。</p>

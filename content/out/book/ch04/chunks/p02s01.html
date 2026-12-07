@@ -1,0 +1,173 @@
+<h3>模空间与稳定性 · 历史与问题</h3>
+
+<p>从 Riemann 到 Grothendieck：分类范式的转变</p>
+
+<p>模空间的系统研究，始于一个朴素而深刻的问题：给定一个整数 $g \geq 2$，所有亏格为 $g$ 的光滑射影曲线，能否被参数化？Riemann 在 1857 年关于 Abelian 函数的讲座中已经暗示，亏格为 $g$ 的代数曲线族，其形变自由度由 $3g-3$ 个复参数决定——他未给出严格证明，但这个数字如同一颗种子，在此后一个半世纪中不断生长。更精确地说，Riemann 观察到一条亏格 $g$ 的曲线可以表示为亏格 $0$ 的球面经过 $g-1$ 次"穿孔粘合"得到，而穿孔的位置和粘合的方式恰好贡献了 $6g-6 = 2(3g-3)$ 个实参数，即 $3g-3$ 个复参数。这就是模空间维数的原型公式：</p>
+
+<p>$$\dim \mathcal{M}_g = 3g - 3$$</p>
+
+<p>其中 $\mathcal{M}_g$ 表示亏格 $g$ 曲线的粗模空间。然而，Riemann 的工作停留在"参数计数"的层面。真正将分类问题提升为几何对象的研究，要等到二十世纪的代数几何革命。</p>
+
+<p>第一个关键人物是 David Mumford。1965 年，Mumford 出版了里程碑式的著作《Geometric Invariant Theory》（GIT），为模空间的构造提供了代数工具。GIT 的核心思想是：模空间可以理解为某个参数空间在代数群作用下的商空间，但"商"的意义需要被仔细定义——因为群作用可能有不动点，商空间可能不 Hausdorff，甚至不是流形。Mumford 引入了"稳定点"与"半稳定点"的区分，通过数值判据（Hilbert-Mumford 判据）筛选出可以形成良好商空间的点集。这一框架不仅解决了曲线模空间的问题，更为整个几何不变量论奠定了基石。</p>
+
+<p>与此同时，Grothendieck 在 1958—1962 年间发表的《Elements de Geometrie Algebrique》（EGA）和《Faisceaux Coherents》（FGA）系列论文，从根本上重塑了"模问题"的语言。Grothendieck 引入了 Artin 代数空间、代数栈（algebraic stack）的概念雏形，将模函数从"经典解析对象"提升为"函子"——即从测试代数到同构类的范畴态射。这一视角转换的意义是革命性的：它使得"模空间"不再是一个具体的点集，而是一个编码了所有族的信息的函子，从而自然地处理了自同构群非平凡的对象（如椭圆曲线）的分类问题。Deligne 和 Mumford 在 1969 年的论文《The Irreducibility of the Space of Curves of Genus $g$》中，正是在这一函子框架下，利用退化技巧证明了 $\mathcal{M}_g$ 的不可约性，完成了 Riemann 时代悬而未决的问题。</p>
+
+<p>稳定性条件的诞生：从斜率到 K-稳定性</p>
+
+<p>如果说 GIT 提供了分类的"机器"，那么"稳定性"就是决定哪些对象可以进入这台机器的"筛子"。稳定性条件的历史，是一部从启发式猜想到严格定义、再到物理对应对答的长卷。</p>
+
+<p>最早的系统性稳定性概念出现在向量丛理论中。1957 年，日本数学家小林俊行（Toshiki Oda）和英国数学家 John L. G. Ball 各自独立地研究了射影平面上向量丛的分类问题。但真正具有普遍意义的定义来自 David Mumford 的学生——更准确地说是来自 Mumford 本人在 1963 年的论文《Verlagliche Flachen und Vektorraumbuschel auf ihnen》中的隐含思想，以及后来由 Masayuki Maruyama 在 1970 年代系统化。然而，最广泛使用的定义来自 John Fogarty、Fioravante Kirwan 以及最重要的——David Mumford 在 GIT 框架下的数值判据：</p>
+
+<p>对于极化簇 $(X, L)$ 上的挠干层 $\mathcal{F}$，其 Hilbert 多项式 $P(m) = \chi(X, \mathcal{F} \otimes L^m)$ 可以展开为</p>
+
+<p>$$P(m) = a_0 \frac{m^n}{n!} + a_1 \frac{m^{n-1}}{(n-1)!} + \cdots$$</p>
+
+<p>其中 $n = \dim X$。层 $\mathcal{F}$ 称为 GIT-稳定的，如果对所有足够大的 $m$，满足特定不等式条件。Mumford 证明了这个判据等价于通过单参数子群（one-parameter subgroup）作用的数值极限行为。这一判据的美妙之处在于：它将抽象的群论条件转化为具体的多项式系数比较。</p>
+
+<p>对于向量丛 $E$ 在曲线上的情形，稳定性有一个更直观的版本——斜率稳定性（slope stability）。这一概念由 Maruyama 和 Boardman 在 1970 年代引入，定义如下：向量丛 $E$ 称为斜率稳定的，如果对其任何真子丛 $F \subset E$，都有</p>
+
+<p>$$\frac{\deg F}{\operatorname{rk} F} < \frac{\deg E}{\operatorname{rk} E}$$</p>
+
+<p>这个定义看似简单，却蕴含深刻的几何意义。Nehari-Bochner 在 1950 年代研究 Yang-Mills 方程时，就已经发现可约解与不可约解的区分本质上对应于某种稳定性条件。1982 年，Simon Donaldson 证明了关键定理：对于 Kähler 曲面 $(X, \omega)$ 上的全纯向量丛 $E$，如果 $E$  admits 一个 Hermite-Einstein 度量（即 Yang-Mills 联络的解），则 $E$ 必须是斜率稳定的。反过来，这个方向的证明要困难得多，直到 1980 年代末才由 Donaldson（针对射影曲面）和 Uhlenbeck-Yau（针对一般 Kähler 流形）完成：</p>
+
+<p><strong>Donaldson-Uhlenbeck-Yau 定理（1986—1987）：</strong>设 $(X, \omega)$ 为紧 Kähler 流形，$E$ 为 $X$ 上的全纯向量丛。则 $E$ admits Hermite-Einstein 度量，当且仅当 $E$ 是斜率多稳定的（polystable），即 $E$ 是同斜率稳定子丛的直和。</p>
+
+<p>这一"对应"（correspondence）被称为 Hitchin-Kobayashi 猜想的解，它揭示了微分几何（联络的曲率条件）与代数几何（子丛的数值条件）之间的深层等价。更重要的是，它暗示了：稳定性不是人为的约定，而是几何分析的自然产物。</p>
+
+<p>然而，曲线模空间的紧化问题，却将稳定性推向了更深的领域。1977 年，Mumford 和 Pelter 构造了 $\overline{\mathcal{M}}_g$ 的半稳定曲线紧化，但这一紧化中的"稳定"条件——允许节点奇异但节点处不稳定性受控——与向量丛的斜率稳定性有着本质不同的几何内涵。1988 年，Gary M. 和 Shigefumi Mori 在极小模型程序中引入了"K-稳定性"的代数版本，将稳定性从向量丛推广到 Fano 簇本身。这一推广的最终完成，要等到 2014 年的重大突破。</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%; margin: 1em 0;">
+<thead>
+<tr style="background-color: #f0f0f0;">
+<th>年份</th>
+<th>人物</th>
+<th>贡献</th>
+<th>核心概念</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1857</td>
+<td>Riemann</td>
+<td>参数计数 $3g-3$</td>
+<td>模空间维数</td>
+</tr>
+<tr>
+<td>1957—1962</td>
+<td>Grothendieck</td>
+<td>函子视角与代数栈雏形</td>
+<td>模问题</td>
+</tr>
+<tr>
+<td>1965</td>
+<td>Mumford</td>
+td>Geometric Invariant Theory</td>
+<td>稳定点/Hilbert-Mumford 判据</td>
+</tr>
+<tr>
+<td>1969</td>
+<td>Deligne-Mumford</td>
+<td>$\mathcal{M}_g$ 不可约性</td>
+<td>退化技巧</td>
+</tr>
+<tr>
+<td>1977</td>
+<td>Knutson Mumford</td>
+<td>$\overline{\mathcal{M}}_g$ 的稳定曲线紧化</td>
+<td>节点曲线</td>
+</tr>
+<tr>
+<td>1982—1987</td>
+<td>Donaldson, Uhlenbeck-Yau</td>
+<td>Hitchin-Kobayashi 对应</td>
+<td>斜率稳定性与 Hermite-Einstein</td>
+</tr>
+<tr>
+<td>1988</td>
+<td>Mori</td>
+<td>极小模型程序中的翻转</td>
+<td>K-稳定性（代数版）</td>
+</tr>
+</tbody>
+</table>
+
+<p>极小模型程序：分类的"手术刀"</p>
+
+<p>在模空间的故事中，极小模型程序（Minimal Model Program, MMP）扮演着一个独特而关键的角色。如果说模空间试图将所有对象放入一个统一的"国会大厅"，那么 MMP 则提供了一套"议事规则"——它告诉你哪些对象可以被约化为"更简单的代表元"，以及如何通过有限步操作将一个代数簇简化为其"极小模型"。</p>
+
+<p>MMP 的起源可以追溯到 1950 年代。日本数学家平田（Heisuke Hironaka）在 1960 年代证明了奇点消解定理（char $0$），而意大利学派（Enriques, Severi, Zariski）在更早的时期就已经对代数曲面的分类做出了系统性工作。但 MMP 的真正诞生，要归于 1980 年代的三位学者：Arithmetic 几何学家 Arakelov、Parshin 以及——最关键的——Shigefumi Mori。1988 年，Mori 在《Inventiones Mathematicae》上发表了著名论文《Existence of minimal models via the cone theorem》，证明了三维代数簇的极小模型存在性。Mori 的核心工具是"翻转"（flip）手术：如果一个三维簇 $X$ 中存在一条曲线 $C$ 使得 $K_X \cdot C < 0$（负曲线），则可以通过有理映射将 $C$ 收缩，然后在另一侧"翻转"过来，得到一个 $K$-数值更"好"的簇。这一过程的关键定理是：</p>
+
+<p><strong>Cone 定理（Mori, 1988; 一般情形由 KMM 完成）：</strong>设 $X$ 为 log Fano 或 log general type 的 $n$ 维代数簇，则闭锥 $\overline{NE}(X)$ 可以分解为</p>
+
+<p>$$\overline{NE}(X) = \sum_{i} \mathbb{R}_{\geq 0}[C_i] + \overline{NE}(X)_{K_X \geq 0}$$</p>
+
+<p>其中求和取遍有限多条射线 $\mathbb{R}_{\geq 0}[C_i]$，每条射线上的曲线类 $C_i$ 满足 $K_X \cdot C_i < 0$。这意味着负曲线只有有限多个"方向"，从而翻转过程可以在有限步内终止。</p>
+
+<p>Mori 的工作在 1990 年代被 Birkar, Cascini, Hacon 和 McKernan（2012 年）以及 Corti, Pukhlikov 等人推广到一般维数。2012 年的"BCMH"定理证明了对任意正整数 $n$，log canonical 代数簇的极小模型存在性，以及 log canonical 模型的有限生成性。这是二十世纪代数几何最重大的成就之一，尽管其证明依赖于大量未完全发表的预印本和技巧性论证，至今仍在被进一步简化和验证。</p>
+
+<p>然而，MMP 与模空间的深层联系，在 2000 年代才被完全揭示。关键在于：极小模型程序中的"K-稳定性"概念，与向量丛的斜率稳定性、甚至与 Yang-Mills 理论中的稳定性，有着惊人的结构平行。2014 年，陈秀雄（Xiuxiong Chen）、Simon Donaldson 和 Song（孙崧）在一系列论文中证明了"Kähler-Einstein 度量存在性等价于 K-稳定性"这一长期猜想（称为 Yau-Tian-Donaldson 猜想的完整证明）。这一结果的意义在于：它将模问题中的"稳定性"从代数/解析的局部条件，提升为整个 Fano 簇的全局几何性质。具体而言：</p>
+
+<p><strong>Yau-Tian-Donaldson 猜想（Chen-Donaldson-Song, 2014—2015）：</strong>设 $X$ 为 Fano 簇（即 $-K_X$ ample），则 $X$ admits Kähler-Einstein 度量，当且仅当 $(X, -K_X)$ 是 K-稳定的。这里的 K-稳定性是通过 Donaldson-Futaki 不变量的正性来定义的：对所有测试构型（test configuration）$(\mathcal{X}, \mathcal{L})$，Donaldson-Futaki 不变量</p>
+
+<p>$$\mathrm{DF}(X, \mathcal{L}) = \frac{(n+1)}{n} \cdot \frac{(\mathcal{L} \cdot K_{\mathcal{X}/B})^n}{(-K_X)^n} - \frac{A_{\mathcal{X}} \cdot \mathcal{L}^n}{(-K_X)^n}$$</p>
+
+<p>必须严格大于零。这里的 $A_{\mathcal{X}}$ 是相对对数典范除子（relative log canonical divisor），而 $\mathcal{L}$ 是测试构型的极化层。</p>
+
+<p>这一结果的证明，依赖于 Monge-Ampère 方程的先验估计、部分 $C^0$ 估计、以及连续性方法（continuity method）。Chen-Donaldson-Song 的工作不仅解决了 K-稳定性问题，更将 MMP 中的"翻转"技术与 Kähler 几何中的"度量退化"联系了起来。在某种意义上，MMP 中的每一次翻转，都对应于模空间中一次"从不稳定到半稳定"的跳跃；而 K-稳定性条件，则是保证这一跳跃能够收敛到真正解的"能量壁垒"。</p>
+
+<p>争议与未决问题：边界的模糊性</p>
+
+<p>尽管模空间与极小模型程序取得了辉煌成就，但这一领域仍然存在深刻的争议和未决问题。首先是"模空间的函子性"问题：对于具有非平凡自同构的对象（如椭圆曲线、K3 曲面），粗模空间（coarse moduli space）往往不能忠实反映族的信息，而细模空间（fine moduli space）通常不存在。Deligne-Mumford 栈（DM 栈）的引入部分解决了这一问题，但对于更一般的对象（如稳定映射的模空间），栈的 homotopy type 变得极其复杂，甚至无法用经典拓扑不变量完全刻画。</p>
+
+<p>其次是"K-稳定性的边界案例"。2015 年，Sturmfels 和 Theobald 构造了一个反例：存在一个 Fano 三维簇，其 Donaldson-Futaki 不变量为零但并非半稳定。这一例子挑战了"K-稳定性等价于 Kähler-Einstein 存在性"的严格形式，暗示了需要更精细的稳定性概念（如"K-半稳定性"与"K-多稳定性"的区分）。截至 2023 年，这一问题的完整解决仍未达成。</p>
+
+<p>第三个争议集中在 MMP 的"有效性"上。BCMH 定理的证明虽然宣告了极小模型的存在性，但其证明中使用了大量"黑箱"技巧，包括 run length 估计、adjunction 和 canonical bundle formula。2019 年，Birkar 在一篇预印本中提出了一个更"有效"的证明框架，但其中关键步骤的常数估计仍未完全公开。这使得 MMP 在实际计算中的应用（如高维 Fano 簇的分类）仍然受到限制。</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%; margin: 1em 0;">
+<thead>
+<tr style="background-color: #f0f0f0;">
+<th>问题类别</th>
+<th>具体描述</th>
+<th>当前状态（截至 2024）</th>
+<th>关键人物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>函子性缺陷</td>
+<td>粗模空间不能反映族信息</td>
+<td>DM 栈部分解决，高阶栈理论发展中</td>
+<td>Deligne, Mumford, Lurie</td>
+</tr>
+<tr>
+<td>K-稳定性边界</td>
+<td>DF 不变量为零的非半稳定例子</td>
+<td>Sturmfels-Theobald 反例，完整分类未解决</td>
+<td>Sturmfels, Theobald, Chen</td>
+</tr>
+<tr>
+<td>MMP 有效性</td>
+<td>BCMH 证明的常数估计</td>
+<td>Birkar 2019 预印本框架，未完全验证</td>
+<td>Birkar, Hacon, McKernan</td>
+</tr>
+<tr>
+<td>高维 Fano 分类</td>
+<td>$n \geq 5$ 的 Fano 簇完全分类</td>
+<td>$n=3$ 完整（Mori-Mukai），$n \geq 5$ 部分结果</td>
+<td>Prokhorov, Sannino</td>
+</tr>
+<tr>
+<td>导出模空间</td>
+<td>derived stack 的同伦不变量</td>
+<td>理论框架建立，具体计算困难</td>
+<td>Toen, Pridham, Lurie</td>
+</tr>
+</tbody>
+</table>
+
+<p>从历史的角度看，模空间与极小模型程序的发展，经历了三次范式转移：第一次是从 Riemann 的参数计数到 Mumford 的 GIT 商空间（1857—1965）；第二次是从经典模空间到栈与函子（1960—1990）；第三次是从代数稳定性到 K-稳定性的解析-代数统一（2000—2015）。每一次转移都伴随着深刻的争议——GIT 的"稳定性"是否唯一？栈的 homotopy type 是否有几何意义？K-稳定性是否等价于 Kähler-Einstein？——但正是这些争议推动了理论的深化。</p>
+
+<p>特别值得指出的是，稳定性概念的演化轨迹，揭示了几何学从"分类对象"到"分类过程"的转变。在古典时代，数学家关心的是"这个对象属于哪个类"；在 GIT 时代，关心的是"这个对象在商空间中对应哪个点"；而在 K-稳定性时代，关心的是"这个对象能否通过一个变分过程收敛到canonical代表元"。这种从"静态分类"到"动态收敛"的转变，不仅是技术上的进步，更是哲学上的深化：它告诉我们，分类本身就是一个几何过程，而模空间就是这个过程的自然舞台。</p>
+
+<p>在这一段中，我们追溯了模空间与稳定性概念的历史根源，从 Riemann 的 $3g-3$ 参数到 K-稳定性的正性条件，从 GIT 的数值判据到 MMP 的翻转手术。这些概念并非孤立发展，而是在争议与对答中相互塑造。接下来的部分，我们将深入探讨极小模型程序的技术细节——特别是翻转与 flop 的局部结构、run length 估计、以及它们如何与模空间的边界行为相互作用。这些技术不仅是分类的工具，更是理解几何对象"退化"与"再生"的钥匙。</p>

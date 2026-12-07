@@ -1,0 +1,79 @@
+<h3>三问自测与论文连接</h3>
+
+<p>本节作为《概形与结构层》理论卡的最后一节，旨在通过三个核心问题检验对概形定义的掌握程度，并将理论框架与 Grothendieck 的经典文献建立实质性连接。以下三问分别对应概形理论的机制层、计算层与边界层，每一问均遵循"直觉理解——严格表述——具体推导——数字实例——失效条件"的五步展开。</p>
+
+<h4>第一问（机制）：为什么概形的定义要求结构层的茎在每一点处都是局部环？这一条件排除了什么？</h4>
+
+<p><strong>直觉。</strong>在经典代数几何中，一个代数簇上的"函数"在每一点附近由局部环刻画——正则函数在一点处的 germ 构成一个局部环，其极大理想由在该点消失的函数组成。局部环的条件恰好编码了"在这一点有唯一最大邻域"的几何直觉。如果去掉这个条件，我们就无法区分一个点和包含它的多个极小邻域，几何的"局部性"将丧失意义。</p>
+
+<p><strong>严格表述。</strong>设 $(X, \mathcal{O}_X)$ 是一个带层空间。称 $\mathcal{O}_{X,x}$ 为 $x$ 处的茎，即所有在 $x$ 处有定义的截面的归纳极限：</p>
+$$\mathcal{O}_{X,x} = \varinjlim_{x \in U} \mathcal{O}_X(U)$$
+<p>概形要求对每个 $x \in X$，存在仿射开邻域 $U = \operatorname{Spec} A$，使得 $\mathcal{O}_{X,x} \cong A_{\mathfrak{p}_x}$，其中 $\mathfrak{p}_x$ 是对应于 $x$ 的素理想。由于局部化 $A_{\mathfrak{p}}$ 是局部环（极大理想为 $\mathfrak{p}A_{\mathfrak{p}}$），茎自动是局部环。</p>
+
+<p><strong>推导。</strong>设 $A$ 是交换环，$\mathfrak{p} \subset A$ 是素理想。局部化 $A_{\mathfrak{p}} = \{a/s \mid a \in A, s \in A \setminus \mathfrak{p}\}$ 中的非可逆元恰好构成理想 $\mathfrak{p}A_{\mathfrak{p}}$。因此 $A_{\mathfrak{p}}$ 有唯一极大理想，是局部环。反之，若某层空间 $(Y, \mathcal{F})$ 的茎 $\mathcal{F}_y$ 不是局部环——例如有两个不可比的极大理想——则不存在仿射概形局部同构于它，因为 $\operatorname{Spec} A$ 中点对应的茎总是局部环。</p>
+
+<p><strong>数字例子。</strong>取 $A = \mathbb{Z}$，$\mathfrak{p} = (5)$。则 $\mathcal{O}_{\operatorname{Spec}\mathbb{Z}, (5)} = \mathbb{Z}_{(5)}$，由分母不被 $5$ 整除的有理数组成，极大理想为 $5\mathbb{Z}_{(5)}$。这是一个局部环。但如果我们人为构造一个层空间，其茎为 $\mathbb{Z} \times \mathbb{Z}$（乘积环，有四个幂等元，两个极大理想 $(1,0)$ 和 $(0,1)$），则它不可能局部同构于任何仿射概形，因为 $\mathbb{Z} \times \mathbb{Z}$ 不是局部环。</p>
+
+<p><strong>失效条件。</strong>当环是非交换的时候，"素理想"的概念需要替换为"素右理想"或"完全素理想"，Spec 的拓扑行为更加复杂。此外，在非 Noether 环上，茎虽然是局部环，但整体概形的凝聚层理论可能失效——Serre 交积公式要求局部环是正则的（从而自动 Noether），否则交数可能不有限。</p>
+
+<h4>第二问（计算）：如何具体计算 $\operatorname{Spec} \mathbb{Z}[i]$ 的结构层截面？</h4>
+
+<p><strong>直觉。</strong>$\mathbb{Z}[i]$ 是 Gauss 整数环，是一个 Euclidean 域，因此是 PID。它的素理想结构比 $\mathbb{Z}$ 更丰富：有理素数 $p \equiv 3 \pmod{4}$ 在 $\mathbb{Z}[i]$ 中仍然素，$p \equiv 1 \pmod{4}$ 分裂为两个共轭素理想的乘积，$p = 2$ 分歧为 $(1+i)^2$。</p>
+
+<p><strong>严格表述。</strong>$\operatorname{Spec} \mathbb{Z}[i]$ 的点集为：零理想 $(0)$（泛型点），以及由素元素生成的极大理想。具体地：</p>
+
+<table>
+<thead>
+<tr><th>有理素数 $p$</th><th>在 $\mathbb{Z}[i]$ 中的分解</th><th>极大理想</th><th>剩余类域 $\mathbb{Z}[i]/\mathfrak{m}$</th></tr>
+</thead>
+<tbody>
+<tr><td>$p = 2$</td><td>$(1+i)^2 = (2i)$</td><td>$(1+i)$</td><td>$\mathbb{F}_2$</td></tr>
+<tr><td>$p \equiv 1 \pmod{4}$（如 $p=5$）</td><td>$(2+i)(2-i)$</td><td>$(2+i)$, $(2-i)$</td><td>$\mathbb{F}_5$</td></tr>
+<tr><td>$p \equiv 3 \pmod{4}$（如 $p=3$）</td><td>$p$ 仍素</td><td>$(3)$</td><td>$\mathbb{F}_9$</td></tr>
+</tbody>
+</table>
+
+<p><strong>推导。</strong>取 $f = 1+i \in \mathbb{Z}[i]$。基本开集 $D(1+i) = \{\mathfrak{p} \in \operatorname{Spec}\mathbb{Z}[i] \mid (1+i) \notin \mathfrak{p}\}$。由于 $(1+i)$ 是素理想（对应 $p=2$ 的分歧点），$D(1+i)$ 恰好排除了点 $(1+i)$，包含所有其他素理想及泛型点 $(0)$。结构层截面为局部化：</p>
+$$\mathcal{O}_{\operatorname{Spec}\mathbb{Z}[i]}(D(1+i)) = \mathbb{Z}[i]_{1+i} = \left\{\frac{a}{(1+i)^n} \;\middle|\; a \in \mathbb{Z}[i],\; n \geq 0\right\}$$
+<p>这是 $\mathbb{Z}[i]$ 在乘幂封闭集 $\{(1+i)^n\}$ 下的局部化。注意 $1+i$ 的范数为 $2$，因此在这个局部化中，$2 = -i(1+i)^2$ 变为可逆元。环 $\mathbb{Z}[i]_{1+i}$ 是一个离散赋值环（DVR），其赋值由 $(1+i)$-进赋值给出，值群为 $\mathbb{Z}$，剩余域为 $\mathbb{F}_2$。</p>
+
+<p><strong>数字例子。</strong>再取 $f = 5$。则 $D(5) = \{\mathfrak{p} \mid 5 \notin \mathfrak{p}\}$，排除了 $(2+i)$ 和 $(2-i)$ 两个点。结构层截面为 $\mathbb{Z}[i][1/5]$，即在 $\mathbb{Z}[i]$ 中把 $5$ 取为可逆元。由于 $5 = (2+i)(2-i)$，局部化 $\mathbb{Z}[i][1/5]$ 中 $2+i$ 和 $2-i$ 都可逆，因此对应的两个素理想被"删除"了。几何上，这相当于从算术曲面中挖掉分歧纤维 $p=5$ 对应的两个点。</p>
+
+<p><strong>失效条件。</strong>当基环不是 Dedekind 域时（例如 $\mathbb{Z}[x]$ 是二维环），Spec 的拓扑结构更加复杂：既有泛型点 $(0)$，也有高度为 $1$ 的素理想（如 $(x)$）和高度为 $2$ 的极大理想（如 $(2, x)$）。此时结构层的截面环不再是 DVR，而可能是更高维的局部环，层条件的验证也更为繁琐。</p>
+
+<h4>第三问（边界）：Zariski 拓扑的粗糙性在什么具体情形下导致概形理论与经典拓扑空间理论的深刻断裂？</h4>
+
+<p><strong>直觉。</strong>Zariski 拓扑中闭集是代数集的零点集，开集是补集。这意味着开集"非常大"（去掉一个低维闭集），而闭集"非常小"（维数至少降低 $1$）。这与度量空间中的拓扑直觉完全相反：在 $\mathbb{R}^n$ 中，小球是"基本开集"，可以任意小；但在 $\operatorname{Spec} R$ 中，基本开集 $D(f)$ 的补集 $V(f)$ 是闭集，维数降低至少 $1$。</p>
+
+<p><strong>严格表述。</strong>设 $R$ 是 $d$ 维 Noether 整环。则 $\operatorname{Spec} R$ 中任意两个非空开集的交仍非空（不可约空间的性质）。具体地，对任意 $f, g \in R$（非零），$D(f) \cap D(g) = D(fg) \neq \emptyset$，因为 $fg \neq 0$ 且 $R$ 有泛型点 $(0)$。这意味着 $\operatorname{Spec} R$ 不是 Hausdorff 空间——任意两个非空开集必相交。</p>
+
+<p><strong>推导。</strong>考虑 $R = \mathbb{Z}$。$\operatorname{Spec}\mathbb{Z}$ 的闭集形如 $V(n) = \{(p) \mid p \mid n\} \cup \{(0)\}$（当 $n \neq 0$ 时还包含 $(0)$... 实际上 $V(n)$ 对 $n \neq 0$ 不包含 $(0)$，因为 $0 \notin (p)$ 对所有素理想 $(p)$ 成立，但 $(0) \in V(n)$ 当且仅当 $n \in (0)$，即 $n = 0$）。修正：$V(n) = \{(p) \mid p \mid n\}$ 对 $n \neq 0$，这是有限集。因此 $\operatorname{Spec}\mathbb{Z}$ 中的闭集是有限集（或全集），开集是余有限集（或空集）。这恰好是余有限拓扑！</p>
+
+<p>在这个拓扑下，$\operatorname{Spec}\mathbb{Z}$ 是紧致的（任意开覆盖有有限子覆盖），但不是 Hausdorff 的。紧致性看似是"好"性质，但与经典流形中的紧致性含义不同：$\operatorname{Spec}\mathbb{Z}$ 作为拓扑空间紧致，但作为概形，它的"整体截面" $\mathcal{O}(\operatorname{Spec}\mathbb{Z}) = \mathbb{Z}$ 仍然很小。紧致拓扑空间上的连续函数环通常很大（如 Urysohn 引理保证丰富函数），但概形的结构层整体截面可以非常贫乏。</p>
+
+<p><strong>数字例子。</strong>取 $R = k[x, y]$（$k$ 为代数闭域）。$\operatorname{Spec} k[x,y]$ 是二维概形。闭集 $V(x)$ 是直线 $x=0$ 上的点对应的素理想集，即 $\{(0), (x), (x, f(y))\}$（包含泛型点、极小理想 $(x)$ 和所有极大理想 $(x, f(y))$，其中 $f$ 不可约）。开集 $D(x)$ 同构于 $\operatorname{Spec} k[x, x^{-1}, y]$，即仿射平面去掉 $y$ 轴。但注意 $D(x) \cap D(y) = D(xy) \neq \emptyset$，两个"大"开集必然相交——这保证了层粘合条件的一致性，但也意味着不存在不相交的开覆盖来"分解"概形。</p>
+
+<p><strong>失效条件。</strong>Zariski 拓扑的粗糙性导致以下具体失效：</p>
+<ul>
+<li><strong>点集拓扑直觉失效：</strong>概形的底空间通常不满足 $T_2$（Hausdorff）、$T_1$（闭点是闭的——实际上极大理想对应的点是闭的，但泛型点不是闭的），因此经典分析中的极限、连续性概念无法直接移植。</li>
+<li><strong>上同调的有限维性：</strong>对 Noether 仿射概形 $\operatorname{Spec} A$，Serre 猜想（Grothendieck 证明）保证凝聚层的上同调 $H^i(X, \mathcal{F})$ 对 $i > 0$ 全部消失。但在非仿射概形上，高上同调非平凡且可能无限维——例如射影空间 $\mathbb{P}^n_k$ 上，$H^n(\mathbb{P}^n, \mathcal{O}(-n-1))$ 非零。</li>
+<li><strong>纤维化的拓扑平凡性：</strong>在经典拓扑中，覆盖空间理论依赖于万有覆盖的存在性；但在概形中， étale 基本群取代了拓扑基本群的角色，Zariski 拓扑下的"覆盖"几乎总是平凡的（因为开集太大，单连通）。</li>
+</ul>
+
+<h4>与论文 paper-fac-1955 的连接</h4>
+
+<p>Grothendieck 在 1955 年前后的论文（对应《FAC: Foundations of Algebraic Geometry》及同期 Quasi-Éléments de Géométrie Algébrique 的早期版本）中建立了概形理论的核心框架。本节理论卡所覆盖的内容与这些文献的以下部分直接对应：</p>
+
+<p><strong>第一，Spec 函子的构造。</strong>Grothendieck 证明了 $\operatorname{Spec}$ 是从交换环范畴到仿射概形范畴的反变等价函子。具体而言，对交换环范畴中的态射 $\varphi: A \to B$，诱导的概形态射 $\operatorname{Spec} B \to \operatorname{Spec} A$ 在底空间层面将素理想 $\mathfrak{q} \subset B$ 映为 $\varphi^{-1}(\mathfrak{q}) \subset A$，在层层面给出同态 $A_f \to B_{\varphi(f)}$。这一构造的函子性等价性（即 $\operatorname{Spec}$ 与 $\Gamma$ 互为拟逆）是仿射概形理论的基石，也是本卡定义中"仿射概形范畴与交换环范畴等价"这一断言的原始出处。</p>
+
+<p><strong>第二，结构层的层条件验证。</strong>Grothendieck 对 $\mathcal{O}_{\operatorname{Spec} A}$ 确实构成层的证明依赖于局部化的粘合性质。关键引理是：若 $f_1, \ldots, f_n$ 生成 $A$ 的单位理想（即 $(f_1, \ldots, f_n) = A$），则存在正合序列</p>
+$$0 \to A \to \prod_{i=1}^n A_{f_i} \to \prod_{i<j} A_{f_i f_j}$$
+<p>这个 Mayer-Vietoris 型序列保证了层条件的粘合公理。本卡推导部分提到的"层条件由局部化的粘合性质保证"即指此结果。需要注意的是，这个正合性对任意交换环成立，不需要 Noether 假设——但凝聚层的上同调理论则需要。</p>
+
+<p><strong>第三，非仿射概形的粘合构造。</strong>Grothendieck 的框架允许通过粘合仿射概形来构造一般概形。射影空间 $\mathbb{P}^n_k$ 是最基本的例子：它由 $n+1$ 个仿射开集 $U_i = \operatorname{Spec} k[x_0/x_i, \ldots, x_n/x_i]$ 粘合而成。粘合映射是坐标变换 $x_j/x_i \mapsto (x_j/x_i) \cdot (x_i/x_j)$ 的逆。这种粘合构造的可行性依赖于概形范畴的纤维积存在性，而纤维积的计算归结为张量积：$\operatorname{Spec}(A \otimes_R B)$ 是 $\operatorname{Spec} A$ 与 $\operatorname{Spec} B$ 在 $\operatorname{Spec} R$ 上的纤维积。</p>
+
+<p><strong>第四，本卡边界条件与论文限制的对应。</strong>本卡指出"当基环不是 Noether 环时，凝聚层理论退化"。Grothendieck 在 EGA（Éléments de Géométrie Algébrique）中系统性地引入了有限表现概形的概念，并要求基环局部 Noether 以保证良好的行为。具体而言，Serre 交积公式（Grothendieck 证明，见 paper-fac-1955 相关章节）要求局部环是 Cohen-Macaulay 的（从而 Noether），否则交数的有限性无法保证。此外，Zariski 拓扑的粗糙性促使 Grothendieck 发展了 étale 拓扑和 fppf 拓扑作为更精细的 Grothendieck 拓扑，以恢复覆盖空间理论的力量——这一发展超出了本卡的范围，但在 paper-fac-1955 的后续工作中有系统阐述。</p>
+
+<h4>一句话总结</h4>
+
+<p>概形 $(X, \mathcal{O}_X)$ 的核心机制是：将几何对象编码为交换环的素理想谱加上结构层，使得每一点的局部信息（茎）自动是局部环，从而将几何问题（如奇点分析、算术情形）完全转化为交换代数问题（如局部化、素理想分解），其代价是底空间的 Zariski 拓扑极其粗糙，必须发展 étale 拓扑等更精细的工具来恢复经典拓扑直觉中丢失的信息。</p>

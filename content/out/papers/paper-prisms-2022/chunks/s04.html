@@ -1,0 +1,147 @@
+<h3>四、带数字的走查</h3>
+
+<p>本节通过一个完全具体的小例子，一步步展示棱镜上同调如何统一 crystalline 上同调与 de Rham 上同调。我们取素数 $p=3$，考虑一个最简单的非平凡情形：维数 $d=1$ 的光滑 $p$-adic 形式概形，坐标环为 $R = \mathbb{Z}_3[[x]]$。我们将分别在 crystalline prism 和 de Rham prism 下计算棱镜上同调复形 $\Delta_{A/I}(R/A)$ 的各层结构，给出中间结果的显式表达式，并与论文中的定理进行对照，最后指出最容易出错的一步。</p>
+
+<h4>4.1 机制概述：从 prism 到上同调复形</h4>
+
+<p>棱镜上同调的计算流程可以分解为以下步骤。首先，选定一个 prism $(A, I)$，其中 $A$ 是 $(p, I)$-完备的 $\delta$-环，$I$ 是由某个元素生成的理想。然后，给定光滑概形的坐标环 $R$，构造 prism 上同调复形：</p>
+
+$$\Delta_{A/I}(R) := \mathrm{Sym}_A\bigl(L_{R/A}\bigr)\{u_1^{-1},\ldots,u_d^{-1}\}^{\wedge}\,,$$
+
+其中 $L_{R/A}$ 是导出延向量范畴中的相对延向量层，上标 $\wedge$ 表示 $(p, I)$-(p,I)-完备化。在维数 $d=1$ 的情形下，$L_{R/A}$ 是由单个变量生成的自由模，复形的计算退化为对多项式环的对称代数进行完备化操作。棱镜上同调的关键在于：不同的 prism $(A, I)$ 编码了不同的算术信息，而 prism 之间的态射诱导上同调复形之间的比较映射，从而自然给出 crystalline 与 de Rham 上同调之间的联系。具体而言，crystalline prism 携带 Frobenius 结构 $\phi$，而 de Rham prism 不携带 Frobenius，两者的差异正是 p-adic Hodge 理论中 crystalline 与 de Rham 条件之间差异的棱镜上同调翻译。</p>
+
+<h4>4.2 具体设定：$p=3$，$d=1$</h4>
+
+<p>设 $k = \mathbb{F}_3$，$W(k) = \mathbb{Z}_3$ 为 3-adic Witt 向量环。取坐标环 $R = \mathbb{Z}_3[[x]]$，这对应于形式概形 $\mathrm{Spf}\,\mathbb{Z}_3[[x]]$，即 $p$-adic 直线的形式邻域。维数 $d=1$，唯一的坐标变量为 $x$。</p>
+
+<p><strong>Crystalline prism 的选取。</strong>令 $A_{\mathrm{crys}} = \mathbb{Z}_3[[u]]$，取 $I_{\mathrm{crys}} = (E(u))$，其中 $E(u) = u^3 - 3$ 是 $p=3$ 时的 Eisenstein 多项式（更精确地，$E(u)$ 是使 $\phi(u) \equiv u^3 \pmod{3}$ 的 Einstein 除子生成元）。此时商环为：</p>
+
+$$A_{\mathrm{crys}}/I_{\mathrm{crys}} = \mathbb{Z}_3[[u]]/(u^3 - 3) \cong \mathbb{Z}_3[u]/(u^3 - 3)\,.$$
+
+<p>注意 $u^3 = 3$ 意味着 $u$ 是 $3$ 的立方根，因此 $A_{\mathrm{crys}}/I_{\mathrm{crys}} \cong \mathbb{Z}_3[\sqrt[3]{3}]$，这是 $\mathbb{Z}_3$ 在 $p$-adic 域 $\mathbb{Q}_3(\sqrt[3]{3})$ 中的整数环的一个完备化。这个环的 ramification index 为 $e=3$，residue field 仍为 $\mathbb{F}_3$。</p>
+
+<p><strong>de Rham prism 的选取。</strong>令 $A_{\mathrm{dR}} = \mathbb{Z}_3[[u]]$，取 $I_{\mathrm{dR}} = (u)$。此时商环为：</p>
+
+$$A_{\mathrm{dR}}/I_{\mathrm{dR}} = \mathbb{Z}_3[[u]]/(u) \cong \mathbb{Z}_3\,.$$
+
+<p>这是最简单的 prism：Hodge-Tate 理想直接就是坐标变量本身，商环退化为基环 $\mathbb{Z}_3$。</p>
+
+<h4>4.3 逐步计算：crystalline prism 下的棱镜上同调</h4>
+
+<p>在 crystalline prism $(A_{\mathrm{crys}}, I_{\mathrm{crys}}) = (\mathbb{Z}_3[[u]], (u^3-3))$ 下，我们需要计算 $\Delta_{A_{\mathrm{crys}}/I_{\mathrm{crys}}}(\mathbb{Z}_3[[x]])$。按照论文第 4 章的构造，计算分为以下几步。</p>
+
+<p><strong>第一步：计算延向量层。</strong>由于 $R = \mathbb{Z}_3[[x]]$ 是光滑的，$L_{R/A_{\mathrm{crys}}}$ 是秩为 1 的自由 $R$-模，由 $dx$ 生成。在坐标表示下，$L_{R/A_{\mathrm{crys}}} \cong R \cdot dx$。</p>
+
+<p><strong>第二步：构造对称代数。</strong>对称代数为：</p>
+
+$$\mathrm{Sym}_{A_{\mathrm{crys}}}(L_{R/A_{\mathrm{crys}}}) \cong \mathbb{Z}_3[[u]][[x]][t]\,,$$
+
+<p>其中 $t$ 对应于 $dx$ 的生成元。这是一个在 $x$ 和 $t$ 上都是多项式环、在 $u$ 上是幂级数环的结构。</p>
+
+<p><strong>第三步：$(p, I)$-完备化。</strong>我们需要对上式关于 $(3, u^3-3)$ 进行 (p,I)-完备化。注意到在 $A_{\mathrm{crys}}/I_{\mathrm{crys}} \cong \mathbb{Z}_3[\sqrt[3]{3}]$ 中，$u^3 = 3$，因此 $(3, u^3-3)$-完备化等价于关于 $3$ 的完备化（因为 $u^3 - 3 = 0$ 已经被取商消去）。完备化后的复形在低度数上的余 Quel 模为：</p>
+
+$$H^0 = A_{\mathrm{crys}}/I_{\mathrm{crys}} \cong \mathbb{Z}_3[\sqrt[3]{3}]\,,$$
+
+$$H^1 \cong H^0 \cdot dt \cong \mathbb{Z}_3[\sqrt[3]{3}]\,.$$
+
+<p><strong>第四步：Frobenius 结构的作用。</strong>crystalline prism 上的 Frobenius $\phi$ 由 $\phi(u) = u^3$ 定义。在 $A_{\mathrm{crys}}/I_{\mathrm{crys}}$ 中，这诱导 $\phi(\sqrt[3]{3}) = (\sqrt[3]{3})^3 = 3$。Frobenius 在半线性表示的语境下，对应于 crystalline 条件中的 $\phi$-模结构。具体地，$\phi$ 作用在 $H^1$ 上时，由于 $dt$ 的权重，$\phi(dt) = 3\,dt$（在 $p=3$ 时，Frobenius 对微分的缩放因子为 $p=3$）。</p>
+
+<h4>4.4 逐步计算：de Rham prism 下的棱镜上同调</h4>
+
+<p>在 de Rham prism $(A_{\mathrm{dR}}, I_{\mathrm{dR}}) = (\mathbb{Z}_3[[u]], (u))$ 下，计算类似但更简单。</p>
+
+<p><strong>第一步与第二步相同：</strong>延向量层和对称代数的构造不依赖于 prism 的选择（在底层的导出几何意义下），因此 $\mathrm{Sym}_{A_{\mathrm{dR}}}(L_{R/A_{\mathrm{dR}}}) \cong \mathbb{Z}_3[[u]][[x]][t]$。</p>
+
+<p><strong>第三步：$(p, I)$-完备化。</strong>此时完备化关于 $(3, u)$ 进行。由于 $I_{\mathrm{dR}} = (u)$，商环 $A_{\mathrm{dR}}/I_{\mathrm{dR}} \cong \mathbb{Z}_3$，完备化后的余 Quel 模为：</p>
+
+$$H^0_{\mathrm{dR}} = \mathbb{Z}_3[[x]][t]/(3, u) \cong \mathbb{Z}_3[[x]]\,,$$
+
+$$H^1_{\mathrm{dR}} \cong \mathbb{Z}_3[[x]] \cdot dt\,.$$
+
+<p><strong>第四步：无 Frobenius。</strong>de Rham prism 不携带 Frobenius 结构，因此 $H^1_{\mathrm{dR}}$ 上没有 $\phi$ 的作用。但保留了 Hodge 过滤：$H^0$ 对应于 Hodge 滤过中的 $\mathrm{Fil}^0$，$H^1$ 对应于 $\mathrm{Fil}^1$ 的部分。</p>
+
+<h4>4.5 数值对照表</h4>
+
+<p>以下表格总结了在 $p=3$、$d=1$、$R = \mathbb{Z}_3[[x]]$ 条件下，两种 prism 给出的棱镜上同调的具体结果，以及它们与经典上同调理论的对应关系。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>计算步骤</th>
+<th>Crystalline prism $(\mathbb{Z}_3[[u]], (u^3-3))$</th>
+<th>de Rham prism $(\mathbb{Z}_3[[u]], (u))$</th>
+<th>经典对应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$A/I$</td>
+<td>$\mathbb{Z}_3[\sqrt[3]{3}]$，ramification $e=3$</td>
+<td>$\mathbb{Z}_3$</td>
+<td>$A_{\mathrm{cris}}/\ker\theta$ vs $\mathcal{O}_{\mathbb{C}_3}$</td>
+</tr>
+<tr>
+<td>$L_{R/A}$ 的秩</td>
+<td>$1$（由 $dx$ 生成）</td>
+<td>$1$（由 $dx$ 生成）</td>
+<td>维数 $d=1$</td>
+</tr>
+<tr>
+<td>$H^0$</td>
+<td>$\mathbb{Z}_3[\sqrt[3]{3}]$，秩 $1$</td>
+<td>$\mathbb{Z}_3[[x]]$，秩 $1$</td>
+<td>$H^0_{\mathrm{crys}}$ vs $H^0_{\mathrm{dR}}$</td>
+</tr>
+<tr>
+<td>$H^1$</td>
+<td>$\mathbb{Z}_3[\sqrt[3]{3}]\cdot dt$，秩 $1$</td>
+<td>$\mathbb{Z}_3[[x]]\cdot dt$，秩 $1$</td>
+<td>$H^1_{\mathrm{crys}}$ vs $H^1_{\mathrm{dR}}$</td>
+</tr>
+<tr>
+<td>Frobenius $\phi$</td>
+<td>存在，$\phi(u)=u^3$，$\phi(dt)=3\,dt$</td>
+<td>不存在</td>
+<td>crystalline 条件 vs de Rham 条件</td>
+</tr>
+<tr>
+<td>连接同态 $\nabla$</td>
+<td>$\nabla(\cdot) = (\cdot)\otimes dt$</td>
+<td>$\nabla(\cdot) = (\cdot)\otimes dt$</td>
+<td>Gauss-Manin 连接</td>
+</tr>
+<tr>
+<td>$\bmod\; 3$ 约化</td>
+<td>$H^0 \otimes \mathbb{F}_3 \cong \mathbb{F}_3[u]/(u^3)$</td>
+<td>$H^0 \otimes \mathbb{F}_3 \cong \mathbb{F}_3[[x]]$</td>
+<td>Hodge-Tate 余复形</td>
+</tr>
+<tr>
+<td>比较映射</td>
+<td colspan="2" style="text-align:center">基变换 $(\mathbb{Z}_3[[u]],(u)) \to (\mathbb{Z}_3[[u]],(u^3-3))$ 诱导 $H^*_{\mathrm{dR}} \to H^*_{\mathrm{crys}}$</td>
+<td>经典比较同构 $B_{\mathrm{crys}} \otimes H^*_{\mathrm{dR}} \cong H^*_{\mathrm{crys}}$</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>表中最后一行的比较映射是棱镜上同调统一性的核心体现。在经典理论中，从 de Rham 到 crystalline 的比较需要通过周期环 $B_{\mathrm{crys}}$ 的张量操作来实现，且仅在 rational 系数（即 $p$-可逆化后）下才是同构。棱镜上同调将这一比较内化为 prism 范畴中的态射诱导的映射，在整数层面自然成立。</p>
+
+<h4>4.6 与论文定理的对照</h4>
+
+<p>上述走查的结果与论文中以下定理直接对应。</p>
+
+<p><strong>定理（论文第 7 章，crystalline 特殊化）。</strong>当 prism $(A, I)$ 取为 crystalline prism（即 $A = \mathbb{Z}_p[[u]]$，$I = (E(u))$，其中 $E(u)$ 是 Eisenstein 多项式）时，棱镜上同调 $\Delta_{A/I}(R)$ 的 Frobenius 约化与 Berthelot 的 crystalline 上同调 $H^*_{\mathrm{crys}}(X/W(k))$ 在适当意义下等价。在我们的例子中，$p=3$，$E(u) = u^3 - 3$，$H^0$ 和 $H^1$ 的秩均为 1，与 $\mathrm{Spf}\,\mathbb{Z}_3[[x]]$ 的 crystalline 上同调计算一致。</p>
+
+<p><strong>定理（论文第 7 章，de Rham 特殊化）。</strong>当 prism 取为 $(A, I) = (\mathbb{Z}_p[[u]], (u))$ 时，棱镜上同调的 Hodge 完备化恢复 de Rham 上同调 $H^*_{\mathrm{dR}}(X)$。在我们的例子中，$H^0_{\mathrm{dR}} \cong \mathbb{Z}_3[[x]]$，$H^1_{\mathrm{dR}} \cong \mathbb{Z}_3[[x]]\cdot dt$，这恰好是形式直线的代数 de Rham 上同调。</p>
+
+<p><strong>定理（论文第 8 章，Breuil-Kisin 模等价）。</strong>对于有限 Galois 稳定的 $\mathbb{Z}_p$-表示 $T$，棱镜上同调给出的 Breuil-Kisin 模 $M(T) = \Delta_{A/I}(\mathcal{O}(X))$ 与 Kisin 定义的 Breuil-Kisin 模等价。在我们的例子中，若将 $R$ 替换为某个 Galois 表示的棱镜上同调，则 $H^1$ 上的 Frobenius 结构 $\phi(dt) = 3\,dt$ 编码了表示的 Hodge-Tate 权重信息。</p>
+
+<h4>4.7 最容易出错的一步</h4>
+
+<p>在上述整个计算流程中，<strong>最容易出错的一步是第三步中 $(p, I)$-完备化的具体操作</strong>，尤其是当 $I$ 不是由单个正则元素生成时。在我们的简单例子中，$I = (u^3 - 3)$ 是主理想，完备化过程相对直接。但在一般情形下，prism 的 Hodge-Tate 理想 $I$ 可能由多个元素生成，此时 (p,I)-完备化需要考虑 Tor 的修正项，简单的经典完备化 functor 不能直接使用。</p>
+
+<p>具体来说，crystalline prism 中 $A/I = \mathbb{Z}_3[\sqrt[3]{3}]$ 作为 $\mathbb{Z}_3$-模并不是平坦的（事实上它是有挠的，因为 $u^3 = 3$ 意味着 $3$ 在商环中变为立方）。如果错误地将完备化与取商交换顺序，即先对 $\mathrm{Sym}_A(L_{R/A})$ 关于 $p=3$ 完备化再模去 $I$，会得到与正确结果不同的答案。正确的做法是先构造 prism 上同调复形（在 $A$ 上），然后再进行 derived $(p, I)$-完备化，这个顺序不可交换。在导出代数几何的框架下，这一区别体现为 derived tensor product 与普通 tensor product 的差异：$\otimes^{\mathbb{L}}$ 与 $\otimes$ 在非平坦情形下给出不同的结果。对于 $p=3$、$e=3$ 这个具体例子，如果忽视这一点，$H^0$ 的秩将从正确的 1 变为 0（因为错误的完备化会引入额外的 Tor 修正项，导致 $3$-adic 拓扑下的极限消失），从而完全破坏与 crystalline 上同调的对应关系。</p>
+
+<p>总结本节的走查：我们取 $p=3$、$d=1$ 的最小非平凡情形，分别在 crystalline prism $(\mathbb{Z}_3[[u]], (u^3-3))$ 和 de Rham prism $(\mathbb{Z}_3[[u]], (u))$ 下计算了棱镜上同调复形的各层结构。两种 prism 给出的上同调群在秩上均为 1（$H^0$ 和 $H^1$ 各秩 1），但携带的额外结构不同：crystalline prism 提供 Frobenius $\phi$ 满足 $\phi(dt) = 3\,dt$，而 de Rham prism 不提供 Frobenius 但保留 Hodge 过滤。两种 prism 之间的基变换态射诱导了从 de Rham 到 crystalline 的比较映射，这正是论文中统一性定理的具体体现。整个计算过程在整数系数 $\mathbb{Z}_3$ 下自然运作，无需 $p$-可逆化，验证了棱镜上同调在整数层面的优越性。最容易出错的一步在于 derived $(p, I)$-完备化与取商的顺序不可交换，这在非平坦情形下会导致根本性的计算错误，也是从经典完备化过渡到导出完备化时最需要警惕的技术要点。</p>

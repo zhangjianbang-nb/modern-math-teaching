@@ -1,0 +1,50 @@
+<h3>执行流程与数字走查</h3>
+
+<p>本节将示性类与指标定理的核心算法拆解为五个执行步骤，逐步给出每一步的输入、输出与典型失败模式，最后以一个带具体数字的例子——复射影直线上的全纯线丛——完成完整的数值走查。</p>
+
+<h4>一、五步执行流程</h4>
+
+<p><strong>步骤 1：取复向量丛 $E$。</strong>输入为紧光滑流形 $M$（实维数 $2n$）及其上的秩 $r$ 复向量丛 $E \to M$。向量丛可以由其转移函数 $\{g_{\alpha\beta}\}$ 给出，这些转移函数取值于 $GL(r,\mathbb{C})$，满足上循环条件 $g_{\alpha\beta}g_{\beta\gamma}g_{\gamma\alpha} = 1$。输出为丛 $E$ 的全拓扑信息——即它的 Chern 类群元素。失败模式：若 $M$ 非紧或存在边界，后续指标公式需要修正项（Atiyah–Patodi–Singer 边界修正），直接套用闭流形公式将导致错误结果。</p>
+
+<p><strong>步骤 2：选取联络 $\nabla$。</strong>输入为向量丛 $E$。选取一个 Hermite 度量 $h$ 在 $E$ 上，然后取该度量下的 Chern 联络（唯一与度量相容且 $(1,0)$-部分为零的联络）。联络的存在性由单位分解保证，但选取并不唯一——任意两个联络之差是 $\operatorname{End}(E)$ 值 1-形式的空间中的元素。输出为联络 $\nabla$ 及其协变导数算子。失败模式：若丛上没有 Hermite 度量（对于非复向量丛），需改用实联络与 Pontryagin 类，构造方式有本质不同。</p>
+
+<p><strong>步骤 3：计算曲率形式 $\Theta$。</strong>输入为联络 $\nabla$。曲率定义为 $\Theta = \nabla \circ \nabla$，即对任意向量场 $X, Y$，$\Theta(X,Y) = [\nabla_X, \nabla_Y] - \nabla_{[X,Y]}$。这是一个取值于 $\operatorname{End}(E)$ 的 2-形式，满足 Bianchi 恒等式 $\nabla\Theta = 0$。输出为局部曲率矩阵。失败模式：在奇异点或丛的奇点处曲率可能发散，此时 Chern–Weil 形式不再光滑，上同调类可能未定义。</p>
+
+<p><strong>步骤 4：构造 Chern 类。</strong>输入为曲率形式 $\Theta$。利用 Chern–Weil 同态，取行列式形式 $$c(E) = \det\left(I + \frac{i}{2\pi}\Theta\right) = 1 + c_1(E) + c_2(E) + \cdots + c_r(E)$$ 其中第 $k$ 次齐次分量 $c_k(E)$ 是闭的 $2k$-形式。可以证明其 de Rham 上同调类不依赖于联络的选取：若 $\nabla'$ 是另一个联络，则 $c_k(\nabla') - c_k(\nabla) = d\alpha$ 对某个 $(2k-1)$-形式 $\alpha$ 成立。输出为示性类 $c_k(E) \in H^{2k}(M;\mathbb{Z})$ 的微分形式表示。失败模式：若流形的上同调群 $H^{2k}(M;\mathbb{R})$ 中该形式恰好为零但整数类非零（例如在特定 torsion 情形），仅靠实上同调无法区分，需要整数上同调理论。</p>
+
+<p><strong>步骤 5：计算指标。</strong>输入为椭圆算子 $D:\Gamma(E)\to\Gamma(F)$ 及底流形与向量丛的示性类。Atiyah–Singer 指标公式给出 $$\operatorname{ind}(D) = \int_M \operatorname{ch}(\sigma(D))\cup\operatorname{Todd}(M)$$ 其中 $\sigma(D)$ 是算子的符号类（$K$-理论元素），$\operatorname{Todd}(M)$ 由切丛的 Chern 类通过 Todd 函数生成。输出为整数指标。失败模式：(a) 算子非椭圆时符号类不在 $K$-理论中，公式失效；(b) 流形有边界时，需要加入 APS 边界修正项；(c) 对于非光滑流形（如 orbifold），指标公式需要修改为 orbifold 版本。</p>
+
+<h4>二、输入/输出与失败模式对照表</h4>
+
+<table>
+<thead>
+<tr><th>步骤</th><th>输入</th><th>输出</th><th>关键失败模式</th><th>计算复杂度</th></tr>
+</thead>
+<tbody>
+<tr><td>1. 取向量丛</td><td>紧流形 $M$，转移函数 $\{g_{\alpha\beta}\}$</td><td>复向量丛 $E$ 的拓扑型</td><td>$M$ 非紧或有边界</td><td>$O(1)$（拓扑数据给定）</td></tr>
+<tr><td>2. 选联络</td><td>$E$，Hermite 度量 $h$</td><td>联络 $\nabla$</td><td>无 Hermite 度量（非复丛）</td><td>$O(1)$（单位分解保证存在）</td></tr>
+<tr><td>3. 算曲率</td><td>$\nabla$</td><td>$\Theta \in \Omega^2(M,\operatorname{End}(E))$</td><td>奇点处曲率发散</td><td>局部坐标下 $O(r^2)$ 矩阵运算</td></tr>
+<tr><td>4. 构造 Chern 类</td><td>$\Theta$</td><td>$c_k(E) \in H^{2k}(M;\mathbb{Z})$</td><td>整数类与实上同调不匹配</td><td>行列式展开 $O(r^2 \cdot k)$</td></tr>
+<tr><td>5. 算指标</td><td>$D$，$c_k$，$\operatorname{Todd}(M)$</td><td>$\operatorname{ind}(D) \in \mathbb{Z}$</td><td>非椭圆、有边界、非光滑</td><td>上同环比 pairing $O(n^3)$</td></tr>
+</tbody>
+</table>
+
+<h4>三、数字走查：$M = \mathbb{CP}^1$ 上的线丛 $E = \mathcal{O}(d)$</h4>
+
+<p>取底流形 $M = \mathbb{CP}^1$（复维数 1，实维数 2），向量丛 $E = \mathcal{O}(d)$ 为度数为 $d$ 的全纯线丛。以下逐步执行五个步骤。</p>
+
+<p><strong>步骤 1。</strong>$\mathbb{CP}^1$ 是紧复流形，$\mathcal{O}(d)$ 的转移函数在标准覆盖 $U_0 = \mathbb{C}$，$U_\infty = \mathbb{C}P^1 \setminus \{[1:0]\}$ 上为 $g_{0\infty}(z) = z^d$。该丛的拓扑完全由整数 $d$ 决定，即 $c_1(\mathcal{O}(d)) = d \cdot [\text{生成元}]$。</p>
+
+<p><strong>步骤 2。</strong>Fubini–Study 度量 $h = (1+|z|^2)^{-d}$ 是 $\mathcal{O}(d)$ 上的标准 Hermite 度量。对应的 Chern 联络为 $\nabla = \partial + \bar{\partial} + \partial\log h$，即联络 1-形式为 $A = \partial\log h = \frac{-d\bar{z}}{1+|z|^2}dz$（在 $U_0$ 上）。</p>
+
+<p><strong>步骤 3。</strong>曲率 $\Theta = dA = \bar{\partial}\partial\log h$。直接计算：$$\Theta = \frac{\partial}{\partial\bar{z}}\left(\frac{-d\bar{z}}{1+|z|^2}\right)d\bar{z} \wedge dz = \frac{-d}{(1+|z|^2)^2}dz \wedge d\bar{z}$$ 对于线丛，$\operatorname{End}(E) = \mathbb{C}$，曲率就是一个纯量 2-形式。注意 $\Theta$ 在 $z = \infty$ 处正则（用 $w = 1/z$ 坐标验证即得同样光滑的表达式），无奇点。</p>
+
+<p><strong>步骤 4。</strong>第一 Chern 类的微分形式表示为 $$c_1(E) = \frac{i}{2\pi}\Theta = \frac{i}{2\pi}\cdot\frac{-d}{(1+|z|^2)^2}dz\wedge d\bar{z} = \frac{d}{\pi(1+|z|^2)^2}\,dx\wedge dy$$ 其中 $z = x + iy$，利用了 $dz\wedge d\bar{z} = -2i\,dx\wedge dy$。验证积分：$$\int_{\mathbb{CP}^1} c_1(E) = \frac{d}{\pi}\int_0^{2\pi}\int_0^{\infty}\frac{r}{(1+r^2)^2}\,dr\,d\theta = \frac{d}{\pi}\cdot 2\pi\cdot\frac{1}{2} = d$$ 这正好给出 $c_1(\mathcal{O}(d)) = d$，与拓扑预期完全一致。</p>
+
+<p><strong>步骤 5。</strong>考虑 $\bar{\partial}$ 算子 $D = \bar{\partial}: \Omega^0(\mathcal{O}(d)) \to \Omega^{0,1}(\mathcal{O}(d))$。由 Dolbeault 定理，$\ker\bar{\partial} = H^0(\mathbb{CP}^1, \mathcal{O}(d))$，$\operatorname{coker}\bar{\partial} = H^1(\mathbb{CP}^1, \mathcal{O}(d))$。对于 $\mathbb{CP}^1$：当 $d \geq 0$ 时，$\dim H^0 = d+1$，$\dim H^1 = 0$；当 $d \leq -2$ 时，$\dim H^0 = 0$，$\dim H^1 = -d-1$；当 $d = -1$ 时两者均为零。因此指标为 $$\operatorname{ind}(\bar{\partial}) = \dim H^0 - \dim H^1 = d + 1 \quad (\text{对 } d \geq 0)$$</p>
+
+<p>用 Atiyah–Singer–Hirzebruch–Riemann–Roch 公式验证：$\operatorname{ind}(\bar{\partial}) = \int_{\mathbb{CP}^1}\operatorname{ch}(E)\operatorname{Todd}(M)$。在 $\mathbb{CP}^1$ 上，$\operatorname{ch}(E) = e^{c_1} = 1 + d\cdot\omega$（$\omega$ 为生成元），$\operatorname{Todd}(M) = 1 + \frac{c_1(M)}{2} = 1 + \omega$（因为 $c_1(T\mathbb{CP}^1) = 2\omega$，所以 $c_1/2 = \omega$）。取 2-形式分量（即与基本类配对的部分）：$$\operatorname{ch}(E)\operatorname{Todd}(M) = (1+d\omega)(1+\omega) = 1 + (d+1)\omega + d\omega^2$$ 由于 $\omega^2 = 0$（$\mathbb{CP}^1$ 的 $H^4 = 0$），积分给出 $d+1$，与分析指标完全吻合。</p>
+
+<h4>四、失效条件总结</h4>
+
+<p>上述流程在以下条件下失效：(1) 流形非紧——指标可能无定义或需要 $L^2$-指标理论（Cheeger–Gromov 框架）；(2) 流形有边界——必须使用 Atiyah–Patodi–Singer 修正，指标公式变为 $\operatorname{ind}(D) = \int_M \alpha + \frac{h+ \eta}{2}$，其中 $\eta$ 是边界上的 Atiyah–Patodi–Singer $\eta$-不变量；(3) 丛非复——需改用正交联络与 Pontryagin 类，Chern–Weil 构造中迹的幂需替换为 Pfaffian；(4) 算子非椭圆——符号类不在紧支撑 $K$-理论中，热核展开不收敛，指标可能为无穷维。在实际应用中，选取全局光滑且曲率可控的联络（如 Hermite–Einstein 联络）往往是计算中最具挑战性的环节，因为 Donaldson–Uhlenbeck–Yau 定理虽然保证了存在性，但显式构造几乎不可能。</p>

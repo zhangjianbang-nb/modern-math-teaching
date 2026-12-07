@@ -1,0 +1,241 @@
+<h3>概形的例子与反例 · 关键人物与学派</h3>
+
+<p>概形理论不是一座由单一天才建成的宫殿，而是几代人在不同传统之间反复对话、争论、修正的产物。要理解概形的例子与反例从何而来，就必须追溯那些塑造了这些例子的人：他们各自的学术背景、他们之间的分歧、以及这些分歧如何最终转化为理论中具体的构造与反例。本节将按时间线与学派两条线索，梳理概形理论中最重要的关键人物及其贡献，并将每个人物的工作与前文所述的四个核心机制相联系。</p>
+
+<h4>一、Emil Artin 与 Michael Artin：代数几何的"巴黎-哈佛"轴线</h4>
+
+<p>Michael Artin 在 1960 年代初期的系列演讲（后整理为 <em>Algebraic Nets</em> 与相关讲稿）中，首次系统地提出了用范畴论语言重新表述代数几何的方案。他的核心洞察是：一个簇 $X$ 不应被理解为嵌入了某个 $\mathbb{A}^n$ 的点集，而应被理解为函子</p>
+
+$$h_X : (\mathrm{Sch})^{\mathrm{op}} \longrightarrow (\mathrm{Set}), \quad S \longmapsto \mathrm{Hom}(S, X)$$
+
+<p>的表示对象。Yoneda 引理保证了这个函子完全决定了 $X$，从而"把空间变成环"的第一步——把几何对象还原为函子——就有了严格的逻辑基础。Michael Artin 的学生们（包括后来在模空间理论中扮演关键角色的一批人）将这一思想推广到 Hilbert 概形、Quot 概形等具体构造中，使得模问题的几何化成为可能。这正是前文第四节"函子表示"机制的源头。</p>
+
+<p>与此同时，他的表亲 Graeme Segal（注意：此处不应混淆）与更广泛意义上的英国学派——以 Atiyah、Macdonald 为代表的牛津-剑桥传统——也在平行地推动着概形思想向拓扑与数学物理的渗透。Atiyah-Singer 指标定理（1963 年）虽然不直接使用概形语言，但它揭示了拓扑不变量与代数数据之间的深层对应，这种对应后来被 Grothendieck-Atiyah 重新用 $K$-理论与概形上同调的语言精确化。</p>
+
+<h4>二、Alexander Grothendieck 与 Bourbaki 传统</h4>
+
+<p>Grothendieck 是概形理论无可争议的中心人物。他的 <em>Éléments de géométrie algébrique</em>（EGA，1960-1967 年分期发表）与 <em>Le groupe de fundamental en géométrie algébrique</em>（SGA，1960-1969 年）构成了概形理论的"宪法"。但 Grothendieck 的贡献远不止于此——他的方法论本身就决定了哪些例子被视为"基本的"，哪些反例被视为"有启发性的"。</p>
+
+<p>Grothendieck 的核心方法论原则是：<strong>相对化</strong>。在经典代数几何中，簇通常定义在代数闭域 $k$ 上；Grothendieck 要求我们把一切都放到任意基 $S$ 上来考虑。一个"簇"变成了 $S$-概形，一个"奇点"变成了相对于 $S$ 的奇异性，而"算术"则通过 $S = \mathrm{Spec}(\mathbb{Z})$ 自然纳入。这一原则直接催生了以下关键例子：</p>
+
+<ul>
+  <li>$\mathrm{Spec}(\mathbb{Z})$ 作为算术概形的原型：它的闭点是素数 $p$，它的 Generic Point 对应零理想 $(0)$，局部环 $\mathbb{Z}_{(p)}$ 是离散赋值环。这个例子把数论中的素分解与几何中的点-超平面交叉完美对应。</li>
+  <li>$\mathbb{P}^n_{\mathbb{Z}} = \mathbb{P}^n_{\mathrm{Spec}(\mathbb{Z})}$：射影空间在 $\mathbb{Z}$ 上的构造，使得我们可以同时研究特征 $0$ 和特征 $p$ 的射影几何，并且通过约化映射 $\mathbb{P}^n_{\mathbb{Z}} \to \mathbb{P}^n_{\mathbb{F}_p}$ 理解退化。</li>
+  <li>平滑态射与形式光滑性：Grothendieck 引入了形式光滑性（formal smoothness）的概念，使得在无穷远点或退化纤维处的局部分析成为可能。</li>
+</ul>
+
+<p>然而，Grothendieck 的抽象程度也引发了争议。Bourbaki 传统强调公理化与结构主义，Grothendieck 将这一传统推向了极致：他不仅重新定义了代数几何的基础，还引入了拓扑斯（topos）、层上同调、六运算形式主义等全新框架。这种高度抽象的方法在带来巨大威力的同时，也使得概形理论的入门门槛急剧升高。许多后来的数学家（如 Deligne、Illusie）不得不在 Grothendieck 的框架内进行极其精密的计算，而这些计算本身往往需要"翻译"回更具体的语言才能被理解和验证。</p>
+
+<h4>三、Pierre Deligne：从反例到定理的桥梁</h4>
+
+<p>Deligne 是 Grothendieck 最杰出的学生之一，他的工作以极其精确的技术力量著称。在概形的例子与反例方面，Deligne 做出了几项里程碑式的贡献：</p>
+
+<p><strong>（1）Deligne 约化（1970 年代）。</strong>Deligne 证明了半稳定约化定理的一个关键部分：任何曲线在适当有限扩张后可以获得半稳定约化。这个定理的核心机制是"Blow-up + 基变换"的组合，它既是粘合机制的应用，也是奇点退化理论的深化。具体来说，对于定义在离散赋值环 $R$ 上的曲线 $C$，Deligne 证明了存在有限扩张 $R'$ 使得 $C \times_R R'$ 的所有奇点都是正规交叉（normal crossings）。</p>
+
+<p><strong>（2）Weil 猜想的证明（1974 年）。</strong>Deligne 对 Weil 猜想的证明使用了 $\ell$-adic ondo cohomology 与 Grothendieck 的概形上同调理论。虽然这个证明本身的几何内容超出了本节范围，但它对概形理论的影响是深远的：它证明了概形上同调理论足以解决数论中最深刻的问题之一，从而确立了概形作为"统一语言"的地位。</p>
+
+<p><strong>（3）Deligne-Mumford 栈（1969 年）。</strong>Deligne 与 Mumford 合作发表了一篇 5 页的短文 <em>Irreducibility of moduli of curves</em>，其中引入了"栈"（stack）的概念来参数化稳定曲线。这个工作直接回应了一个经典反例：粗模空间（coarse moduli space）在边界处不能正确表示模问题。Deligne-Mumford 栈通过允许有限自同构群的存在，解决了这个表示问题。这成为了现代堆理论（stack theory）的起点。</p>
+
+<h4>四、David Mumford 与几何不变量理论</h4>
+
+<p>Mumford 的工作为概形理论提供了大量的"标准例子"和"标准反例"。他的 <em>Geometric Invariant Theory</em>（GIT，1965 年）系统地发展了用不变量理论构造商空间的方法，产生了以下关键例子：</p>
+
+<ul>
+  <li><strong>Mumford 曲线空间：</strong>$\overline{M}_g$， genus-$g$ 稳定曲线的粗模空间。这个空间的构造本身就是概形理论的杰作：它不是简单的 $\mathrm{Spec}$，而是通过 GIT 商构造的，其边界由退化曲线（节点曲线）组成。</li>
+  <li><strong>Mumford 四次曲面：</strong>一个著名的反例，说明了某些商空间不是概形（甚至不是代数空间），而只能是代数空间（algebraic space）。这个例子揭示了概形范畴的局限性。</li>
+  <li><strong>Nagata 紧致化：</strong>Mumford 证明了通过适当 blow-up 可以将某些非投影簇紧化为投影簇，这是粘合机制在奇点处理中的典型应用。</li>
+</ul>
+
+<p>Mumford 的另一项重要贡献是 <em>The Red Book of Varieties and Schemes</em>（1988 年，基于 1986 年讲座笔记）。这本书以极其具体的例子著称，特别是其中关于 $\mathrm{Spec}$ 的计算、纤维积的构造、以及 proper morphism 的性质等章节，成为了学习概形理论的标准参考。</p>
+
+<h4>五、Robin Hartshorne 与"标准化"力量</h4>
+
+<p>Hartshorne 的 <em>Algebraic Geometry</em>（1977 年，通常称为"Hartshorne 红宝书"）是概形理论的标准教材。虽然它不是研究论文，但它在"塑造哪些例子被视为标准"方面发挥了巨大作用。Hartshorne 的教材结构——从 $\mathrm{Spec}$ 的基本性质开始，经过拟凝聚层、上同调，最后到概形的上同调与对偶性——实际上反映了一种特定的"例子优先级排序"：仿射概形优先，射影概形次之，一般概形最后。</p>
+
+<p>Hartshorne 教材中的关键例子包括：</p>
+
+<ul>
+  <li>$\mathrm{Spec}(k[x]/(x^2))$：对偶数概形，作为切空间的代数模型。</li>
+  <li>$\mathrm{Spec}(\mathbb{Z}[i])$：高斯整数环的素谱，展示了算术概形中素数分裂的几何图像。</li>
+  <li>Veronese 嵌入与 Segre 嵌入：射影空间之间的态射的具体构造。</li>
+  <li>Blow-up 的例子：$\mathrm{Bl}_0(\mathbb{A}^2)$，即原点的 blow-up，作为分离态射但非闭 immerse 的典型例子。</li>
+</ul>
+
+<p>然而，Hartshorne 教材也存在争议。一些批评者指出，它的抽象程度过高，导致学生"会算但不懂"；另一些批评者则指出，它对栈理论、导出代数几何等现代主题覆盖不足。这些争议本身反映了概形理论内部的一个深层张力：<strong>如何在抽象性与可计算性之间取得平衡</strong>。</p>
+
+<h4>六、Deligne 学派与"动机上同调"传统</h4>
+
+<p>进入 1980-1990 年代，以 Deligne、Illusie、Berthelot、Ogus 为代表的法国学派将概形理论推向了"算术几何"的方向。他们的核心目标是：为 Weil 猜想和更一般的 $L$-函数猜想提供上同调框架。这个方向产生了以下关键例子与反例：</p>
+
+<ul>
+  <li><strong>crystalline cohomology：</strong>Berthelot 与 Ogus 发展的 crystalline 上同调，是 Grothendieck 的"动机上同调"计划的一部分。它为特征 $p$ 的概形提供了类似 de Rham 上同调的理论，但其构造需要使用"crystalline site"——一种非经典的 Grothendieck 拓扑。</li>
+  <li><strong> rigid cohomology：</strong>Berthelot 在 1990 年代发展的 rigid 上同调，解决了 crystalline 上同调在某些情况下的收敛问题。这个理论的核心例子是 $p$-adic 超曲面的上同调。</li>
+  <li><strong>$\mathcal{D}$-模块方法：</strong>以 Bernstein、Beilinson、Deligne 为代表的学派将 $\mathcal{D}$-模块理论引入概形上同调，产生了 Riemann-Hilbert 对应在奇点处的推广。</li>
+</ul>
+
+<h4>七、关键人物贡献总览</h4>
+
+<table>
+<thead>
+<tr>
+<th>人物</th>
+<th>活跃时期</th>
+<th>核心贡献</th>
+<th>代表性例子/反例</th>
+<th>与四机制的关联</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M. Artin</td>
+<td>1960s-</td>
+<td>函子观点、代数空间</td>
+<td>Hilbert 概形、代数空间反例</td>
+<td>函子表示</td>
+</tr>
+<tr>
+<td>Grothendieck</td>
+<td>1950s-1990s</td>
+<td>概形基础、上同调、拓扑斯</td>
+<td>$\mathrm{Spec}(\mathbb{Z})$、$\mathbb{P}^n_{\mathbb{Z}}$</td>
+<td>算术分层、粘合</td>
+</tr>
+<tr>
+<td>Deligne</td>
+<td>1970s-</td>
+<td>Weil 猜想、栈、约化</td>
+<td>Deligne-Mumford 栈、半稳定约化</td>
+<td>奇点退化、函子表示</td>
+</tr>
+<tr>
+<td>Mumford</td>
+<td>1960s-</td>
+<td>GIT、模空间、代数曲面</td>
+<td>$\overline{M}_g$、Mumford 四次曲面</td>
+<td>粘合、奇点退化</td>
+</tr>
+<tr>
+<td>Hartshorne</td>
+<td>1960s-</td>
+<td>标准化教材、对偶性</td>
+<td>Blow-up 例子、$\mathrm{Spec}(\mathbb{Z}[i])$</td>
+<td>全部四机制</td>
+</tr>
+<tr>
+<td>Berthelot-Ogus</td>
+<td>1980s-2000s</td>
+<td>crystalline/rigid 上同调</td>
+<td>$p$-adic 超曲面上同调</td>
+<td>算术分层</td>
+</tr>
+</tbody>
+</table>
+
+<h4>八、学派对立与理论演化</h4>
+
+<p>概形理论的历史中存在几组重要的学派张力，这些张力直接影响了哪些例子被强调、哪些反例被接受：</p>
+
+<p><strong>（1）"Grothendieck 派" vs. "Mumford 派"。</strong>Grothendieck 强调一般性与抽象框架，Mumford 强调具体构造与计算。在模空间理论中，这种张力表现为：Grothendieck 倾向于用 Hilbert 概形和 Quot 概形的表示性质来处理模问题，而 Mumford 倾向于用 GIT 的不变量理论来构造具体的商。两种方法各有优势，最终的现代理论（Deligne-Mumford 栈）是两者的综合。</p>
+
+<p><strong>（2）"法国学派" vs. "美国学派"。</strong>法国学派（Grothendieck、Deligne、Illusie、Berthelot）侧重于上同调理论与算术应用；美国学派（Michael Artin、Mumford、Katz、Mazur）侧重于模空间、表示理论与应用。在 $p$-adic Hodge 理论的发展中，两个学派的竞争与协作产生了 Fontaine-Messing 的 $A_{\mathrm{cris}}$ 理论、Faltings 的近完全上同调等成果。</p>
+
+<p><strong>（3）"经典概形" vs. "导出概形"。</strong>2010 年代以来，以 Lurie、Toën、Vezzosi、Calaque 为代表的一批数学家发展了导出代数几何（derived algebraic geometry），将概形理论推广到导出概形（derived schemes）的框架中。在这个框架中，相交理论、虚维数、以及某些"病态"模问题得到了自然处理。经典概形变成了导出概形的一个子范畴，而许多传统反例（如非平滑相交）在导出框架中变成了"好"的例子。</p>
+
+<h4>九、从人物到例子的具体联系</h4>
+
+<p>为了将这些人物与具体的概形例子联系起来，我们给出一个时间线式的总结：</p>
+
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>人物/学派</th>
+<th>关键成果</th>
+<th>例子类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1957-1961</td>
+<td>Grothendieck (EGA I-II)</td>
+<td>局部 Noether 概形基础理论</td>
+<td>$\mathrm{Spec}$ 的基本例子</td>
+</tr>
+<tr>
+<td>1960-1967</td>
+<td>Grothendieck (EGA III-IV)</td>
+<td>上同调与基变换理论</td>
+<td>proper 态射的例子</td>
+</tr>
+<tr>
+<td>1961</td>
+<td>M. Artin</td>
+<td>代数空间与函子观点</td>
+<td>非代表函子的反例</td>
+</tr>
+<tr>
+<td>1963</td>
+<td>Grothendieck (SGA 1)</td>
+<td>étale 基本群</td>
+<td>$\mathrm{Spec}(\mathbb{F}_q)$ 的基本群计算</td>
+</tr>
+<tr>
+<td>1965</td>
+<td>Mumford</td>
+<td>GIT 与商空间构造</td>
+<td>$\overline{M}_{0,4}$、Mumford 四次曲面</td>
+</tr>
+<tr>
+<td>1969</td>
+<td>Deligne-Mumford</td>
+<td>稳定曲线的模栈</td>
+<td>$\overline{M}_g$ 作为 Deligne-Mumford 栈</td>
+</tr>
+<tr>
+<td>1970-1972</td>
+<td>Deligne</td>
+<td>半稳定约化定理</td>
+<td>退化曲线的 blow-up 例子</td>
+</tr>
+<tr>
+<td>1974</td>
+<td>Deligne</td>
+<td>Weil 猜想证明</td>
+<td>$\mathbb{P}^n_{\mathbb{F}_q}$ 上的 zeta 函数</td>
+</tr>
+<tr>
+<td>1977</td>
+<td>Hartshorne</td>
+<td>标准教材出版</td>
+<td>教学标准例子集</td>
+</tr>
+<tr>
+<td>1983</td>
+<td>Fontaine</td>
+<td>$p$-adic Hodge 理论萌芽</td>
+<td>$\mathrm{Spec}(\mathbb{Z}_p)$ 上的 Galois 表示</td>
+</tr>
+<tr>
+<td>2000s-</td>
+<td>Lurie/Toën-Vezzosi</td>
+<td>导出代数几何</td>
+<td>导出相交、虚维数例子</td>
+</tr>
+</tbody>
+</table>
+
+<h4>十、争议与未决问题</h4>
+
+<p>概形理论的历史并非一路坦途。以下是一些重要的争议与未决问题，它们直接关系到"什么是好的例子"和"什么是好的反例"：</p>
+
+<p><strong>（1）Grothendieck 的"动机上同调"计划是否成功？</strong>Grothendieck 在 1980 年代末提出"动机上同调"（motivic cohomology）应该是一个"万有上同调理论"，所有其他上同调理论（de Rham、crystalline、étale）都应该是它的特化。Voevodsky（2002 年 Fields 奖）与 Levine、Morel 等人证明了部分动机上同调的存在性，但完整的"万有性"仍然是一个未决问题。这个争议的核心是：概形范畴是否足够丰富，以支持一个统一的"动机"框架？</p>
+
+<p><strong>（2）导出概形是否应该取代经典概形？</strong>以 Lurie 为代表的"导出派"认为，导出概形才是"正确的"代数几何框架，经典概形只是导出概形的一个退化情形。以 Mumford 和部分法国学派为代表的"经典派"则认为，经典概形已经足够处理绝大多数问题，导出框架引入了不必要的复杂性。这个争议目前仍在进行中，但越来越多的年轻数学家倾向于使用导出语言。</p>
+
+<p><strong>（3）算术概形的"几何直觉"是否可靠？</strong>当 $S = \mathrm{Spec}(\mathbb{Z})$ 时，"点"的几何直觉（如"维数"、"连通性"）是否仍然适用？Mazur 的"算术拓扑"直觉（1980 年代）认为，$\mathrm{Spec}(\mathbb{Z})$ 的行为类似于曲面；但这一类比在严格意义上并不成立。这个争议提醒我们：概形理论中的例子与反例，有时来自于不同数学直觉之间的冲突。</p>
+
+<h4>十一、小结：人物、学派与例子的统一</h4>
+
+<p>概形理论中的例子与反例，从来不是孤立的数学构造。每一个重要的例子背后，都站着一个或一群数学家，他们带着特定的问题、特定的直觉、特定的争议，将这些构造从"可能的定义"变成了"不可替代的工具"。Grothendieck 的相对化原则使得 $\mathrm{Spec}(\mathbb{Z})$ 成为算术几何的基石；Deligne 的精确计算使得 Weil 猜想的证明成为概形上同调理论的"压力测试"；Mumford 的 GIT 使得模空间的边界变得可以理解；Artin 的函子观点使得"空间即函子"从哲学口号变成了可操作的技术。这些人物与学派之间的对话、竞争与综合，构成了概形理论最深层的驱动力。</p>
+
+<p>在下一段中，我们将具体展开这些人物所留下的关键构造——从 $\mathbb{P}^n_{\mathbb{Z}}$ 的标准粘合开始，逐步展示这些历史线索如何在实际计算中汇聚成可操作的数学。但在此之前，请记住：每一个概形的例子，都是一位数学家与一个几何直觉之间谈判的结果；每一个反例，都是一次谈判破裂后留下的遗迹。</p>

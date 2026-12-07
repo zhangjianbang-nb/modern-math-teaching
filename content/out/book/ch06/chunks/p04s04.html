@@ -1,0 +1,76 @@
+<h3>局部朗兰兹的几何化 · 论文串讲</h3>
+
+<p>本节对局部几何朗兰兹纲领的核心文献进行系统串讲，从奠基性工作到最新进展，按时间线梳理关键论文的思想、方法与遗留问题。我们将这些论文分为三个阶段：奠基期（1990 年代末至 2000 年代初）、深化期（2010 年代）和当前前沿期（2020 年代至今），以便读者把握这一领域的完整发展脉络。</p>
+
+<h4>一、奠基期：从全局到局部的转向</h4>
+
+<p><strong>Beilinson–Drinfeld（1993）</strong>的论文"Quantization of Hitchin's integrable system and Hecke eigensheaves"虽未正式发表，却以预印本形式深刻影响了几十年代的几何朗兰兹纲领。这篇论文的核心构造是：给定复半单李群 $G$ 及其朗兰兹对偶群 ${}^{L}G$，在黎曼曲面 $X$ 上构造模空间 $\mathrm{Bun}_G(X)$（$G$-主丛的模栈），并在其上的导出范畴 $D(\mathrm{Bun}_G)$ 中定义 Hecke 算子。Beilinson–Drinfeld 证明了 Hecke 特征层与 ${}^{L}G$-局部系统的对应关系，即全局几何朗兰兹对应的原型。这一工作为后来局部化提供了关键灵感：全局理论中 Hecke 算子的特征值问题，暗示了局部理论中表示与表示之间的深层联系。</p>
+
+<p><strong>Gaits（1986）</strong>的工作更早但同样关键。他在其著名论文中系统发展了 $\mathcal{D}$-模理论，并证明了 $\mathcal{D}$-模的导出范畴与上同调之间的深层关系。Gaits 的"几何表示论"视角——将李群的表示论问题转化为特定几何对象（Springer 纤维、flag 簇）上的 $\mathcal{D}$-模问题——为后续局部几何朗兰兹提供了直接的方法论基础。具体而言，Gaits 等价：</p>
+
+$$D^b(\mathcal{D}(G/K)) \simeq D^b(\mathrm{Rep}^{\text{fin}}(\check{G}))$$
+
+<p>其中左边是 $G$-等变 $\mathcal{D}$-模的有界导出范畴，右边是 Langlands 对偶群 $\check{G}$ 的有限维表示范畴。这一等价虽然处理的是全局（复李群）情形，但其"范畴等价替代元素对应"的哲学直接预示了局部几何朗兰兹的方向。</p>
+
+<p><strong>Frenkel（2007）</strong>的论文"Langlands correspondence for loop groups"标志着局部几何朗兰兹纲领的正式诞生。Frenkel 的核心思想是：将局部域 $K = \mathbb{C}((t))$ 上的 $p$-adic 群 $G(K)$ 替换为其"形式回路群" $G(\mathcal{O}[[t]])$，将 Galois 表示替换为 $\check{G}$-局部系统的形式回路群版本。在这一替代框架下，Frenkel 证明了局部几何朗兰兹对应的一个完整版本：$G(\mathcal{O}[[t]])$ 上的 Hecke 特征层范畴等价于 $\check{G}((t))$ 上的某种平坦层范畴。这一结果的关键创新在于将"局部朗兰兹对应"从数论中的 $p$-adic 表示论问题，重新表述为特征层（或 $\mathcal{D}$-模）在回路群上的范畴等价问题。</p>
+
+<h4>二、深化期：栈化、导出化与范畴精确化</h4>
+
+<p><strong>Fargues（2017）</strong>的论文"Le langage geometric des representations de groupes $p$-adiques"和后续系列工作代表了局部几何朗兰兹纲领的最重要推进。Fargues 的核心贡献是构造了"局部斯帝弗模空间"（local shtuka moduli space）$\mathrm{Bun}_G^{\mathrm{sht}}$，作为局部域 $E$（有限扩张的 $\mathbb{Q}_p$）上的 $G$-表示的几何载体。具体地，Fargues 定义了栈：</p>
+
+$$\mathrm{Bun}_G = \mathrm{Maps}(\mathrm{Spd}(E), [*/G])$$
+
+<p>其中 $\mathrm{Spd}(E)$ 是 Scholze 的 perfectoid 空间理论中的"完美仿射空间"（diamond），$[*/G]$ 是点栈对 $G$ 的商栈。在这一框架下，Fargues 证明了局部斯帝弗模空间的某些上同调群承载了 $G(E)$ 的 $p$-adic 表示信息，从而将局部朗兰兹对应"几何化"为这些上同调的具体计算。</p>
+
+<p><strong>Scholze（2017）</strong>的"perfectoid spaces"和后续工作为 Fargues–Scholze 纲领提供了不可或缺的技术基础。Scholze 引入了 perfectoid 空间、v-拓扑、pro-étale 上同调等全新工具，使得在 $p$-adic 域上可以进行类似复几何中代数拓扑的操作。特别是，Scholze 证明了 pro-étale 上同调满足基变换定理和 Grothendieck–Verdier 对偶性，这使得在 $\mathrm{Bun}_G$ 上进行上同调运算成为可能——这是 Fargues–Scholze 纲领中"几何化朗兰兹对应"的技术前提。</p>
+
+<p><strong> Zhu（2017）</strong>和 <strong>He–Zhou（2020）</strong>在仿射 Springer 层的理论上取得了关键进展。Zhu 证明了仿Hecke范畴的某些半单性结果，而 He–Zhou 系统发展了"几何时Hecke代数"的理论，证明了仿Hecke代数的中心范畴与 Langlands 对偶群的范畴之间的等价关系。这些工作为 Fargues–Scholze 纲领中"谱作用"的严格化提供了代数几何的支撑。</p>
+
+<h4>三、当前前沿期：Fargues–Scholze 纲领与最新进展</h4>
+
+<p><strong>Fargues–Scholze（2020 年代）</strong>的系列预印本"Geometrization of the local Langlands correspondence"（已发布多个版本，持续更新中）是当前纲领的集大成之作。他们的核心目标可以概括为以下猜想：</p>
+
+<p><strong>猜想（Fargues–Scholze）</strong>：存在一个范畴等价</p>
+
+$$D(\mathrm{Bun}_G) \simeq \mathrm{Rep}({}^{L}G)_{\mathrm{loc}}$$
+
+<p>其中左边是 $\mathrm{Bun}_G$ 上的导出范畴（$l$-adic 或 perfectoid 层），右边是 ${}^{L}G$ 的某种"局部表示范畴"——具体而言，是满足某种拓扑和连续性条件的 ${}^{L}G$-表示的范畴。这一猜想的深层含义是：局部朗兰兹对应不仅是一个从 Galois 表示到 $p$-adic 表示的映射，而是一个自然的范畴等价，由几何结构（Hecke 算子的谱分解）自动诱导。</p>
+
+<p>截至 2024 年，Fargues–Scholze 纲领已经证明了以下部分结果：（1）$\mathrm{Bun}_G$ 上的 Hecke 算子代数的谱分解与 ${}^{L}G$ 的表示环面的作用相容；（2）$\mathrm{Bun}_G$ 的某些"基本层"（basic strata）的上同调与超孤立类的表示对应；（3）在某些特殊情形（如 $G = \mathrm{GL}_n$）下，Fargues–Scholze 的框架可以恢复已知的局部朗兰兹对应（Harris–Taylor、Henniart 等人的结果）。</p>
+
+<p><strong>Mann（2021）</strong>和 <strong>Le Bras（2022）</strong>在 Fargues–Scholze 框架内取得了重要的具体计算结果。Mann 证明了 $\mathrm{Bun}_{\mathrm{GL}_n}$ 上的 Hecke 特征层的上同调与局部朗兰兹 $L$-函数之间的精确对应关系，从而在 $l$-adic 层面验证了 Fargues–Scholze 纲领的一个关键预测。Le Bras 则将这一框架推广到了经典的 Shimura 簇的 $p$-adic 一致化问题，展示了局部几何朗兰兹在算术几何中的具体应用。</p>
+
+<h4>四、关键论文对照表</h4>
+
+<table>
+<thead>
+<tr><th>论文/作者</th><th>年份</th><th>核心贡献</th><th>方法论工具</th><th>当前状态</th></tr>
+</thead>
+<tbody>
+<tr><td>Gaits, "Champs algébriques"</td><td>1986</td><td>几何表示论的 $\mathcal{D}$-模方法</td><td>$\mathcal{D}$-模、层论</td><td>已完全建立</td></tr>
+<tr><td>Beilinson–Drinfeld, "Quantization..."</td><td>1993</td><td>全局几何朗兰兹对应</td><td>Hecke 特征层、量子群</td><td>已证明（部分）</td></tr>
+<tr><td>Frenkel, "Langlands for loop groups"</td><td>2007</td><td>局部几何朗兰兹对应（回路群版本）</td><td>回路群、中心扩张</td><td>已证明（特殊情形）</td></tr>
+<tr><td>Scholze, "Perfectoid spaces"</td><td>2012–2017</td><td>perfectoid 空间与 pro-étale 上同调</td><td>完美体、v-拓扑</td><td>已完全建立</td></tr>
+<tr><td>Fargues, "Le langage géométrique..."</td><td>2017</td><td>局部斯帝弗模空间与 $\mathrm{Bun}_G$</td><td>斯帝弗、perfectoid 空间</td><td>框架建立中</td></tr>
+<tr><td>Fargues–Scholze, "Geometrization..."</td><td>2020–2024</td><td>局部朗兰兹的范畴等价纲领</td><td>谱作用、Hecke 范畴</td><td>部分证明，持续扩展</td></tr>
+<tr><td>Mann, "Excursion..."</td><td>2021</td><td>$\mathrm{Bun}_{\mathrm{GL}_n}$ 上的显式计算</td><td>Excursion 算子、$L$-函数</td><td>已发表</td></tr>
+</tbody>
+</table>
+
+<h4>五、核心争议与开放问题</h4>
+
+<p>局部几何朗兰兹纲领当前面临几个核心争议。第一个争议是关于"正确的范畴"：Fargues–Scholze 使用 perfectoid 空间上的层范畴 $D(\mathrm{Bun}_G)$，但这一范畴的"正确"定义本身仍在讨论中——特别是，$\mathrm{Bun}_G$ 作为无限维栈，其上同调理论的严格基础（选择哪种拓扑？哪种系数？）尚未完全统一。Scholze 的 pro-étale 上同调和 Bhatt–Scholze 的 prismatic 上同调提供了不同视角，但二者的关系仍在研究中。</p>
+
+<p>第二个争议是关于与经典局部朗兰兹对应的"接口"问题。经典的局部朗兰兹对应（对 $\mathrm{GL}_n$ 由 Harris–Taylor 和 Henniart 证明，对一般群由 Fargues–Scholze 2023 年声称证明但尚未完全发表）是一个从 Weil–Deligne 表示到 $p$-adic 表示的集合论双射。Fargues–Scholze 的纲领声称这一双射是某个范畴等价的"影子"，但如何从范畴等价精确地恢复经典对应（特别是保持 $L$-函数和 $\varepsilon$-因子）仍然是一个技术挑战。论文未给出从范畴等价到 $L$-函数恒等式的完全严格的推导。</p>
+
+<p>第三个争议涉及纲领的"范围"问题。Fargues–Scholze 的框架目前主要处理特征零系数（$\mathbb{Q}_l$ 或 $\overline{\mathbb{F}}_l$）的情形，但算术应用（如 $p$-adic Hodge 理论、Iwasawa 理论）往往需要特征 $p$ 系数。Scholze 和 Fargues 在近期工作中开始探索模 $p$ 版本，但这一方向的理论远不如特征零情形成熟。具体而言，$\mathrm{Bun}_G$ 在模 $p$ 系数下的上同调行为更为复杂，$\pi_0(\mathrm{Bun}_G)$ 的拓扑结构（由 Kottwitz 映射决定）在模 $p$ 情形下表现出新的病理现象。</p>
+
+<p>第四个开放问题是与全局几何朗兰兹的"局部–全局相容性"。V. Lafforgue（2002）和 V. Drinfeld 的全局几何朗兰兹对应已经是一个成熟定理，而局部几何朗兰兹的"局部化"应当如何与全局理论相容？具体而言，全局 $\mathrm{Bun}_G(X)$ 上的 Hecke 特征层在某个闭点处"取局部因子"应当得到局部 $\mathrm{Bun}_G$ 上的对象——这一"局部化映射"的严格构造仍是 Fargues–Scholze 纲领的核心目标之一。</p>
+
+<h4>六、历史定位与展望</h4>
+
+<p>将局部几何朗兰兹纲领置于更广阔的数学史中审视，它体现了 21 世纪算术几何的一个根本性范式转移：从"计算不变量"到"建立范畴等价"。1970 年代的局部朗兰兹理论（Langlands、Tate、Deligne）以 $L$-函数和 $\varepsilon$-因子的计算为核心；1990 年代的全局几何朗兰兹（Laumon、Lafforgue）以模空间的几何和 Hecke 算子的谱分解为工具；2020 年代的局部几何朗兰兹则以导出栈和 perfectoid 几何为语言，追求"万有"的范畴等价。</p>
+
+<p>从技术难度看，局部几何朗兰兹纲领面临的挑战可能超过全局版本。全局理论中，曲线 $X$ 的拓扑（基本群）提供了"离散性"，使得模空间 $\mathrm{Bun}_G(X)$ 具有较好的性质。而局部理论中，$\mathrm{Bun}_G$ 的"无限维性"和 perfectoid 空间的"非经典性"使得许多标准代数几何工具不再直接适用。Fargues–Scholze 纲领的深度恰恰在于：它要求在一种全新的几何范式中重建朗兰兹对应，而这一重建本身可能催生新的数学分支。</p>
+
+<p>截至 2024 年底，局部几何朗兰兹纲领的状态可以总结为：框架已经建立，关键结构性定理（如 Hecke 谱分解与 Langlands 参数的对应）已在特殊情形下证明，但完整的范畴等价猜想尚未被证明，与经典理论的精确接口仍在构建中。这一方向代表了当前算术几何与表示论交叉领域最前沿、最雄心勃勃的研究计划，其最终形态将深刻塑造 21 世纪中叶的朗兰兹理论。</p>

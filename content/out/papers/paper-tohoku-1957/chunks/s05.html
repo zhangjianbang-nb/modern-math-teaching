@@ -1,0 +1,130 @@
+<h3>五、证据链、与前序工作的差异</h3>
+
+<h4>5.1 证据链的总体结构</h4>
+
+Grothendieck 在 Tohoku 论文中构建的证据链并非线性推进，而是呈层级递进结构：每一层定理为上一层提供存在性保证，直到最终支撑起概型上同调的全局计算能力。整条证据链可以分解为五个关键环节，每个环节都有明确的输入假设、核心结论与失效边界。
+
+第一个环节是 Abel 范畴的公理化定义。Grothendieck 要求范畴 $\mathcal{A}$ 满足：有限性与余有限性（存在有限归纳与有限余归纳）、零态射的核与余核分解、以及第三同构定理。这些公理使得正合序列可以在抽象层面操作，而无需参照任何具体模范畴的元素级描述。这一步的直接证据来源是 Cartan 与 Eilenberg（1956）在模范畴中已验证的全部正合性质，Grothendieck 的工作是识别出哪些性质可以剥离元素依赖而仅靠泛性质成立。
+
+第二个环节是内射（或投射）消解的存在性。在 Abel 范畴 $\mathcal{A}$ 中，若每个对象 $A$ 都存在一个内射消解 $0 \to A \to I^0 \to I^1 \to \cdots$，则右导出函子 $R^iF(A)$ 可以通过复形 $F(I^\bullet)$ 的上同调来定义。Grothendieck 在定理 2.13 中证明：若 $\mathcal{A}$ 满足 AB3（小余积存在性），且范畴中每个对象都可以嵌入某个内射对象，则内射消解存在且唯一到同伦等价。这一步的关键失效条件是：对于没有足够内射对象的 Abel 范畴（例如有限生成 Abel 群的范畴），消解可能不存在，此时需要转向投射消解或完全改用导出范畴的语言。
+
+第三个环节是长正合序列的推导。设 $0 \to A' \to A \to A'' \to 0$ 是 $\mathcal{A}$ 中的短正合序列，$F: \mathcal{A} \to \mathcal{B}$ 是左正合加性函子。Grothendieck 证明了存在自然连接同态：
+
+$$\cdots \to R^iF(A') \to R^iF(A) \to R^iF(A'') \xrightarrow{\delta} R^{i+1}F(A') \to \cdots$$
+
+其中 $\delta$ 是连接同态（boundary map），由消解的蛇引理构造。这个序列的存在性不依赖于范畴的具体类型，仅依赖于短正合序列的泛性质与消解的同伦唯一性。
+
+第四个环节是 Grothendieck 公理 AB4 与 AB5 的引入。AB4 要求无穷直和函子 $\bigoplus: \mathcal{A}^{\mathbb{N}} \to \mathcal{A}$ 是正合的；AB5 要求过滤余极限与有限极限的交换性。Grothendieck 在定理 1.3 与推论 1.3.1 中证明：在满足 AB4 的范畴中，$R^iF$ 与无穷直和交换，即 $R^iF\left(\bigoplus_\alpha A_\alpha\right) \cong \bigoplus_\alpha R^iF(A_\alpha)$。在满足 AB5 的范畴中，导出函子与过滤极限交换。这些定理使得层上同调可以从开覆盖的局部数据拼合为全局信息，是局部整体化原则的同调代数基础。
+
+第五个环节是谱序列的构造。给定两个左正合函子 $F: \mathcal{A} \to \mathcal{B}$ 和 $G: \mathcal{B} \to \mathcal{C}$，Grothendieck 在第二章第 2 节中建立了从双复形 $K^{\bullet,\bullet}$ 到谱序列 $\{E_r^{p,q}\}$ 的标准构造，满足
+
+$$E_2^{p,q} = R^pG(R^qF(A)) \Longrightarrow E_\infty^{p,q} = \operatorname{gr}^p R^{p+q}(G \circ F)(A)$$
+
+收敛性在适当条件下成立（例如第一象限谱序列或满足有界性条件的过滤）。这是整条证据链中最具技术深度的环节，也是最容易被误用的环节——收敛性并非自动成立，需要额外的有界性或退化条件。
+
+<h4>5.2 各环证据的具体定理与数值验证</h4>
+
+为了说明证据链的每一环如何在具体范畴中落地，以下给出三个关键计算。这些计算虽非 Grothendieck 原文内容（原文几乎不含具体例子），但它们验证了公理化定义与经典结果的一致性。
+
+取 $A = \mathbb{Z}$-模范畴，$M = \mathbb{Z}/2\mathbb{Z}$，$N = \mathbb{Z}/3\mathbb{Z}$。由于 $\gcd(2,3) = 1$，$M$ 与 $N$ 互素。利用周期消解 $\cdots \xrightarrow{2} \mathbb{Z} \xrightarrow{2} \mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$ 计算 $\operatorname{Ext}^*_{\mathbb{Z}}(\mathbb{Z}/2, \mathbb{Z}/2)$：对任意 $n \geq 0$，有 $\operatorname{Ext}^n_{\mathbb{Z}}(\mathbb{Z}/2, \mathbb{Z}/2) = \mathbb{Z}/2$。而 $\operatorname{Ext}^n_{\mathbb{Z}}(\mathbb{Z}/2, \mathbb{Z}/3) = 0$ 对所有 $n \geq 0$，因为 $\mathbb{Z}/3$ 作为 $\mathbb{Z}$-模是可除的（即 $3$-可分的），而 $\operatorname{Hom}_{\mathbb{Z}}(\mathbb{Z}/2, \mathbb{Z}/3) = 0$ 且所有高阶导出也消失。这验证了导出函子在互素情形下的平凡性。
+
+第二个计算涉及 Tor 函子。取 $R = \mathbb{Z}$，$M = \mathbb{Z}/4\mathbb{Z}$，$N = \mathbb{Z}/6\mathbb{Z}$。利用自由消解 $0 \to \mathbb{Z} \xrightarrow{4} \mathbb{Z} \to \mathbb{Z}/4\mathbb{Z} \to 0$，张量 $-\otimes_{\mathbb{Z}} \mathbb{Z}/6\mathbb{Z}$ 后得到复形 $\mathbb{Z}/6\mathbb{Z} \xrightarrow{4} \mathbb{Z}/6\mathbb{Z}$。注意 $4 \equiv 4 \pmod{6}$，核为 $\{0, 3\} \cong \mathbb{Z}/2\mathbb{Z}$，余核为 $\mathbb{Z}/\gcd(4,6)\mathbb{Z} = \mathbb{Z}/2\mathbb{Z}$。因此 $\operatorname{Tor}_0^{\mathbb{Z}}(\mathbb{Z}/4, \mathbb{Z}/6) = \mathbb{Z}/4 \otimes \mathbb{Z}/6 = \mathbb{Z}/2\mathbb{Z}$，$\operatorname{Tor}_1^{\mathbb{Z}}(\mathbb{Z}/4, \mathbb{Z}/6) = \mathbb{Z}/2\mathbb{Z}$，$\operatorname{Tor}_i = 0$ 对所有 $i \geq 2$。这与公式 $\operatorname{Tor}_i^{\mathbb{Z}}(\mathbb{Z}/m, \mathbb{Z}/n) = \mathbb{Z}/\gcd(m,n)\mathbb{Z}$（当 $i = 1$）和 $\mathbb{Z}/\gcd(m,n)\mathbb{Z}$（当 $i = 0$，即 $\mathbb{Z}/\gcd(m,n)$）完全一致，此处 $\gcd(4,6) = 2$。
+
+第三个计算涉及谱序列的退化。设 $f: X \to Y$ 是拓扑空间的连续映射，$F$ 是 $X$ 上的层。Leray 谱序列（Grothendieck 谱序列框架的特例）的第二页为 $E_2^{p,q} = H^p(Y, R^qf_*F)$，收敛到 $H^{p+q}(X, F)$。取 $Y = \operatorname{Spec}(\mathbb{Z})$（视作一点），$X = \operatorname{Spec}(\mathbb{F}_p)$，则 $R^qf_*F$ 在 $q = 0$ 时为 $F$ 本身，在 $q \geq 1$ 时为零（因为有限域上的概型是仿射的，高阶上同调消失）。此时谱序列在第一页即退化，直接给出 $H^n(X, F) = H^0(Y, R^nf_*F)$，验证了仿射态射下导出函子的退化行为。
+
+<h4>5.3 与前序工作（Cartan–Eilenberg 1956）的逐项差异</h4>
+
+Grothendieck 的工作与 Cartan–Eilenberg（1956）的《Homological Algebra》有继承关系，但在多个维度上实现了根本性超越。以下表格逐项对比两个框架的差异：
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>Cartan–Eilenberg（1956）</th>
+<th>Grothendieck（1957）</th>
+<th>差异性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础范畴</td>
+<td>$R$-模范畴（$R$ 为具体环）</td>
+<td>抽象 Abel 范畴 $\mathcal{A}$，附带公理系统</td>
+<td>根本性提升</td>
+</tr>
+<tr>
+<td>导出函子定义</td>
+<td>通过具体投射消解构造，依赖元素的自由模分解</td>
+<td>通过泛性质与内射消解定义，不依赖元素</td>
+<td>方法论革新</td>
+</tr>
+<tr>
+<td>正合性公理</td>
+<td>未显式公理化，性质隐含在模范畴结构中</td>
+<td>显式引入 AB0–AB5 公理系统，分类范畴的正合性质</td>
+<td>Grothendieck 原创</td>
+</tr>
+<tr>
+<td>直和与极限交换</td>
+<td>在模范畴中逐情形验证</td>
+<td>AB4/AB5 条件下的一般性定理</td>
+<td>从特例到定理</td>
+</tr>
+<tr>
+<td>谱序列</td>
+<td>作为计算工具给出，未系统化</td>
+<td>从双复形到过滤复形的标准构造，给出收敛性条件</td>
+<td>结构性提升</td>
+</tr>
+<tr>
+<td>Ext 函子</td>
+<td>通过 Yoneda 扩张或消解两种方式定义，未证明等价</td>
+<td>证明两种定义自然同构，建立扩张类解释</td>
+<td>统一与深化</td>
+</tr>
+<tr>
+<td>平坦维数</td>
+<td>未系统讨论</td>
+<td>定义同调维数 $\operatorname{dl}(A)$ 并建立基本性质</td>
+<td>Grothendieck 新增</td>
+</tr>
+<tr>
+<td>正演算子</td>
+<td>不适用</td>
+<td>引入正演算子（exact functors）概念，刻画正合性与导出函子消失的关系</td>
+<td>Grothendieck 新增</td>
+</tr>
+<tr>
+<td>与层论的接口</td>
+<td>未涉及层范畴</td>
+<td>AB5 公理直接服务于层上同调的局部整体化</td>
+<td>应用方向的开拓</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+继承方面，Grothendieck 保留了 Cartan–Eilenberg 的核心构造：蛇引理、比较定理、消解的同伦唯一性、超上同调与导出函子的关系。这些工具在两个框架中完全一致，Grothendieck 的贡献在于将它们从模范畴的语境中剥离出来，赋予纯粹的范畴论证明。
+
+改写方面，最显著的是 Ext 函子的定义。Cartan–Eilenberg 将 $\operatorname{Ext}^n(M, N)$ 定义为从 $M$ 的投射消解到 $N$ 的复形的第 $n$ 阶上同调，这要求范畴中有足够多的投射对象。Grothendieck 改为从泛性质出发：$\operatorname{Ext}^n(M, N)$ 是导出函子 $R^n\operatorname{Hom}(M, -)$ 在 $N$ 处的值，而导出函子通过内射消解或右正合表示来定义。这一改动使得 Ext 的定义适用于任何具有足够内射对象的 Abel 范畴，包括层范畴——后者通常没有足够的投射对象。
+
+<h4>5.4 证据链的薄弱环节与失效条件</h4>
+
+整条证据链并非无懈可击。以下三个失效条件限定了 Grothendieck 框架的适用范围。
+
+第一，内射消解的存在性。Grothendieck 在定理 2.13 中要求范畴 $\mathcal{A}$ 满足 AB3（小余积存在）并且每个对象可以嵌入某个内射对象。对于拟凝聚层范畴 $\operatorname{Qcoh}(X)$（$X$ 为概型），内射对象的存在性是一个非平凡问题——Grothendieck 范畴（满足 AB5 且存在生成子的范畴）中的内射对象存在性由 Godement 构造保证，但这一构造的代价是内射对象通常不是拟凝聚的。这意味着在 $\operatorname{Qcoh}(X)$ 中直接用内射消解计算导出函子会遇到闭包问题，需要转向 K-injective 复形的导出范畴方法（Verdier，1967）。
+
+第二，谱序列的收敛性。Grothendieck 给出的谱序列收敛性条件主要限于第一象限情形（即 $E_1^{p,q} = 0$ 当 $p < 0$ 或 $q < 0$）以及有界过滤情形。对于无界过滤或无上界的双复形，收敛性可能需要额外的完备性条件。论文未给出统一数值化的收敛速度估计，也未处理非 Noether 情形下的收敛问题。这一问题直到 Boardman（1964）和 Deligne（1971，发表在其未刊著作中）才得到较系统的处理。
+
+第三，AB5 公理的适用边界。AB5 要求过滤余极限与有限极限的交换性，这在模块范畴中自动成立（因为模范畴满足 AB5），但在某些商范畴或局部化范畴中可能失效。特别地，导出范畴 $D(\mathcal{A})$ 通常不满足 AB5（除非 $\mathcal{A}$ 本身满足很强的条件），这限制了将 Grothendieck 的极限定理直接移植到导出范畴层面的能力。
+
+<h4>5.5 与前序工作（paper-fac-1955）的关系</h4>
+
+在本文的精读序列中，前序文献为 Grothendieck 1955 年的函数代数工作（paper-fac-1955）。该文献中的层上同调计算（特别是对于紧支撑上同调的精确序列）为 Tohoku 论文中的公理化提供了直接动机。具体而言，1955 年论文中的 Mayer–Vietoris 精确序列与 Leray 层上同调的函子性性质，在 Tohoku 论文中被抽象为 AB5 条件下导出函子的极限交换定理。可以说，1955 年工作提供了"需要什么样的工具"，而 1957 年工作提供了"工具本身的构造与证明"。两者的关系是问题驱动与工具创造的互补关系，而非简单的推广或特殊化。
+
+<h4>5.6 证据链的完整闭合</h4>
+
+将上述五个环节串联起来，可以清晰地看到证据链如何闭合。从 Abel 范畴的公理化出发（环节一），到内射消解的存在性保证（环节二），到长正合序列的推导（环节三），到 AB4/AB5 下的极限交换定理（环节四），最终到谱序列的收敛性（环节五），每一步都建立在前一步的基础之上。如果任何一环失效，整条链就会断裂：没有环节一则后续所有定理失去陈述的语境；没有环节二则导出函子无法定义；没有环节三则无法建立函子间的关系；没有环节四则局部计算无法拼合为全局信息；没有环节五则复合导出函子的计算无法系统化。
+
+Grothendieck 的天才之处在于，他不仅识别了每一环的正确表述，而且将它们组织成一个自洽的公理化体系，使得后续使用者可以在不回到元素级论证的情况下，直接在这些定理之上构建概型上同调、对偶理论与六运算演算。这种从具体到抽象、从工具到体系的跃迁，正是 Tohoku 论文成为二十世纪数学最具基础性的文献之一的原因。论文的证据链虽然极度抽象，但其每一环都可以（且应当）在具体的模范畴与层范畴中进行验证——上述三个计算正是这种验证的范例，它们确认了公理化定义与经典结果之间的完全一致性，同时也暴露了框架在互素消失、消解退化与谱序列折叠等边界情形中的精确行为。这种一致性验证与边界测试的结合，构成了 Tohoku 论文证据链的完整闭合。

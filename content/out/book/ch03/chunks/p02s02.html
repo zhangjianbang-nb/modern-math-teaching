@@ -1,0 +1,134 @@
+<h3>导出函子的机器 · 核心机制</h3>
+
+<p>上一段我们反复强调：局部数据无法拼合成整体，而补救的方式是引入更高阶的信息——上同调群。但一个根本性的问题立刻浮现：上同调群本身是怎么定义的？它凭什么能度量"拼合失败"的程度？这一段的中心任务，就是揭示导出函子（derived functor）如何为上同调提供一个范畴论层面的精确机制。</p>
+
+<p>要理解导出函子的动机，我们需要回到函子（functor）的概念。设 $F: \mathcal{A} \to \mathcal{B}$ 是两个阿贝尔范畴之间的加法函子。如果 $F$ 是正合的（exact），那么它保持短正合列：给定 $0 \to A \to B \to C \to 0$ 在 $\mathcal{A}$ 中短正合，则 $0 \to F(A) \to F(B) \to F(C) \to 0$ 在 $\mathcal{B}$ 中也短正合。在这种情况下，$F$ 的行为完全可预测——它不产生任何"新信息"。</p>
+
+<p>然而，上同调理论中最核心的函子——全局截面函子 $\Gamma(X, -)$——恰恰不是正合的。给定拓扑空间 $X$ 上的短正合层列</p>
+
+$$0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0,$$
+
+<p>对应的截面映射序列</p>
+
+$$0 \to \Gamma(X, \mathcal{F}') \to \Gamma(X, \mathcal{F}) \to \Gamma(X, \mathcal{F}'') \to 0$$
+
+<p>仅在左端是正合的，右端的满射性通常失败。也就是说，$\mathcal{F}''$ 上的整体截面不一定能提升为 $\mathcal{F}$ 上的整体截面。这种"提升失败"正是局部数据无法拼合为整体的代数表现，而上同调群 $H^i(X, \mathcal{F})$ 就是对这个失败程度的精确量化。</p>
+
+<p>那么，如何从不正合的函子 $\Gamma$ 中系统地提取出这些上同调群？答案就是导出函子。其核心思想可以追溯到 Cartan 和 Eilenberg 在 1956 年的经典教材《Homological Algebra》，但概念的原型来自 Leray 在 1945–1946 年的系列工作。Leray 的关键洞察是：虽然 $\Gamma$ 不正合，但如果我们把它替换为一个"同伦等价"的正合函子，就可以恢复某种意义上的正合性，代价是产生一系列修正项——这些修正项就是右导出函子 $R^i\Gamma$。</p>
+
+<p>下面我们来精确描述这个机制。设 $\mathcal{A}$ 是一个有足够多内射对象的阿贝尔范畴（例如，模层范畴 $\mathrm{Sh}(X)$ 就满足这个条件）。对于任意对象 $A \in \mathcal{A}$，我们可以构造一个内射消解（injective resolution）：</p>
+
+$$0 \to A \to I^0 \to I^1 \to I^2 \to \cdots$$
+
+<p>这是一个复形，其中每个 $I^i$ 都是内射对象，且上同调集中在零次（即 $H^0 = A$，$H^i = 0$ 对 $i > 0$）。将函子 $F$ 作用于这个消解（去掉 $A$ 本身），得到复形</p>
+
+$$0 \to F(I^0) \to F(I^1) \to F(I^2) \to \cdots$$
+
+<p>然后取上同调。第 $i$ 次上同调群定义为 $A$ 的第 $i$ 个右导出函子：</p>
+
+$$R^iF(A) = H^i(F(I^\bullet)).$$
+
+<p>这里有一个至关重要的问题：这个定义依赖于消解的选择吗？答案是否定的。Grothendieck 在《Tohoku Math. J.》1957 年发表的论文《Sur quelques points d'algèbre homologique》（通常被称为"TOH"）中建立了导出函子的唯一性定理。其核心论证如下：如果 $I^\bullet$ 和 $J^\bullet$ 都是 $A$ 的内射消解，那么存在一个链映射 $\phi: I^\bullet \to J^\bullet$ 与恒等映射 $A \to A$ 相容，且任何两个这样的链映射在同伦意义下唯一。因此，诱导的映射 $R^iF(A)$ 与消解的选择无关。</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>人物</th><th>贡献</th><th>关键概念</th></tr>
+</thead>
+<tbody>
+<tr><td>1942–1943</td><td>Tukey</td><td>引入"卫星函子"（satellite）概念</td><td>右导出函子的原型</td></tr>
+<tr><td>1945–1946</td><td>Leray</td><td>层上同调的系统构造</td><td>$H^i(X, \mathcal{F}) = R^i\Gamma(\mathcal{F})$</td></tr>
+<tr><td>1948</td><td>Grothendieck</td><td>相对同调代数的框架</td><td>内射消解与导出范畴</td></tr>
+<tr><td>1956</td><td>Cartan–Eilenberg</td><td>《Homological Algebra》出版</td><td>导出函子的公理化处理</td></tr>
+<tr><td>1957</td><td>Grothendieck</td><td>TOH 论文发表</td><td>导出函子的唯一性与长正合列</td></tr>
+<tr><td>1963</td><td>Verdier</td><td>导出范畴的几何应用</td><td>六运算形式ism</td></tr>
+</tbody>
+</table>
+
+<p>导出函子最重要的结构性结果是长正合列（long exact sequence）。设</p>
+
+$$0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$$
+
+<p>是 $\mathrm{Sh}(X)$ 中的短正合列。取内射消解 $I^\bullet \to J^\bullet \to K^\bullet$（使得每个 $I^i$ 消解 $\mathcal{F}'$，$J^i$ 消解 $\mathcal{F}$，$K^i$ 消解 $\mathcal{F}''$），则得到短正合列的复形版本，从而诱导长正合列：</p>
+
+$$\cdots \to H^i(X, \mathcal{F}') \to H^i(X, \mathcal{F}) \to H^i(X, \mathcal{F}'') \xrightarrow{\delta} H^{i+1}(X, \mathcal{F}') \to \cdots$$
+
+<p>这里的连接同态 $\delta$（connecting homomorphism）是整个理论中最精妙的部分之一。它的构造方式如下：给定 $\mathcal{F}''$ 的一个上闭链 $s \in \Gamma(X, K^0)$（代表 $H^0(X, \mathcal{F}'')$ 中的一个类），由于 $J^0 \to K^0$ 不是满射（$\mathcal{F}''$ 的截面提升失败），我们需要将 $s$ 沿某个消解映射拉回到 $J^1$ 中。具体地，在消解的复形层面，$s$ 可以被提升为 $K^{-1}$ 中的元素（如果 $K^\bullet$ 足够软的话），然后通过边界映射得到 $J^1$ 中的元素，再取上同调类。这个类恰好落在 $H^1(X, \mathcal{F}')$ 中。</p>
+
+<p>连接同态 $\delta$ 的存在性和自然性是 Grothendieck 的 TOH 论文（1957）的核心贡献之一。更准确地说，Grothendieck 证明了以下定理：</p>
+
+<p><strong>定理（Grothendieck, 1957）.</strong> 设 $F: \mathcal{A} \to \mathcal{B}$ 是阿贝尔范畴之间的左正合函子，其中 $\mathcal{A}$ 有足够多内射对象。则对每个短正合列 $0 \to A \to B \to C \to 0$，存在自然连接同态 $\delta: R^nF(C) \to R^{n+1}F(A)$，使得</p>
+
+$$0 \to R^0F(A) \to R^0F(B) \to R^0F(C) \xrightarrow{\delta} R^1F(A) \to R^1F(B) \to \cdots$$
+
+<p>形成长正合列。</p>
+
+<p>这个定理的力量在于它的普适性。无论 $F$ 是什么左正合函子——全局截面、不变量函子、张量函子的某种变体——只要满足条件，长正合列就自动成立。这意味着上同调理论的许多基本性质（如 Mayer-Vietoris 序列、 Leray 谱序列的低次精确列）都可以从这个统一的机制中推导出来，而无需逐一验证。</p>
+
+<p>让我们用一个具体的计算来展示导出函子如何运作。考虑圆环 $S^1$ 上的常层 $\underline{\mathbb{Z}}$。我们知道 $S^1$ 的同调群是 $H_0 = \mathbb{Z}$，$H_1 = \mathbb{Z}$，其余为零。由万有系数定理（Universal Coefficient Theorem），层上同调群为：</p>
+
+$$H^0(S^1, \underline{\mathbb{Z}}) = \mathbb{Z}, \quad H^1(S^1, \underline{\mathbb{Z}}) = \mathbb{Z}, \quad H^i(S^1, \underline{\mathbb{Z}}) = 0 \text{ for } i \geq 2.$$
+
+<p>现在考虑短正合层列（系数层列）：</p>
+
+$$0 \to \underline{\mathbb{Z}} \xrightarrow{\times n} \underline{\mathbb{Z}} \to \underline{\mathbb{Z}/n} \to 0,$$
+
+<p>其中第一个映射是乘以 $n$。应用 $\Gamma(S^1, -)$ 并取导出函子，长正合列给出：</p>
+
+$$0 \to \mathbb{Z} \xrightarrow{\times n} \mathbb{Z} \to \Gamma(S^1, \underline{\mathbb{Z}/n}) \xrightarrow{\delta} H^1(S^1, \underline{\mathbb{Z}}) \xrightarrow{\times n} H^1(S^1, \underline{\mathbb{Z}}) \to \cdots$$
+
+<p>由于 $H^1(S^1, \underline{\mathbb{Z}}) = \mathbb{Z}$，映射 $\times n: \mathbb{Z} \to \mathbb{Z}$ 的核为零，余核为 $\mathbb{Z}/n$。因此 $\Gamma(S^1, \underline{\mathbb{Z}/n})$ 的阶为 $n$（因为 $\mathbb{Z} \xrightarrow{\times n} \mathbb{Z}$ 的余核贡献了 $\mathbb{Z}/n$，而 $\delta$ 是零映射），且 $H^1(S^1, \underline{\mathbb{Z}/n}) = \mathbb{Z}/n$。这与 $S^1$ 的上同调环 $\mathbb{Z}[x]/(x^2)$（$x$ 在 1 次）的系数版本完全一致。</p>
+
+<p>然而，导出函子并非万能工具。它有几个重要的限制条件需要明确：</p>
+
+<p><strong>限制一：需要足够多内射对象。</strong> 导出函子的构造依赖于内射消解的存在性。在模层范畴 $\mathrm{Sh}(X)$ 中，内射对象总是存在的（Grothendieck, 1957），但对于某些更特殊的范畴（如凝聚层范畴 $\mathrm{Coh}(X)$，其中 $X$ 是Noether概形），内射对象可能不存在。在这种情况下，需要使用其他类型的消解——例如 K-injective 消解或 Cartan-Eilenberg 消解——来定义导出函子。Verdier（1967）在《Des catégories dérivées des catégories abéliennes》中系统地处理了这个问题，引入了导出范畴 $D(\mathcal{A})$ 作为替代框架。</p>
+
+<p><strong>限制二：左正合性假设。</strong> 右导出函子 $R^iF$ 的定义要求 $F$ 是左正合的（即保持 $0 \to A \to B$ 的正合性）。如果 $F$ 既不正合也不左正合，则需要同时定义左导出函子 $L_iF$ 和右导出函子 $R^iF$，这通常出现在张量积的导出中（即 Tor 函子）。</p>
+
+<p><strong>限制三：阿贝尔范畴假设。</strong> 导出函子的经典理论假设目标范畴 $\mathcal{B}$ 是阿贝尔的。但在现代几何中，我们经常处理非阿贝尔的情形——例如，导出概形理论中，结构层的"函数层"实际上生活在 $\infty$-范畴中。Lurie（2009）的《Higher Algebra》和《Higher Topos Theory》将导出函子的概念推广到了稳定 $\infty$-范畴之间函子的层面，其中"正合性"的适当推广是保持有限极限。</p>
+
+<p>为了更清晰地展示导出函子机器的内部结构，我们用下表总结其关键组件之间的关系：</p>
+
+<table>
+<thead>
+<tr><th>概念</th><th>定义</th><th>存在条件</th><th>典型失效情形</th></tr>
+</thead>
+<tbody>
+<tr><td>内射消解 $I^\bullet$</td><td>$0 \to A \to I^0 \to I^1 \to \cdots$，每个 $I^i$ 内射</td><td>$\mathcal{A}$ 有足够多内射对象</td><td>凝聚层范畴（一般情形）</td></tr>
+<tr><td>右导出函子 $R^iF$</td><td>$H^i(F(I^\bullet))$</td><td>$F$ 左正合，消解存在</td><td>$F$ 非加法或非线性</td></tr>
+<tr><td>长正合列</td><td>$\cdots \to R^iF(A) \to R^iF(B) \to R^iF(C) \to R^{i+1}F(A) \to \cdots$</td><td>短正合列 $0 \to A \to B \to C \to 0$</td><td>非短正合列（需谱序列）</td></tr>
+<tr><td>连接同态 $\delta$</td><td>$R^nF(C) \to R^{n+1}F(A)$</td><td>由消解的链映射构造</td><td>无典范选择（依赖消解）</td></tr>
+<tr><td>卫星函子 $S^nF$</td><td>通过正合函子的"修正"定义</td><td>$F$ 加法，$\mathcal{A}$ 有足够多投射/内射</td><td>非加法函子</td></tr>
+</tbody>
+</table>
+
+<p>关于卫星函子与导出函子的关系，有一个值得注意的历史细节。Tukey 在 1942–1943 年的论文中引入了卫星函子的概念，作为导出函子的等价定义。对于右正合函子 $F$，其第 $n$ 个左卫星 $S_nF$ 定义为：对每个对象 $A$，取一个短正合列 $0 \to K \to P \to A \to 0$（其中 $P$ 是投射对象），然后令 $S_nF(A) = S_{n-1}F(K)$（递归定义，$S_0F = 0$）。Cartan 和 Eilenberg（1956）证明了：在有足够多投射对象的范畴中，卫星函子与导出函子自然同构，即 $S_nF \cong L_nF$。这个结果将两种独立的构造统一起来，也为后来的导出范畴理论埋下了伏笔。</p>
+
+<p>现在让我们讨论一个更深层的结构性问题：为什么右导出函子恰好是"度量拼合失败"的正确工具？直觉上的解释如下。全局截面函子 $\Gamma$ 的正合性失败可以分解为两个独立的障碍：</p>
+
+<p>（1）第一个障碍来自 $\Gamma$ 的左正合性。如果 $0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$ 短正合，那么 $\Gamma$ 自动给出 $0 \to \Gamma(\mathcal{F}') \to \Gamma(\mathcal{F}) \to \Gamma(\mathcal{F}'')$ 的正合序列（左正合性）。这意味着：如果 $\mathcal{F}'$ 的所有截面都映到零，那么这些截面本身就来自零。换句话说，$\Gamma$ 不会"丢失"信息——它只是不能"创造"信息（即不能保证满射）。</p>
+
+<p>（2）第二个障碍来自 $\Gamma$ 的右正合性失败。具体地，$\Gamma(\mathcal{F}'') \to \Gamma(\mathcal{F})$ 的余核度量了 $\mathcal{F}''$ 的截面中有多少不能提升到 $\mathcal{F}$。更高阶的导出函子 $R^i\Gamma(\mathcal{F}'')$ 则度量了更高阶的提升障碍。这种分层结构正是长正合列所编码的信息。</p>
+
+<p>从这个角度看，$H^1(X, \mathcal{F}')$ 有一个特别优美的解释：它的元素与 $\mathcal{F}'$-主齐性空间（torsor）分类一一对应。具体地，$H^1(X, \mathcal{F}')$ 的参数化集合是：所有以 $\mathcal{F}'$ 为结构群的层 $\mathcal{F}$-齐性空间，在同构意义下的等价类。一个齐性空间是"平凡的"（即有截面）当且仅当它对应的上同调类为零。因此，$H^1$ 精确地度量了"有局部截面但无整体截面"的障碍。</p>
+
+<p>这个解释可以追溯到 Weil 在 1938 年的工作，他在椭圆曲线理论中发现了类似的现象：阿贝尔簇上的主齐性空间（torsor）不一定有有理点，其 obstruction 由 Galois 上同调群 $H^1(\mathrm{Gal}, A)$ 分类。Serre 在 1964 年的《Local Algebra》和 1994 年的《Galois Cohomology》中将这一思想系统化为 Galois 上同调理论，而 Grothendieck 则将其推广为层上同调的特例。</p>
+
+<p>在技术层面，导出函子与导出范畴（derived category）之间的关系值得特别说明。导出范畴 $D^+(\mathcal{A})$ 是复形范畴 $K^+(\mathcal{A})$ 对拟同构（quasi-isomorphism）的局部化。在这个框架中，导出函子 $RF: D^+(\mathcal{A}) \to D^+(\mathcal{B})$ 是 $F$ 的"自然提升"，它作用于整个复形范畴而非仅仅是单个对象。右导出函子 $R^iF(A)$ 恰好是 $RF(A)$ 的第 $i$ 次上同调：</p>
+
+$$R^iF(A) = H^i(RF(A)) = H^i(F(I^\bullet)),$$
+
+<p>其中 $I^\bullet$ 是 $A$ 的 K-injective 消解。这个视角的优势在于：导出范畴允许我们处理那些没有经典内射消解的范畴（如凝聚层范畴），并且自然地容纳了谱序列等高级计算工具。Verdier（1967）和 Deligne（1977，在 SGA 4 的半纯层理论中）充分利用了这一框架。</p>
+
+<p>一个常被忽视但极其重要的技术细节是：导出函子的长正合列并非自动给出的——它需要一个"锥对象"（cone）的构造。具体来说，给定短正合列 $0 \to A \to B \to C \to 0$ 在 $\mathcal{A}$ 中，取内射消解后得到复形的短正合列 $0 \to I^\bullet \to J^\bullet \to K^\bullet \to 0$。这个短正合列诱导了一个三角（triangle）</p>
+
+$$I^\bullet \to J^\bullet \to K^\bullet \xrightarrow{[1]} I^\bullet[1],$$
+
+<p>在导出范畴 $D^+(\mathcal{A})$ 中。应用 $F$ 后，三角变为</p>
+
+$$FI^\bullet \to FJ^\bullet \to FK^\bullet \xrightarrow{[1]} FI^\bullet[1],$$
+
+<p>但后者在 $D^+(\mathcal{B})$ 中不一定是三角（因为 $F$ 不一定保持三角结构）。然而，长正合列恰好是这个"缺陷三角"的长正合列的表现。这个观察引导了 triangulated category（三角范畴）的公理化——由 Verdier（1967）在 Thesis 中系统提出，而 Bondal 和 Kapranov（1990）证明了：在适当条件下，三角范畴的结构可以从稳定的无穷范畴中典范地导出。</p>
+
+<p>最后，让我们指出导出函子机器中一个长期存在的争议。Grothendieck 的框架依赖于"足够多内射对象"的假设，这在层论中通常成立，但在某些几何情形下会导致计算上的困难。例如，对于一般概形 $X$，内射 $\mathcal{O}_X$-模的行为非常复杂，直接计算内射消解几乎不可能。Hartshorne（1966）在《Residues and Duality》中提出了替代方案：使用适当消解（adequate resolutions）或 Godement 消解（canonical flasque resolution），后者通过 Godement（1957）构造的典范闪变消解来避免内射性的要求。闪变层（flasque sheaf）的类比内射层更"大"（更容易构造），但代价是长正合列的证明需要额外的正合性论证。</p>
+
+<p>这个技术选择——内射消解 vs. 闪变消解 vs. K-injective 消解——反映了同调代数中一个永恒的主题：抽象存在性定理与具体可计算性之间的张力。导出函子的理论保证了结果的唯一性和不变性，但将抽象保证转化为具体数字，仍然需要巧妙的构造和深入的几何直觉。在下一段中，我们将看到这些抽象机制如何在具体的层上同调计算中发挥作用——从仿射概形的上同调消失定理（Serre, 1955/1957）到 de Rham 比较定理（Grothendieck, 1966），导出函子的机器将展示其作为"计算引擎"的全部威力。</p>

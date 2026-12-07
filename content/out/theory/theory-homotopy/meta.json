@@ -1,0 +1,48 @@
+{
+ "id": "theory-homotopy",
+ "title": "同伦群与稳定同伦",
+ "direction": "top",
+ "prereq": [],
+ "plain": "同伦群是代数拓扑中最基本的不变量之一，它通过球面到拓扑空间的连续映射来度量空间中各维「洞」的结构。具体而言，第 $n$ 个同伦群 $\\pi_n(X)$ 由所有从 $n$ 维球面 $S^n$ 到空间 $X$ 的连续映射在同伦等价意义下的集合构成。当 $n \\geq 1$ 时，该集合上可以定义自然的群结构，使其成为群。当维度 $n$ 趋于无穷时，通过悬垂操作可以将不同维度的同伦群「稳定化」，得到一个与具体维度无关的稳定同伦群序列，这一过程揭示了球面映射的深层周期性质，即 Bott 周期性。",
+ "definition": "设 $(X, x_0)$ 是一个带基点的拓扑空间，$S^n$ 是 $n$ 维球面并取北极为基点。第 $n$ 个同伦群 $\\pi_n(X, x_0)$ 定义为所有从 $(S^n, *)$ 到 $(X, x_0)$ 的连续映射在同伦关系下的等价类的集合，其中两个映射 $f$ 和 $g$ 同伦当且仅当存在连续映射 $H: S^n \\times [0,1] \\to X$ 使得 $H(\\cdot, 0) = f$，$H(\\cdot, 1) = g$，且对一切 $t \\in [0,1]$ 有 $H(*, t) = x_0$。群运算由球面的「针接」操作诱导：将两个映射分别在球面的上下半球面定义后拼接。当 $n = 1$ 时该群未必交换；当 $n \\geq 2$ 时由 Eckmann-Hilton 论证可知群一定是交换群。等价地，$\\pi_n(X) = [S^n, X]$，即球面到 $X$ 的同伦类集合。",
+ "formula": "$$\\pi_n(X) = [S^n, X]$$",
+ "variables": [
+  {
+   "sym": "\\pi_n(X)",
+   "meaning": "拓扑空间 $X$ 的第 $n$ 个同伦群，由球面 $S^n$ 到 $X$ 的基于同伦等价类的映射集合构成"
+  },
+  {
+   "sym": "S^n",
+   "meaning": "$n$ 维球面，即 $\\mathbb{R}^{n+1}$ 中范数为 1 的点的集合，作为定义域球面"
+  },
+  {
+   "sym": "[S^n, X]",
+   "meaning": "从 $S^n$ 到 $X$ 的同伦类集合，在 $n \\geq 1$ 时具有自然的群结构"
+  },
+  {
+   "sym": "n",
+   "meaning": "同伦群的维度指标，取非负整数值"
+  },
+  {
+   "sym": "\\Sigma",
+   "meaning": "悬垂算子，将空间 $X$ 映射为 $\\Sigma X$，用于稳定化过程"
+  },
+  {
+   "sym": "\\pi_n^s",
+   "meaning": "第 $n$ 个稳定同伦群，定义为 colim $\\pi_{n+k}(S^k)$ 当 $k \\to \\infty$"
+  }
+ ],
+ "derivation": "同伦群的定义建立在球面与任意拓扑空间之间的映射关系之上。给定基点空间 $(X, x_0)$，考虑所有保基点的连续映射 $f: (S^n, *) \\to (X, x_0)$。两个这样的映射若可以通过一个保基点的同伦连续变形彼此过渡，则视为等价。所有等价类构成的集合记为 $[S^n, X]$。对于 $n \\geq 1$，利用球面 $S^n$ 可以分解为上下两个半球面的几何事实，定义群乘法：将映射 $f$ 限制在上半球面，映射 $g$ 限制在下半球面，通过压缩形变将它们拼接为一个从 $S^n$ 到 $X$ 的新映射。这个运算在等价类上有定义且满足群的公理。当 $n \\geq 2$ 时，由于两个方向的「针接」可以交换，群运算是交换的。稳定化过程则通过反复施加悬垂算子 $\\Sigma$，利用伴随关系 $[\\Sigma^{k} S^n, X] \\cong [S^n, \\Omega^k X]$，取极限 $k \\to \\infty$ 得到稳定同伦群 $\\pi_n^s$，这是一个与维度 $n$ 无关的不变量序列，由 Freudenthal 定理保证了悬垂映射在适当条件下为同构。",
+ "example": "最经典的例子是球面自身的同伦群。$\\pi_n(S^n) = \\mathbb{Z}$，生成元为恒等映射，这反映了 $n$ 维球面有一个「$n$ 维的洞」。更具体地，$\\pi_1(S^1) = \\mathbb{Z}$，因为绕圆一周的映射由缠绕数完全分类；$\\pi_2(S^2) = \\mathbb{Z}$，由映射的度数分类。然而高维球面的同伦群并非总是平凡的：$\\pi_3(S^2) = \\mathbb{Z}$，由 Hopf 纤维化 $S^1 \\to S^3 \\to S^2$ 给出，生成元对应 Hopf 映射，其缠绕数为 1。对于稳定同伦群，Bott 周期性表明 $\\pi_n^s(S^0)$ 是 2-周期的：$\\pi_0^s = \\mathbb{Z}/2$，$\\pi_1^s = \\mathbb{Z}/2$，$\\pi_2^s = 0$，$\\pi_3^s = 0$，$\\pi_4^s = 0$，$\\pi_5^s = 0$，$\\pi_6^s = \\mathbb{Z}/24$，$\\pi_7^s = 0$。这些数值来自 Adams 谱和 Adams-$e$ 不变量的计算。",
+ "pseudocode": "def homotopy_group_class(sphere_map, target_space):\n    # 输入：球面映射 f: S^n -> X 的采样表示\n    # 输出：同伦类的代表元信息\n    n = sphere_map.domain_dimension\n    if n == 0:\n        return target_space.path_components\n    degree = compute_degree(sphere_map)\n    if n == 1:\n        return winding_number(sphere_map)\n    return HomotopyClass(degree, n)\n\ndef stabilize(homotopy_groups, max_iter=100):\n    # 对同伦群序列施加悬垂并取极限\n    stable = []\n    for k in range(max_iter):\n        shifted = suspend(homotopy_groups, k)\n        stable.append(shifted)\n    return colimit(stable)",
+ "limits": [
+  "同伦群的显式计算极为困难：对于 $n \\geq 3$ 的球面同伦群 $\\pi_n(S^2)$，目前仅有有限多个已知值，不存在通用的有限步算法来计算任意 $\\pi_n(X)$。",
+  "基本群 $\\pi_1(X)$ 是非交换的，这使其与高阶同伦群有本质区别；$\\pi_1$ 的计算虽然对某些空间可行（如覆叠空间理论），但对一般的空间（如二维复形的基本群）可以是任意的有限生成群。",
+  "稳定同伦群虽然具有周期性等良好性质，但其完整计算仍依赖于 Adams 谱序列等高度技术性的工具，且稳定同伦群到不稳定同伦群的「不稳定问题」至今没有完整的解决方案。",
+  "同伦群函子不是正合的：短正合序列不诱导同伦群的短正合序列，必须借助长正合序列（由纤维化诱导）来建立联系，这比同调群的正合性弱得多。"
+ ],
+ "system_note": "同伦群是代数拓扑的核心概念，稳定同伦理论连接了拓扑、代数几何与数论（如 Adams 猜想的证明）。",
+ "papers": [
+  "paper-telescope-2023"
+ ]
+}

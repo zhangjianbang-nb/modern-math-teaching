@@ -1,0 +1,160 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>本节的核心任务是将 Calabi 猜想从几何语言翻译为偏微分方程语言，建立贯穿全文的主公式，并逐一解释其中每个符号的几何与分析含义。推导链条如下：首先从 Ricci 曲率形式的局部势表达出发，将几何条件转化为复 Monge–Ampère 型方程；然后引入连续性方法的参数族，将非线性方程嵌入一族从线性到完全非线性的形变中；最后明确先验估计的目标——在参数 $t \in [0,1]$ 上对解 $\varphi$ 建立与 $t$ 无关的一致界。</p>
+
+<h4>1. 从 Ricci 曲率到复 Monge–Ampère 方程</h4>
+
+<p>设 $(M, \omega)$ 为 $n$ 维紧 Kähler 流形，$\omega = \sqrt{-1}\,g_{i\bar{j}}\,dz^i \wedge d\bar{z}^j$ 为背景 Kähler 形式。在局部全纯坐标下，Kähler 形式由 Hermitian 正定矩阵 $(g_{i\bar{j}})$ 决定。Ricci 曲率形式定义为</p>
+
+<p>$$\mathrm{Ric}(\omega) = -\sqrt{-1}\,\partial\bar{\partial}\,\log\det(g_{i\bar{j}})$$</p>
+
+<p>这是一个闭实 $(1,1)$-形式，其 de Rham 上同调类等于第一 Chern 类 $c_1(M)$ 的 representatives。现在，设 $\omega_\varphi = \omega + \sqrt{-1}\,\partial\bar{\partial}\varphi$ 为同一 Kähler 类中的另一个度量（$\varphi$ 为实值光滑函数），则</p>
+
+<p>$$\mathrm{Ric}(\omega_\varphi) = -\sqrt{-1}\,\partial\bar{\partial}\,\log\det(g_{i\bar{j}} + \varphi_{i\bar{j}})$$</p>
+
+<p>其中 $\varphi_{i\bar{j}} = \frac{\partial^2 \varphi}{\partial z^i \partial z^{\bar{j}}}$。Calabi 猜想要求 $\mathrm{Ric}(\omega_\varphi) = \lambda\,\omega - \rho$，其中 $\lambda$ 为常数，$\rho$ 为给定的闭实 $(1,1)$-形式。将两侧取差：</p>
+
+<p>$$-\sqrt{-1}\,\partial\bar{\partial}\,\log\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) = \lambda\,\omega - \rho$$</p>
+
+<p>移项得</p>
+
+<p>$$\sqrt{-1}\,\partial\bar{\partial}\left[\log\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) - \log\det(g_{i\bar{j}}) + \lambda\,\varphi\right] = \sqrt{-1}\,\partial\bar{\partial}\log\det(g_{i\bar{j}}) - \rho$$</p>
+
+<p>右端是一个给定的闭 $(1,1)$-形式。由于 $M$ 紧且 $H^{1,1}(M, \mathbb{R})$ 有限维，上式两边取 $\partial\bar{\partial}$-引理，可积出等式</p>
+
+<p>$$\log\frac{\det(g_{i\bar{j}} + \varphi_{i\bar{j}})}{\det(g_{i\bar{j}})} + \lambda\,\varphi = F + \text{const}$$</p>
+
+<p>其中 $F$ 为满足 $\sqrt{-1}\,\partial\bar{\partial}F = \sqrt{-1}\,\partial\bar{\partial}\log\det(g_{i\bar{j}}) - \rho$ 的给定光滑函数（在适当规范下唯一确定）。取指数即得主公式的核心：</p>
+
+<p>$$\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) = \det(g_{i\bar{j}})\,e^{F - \lambda\,\varphi}$$</p>
+
+<p>这就是一个完全非线性椭圆型复 Monge–Ampère 方程。注意：当 $\lambda > 0$ 时，右端含 $e^{-\lambda\varphi}$，方程关于 $\varphi$ 是凹的；当 $\lambda = 0$ 时退化为半线性方程；当 $\lambda < 0$ 时为凸的。这三种情形的分析技术有本质差异。</p>
+
+<h4>2. 连续性方法的参数族</h4>
+
+<p>Yau 的连续性方法引入参数 $t \in [0,1]$，将方程形变为</p>
+
+<p>$$\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) = \det(g_{i\bar{j}})\,e^{F + t(\varphi - \varphi_0)}$$</p>
+
+<p>其中 $\varphi_0$ 为 $t=1$ 时目标方程的解的参考势。更精确地，Yau 采用的参数族为</p>
+
+<p>$$\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) = \det(g_{i\bar{j}})\,e^{F + t\,\varphi}$$</p>
+
+<p>当 $t = 0$ 时，方程变为 $\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) = \det(g_{i\bar{j}})\,e^F$，这是一个已知的右端给定、关于 $\varphi$ 完全非线性但不含 $\varphi$ 自身的方程。实际上，Yau 在论文中采用的策略略有不同：他令 $t=0$ 对应线性化方程（即 $\Delta\varphi = f$ 型），通过线性理论保证可解性；然后沿 $t$ 增大逐步引入非线性项。关键定义集合</p>
+
+<p>$$S = \{t \in [0,1] : \text{方程对参数 } t \text{ 可解}\}$$</p>
+
+<p>需要证明 $S$ 既开又闭，从而 $S = [0,1]$。开性由隐函数定理（线性化算子的可逆性）保证；闭性则由先验估计保证。</p>
+
+<h4>3. 变量表</h4>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值范围/约束</th>
+<th>几何或分析角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$M$</td>
+<td>紧 Kähler 流形</td>
+<td>复维数 $n \geq 1$，无边缘</td>
+<td>底空间，提供整体拓扑约束</td>
+</tr>
+<tr>
+<td>$g_{i\bar{j}}$</td>
+<td>背景 Kähler 度量的分量</td>
+<td>Hermitian 正定矩阵</td>
+<td>参考度量，固定不变</td>
+</tr>
+<tr>
+<td>$\varphi$</td>
+<td>Kähler 势函数</td>
+<td>$\varphi \in C^\infty(M, \mathbb{R})$，满足 $\omega + \sqrt{-1}\,\partial\bar{\partial}\varphi > 0$</td>
+<td>未知函数，方程的解</td>
+</tr>
+<tr>
+<td>$\varphi_{i\bar{j}}$</td>
+<td>$\varphi$ 的复 Hessian</td>
+<td>$\frac{\partial^2\varphi}{\partial z^i\partial\bar{z}^j}$</td>
+<td>度量扰动：$g_{i\bar{j}} + \varphi_{i\bar{j}}$ 为新度量分量</td>
+</tr>
+<tr>
+<td>$F$</td>
+<td>由 Ricci 数据决定的已知函数</td>
+<td>$F \in C^\infty(M)$，由 $\rho$ 和背景度量确定</td>
+<td>方程右端的"驱动力"</td>
+</tr>
+<tr>
+<td>$\rho$</td>
+<td>给定的闭实 $(1,1)$-形式</td>
+<td>$d\rho = 0$，$[\rho] \in H^{1,1}(M,\mathbb{R})$</td>
+<td>目标 Ricci 曲率的指定部分</td>
+</tr>
+<tr>
+<td>$\lambda$</td>
+<td>Einstein 常数</td>
+<td>$\lambda = \frac{2\pi\,c_1(M) \cdot [\omega]}{\mathrm{Vol}(M,\omega)}$（归一化后）</td>
+<td>符号由 $c_1(M)$ 的正定性决定</td>
+</tr>
+<tr>
+<td>$t$</td>
+<td>连续性方法参数</td>
+<td>$t \in [0,1]$</td>
+<td>连接线性方程与目标方程的形变参数</td>
+</tr>
+<tr>
+<td>$\omega$</td>
+<td>背景 Kähler 形式</td>
+<td>$d\omega = 0$，$\omega > 0$</td>
+<td>固定的参考 Kähler 类</td>
+</tr>
+<tr>
+<td>$\omega_\varphi$</td>
+<td>新 Kähler 形式</td>
+<td>$\omega_\varphi = \omega + \sqrt{-1}\,\partial\bar{\partial}\varphi > 0$</td>
+<td>待求的度量，与 $\omega$ 同调类</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>4. 推导中的关键约束与规范固定</h4>
+
+<p>从上述推导到主公式的建立，有两个关键的技术约束必须明确。</p>
+
+<p><strong>第一，上同调约束。</strong>方程 $\mathrm{Ric}(\omega_\varphi) = \lambda\omega - \rho$ 要求两侧的上同调类相等。左端 $\mathrm{Ric}(\omega_\varphi)$ 代表 $2\pi c_1(M)$，右端代表 $\lambda[\omega] - [\rho]$。因此必须有</p>
+
+<p>$$2\pi\,c_1(M) = \lambda[\omega] - [\rho]$$</p>
+
+<p>这决定了 $\lambda$ 不能自由选取，而是由拓扑数据锁定。具体地，将等式两侧与 $\omega^{n-1}$ 配对并积分：</p>
+
+<p>$$\lambda = \frac{2\pi\int_M c_1(M) \wedge \omega^{n-1} + \int_M \rho \wedge \omega^{n-1}}{\int_M \omega^n}$$</p>
+
+<p><strong>第二，势函数的归一化。</strong>由于 $\varphi$ 加上任意常数不改变 $\partial\bar{\partial}\varphi$，解在相差常数的意义下唯一。Yau 通过施加规范条件 $\int_M \varphi\,\omega^n = 0$ 来消除这一自由度。这一规范选择对 $C^0$ 估计的表述至关重要：没有它，$\|\varphi\|_{C^0}$ 无法获得有限界。</p>
+
+<h4>5. 主公式的推导脉络总结</h4>
+
+<p>整个推导可概括为三步：(i) 利用 Ricci 曲率的局部势公式，将几何方程 $\mathrm{Ric}(\omega_\varphi) = \lambda\omega - \rho$ 改写为关于 $\log\det(g_{i\bar{j}} + \varphi_{i\bar{j}})$ 的等式；(ii) 利用 $\partial\bar{\partial}$-引理（紧 Kähler 流形上的 Hodge 理论保证），从微分形式等式积出函数等式；(iii) 取指数得到行列式方程。每一步都是等价变换，不存在信息损失。最终的复 Monge–Ampère 方程</p>
+
+<p>$$\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) = \det(g_{i\bar{j}})\,e^{F - \lambda\varphi}$$</p>
+
+<p>是一个完全非线性二阶椭圆偏微分方程，其椭圆性由正定条件 $\omega_\varphi > 0$ 保证，即要求矩阵 $(g_{i\bar{j}} + \varphi_{i\bar{j}})$ 在每一点都正定。这一正定条件是对解的内在约束，也是先验估计中 $C^2$ 界需要保证的核心性质。</p>
+
+<h4>6. 公式的失效条件</h4>
+
+<p>主公式在以下条件下失效或需要修正：</p>
+
+<p><strong>(a) 非紧流形。</strong>当 $M$ 非紧时，$\partial\bar{\partial}$-引理不再普遍成立，从形式等式到函数等式的"积出"步骤可能失败。此外，体积积分 $\int_M \omega^n$ 可能发散，$\lambda$ 的定义失去意义。</p>
+
+<p><strong>(b) 正定条件破裂。</strong>若无法保证 $\omega_\varphi > 0$（即 $(g_{i\bar{j}} + \varphi_{i\bar{j}})$ 不正定），则 $\log\det(g_{i\bar{j}} + \varphi_{i\bar{j}})$ 无定义，方程本身失去意义。这正是先验估计中需要证明 $\varphi$ 的 Hessian 有下界的原因。</p>
+
+<p><strong>(c) 数据非光滑。</strong>若 $\rho$ 仅为 $L^p$ 类或 Hölder 类而非光滑，则 $F$ 的正则性降低，经典 Schauder 理论不再直接适用，需要改用黏性解或弱解理论。</p>
+
+<p><strong>(d) Lichnerowicz 障碍。</strong>当 $\lambda > 0$ 且 $\rho = 0$（Einstein–Kähler 情形）时，Lichnerowicz (1957) 证明了一个必要条件：第一特征值 $\lambda_1(\Delta) \geq \frac{n+1}{n}\lambda$ 必须成立。若此条件不满足，则 Einstein 度量不存在，Calabi 猜想的 Einstein 特例失效。Yau 的定理通过引入非零 $\rho$ 绕过了这一障碍，但当 $\rho = 0$ 时，Lichnerowicz 条件仍是解存在的必要前提。</p>
+
+<p>综上，Yau 论文的主公式将 Calabi 猜想精确地转化为一个具有明确结构的完全非线性椭圆方程。从几何设定到分析方程的推导过程是严格的等价变换，每一步均有清晰的几何动机和分析保障。变量表中每个量都有明确的几何角色和取值约束，连续性方法参数 $t$ 的引入为后续先验估计的统一性提供了框架。理解这一推导链条及其失效边界，是把握 Yau 证明整体逻辑的前提。整个推导的精妙之处在于：它把一个关于曲率的全局几何问题，完全忠实地翻译为一个可以运用最大值原理和椭圆正则性理论的局部偏微分方程问题，从而使得分析工具得以系统性地介入几何研究。</p>

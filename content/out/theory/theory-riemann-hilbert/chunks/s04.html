@@ -1,0 +1,177 @@
+<h3>失效条件与常见误用</h3>
+
+<p>在上一节中，我们建立了平坦联络的局部系统与 $\mathcal{D}_X$-模之间的等价关系。这一对应是代数几何与微分几何交汇的核心桥梁，但它的成立需要一系列严格的假设条件。本节将系统地梳理这些条件在何时失效，列举常见的误用情形，并通过具体反例说明在什么空间、范畴或假设下等价关系会崩溃。理解这些边界条件，对于正确应用黎曼-希尔伯特对应至关重要。</p>
+
+<p>首先回顾主公式。设 $X$ 是复流形（或概形），$\mathcal{D}_X$ 为其上的微分算子层，则存在范畴等价：</p>
+
+<p>$$\operatorname{Loc}_X^{\nabla} \simeq \operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{coh}}$$</p>
+
+<p>其中左边是 $(X, \nabla)$ 类型的局部系统范畴（即具有平坦联络的向量丛的范畴），右边是 $\mathcal{D}_X$-模的凝聚范畴。这个等价关系并非无条件成立，以下逐一讨论其失效情形。</p>
+
+<h4>一、奇异性导致的失效</h4>
+
+<p>最典型的失效发生在簇 $X$ 具有奇点时。标准的 $\mathcal{D}_X$-模理论要求 $\mathcal{D}_X$ 是局部自由的凝聚层环，这在没有奇点的流形上自动满足。但当 $X$ 出现奇异点时，$\mathcal{D}_X$ 不再是平坦的 $\mathcal{O}_X$-模，局部系统范畴与 $\mathcal{D}$-模范畴之间的对应关系将发生本质性的扭曲。</p>
+
+<p><strong>定义（奇异情形下的 $\mathcal{D}$-模退化）：</strong> 设 $X$ 是仿射簇，其奇点集为 $X_{\mathrm{sing}}$。在 $X \setminus X_{\mathrm{sing}}$ 上，$\mathcal{D}_X$ 仍然是通常的微分算子层，等价关系成立。但在 $X_{\mathrm{sing}}$ 处，$\mathcal{D}_X$ 的纤维不再是有限秩自由模，此时需要引入 $\mathcal{O}_X$-凝聚 $\mathcal{D}_X$-模的修正理论（如 Kashiwara 的 Sato 理论或 Oberst 的同调方法），标准等价不再直接适用。</p>
+
+<p><strong>具体反例：</strong> 考虑节点曲线 $X = \operatorname{Spec} k[x,y]/(xy)$，原点 $0$ 是其唯一奇点。在 $X \setminus \{0\}$ 上，$X$ 局部同构于两个不交分支的并，局部系统分解为两支各自的局部系统。但在原点处，$\mathcal{D}_X$ 不再是光滑流形上的微分算子层。具体而言，$\mathcal{D}_X$ 在原点处的茎不再是 $\mathcal{O}_{X,0}$ 的自由模，因此从局部系统到 $\mathcal{D}$-模的 functor 不再是范畴等价——它既不满也不完全忠实。</p>
+
+<p>更细致地，设 $\mathcal{M}$ 是 $X$ 上的一个 $\mathcal{D}_X$-模，试图将其限制到光滑部分再取"极限"来构造局部系统。这个极限过程可能不收敛：在节点处，来自两个分支的平坦截面在原点处的粘合条件可能不相容，导致局部系统无法延拓过奇点。这意味着等价关系在包含奇点的空间上整体失效。</p>
+
+<h4>二、非代数（超越）情形与形式局部系统</h4>
+
+<p>第二个重要的失效条件是底空间的拓扑类型。标准的代数 $\mathcal{D}$-模理论作用于复代数簇或概形，此时局部系统对应的是正则（代数）平坦联络。但如果我们考虑的是紧复流形上的拓扑局部系统（即局部常值层），则对应的 $\mathcal{D}$-模不再是凝聚的，而是需要取 de Rham 上同调的某种"形式化"版本。</p>
+
+<p><strong>定义（正则性与形式性）：</strong> 设 $(E, \nabla)$ 是复流形 $X$ 上的平坦向量丛。若 $E$ 是代数向量丛且 $\nabla$ 是正则联络（即沿超平面截面的极点沿法向方向至多为一阶极点），则 $(E, \nabla)$ 属于正则平坦联络范畴 $\operatorname{Loc}_X^{\mathrm{reg}}$，此时对应的 $\mathcal{D}_X$-模是正则的（正则 $\mathcal{D}$-模）。若 $E$ 仅是拓扑局部常值层（如 $X$ 是紧黎曼曲面时 $\pi_1(X)$ 的有限维表示），则对应的 $\mathcal{D}$-模需要通过 de Rham 复合 functor 来构造，它不再是凝聚代数 $\mathcal{D}$-模，而是某种"分析"对象。</p>
+
+<p><strong>数值例子：</strong> 设 $X = \mathbb{P}^1 \setminus \{0, 1, \infty\}$，基本群 $\pi_1(X) \cong \hat{F}_2$（两个生成元的自由 profinite 群）。取一个二维复表示 $\rho: \pi_1(X) \to \operatorname{GL}_2(\mathbb{C})$，其中 $\rho(\gamma_1)$ 的特征值为 $e^{2\pi i \alpha}$，$\rho(\gamma_2)$ 的特征值为 $e^{2\pi i \beta}$，这里 $\alpha, \beta \in \mathbb{C} \setminus \mathbb{Q}$（无理数）。这个表示对应的平坦联络在 $0$ 和 $1$ 处具有正则奇点（Fuchs 型），因此对应一个正则 $\mathcal{D}$-模。但如果我们取 $\alpha$ 使得单值矩阵不可对角化（Jordan 块），则联络在奇点处具有不规则奇点，对应的 $\mathcal{D}$-模不再是正则的。</p>
+
+<p>失效的关键在于：当我们将拓扑局部系统（而非正则平坦联络）与 $\mathcal{D}$-模对应时，必须区分"拓扑"与"代数正则"两种范畴。紧黎曼曲面上的拓扑局部系统对应的是 $\mathcal{D}$-模的 de Rham 上同调，而非 $\mathcal{D}$-模本身。混淆这两个层次是常见的误用。</p>
+
+<h4>三、正特征情形的彻底崩溃</h4>
+
+<p>第三个根本性失效条件涉及特征域。标准的黎曼-希尔伯特对应建立在特征零域（如 $\mathbb{C}$）上，其核心依赖于指数映射和形式对数的收敛性。在正特征 $p > 0$ 的情况下，这一对应关系彻底崩溃。</p>
+
+<p><strong>定义（正特征中的 $\mathcal{D}$-模病理）：</strong> 设 $k$ 是特征为 $p > 0$ 的代数闭域，$X$ 是 $k$ 上的光滑仿射概形。此时 $\mathcal{D}_X$ 不再是简单的微分算子层：向量场 $\partial/\partial x_i$ 满足 $(\partial/\partial x_i)^p = 0$（因为 $p$ 次幂在特征 $p$ 下消失）。这意味着 $\mathcal{D}_X$ 作为 $\mathcal{O}_X$-模不再是平坦的，其整体结构远比特征零情形复杂。</p>
+
+<p>具体地，在特征零情形下，$\mathcal{D}_{\mathbb{A}^n}$ 的元素可以写成 $\sum_{\alpha} f_\alpha(x) \partial^\alpha$，其中 $\alpha$ 取遍所有多重指标。但在特征 $p$ 下，$\partial_i^p = 0$，因此 $\mathcal{D}_{\mathbb{A}^n}$ 的元素实际上只涉及次数小于 $p$ 的偏导数。更准确地说，$\mathcal{D}_X$ 在特征 $p$ 下与 Witt 向量或 Frobenius 扭曲有深刻联系，标准的局部系统等价完全失效。</p>
+
+<p><strong>反例：</strong> 设 $k = \mathbb{F}_p$，$X = \mathbb{A}^1_k = \operatorname{Spec} k[x]$。在特征零下，$\mathcal{D}_X = k[x]\langle \partial_x \rangle$，局部系统对应于 $k[x]\langle \partial_x \rangle$-模，即具有平坦联络的向量丛。但在特征 $p$ 下，$\partial_x^p = 0$，因此 $\mathcal{D}_X$ 是 $k[x][\partial_x]/(\partial_x^p)$，这是一个有限 $\mathcal{O}_X$-模（秩为 $p$）。此时 $\mathcal{D}_X$-模的范畴与平坦向量丛范畴完全不同：前者是有限表示理论，后者涉及无限维代数。特别地，所有 $\mathcal{D}_X$-模在特征 $p$ 下都是有限秩的 $\mathcal{O}_X$-模，而平坦联络的表示可以是任意维数的。</p>
+
+<h4>四、非 Quelles 条件与上同调障碍</h4>
+
+<p>第四个失效条件涉及 $\mathcal{D}_X$-模的整体上同调性质。即使 $X$ 是光滑的，如果 $\mathcal{D}_X$ 的上同调维度大于零，则从导出范畴层面的等价可能退化为仅在最顶层成立。</p>
+
+<p><strong>定理（Beilinson-Bernstein 局部化条件）：</strong> 设 $X = G/B$ 是旗簇（$G$ 为半单代数群，$B$ 为 Borel 子群），$\lambda$ 是 $\mathfrak{g} = \operatorname{Lie}(G)$ 的一个权。则 $\mathcal{D}_\lambda$-模范畴与 $(\mathfrak{g}, G)$-模范畴之间的等价成立，但当 $\lambda$ 是临界超平面上的整点时，上同调不再集中，等价关系需要修正为导出等价或引入 Jantzen 过滤。</p>
+
+<p>这意味着在表示论的应用中，黎曼-希尔伯特对应并非对所有参数都给出简单的范畴等价。在 Wallach 点或 Weyl 群作用的特殊轨道上， functor 的核包含非零对象，导致等价退化为仅在某些子范畴上成立。</p>
+
+<h4>五、常见误用汇总表</h4>
+
+<p>下表总结了上述各种失效条件、常见误用及其后果：</p>
+
+<table>
+<thead>
+<tr>
+<th>误用类型</th>
+<th>错误假设</th>
+<th>失效条件</th>
+<th>具体后果</th>
+<th>修正方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在奇异簇上使用标准等价</td>
+<td>$\mathcal{D}_X$ 局部自由</td>
+<td>$X_{\mathrm{sing}} \neq \emptyset$</td>
+<td> functor 不满或不完全忠实</td>
+<td>使用 Sato 意义下的 $\mathcal{B}$-模或混合 Hodge 模</td>
+</tr>
+<tr>
+<td>拓扑局部系统等同于正则平坦联络</td>
+<td>所有局部常值层都代数化</td>
+<td>$X$ 紧且非仿射</td>
+<td>对应对象非凝聚</td>
+<td>区分拓扑局部系统与正则 $\mathcal{D}$-模</td>
+</tr>
+<tr>
+<td>正特征下照搬特征零理论</td>
+<td>$\partial_i^p \neq 0$</td>
+<td>$\operatorname{char}(k) = p > 0$</td>
+<td>$\mathcal{D}_X$ 有限秩，结构完全不同</td>
+<td>使用算术 $\mathcal{D}$-模理论（Berthelot）</td>
+</tr>
+<tr>
+<td>忽略正则性条件</td>
+<td>所有平坦联络都正则</td>
+<td>存在不规则奇点</td>
+<td>Stokes 数据丢失</td>
+<td>引入增强 de Rham 复形或 Stokes 过滤</td>
+</tr>
+<tr>
+<td>在旗簇上忽略临界参数</td>
+<td>对所有 $\lambda$ 等价成立</td>
+<td>$\lambda$ 在 Wallach 超平面上</td>
+<td>上同调不集中</td>
+<td>使用导出范畴层面的等价</td>
+</tr>
+<tr>
+<td>混淆左 $\mathcal{D}$-模与右 $\mathcal{D}$-模</td>
+<td>左右作用相同</td>
+<td>$X$ 非仿射（整体 twist）</td>
+<td>上同调差一个 $\omega_X$ twist</td>
+<td>使用对偶化 functor $\Delta$ 或 $\omega_X$-twist</td>
+</tr>
+</tbody>
+</table>
+
+<h4>六、正则性条件的精确失效分析</h4>
+
+<p>正则性条件是连接平坦联络与正则 $\mathcal{D}$-模的关键桥梁，也是最容易被忽视的假设之一。让我们更精确地分析它何时失效。</p>
+
+<p><strong>定义（正则奇点与不规则奇点）：</strong> 设 $X$ 是复流形，$D \subset X$ 是除子（法子交叉），$U = X \setminus D$。设 $(E, \nabla)$ 是 $U$ 上的平坦向量丛。沿 $D$ 的一个局部坐标 $z$（法向坐标），联络可以写成 $\nabla = d + A(z) dz$，其中 $A(z)$ 是 $\operatorname{End}(E)$ 值的亚纯函数。若 $A(z)$ 在 $z = 0$ 处至多有一阶极点，则称奇点为正则（Fuchs 型）；否则称为不规则奇点。</p>
+
+<p>正则奇点情形下，平坦联络对应正则 $\mathcal{D}$-模，这是标准等价的一部分。但 irregular 奇点情形下，对应的 $\mathcal{D}$-模虽然仍然存在（作为 $\mathcal{O}_X$-凝聚层），但不再是正则的。此时，de Rham 上同调与拓扑上同调之间的关系更加复杂，需要引入 Stokes 数据和增强 de Rham 复形来完整描述。</p>
+
+<p><strong>数值例子（不规则奇点的阶数）：</strong> 设 $U = \mathbb{C}^* = \mathbb{C} \setminus \{0\}$，联络矩阵为 $A(z) = \begin{pmatrix} 0 & 1/z^2 \\ 0 & 0 \end{pmatrix}$。这是一个在 $z = 0$ 处具有二阶极点的不规则奇点。对应的形式解为 $s(z) = \exp(1/z)$ 的某种矩阵形式。这个平坦联络的 $\mathcal{D}$-模对应为 $\mathcal{O}_U \cdot e_1 \oplus \mathcal{O}_U \cdot e_2$，其中 $\partial_z$ 作用由 $A(z)$ 给出。由于奇点不规则，这个 $\mathcal{D}$-模不是正则的：其 $b$-函数在 $z = 0$ 处的根不是整数（或者说其形式分解涉及指数 $\exp(1/z)$ 而非幂函数 $z^\alpha$）。</p>
+
+<p>更具体地，正则 $\mathcal{D}$-模的 Kashiwara-Malgrange 过滤要求 $V$-过滤满足离散性条件，而不规则奇点处的 $V$-过滤具有更细的层次结构（涉及斜率分解）。如果忽视这一点，直接套用正则情形的公式，将导致错误的上同调计算。</p>
+
+<h4>七、整体与局部的混淆</h4>
+
+<p>另一个常见误用是将局部等价关系错误地推广到整体层面。在局部（如仿射开集 $U = \operatorname{Spec} A$ 上），$\mathcal{D}_U$-模与平坦联络的对应是直接的：平坦联络给出 $\mathcal{D}_U$-模，反之亦然。但这个对应不一定能粘合到整体空间上。</p>
+
+<p><strong>定义（整体化的障碍）：</strong> 设 $X$ 是复流形，$\{U_i\}$ 是其开覆盖。设每个 $U_i$ 上有平坦联络 $(E_i, \nabla_i)$ 和转移同构 $\phi_{ij}: E_i|_{U_i \cap U_j} \to E_j|_{U_i \cap U_j}$ 与联络相容。则这些数据的粘合给出整体平坦联络的充要条件是 Cocycle 条件 $\phi_{ij} \circ \phi_{jk} = \phi_{ik}$ 在三重交上成立。如果粘合的向量丛 $E$ 不是代数向量丛（即不是局部自由的 $\mathcal{O}_X$-模），则对应的对象不是 $\mathcal{D}_X$-模。</p>
+
+<p>这个条件在紧黎曼曲面上尤其容易被违反。例如，设 $X$ 是亏格 $g \geq 2$ 的紧黎曼曲面，$\rho: \pi_1(X) \to \operatorname{GL}_n(\mathbb{C})$ 是一个不可约表示。对应的平坦向量丛 $E_\rho = \tilde{X} \times_\rho \mathbb{C}^n$（$\tilde{X}$ 是万有覆盖）是拓扑局部常值层，但其对应的 $\mathcal{O}_X$-模（通过 de Rham 复合 functor）是 $\mathcal{O}_X$-凝聚层，而非局部自由的。具体而言，$E_\rho$ 作为 $\mathcal{O}_X$-模是 $\mathcal{O}_X \otimes_{\mathbb{C}} \mathbb{C}^n$ 的 twist，其整体截面空间维度由 Riemann-Roch 定理给出，通常不等于 $n$。</p>
+
+<p>用公式表达：设 $E$ 是 $X$ 上秩为 $n$ 的全纯向量丛，带有平坦联络 $\nabla$。则 de Rham 复形 $\operatorname{DR}^\bullet(E, \nabla)$ 的整体超截面满足：</p>
+
+<p>$$\dim H^k_{\mathrm{dR}}(X, E) = \sum_{j=0}^{\dim X} (-1)^{k-j} \binom{\dim X}{j} \cdot \chi(X, E)$$</p>
+
+<p>其中 $\chi(X, E)$ 是 Euler 示性数，由 Hirzebruch-Riemann-Roch 定理计算。这个维度通常与 $\dim H^k_{\mathrm{top}}(X, E_{\mathrm{loc}})$ 不同，除非 $E$ 是平凡的。这一差异正是整体化障碍的体现。</p>
+
+<h4>八、函子性的退化：拉回与pushforward</h4>
+
+<p>最后一个重要的失效条件涉及函子操作。在标准等价下，$\mathcal{D}$-模的拉回 $f^*$ 和 pushforward $f_+$ 对应于局部系统的拉回和 proper pushforward。但这些操作在非光滑映射或奇异空间上可能不保持凝聚性或正则性。</p>
+
+<p><strong>定义（非横截拉回的失效）：</strong> 设 $f: Y \to X$ 是全纯映射，$(E, \nabla)$ 是 $X$ 上的平坦向量丛。拉回 $f^*(E, \nabla)$ 在 $Y$ 上自然具有平坦联络。但如果 $f$ 不是 submersion（即 $df$ 的秩不是常数），则 $f^*(E)$ 可能不是向量丛（它可能有挠元素），或者拉回后的联络可能不是正则的，即使原来的联络是正则的。</p>
+
+<p>具体反例：设 $f: \mathbb{C} \to \mathbb{C}$ 是 $z \mapsto z^2$，$X = \mathbb{C} \setminus \{0\}$ 上的平坦联络由方程 $z^2 y'' + zy' - y = 0$ 给出（这是 Euler 方程的变体）。拉回到 $Y = \mathbb{C} \setminus \{0\}$ 后，新的联络方程在 $w = 0$（对应 $z = 0$）处可能具有更高阶的极点，破坏了正则性条件。</p>
+
+<p>类似地，pushforward $f_+$ 在 $f$ 不是 proper 映射时可能不保持凝聚性。例如，设 $f: \mathbb{A}^1 \to \mathbb{A}^1$ 是开嵌入，$E$ 是 $\mathbb{A}^1$ 上的平坦联络。则 $f_+(E)$ 在 $0$ 处可能不是凝聚的 $\mathcal{D}$-模——它的茎可能不是有限生成的。</p>
+
+<h4>九、综合讨论：等价关系的适用范围</h4>
+
+<p>综合以上分析，我们可以精确陈述黎曼-希尔伯特对应成立的充分条件：</p>
+
+<p><strong>定理（适用范围）：</strong> 设 $X$ 是特征零域 $k$ 上的光滑有限型仿射概形（或更一般地，光滑复流形的 Stein 开集）。则范畴等价</p>
+
+<p>$$\operatorname{Loc}_X^{\mathrm{reg}} \simeq \operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{coh, reg}}$$</p>
+
+<p>成立，其中左边是正则平坦联络的范畴，右边是正则凝聚 $\mathcal{D}_X$-模的范畴。若去掉正则性条件，则等价关系扩展为</p>
+
+<p>$$\operatorname{Loc}_X^{\mathrm{all}} \simeq \operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{coh}}$$</p>
+
+<p>其中左边是所有平坦联络（允许不规则奇点）的范畴。</p>
+
+<p>但如果 $X$ 是奇异簇、正特征域上的概形、或者我们考虑的是拓扑（而非代数正则）局部系统，则上述等价关系失效，需要分别使用修正理论。</p>
+
+<h4>十、实操检查清单</h4>
+
+<p>为了帮助读者在实际应用中避免上述误用，我们提供一个检查清单：</p>
+
+<p>第一，确认底空间 $X$ 是否光滑。若 $X$ 有奇点，标准等价不直接适用，需要使用修正的 $\mathcal{D}$-模理论。</p>
+
+<p>第二，确认特征域是否为特征零。若 $\operatorname{char}(k) = p > 0$，$\mathcal{D}_X$ 的结构根本不同，不能照搬特征零理论。</p>
+
+<p>第三，确认联络的正则性。若存在不规则奇点，对应的 $\mathcal{D}$-模不是正则的，de Rham 上同调与拓扑上同调的关系需要 Stokes 数据来修正。</p>
+
+<p>第四，确认函子操作的兼容性。拉回和 pushforward 在非 proper、非 submersion 或奇异目标上可能破坏凝聚性或正则性。</p>
+
+<p>第五，区分局部与整体。局部等价关系不自动给出整体等价，整体化需要 Cocycle 条件和粘合条件。</p>
+
+<p>第六，区分左 $\mathcal{D}$-模与右 $\mathcal{D}$-模。在非仿射空间上，左模与右模通过 $\omega_X$-twist 相联系，混淆二者将导致上同调计算错误。</p>
+
+<p>这些检查清单中的每一项都对应着上述讨论中的一个具体失效条件。在实际研究中，忽视其中任何一项都可能导致错误的结论。黎曼-希尔伯特对应在其适用范围内是强大而优美的工具，但正是这些边界条件定义了它的能力范围，也指引了我们何时需要寻求更精细的理论（如混合 Hodge 模、算术 $\mathcal{D}$-模、或增强 de Rham 复形）来处理超出标准框架的问题。</p>

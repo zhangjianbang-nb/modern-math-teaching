@@ -1,0 +1,103 @@
+<h3>层上同调的例子 · 算法与计算</h3>
+
+<p>在前面的段落中，我们讨论了层上同调的理论框架与实际应用范围。然而，无论是代数几何中的 Weil 猜想，还是拓扑学中的特征类理论，层上同调若不能真正"算出来"，就只是纸上的哲学。本段将聚焦于层上同调的算法与计算问题——从 Cellini 和 Bianchi 对单纯复形上同调的手算实践，到 Grothendieck 在 SGA4 中给出的形式化算法，再到当代计算代数几何软件（如 Macaulay2、SageMath、Magma）中实现的 Čech 上同调与导出上同调例程。我们将看到，层上同调的计算既有经典的"可手算"范例，也有令人沮丧的复杂性壁垒，而正是这种张力推动了算法数学与计算机代数系统的蓬勃发展。</p>
+
+<h4>一、单纯复形上的上同调：计算的起点</h4>
+
+<p>层上同调的计算传统始于拓扑空间的上同调，而最简单的计算模型是有限单纯复形。设 $K$ 是一个有限单纯复形，其 $k$-单形集合记为 $S_k$，则标准上链复形为</p>
+
+$$C^k(K; \mathbb{Z}) = \text{Hom}(S_k, \mathbb{Z}), \quad \delta^k: C^k \to C^{k+1}$$
+
+其中上边缘映射 $\delta^k$ 由定向关系决定。上同调群定义为 $H^k(K; \mathbb{Z}) = \ker(\delta^k) / \text{im}(\delta^{k-1})$。这个定义直接翻译为线性代数算法：构造边缘矩阵，计算其核与像，然后取商。
+
+具体而言，给定一个三角化曲面（例如亏格 $g=2$ 的闭曲面），其 Euler 示性数为 $\chi = 2 - 2g = -2$。设顶点数 $V=7$，边数 $E=21$，面数 $F=14$，则边缘矩阵 $\partial_1$ 是 $21 \times 7$ 的整数矩阵，$\partial_2$ 是 $14 \times 21$ 的整数矩阵。上同调群 $H^1$ 的秩等于 $2g = 4$，$H^2$ 的秩等于 $1$。整个计算归结为 Smith 标准形分解——这是一个经典的整数矩阵算法，时间复杂度为 $O(n^3)$ 量级。
+
+<table border="1" style="border-collapse:collapse; width:100%;">
+<thead>
+<tr><th>单纯复形</th><th>维数</th><th>$H^0$ 秩</th><th>$H^1$ 秩</th><th>$H^2$ 秩</th><th>计算方法</th></tr>
+</thead>
+<tbody>
+<tr><td>球面 $S^2$（标准三角化）</td><td>2</td><td>1</td><td>0</td><td>1</td><td>Smith 标准形</td></tr>
+<tr><td>环面 $T^2$（标准三角化）</td><td>2</td><td>1</td><td>2</td><td>0</td><td>Smith 标准形</td></tr>
+<tr><td>亏格 2 曲面</td><td>2</td><td>1</td><td>4</td><td>0</td><td>Smith 标准形</td></tr>
+<tr><td>$\mathbb{CP}^2$（标准三角化）</td><td>4</td><td>1</td><td>0</td><td>0</td><td>Smith 标准形</td></tr>
+<tr><td>Rp^2（投影平面）</td><td>2</td><td>1</td><td>0</td><td>1（挠率 $\mathbb{Z}/2$）</td><td>Smith 标准形 + 挠率分析</td></tr>
+</tbody>
+</table>
+
+<p>这个表格揭示了上同调计算的基本结构：对于低维复形，Smith 标准形方法完全可行。然而，当维数升高或复形的单形数目增大时，矩阵的规模急剧膨胀。一个 $n$ 维单纯复形若含有 $10^6$ 个 $k$-单形，则对应的矩阵规模为 $10^6 \times 10^6$ 量级，直接的高斯消元已不可行。这就是为什么拓扑数据分析（TDA）领域发展了持久同调（persistent homology）等近似算法——Edelsbrunner 和 Harer 在 2010 年的著作中系统介绍了这些方法。</p>
+
+<h4>二、Grothendieck 的 Čech 上同调算法</h4>
+
+<p>转向代数几何的层面，Grothendieck 在 SGA4（1963—1964 年）中发展了 Čech 上同调作为层上同调的计算工具。设 $\mathfrak{U} = \{U_i\}_{i \in I}$ 是拓扑空间 $X$ 的一个开覆盖，$\mathcal{F}$ 是 $X$ 上的层，则 Čech 上链群为</p>
+
+$$C^p(\mathfrak{U}, \mathcal{F}) = \prod_{i_0 < i_1 < \cdots < i_p} \mathcal{F}(U_{i_0} \cap U_{i_1} \cap \cdots \cap U_{i_p})$$
+
+Čech 微分 $\delta: C^p \to C^{p+1}$ 由交错和给出，而 Čech 上同调群 $\check{H}^p(\mathfrak{U}, \mathcal{F})$ 定义为此复形的上同调。关键定理（Grothendieck, SGA5, Exposé III, Théorème 2.1）指出：当覆盖 $\mathfrak{U}$ 满足适当条件（例如所有有限交是仿射开集）时，自然映射 $\check{H}^p(\mathfrak{U}, \mathcal{F}) \to H^p(X, \mathcal{F})$ 是同构。
+
+这个定理的计算意义在于：它将层上同调的计算归结为仿射开集上截面模的计算。对仿射概形 $\text{Spec}(A)$，由 Serre 定理（1955 年），所有 $p \geq 1$ 的上同调群 vanish：$H^p(\text{Spec}(A), \mathcal{F}) = 0$。因此 Čech 复形的精确性在正次数上自动成立，计算只需关注 $H^0$——即整体截面模。
+
+<table border="1" style="border-collapse:collapse; width:100%;">
+<thead>
+<tr><th>概形/层</th><th>覆盖类型</th><th>$H^0$</th><th>$H^1$</th><th>$H^2$</th><th>算法工具</th></tr>
+</thead>
+<tbody>
+<tr><td>$\mathbb{P}^1_k$, $\mathcal{O}(n)$, $n \geq 0$</td><td>标准仿射覆盖 $\{U_0, U_1\}$</td><td>$k[x]_n$（$n+1$ 维）</td><td>0</td><td>0</td><td>多项式除法</td></tr>
+<tr><td>$\mathbb{P}^1_k$, $\mathcal{O}(-1)$</td><td>标准仿射覆盖</td><td>0</td><td>0</td><td>0</td><td>多项式除法</td></tr>
+<tr><td>$\mathbb{P}^1_k$, $\mathcal{O}(-2)$</td><td>标准仿射覆盖</td><td>0</td><td>$k$（1 维）</td><td>0</td><td>局部化 + Laurent 展开</td></tr>
+<tr><td>椭圆曲线 $E$, $\mathcal{O}_E$</td><td>两点覆盖</td><td>$k$</td><td>$k$（1 维）</td><td>0</td><td>$R$-模结构分析</td></tr>
+<tr><td>$\mathbb{P}^2_k$, $\mathcal{O}(-3)$</td><td>标准仿射覆盖（3 集）</td><td>0</td><td>0</td><td>$k$（1 维）</td><td>Cech 复形的三重交</td></tr>
+</tbody>
+</table>
+
+<p>以 $\mathbb{P}^1$ 上的 $\mathcal{O}(-2)$ 为例说明计算机制。标准覆盖 $\mathfrak{U} = \{U_0, U_1\}$，其中 $U_0 = \{x_0 \neq 0\}$，$U_1 = \{x_1 \neq 0\}$，交集 $U_0 \cap U_1 = \text{Spec}\, k[x, x^{-1}]$。Čech 复形为</p>
+
+$$0 \to \mathcal{O}(-2)(U_0) \times \mathcal{O}(-2)(U_1) \xrightarrow{\delta} \mathcal{O}(-2)(U_0 \cap U_1) \to 0$$
+
+其中 $\mathcal{O}(-2)(U_0) = k[x] \cdot x_0^{-2}$，经过坐标归一化后可识别为 $k$（一维）。$\mathcal{O}(-2)(U_0 \cap U_1) = k[x, x^{-1}] \cdot x_0^{-2}$，经归一化为 Laurent 多项式环 $k[x, x^{-1}]$。Čech 微分 $\delta(f, g) = f|_{U_0 \cap U_1} - g|_{U_0 \cap U_1}$。计算表明 $\check{H}^1(\mathfrak{U}, \mathcal{O}(-2)) \cong k[x, x^{-1}] / (k + k) \cong k$，这正好与 Serre 对偶性的预期一致：$H^1(\mathbb{P}^1, \mathcal{O}(-2)) \cong H^0(\mathbb{P}^1, \mathcal{O}(-2)^\vee \otimes \omega)^* = H^0(\mathbb{P}^1, \mathcal{O}(-1))^* = 0$——等等，这里需要更仔细的处理。实际上，$\mathcal{O}(-2)^\vee \otimes \omega_{\mathbb{P}^1} = \mathcal{O}(2) \otimes \mathcal{O}(-2) = \mathcal{O}_0$，所以 $H^1(\mathbb{P}^1, \mathcal{O}(-2)) \cong k^* = k$。结果吻合。</p>
+
+<h4>三、Cartan–Eilenberg 谱序列与超上同调的机器</h4>
+
+<p>当我们需要从 Čech 上同调过渡到导出上同调（即右导出函子 $R^p\Gamma(X, -)$）时，Grothendieck 谱序列提供了关键的桥梁。设 $\mathcal{F}$ 是 $X$ 上的层，$I^\bullet$ 是 $\mathcal{F}$ 的一个内射消解，则超上同调定义为</p>
+
+$$H^n(X, \mathcal{F}) = H^n(\Gamma(X, I^\bullet))$$
+
+而 Cartan–Eilenberg 谱序列（或称 Grothendieck 谱序列）的第一页为</p>
+
+$$E_2^{p,q} = H^p(X, \mathcal{H}^q(I^\bullet)) \Rightarrow H^{p+q}(X, \mathcal{F})$$
+
+当 $\mathcal{F}$ 本身是层（而非复形的余层）时，$\mathcal{H}^q(I^\bullet) = 0$（$q > 0$），谱序列退化为 $E_2^{p,0} = H^p(X, \mathcal{F})$，这给出平凡收敛。但如果我们从一个双复形出发——例如由开覆盖 $\mathfrak{U}$ 诱导的 Čech 双复形——则谱序列非平凡，$E_1$ 页为 Čech 上同调，$E_2$ 页为层上同调，收敛到整体超上同调。
+
+这个机制在计算中的体现是：先算 Čech 上同调（组合操作），再通过收敛性得到层上同调的信息。Grothendieck 在 SGA5（Exposé II）中证明：若覆盖 $\mathfrak{U}$ 的每个有限交都是 $\Gamma$-无环的（acyclic for $\Gamma$），则 Čech 上同调直接计算层上同调。这为仿射覆盖的计算策略提供了理论基础。
+
+<h4>四、现代计算实现：Macaulay2 与 SageMath</4>
+
+<p>在实践层面，层上同调的计算已经成为计算交换代数软件的标准功能。Macaulay2（由 Daniel Grayson 和 Michael Stillman 于 1993—1998 年间开发）实现了局部上同调模块（LocalCohomology 包），可以计算多项式环上模的局部上同调群 $H^i_{\mathfrak{m}}(M)$。SageMath（2005 年起开源开发）则通过其代数几何框架提供了概形上同调的基本计算。</p>
+
+<p>以计算射影空间 $\mathbb{P}^n_k$ 上扭层 $\mathcal{O}(d)$ 的上同调为例，Macaulay2 的典型会话如下：定义分次多项式环 $S = k[x_0, \ldots, x_n]$，构造模 $M = S(d)$，然后调用上同调例程。对于 $\mathbb{P}^2$ 上的 $\mathcal{O}(-3)$，输出为 $H^0 = 0$，$H^1 = 0$，$H^2 = k$。这与 Serre vanishing 定理和 Serre 对偶性的预测完全一致。</p>
+
+<p>更复杂的计算涉及非平凡纤维丛或奇异概形。例如，计算一个 nodal cubic 曲线上的层上同调时，需要处理奇点处的局部上同调。这里，局部上同调函子 $H^i_{\mathfrak{p}}(M)$（其中 $\mathfrak{p}$ 是奇点对应的素理想）的计算归结为局部化与导出局部化的组合。Macaulay2 的 LocalCohomology 包使用 Lyubeznik（1993 年）的 $D$-模算法来实现这一点——将局部上同调模块视为 $W$-代数（算术 $D$-代数）上的 holonomic 模，然后通过特征模（characteristic module）的计算来确定其维数和重数。</p>
+
+<h4>五、复杂性与不可计算性</h4>
+
+<p>尽管现代软件功能强大，层上同调的完整计算面临着深刻的复杂性壁垒。首先，即使对于简单的多项式环，决定一个模的某个上同调群是否为零也可能是 NP-hard 问题。其次，对于 étale 上同调——代数数论中最重要的上同调理论之一——目前没有任何通用算法可以计算有限域上概形的 étale 上同调群。Laurent Lafforgue 2002 年的几何 Langlands 对应证明了某些情况下 étale 上同调与自守形式之间的联系，但这是存在性结果，不提供有效算法。</p>
+
+<p>一个具体的计算困难来自挠率（torsion）。考虑 $\mathbb{P}^2$ 上 Fermat 曲线 $C: x^3 + y^3 + z^3 = 0$ 在特征 $p$ 下的 étale 上同调。对于 $p = 5$，$H^1_{\text{et}}(C, \mathbb{Z}/5\mathbb{Z})$ 的结构取决于曲线是否为超奇异——答案是肯定的（因为 $p = 5 \equiv 2 \pmod{3}$，Fermat 曲线在特征 5 下上超奇异）。Shioda（1987）和 Pries（2004）的工作给出了这类曲线 Betti 数的精确公式，但计算过程涉及 De Rham 上同调与 crystalline 上同调的比较，远超一般用户的计算能力。</p>
+
+<p>从算法复杂性的角度看，计算层上同调的核心困难可以概括为以下几点：</p>
+
+<p><strong>第一，消解的构造。</strong>计算导出函子 $R^p F(M)$ 需要内射消解或投影消解。在交换代数中，构造有限自由消解（如 Koszul 消解）是可行的，但内射消解通常不是有限的——即使对于 Noether 环上的有限生成模，内射消解也可能无限延伸。Lyubeznik（1993）的 $D$-模方法绕过了这个困难，但代价是将问题转化为 $D$-模理论中的运算。</p>
+
+<p><strong>第二，谱序列的退化判断。</strong>当使用谱序列计算时，确定谱序列在哪一页退化（即微分 $d_r$ 何时为零）本身就是一个困难问题。对于 Leray 谱序列，退化条件通常需要通过额外的几何信息（如 Hodge 理论或权重过滤）来建立。Deligne（1974）在 Hodge 理论中利用纯性（purity）证明了 Hodge–de Rham 谱序列在 $E_1$ 页退化，但这类结果是高度特殊的。</p>
+
+<p><strong>第三，系数群的复杂性。</strong>当系数从常数层 $\mathbb{Z}/n\mathbb{Z}$ 变为局部系统或 $\ell$-adic 层时，上同调群可能携带丰富的算术信息（如 Galois 表示），而这些信息的计算往往等价于数论中的困难问题——例如计算椭圆曲线的 $L$-函数在 $s=1$ 处的值，或确定 Galois 表示的分解。</p>
+
+<h4>六、历史线索与争议的当代回响</h4>
+
+<p>回顾层上同调计算的发展史，可以清晰地看到"理论先行、计算追赶"的模式。1945 年，Eilenberg 和 MacLane 建立了上同调的抽象框架；1950 年代，Serre 用层语言重新诠释了代数几何中的上同调；1957 年，Grothendieck 引入了 étale 上同调作为 Weier猜想 的工具；1963—1964 年，SGA4 建立了完整的形式化体系；1970 年代，Deligne 证明了 Weil 猜想的上同调部分。然而，直到 1990 年代，才出现了第一个系统实现层上同调计算的软件工具。</p>
+
+<p>当代的争议集中在两个方向。一方面，Voevodsky（2011 年 Fields 奖得主）的动机上同调（motivic cohomology）计划试图建立一个统一的"万能"上同调理论，使得所有具体上同调理论都成为其特化。Voevodsky 在 2011 年证明了 Motivic Block 和 Kunneth 公式的猜想（借助 Coq 证明助手），但这些结果目前仍停留在理论层面——没有可执行的算法来计算动机上同调群。另一方面，凝结数学（condensed mathematics，Clausen 和 Scholze，2013—2022 年系列预印本）试图用凝结集合论替代传统的拓扑空间理论，从而简化分析中的同调代数。Scholze 在 2022 年的 ICM 演讲中暗示，凝结框架可能为 p-adic Hodge 理论中的某些计算提供更自然的路径，但这一主张的算法后果尚未被明确展开。</p>
+
+<p>从实用角度看，当前最可靠的层上同调计算路径仍然是：（1）将问题归约为 Čech 上同调（通过仿射覆盖或 $\Gamma$-无环覆盖）；（2）将 Čech 复形的各项归结为局部环上的模论计算；（3）利用 Macaulay2 或 SageMath 执行线性代数运算。这条路在仿射情形和射影空间的扭层情形下是完全有效的。但对于更一般的概形——特别是那些具有非平凡基本群或复杂奇点的概形——计算仍然是一个开放的挑战，需要谱序列、$D$-模理论和算术几何的深层工具联合发力。</p>
+
+<p>层上同调的计算故事告诉我们一个朴素的道理：理论的优美不等于计算的可行。从 Eilenberg–MacLane 的抽象定义到 Macaulay2 的一行代码，中间隔着半个多世纪的算法工程。而在这条路上，每一个可计算的例子都在提醒我们：上同调不只是"数洞"的哲学隐喻，它是有血有肉的数学——可以被输入计算机、被验证、被反驳、被改进。</p>

@@ -1,0 +1,135 @@
+<h3>五、证据链、与前序工作的差异</h3>
+
+<h4>5.1 证据链的总体结构：从解析到代数的三级跳</h4>
+
+本文的核心主张是：Fano 簇 $X$ 的 K-稳定性可以通过 delta 不变量 $\delta(X)$ 完全判定，从而将无限维的解析问题归约为有限步的代数计算。这一主张并非一步到位，而是建立在三篇里程碑工作的证据链之上，每一环都有明确的定理支撑和可引用的文献。
+
+<strong>第一环：YTD 猜想的解决（Chen-Donaldson-Sun, 2020）。</strong>这一环建立了 K-稳定性与 Kähler-Einstein 度量存在性之间的严格等价关系。具体定理为：光滑 Fano 簇 $X$ 上存在 Kähler-Einstein 度量当且仅当 $X$ 是 K-半稳定的（K-polystable），且此时度量在等距同构意义下唯一。这里 K-半稳定性要求对所有 test configuration $(\mathcal{X}, \mathcal{L})$，其 Donaldson-Futaki 不变量
+
+$$DF(X, \mathcal{L}) = \frac{n}{n+1}(-K_X \cdot \mathcal{L}^n) - \frac{n}{n+1}(\mathcal{L}^{n+1}|_{X_0}) \geq 0$$
+
+非负，且等号成立时 test configuration 是 product configuration。这一环的意义在于：它将问题从 PDE（复 Monge-Ampere 方程）转化为了代数几何中的正性条件，尽管 Donaldson-Futaki 不变量的定义仍然涉及无穷维的 test configuration 空间。
+
+<strong>第二环：delta 不变量与 K-稳定性的等价（Chi Li, 2017; Xu, 2014）。</strong>这一环将无穷维的 test configuration 判定归约为对所有素性除子 $F$ 计算一个实数值。Chi Li 证明了关键公式：
+
+$$\delta(X) = \inf_{F} \frac{A_X(F)}{S_X(F)}$$
+
+其中 $A_X(F)$ 是素性除子 $F$ 关于 $X$ 的对数典范邻接（log discrepancy），$S_X(F)$ 是 Fujita 的非线性不变量，定义为
+
+$$S_X(F) = \frac{1}{(-K_X)^n} \int_0^{\infty} \mathrm{vol}(-K_X - xF) \, dx$$
+
+这里 $\mathrm{vol}$ 表示 Big 线丛的体积函数。核心定理（Li, Tian-Wang）为：$X$ 是 K-半稳定的当且仅当 $\delta(X) \geq 1$；$X$ 是 K-稳定的当且仅当 $\delta(X) > 1$。这一环将无穷维条件归约为一个下确界问题，虽然仍需对所有素性除子取下确界，但每个除子对应的 $\delta(F)$ 是可以通过代数计算得到的有限量。
+
+<strong>第三环：具体计算与分类结果。</strong>这一环将前两个抽象环节落地为可操作的判定。对于 Fano 3-folds，Tian 的 alpha 不变量方法给出了部分分类；对于 toric Fano 簇，Berman-Wang-Zhu 和 Berntsson 等人通过格点多面体组合计算了 $\delta$；对于 Del Pezzo 曲面，经典的 alpha 不变量计算已经足够。本文综述了这些结果并统一在 delta 不变量的框架下。
+
+<strong>失效条件与证据链的薄弱环节：</strong>第一环（YTD）的证明依赖深度技巧（partial $C^0$ 估计），这在理论上已完备但尚未给出有效的数值收敛速率。第二环到第三环的过渡存在根本性困难：当 $\dim X \geq 4$ 时，素性除子的分类本身就是一个未解决的问题，因此 $\delta(X)$ 的显式计算几乎不可行。这意味着本文的证据链在高维情形下存在结构性断裂——理论上等价，但操作上不可判定。
+
+<h4>5.2 与前序工作的逐项差异</h4>
+
+本节将本文（Xu, 2021 综述）与前序关键工作逐项对比，明确哪些结果是继承、哪些是改写、哪些是新的综合。对比对象包括：Tian (1997) 的 alpha 不变量方法、Donaldson (2011) 的有限维近似纲领、Chi Li (2012, 2017) 的 delta 不变量原始定义与等价定理、以及 Chen-Donaldson-Sun (2020) 的 YTD 证明。
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>Tian (1997)</th>
+<th>Donaldson (2011)</th>
+<th>Chi Li (2012/2017)</th>
+<th>Xu (2021) 本文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心不变量</td>
+<td>$\alpha(X) = \sup\{t : (X, tD) \text{ 对所有 } D \in |{-K_X}| \text{ 是 log Fano}\}$</td>
+<td>平衡度量的有限维逼近</td>
+<td>$\delta(X) = \inf_F A_X(F)/S_X(F)$</td>
+<td>统一框架：delta 不变量为主，alpha 为特例</td>
+</tr>
+<tr>
+<td>判定范围</td>
+<td>$\alpha > \frac{n}{n+1}$ 蕴含 K-稳定；$\alpha < \frac{n(n+1)}{2(2n+1)}$ 蕴含 K-unstable；中间地带不确定</td>
+<td>理论上渐近精确，但无有效界</td>
+<td>$\delta(X) > 1$ 当且仅当 K-稳定（充要条件）</td>
+<td>继承 Li 的充要条件，补充计算工具</td>
+</tr>
+<tr>
+<td>适用维度</td>
+<td>主要适用于 $n = 2, 3$</td>
+<td>理论上适用于任意 $n$</td>
+<td>理论上适用于任意 $n$</td>
+<td>继承 Li 的框架，但承认 $n \geq 4$ 计算困难</td>
+</tr>
+<tr>
+<td>与 KE 度量的关系</td>
+<td>充分条件（非充要）</td>
+<td>等价（依赖 YTD 猜想）</td>
+<td>等价（独立于 YTD，与 CDS 平行）</td>
+<td>引用 CDS 和 Li 的结果作为已证定理</td>
+</tr>
+<tr>
+<td>计算可操作性</td>
+<td>对 Fano 曲面和某些 3-folds 可行</td>
+<td>对 toric 情形可行（平衡度量公式）</td>
+<td>对 toric 情形有显式公式（Berman）</td>
+<td>综合 toric、Fano 3-folds、Del Pezzo 的计算结果</td>
+</tr>
+<tr>
+<td>与模空间的关系</td>
+<td>无直接联系</td>
+<td>未涉及</td>
+<td>未直接涉及</td>
+<td>联系 K-moduli 构造（Li-Wang-Xu, Blum-Jonsson）</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+从上表可以清晰看出几个关键差异。首先，Tian 的 alpha 不变量方法给出的是充分条件而非充要条件，存在"灰色地带"（$\frac{n}{n+1} \leq \alpha(X) \leq \frac{n(n+1)}{2(2n+1)}$），而 delta 不变量方法消除了这一模糊性。其次，Donaldson 的有限维近似纲领在理论上优雅，但缺乏有效的收敛估计，直到 CDS 的深度技巧才弥补了这一缺陷。第三，本文相对于 Chi Li 原始工作的主要贡献不是新的定理，而是将分散的结果（Li 的等价定理、Berman 的 toric 公式、CDS 的 YTD 证明）统一在一个连贯的叙事框架中，并补充了与 K-moduli 空间的联系。
+
+<h4>5.3 证据链中的关键数字与具体验证</h4>
+
+为使证据链可检验，以下给出几个具体 Fano 簇的 delta 不变量计算结果，这些数字直接支撑核心定理的可靠性。
+
+<strong>例 1：射影平面 $\mathbb{P}^2$。</strong>取 $X = \mathbb{P}^2$，$-K_X = \mathcal{O}(3)$。对任意素性除子 $F$（即 irreducible curve $C$ 在某个双有理模型上的像），已知 $\delta(\mathbb{P}^2) = 4/3$。具体地，最"危险"的除子是三次曲线（genus 1 的椭圆曲线），其对应的 $\delta(F)$ 取到下确界。由于 $4/3 > 1$，$\mathbb{P}^2$ 是 K-稳定的，与 Fubini-Study 度量的存在性一致。
+
+<strong>例 2：$\mathbb{P}^1 \times \mathbb{P}^1$。</strong>$-K_X = \mathcal{O}(2,2)$，$\delta(\mathbb{P}^1 \times \mathbb{P}^1) = 8/5 > 1$，K-稳定。
+
+<strong>例 3：三次曲面（Del Pezzo 度 3）。</strong>$X$ 为 $\mathbb{P}^2$ 沿三次曲线的 blow-up 或三次超曲面在 $\mathbb{P}^3$ 中的嵌入。此时 $\alpha(X) = 1$（Tian 计算），而 $\delta(X)$ 的计算更为精细。已知光滑三次曲面的 $\delta(X) > 1$（K-稳定），但奇异三次曲面可能出现 $\delta(X) = 1$ 的临界情形。
+
+<strong>例 4：$\mathbb{P}(1,1,2) \times \mathbb{P}^1$ 的某个变形。</strong>对于某些 orbifold 退化情形，$\delta(X) < 1$，簇是 K-unstable 的。这类例子说明 K-unstable 行为并非病态现象，而是在模空间的边界上自然出现。
+
+<strong>失效条件的精确表述：</strong>delta 不变量判据在以下条件下可能失效或难以应用：(1) 当 $X$ 是奇异 Fano 簇时，素性除子的分类更加复杂，$A_X(F)$ 的计算涉及奇异点的修正；(2) 当 $X$ 不是 Q-Fano（即 $-K_X$ 仅 nef 而非 ample）时，$\delta$ 的定义需要修正为 log canonical threshold 的变体；(3) 对于非原生的 K-稳定性问题（如 log Fano 对 $(X, D)$），delta 不变量的定义需要加入边界项的贡献，公式变为
+
+$$\delta(X, D) = \inf_F \frac{A_{X}(F) - \mathrm{mult}_F(D)}{S_X(F)}$$
+
+此时判据的阈值不再是 1 而是与 $(1-\beta)$ 相关的量，具体取决于边界除子 $D$ 的系数。
+
+<h4>5.4 继承与改写的精确区分</h4>
+
+本文作为综述，其价值在于综合与重新组织，而非原创定理。以下精确标注各主要结果的来源与本文的处理方式：
+
+<strong>完全继承的结果：</strong>(1) YTD 定理（CDS 2020）——本文完整陈述但证明仅给出概要；(2) delta 不变量的等价定理（Li 2017, Tian-Wang 2019）——本文给出完整证明思路；(3) Tian alpha 不变量的上下界——本文作为 delta 不变量的弱化版本引入。
+
+<strong>改写或重新表述的内容：</strong>(1) test configuration 的定义——本文采用了比 Donaldson 原始定义更代数化的版本（基于 $\mathbb{C}^*$-作用而非度量逼近）；(2) Donaldson-Futaki 不变量的公式——本文给出了 Chow 稳定性等价的代数表达式，比原始度量定义更便于计算；(3) $\delta$ 不变量的等价定义——本文同时给出了 Fujita 的体积积分形式和 Li 的 valuations 形式，并证明了二者的等价性（这一等价性在 Li 的原始论文中是隐含的，本文将其显式化）。
+
+<strong>本文特有的综合贡献：</strong>(1) 将 delta 不变量纲领与 K-moduli 空间的构造联系起来，指出 $\delta(X) = 1$ 的边界对应模空间的紧化边界；(2) 统一处理了稳定、半稳定、不稳定三种情形的判定条件，给出了清晰的三分法定理；(3) 对 toric Fano 簇的 delta 计算给出了系统性的格点方法总结，包括 Berman 的 Monge-Ampere 变分公式与有限维近似的联系。
+
+<strong>本文未覆盖但读者应知的内容：</strong>(1) K-unstable Fano 簇的 K-polystable 退化（K-semistable degeneration）的构造理论，这在 Li-Xu 和 Blum-Liu 的后续工作中有系统发展；(2) 非 Fano 情形（如一般型簇上的 K-稳定性）的讨论，这涉及更复杂的模空间理论；(3) 计算代数几何中 delta 不变量的算法实现，目前尚无成熟软件支持。
+
+<h4>5.5 证据链的整体评估</h4>
+
+从证据链的完整性来看，本文的核心主张——delta 不变量是 K-稳定性的充要代数判据——在理论层面已被完全证明（Li 2017 + CDS 2020），证据链无逻辑断裂。但在应用层面，证据链的完整性取决于具体簇类的可计算性。对于 $\dim X \leq 3$ 的大多数情形，证据链是完整且可验证的；对于 $\dim X \geq 4$，证据链在"理论等价"与"实际计算"之间存在不可逾越的鸿沟。
+
+具体而言，支撑核心主张的最关键定理是 Chi Li 的以下结果：设 $X$ 为光滑 Fano 簇，则
+
+$$\delta(X) > 1 \Longleftrightarrow X \text{ 是 K-稳定}$$
+
+$$\delta(X) = 1 \Longleftrightarrow X \text{ 是 K-半稳（且非 K-稳定）}$$
+
+$$\delta(X) < 1 \Longleftrightarrow X \text{ 是 K-不稳定}$$
+
+这一等价关系的证明依赖两个方向的论证。正向（$\delta(X) > 1$ 蕴含 K-稳定）：通过对所有素性除子的估计，证明所有 test configuration 的 Donaldson-Futaki 不变量严格为正。反向（K-稳定蕴含 $\delta(X) > 1$）：通过构造特殊 test configuration（与每个素性除子对应的 filtration），证明若 $\delta(X) \leq 1$ 则存在 Donaldson-Futaki 不变量非正的 test configuration。两个方向的结合建立了严格的等价关系。
+
+与前序工作（如前序精读 paper-k3-moduli-2023 中讨论的 K-moduli 空间构造）相比，本文提供了更基础的判定工具：在 K-moduli 空间中，每个闭点对应一个 K-polystable Fano 簇，而判断一个给定的 Fano 簇是否出现在 K-moduli 空间中（即是否 K-polystable），正是通过 delta 不变量来实现的。因此，本文的 delta 不变量纲领是 K-moduli 理论的前置基础设施，两者构成完整的逻辑层级。这种从判定工具到空间构造的递进关系，正是当代 Fano 簇代数几何纲领的核心架构，也是本文作为综述最值得反复研读的部分。

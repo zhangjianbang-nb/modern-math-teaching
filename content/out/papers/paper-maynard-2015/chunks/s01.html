@@ -1,0 +1,152 @@
+<h3>一、问题史与上一代方法的瓶颈</h3>
+
+<p>素数间隙问题的历史可以追溯到欧几里得。欧几里得在《几何原本》第九卷中证明了素数有无穷多个，但并没有追问相邻素数之间的间距如何变化。设 $p_n$ 表示第 $n$ 个素数，素数间隙问题可以简洁地表述为：确定</p>
+
+<p>$$\liminf_{n \to \infty}(p_{n+1} - p_n)$$</p>
+
+<p>的值。素数定理告诉我们，素数在整数中的"平均间距"为 $\log p_n$，即 $p_{n+1} - p_n$ 的平均量级约为 $\log N$（当 $p_n$ 接近 $N$ 时）。因此，$\liminf_{n \to \infty}(p_{n+1} - p_n)$ 有穷这一事实本身就意味着素数在某些地方以比平均频率更密集的方式出现。最极端的猜想是孪生素数猜想，即断言 $\liminf_{n \to \infty}(p_{n+1} - p_n) = 2$，但这一猜想至今未解。</p>
+
+<h4>1.1 Brun 筛法的开创与局限</h4>
+
+<p>第一个突破来自 Viggo Brun。1919 年，Brun 在证明"素数倒数之和发散但收敛速度极慢"（$\sum_{p \leq N} 1/p \sim \log\log N$）的过程中，发展了一种组合筛法，后来被称为 Brun 纯筛法（Brun's pure sieve）或 Brun 筛法。其核心机制是：选取一组整数 $\mathcal{A} = \{a_1, a_2, \ldots\}$，利用素数的指示函数构造上界和下界估计。设 $\mathcal{P}$ 为素数集，$S(\mathcal{A}, z)$ 表示 $\mathcal{A}$ 中不被小于 $z$ 的素数整除的元素个数，Brun 证明了</p>
+
+<p>$$S(\mathcal{A}, z) \leq |\mathcal{A}| \prod_{p < z}\left(1 - \omega(p)\right) + R(z)$$</p>
+
+<p>其中 $\omega(p)$ 是 $\mathcal{A}$ 模 $p$ 的剩余类覆盖密度，$R(z)$ 是误差项。Brun 的关键洞察是：如果选取适当的算术级数族，使得这些级数中的元素有较高概率同时为素数，那么筛法可以检测到有限间隙的素数对。</p>
+
+<p>1920 年，Brun 利用这种筛法证明了</p>
+
+<p>$$\liminf_{n \to \infty}(p_{n+1} - p_n) \leq C_0$$</p>
+
+<p>其中 $C_0$ 是一个有限常数。这是人类历史上第一次证明素数间隙有界，具有里程碑式的意义。然而，Brun 给出的 $C_0$ 极为巨大，具体数值取决于筛法参数的选取，在后续改进之前达到了数千甚至更大的量级。问题的根本困难在于：经典筛法（无论是 Brun 筛还是后来的 Selberg 筛、Rosser-Iwaniec 筛）本质上是一维的，它们只能在一个算术级数的框架内操作，而素数的分布信息（特别是 Bombieri-Vinogradov 定理提供的分布水平）限制了筛法能够利用的信息量。</p>
+
+<h4>1.2 一维筛法的结构性瓶颈</h4>
+
+<p>要理解为什么一维筛法无法给出较小的有限间隙上界，需要审视其内在机制。经典 Selberg 筛法的核心是构造一个二次型</p>
+
+<p>$$\left(\sum_{n \in \mathcal{A}} x_n\right)^2 \leq \left(\sum_{n \in \mathcal{A}} \left(\sum_{d | n, d < z} \lambda_d\right)^2\right) \cdot \left(\sum_{n \in \mathcal{A}} 1\right)$$</p>
+
+<p>其中 $\lambda_d$ 是待优化的筛法权重。在一维设置中，$\lambda_d$ 仅依赖于 $d$ 本身，这导致筛法效率受到 Parity Problem（奇偶性问题）的制约：Selberg 筛法无法区分具有奇数个素因子的整数和具有偶数个素因子的整数，从而在检测素数时损失了一半的信息。具体而言，当筛法级别 $R$ 接近 $N^{1/2}$ 时（这是 Bombieri-Vinogradov 定理所允许的最大分布水平），一维筛法的最优效率被一个不可逾越的常数所限制。</p>
+
+<p>更精确地说，设 $\mathcal{H} = \{h_1, h_2, \ldots, h_k\}$ 是一个可容许集（admissible tuple），即对每个素数 $p$，$\mathcal{H}$ 模 $p$ 的剩余类数严格小于 $p$。一维筛法试图证明存在无穷多个 $n$，使得 $n + h_1, n + h_2, \ldots, n + h_k$ 中至少有有限个素数。但一维框架下，筛法只能给出形如</p>
+
+<p>$$\sum_{\substack{n \leq N \\ n + h_i \text{ prime for some } i}} 1 \geq \frac{c_k \cdot N}{(\log N)^k}$$</p>
+
+<p>的下界估计，其中 $c_k$ 是一个依赖于 $k$ 的常数。问题是，当 $k$ 增大时，虽然理论上 $c_k$ 可以增大，但一维筛法中误差项的控制使得 $c_k$ 的增长速度不足以在有限 $k$ 时给出有意义的绝对间隙界。</p>
+
+<h4>1.3 GPY 方法：突破与未竟</h4>
+
+<p>2005 年，Goldston、Pintz 和 Yildirim（GPY）发展了一种全新的方法，其核心创新在于不再试图证明 $\mathcal{H}$ 中有固定多个素数，而是研究素数计数函数的波动。设 $\Lambda(n)$ 为 von Mangoldt 函数，$\theta = \theta(n)$ 为一个权函数，GPY 考察量</p>
+
+<p>$$\Delta = \sum_{n \leq N} \left(\sum_{i=1}^{k} \theta(n + h_i) - m\right)^2$$</p>
+
+<p>其中 $m$ 是 $\mathcal{H}$ 中素数个数的预期值（约为 $k \cdot N / (\log N)^{k}$ 的某种归一化）。GPY 的关键定理是：如果</p>
+
+<p>$$\liminf_{n \to \infty} \frac{p_{n+1} - p_n}{\log p_n} = 0$$</p>
+
+<p>则存在无穷多个 $n$，使得 $p_{n+1} - p_n$ 远小于 $\log p_n$。这通过将问题转化为一个关于权函数 $\theta$ 的变分问题来实现。</p>
+
+<p>GPY 方法在 2005-2009 年间经历了持续的改进。2005 年的初始版本给出了比值 $0.1996$，随后 Goldston、Pintz、Yildirim 和 Ceperley 等人不断改进权函数的选取和筛法参数，到 2009 年将比值推进到 $0.249$。具体而言，他们证明了</p>
+
+<p>$$\liminf_{n \to \infty} \frac{p_{n+1} - p_n}{\log p_n} \leq 0.249$$</p>
+
+<p>这看起来是一个巨大的进步，但 GPY 方法有一个根本性的局限：它只能给出间隙与 $\log p_n$ 的比值界，而无法给出绝对间隙的有限上界。即使比值界为 $0.249$，这也只意味着存在无穷多对素数，其间隙不超过 $0.249 \cdot \log p_n$，而 $\log p_n$ 本身趋于无穷。要得到 $\liminf(p_{n+1} - p_n) \leq C$（$C$ 为有限常数），需要一种完全不同的方法。</p>
+
+<h4>1.4 为什么 GPY 无法给出有限上界</h4>
+
+<p>GPY 方法的瓶颈可以追溯到其筛法框架的本质。在 GPY 的设置中，权函数 $\theta(n)$ 被构造为</p>
+
+<p>$$\theta(n) = \left(\sum_{d | n, d < R} \lambda_d\right)^2$$</p>
+
+<p>其中 $R$ 是筛法级别。筛法的主项来自对角项，误差项来自非对角项。GPY 方法的主项与误差项之比受到 Bombieri-Vinogradov 定理的制约：分布水平 $R = N^{1/2 - \epsilon}$ 是可得的最佳结果。在这个限制下，主项的增长速度（与 $\log R$ 成正比）不足以产生绝对有限界。</p>
+
+<p>具体而言，GPY 方法的效率可以量化为：设 $k$ 为可容许集中元素的个数，$R$ 为筛法级别，则主项约为</p>
+
+<p>$$\frac{N (\log R)^2}{(\log N)^{k+1}} \cdot I_k[F]$$</p>
+
+<p>其中 $I_k[F]$ 是一个关于权函数 $F$ 的积分泛函，误差项约为</p>
+
+<p>$$\frac{N}{(\log N)^k} \cdot \frac{1}{\log R}$$</p>
+
+<p>要让主项压过误差项并给出有限间隙界，需要 $k$ 足够大且 $I_k[F]$ 足够大。但在一维筛法框架下，$I_k[F]$ 的增长受到 Parity Problem 的限制，使得即使 $k$ 很大，也无法将绝对间隙压到有限值。</p>
+
+<h4>1.5 Polymath 8b 与 Tao 的多维突破</h4>
+
+<p>2014 年初，Tao 在 Polymath 8b 项目中独立发展了一种新的多维筛法，首次给出了绝对有限上界。Tao 的方法核心在于：不再使用单一权函数，而是引入一组权函数 $F_1, F_2, \ldots, F_k$，每个定义在 $k$ 维区域上，通过同时优化这 $k$ 个权函数来突破一维筛法的效率极限。Tao 最终证明了</p>
+
+<p>$$\liminf_{n \to \infty}(p_{n+1} - p_n) \leq 70\,000\,000$$</p>
+
+<p>这一结果的意义不在于常数 $70\,000\,000$ 本身的大小，而在于它首次证明了有限上界的可行性，展示了多维筛法的巨大潜力。</p>
+
+<p>下表总结了从 Brun 到 Maynard 的主要进展：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>数学家/项目</th>
+<th>方法</th>
+<th>结果</th>
+<th>是否有限上界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1920</td>
+<td>Brun</td>
+<td>Brun 纯筛法</td>
+<td>$\liminf(p_{n+1} - p_n) < \infty$，常数极大</td>
+<td>是</td>
+</tr>
+<tr>
+<td>1940-1960</td>
+<td>多个数学家</td>
+<td>Selberg 筛 + 改进</td>
+<td>常数逐步压缩，但仍很大</td>
+<td>是</td>
+</tr>
+<tr>
+<td>2005</td>
+<td>Goldston-Pintz-Yildirim</td>
+<td>GPY 方法</td>
+<td>$\liminf \frac{p_{n+1}-p_n}{\log p_n} \leq 0.1996$</td>
+<td>否（仅比值界）</td>
+</tr>
+<tr>
+<td>2009</td>
+<td>GPY + Ceperley 等</td>
+<td>GPY 改进</td>
+<td>$\liminf \frac{p_{n+1}-p_n}{\log p_n} \leq 0.249$</td>
+<td>否（仅比值界）</td>
+</tr>
+<tr>
+<td>2014</td>
+<td>Polymath 8b (Tao)</td>
+<td>多维筛法（Tao 版本）</td>
+<td>$\liminf(p_{n+1}-p_n) \leq 70\,000\,000$</td>
+<td>是</td>
+</tr>
+<tr>
+<td>2014</td>
+<td>Maynard</td>
+<td>多维 Selberg 筛法</td>
+<td>$\liminf(p_{n+1}-p_n) \leq 600$</td>
+<td>是</td>
+</tr>
+<tr>
+<td>2014</td>
+<td>Polymath 8a</td>
+<td>Maynard 方法优化</td>
+<td>$\liminf(p_{n+1}-p_n) \leq 246$</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>1.6 Maynard 之前的瓶颈总结</h4>
+
+<p>回顾从 Brun 到 2014 年的发展历程，可以清晰地看到两个关键瓶颈。第一个是<strong>一维筛法的效率极限</strong>：经典筛法（Brun 筛、Selberg 筛）在单一算术级数上操作，其权重函数的自由度不足，导致 Parity Problem 无法回避，筛法效率被锁死在一个较低的平台上。第二个是<strong>GPY 方法的结构性缺陷</strong>：GPY 方法虽然通过研究素数计数的波动绕过了部分限制，但其框架本质上只能给出比值界 $\liminf(p_{n+1}-p_n)/\log p_n$，而无法产生绝对有限上界。这是因为 GPY 的主项和误差项都含有 $\log N$ 因子，它们的比值在 $N \to \infty$ 时趋于一个小于 1 的常数，但这个常数乘上 $\log N$ 后仍然发散。</p>
+
+<p>要突破这两个瓶颈，需要一种全新的筛法框架，使得：（1）权函数的自由度从一维提升到多维，从而绕过 Parity Problem 的部分限制；（2）主项与误差项的比值能够在绝对尺度上产生有限界，而不仅仅是比值界。这正是 Maynard 在 2014-2015 年间完成的突破：他将 Selberg 筛法推广到 $k$ 维单纯形上，构造了一组多元光滑权函数，将筛法效率的最大化归结为一个可精确分析的变分问题，最终在 $k=5$ 时得到了 $\liminf_{n \to \infty}(p_{n+1} - p_n) \leq 600$，将有限上界从 Polymath 8b 的七千万压缩到了六百，实现了约五个数量级的飞跃。这一突破不仅是一个具体常数的改进，更代表了筛法理论从一维到多维的范式转变，深刻影响了此后解析数论的发展方向。</p>

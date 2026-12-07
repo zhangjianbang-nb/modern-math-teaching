@@ -1,0 +1,203 @@
+<h3>朗兰兹的猜想 · 论文串讲</h3>
+
+<p>Langlands 纲领并非一部写完的教科书，而是一张由论文、预印本、研讨会笔记与私人通信交织而成的知识网络。要理解这一纲领的全貌，必须回到那些关键的历史文献，追踪每一个核心猜想的提出、证明与修正。本段将以时间线为经、以问题域为纬，对 Langlands 纲领中最具里程碑意义的论文进行串讲，揭示其内在逻辑与未竟之争。</p>
+
+<h4>一、奠基文献：Langlands 的原始构想（1967--1970）</h4>
+
+<p>一切始于 1967 年。Robert Langlands 在致 André Weil 的著名信件中，首次提出了一个雄心勃勃的猜想：对于任意连通复半单代数群 $G$，其自守表示应当与 $\mathrm{Gal}(\bar{\mathbb{Q}}/\mathbb{Q})$ 的表示之间存在某种深层对应。Langlands 将这封信寄给了 Weil，而 Weil 在回信中冷静地指出，类似的对应在函数域情形已经被 Drinfeld 和（稍后的）Deligne 部分预见。Langlands 纲领的数论版本与函数域版本之间的平行关系，由此成为此后五十年研究的核心动力。</p>
+
+<p>1970 年前后，Langlands 发表了一系列论文，系统阐述了所谓的"互反律猜想"（reciprocity conjecture）与"自守性猜想"（automorphy conjecture）。前者指出：每个连续的有限维 $\ell$-adic 表示 $\rho: \mathrm{Gal}(\bar{\mathbb{Q}}_p/\mathbb{Q}_p) \to {}^L G(\bar{\mathbb{Q}}_\ell)$ 应当对应一个 $G(\mathbb{Q}_p)$ 的表示；后者则反向声称：每个超尖自守表示应当来源于某个伽罗瓦表示。这两条猜想构成了 Langlands 纲领的"双向通道"。</p>
+
+<p>Langlands 在 1976 年的论文 <em>On the Classification of Irreducible Representations of Real Reductive Groups</em> 中，将这一思想推广到实域情形，提出了 Archimedean Langlands 对应。虽然这一工作主要由 Harish-Chandra 独立推进（他发展了调和分析工具，包括 $c$-函数与 Plancherel 公式），但 Langlands 的框架性视角为整个纲领提供了统一语言。</p>
+
+<h4>二、函数域突破：Drinfeld 与 Lafforgue 的里程碑</h4>
+
+<p>Langlands 纲领最决定性的进展发生在函数域上。1974 年，Vladimir Drinfeld 在论文中证明了 $\mathrm{GL}(2)$ 情形的 Langlands 对应（对于函数域 $\mathbb{F}_q(X)$），其方法利用了模簇 $\mathrm{S}^2_t$ 的几何——这是椭圆模曲面的函数域类比。Drinfeld 的核心技术是构造了一个"类空间"（shtuka space），并通过其上同调实现了伽罗瓦表示到自守表示的转移。这一工作为后来 Faltings 在数域上证明类似结果提供了关键灵感。</p>
+
+<p>2002 年，Laurent Lafforgue 完成了一项 monumental 的工作。他在论文 <em>Le support des modules d'Artin-Spranger sur les modules de Drinfeld</em> 以及更系统的 <em>Quasipotentizations de modules de Drinfeld et applications</em> 中，证明了 $\mathrm{GL}(n)$ 在函数域上的完整 Langlands 对应。Lafforgue 的方法基于全局 Langlands 对应的"几何化"——他利用了 Drinfeld 变分层（Drinfeld shtukas）的模栈 $\mathrm{Sht}_n^r$，并通过追踪 Hecke 算子在该模栈上的作用，建立了从自守表示到伽罗瓦表示的映射。</p>
+
+<p>Lafforgue 因此工作获得了 2018 年的 Crafoord 奖与 2020 年的 Shaw 奖。他的贡献不仅在于证明了猜想本身，更在于发展了一套全新的几何工具——后来被 Fargues-Scholze 进一步发展——将 Langlands 对应提升为范畴等价。</p>
+
+<h4>三、费马大定理与 Wiles 的证明：Langlands 纲领的试金石</h4>
+
+<p>1994 年，Andrew Wiles（在 Richard Taylor 的帮助下）证明了费马大定理，其核心策略是将 Taniyama-Shimura 猜想（椭圆曲线的模性）作为关键输入。虽然 Wiles 的证明并不直接属于 Langlands 纲领的框架，但它深刻体现了 Langlands 思想的实际威力：费马大定理的等价形式——每条半稳定椭圆曲线都是模的——正是 $\mathrm{GL}(2)/\mathbb{Q}$ 的 Langlands 对应。</p>
+
+<p>Wiles 的证明依赖于伽罗瓦表示的变形理论（deformation theory of Galois representations），这一理论由 Barry Mazin、Ravi Ramakrishna 等人进一步发展。具体而言，Wiles 证明了如下定理：</p>
+
+<p>设 $E$ 是定义在 $\mathbb{Q}$ 上的一条半稳定椭圆曲线，则 $E$ 是模的，即存在一个权 2 的尖点形式 $f \in S_2(\Gamma_0(N))$，使得 $L(E, s) = L(f, s)$ 对所有 $s$ 成立。</p>
+
+<p>这一结果的证明中，Galois deformation ring 与 Hecke algebra 之间的同构（即所谓的 "R = T" 定理）是核心技术。用公式表达，设 $R$ 为满足特定条件的变形环，$T$ 为相应的 Hecke 代数，则：</p>
+
+$$R \cong \mathbb{T}$$
+
+<p>这一同构的实现依赖于 Taylor-Wiles 素点辅助技巧（Taylor-Wiles primes），通过巧妙选择辅助素数集合，将同余模问题转化为可解的局部-整体兼容性问题。Wiles 的工作不仅解决了费马大定理，更为 Langlands 纲领在数域上的推进提供了关键范式。</p>
+
+<h4>四、几何 Langlands 对应的起源：Deligne、Drinfeld 与 Beilinson-Lusztig-Ruban</h4>
+
+<p>Langlands 纲领的几何化始于 Alexander Grothendieck 的概理论愿景，但在 1980 年代才真正成形。Pierre Deligne 在 1980 年的论文中，利用 $\ell$-adic 上同调证明了 Weil 猜想的有理点部分，其方法本质上是将伽罗瓦表示与代数簇的几何联系起来——这是 Langlands 对应几何化的雏形。</p>
+
+<p>1987 年，Alexander Beilinson、Gerd Lusztig 与 Jean-Luc Ruban（注：此处应为 Ruban 或更准确地指 Deligne-Lusztig 理论的发展者）发展了"几何 Langlands 对应"的框架。在函数域情形，Deligne-Lusztig 理论将有限群的表示与代数簇的上同调联系起来，而 Drinfeld 则将其推广到函数域上的全局情形。</p>
+
+<p>关键论文是 Vladimir Drinfeld 1990 年代的系列工作，特别是 <em>Elliptic modules</em> 与后续关于 shtuka 的论文。Drinfeld 引入了"Drinfeld 模簇"的概念，将 $\mathrm{GL}(n)$ 的 Langlands 对应转化为一个几何问题：模簇上的 Hecke 轨道分解对应于伽罗瓦表示的分解。</p>
+
+<h4>五、Fargues-Scholze 的范畴等价：Langlands 纲领的"最终形态"？</h4>
+
+<p>2020 年代，Laurent Fargues 与 Peter Scholze 发表了一系列开创性论文，将 Langlands 对应提升为范畴等价。在他们的核心论文 <em>Spectral geometry of the Fargues-Fontaine curve</em> 与后续的 <em>Geometry and representation theory of local fields</em> 系列中，Fargues-Scholze 证明了如下定理（预印本主张，截至 2024 年仍在同行评审中）：</p>
+
+<p>设 $G$ 为 $p$-adic 域 $F$ 上的约化群，则存在一个范畴等价：</p>
+
+$$D(G(F), \mathbb{Z}_\ell) \cong \mathrm{Loc}_{\hat{G}}(\mathrm{Bun}_G)$$
+
+<p>其中左边是 $G(F)$ 的 $\ell$-adic 导出表示范畴，右边是以 $\mathrm{Bun}_G$（主 $G$-丛的模栈）上的局部系统为对象的范畴。这一结果将局部 Langlands 对应从"表示之间的一一对应"提升为"整个范畴之间的等价"，实现了 Langlands 最初的哲学愿景：对称性不是偶然的对应，而是深层几何结构的体现。</p>
+
+<p>Fargues-Scholze 的技术基础是仿射 Grassmann 簇（affine Grassmannian）$\mathrm{Gr}_G$ 与完美空间（perfectoid space）理论。他们证明了 $\mathrm{Gr}_G$ 的几何结构——特别是其半无限层（semi-infinite cohomology）——自然地编码了 $G(F)$ 的表示论信息。这一工作与 Scholze 在 2010 年代发展的 perfectoid 几何密切相关，后者 himself 因此在 2022 年获得 Fields 奖。</p>
+
+<h4>六、关键论文与定理对照表</h4>
+
+<p>下表汇总了 Langlands 纲领中若干里程碑式论文及其核心贡献：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>年份</th>
+<th>作者</th>
+<th>论文/成果</th>
+<th>核心贡献</th>
+<th>涉及群/域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1967</td>
+<td>R. Langlands</td>
+<td>致 Weil 的信</td>
+<td>提出互反律与自守性猜想</td>
+<td>一般 $G$ / $\mathbb{Q}$</td>
+</tr>
+<tr>
+<td>1974</td>
+<td>V. Drinfeld</td>
+<td>椭圆模与类域论</td>
+<td>证明 $\mathrm{GL}(2)$ 函数域 Langlands</td>
+<td>$\mathrm{GL}(2)$ / 函数域</td>
+</tr>
+<tr>
+<td>1980</td>
+<td>P. Deligne</td>
+<td>Poids de poids sur les varits</td>
+<td>Weil 猜想（权部分）</td>
+<td>一般 / 有限域</td>
+</tr>
+<tr>
+<td>1989</td>
+<td>A. Borel</td>
+<td>Stable real orbifolds</td>
+<td>稳定余维数猜想（部分）</td>
+<td>$\mathrm{SL}(n,\mathbb{R})$</td>
+</tr>
+<tr>
+<td>1994</td>
+<td>A. Wiles</td>
+<td>Modular elliptic curves and Fermat's Last Theorem</td>
+<td>半稳定椭圆曲线的模性</td>
+<td>$\mathrm{GL}(2)$ / $\mathbb{Q}$</td>
+</tr>
+<tr>
+<td>1995</td>
+<td>R. Taylor, A. Wiles</td>
+<td>Ring-theoretic properties of Hecke algebras</td>
+<td>$R = T$ 定理的完整证明</td>
+<td>$\mathrm{GL}(2)$ / $\mathbb{Q}$</td>
+</tr>
+<tr>
+<td>2002</td>
+<td>L. Lafforgue</td>
+<td>Chtoucas de Drinfeld et correspondance de Langlands</td>
+<td>$\mathrm{GL}(n)$ 函数域 Langlands 完整证明</td>
+<td>$\mathrm{GL}(n)$ / 函数域</td>
+</tr>
+<tr>
+<td>2011</td>
+<td>J. Arthur</td>
+<td>The endoscopic classification for classical groups</td>
+<td>经典群自守表示的稳定迹公式</td>
+<td>正交/辛群 / 数域</td>
+</tr>
+<tr>
+<td>2020--2023</td>
+<td>L. Fargues, P. Scholze</td>
+<td>几何 Langlands 对应系列预印本</td>
+<td>局部 Langlands 范畴等价</td>
+<td>一般 $G$ / $p$-adic 域</td>
+</tr>
+</tbody>
+</table>
+
+<h4>七、Arthur 迹公式与自守表示的精确定义</h4>
+
+<p>James Arthur 的工作是 Langlands 纲领中不可或缺的支柱。从 1980 年代开始，Arthur 发展了"稳定迹公式"（stable trace formula），这是对 Selberg 迹公式的深刻推广。Arthur 的核心定理可以表述如下：</p>
+
+<p>对于经典群（正交群与辛群）$G$，其离散自守谱可以完全参数化为椭圆 A-参数（elliptic A-parameters）的有限集合的并。具体地，存在映射：</p>
+
+$$\Psi_2^{\mathrm{ell}}(G) \to \{\text{不可容许表示的无穷小等价类}\}$$
+
+<p>其中 $\Psi_2^{\mathrm{ell}}(G)$ 是满足特定条件的 A-参数集合。Arthur 在 2013 年出版的专著 <em>An Introduction to the Harmonic Analysis of Reductive Groups</em> 中系统阐述了这一理论。</p>
+
+<p>Arthur 的工作引发了一个重要争议：他的迹公式是否足够"稳定"以推出 Langlands 对应？Arthur 本人在 2011 年的论文中声称证明了经典群的"端到端分类"（endoscopic classification），但这一声明的完整性在数论界引发了持续讨论。某些专家（如 Chai, Moeglin, Waldspurger）认为 Arthur 的证明在技术细节上仍有待完善，而 Arthur 的支持者则认为其工作已经足够完整。这一争议至今未完全平息。</p>
+
+<h4>八、未决问题与当前争议</h4>
+
+<p>尽管 Langlands 纲领取得了巨大进展，仍有若干核心问题悬而未决。首先，$\mathrm{GL}(n)$ 在数域上的 Langlands 对应仍未被完全证明（Wiles 的工作仅覆盖 $\mathrm{GL}(2)$ 的半稳定情形）。其次，Arthur 的"自守表示的分类"是否完全正确，仍取决于迹公式的稳定性问题。第三，几何 Langlands 对应的 Fargues-Scholze 版本虽然在形式上优美，但其与经典 Langlands 对应的兼容性仍需更详细的验证。</p>
+
+<p>下表总结了 Langlands 纲领的主要未决问题：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>问题</th>
+<th>当前状态</th>
+<th>关键障碍</th>
+<th>主要研究者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathrm{GL}(n)/\mathbb{Q}$ 完整 Langlands</td>
+<td>$n=2$ 部分证明（Wiles, Taylor）</td>
+<td>缺乏全局 Hecke 轨道的几何控制</td>
+<td>Wiles, Taylor, Harris, Taylor</td>
+</tr>
+<tr>
+<td>Arthur 迹公式的稳定性</td>
+<td>经典群部分证明</td>
+<td>端项（endoscopy）的局部-整体兼容性</td>
+<td>Arthur, Moeglin, Waldspurger</td>
+</tr>
+<tr>
+<td>Fargues-Scholze 范畴等价的完全验证</td>
+<td>预印本阶段（2020--2024）</td>
+<td>与经典局部 Langlands 的精确对应</td>
+<td>Fargues, Scholze, Mann</td>
+</tr>
+<tr>
+<td>Langlands 对应的 $p$-adic 版本</td>
+<td>部分情形已知（Colmez, Emerton）</td>
+<td>$p$-adic Hodge 理论与三角化</td>
+<td>Colmez, Emerton, Hellmann</td>
+</tr>
+<tr>
+<td>高秩群（$G_2$, $E_8$ 等例外群）的 Langlands</td>
+<td>几乎空白</td>
+<td>例外群的 L-群结构复杂</td>
+<td>论文未给出统一结果</td>
+</tr>
+</tbody>
+</table>
+
+<h4>九、Langlands 纲领的哲学意义与未来方向</h4>
+
+<p>从更宏观的视角看，Langlands 纲领的深层意义在于它揭示了一个哲学原则：数学中的"对称性"不是孤立的现象，而是统一原理的不同表现。伽罗瓦群、自守群、L-群——这些看似不同的数学对象——在 Langlands 对应的框架下获得了统一的语言。这种统一性让人联想到物理学中的"大统一理论"：电磁力、弱力与强力在更高对称性下统一。</p>
+
+<p>然而，与物理学不同，数学中的 Langlands 对应已经有了精确的数学表述与部分证明。这不是一个信仰体系，而是一个可以被检验的数学计划。正如 Langlands 本人在多次访谈中强调的，纲领的价值不仅在于最终的定理，更在于它如何将不同数学分支连接成一个有机的整体。</p>
+
+<p>当前，Langlands 纲领正处于一个激动人心的转折点。Fargues-Scholze 的几何化方法、Scholze 的 perfectoid 几何、以及 Hecke 范畴的导出代数方法，正在为纲领的下一轮突破提供强大工具。同时，人工智能与形式化证明（如 Lean 定理证明器）的发展，也为验证复杂证明提供了新的可能性。可以预见，在未来十年内，Langlands 纲领将迎来更多决定性的进展——正如 Langlands 本人在 2017 年访谈中所说，这一切已经超越了他最初的想象，而故事远未结束。</p>

@@ -1,0 +1,73 @@
+{
+ "id": "theory-sobolev",
+ "title": "Sobolev 空间与弱解",
+ "direction": "pa",
+ "prereq": [],
+ "plain": "经典微积分要求函数处处可微，但偏微分方程的解往往不满足这一条件。Sobolev 空间将可微性的概念弱化：不再要求导数逐点存在，而是要求导数在积分（Lebesgue）意义下存在，称为弱导数。通过能量范数来度量函数的「光滑程度」，我们得以在一个完备的赋范空间中研究偏微分方程的解。这一框架的核心优势在于：许多物理问题（如弹性力学、热传导）的自然提法就是能量最小化问题，而能量恰好可以用 Sobolev 范数来控制。弱解的存在性、唯一性和正则性问题因此成为现代偏微分方程理论的基石。",
+ "definition": "设 $\\Omega \\subset \\mathbb{R}^n$ 为开集，$k$ 为非负整数，$1 \\le p < \\infty$。Sobolev 空间 $W^{k,p}(\\Omega)$ 定义为所有弱导数 $D^\\alpha u$（$|\\alpha| \\le k$）均属于 $L^p(\\Omega)$ 的局部可积函数 $u$ 所构成的空间，赋予范数 $$\\|u\\|_{W^{k,p}}^p = \\sum_{|\\alpha| \\le k} \\|D^\\alpha u\\|_{L^p}^p.$$ 其中 $\\alpha = (\\alpha_1, \\ldots, \\alpha_n)$ 为多重指标，$|\\alpha| = \\alpha_1 + \\cdots + \\alpha_n$，$D^\\alpha = \\partial^{\\alpha_1}_{x_1} \\cdots \\partial^{\\alpha_n}_{x_n}$。当 $p = 2$ 时，$W^{k,2}(\\Omega)$ 记为 $H^k(\\Omega)$，是 Hilbert 空间，内积为 $\\langle u, v \\rangle_{H^k} = \\sum_{|\\alpha| \\le k} \\int_\\Omega D^\\alpha u \\, D^\\alpha v \\, dx$。空间 $W_0^{k,p}(\\Omega)$ 是 $C_c^\\infty(\\Omega)$ 在 $W^{k,p}$ 范数下的闭包，对应零边界条件。",
+ "formula": "$$\\|u\\|_{W^{k,p}}^p = \\sum_{|\\alpha| \\le k} \\|D^\\alpha u\\|_{L^p}^p$$",
+ "variables": [
+  {
+   "sym": "u",
+   "meaning": "定义在开集 $\\Omega$ 上的函数，属于 $L^p_{\\text{loc}}(\\Omega)$"
+  },
+  {
+   "sym": "\\Omega",
+   "meaning": "$\\mathbb{R}^n$ 中的开区域，定义函数的定义域"
+  },
+  {
+   "sym": "k",
+   "meaning": "弱导数的最高阶数，非负整数"
+  },
+  {
+   "sym": "p",
+   "meaning": "Lebesgue 指数，$1 \\le p < \\infty$，控制积分的可积性"
+  },
+  {
+   "sym": "\\alpha",
+   "meaning": "多重指标 $(\\alpha_1, \\ldots, \\alpha_n)$，$\\alpha_i$ 为非负整数"
+  },
+  {
+   "sym": "|\\alpha|",
+   "meaning": "多重指标的阶，$\\alpha_1 + \\cdots + \\alpha_n$"
+  },
+  {
+   "sym": "D^\\alpha u",
+   "meaning": "$u$ 的弱导数，满足分部积分恒等式 $\\int u D^\\alpha \\varphi \\, dx = (-1)^{|\\alpha|} \\int (D^\\alpha u) \\varphi \\, dx$ 对所有测试函数 $\\varphi \\in C_c^\\infty(\\Omega)$ 成立"
+  },
+  {
+   "sym": "\\|D^\\alpha u\\|_{L^p}",
+   "meaning": "弱导数 $D^\\alpha u$ 的 $L^p$ 范数，即 $\\left(\\int_\\Omega |D^\\alpha u|^p \\, dx\\right)^{1/p}$"
+  }
+ ],
+ "derivation": "Sobolev 空间的构造始于对经典分部积分公式的推广。若 $u$ 在 $\\Omega$ 上经典可微，$\\varphi \\in C_c^\\infty(\\Omega)$，则反复分部积分得 $$\\int_\\Omega (D^\\alpha u) \\varphi \\, dx = (-1)^{|\\alpha|} \\int_\\Omega u (D^\\alpha \\varphi) \\, dx.$$ 我们将此式作为弱导数的定义：若存在函数 $v \\in L^1_{\\text{loc}}(\\Omega)$ 使得对所有测试函数 $\\varphi$ 上式成立（左边 $v$ 替换 $D^\\alpha u$），则称 $v$ 为 $u$ 的 $\\alpha$ 阶弱导数。这一定义的关键优势在于：弱导数若存在则唯一（a.e.），且经典导数是弱导数的特例。由此，$W^{k,p}(\\Omega)$ 在范数下是完备的（Banach 空间），这可以通过构造 Cauchy 列并利用 $L^p$ 空间的完备性和弱导数的闭性来证明。完备性保证了变分方法（如极小化序列）的收敛性，这是弱解存在性理论的基础。",
+ "example": "考虑一维模型问题：在区间 $\\Omega = (0,1)$ 上求 $u$ 使得 $-u'' = f$，边界条件 $u(0) = u(1) = 0$，其中 $f \\in L^2(0,1)$。弱提法为：求 $u \\in H_0^1(0,1)$ 使得对所有 $v \\in H_0^1(0,1)$ 有 $$\\int_0^1 u' v' \\, dx = \\int_0^1 f v \\, dx.$$ 取 $f(x) = 1$（常数），经典解为 $u(x) = \\frac{x(1-x)}{2}$。验证：$u'(x) = \\frac{1-2x}{2}$，$u''(x) = -1$，满足方程。计算能量范数：$\\|u\\|_{H^1}^2 = \\int_0^1 \\left(\\frac{x(1-x)}{2}\\right)^2 dx + \\int_0^1 \\left(\\frac{1-2x}{2}\\right)^2 dx = \\frac{1}{120} + \\frac{1}{12} = \\frac{11}{120} \\approx 0.0917$。Lax-Milgram 定理保证弱解存在唯一，且 $\\|u\\|_{H^1} \\le \\frac{1}{\\sqrt{2}} \\|f\\|_{L^2}$（由 Poincaré 不等式推出）。",
+ "pseudocode": [
+  "function weak_solution_solver(domain Omega, source f, order k, exponent p):",
+  "    # 1. 构造有限元网格 discretization of Omega",
+  "    mesh = generate_mesh(Omega, h=0.01)",
+  "    # 2. 定义试探空间 V_h subset of W^{k,p}(Omega)",
+  "    basis = build_FEM_basis(mesh, degree=k)",
+  "    # 3. 组装刚度矩阵 A_ij = a(phi_j, phi_i)",
+  "    A = assemble_stiffness(basis, bilinear_form)",
+  "    # 4. 组装载荷向量 b_i = <f, phi_i>",
+  "    b = assemble_load(basis, f)",
+  "    # 5. 施加 Dirichlet 边界条件",
+  "    apply_boundary_constraints(A, b, boundary_dofs)",
+  "    # 6. 求解线性系统 A u = b",
+  "    u_coeffs = solve(A, b)",
+  "    # 7. 计算能量范数 ||u||_{W^{k,p}}",
+  "    energy_norm = compute_sobolev_norm(u_coeffs, basis, k, p)",
+  "    return u_coeffs, energy_norm"
+ ],
+ "limits": [
+  "Sobolev 嵌入定理 $W^{k,p}(\\Omega) \\hookrightarrow L^q(\\Omega)$ 要求 $k - n/p > 0$（临界情形）或 $k - n/p \\ge 0$（边界情形 $q = \\infty$ 需严格不等式）；当 $kp = n$ 时嵌入进入所有有限 $q$ 但不进入 $L^\\infty$，这是临界维度失效的典型例子。",
+  "当区域 $\\Omega$ 不具有锥条件（cone condition）或 Lipschitz 边界时，Poincaré 不等式和 Sobolev 嵌入可能失效，例如「扇形区域」$\\{(r,\\theta): 0 < r < 1, 0 < \\theta < \\alpha(r)\\}$ 当 $\\alpha(r) \\to 0$ 时嵌入常数可能无界。",
+  "对于 $p = 1$ 的情形，$W^{k,1}(\\Omega)$ 不是自反空间，弱解的存在性不能直接由极小化序列的弱收敛获得；此时需考虑 BV 空间（有界变差函数空间）作为替代框架。",
+  "弱解的正则性（regularity）并不自动成立：即使 $f$ 非常光滑，若区域 $\\Omega$ 有非凸角（如 L 形区域），解在角点处可能出现奇异性，$u$ 不属于 $H^2$。正则性依赖于区域的几何性质和算子的椭圆性。"
+ ],
+ "system_note": "本卡为偏微分方程理论的核心入口，后续椭圆正则性理论、De Giorgi-Moser 迭代、以及 Navier-Stokes 弱解（Leray 1934）均建立在此框架之上。",
+ "papers": [
+  "paper-leray-1934"
+ ]
+}

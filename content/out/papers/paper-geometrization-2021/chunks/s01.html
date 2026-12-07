@@ -1,0 +1,88 @@
+<h3>一、问题史与上一代方法的瓶颈</h3>
+
+<p>局部朗兰兹对应 (Local Langlands Correspondence, LLC) 的核心目标可以追溯到一个极为朴素的愿望：为每个连通约化 $p$ 进代数群 $G$ 定义在局部域 $E$ 上、且带固定中心特征的不可约光滑表示 $\pi$，找到与之配对的朗兰兹参数 $\varphi: W_E \to {}^cG$，使得 $L$-函数、$\varepsilon$-因子与 $L$-嵌入在两侧完全吻合。这里 $W_E$ 是 $E$ 的 Weil–Deligne 群，${}^cG$ 是 $G$ 的 Langlands 对偶群。这一对应若成立，将把看似毫无关联的两大对象——$p$ 进群的光滑表示与 Galois 表示——纳入同一个分类框架中。然而，从 Langlands 在 1960 年代提出这一猜想到 Fargues–Scholze 在 2021 年给出几何化纲领，整整六十年的努力始终面临一个根本性困难：经典方法依赖迹公式与整体–局部比较策略，缺乏对 LLC 本身的内在几何理解。</p>
+
+<p><strong>Langlands 的原始框架与迹公式方法。</strong>Langlands 最初将 LLC 嵌入整体朗兰兹纲领的自守谱分解中。其基本逻辑是：若整体 LLC 成立，则可以通过迹公式 (trace formula) 将局部信息从整体信息中"剥离"出来。具体而言，Arthur 截断迹公式给出了 $L^2(G(\mathbb{A}_E))$ 上不变分布的展开：</p>
+
+$$f \mapsto \int_{Z(\mathbb{A}_E)G(E)\backslash G(\mathbb{A}_E)} K_f(x,x)\,dx = \sum_{\chi} \sum_{\pi} \operatorname{tr}(\pi(f)) \cdot m(\Gamma, \pi)$$
+
+<p>其中 $K_f$ 是核函数，$m(\Gamma, \pi)$ 是自守谱的 multiplicities。若能将右侧按 $L$-不可表示论数据分组，则左侧的局部轨道积分应当匹配局部 $L$-包中的迹。这一策略在整体上由 Arthur (2013) 通过椭圆迹公式的精细稳定化基本完成，但在局部层面，从迹公式反推 LLC 的双射性质面临严重的技术障碍。</p>
+
+<p><strong>Harris–Taylor 与 Henniart 的突破及其局限。</strong>对于 $G = \mathrm{GL}_n$，局部 LLC 在世纪之交取得了决定性进展。Harris–Taylor (2001) 和 Henniart (2000) 独立证明了 $\mathrm{GL}_n$ 的局部 Langlands–Jacquet–Langlands 对应。Harris–Taylor 的方法本质上是将局部问题嵌入到一个全局设置中：利用 Shimura 簇的 $\ell$-进上同调实现 $\mathrm{GL}_n(E)$ 的表示，然后通过整体 LLC（此时由 Lafforgue 在函数域情形完成）将上同调分解为自守表示，再提取局部信息。Henniart 则发展了更精细的迹公式比较方法，在 $p$-进域上建立了 $\mathrm{GL}_n$ 的局部 Langlands 对应，并证明了该对应与局部 $\varepsilon$-因子的兼容性。Scholze (2013) 后来利用完美空间理论给出了一个更简洁的证明，通过局部 Shimura 簇（即 Hodge–Tate 周期域）的几何直接构造了对应。</p>
+
+<p>然而，这些方法存在三个关键局限。第一，它们本质上是"群特定"的：每个群的 LLC 需要独立的、高度技术性的证明，缺乏统一框架。第二，Harris–Taylor 方法依赖整体输入，这意味着局部 LLC 的成立并非因为局部本身具有某种几何结构，而是因为它"继承"了整体结果。第三，对于非 $\mathrm{GL}_n$ 的约化群（如 $\mathrm{GSp}_4$、$\mathrm{GO}_n$ 等），经典方法几乎无能为力，因为不存在可用的 Shimura 簇或合适的整体设置。</p>
+
+<p><strong>整体几何化的成功与局部层面的空白。</strong>与局部层面的停滞形成鲜明对比的是，整体朗兰兹纲领的几何化取得了巨大成功。Lafforgue (2002) 利用函数域 $X$ 上的模栈 $\mathrm{Bun}_G$（即 $G$-主丛的模叠）证明了整体 Langlands 对应。其核心思想是：$\mathrm{Bun}_G$ 上的 Hecke 算子（由 Hecke 对应诱导）作用在 $\ell$-进上同调 $H^*(\mathrm{Bun}_G, \overline{\mathbb{Q}}_\ell)$ 上，而整体 LLC 等价于 Hecke 算子代数的谱与此上同调的谱分解之间的对应。V. Lafforgue 的工作建立了一个关键的几何事实：$\mathrm{Bun}_G$ 上的 Hecke 特征值可以参数化整个自守谱。</p>
+
+<p>这一几何化策略之所以在整体层面成功，关键在于函数域上的算术曲面提供了足够的几何自由度：模空间 $\mathrm{Bun}_G$ 是一个有限维代数叠，Hecke 对应在其上定义了良好的代数对应，上同调理论（Deligne 的 $\ell$-进上同调）在此完全适用。但在局部层面，试图复制这一策略时遇到了根本性障碍。</p>
+
+<p><strong>局部几何化的根本困难：无穷维与缺乏全局函数。</strong>局部域 $E$ 上的 $G$-主丛的模空间不再有类似函数域上 $\mathrm{Bun}_G$ 的有限维几何结构。具体而言，$G(E)$ 的光滑表示范畴 $\mathrm{Rep}(G(E))$ 中的对象是无穷维的：它们不是任何有限型概形上的层，而是拓扑向量空间（通常是 $p$-进完备的）。这导致以下具体的技术瓶颈：</p>
+
+<p>第一，Hecke 算子的作用无法在有限维空间上实现。对于 $\mathrm{GL}_n(E)$，Hecke 代数 $\mathcal{H}(G(E), K)$（$K$ 为超主致子群）是非Noetherian的，其上的模是无穷维的，无法直接应用代数几何中的上同调工具。第二，不存在自然的"基空间"来承载 LLC。在整体情形中，$\mathrm{Bun}_G$ 本身就是基空间；但在局部情形中，我们需要一个几何对象来参数化所有可能的 Galois 表示或 $\sigma$-共轭类。第三，Fargues (2015) 曾尝试在 $\mathrm{Bun}_G$ 上直接定义 Hecke 范畴，但缺乏一个合适的"系数曲线"来编码 $p$-进 Hodge–Tate 信息，导致框架不完整。</p>
+
+<p><strong>Kottwitz 集与等位类：离散数据的几何化尝试。</strong>Kottwitz (1984, 1997) 引入了集合 $B(G)$——$G$ 在 $E$ 上的 $\sigma$-共轭类的集合——作为局部 LLC 中参数化的基础。对于 $G = \mathrm{GL}_n$，Kottwitz 证明了：</p>
+
+$$B(\mathrm{GL}_n) \cong \mathbb{Z}_{\geq 0}^n / S_n$$
+
+<p>即 $n$ 元非负整数在对称群作用下的商集。这个集合在 Steinberg 表示的分类、Springer 对应以及局部 Shimura 簇的分层中扮演了核心角色。然而，$B(G)$ 本身只是一个离散集合，它缺乏足够的几何结构来承载 LLC 的连续性（如参数之间的形变族）。Fargues 的关键洞察是：需要一个"连续化"的几何对象来替代 $B(G)$，而这个对象应当来自 $p$-进 Hodge 理论的自然几何——即 Fargues–Fontaine 曲线。</p>
+
+<p><strong>上一代方法的系统性瓶颈总结。</strong>下表总结了经典方法的主要策略、核心工具及其失效条件：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>代表人物</th>
+<th>核心工具</th>
+<th>适用范围</th>
+<th>失效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>迹公式比较</td>
+<td>Henniart (2000)</td>
+<td>Arthur 截断迹公式、稳定迹公式</td>
+<td>$\mathrm{GL}_n$，部分经典群</td>
+<td>非 $\mathrm{GL}_n$ 群缺乏整体设置；无法给出内在几何解释</td>
+</tr>
+<tr>
+<td>整体–局部剥离</td>
+<td>Harris–Taylor (2001)</td>
+<td>Shimura 簇上同调、整体 LLC</td>
+<td>$\mathrm{GL}_n$</td>
+<td>依赖整体输入；对非 Shimura 群无适用性</td>
+</tr>
+<tr>
+<td>完美空间局部方法</td>
+<td>Scholze (2013)</td>
+<td>完美空间、Hodge–Tate 周期</td>
+<td>$\mathrm{GL}_n$</td>
+<td>未推广到一般约化群；未建立谱分解框架</td>
+</tr>
+<tr>
+<td>Hecke 轨道纯表示论</td>
+<td>Fargues (2015)</td>
+<td>$\mathrm{Bun}_G$ 上的 Hecke 范畴</td>
+<td>概念性框架</td>
+<td>缺少 $p$-进 Hodge 理论的几何输入；无法处理无穷维模空间上的 D-模</td>
+</tr>
+<tr>
+<td>整体几何化（函数域）</td>
+<td>Lafforgue (2002)</td>
+<td>$\mathrm{Bun}_G$ 模叠、Hecke 对应</td>
+<td>函数域上的整体 LLC</td>
+<td>无法直接移植到局部域；局部域缺乏曲线几何</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>为什么此时必须换语言。</strong>Fargues–Scholze 的几何化纲领之所以在 2021 年成为可能，依赖于三个此前十年内成熟的技术基础。第一，Scholze 的完美空间理论 (perfectoid spaces, 2012) 提供了 Fargues–Fontaine 曲线的严格几何模型，使得 $p$-进 Hodge–Tate 序列可以被几何化为一个完美空间上的层论问题。第二，派生代数几何 (derived algebraic geometry) 的快速发展——特别是 Lurie、Bhatt–Scholze 等人的工作——使得在无穷维对象上定义 D-模范畴与 6-函子形式化成为可能。第三，Scholze 的液体向量空间理论 (liquid vector spaces, 2022) 为处理 $p$-进拓扑向量空间提供了与派生几何兼容的语言，解决了"在什么范畴上工作"这一基础性问题。</p>
+
+<p>这三者的汇合使得一个此前无法想象的陈述变得精确：将 $\mathrm{Rep}(G(E))$ 实现为某个几何栈上的 D-模范畴，使得 LLC 成为该范畴的谱分解。具体而言，Fargues–Fontaine 曲线 $X$ 的类标记空间 $\mathrm{Bun}_G$ 的每个连通分支由 $B(G)$ 中的元素标记，而 Hecke 栈</p>
+
+$$\mathrm{Hck}_{G,b} \subset G(E)/G(\mathcal{O}_E) \times \mathrm{Bun}_G \times \mathrm{Bun}_G$$
+
+<p>的几何结构（其维数由绝对半单性与共轭类 $\mu$ 决定）编码了 Hecke 算子的本征值信息。谱曲线——即 Langlands 参数空间——则通过 Bernstein 中心与 Hecke 特征簇的对应自然出现。这一整套架构在 2015 年之前是不可想象的，因为它需要的几何输入（Fargues–Fontaine 曲线的完美空间结构）和代数工具（派生几何与液体向量空间）在当时均不存在或不成熟。Fargues–Scholze 的工作正是站在这些技术基础的交汇点上，将局部朗兰兹对应从一个依赖外部输入的分析性陈述，转变为一个具有内在几何结构的谱论问题，从而为未来十年的深入研究奠定了不可动摇的基础。</p>

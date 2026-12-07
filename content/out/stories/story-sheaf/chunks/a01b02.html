@@ -1,0 +1,185 @@
+<h4>瓶颈与代价</h4>
+
+<p>雾气在大教堂的尖顶上凝成水珠，沿着石缝缓缓滑落。小层站在台阶前，怀里抱着 34 个片段，每一个都在微微颤抖。她抬头看了一眼大门——两扇铜门已经焊死了，焊缝还在冒着青烟。守门人没有留话，只留下一张纸条，钉在门框上，字迹潦草：</p>
+
+<p style="text-align:center;font-style:italic;">"此路不通。请走侧门。——R"</p>
+
+<p>小层愣了一下。侧门？环城守门人——那个用素理想决定哪些门打开、哪些门关闭的存在——什么时候变得如此不近人情了？她低头看那张纸条，发现背面还有一行小字，几乎看不清：</p>
+
+<p style="text-align:center;font-style:italic;">"正门需要整体截面。你没有。"</p>
+
+<p>她攥紧了纸条。她知道守门人说得对。环城守门人管辖的环 $R$ 决定了大教堂 $\mathrm{Spec}\, R$ 的每一个房间——每个素理想 $\mathfrak{p} \in \mathrm{Spec}\, R$ 都是一扇门，门后面是一个局部环 $R_{\mathfrak{p}}$。要正门大开，小层必须证明自己携带的凝聚层 $F$ 在整体上有截面，也就是说，存在一个元素 $s \in \Gamma(\mathrm{Spec}\, R, F)$，使得 $s$ 在每个局部环 $R_{\mathfrak{p}}$ 上的茎 $F_{\mathfrak{p}}$ 都与她携带的局部数据相容。</p>
+
+<p>但她没有这样的整体截面。她只有 34 个片段。</p>
+
+<p>"34 个片段，"她自言自语，"如果每个片段对应一个仿射开集 $U_i$，那我需要的是……"</p>
+
+<p>她从怀里掏出一个片段，摊开在石阶上。片段上写着局部数据：在仿射开集 $U_i = \mathrm{Spec}\, A_i$ 上的 $A_i$-模 $M_i$。如果这些局部数据能够拼成一个整体截面，那么它们必须满足粘合条件——在交叠区域 $U_i \cap U_j$ 上，两个片段的限制必须一致。用数学语言来说，她需要 Čech 复形的零阶上同调：</p>
+
+<p>$$\check{C}^0(\{U_i\}, F) = \prod_i F(U_i) \xrightarrow{\;\delta^0\;} \check{C}^1(\{U_i\}, F) = \prod_{i<j} F(U_i \cap U_j)$$</p>
+
+<p>其中 $\delta^0$ 是把 $(s_i)$ 映到 $(s_i|_{U_i \cap U_j} - s_j|_{U_i \cap U_j})$ 的协边界映射。如果 $H^0(\check{C}^\bullet, F) = \ker \delta^0$ 非空，那么整体截面存在。但如果 $\delta^0$ 的像是非平凡的，那么一阶上同调群 $H^1(\mathrm{Spec}\, R, F) = \mathrm{coker}\, \delta^0$ 就不会为零——这就是障碍。</p>
+
+<p>小层数了数。34 个片段，对应 34 个仿射开集。交叠区域的数量远不止这个数——她粗略估算了一下，至少有 200 多个交集需要检查粘合条件。每一个交集都是一次"对齐"的考验：片段 $M_i$ 在 $U_i \cap U_j$ 上的限制 $M_i|_{U_i \cap U_j}$ 必须和 $M_j|_{U_i \cap U_j}$ 完全一致，否则它们就拼不起来。</p>
+
+<p>她翻开片段，逐一检查。前 10 个片段对齐顺利——在交叠区域上，限制模同构，数据吻合。她松了口气。但第 11 个片段出了问题。</p>
+
+<p>"不对，"她低声说，"这里的限制不一样。"</p>
+
+<p>片段 11 和片段 17 在交叠区域 $U_{11} \cap U_{17}$ 上出现了分歧。片段 11 说，在这个区域上，截面应该是 $a$；片段 17 说，截面应该是 $b$。而 $a \neq b$。她试图找一个整体截面 $s$ 来同时满足两者，但 $s|_{U_{11} \cap U_{17}}$ 不可能同时等于 $a$ 和 $b$。</p>
+
+<p>这就是障碍。一阶障碍。</p>
+
+<p>她把这个发现记在笔记本上，画了一个简单的表格，记录每个片段的对齐状态：</p>
+
+<table style="width:100%;border-collapse:collapse;">
+<thead>
+<tr style="background-color:#2c3e50;color:#ecf0f1;">
+<th style="padding:8px;border:1px solid #bdc3c7;">片段编号</th>
+<th style="padding:8px;border:1px solid #bdc3c7;">对应仿射开集</th>
+<th style="padding:8px;border:1px solid #bdc3c7;">局部模</th>
+<th style="padding:8px;border:1px solid #bdc3c7;">对齐状态</th>
+<th style="padding:8px;border:1px solid #bdc3c7;">障碍类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:6px;border:1px solid #bdc3c7;">1–10</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">$U_1, \ldots, U_{10}$</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">$M_1, \ldots, M_{10}$</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">全部对齐</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">无</td>
+</tr>
+<tr style="background-color:#fdf2e9;">
+<td style="padding:6px;border:1px solid #bdc3c7;">11</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">$U_{11}$</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">$M_{11}$</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">与 17 冲突</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">$H^1$ 一阶障碍</td>
+</tr>
+<tr>
+<td style="padding:6px;border:1px solid #bdc3c7;">12–16</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">$U_{12}, \ldots, U_{16}$</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">$M_{12}, \ldots, M_{16}$</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">全部对齐</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">无</td>
+</tr>
+<tr style="background-color:#fdf2e9;">
+<td style="padding:6px;border:1px solid #bdc3c7;">17</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">$U_{17}$</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">$M_{17}$</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">与 11 冲突</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">$H^1$ 一阶障碍</td>
+</tr>
+<tr>
+<td style="padding:6px;border:1px solid #bdc3c7;">18–34</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">$U_{18}, \ldots, U_{34}$</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">$M_{18}, \ldots, M_{34}$</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">待检查</td>
+<td style="padding:6px;border:1px solid #bdc3c7;">待定</td>
+</tr>
+</tbody>
+</table>
+
+<p>她继续往下检查。片段 18 到 23 对齐顺利。片段 24 和片段 29 之间又出现了冲突——这次更隐蔽，不是直接的数据不匹配，而是在交叠区域的三重交集 $U_{24} \cap U_{29} \cap U_{31}$ 上，三个片段的限制两两一致，但三重一致性要求一个额外的条件，这个条件没有被满足。</p>
+
+<p>"三重交集，"她皱起眉头，"这意味着障碍可能不止一阶。"</p>
+
+<p>她想起守门人曾经提到过的一个概念：Čech 上同调的高阶群。一阶上同调 $H^1$ 衡量的是两两粘合的障碍，二阶上同调 $H^2$ 衡量的是三重粘合的障碍，以此类推。如果 $H^2(\mathrm{Spec}\, R, F)$ 非零，那么即使所有两两粘合条件都满足，三重粘合也可能失败。</p>
+
+<p>但她也知道，对于仿射概形 $\mathrm{Spec}\, R$ 上的凝聚层，Serre 消失定理告诉她，当 $i > 0$ 时，$H^i(\mathrm{Spec}\, R, F) = 0$。也就是说，在仿射概形上，所有高阶上同调都消失，一阶障碍不会真正出现。</p>
+
+<p>问题在于：大教堂 $\mathrm{Spec}\, R$ 是仿射的，但她的片段来自环城，环城不一定是仿射的。如果环城是一个射影概形，或者更一般地，一个非仿射的概形 $X$，那么 $H^1(X, F)$ 就可能非零。</p>
+
+<p>她站在大教堂的台阶上，怀里的 34 个片段突然变得沉重起来。</p>
+
+<p>"所以，"她喃喃自语，"代价是什么？"</p>
+
+<p>她翻开笔记本的最后一页，开始算账。这不是经济上的账，而是数学上的账——每一种资源、每一步操作、每一个可能的路径，都有它的代价。</p>
+
+<table style="width:100%;border-collapse:collapse;">
+<thead>
+<tr style="background-color:#1a5276;color:#f9f9f9;">
+<th style="padding:8px;border:1px solid #aab7b8;">资源/步骤</th>
+<th style="padding:8px;border:1px solid #aab7b8;">数量</th>
+<th style="padding:8px;border:1px solid #aab7b8;">代价</th>
+<th style="padding:8px;border:1px solid #aab7b8;">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:6px;border:1px solid #aab7b8;">仿射开集覆盖</td>
+<td style="padding:6px;border:1px solid #aab7b8;">34 个 $U_i$</td>
+<td style="padding:6px;border:1px solid #aab7b8;">每个开集需要指定一个环 $A_i$</td>
+<td style="padding:6px;border:1px solid #aab7b8;">覆盖必须是有限仿射开集</td>
+</tr>
+<tr>
+<td style="padding:6px;border:1px solid #aab7b8;">两两交集检查</td>
+<td style="padding:6px;border:1px solid #aab7b8;">$\binom{34}{2} = 561$ 对</td>
+<td style="padding:6px;border:1px solid #aab7b8;">每对需要计算限制模的同构</td>
+<td style="padding:6px;border:1px solid #aab7b8;">已发现 2 对冲突</td>
+</tr>
+<tr style="background-color:#fdebd0;">
+<td style="padding:6px;border:1px solid #aab7b8;">三重交集检查</td>
+<td style="padding:6px;border:1px solid #aab7b8;">$\binom{34}{3} = 5984$ 组</td>
+<td style="padding:6px;border:1px solid #aab7b8;">每组需要验证三重粘合条件</td>
+<td style="padding:6px;border:1px solid #aab7b8;">已发现 1 组失败</td>
+</tr>
+<tr>
+<td style="padding:6px;border:1px solid #aab7b8;">一阶障碍类</td>
+<td style="padding:6px;border:1px solid #aab7b8;">至少 1 个</td>
+<td style="padding:6px;border:1px solid #aab7b8;">需要找到上同调类 $c \in H^1(X, F)$</td>
+<td style="padding:6px;border:1px solid #aab7b8;">障碍类非零意味着整体截面不存在</td>
+</tr>
+<tr style="background-color:#fdebd0;">
+<td style="padding:6px;border:1px solid #aab7b8;">时间成本</td>
+<td style="padding:6px;border:1px solid #aab7b8;">未知</td>
+<td style="padding:6px;border:1px solid #aab7b8;">取决于概形 $X$ 的复杂度</td>
+<td style="padding:6px;border:1px solid #aab7b8;">若 $X$ 是射影空间，计算量指数增长</td>
+</tr>
+</tbody>
+</table>
+
+<p>5984 组三重交集。每组都要检查。而她才刚刚开始。</p>
+
+<p>她把笔记本合上，深吸一口气。雾气已经散了一些，大教堂的正面露了出来——那是一座由素理想砌成的建筑，每块石头都是一个 $\mathfrak{p} \in \mathrm{Spec}\, R$，石缝里流淌着局部环 $R_{\mathfrak{p}}$ 的胶水。大门虽然焊死了，但侧门确实存在——一扇窄窄的木门，上面刻着一行字：</p>
+
+<p style="text-align:center;font-style:italic;">"进入者须知：此门通向局部化。你将失去整体视角，只能看到每个素理想附近的局部世界。"</p>
+
+<p>小层犹豫了。她怀里的 34 个片段本来就是局部数据——每个片段对应一个仿射开集上的模。如果她走进侧门，她将面临一个选择：是继续在局部世界里修补这些片段，试图找到某种粘合的方式；还是放弃整体截面，承认 $H^1(X, F) \neq 0$ 意味着整体截面根本不存在。</p>
+
+<p>这是一个代价。一个数学上的代价。</p>
+
+<p>她想起守门人曾经说过的话："层不是物体，小层。层是局部数据的规则。你携带的不是 34 个独立的片段，而是一个凝聚层 $F$ 在不同开集上的限制。它们是同一个东西的不同侧面。"</p>
+
+<p>"但如果它们拼不起来呢？"她当时问。</p>
+
+<p>守门人沉默了很久，然后说："那就说明，这个世界有障碍。障碍不是你的错。"</p>
+
+<p>现在，她站在侧门前，终于理解了这句话的意思。障碍不是她的错。$H^1(X, F) \neq 0$ 不是她的失败，而是概形 $X$ 和层 $F$ 的内在性质。她无法改变这一点，就像她无法改变素理想 $\mathfrak{p}$ 的余维数一样。</p>
+
+<p>但她可以往前走。</p>
+
+<p>她推开了侧门。</p>
+
+<p>门后是一条狭窄的走廊，墙壁上挂满了镜子——每面镜子都是一个局部环 $R_{\mathfrak{p}}$，映出她自己的倒影，但每个倒影都略有不同。在镜子 1 里，她是一个 $A_1$-模；在镜子 2 里，她是一个 $A_2$-模；在镜子 34 里，她是一个 $A_{34}$-模。34 面镜子，34 个她。</p>
+
+<p>她走到走廊尽头，发现一扇小窗，窗外是环城的方向。她能看到大教堂的尖顶，看到雾已经散去，阳光洒在石头上。她也能看到更远的地方——上同调海关的轮廓，模空间集市的帐篷，棱镜塔的影子，以及朗兰兹电台的天线。</p>
+
+<p>34 个片段在她怀里安静了下来。也许它们知道，前方还有很长的路。</p>
+
+<p>她回头看了一眼笔记本上的表格。561 对两两交集，5984 组三重交集。她已经检查了 23 对，发现了 2 对冲突。还有 539 对没有检查。</p>
+
+<p>代价是巨大的。但小层已经没有退路了。</p>
+
+<p>她把笔记本塞进怀里，抱紧 34 个片段，走进了走廊深处。镜子在她身后依次亮起，又依次熄灭。最后两面镜子熄灭时，走廊陷入黑暗。她听见自己的脚步声在石壁间回荡，像是一个层在概形上滑行时发出的微弱声音。</p>
+
+<p>黑暗中，她听见一个声音——不是守门人的，不是海关的，也不是集市摊贩的。那个声音从很远的地方传来，像是从棱镜塔的深处，又像是从朗兰兹电台的天线上传来的：</p>
+
+<p style="text-align:center;font-style:italic;">"整体截面不一定存在。但局部数据永远诚实。"</p>
+
+<p>小层停下脚步，想了很久。然后她继续往前走。</p>
+
+<p>走廊的尽头有一扇门。门上没有任何标记，只有一个把手。她握住把手，感觉到金属的冰冷。她推开门。</p>
+
+<p>外面是概形大教堂的内部。</p>

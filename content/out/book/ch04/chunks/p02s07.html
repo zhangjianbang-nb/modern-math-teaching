@@ -1,0 +1,93 @@
+<h3>模空间与稳定性 · 未来与自测</h3>
+
+<p>模空间理论走到今天，已经不再是一个"造空间"的工程，而是一整套关于"何时可以分类、分类的结果是什么形状"的思想体系。回顾本部分的全部脉络——从经典不变量到 GIT 商，从稳定性的多重面孔到模空间的奇异性——我们需要一个更高层次的自测框架：哪些核心问题已经解决？哪些只是换了装束重新出场？哪些方向正在孕育新的综合？</p>
+
+<p>先做一个结构性的回顾。模空间理论的核心困境可以用一个公式概括。设 $G$ 是作用在参数空间上的代数群，$X$ 是被分类对象的参数化，则 GIT 商定义为</p>
+
+$$\mathcal{M} = X /\!/ G = \operatorname{Spec}\left(\mathbb{C}[X]^G\right),$$
+
+其中 $\mathbb{C}[X]^G$ 是 $G$-不变多项式环。这个定义干净利落，但它隐含了一个关键假设：不变量环能够充分区分轨道。当两个不同的闭轨道在 $\mathcal{M}$ 中被映到同一个点时，分类就失败了。Hilbert-Mumford 数值判据提供了修复方案——通过单参数子群 $\lambda: \mathbb{C}^* \to G$ 来定义稳定性：</p>
+
+$$\mu(x, \lambda) = \lim_{t \to 0} \operatorname{ord}_t\left(\lambda(t) \cdot s(x)\right),$$
+
+其中 $s$ 是线性化对应的截面。$\mu > 0$ 则 $x$ 不稳定，$\mu < 0$ 则 $x$ 半稳定（或稳定，取决于严格不等号）。这个数值判据的力量在于：它将几何稳定性问题转化为线性代数中权重的计算，使得 GIT 商可以在代数几何的框架内被严格构造。</p>
+
+<p>但 GIT 稳定性只是稳定性故事的一半。另一半来自微分几何：Kobayashi-Hitchin 对应。Donaldson（1985）和 Uhlenbeck-Yau（1986）独立证明了：全纯向量丛 $E$ 在紧致 Kaehler 流形上 admits a Hermitian-Einstein 度量，当且仅当 $E$ 是 $\mu$-稳定的。这个定理将代数稳定性（子丛斜率条件）与解析稳定性（规范场的存在性）焊接在一起，开启了"稳定性 = 规范理论可解性"的深层范式。</p>
+
+<p>到了 2014 年，陈秀雄（X.X. Chen）、Donaldson 和 Sun（CDS）完成了 S. K. Donaldson 在 2002 年提出的猜想：Fano 流形 $X$ 上存在 Kaehler-Einstein 度量，当且仅当 $(X, -K_X)$ 是 K-稳定的。K-稳定性的定义涉及测试构型（test configuration）的 Futaki 不变量非负性：</p>
+
+$$\beta(\mathcal{X}, \mathcal{L}) \geq 0 \quad \text{对所有测试构型} \quad (\mathcal{X}, \mathcal{L}) \to \mathbb{C}^*,$$
+
+严格不等号对应 K-稳定，等号允许对应 K-半稳定。这个结果的意义远超 Kaehler-Einstein 度量本身：它宣告了"稳定性条件"是度量存在性的精确代数判据，而模空间的存在性问题本质上是一个稳定性问题。Yang（2020）进一步将这一框架推广到对数情形，证明了 log canonical 模型的存在性等价于 log K-半稳定性。</p>
+
+<p>下面用一张表总结模空间理论中"稳定性"概念的演进脉络：</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>稳定性概念</th><th>提出者</th><th>核心判据</th><th>应用领域</th></tr>
+</thead>
+<tbody>
+<tr><td>1957</td><td>Chow 稳定性</td><td>Chow</td><td>不变量是否分离轨道</td><td>经典不变量论</td></tr>
+<tr><td>1965</td><td>GIT 稳定性</td><td>Mumford</td><td>Hilbert-Mumford 权重判据</td><td>代数几何商构造</td></tr>
+<tr><td>1965</td><td>斜率稳定性</td><td>Mumford（曲线）</td><td>$\mu(E) = \deg(E)/\operatorname{rank}(E)$</td><td>向量丛分类</td></tr>
+<tr><td>1985</td><td>$\mu$-稳定性与 HE 度量</td><td>Donaldson, Uhlenbeck-Yau</td><td>子丛斜率严格不等式</td><td>规范理论</td></tr>
+<tr><td>1997</td><td>K-半稳定性</td><td>Tian, Donaldson</td><td>Futaki 不变量非负性</td><td>Fano 流形</td></tr>
+<tr><td>2014</td><td>K-稳定性与 KE 度量等价</td><td>CDS</td><td>测试构型的 Ding 泛函</td><td>Calabi 猜想</td></tr>
+<tr><td>2019</td><td>一致 K-稳定性</td><td>Tian</td><td>$\delta$-不变量正性</td><td>Kähler-Einstein 存在性</td></tr>
+<tr><td>2020</td><td>一致 K-半稳定性与 log 规范度量</td><td>Tian, Yang</td><td>delta invariant $\geq 1$</td><td>对数 Fano</td></tr>
+</tbody>
+</table>
+
+<p>这张表揭示了两个趋势。第一，稳定性的判据从"轨道分离"这种朴素要求，逐步升级为"泛函的非负性"这种分析-代数混合条件。第二，稳定性概念的应用范围从向量丛扩展到了 Fano 流形本身——也就是说，被分类的对象从"流形上的结构"变成了"流形自身"。这预示了一个深刻的事实：模空间理论最终将吞并整个 birational 几何。</p>
+
+<p>接下来做自测。以下是本部分的核心定理，读者应当能够陈述其内容并指出证明中的关键步骤：</p>
+
+<p><strong>定理 1（Hilbert-Mumford 判据，1965）。</strong>设 $G$ 是重ductive群，$x \in X$ 是 $G$-作用空间中的点。则 $x$ 是 GIT 半稳定的，当且仅当对所有使 $\lambda(\mathbb{C}^*)$ 落在 $G$ 的非平凡单参数子群的 $\lambda$，都有 $\mu(x, \lambda) \leq 0$。</p>
+
+<p><strong>定理 2（Donaldson-Uhlenbeck-Yau，1985-86）。</strong>设 $(X, \omega)$ 是紧致 Kaehler 流形，$E$ 是全纯向量丛。则 $E$ admits Hermitian-Einstein 连接，当且仅当 $E$ 是 $\mu$-多稳定的。</p>
+
+<p><strong>定理 3（CDS，2014）。</strong>设 $X$ 是 Fano 流形。则 $X$ 上存在 Kaehler-Einstein 度量，当且仅当 $(X, -K_X)$ 是 K-稳定的。</p>
+
+<p><strong>定理 4（Tian-Yang，2019-20）。</strong>Fano 流形 $X$ 上存在 Kaehler-Einstein 度量，当且仅当 $(X, -K_X)$ 的一致 delta 不变量满足 $\delta(X) > 1$。</p>
+
+<p>自测的标准：定理 1 应当能够用 $SL(2)$ 作用在 $\mathbb{P}^n$ 上的例子来验证；定理 2 的证明需要理解 Donaldson 的函数论方法和 Uhlenbeck-Yau 的椭圆正则性理论之间的互补关系；定理 3 的证明涉及 Ding 泛函的下半连续性和度量空间的几何（Chi Li, 2012, 2017）；定理 4 的证明需要 delta 不变量的代数几何计算与 $\alpha$-不变量的分析估计之间的桥接。</p>
+
+<p>现在来看尚未解决的关键问题。这些问题不是技术细节，而是概念性的缺口：</p>
+
+<p><strong>问题 A：模空间的正规性。</strong>上一段已经提到，模空间在不可约分支上相交时产生非正规点。但在高维情形下，我们甚至不知道 GIT 商 $\mathcal{M}^{\mathrm{GIT}}$ 是否总是正规的。对于曲线模空间 $\overline{M}_g$，Knudsen（1983）和 Mumford（1983）独立证明了 $\overline{M}_g$ 是正规的。但对 $g \geq 24$，$\overline{M}_g$ 的类型问题（是 general type 还是 Kodaira 维数为零？）至今悬而未决。Harris-Morrison-Mumford 的斜率猜想（slope conjecture）在 $g = 3$ 时由 Harris-Mumford（1982）和 Eisenbud-Harris（1987）证明，但一般情形的证明仍缺失。</p>
+
+<p><strong>问题 B：K-稳定性的有效判据。</strong>CDS 定理将 KE 度量的存在性等价于 K-稳定性，但 K-稳定性本身涉及无穷多个测试构型，因此不是可有效判据。Tian 的 $\delta$-不变量将问题归约为计算 log canonical 阈值的下确界，但对于一般 Fano 三维流形，$\delta$ 的精确值仍然未知。2023 年，Chi Li、Liu、Wang、Xu 等人给出了一类 $\delta$ 的计算方法，但完整分类远未实现。</p>
+
+<p><strong>问题 C：导出模空间与虚基本类。</strong>Behrend-Fantechi（1996）和 Li-Tian（1996）独立引入了完美障碍理论（perfect obstruction theory），使得即使模空间是高度奇异的，也能定义"虚基本类"。这个类在 Gromov-Witten 不变量的定义中至关重要。但导出代数几何（Toen-Vaquie, Lurie, Preygel）与解析方法之间的兼容性仍然存在技术困难，特别是在非 Noetherian 或无限维设置中。</p>
+
+<p>下面用一张表总结这些开放问题的状态：</p>
+
+<table>
+<thead>
+<tr><th>问题</th><th>已知结果</th><th>关键困难</th><th>当前进展</th></tr>
+</thead>
+<tbody>
+<tr><td>$\overline{M}_g$ 的类型</td><td>$g \leq 3$: rational 或 ruled; Harris-Mumford 1982</td><td>斜率公式的高维推广</td><td>$g = 11$ 附近有新结果（2022-2023 预印本）</td></tr>
+<tr><td>Fano 三维流形的 K-稳定性分类</td><td>部分情形已分类（Morris, 2015 等）</td><td>$\delta$-不变量的计算复杂度</td><td>Li-Liu-Wang-Xu 系列工作（2022-2024）</td></tr>
+<tr><td>导出模空间的函子性</td><td>$(0)$-shifted symplectic 结构的函子性（Pantev-Toen-Vaquie-Vezzosi, 2013）</td><td>非紧情形与解析设置</td><td>Schwede（2023）的部分结果</td></tr>
+<tr><td>Wall-crossing 的一般公式</td><td>Kontsevich-Soibelman（2008）对三维 Calabi-Yau 的 DT 不变量</td><td>高维情形的稳定性条件组合爆炸</td><td>Halpern-Leistner-Samoulidis-Pyyoekko 等人的框架</td></tr>
+</tbody>
+</table>
+
+<p>从方法论的角度看，模空间理论的未来发展将依赖三条路径的交汇：</p>
+
+<p>第一条路径是<strong>导出代数几何的深化</strong>。derived algebraic geometry 将模空间视为谱范畴中的对象，使得切复形、障碍理论和形变理论可以统一处理。Lurie（2011）的 DAG-III 和 DAG-VIII 建立了这一框架的基础，但将其应用于具体模空间（如 Hilbert 概型的导出版本、向量丛模空间的导出结构）仍然是一个活跃的研究领域。关键公式是 derived moduli space 的切复形</p>
+
+$$\mathbb{T}_E = R\operatorname{Hom}(E, E)[1], \quad \mathbb{T}_E^{\vee} \cong R\operatorname{Hom}(E, E)_0[1],$$
+
+其中下标 $0$ 表示迹零部分。这个公式将形变理论翻译成了同调代数，使得 obstruction 理论可以系统计算。</p>
+
+<p>第二条路径是<strong>稳定性条件的"物理化"</strong>。Haynes、Tian 等人（2021-2023）的工作表明，K-稳定性与粒子物理中的壁交叉现象之间存在深层联系。具体而言，moduli space 上的壁交叉公式可以被视为"稳定性谱系"在不同 chamber 之间的跳跃，这与 Supersymmetric Localization 中的 Coulomb branch 结构直接对应。Gaiotto-Tomasiello-Zaffaroni（2012）和 Keller（2014）的 Quiver 理论提供了具体的计算平台，使得抽象的稳定性条件可以用组合图论来编码。</p>
+
+<p>第三条路径是<strong>算术几何的介入</strong>。Poonen（2017）和 Morrison-Varley-Tuite（2018）的工作表明，模空间的有理点问题与 K-稳定性之间存在未被充分探索的联系。具体而言，一个 Fano 流形是否在其定义域上有理点，可能与其 K-稳定性（在算术意义下的推广）相关。这个方向仍处于猜想阶段，但如果得到证实，将为模空间理论带来全新的数论维度。</p>
+
+<p>最后，让我们回到"分类"这个根本问题。模空间理论告诉我们：完美的分类是不存在的——总有不可区分的对象、总有奇异的边界、总有无法全局定义的不变量。但这不是失败，而是数学诚实的表现。正如 topology 中的层（sheaf）理论所揭示的：局部信息永远无法完全决定全局结构，而"缺陷"本身就是结构的一部分。</p>
+
+<p>模空间的国会中，每一个成员都有自己的声音，但没有一个成员能代表全体。稳定性条件是国会的议事规则——它决定了谁有发言权、谁在边界沉默。极小模型程序则是国会的立法程序——它提供了将混乱的参数空间化繁为简的机制。而 K-稳定性，作为最新的"宪法修正案"（CDS, 2014），试图为整个几何宇宙确立一个统一的度量标准。</p>
+
+<p>下一部分——极小模型程序——将展示：当模空间的分类方案遇到维数障碍时，birational 几何如何提供另一条出路。MMP 不是要"修复"模空间，而是要承认：有些分类问题只能通过"有控制地破坏"来推进。这种"建设性破坏"的哲学，正是现代几何最深刻的遗产之一。</p>

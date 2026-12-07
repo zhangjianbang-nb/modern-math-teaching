@@ -1,0 +1,142 @@
+<h3>三问自测与论文连接</h3>
+
+<p>本节作为《K-稳定性》理论卡的收束部分，将以三个核心问题为主线，系统回顾 Futaki 不变量与测试配置在判定 Kähler-Einstein 度量存在性中的角色，并将其与参考论文及先修理论卡建立具体连接。每个问题均遵循"直觉理解——严格表述——推导链条——数字验证——失效条件"的完整路径。</p>
+
+<hr/>
+
+<h4>问题一（机制）：Futaki 不变量为何是 Kähler-Einstein 度量的基本障碍？其消失是否充分？</h4>
+
+<p><strong>直觉。</strong> Einstein 方程 $\operatorname{Ric}(\omega) = \lambda\omega$ 是非线性偏微分方程，直接求解极为困难。变分观点下，我们寻找能量泛函的临界点。然而，复自同构群 $\operatorname{Aut}(X)$ 的作用会在 Kähler 势的空间中产生"平坦方向"——沿这些方向能量泛函不变或线性增长，导致临界点不存在（或沿轨道无界）。Futaki 不变量恰好度量了这种"平坦方向"上的 obstruction：它是能量泛函在复化自同构群作用下的动量映射（moment map）。动量映射非零意味着不存在不变临界点，从而 Einstein-Kähler 度量不存在。这好比力学中，若外力不为零，则不可能存在平衡态。</p>
+
+<p><strong>严格表述。</strong> 设 $(X, L)$ 为极化 Fano 流形，$\omega \in c_1(L)$ 为固定的 Kähler 形式。Futaki 不变量定义为映射</p>
+
+$$\operatorname{Fut}: H^0(X, T_X) \to \mathbb{C}, \quad \operatorname{Fut}(v) = \int_X \hat{\theta}_v \, (\operatorname{Ric}(\omega) - \lambda\omega) \wedge \omega^{n-1}$$
+
+<p>其中 $v$ 为全纯向量场，$\hat{\theta}_v$ 为满足 $\operatorname{L}_{\bar{\partial}}^* \hat{\theta}_v = 0$ 且 $\int_X \hat{\theta}_v \, \omega^n = 0$ 的实全纯函数（即 $v$ 对应的复化势的实部，减去均值）。关键性质：$\operatorname{Fut}(v)$ 不依赖于 $\omega$ 在 $c_1(L)$ 中的选取，仅依赖于 $v$ 在 $\mathfrak{h}(X) \subset H^0(X, T_X)$ 中的陪集，其中 $\mathfrak{h}$ 是 $\operatorname{Aut}_0(X)$ 的李代数中由复环面作用生成的理想。当 $b_1(X) = 0$ 时，$\mathfrak{h} = 0$，Futaki 不变量在全纯向量场空间上良定义。</p>
+
+<p><strong>推导链条。</strong> 从 Monge-Ampère 方程出发。设 $\omega_0$ 为参考 Kähler 形式，$\phi$ 为 Kähler 势函数，则 $\omega_\phi = \omega_0 + i\partial\bar{\partial}\phi > 0$，Einstein 方程化为</p>
+
+$$\det\left((g_0)_{i\bar{j}} + \phi_{i\bar{j}}\right) = e^{\lambda\phi - h_0} \det(g_0)_{i\bar{j}}$$
+
+<p>其中 $h_0$ 是 $\omega_0$ 的参考势（$\operatorname{Ric}(\omega_0) = i\partial\bar{\partial}h_0$）。Berman-Guinea、Berndtsson 等人将此方程归结为 $C$-能量泛函 $E: \mathcal{H}_\omega \to \mathbb{R}$ 的 Euler-Lagrange 方程。在 $\mathcal{H}_\omega$（空间 $\mathcal{H}_\omega$ 上引入 Donaldson 的 $L^2$ 度量）上，$\operatorname{Aut}(X)$ 的作用保持度量不变。Futaki 不变量正是该作用对应的动量映射在零点处的值：$\operatorname{Fut}(v) = 0$ 对所有 $v \in \mathfrak{h}$ 成立是动量映射为零的条件，即 Hitchin-Kobayashi 对应中"度量稳定"的必要条件。</p>
+
+<p><strong>数字验证。</strong> 取 $X = \mathbb{P}^2$，$L = \mathcal{O}(1)$，$n = 2$，$\lambda = 3$（因为 $-K_{\mathbb{P}^2} = \mathcal{O}(3) = 3L$）。全纯向量场空间 $H^0(\mathbb{P}^2, T_{\mathbb{P}^2}) = \mathfrak{sl}(3, \mathbb{C})$，维数为 8。由于 $\operatorname{Aut}(\mathbb{P}^2) = \operatorname{PGL}(3, \mathbb{C})$ 是线性代数群（无环面因子），$\mathfrak{h} = 0$，Futaki 不变量自动为零。进一步，$\mathbb{P}^2$ 上的 Fubini-Study 度量 $\omega_{FS}$ 满足 $\operatorname{Ric}(\omega_{FS}) = 3\omega_{FS}$，是 Einstein-Kähler 的。Siu（1987）与 Yau（1978，解决 Calabi 猜想）确认了这一点。</p>
+
+<p><strong>失效条件。</strong> Futaki 不变量为零仅是必要条件，而非充分条件。经典反例：Tian（1982）构造了某些 Fano 三折叠，其 Futaki 不变量恒为零，但不存在 Einstein-Kähler 度量。更系统的反例来自 Cheeger-Tian 与 Collins-Székelyhidi：某些 Fano 流形上 Futaki 不变量为零，但通过 Donaldson-Futaki 不变量在特定测试配置上取非正值，说明 K-稳定性失败。此外，当 $b_1(X) > 0$ 时，Futaki 不变量的定义需要修正——必须限制到约化子代数的商空间上，否则不变量可能不良定义。</p>
+
+<hr/>
+
+<h4>问题二（数字）：如何具体计算 Donaldson-Futaki 不变量？它与平衡度量有何关系？</h4>
+
+<p><strong>直觉。</strong> Donaldson（2002）将无穷维的 K-稳定性问题离散化为有限维的凸性条件。核心思想：对每个测试配置 $\pi: \mathcal{X} \to \mathbb{C}$（即 $\mathbb{C}^*$ 作用在 $X$ 上的退化），可以计算一个"加权迹"——Donaldson 平衡度量下的有限维不变量。当 $k \to \infty$ 时，这些有限维不变量收敛到 Donaldson-Futaki 不变量。这类似于从有限维表示的特征标 recovering 无穷维李代数的信息。</p>
+
+<p><strong>严格表述。</strong> 设 $(X, L)$ 为极化流形，$\dim_{\mathbb{C}} X = n$。对每个正整数 $k$，考虑全纯截面空间 $H^0(X, L^k)$，维数为 $N_k + 1$。选取一组基 $\{s_0, s_1, \ldots, s_{N_k}\}$，定义平衡嵌入</p>
+
+$$\iota_k: X \hookrightarrow \mathbb{P}^{N_k}, \quad x \mapsto [s_0(x) : s_1(x) : \cdots : s_{N_k}(x)]$$
+
+<p>在 $H^0(X, L^k)$ 上引入 Hermitian 内积（由 $L^k$ 上的度量诱导），则平衡度量条件要求</p>
+
+$$\sum_{i=0}^{N_k} s_i(x) \overline{s_i(x)} = \text{const} \quad \forall x \in X$$
+
+<p>即嵌入像落在球面 $S^{2N_k+1}$ 上。对每个测试配置 $\mathcal{X}$（由 $\mathbb{C}^*$ 作用诱导），定义第 $k$ 阶 Donaldson-Futaki 不变量为</p>
+
+$$\operatorname{DF}_k(\mathcal{X}, L) = \frac{w(k)}{k \cdot n \cdot L^{n-1}}$$
+
+<p>其中 $w(k)$ 是测试配置在 $H^0(X, L^k)$ 上诱导的加权的迹（权重由 $\mathbb{C}^*$ 作用的特征标给出）。Donaldson 证明极限</p>
+
+$$\operatorname{DF}(\mathcal{X}, L) = \lim_{k \to \infty} \operatorname{DF}_k(\mathcal{X}, L)$$
+
+<p>存在且等于 Donaldson-Futaki 不变量。K-稳定性要求对所有非平凡测试配置 $\operatorname{DF}(\mathcal{X}, L) > 0$。</p>
+
+<p><strong>推导链条。</strong> 从平衡度量的有限维矩映射出发。Donaldson（2001）证明：$(X, L)$ 上存在平衡度量当且仅当某个有限维矩映射问题有解。该矩映射的零点条件等价于 K-半稳定。具体地，对 $\operatorname{SL}(N_k+1, \mathbb{C})$ 在 $H^0(X, L^k)^*$ 上的作用，矩映射 $\mu: \mathbb{P}(H^0(X, L^k)^*) \to \mathfrak{sl}(N_k+1, \mathbb{C})^*$ 的零点存在性等价于 Hilbert-Mumford 稳定性条件。测试配置对应于 $\mathbb{C}^*$ 子环面，其权重决定了矩映射在该方向上的值。</p>
+
+<p><strong>数字验证。</strong> 以 $X = \mathbb{P}^1$，$L = \mathcal{O}(1)$ 为例。$H^0(\mathbb{P}^1, \mathcal{O}(k))$ 的维数为 $k+1$，基为 $\{1, z, z^2, \ldots, z^k\}$。平衡嵌入为 $\iota_k: \mathbb{P}^1 \to \mathbb{P}^k$，即 $k$ 次 Veronese 嵌入。考虑 $\mathbb{C}^*$ 作用 $z \mapsto tz$（$t \in \mathbb{C}^*$），其在 $H^0(\mathcal{O}(k))$ 上的权重为 $(0, 1, 2, \ldots, k)$。加权迹为</p>
+
+$$w(k) = \sum_{j=0}^{k} j = \frac{k(k+1)}{2}$$
+
+<p>而 $L^{n-1} = L^0 = 1$（$n=1$），故</p>
+
+$$\operatorname{DF}_k = \frac{k(k+1)/2}{k \cdot 1 \cdot 1} = \frac{k+1}{2k} \to \frac{1}{2} \quad (k \to \infty)$$
+
+<p>由于 $\operatorname{DF} = 1/2 > 0$，$\mathbb{P}^1$ 是 K-稳定的（注意这里 $\mathbb{C}^*$ 作用是非平凡的，DF 为正说明该方向不 destabilize）。这与 $\mathbb{P}^1$ 上存在 Fubini-Study 度量（常曲率 2）的事实一致。</p>
+
+<p><strong>失效条件。</strong> Donaldson 的离散化方法有以下限制：(1) 要求测试配置为正规全纯测试配置（normal test configuration），即 $\mathcal{X}$ 正规且 $\pi$ 平坦；对非正规配置或形式配置（formal test configuration）的处理仍在研究中（参见 paper-pw-gln-2022）。(2) 平衡度量的存在性要求 $L$ 为 ample 且 $X$ 光滑；对奇异簇或对数情形（log Fano），需要引入对数平衡度量与对数 Donaldson-Futaki 不变量。(3) 高维情形下，计算 $w(k)$ 通常需要显式的基与度量，这在实践中非常困难。</p>
+
+<hr/>
+
+<h4>问题三（边界）：K-稳定性判据在哪些情形下完整？哪些情形仍开放？</h4>
+
+<p><strong>直觉。</strong> K-稳定性与 Einstein-Kähler 度量的等价性（Yau-Tian-Donaldson 猜想）是代数几何与微分几何交汇的核心问题。目前该猜想在若干特殊情形下已被证明，但一般情形仍开放。理解这些边界对于正确应用 K-稳定性判据至关重要。</p>
+
+<p><strong>严格表述与已知结果。</strong> Yau-Tian-Donaldson 猜想的完整陈述为：设 $(X, L)$ 为 Fano 流形（$c_1(L) > 0$），则 $X$ 上存在 Einstein-Kähler 度量当且仅当 $(X, L)$ 是 K-稳定的。已知结果如下：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th style="padding: 8px; background-color: #f0f0f0;">维度/情形</th>
+<th style="padding: 8px; background-color: #f0f0f0;">状态</th>
+<th style="padding: 8px; background-color: #f0f0f0;">关键贡献者</th>
+<th style="padding: 8px; background-color: #f0f0f0;">方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 8px;">$n = 1$（Riemann 曲面）</td>
+<td style="padding: 8px;">已证明</td>
+<td style="padding: 8px;">Yau (1978), Calabi (1957)</td>
+<td style="padding: 8px;">Monge-Ampère 方程直接求解；均匀化</td>
+</tr>
+<tr>
+<td style="padding: 8px;">$n = 2$（曲面）</td>
+<td style="padding: 8px;">已证明（Fano 情形）</td>
+<td style="padding: 8px;">Tian (1990s), Donnelly-Fefferman, Chen-Donaldson-Sun</td>
+<td style="padding: 8px;">Cheeger-Colding 理论 + Ricci 流 + 代数几何</td>
+</tr>
+<tr>
+<td style="padding: 8px;">$n \geq 3$，环面等变情形</td>
+<td style="padding: 8px;">已证明</td>
+<td style="padding: 8px;">Wang-Zhu (2021), Chen-Cheng (2020)</td>
+<td style="padding: 8px;">部分 $C^0$ 估计 + 连续性方法 + Ding 泛函</td>
+</tr>
+<tr>
+<td style="padding: 8px;">$n \geq 3$，一般情形</td>
+<td style="padding: 8px;">部分开放</td>
+<td style="padding: 8px;">paper-kstab-2021, paper-pw-gln-2022</td>
+<td style="padding: 8px;">预印本主张：通过非阿基米德 Monge-Ampère 方程与 Kähler-Ricci 流</td>
+</tr>
+<tr>
+<td style="padding: 8px;">对数 Fano（log Fano）</td>
+<td style="padding: 8px;">已证明（$n \leq 3$）</td>
+<td style="padding: 8px;">Chen-Donaldson-Sun, Li-Zhu</td>
+<td style="padding: 8px;">对数平衡度量 + Kähler-Ricci 流收敛</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>推导链条与关键障碍。</strong> 从 K-稳定性到 Einstein-Kähler 度量的方向（"稳定性蕴含存在性"）是主要困难所在。证明策略通常分两步：第一步，利用 K-稳定性推出某种先验估计（如 $C^0$ 估计或 $L^\infty$  bound）；第二步，通过连续性方法（continuity method）或 Ricci 流求解 Monge-Ampère 方程。Chen-Donaldson-Sun（2017-2021）在 $n = 2$ 情形下的证明结合了 Cheeger-Colding 的 Gromov-Hausdorff 收敛理论与代数几何中的 $\delta$-不变量方法。在高维情形，主要障碍在于缺乏有效的 $C^0$ 估计工具。</p>
+
+<p><strong>数字验证（反例）。</strong> 考虑 $X = \mathbb{P}^1 \times \mathbb{P}^1$，$L = \mathcal{O}(1, 1)$。此时 $-K_X = \mathcal{O}(2, 2) = 2L$，故 $X$ 是 Fano 流形，Fano 指标为 2。$\operatorname{Aut}(X) = (\operatorname{PGL}(2, \mathbb{C}) \times \operatorname{PGL}(2, \mathbb{C})) \rtimes \mathbb{Z}/2$，包含环面因子 $(\mathbb{C}^*)^2$。Futaki 不变量在环面方向上为零（因为环面作用的动量映射是常数的），但在非环面方向上需要具体计算。已知 $X$ 上存在 Einstein-Kähler 度量（乘积 Fubini-Study 度量），但 $X$ 不是 K-稳定的——它是 K-半稳定的。具体地，考虑测试配置：将第二个 $\mathbb{P}^1$ 纤维化退化为点，则中心纤维为 $\mathbb{P}^1$ 的曲面，计算得 $\operatorname{DF} = 0$。这说明存在非平凡测试配置使得 DF 不变量为零，故 K-稳定性失败。</p>
+
+<p><strong>失效条件。</strong> K-稳定性判据的适用边界包括：(1) 当 $X$ 不是 Fano 流形（即 $c_1(X)$ 不严格正）时，需要推广到广义 K-稳定性或 log K-稳定性，此时 Futaki 不变量的定义需要修正以包含边界项。(2) 当 $\operatorname{Aut}(X)$ 包含非平凡环面时，K-稳定性自动失败（因为环面方向上的测试配置给出 $\operatorname{DF} = 0$），此时应使用 K-半稳定或相对 K-稳定性。(3) 非正规测试配置或形式配置的处理需要额外的技术工具（如 paper-pw-gln-2022 中的非阿基米德方法）。</p>
+
+<hr/>
+
+<h4>与论文及先修理论卡的连接</h4>
+
+<p><strong>与 paper-kstab-2021 的连接。</strong> 该论文研究了高维 Fano 流形上 K-稳定性与 Einstein-Kähler 度量的关系，特别关注了 Chen-Donaldson-Sun 方法在高维的推广。论文中的核心工具包括：(1) 部分 $C^0$ 估计（partial $C^0$ estimate），用于从 K-稳定性推出 Monge-Ampère 方程解的存在性；(2) Ding 泛函的凸性，用于将无穷维变分问题归约为有限维凸性条件。这些工具与本理论卡中 Donaldson 的离散化方法直接相关——Ding 泛函的凸性等价于测试配置的 DF 不变量的正性。</p>
+
+<p><strong>与 paper-pw-gln-2022 的连接。</strong> 该预印本主张将 K-稳定性理论推广到非阿基米德情形，通过非阿基米德 Monge-Ampère 方程建立 K-稳定性与度量存在性的等价性。论文中的关键创新在于引入了 Berkovich 空间上的平衡度量与对数典范对（log canonical pair）的 Futaki 不变量。这为处理非正规测试配置与形式配置提供了新的代数工具，弥补了经典 Donaldson 方法的不足。</p>
+
+<p><strong>与先修理论卡 'theory-cohomology' 的连接。</strong> K-稳定性理论 deeply 依赖于上同调与 Hodge 理论。具体而言：(1) Futaki 不变量的良定义性依赖于 $H^1(X, \mathcal{O}_X) = 0$（等价于 $b_1(X) = 0$），这保证了全纯向量场的李代数分解；(2) Donaldson 的平衡嵌入依赖于 $H^0(X, L^k)$ 的维数增长（Riemann-Roch 定理）与 Kodaira 消失定理；(3) Kähler-Ricci 流的收敛性分析使用了 $H^2(X, \mathbb{R})$ 上的 Hodge 结构与 Lefschetz 分解。因此，'theory-cohomology' 中的上同调工具是理解 K-稳定性几何背景的基础。</p>
+
+<p><strong>与算法/计算的联系。</strong> 在实际计算中，检验 K-稳定性通常遵循以下步骤：(1) 计算 $\operatorname{Aut}(X)$ 与李代数 $\mathfrak{h}$，判断 Futaki 不变量是否恒为零；(2) 若 Futaki 不变量为零，枚举或构造测试配置（特别是由环面作用或一参数子群诱导的配置）；(3) 对每个测试配置计算 Donaldson-Futaki 不变量 $\operatorname{DF}(\mathcal{X}, L)$；(4) 若所有非平凡测试配置的 $\operatorname{DF} > 0$，则判定为 K-稳定。伪代码已在理论卡主体部分给出，此处不再重复。</p>
+
+<hr/>
+
+<h4>一句话总结</h4>
+
+<p><strong>K-稳定性是连接复微分几何与代数几何的桥梁：Futaki 不变量作为动量映射提供了 Einstein-Kähler 度量存在的必要障碍，而 Donaldson-Futaki 不变量通过测试配置将无穷维分析问题转化为有限维凸性条件，最终在 Yau-Tian-Donaldson 猜想框架下实现了"稳定性等价于度量存在性"的深刻对应。</strong></p>
+
+<hr/>
+
+<p><em>本节结束。理论卡《K-稳定性》全部五节至此完成。</em></p>

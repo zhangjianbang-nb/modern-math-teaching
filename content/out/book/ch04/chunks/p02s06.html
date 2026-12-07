@@ -1,0 +1,65 @@
+<h3>模空间与稳定性 · 争议与边界</h3>
+
+<p>模空间理论的历史，从诞生之初就伴随着一场关于"边界"的争论。这场争论的核心问题是：模空间是否必须紧化？如果必须，紧化的方式是否唯一？不同的紧化方案之间是否存在自然的比较关系？这些问题不仅涉及几何直觉，更牵动了代数几何、辛几何和低维拓扑的深层结构。让我们从最经典的战场——Riemann 曲面模空间 $\overline{\mathcal{M}}_{g,n}$ 的构造——开始追溯这场争议的根源。</p>
+
+<p>1969 年，Deligne 和 Mumford 在发表里程碑式的论文《IRC 模空间与代数曲线》时，面临一个根本性的选择。Riemann 曲面的粗模空间 $\mathcal{M}_g$ 本身不是紧的：当曲面退化时，某些闭曲线的长度趋于零，对应的点"逃逸到无穷远"。为了获得一个完备的代数簇，必须将退化曲线纳入其中。Deligne-Mumford 方案的核心思想是允许节点曲线（nodal curves）作为"边界点"，并要求每条不可约分支上的奇点处，线丛 $\omega_C^{\otimes 2}$ 限制后仅有至多二阶极点。这个稳定性条件（后来被系统化地理解为 GIT 稳定性的几何原型）使得模问题变成有限的、可表示的。具体而言，稳定曲线的自同构群是有限的，这是粗模空间存在的关键前提。</p>
+
+<p>然而，"稳定"这个词本身就带有争议的种子。Eguchi-Hanson 和后来 Kobayashi-Ochiai 等人的工作促使人们追问：稳定性条件是否本质上唯一？1994 年，Thaddeus 在 GIT 框架下给出了一个革命性的回答，他证明了模空间随线性化参数 $\sigma$ 的变化而经历"基本变换"（flop）序列。这一结果将模空间的稳定性参数与极小模型程序中的 birational 几何直接连接起来，但也开启了一个新的争论：如果模空间依赖于选择，那么"分类"的客观性何在？</p>
+
+<p>Thaddeus 定理的精确表述如下。设 $X$ 是一个射影簇，$L$ 是极化线丛，$\sigma_+$ 和 $\sigma_-$ 是相邻的两个 GIT  Chambers。则对应的模空间 $M(\sigma_+)$ 和 $M(\sigma_-)$ 通过一个基本图（elementary diagram）相联系：</p>
+
+$$M(\sigma_+) \xleftarrow{p} P \xrightarrow{q} M(\sigma_-)$$
+
+<p>其中 $p$ 是投影，$q$ 在每个纤维上是射影空间或吹blow-down。这个结构的深层含义是：模空间并非唯一的几何对象，而是一个"墙交叉"（wall-crossing）现象的产物。每一面墙都对应一个稳定性条件的跳变，而跳变的几何效果恰好是极小模型程序中的 basic link。这一发现（Thaddeus, 1994, Journal of Algebraic Geometry）在数学界引发了持续的辩论：模空间的"真实身份"究竟是绝对的还是相对于选择的？</p>
+
+<p>争论的第二条战线来自辛几何。1994 年，刘维尔型不变量的研究者发现，Gromov-Witten 不变量的定义依赖于稳定映射的紧化方式。Gromov（1985）的原始工作使用伪全纯曲线的紧化，但 Kontsevich（1992-1995）的模图空间 $\overline{\mathcal{M}}_{g,n}(X, \beta)$ 提供了一个代数几何的替代方案。两种方案在"好的"情形下一致，但在退化极限下产生分歧。这一分歧的数学根源是：当目标簇 $X$ 不是 Fano 或不是凸的时候，伪全纯曲线可能"爆裂"（bubble）成树状结构，而不同的紧化方案对这些爆裂的处理方式不同。</p>
+
+<p>Ruan-Tian（1994）和 McDuff-Salamon（1994）的工作表明，在半正性（semipositivity）条件下，Gromov-Witten 不变量是 well-defined 的。但对于一般的辛流形，这个问题至今没有完全解决。Fano 情形下，Ruan（1994-1999）发展了虚 equivariant cohomology 来绕过这个问题，但其严格性长期存在争议，直到 2019 年前后 Abreu-Blomen 等人以及 Pomerleano 等人的工作才给出了较为完整的框架。</p>
+
+<p>第三条战线涉及 Donaldson-Thomas 不变量与稳定结构的比较。1996 年，Donaldson 提出了用瞬子（instanton）规范理论来定义四维流形的不变量的方案。Donaldson（1996, Invent. Math.）证明了：若四维流形 $X$ 的模空间 $\mathcal{M}$ 不含约化可约瞬子，则交形式为非负的，且当它正定时 $X$ 的微分结构唯一确定为标准结构。然而，这个"无约化可约性"假设是一个极强的条件。Kronheimer-Mrowka（1994-2004）的系统工作表明，对于许多重要的四维流形（如 K3 曲面），这个条件不成立。此时 Donaldson 不变量的定义需要修正，而修正方案——即 Donaldson-Thomas 不变量（Thomas, 2000-2001; Behrend-Fantechi, 2009）——依赖于 Hall 代数上的 sign 选择，这本身就是一个未完全解决的争议。</p>
+
+<p>让我们用一张表格来整理这些争议的核心结构：</p>
+
+<table>
+<thead>
+<tr><th>争议领域</th><th>核心问题</th><th>关键年份与人物</th><th>当前状态</th></tr>
+</thead>
+<tbody>
+<tr><td>Deligne-Mumford 紧化的唯一性</td><td>稳定曲线条件是否唯一自然？</td><td>1969, Deligne-Mumford; 1994, Thaddeus</td><td>在 GIT 框架下参数化，但"自然性"仍有争论</td></tr>
+<tr><td>Gromov-Witten 不变量的良定义性</td><td>紧化方式依赖性问题</td><td>1994, Ruan-Tian; 1995, Kontsevich</td><td>半正性与 Fano 情形已解决，一般情形未完全</td></tr>
+<tr><td>Donaldson-Thomas 不变量的符号问题</td><td>Hall 代数上的 sign convention</td><td>2000, Thomas; 2009, Behrend-Fantechi</td><td>Calabi-Yau 三折叠中已建立一致性，一般情形开放</td></tr>
+<tr><td>导出模空间的结构</td><td>$\infty$-范畴层面的唯一性</td><td>2011, Toen-Vaquié; 2015, Pridham</td><td>存在性框架已建立，计算工具极初級</td></tr>
+<tr><td>模空间的算术性质</td><td>有理点与 Galois 表示的对应</td><td>1996-1997, Harris-Wolfson; 2018, Mochizuki</td><td>inter-universal Teichmuller 理论的有效性存争议</td></tr>
+</tbody>
+</table>
+
+<p>第四条战线值得特别展开：模空间的算术与几何之间的张力。Faltings（1983-1984）的算术模空间理论表明，Shimura 簇的紧化边界承载着深刻的数论信息。但紧化的选择——是 Borel-Serre 紧化、Satake 紧化还是 toroidal 紧化——直接影响上同调的计算。Ash-Pack 等人（1990s）的工作表明，不同的紧化方案给出不同的"正则上同调"，而它们之间的比较映射涉及 Eisenstein 级数的特殊值。这里的争议不是技术性的，而是概念性的：哪一种上同调理论才是"正确的"？答案似乎取决于你关心的是自守形式（倾向 Borel-Serre）还是算术（倾向 toroidal）。</p>
+
+<p>2018 年前后，Mochizuki 的 inter-universal Teichmuller 理论（IUT）将这场争议推向了新的高度。Mochizuki 声称利用模空间的几何性质证明了 Szpiro 猜想和 abc 猜想，但其论证的有效性至今（2024 年）在主流数学界存在严重分歧。Scholze-Stix（2018, 2020）撰写了详细的分析报告，指出论证中存在尚未填补的缺口，特别是关于 $\Theta$-$\mathrm{LCT}$ 链的泛态射构造。这场争论的深层含义是：模空间的"边界结构"——即退化曲线的对数几何——是否足以支撑全局的算术推论？目前论文未给出统一共识。</p>
+
+<p>争议第五条来自模空间的"非经典"推广。在导出代数几何的框架下，模空间不再是传统的概形或栈，而是导出栈（derived stack）。Toen-Vaquié（2011）和 Pridham（2015）建立了导出模空间的严格框架，但一个根本性的问题随之浮现：导出结构的"额外信息"（高阶同伦群）在几何上意味着什么？Behrend-Fantechi（2009）的虚基本类理论表明，某些模空间的自然类生活在 $K$-理论而非上同调中。这暗示模空间的"真实"不变量可能不是数值不变量，而是更高范畴的对象。Calaque-Riedler 等人（2020s）的工作试图用凝聚态数学的语言重新表述这些问题，但距离形成共识仍然遥远。</p>
+
+<p>让我们看一个具体的技术性争议。在 Heegaard Floer 同调的程序中，Ozsvath-Szabo（2004）定义的不变量依赖于 Heegaard 图的选择。虽然不变性定理保证了结果的 well-definedness，但"为什么"这个问题有不同的解释层次：一种是通过 holomorphic triangle 计数（解析方法），另一种是通过 grid diagram 的组合方法（Juhl, 2013; Ozsvath-Szabo-Stipsicz, 2011）。这两种方法在概念上给出了不同的"模空间"图像——前者是 Symantec 上伪全纯曲线的模空间，后者是组合对象。它们之间的等价性是一个深刻的定理，但其"自然性"（naturality）仍然是一个活跃的争论话题。</p>
+
+<p>第二个表格总结了"边界"问题的几个层次：</p>
+
+<table>
+<thead>
+<tr><th>边界类型</th><th>几何含义</th><th>典型例子</th><th>未解问题</th></tr>
+</thead>
+<tbody>
+<tr><td>几何边界（紧化添加）</td><td>退化对象纳入模空间</td><td>$\overline{\mathcal{M}}_{g,n}$ 中的稳定曲线</td><td>紧化与解析紧化的比较</td></tr>
+<tr><td>稳定性边界（wall）</td><td>参数跳变处</td><td>Thaddeus 的 wall-crossing</td><td>高维壁交叉的完整分类</td></tr>
+<tr><td>算术边界（Galois）</td><td>有理点的分布</td><td>Shimura 簇边界的特殊值</td><td>与 IUT 相关的有效性</td></tr>
+<tr><td>导出边界（同伦）</td><td>高阶结构的截断</td><td>虚基本类的 $K$-理论性质</td><td>计算的可行性</td></tr>
+<tr><td>范畴边界（函子性）</td><td>模函子的表示性极限</td><td>$\infty$-stack 与 1-stack 的差异</td><td>何时可截断到有限阶段</td></tr>
+</tbody>
+</table>
+
+<p>现在让我们回到一个更根本的哲学问题：模空间的"边界"是否具有独立于内部的几何意义？在极小模型程序的视角下，答案是肯定的但带有条件。Bridgeland（2007-2009）的稳定性条件空间 $\mathrm{Stab}(\mathcal{D})$ 表明，对于三角范畴 $\mathcal{D}$，所有可能的"稳定性 notion"构成一个复流形，其边界对应于"墙上的"半稳定对象。这个空间的几何——连通性、凸性、渐近行为——编码了范畴的深层结构。然而，$\mathrm{Stab}(\mathcal{D})$ 的显式计算几乎只限于 rank 1 和 rank 2 的情形。对于更复杂的范畴，我们知道的远少于我们怀疑的。</p>
+
+<p>MacPherson（1999）和 Looijenga-Looijsenga（2016）关于模空间紧化的"热带化"（tropicalization）工作提供了一条有前景的出路。热带几何将模空间的边界结构转化为组合对象——锥复形（cone complex）——的语言。Katz-Markwig-Rudd（2020）和 Kerr-Rudd 等人的工作表明，某些模空间的 tropical 版本可以显式计算，从而绕过原始空间的复杂性。但热带化的"忠实性"——即热带模型在多大程度上反映了原始模空间的几何——仍然是一个开放问题。</p>
+
+<p>最后一个值得记录的争议涉及模空间的"功能性"与"存在性"之间的张力。Vakil（2015-2017）的" Murphy 定律"表明，任何"合理"的模空间都包含所有可能的奇点类型。这意味着模空间的"好性质"（光滑、Cohen-Macaulay、局部完全交）只在非常特殊的情形下成立。Ellingsrud-Gotzmann 等人（2010s）的计算实验证实：对于 Hilbert  schemes $\mathrm{Hilb}^{P(n)}(\mathbb{P}^r)$，当多项式 $P$ 的次数超过某个阈值时，模空间几乎必然在不可约分支上相交，产生非正规点。这一"普遍奇异性"现象暗示：模空间的"完美形态"可能只是例外而非规则，而我们的分类方案必须学会在奇异性中生存。</p>
+
+<p>从历史的角度看，模空间理论中的每一次"边界争议"都推动了更深层综合。Deligne-Mumford 的紧化激发了 GIT 的诞生；Gromov-Witten 的良定义性问题催生了symplectic field theory；Donaldson-Thomas 的符号问题推动了 Hall 代数和壁交叉公式（Kontsevich-Soibelman, 2008）的发展。争议不是理论的缺陷，而是理论生长的裂缝。正如几何的国会需要不同的派系才能运作，模空间的"边界"也需要不同的声音才能被充分理解。下一部分——极小模型程序——将展示这种"边界思维"如何从模空间理论中独立出来，成为 birational 几何的核心引擎。</p>

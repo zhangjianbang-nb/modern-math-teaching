@@ -1,0 +1,90 @@
+<h3>为什么局部拼不成整体 · 关键人物与学派</h3>
+
+<p>上同调理论的诞生不是一位天才的独奏，而是一场跨越拓扑学、代数学与泛函分析的集体交响。从 19 世纪末到 20 世纪中叶，大约五十年间，数学家们从不同的方向逼近同一个核心问题：局部数据何时能够拼成整体数据？如果不能，差距有多大？用什么代数工具来度量这个差距？理解这段历史，不仅是为了致敬，更是因为每一位关键人物所留下的概念工具——链复形、导出函子、长正合列——至今仍然是我们日常使用的核心语言。</p>
+
+<p><strong> Henri Poincaré（1854--1912）：对偶性的发现与上同调的萌芽。</strong>法国数学家庞加莱是第一位系统地研究流形上"洞"与"不变量"之间关系的数学家。1895 年，他发表了划时代的论文《位置分析（Analysis Situs）》，在这篇长达 278 页的论文中，庞加莱引入了<strong>贝蒂数（Betti numbers）</strong>的概念。设 $X$ 是一个紧的 $n$ 维流形，第 $k$ 个贝蒂数 $b_k$ 粗略地度量 $X$ 中 "$k$ 维的洞" 的个数。更精确地说，$b_k$ 等于 $k$ 维闭形式 modulo 精确形式的维数，用现代语言可以写成：</p>
+
+$$b_k = \dim \frac{\ker(d_k: \Omega^k(X) \to \Omega^{k+1}(X))}{\operatorname{im}(d_{k-1}: \Omega^{k-1}(X) \to \Omega^k(X))}$$
+
+<p>庞加莱还发现了<strong>庞加莱对偶定理</strong>：对于闭的定向 $n$ 维流形 $M$，有 $H^k(M; \mathbb{Z}) \cong H_{n-k}(M; \mathbb{Z})$。这个对偶性暗示了上同调与同调之间深刻的对称关系，但庞加莱本人并没有建立上同调群的概念——他使用的工具主要是剖分（triangulation）和组合方法。他证明了<strong>庞加莱猜想</strong>的低维情形（$n \leq 3$），但对于 $n \geq 4$ 的情形，他的证明中存在一个缺口，这个缺口直到 21 世纪才被彻底解决。庞加莱的真正贡献在于他提出了正确的问题：流形的拓扑性质能否通过代数不变量来捕获？</p>
+
+<p><strong>Emil Artin（1898--1962）与 Emmy Noether（1882--1935）：代数化的方向。</strong>如果说庞加莱提出了问题，那么真正把上同调从拓扑学搬进代数学的，是以 Emmy Noether 为核心的<strong>代数学派</strong>。Noether 是 20 世纪最重要的抽象代数家之一，她在 1920 年代建立的<strong>升链条件（ascending chain condition）</strong>、<strong>Noether 模</strong>和<strong>Exact sequence（正合列）</strong>的理论，为上同调的代数化提供了不可或缺的结构性语言。Noether 的学生和同事们——包括 van der Waerden、Hasse、Deuring 等人——组成了所谓的"哥廷根-汉堡学派"，他们把交换代数推向了前所未有的抽象高度。</p>
+
+<p>Noether 的一个关键洞察是：<strong>正合列</strong>是数学中最基本的结构之一。一个短正合列 $0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ 精确地刻画了"$A$ 嵌入 $B$，$B$ 模掉 $A$ 得到 $C$"这一基本操作。上同调的核心机制正是：<strong>从一个短正合列出发，构造一个长正合列</strong>，从而把局部信息（各个短正合列中的项）与整体信息（上同调群）联系起来。Noether  herself 并没有直接研究层上同调，但她关于模与正合列的工作为 Grothendieck 后来的综合奠定了代数基础。</p>
+
+<p><strong>Otto Hahn、Heinrich Tietze 与早期拓扑学的困境。</strong>在 Noether 将代数抽象化的同时，拓扑学家们也在努力理解"整体与局部"的关系。19 世纪末，复分析中的<strong>单值化定理</strong>已经暗示了上同调现象的存在：一个解析函数沿不同路径延拓可能得到不同的值，这种"多值性"本质上是一种整体障碍，无法被任何局部数据完全捕获。然而，直到 1920 年代，拓扑学家们还没有找到一个合适的代数框架来系统地处理这类问题。Hadamard 在 1893 年的研究中已经注意到，某些积分的路径依赖性可以用"周期"来度量，但周期群的系统理论要到更晚才建立。</p>
+
+<p><strong>Seifert 与 Threlfall 的教科书传统。</strong>1930 年代，Wilhelm Threlfall 和 Herbert Seifert 合写了《Lehrbuch der Topologie》（1934 年），这本书系统整理了组合拓扑学的成果，包括单纯同调群和剖分的概念。虽然这本书没有涉及层论或导出函子，但它为标准拓扑学教材确立了一个范式：用链复形和同调群来定义拓扑不变量。这本书对 Seifert-Van Kampen 定理的清晰陈述也影响了后来的学者，使得"从局部到整体"的思维方式在拓扑学中扎根。</p>
+
+<p><strong>1940 年代的突破：Eilenberg、MacLane 与 Leray。</strong>上同调理论的真正爆发发生在 1940 年代，三位关键人物从不同的方向几乎同时发现了上同调群的基本构造：</p>
+
+<p><strong>Saunders MacLane（1909--1993）</strong>在 1943 年发表了论文"On the Dimension of Abelian Groups"和"On the Multiplication of Homology Groups"，其中他系统地使用了<strong>泛系数定理</strong>（Universal Coefficient Theorem），建立了同调群与上同调群之间的对偶关系。MacLane 还引入了<strong>范畴论</strong>的语言来统一处理各种拓扑不变量，这直接启发了后来的 Eilenberg-MacLane 空间理论。</p>
+
+<p><strong>Samuel Eilenberg（1913--1998）</strong>是 MacLane 的长期合作者。1944--1945 年，两人合作发表了一系列奠基性论文，建立了<strong>奇异同调</strong>（singular homology）和<strong>奇异上同调</strong>（singular cohomology）的完整理论。Eilenberg 的关键贡献是引入了<strong>导出函子</strong>的概念——虽然"导出函子"这个术语要等到 Grothendieck 在 1957 年的《Tôh》中才正式使用。Eilenberg-MacLane 在 1945 年的论文"On the theory of numerical monomials and the cohomology groups of spaces"中，已经明确写出了上同调群作为 $\operatorname{Ext}$ 函子的特殊情形的公式：</p>
+
+$$H^n(X; G) \cong \operatorname{Ext}^n_{\mathbb{Z}}(H_n(X), G)$$
+
+<p>这个公式的深刻之处在于：它把空间 $X$ 的拓扑信息（同调群 $H_n(X)$）和系数群 $G$ 的代数信息通过 $\operatorname{Ext}$ 函子完美地编织在一起。$\operatorname{Ext}^n$ 的非零性恰好度量了"拼不成整体"的程度——$\operatorname{Ext}^0$ 衡量的是自由部分，$\operatorname{Ext}^1$ 衡量的是扩张障碍，$\operatorname{Ext}^n$（$n \geq 2$）则衡量更高维度的不可压缩性。</p>
+
+<p><strong>Jean Leray（1906--1998）</strong>是法国分析学家，他的贡献方向与 Eilenberg-MacLane 完全不同。Leray 在 1940 年代研究偏微分方程时，发现了<strong>层上同调</strong>的原型。1945 年，Leray 发表了开创性论文"L'analysis de l'opérateur"中的相关章节，引入了<strong>Leray 谱序列</strong>的雏形，用于研究纤维化映射的上同调。Leray 的工作直接启发了 Cartan 和 Serre 后来在层论方向的发展。特别地，Leray 在 1950 年发表的论文中系统地引入了<strong>Leray 函子</strong>的概念，这是导出函子概念在层论中的具体化。</p>
+
+<p><strong>Jean-Pierre Serre（1926-- ）：代数几何中的上同调。</strong>Serre 是当代最杰出的数学家之一，他在 1950 年代的工作将上同调理论推向了代数几何的核心。1955 年，Serre 发表了著名的论文"Faisceaux algébriques cohérents"（ coherent algebraic sheaves），在这篇论文中，他把层论的语言引入了代数几何，证明了<strong>Serre 对偶定理</strong>和<strong>Serre 有限性定理</strong>。Serre 的关键贡献之一是证明了：对于射影簇上的相干层 $\mathcal{F}$，层上同调群 $H^i(X, \mathcal{F})$ 在 $i > \dim X$ 时为零。这个有限性定理使得上同调计算在代数几何中变得可行。</p>
+
+<p><strong>Alexander Grothendieck（1928--2014）：综合与超越。</strong>Grothendieck 是 20 世纪最具影响力的数学家之一，他在 1957 年的《Tôh（Theorie des Topos）》系列讲义中，给出了<strong>导出函子</strong>的最一般定义，并将其应用于层论、概形理论和拓扑斯理论。Grothendieck 的核心思想是：<strong>任何左正（或右正）的加性函子都可以唯一地扩张为导出函子列</strong>。具体来说，设 $\mathcal{A}$ 和 $\mathcal{B}$ 是 Abel 范畴，$F: \mathcal{A} \to \mathcal{B}$ 是一个左正加性函子，则 $F$ 的右导出函子 $R^nF: \mathcal{A} \to \mathcal{B}$（$n \geq 0$）由以下方式定义：取 $A \in \mathcal{A}$ 的内射消解 $0 \to A \to I^0 \to I^1 \to \cdots$，则 $R^nF(A) = H^n(F(I^\bullet))$。</p>
+
+<p>Grothendieck 在 1961 年的《Sur quelques points d'algèbre homologique（Tôh II）》中，系统建立了<strong>谱序列</strong>的理论，使得复合函子的导出函子可以通过谱序列来计算。这一工具后来成为代数几何、代数拓扑和同调代数的标准计算工具。Grothendieck 还引入了<strong>概形（scheme）</strong>的概念，把代数几何建立在交换代数和层论的基础上，使得上同调理论在算术几何中发挥了革命性的作用。</p>
+
+<p>下面这张表总结了从上同调的萌芽到成熟过程中几位关键人物的贡献与时间线：</p>
+
+<table>
+<thead>
+<tr><th>人物</th><th>活跃时期</th><th>核心贡献</th><th>关键论文/著作</th><th>与"局部-整体"问题的关系</th></tr>
+</thead>
+<tbody>
+<tr><td>Henri Poincaré</td><td>1880--1912</td><td>贝蒂数、庞加莱对偶、基本群</td><td>Analysis Situs (1895)</td><td>首次用代数不变量度量流形的"洞"</td></tr>
+<tr><td>Emmy Noether</td><td>1920--1935</td><td>升链条件、正合列、抽象代数方法</td><td>Kettkette-Moduln-Symbol (1921)</td><td>提供了正合列的代数语言，为上同调奠定结构基础</td></tr>
+<tr><td>Otto Schreier / Emil Artin</td><td>1920--1930</td><td>群扩张理论、类域论</td><td>多篇论文</td><td>群扩张中的"障碍"是上同调 $H^2$ 的原型</td></tr>
+<tr><td>Samuel Eilenberg / MacLane</td><td>1940--1950</td><td>奇异同调与上同调、泛系数定理</td><td>"On the theory of numerical monomials" (1945)</td><td>建立了 $H^n(X;G) \cong \operatorname{Ext}^n(H_n(X), G)$ 的对偶公式</td></tr>
+<tr><td>Jean Leray</td><td>1940--1960</td><td>Leray 谱序列、层上同调的原型</td><td>L'analysis de l'opérateur (1945)</td><td>从偏微分方程中发现层上同调的必要性</td></tr>
+<tr><td>Henri Cartan</td><td>1945--1970</td><td>层论的公理化、Cartan-Leray 谱序列</td><td>"Sur l'homologie des espaces fibrés" (1950)</td><td>把 Leray 的分析直觉提升为公化的层论框架</td></tr>
+<tr><td>Jean-Pierre Serre</td><td>1950--</td><td>相干层上同调、Serre 对偶</td><td>Faisceaux algébriques cohérents (1955)</td><td>证明了层上同调的有限性，使计算成为可能</td></tr>
+<tr><td>Alexander Grothendieck</td><td>1955--</td><td>导出函子的一般理论、概形、拓扑斯</td><td>Tôh I (1957), Tôh II (1961)</td><td>建立了"局部拼不成整体"的终极代数框架</td></tr>
+</tbody>
+</table>
+
+<p><strong>学派之争与方法论分歧。</strong>上同调理论的发展并非一帆风顺，而是伴随着深刻的方法论争论。最著名的是<strong>布尔巴基学派（Bourbaki）</strong>与<strong>法国分析学派</strong>之间的张力。布尔巴基学派以 Nicolas Bourbaki（一个集体笔名）为名，从 1939 年开始出版《数学原理（Éléments de mathématique）》，强调公理化、结构化和抽象化。在布尔巴基的影响下，同调代数变得高度抽象，范畴论和泛函分析的语言成为标准工具。</p>
+
+<p>然而，以 Leray 和 Cartan 为代表的法国分析学派对此持保留态度。Leray 的上同调理论源于偏微分方程的具体问题，他强调<strong>几何直觉</strong>和<strong>具体分析</strong>的重要性，而不是纯粹的公理化演绎。这种张力在层论的发展中尤为明显：Grothendieck 的概形理论采用了布尔巴基式的极端抽象，而 Serre 则更倾向于具体的计算和几何直观。有趣的是，Serre 和 Grothendieck 最终在 1955--1960 年间找到了平衡点：Serre 的相干层理论提供了具体的计算工具，而 Grothendieck 的概形理论提供了统一的框架。这种互补关系使得代数几何在 1960 年代经历了所谓的"新 foundations"革命。</p>
+
+<p>另一个重要的方法论分歧是关于<strong>上同调的"自然性"</strong>问题。Eilenberg-MacLane 学派强调上同调群作为函子的自然性（naturality），即连续映射诱导的上同调同态之间的交换关系。这种自然性观点使得上同调成为<strong>函子范畴</strong>中的不变量，而不仅仅是空间的数值属性。Grothendieck 把这种自然性推向了极致：他引入了<strong>拓扑斯（topos）</strong>的概念，把上同调理论建立在更一般的"集合论的替代基础"之上。在拓扑斯的框架中，层上同调不再是拓扑空间的性质，而是任何拓扑斯中对象的性质。这种极端抽象化引发了争议：一些数学家认为这种抽象失去了与具体数学问题的联系，而另一些数学家则认为这是数学统一的必由之路。</p>
+
+<p><strong>从人物到机制：历史线索的汇聚。</strong>回顾这段历史，我们可以看到一条清晰的线索：庞加莱提出了"用代数度量拓扑洞"的问题；Noether 提供了正合列和模论的代数工具；Eilenberg-MacLane 建立了同调与上同调的对偶公式；Leray 从分析中发现了层上同调的必要性；Cartan 和 Serre 把层论公理化并引入代数几何；Grothendieck 则给出了导出函子和谱序列的最一般框架。每一位人物都从不同的角度回答了同一个问题：<strong>局部数据拼不成整体时，差距是什么？</strong></p>
+
+<p>这个差距的代数度量就是上同调群。具体地说，设 $X$ 是拓扑空间，$\mathcal{F}$ 是 $X$ 上的层，$\Gamma(X, -)$ 是整体截面函子。对于开覆盖 $\mathfrak{U} = \{U_i\}$，我们可以计算 Čech 上同调群 $\check{H}^n(\mathfrak{U}, \mathcal{F})$，它度量了"$n$ 重交叠处的不一致性"。当 $n = 0$ 时，$\check{H}^0$ 就是整体截面 $\Gamma(X, \mathcal{F})$；当 $n \geq 1$ 时，$\check{H}^n$ 的非零性恰好反映了"局部截面无法粘合为整体截面"的程度。更精确地，层 $\mathcal{F}$ 的上同调群 $H^n(X, \mathcal{F})$ 可以通过导出函子来定义：</p>
+
+$$H^n(X, \mathcal{F}) = R^n\Gamma(X, \mathcal{F})$$
+
+<p>其中 $\Gamma(X, \mathcal{F})$ 是左正函子（整体截面函子），$R^n\Gamma$ 是它的右导出函子。这个公式把"局部拼不成整体"的问题完全转化为"整体截面函子的非正合性"的代数问题。Grothendieck 的伟大贡献在于证明了：这个导出函子列是唯一确定的，并且可以通过内射消解或 Godement 消解来具体计算。</p>
+
+<p>下面这张表展示了不同学派对"局部-整体"问题的不同处理方式：</p>
+
+<table>
+<thead>
+<tr><th>学派/人物</th><th>核心方法</th><th>"局部拼不成整体"的度量</th><th>典型应用领域</th><th>方法论特点</th></tr>
+</thead>
+<tbody>
+<tr><td>庞加莱（组合拓扑学派）</td><td>单纯剖分、三角化</td><td>贝蒂数 $b_k$</td><td>低维流形分类</td><td>组合与几何直观优先</td></tr>
+<tr><td>Eilenberg-MacLane（同调代数学派）</td><td>链复形、$\operatorname{Ext}$ 与 $\operatorname{Tor}$</td><td>$\operatorname{Ext}^n(H_n(X), G)$</td><td>代数拓扑</td><td>函子性与自然性优先</td></tr>
+<tr><td>Leray（法国分析学派）</td><td>偏微分方程、纤维化</td><td>Leray 谱序列的 $E_2$ 页</td><td>复分析、PDE</td><td>具体问题驱动，几何直觉优先</td></tr>
+<tr><td>Serre（代数几何学派）</td><td>相干层、有限性定理</td><td>$H^i(X, \mathcal{F})$（$i > \dim X$ 时为零）</td><td>代数几何、数论</td><td>具体计算与结构定理并重</td></tr>
+<tr><td>Grothendieck（布尔巴基-拓扑斯学派）</td><td>导出函子、概形、拓扑斯</td><td>$R^nF$ 的一般定义</td><td>概形理论、算术几何</td><td>极端抽象化，统一框架优先</td></tr>
+</tbody>
+</table>
+
+<p><strong>争议的遗产：公理化与具体性的张力。</strong>上同调理论的历史中，一个反复出现的争议是：<strong>应该在多大程度上抽象化？</strong>Grothendieck 的概形理论和拓扑斯理论把抽象化推向了前所未有的高度，但也因此与具体的计算问题产生了距离。例如，Grothendieck 的 Grothendieck 拓扑（Grothendieck topology）允许我们在非常一般的"覆盖"意义下定义层和上同调，这远远超出了经典拓扑空间的范畴。这种一般性使得上同调理论可以应用于数论（étale 上同调）、代数几何（Zariski 上同调）甚至组合学（Grothendieck-Chow 环），但也使得初学者很难找到具体的计算例子。</p>
+
+<p>与此相对，Serre 的路线则强调具体的计算。Serre 的有限性定理 $H^i(X, \mathcal{F}) = 0$（$i > \dim X$）不仅是一个理论结果，更是一个实用的计算工具：它把无限维的上同调问题归约为有限维的计算。Serre 还引入了<strong>Serre 对偶</strong>和<strong>黎曼-罗赫定理</strong>的层论版本，使得上同调计算与代数几何中的经典问题（如曲线上的线性系）直接联系起来。</p>
+
+<p>这两种路线的张力塑造了现代上同调理论的面貌。今天的代数几何教材通常同时包含 Grothendieck 的抽象框架和 Serre 的具体计算方法，两者缺一不可。这种"抽象框架 + 具体计算"的双轨模式，正是上同调理论从历史争议中吸取的最宝贵经验。</p>
+
+<p><strong>从历史到未来：导出函子的机器。</strong>在上一段中，我们已经看到了上同调理论的四个核心层次：局部数据的不可粘合性、内射消解、导出函子和长正合列。在这一段中，我们追溯了这些概念的历史根源：庞加莱的贝蒂数、Noether 的正合列、Eilenberg-MacLane 的 $\operatorname{Ext}$ 公式、Leray 的谱序列、Serre 的有限性定理、Grothendieck 的导出函子一般理论。这些人物和学派共同回答了同一个问题：局部数据拼不成整体时，差距是什么？答案是：差距由上同调群 $H^n(X, \mathcal{F}) = R^n\Gamma(X, \mathcal{F})$ 来度量，而这些上同调群的计算工具——内射消解、长正合列、谱序列——正是我们在下一段将要严格建立的导出函子机器的核心内容。从"为什么局部拼不成整体"的直觉出发，到"导出函子的严格机器"的代数框架，这条路线正是整个上同调理论的骨架所在。</p>

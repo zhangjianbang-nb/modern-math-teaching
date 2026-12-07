@@ -1,0 +1,146 @@
+<h4>转折</h4>
+
+小涡从气象站出来时，身上还带着 Scheffer 偏微分集的那层薄霜。气象站的预报员告诉它：在三维不可压缩 Navier–Stokes 方程的解里，可能出问题的点集——如果它存在的话——其抛物 Hausdorff 维数不超过 $5/2$。换句话说，奇点即使有，也只能是稀疏的、细长的、像一根线那样。
+
+"一根线，"小涡低声重复，"也就是说，我大部分时间是安全的。"
+
+预报员没有回答。她只是把望远镜转向东南方，那里天际线翻涌着灰紫色的积雨云，云层底部有闪电在水平方向游走，不像正常的雷电那样从云到地，而是沿着等压面横向劈开。
+
+"那是什么？"小涡问。
+
+"凸积分风暴眼，"预报员说，"你的航线上没有别的出路。绕过它，你得往北走三千海里，经过一片全是 Fourier 瓶颈的海域，那里的频率会把你撕裂成高频碎片。直走，穿过风暴眼。"
+
+小涡犹豫了。它是一滴流体——更准确地说，它是三维环域 $\mathbb{T}^3 \times [0, T_0]$ 上的一个速度场 $u(x,t)$ 的涡量 $\omega = \nabla \times u$ 的拟人化。它的存在依赖于 Navier–Stokes 方程：
+
+$$\partial_t u + (u \cdot \nabla)u = -\nabla p + \nu \Delta u, \quad \nabla \cdot u = 0$$
+
+其中 $\nu > 0$ 是黏度系数。在弱解港口，Leray 和 Hopf 已经证明了：对任意初始数据 $u_0 \in L^2(\nabla \cdot 0)$，存在弱解 $u \in L^\infty(0,T; L^2) \cap L^2(0,T; H^1)$，定义在某个有限时间区间 $[0, T^*)$ 上。但弱解的唯一性？没有人证明过。也没有人否证过。
+
+这就是小涡现在要面对的问题。
+
+---
+
+风暴眼的边缘不像气象站预报的那样温和。小涡一进入湍流区域，就感受到自己被拉伸、折叠、重新排列。速度梯度的张量 $\nabla u$ 开始剧烈振荡，不同方向的应变率交替占优。它试图维持自己的涡量结构——一个紧凑的环涡环——但外部的剪切流像无数只手一样撕扯它。
+
+"谁在那里？"一个声音从湍流深处传来。不是语言，而是某种更原始的东西：压力场的脉动，像声纳一样扫过。
+
+小涡用线性化的方式回应——它把自己的速度场分解成低频部分和高频部分，低频部分携带身份信息，高频部分携带问候。
+
+"我是 Buckmaster，"那个声音说，"或者说，我曾经是。现在我是构造的一部分。"
+
+小涡从未听过这个名字。在弱解港口的档案里，Buckmaster 不是一个著名的人物。没有教科书用他的名字命名定理。但小涡隐约感到，这个名字在最近的文献中反复出现，像水面下的暗礁。
+
+"你来这里做什么？"小涡问。
+
+"制造解，"Buckmaster 说，"无穷多个解。"
+
+"什么？"
+
+"你从港口出发，带着初始数据 $u_0$。港口告诉你，存在弱解。但存在多少？一个？还是更多？"Buckmaster 的声音里有一种近乎狂热的冷静，"Leray 的弱解可能不唯一。不是'可能'——是必然。只要初始数据足够粗糙，只要允许合适的应力项，就能构造出无穷多个不同的弱解，它们共享同一个初始条件，却在某个正时间之后分道扬镳。"
+
+小涡感到自己的涡量场在颤抖。不是物理上的不稳定性，而是存在论上的恐惧。如果弱解不唯一，那么它自己——这滴流体——就不是一个确定的实体，而是一个选择，一个分支，一个无穷多重宇宙中的一个切片。
+
+"怎么做到的？"小涡问，声音里带着它自己都没察觉的颤音。
+
+"凸积分，"Buckmaster 说，" convex integration。"
+
+---
+
+风暴眼的核心是一个巨大的、缓慢旋转的结构，像一张被揉皱又展开的纸，但每一道褶皱都精确地对应着某个 Fourier 频率的振荡。小涡漂浮在这个结构表面，看着 Buckmaster 的"工作方式"。
+
+Buckmaster 不是在解方程。他在做一件更根本的事：他在修改方程。
+
+原始的 Navier–Stokes 方程可以被写成一个微分包含（differential inclusion）：
+
+$$\partial_t u + \operatorname{div}(u \otimes u) = \mathring{R} + \nu \Delta u$$
+
+其中 $\mathring{R}$ 是一个对称的无迹应力项（Reynolds stress），初始时被设为零。Buckmaster 的工作是：保持 $u$ 的某些范数（比如 $L^2$ 范数）有界，同时让 $\mathring{R}$ 以特定的方式振荡，使得 $u$ 不再是经典解，但仍然满足连续性方程和动量方程的弱形式。
+
+关键的技术是：$\mathring{R}$ 不是被消去，而是被利用。通过让 $\mathring{R}$ 在高频下振荡，Buckmaster 可以控制 $u$ 的正则性，同时让 $u$ 不收敛到唯一的极限。
+
+"这就像……"小涡试图找到一个比喻，"就像同时让一封信走两条路，每条路都合法，但信的内容不同。"
+
+"更接近，"Buckmaster 说，"是同时让一封信走无穷多条路，每条路的长度都有限，但路径不同。信件的内容——也就是初始数据——是相同的。但信件到达终点时，已经被不同的路径改写了。"
+
+小涡沉默了很久。然后它问："代价是什么？"
+
+Buckmaster 笑了。那笑容在湍流中像一道短暂的闪电。
+
+"代价是，"他说，"你的弱解不再是一个物理对象。它是一个数学对象。它满足方程，但它不描述任何真实的流体。它的能量可能守恒，但它的动量不守恒。它的旋涡结构在数学上自洽，但在物理上荒谬。"
+
+"那我算什么？"
+
+"你算一个反例。你算一个证明：Leray 的弱解框架太弱了，弱到无法唯一性。"
+
+---
+
+小涡在风暴眼里停留了相当长的时间——用它的内部时钟来说，大约是 $10^6$ 个涡旋转时间尺度。在这段时间里，它记录了 Buckmaster 构造的每一个细节，也计算了这个构造对它自身的影响。
+
+它列出了一张表，像所有在风暴中航行的船员一样，清点自己的资源和损失：
+
+<table style="width:100%; border-collapse:collapse; margin:1em 0;">
+<thead>
+<tr style="background:#2c3e50; color:#ecf0f1;">
+<th style="padding:8px; border:1px solid #bdc3c7;">项目</th>
+<th style="padding:8px; border:1px solid #bdc3c7;">风暴眼前</th>
+<th style="padding:8px; border:1px solid #bdc3c7;">风暴眼后</th>
+<th style="padding:8px; border:1px solid #bdc3c7;">变化率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:6px; border:1px solid #bdc3c7;">$L^2$ 能量 $\|u\|_{L^2}^2$</td>
+<td style="padding:6px; border:1px solid #bdc3c7;">$E_0$</td>
+<td style="padding:6px; border:1px solid #bdc3c7;">$E_0 + \epsilon_1$</td>
+<td style="padding:6px; border:1px solid #bdc3c7;">$+\epsilon_1 / E_0$</td>
+</tr>
+<tr>
+<td style="padding:6px; border:1px solid #bdc3c7;">$H^1$ 耗散率 $\|\nabla u\|_{L^2}^2$</td>
+<td style="padding:6px; border:1px solid #bdc3c7;">$D_0$</td>
+<td style="padding:6px; border:1px solid #bdc3c7;">$D_0 \cdot (1 + \delta)$</td>
+<td style="padding:6px; border:1px solid #bdc3c7;">$+\delta$</td>
+</tr>
+<tr>
+<td style="padding:6px; border:1px solid #bdc3c7;">涡量集中度 $\|\omega\|_{L^\infty}$</td>
+<td style="padding:6px; border:1px solid #bdc3c7;">$W_0$</td>
+<td style="padding:6px; border:1px solid #bdc3c7;">$\lambda W_0$</td>
+<td style="padding:6px; border:1px solid #bdc3c7;">$\lambda - 1$</td>
+</tr>
+<tr>
+<td style="padding:6px; border:1px solid #bdc3c7;">解的唯一性</td>
+<td style="padding:6px; border:1px solid #bdc3c7;">未知</td>
+<td style="padding:6px; border:1px solid #bdc3c7;">否</td>
+<td style="padding:6px; border:1px solid #bdc3c7;">确定</td>
+</tr>
+<tr>
+<td style="padding:6px; border:1px solid #bdc3c7;">物理可解释性</td>
+<td style="padding:6px; border:1px solid #bdc3c7;">高</td>
+<td style="padding:6px; border:1px solid #bdc3c7;">低</td>
+<td style="padding:6px; border:1px solid #bdc3c7;">$-1$ 级</td>
+</tr>
+</tbody>
+</table>
+
+表中的 $\epsilon_1$ 是一个小量，由凸积分的迭代参数控制。$\delta$ 是应力项 $\mathring{R}$ 引入的额外耗散，在极限意义下可以任意小，但在每一步迭代中都是正的。$\lambda$ 是涡量放大因子——Buckmaster 的构造可以让 $\|\omega\|_{L^\infty}$ 在有限时间内增长到任意大，同时保持 $L^2$ 能量有界。
+
+这就是代价。小涡失去了解的唯一性，失去了物理可解释性，换来了一个数学事实：弱解框架本身不足以约束流体的演化。
+
+---
+
+离开风暴眼时，小涡回头看了一眼。那个巨大的、旋转的、充满褶皱的结构正在缓慢消散，像一场暴风雪后的余烬。Buckmaster 的声音最后一次传来，这次不是威胁，而是某种近乎悲悯的东西：
+
+"你知道最讽刺的是什么吗？"
+
+小涡没有回答。
+
+"我们制造非唯一性，是为了证明唯一性不可能。但我们证明不可能的方式，是制造出无穷多个具体的解。这些解不是抽象的逻辑对象——它们满足方程，它们有能量，它们有涡量。它们是真实的数学实体，只是不是物理实体。"
+
+"那你为什么要做这件事？"
+
+"因为如果弱解不唯一，那么 Navier–Stokes  Millennium 问题就不是'解是否存在'的问题，而是'我们需要更强的框架'的问题。Leray 的弱解空间太宽了。我们需要找到某个中间空间——比弱解强，比经典解弱——在那里，唯一性可能恢复。"
+
+小涡记住了这句话。它带着这张新的地图——上面标注着"此处无唯一性"的警告——继续航行。前方是 Kakeya 雨林，据说那里测量体积的方式会颠覆它对几何的所有直觉。但此刻，它需要一点时间来消化风暴眼给它的礼物：一个不可能的真相，和一个新的问题。
+
+它的涡量场在身后拖出长长的尾迹，尾迹的形状不再是一个简单的环，而是分叉的、重叠的、像无数条平行的河流在同一片天空中流淌。每一条河流都是一个解。无穷多条。共享同一个源头，通向无穷多个不同的终点。
+
+小涡在尾迹中穿行，试图找到"自己"原来那一条。但它已经不确定哪一条是原来的了。在凸积分风暴眼里，"原来"这个概念本身就开始溶解，像糖在水里，像雾在光里，像一个问题在两个答案之间。

@@ -1,0 +1,69 @@
+{
+ "id": "alg-characteristic-classes",
+ "name": "示性类与指标定理",
+ "name_en": "Characteristic Classes and Index Theorem",
+ "year": 1968,
+ "direction": "top",
+ "tier": "classic",
+ "problem": "在微分拓扑与复几何中，光滑流形上向量丛的整体拓扑不变量（如 Chern 类、Pontryagin 类）如何由局部曲率数据计算？进一步地，椭圆算子的分析指标（核与余核维数之差）能否完全用底流形的拓扑量来表达？这一问题的核心在于建立分析、几何与拓扑三者之间的深层桥梁，将无穷维算子的谱性质归结为有限维上同调类的积分。",
+ "idea": "核心思想是陈省身–韦伊同态：给定向量丛上的联络，其曲率形式 $\\Theta$ 是取值于 $\\operatorname{End}(E)$ 的 2-形式，利用不变多项式（如行列式或迹的幂）可从 $\\Theta$ 构造闭形式，其 de Rham 上同调类与联络选取无关，从而给出向量丛的示性类。Atiyah–Singer 将这一思路推向极致：椭圆算子 $D$ 的指标 $\\operatorname{ind}(D)=\\dim\\ker D - \\dim\\operatorname{coker} D$ 可由曲率的 Chern 特征形式与 Todd 类的配对积分给出，从而把纯分析量化为纯拓扑量。",
+ "how": "首先取复向量丛 $E \\to M$，选取 Hermite 联络 $\\nabla$，计算其曲率 $\\Theta = \\nabla^2$，这是一端取值于 $\\operatorname{End}(E)$ 的 2-形式。然后利用 Chern–Weil 理论，构造闭 $2k$-形式 $\\det\\left(I + \\frac{i}{2\\pi}\\Theta\\right)$，取其 $2k$ 次齐次分量即得第 $k$ 个 Chern 类 $c_k(E)$ 的微分形式表示。可以证明该类的 de Rham 上同调不依赖于联络的选择。对于指标定理，将流形上的椭圆复形（如 de Rham 复形或 $\\bar{\\partial}$ 复形）对应的符号类视为 $K$-理论中的元素，利用热核方法与局部指标定理，将全局指标展开为曲率形式的渐近积分。最终 Atiyah–Singer 指标公式把指标写成 Chern 示性类与 Todd 类的上同调配对：$\\operatorname{ind}(D) = \\int_M \\operatorname{ch}(E)\\operatorname{Todd}(M)$，从而将分析问题彻底拓扑化。",
+ "flow": [
+  "取向量丛 E",
+  "选联络",
+  "计算曲率形式",
+  "取 Chern 类",
+  "与基本类配对得指标"
+ ],
+ "formula": "$$c_k(E)=\\left[\\frac{i}{2\\pi}\\Theta\\right]^k$$",
+ "variables": [
+  {
+   "sym": "E",
+   "meaning": "底流形 M 上的复向量丛"
+  },
+  {
+   "sym": "\\Theta",
+   "meaning": "联络 \\nabla 的曲率 2-形式，取值于 End(E)"
+  },
+  {
+   "sym": "c_k(E)",
+   "meaning": "向量丛 E 的第 k 个 Chern 类，属于 H^{2k}(M;\\mathbb{Z})"
+  },
+  {
+   "sym": "M",
+   "meaning": "紧光滑（复）流形，即底流形"
+  },
+  {
+   "sym": "\\operatorname{ind}(D)",
+   "meaning": "椭圆算子 D 的分析指标，等于 dim ker D - dim coker D"
+  },
+  {
+   "sym": "\\operatorname{ch}(E)",
+   "meaning": "向量丛 E 的 Chern 特征类"
+  },
+  {
+   "sym": "\\operatorname{Todd}(M)",
+   "meaning": "切丛 Todd 类，由 p_1(M) 等 Pontryagin 类决定"
+  },
+  {
+   "sym": "\\nabla",
+   "meaning": "向量丛上的联络（如 Hermite 联络）"
+  }
+ ],
+ "pros": [
+  "将椭圆算子的分析指标完全归结为流形的拓扑不变量，实现了分析、几何与拓扑的深层统一",
+  "Chern–Weil 理论提供了示性类的具体微分形式表示，使得抽象的上同调类可以通过曲率计算直接获得",
+  "指标定理在复几何、代数几何和数学物理中均有广泛应用，如 Riemann–Roch 定理和 Gauss–Bonnet 定理都是其特例"
+ ],
+ "cons": [
+  "原始证明依赖伪微分算子理论和 K-理论，技术门槛极高，需要泛函分析、代数拓扑与微分几何的多重准备",
+  "公式中的指标定理要求流形紧且无边缘、算子为椭圆型，对非紧流形或边界值问题需要额外的修正项（如 Atiyah–Patodi–Singer 指标定理）",
+  "从曲率形式到上同调类的 Chern–Weil 同态虽然与联络无关，但在实际计算中选取合适的联络（如 Hermite–Einstein 联络）往往非常困难"
+ ],
+ "papers": [
+  "paper-atiyah-singer-1968"
+ ],
+ "successors": [
+  "alg-gauge-4manifold"
+ ]
+}

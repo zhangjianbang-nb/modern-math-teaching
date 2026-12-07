@@ -1,0 +1,154 @@
+<h3>直觉与严格定义</h3>
+
+<p>在进入黎曼-希尔伯特对应（Riemann-Hilbert Correspondence）的严格陈述之前，我们先从一个朴素的直觉出发。想象你手里有一张光滑的曲面 $X$，比如复平面去掉原点得到的空间 $X = \mathbb{C}^* = \mathbb{C} \setminus \{0\}$。在这张曲面上，你可以做两件事：第一，你可以给每个点"挂"上一个向量空间，并且规定当你在曲面上移动时，这些向量空间之间如何通过"平行移动"（即平坦联络）来保持一致；第二，你可以写下一个微分方程（更准确地说，是一个 $\mathcal{D}$-模），它描述了某个未知函数在曲面上如何变化。黎曼-希尔伯特对应告诉我们：这两种看似完全不同的数学操作，在适当的技术条件下，其实是同一件事的两种语言。</p>
+
+<p>更具体地说，平坦联络给出的"局部系统"——即沿着路径做解析延拓后保持不变的数据——和 $\mathcal{D}$-模——即微分方程的解空间所携带的代数结构——之间存在一个自然的等价关系。这座桥梁之所以重要，是因为它把分析问题（解析延拓、单值群）和代数分析（$\mathcal{D}$-模的上同调、特征簇）连接在一起，使得我们可以用一种语言中容易计算的量去推断另一种语言中的信息。</p>
+
+<h4>严格定义：预备对象</h4>
+
+<p>在给出主定理之前，我们需要精确地定义两个范畴。设 $X$ 是域 $k$（特征为零）上的光滑有限类型概形，或者在解析设定下，$X$ 是复流形。以下我们在两种设定之间交替使用，但会明确标注。</p>
+
+<p><strong>定义 1（局部系统范畴）。</strong> 记 $\operatorname{Loc}_X^{\mathrm{fin}}$ 为 $X$ 上有限秩局部系统的范畴。这里的对象是 $\pi_1(X, x)$ 的有限维表示（等价地，是 $X$ 上带有平坦联络的局部常层范畴的对象）。态射是与表示同构相容的等变映射。在解析设定下，如果 $X$ 是复流形，局部系统等价于具有正则奇点的平坦联络的层。</p>
+
+<p><strong>定义 2（正则 $\mathcal{D}$-模范畴）。</strong> 记 $\operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{reg}}$ 为 $X$ 上正则（正则奇点） holonomic $\mathcal{D}_X$-模的范畴。一个 $\mathcal{D}_X$-模 $\mathcal{M}$ 称为 holonomic 的，如果它的特征簇满足维数条件：</p>
+
+$$\dim \operatorname{Supp}(\operatorname{gr} \mathcal{M}) \leq \dim X$$
+
+<p>其中 $\operatorname{gr} \mathcal{M}$ 是 $\mathcal{M}$ 关于滤链 $F_{\bullet}$ 的 associated graded 层。正则性要求 $\mathcal{M}$ 在任意除子附近的增长速度至多为多项式（而非指数），这排除了像 $e^{1/x}$ 这样的不规则奇点。</p>
+
+<h4>主定理的精确陈述</h4>
+
+<p>黎曼-希尔伯特对应（在 Kashiwara-Mebsout 版本以及 Sabbah-Castro 的扩展中）的精确表述如下：</p>
+
+<p><strong>定理（黎曼-希尔伯特对应）。</strong> 设 $X$ 是复流形（或更一般地，特征零体上的光滑仿射概形，配备适当的 GAGA 条件）。则存在范畴等价：</p>
+
+$$\operatorname{Loc}_X^{\mathrm{fin}} \simeq \operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{reg, hol}}$$
+
+<p>这个等价的构造方向是：从局部系统到 $\mathcal{D}$-模，取平坦联络的"水平截面层"，再用 $\mathcal{O}_X \otimes_{\mathbb{C}} \mathcal{D}_X$ 生成 $\mathcal{D}_X$-模结构；从 $\mathcal{D}$-模到局部系统，取 de Rham 复形的上同调层 $\mathcal{M}^{\mathrm{DR}} = [\mathcal{M} \to \mathcal{M} \otimes \Omega^1_X \to \cdots]$ 的第零个上同调，即水平截面 functor。</p>
+
+<h4>定义中每个条件的必要性</h4>
+
+<p>让我们逐一拆解主定理中的假设条件，解释为什么去掉任何一个都会导致等价失效。</p>
+
+<p><strong>条件 (1)：正则奇点。</strong> 如果允许不规则奇点（irregular singularity），则 $\mathcal{D}$-模的 de Rham 复形的上同调不再局部常，因此无法给出局部系统。经典例子：在 $X = \mathbb{C}$ 上，考虑 $\mathcal{D}_X$-模 $\mathcal{M} = \mathcal{D}_X / \mathcal{D}_X \cdot (x^2 \partial_x - 1)$，它对应的微分方程是 $x^2 f' = f$，解为 $f = e^{-1/x}$。这个解在 $x = 0$ 处有本质奇点，其增长不是多项式有界的，因此对应的局部系统不存在。正则性条件恰好排除了这类对象。</p>
+
+<p><strong>条件 (2)：Holonomic 性。</strong> Holonomic 条件 $\dim \operatorname{Supp}(\operatorname{gr} \mathcal{M}) \leq \dim X$ 保证了 $\mathcal{D}$-模的解空间是有限维的。如果去掉这个条件，比如取 $\mathcal{M} = \mathcal{D}_X$ 本身（在 $\dim X \geq 2$ 时不是 holonomic 的），那么解空间将是无穷维的函数空间，无法对应到有限秩局部系统。</p>
+
+<p><strong>条件 (3)：有限秩。</strong> 局部系统要求底层向量空间有限维。如果允许无限秩（例如 pro-étale 层面的对象），则需要更精细的 $p$-adic Hodge 理论框架（如 Faltings 的工作），经典黎曼-希尔伯特对应不再直接适用。</p>
+
+<p><strong>条件 (4)：光滑性。</strong> 如果 $X$ 有奇点，$\mathcal{D}_X$ 不再是 Azumaya 代数（在余切层上），正则 holonomic $\mathcal{D}$-模的理论需要大幅修改。例如在节点曲线上的 $\mathcal{D}$-模理论远比光滑情形复杂，经典的黎曼-希尔伯特对应不直接成立。</p>
+
+<h4>范畴等价的具体构造</h4>
+
+<p>让我们更仔细地写出两个方向的 functor，以理解等价的机制。</p>
+
+<p><strong>方向一：从局部系统到 $\mathcal{D}$-模。</strong> 设 $(E, \nabla)$ 是 $X$ 上的平坦向量丛（局部系统的层版本），其中 $\nabla: E \to E \otimes \Omega^1_X$ 是平坦联络。定义 functor：</p>
+
+$$\Phi: \operatorname{Loc}_X \to \operatorname{Mod}_{\mathcal{D}_X}, \quad (E, \nabla) \mapsto \mathcal{O}_X \otimes_{\mathbb{C}} E$$
+
+<p>这里 $\mathcal{D}_X$ 作用在左因子 $\mathcal{O}_X$ 上（通过微分算子对正则函数的作用），而 $E$ 被视为平凡 $\mathcal{D}_X$-模（因为联络是平坦的，$\mathcal{D}_X$ 作用通过 $\nabla$ 平凡地作用在截面上）。更精确地说，$\mathcal{O}_X \otimes E$ 上的 $\mathcal{D}_X$-结构由 Leibniz 法则给出：对向量场 $\partial$，定义 $\partial(f \otimes e) = (\partial f) \otimes e + f \otimes \nabla_{\partial}(e)$。</p>
+
+<p><strong>方向二：从 $\mathcal{D}$-模到局部系统。</strong> 给定正则 holonomic $\mathcal{D}_X$-模 $\mathcal{M}$，定义 de Rham 复形：</p>
+
+$$\operatorname{DR}(\mathcal{M}) = [\mathcal{M} \otimes_{\mathcal{O}_X} \Omega^0_X \to \mathcal{M} \otimes_{\mathcal{O}_X} \Omega^1_X \to \cdots \to \mathcal{M} \otimes_{\mathcal{O}_X} \Omega^n_X]$$
+
+<p>其中微分由 $\mathcal{D}$-模结构和 de Rham 微分的外微分共同给出。然后取 $\mathcal{M}^{\mathrm{hor}} = \ker(\mathcal{M} \to \mathcal{M} \otimes \Omega^1_X)$，即水平截面层。正则性保证这个层是局部常的。</p>
+
+<h4>数字例子：圆点上的正规方程</h4>
+
+<p>让我们用一个完全具体的例子来验证这个对应。取 $X = \mathbb{C}^* = \mathbb{C} \setminus \{0\}$， fundamental group 为 $\pi_1(X) \cong \mathbb{Z}$，由围绕原点一圈的回路生成。</p>
+
+<p><strong>局部系统一侧：</strong> 取一维复向量空间 $V = \mathbb{C}$，定义表示 $\rho: \mathbb{Z} \to \operatorname{GL}(1, \mathbb{C}) = \mathbb{C}^*$ 为 $\rho(1) = \alpha$，其中 $\alpha \in \mathbb{C}^*$ 是某个非零复数。这给出一个局部系统 $\mathcal{L}_{\alpha}$。</p>
+
+<p><strong>$\mathcal{D}$-模一侧：</strong> 对应的微分方程是什么？在 $\mathbb{C}^*$ 上，坐标为 $x$，向量场为 $x \frac{d}{dx}$（或者用 $\partial_x$）。局部系统 $\mathcal{L}_{\alpha}$ 对应的平坦联络为 $\nabla = d - \alpha \frac{dx}{x}$（即联络矩阵为 $-\alpha/x$）。对应的 $\mathcal{D}$-模是：</p>
+
+$$\mathcal{M}_{\alpha} = \mathcal{D}_{\mathbb{C}^*} / \mathcal{D}_{\mathbb{C}^*} \cdot (x\partial_x - \alpha)$$
+
+<p>这个 $\mathcal{D}$-模对应的微分方程是 $x f'(x) = \alpha f(x)$，其解为 $f(x) = x^{\alpha}$（取定分支后在 $\mathbb{C}^*$ 上多值延拓，单值群由 $x \mapsto e^{2\pi i} x$ 下的乘法因子 $e^{2\pi i \alpha}$ 给出）。注意这里 $\rho(1) = e^{2\pi i \alpha}$，所以如果我们记 $\alpha = \frac{\log \rho(1)}{2\pi i}$（取定分支），两边就完全匹配了。</p>
+
+<p><strong>验证方向二的 functor：</strong> 计算 $\mathcal{M}_{\alpha}$ 的水平截面。$\mathcal{D}$-模 $\mathcal{M}_{\alpha}$ 由生成元 $e$ 和关系 $(x\partial_x - \alpha)e = 0$ 给出。水平截面即满足 $x\partial_x s = \alpha s$ 的正则函数 $s$。在单值分支上，$s = c \cdot x^{\alpha}$（$c \in \mathbb{C}$），这给出一个一维局部系统，单值为 $e^{2\pi i \alpha}$，与原始表示一致。</p>
+
+<h4>第二个例子：秩 2 系统与 Kummer 覆盖</h4>
+
+<p>取 $\alpha = 1/2$，即 $\rho(1) = e^{\pi i} = -1$。对应的微分方程 $xf' = \frac{1}{2}f$ 的解为 $f = x^{1/2} = \sqrt{x}$。这个函数在 $x = 0$ 附近有分支点——当沿围绕原点的回路解析延拓一圈后，$\sqrt{x}$ 变号。这正对应了 $\rho(1) = -1$。</p>
+
+<p>对应的 $\mathcal{D}$-模 $\mathcal{M}_{1/2} = \mathcal{D}_{\mathbb{C}^*} / \mathcal{D}_{\mathbb{C}^*}(x\partial_x - 1/2)$ 的正则性需要仔细验证。虽然解 $x^{1/2}$ 在 $x = 0$ 处有分支，但作为 $\mathcal{D}$-模它在 $\mathbb{C}^*$ 上是正则的（因为奇点在 $x = 0$ 处，而 $0 \notin \mathbb{C}^*$）。如果我们考虑 $X = \mathbb{C}$ 上的正则奇点版本，则需要将方程改写为在 $0$ 处有正则奇点的形式，此时 $x\partial_x - 1/2$ 确实在 $x = 0$ 处有正则奇点（Fuchs 奇点），因此 $\mathcal{M}_{1/2}$ 在 $\mathbb{P}^1$ 的限制仍是正则 holonomic 的。</p>
+
+<h4>与相邻概念的分界</h4>
+
+<p>下表总结了黎曼-希尔伯特对应与几个相邻理论之间的精确关系和分界线：</p>
+
+<table>
+<thead>
+<tr>
+<th>理论</th>
+<th>范畴一侧</th>
+<th>范畴另一侧</th>
+<th>与 R-H 对应的关系</th>
+<th>失效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经典 R-H 对应</td>
+<td>$\operatorname{Loc}_X^{\mathrm{fin}}$（正则平坦联络）</td>
+<td>$\operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{reg, hol}}$</td>
+<td>本体</td>
+<td>$X$ 必须光滑；奇点必须正则</td>
+</tr>
+<tr>
+<td>不规则 R-H 对应</td>
+<td>Stokes 结构 / 指数层</td>
+<td>$\operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{hol}}$（允许不规则）</td>
+<td>去掉正则性后的推广</td>
+<td>需要额外数据（Stokes 矩阵）</td>
+</tr>
+<tr>
+<td>$p$-adic 对应</td>
+<td>$\operatorname{Rep}_{\mathbb{Q}_p}^{\mathrm{cris}}(\operatorname{Gal}(\bar{K}/K))$</td>
+<td>filtered $\varphi$-modules</td>
+<td>完全不同的对应（$p$-adic Hodge）</td>
+<td>拓扑基础不同（étale vs Zariski）</td>
+</tr>
+<tr>
+<td>Riemann-Hilbert-Birkhoff</td>
+<td>形式正规方程</td>
+<td>Stokes 数据（形式单值）</td>
+<td>局部版本（在奇点附近）</td>
+<td>仅在形式层面成立，不给出全局信息</td>
+</tr>
+<tr>
+<td>几何 Langlands 对应</td>
+<td>$\operatorname{Loc}_X$（Galois 侧）</td>
+<td>$\operatorname{Mod}_{\mathcal{D}_X}$（自守侧的某种推广）</td>
+<td>深层推广（需 reductive group）</td>
+<td>非交换基本群；需 derived 框架</td>
+</tr>
+</tbody>
+</table>
+
+<p>关键的分界线在于：经典黎曼-希尔伯特对应是"正则的"——它只处理那些解析延拓后增长受多项式控制的情形。一旦允许指数型增长（如 $e^{1/x}$ 或 $e^{x^2}$），就需要引入 Stokes 结构作为额外数据，对应关系不再是简单的范畴等价，而变成了更精细的"不规则 R-H 对应"（参见 paper-pw-gln-2022 中对 Stokes filtration 的处理）。</p>
+
+<h4>为什么这座桥是双向的</h4>
+
+<p>黎曼-希尔伯特对应的真正威力在于它的可逆性。让我们看看两个方向上的"翻译"如何互相配合：</p>
+
+<p><strong>从分析到代数的翻译：</strong> 给定一个微分方程（$\mathcal{D}$-模），我们可以计算它的单值群——即解析延拓沿闭合回路后解的变换矩阵。这个单值群是一个线性代数对象（表示 $\pi_1(X)$ 的有限维表示），因此可以用群表示论的工具来研究。</p>
+
+<p><strong>从代数到分析的翻译：</strong> 给定一个 $\pi_1(X)$ 的表示（局部系统），我们可以构造对应的微分方程。这使得我们可以用 $\mathcal{D}$-模的上同调理论（比如 holonomic $\mathcal{D}$-模的构造性、特征簇的几何）来计算原本属于拓扑/分析领域的不变量。</p>
+
+<p>一个具体的数字验证：设 $X = \mathbb{P}^1 \setminus \{0, 1, \infty\}$（三次 punctured sphere），$\pi_1(X)$ 是自由群 $\langle a, b \rangle$（$a$ 围绕 $0$，$b$ 围绕 $1$）。取表示 $\rho(a) = \lambda_1 I_2$，$\rho(b) = \lambda_2 I_2$（标量表示），则对应的 $\mathcal{D}$-模是超几何方程（Gauss 方程）$x(1-x)f'' + [c - (a+b+1)x]f' - ab \cdot f = 0$ 在特定参数下的特例。单值群完全由 $\lambda_1, \lambda_2$ 决定，而 $\mathcal{D}$-模的奇点结构（在 $0, 1, \infty$ 处的指数）也由相同的参数控制——这正是 R-H 对应的具体体现。</p>
+
+<h4>失效条件与边界</h4>
+
+<p>最后，让我们明确列出这个对应在哪些条件下失效：</p>
+
+<p><strong>失效 1：奇点上的非正则性。</strong> 如果 $\mathcal{D}$-模在某个除子 $D \subset X$ 上有不规则奇点，则 de Rham 复形的上同调不再是局部常层。例如 $\mathcal{M} = \mathcal{D}_X / \mathcal{D}_X(x^2\partial_x - 1)$ 在 $x = 0$ 处有不规则奇点，对应的"解" $e^{-1/x}$ 在 $0$ 附近没有好的延拓行为。此时经典的 R-H 对应失效，需要 Stokes 结构来修补。</p>
+
+<p><strong>失效 2：奇异的底空间。</strong> 如果 $X$ 不是光滑的（比如有节点或尖点），$\mathcal{D}_X$ 的理论需要根本性修改。在奇异空间中，$\mathcal{D}$-模的正则性概念本身就需要重新定义（参见 Sabbah 关于 $\mathcal{D}$-模在奇异空间上的工作），经典等价不成立。</p>
+
+<p><strong>失效 3：正特征。</strong> 如果底域 $k$ 的特征为正数 $p > 0$，则 $\mathcal{D}_X$-模的理论发生质变：$\mathcal{D}_X$ 不再是简单的微分算子代数，而是有 $p$-curvature 等额外结构。此时经典的 R-H 对应不成立，取而代之的是 Berthelot 的算术 $\mathcal{D}$-模理论，其对应关系涉及 crystalline cohomology 而非经典拓扑。</p>
+
+<p><strong>失效 4：非有限秩情形。</strong> 如果局部系统不是有限秩的（例如取无穷维表示），或者 $\mathcal{D}$-模不是 holonomic 的，则等价的两个方向不再互逆。具体来说，非 holonomic $\mathcal{D}$-模的 de Rham 复形的上同调可能不在 $\operatorname{Loc}_X$ 中（因为可能不是局部常的），或者在 $\operatorname{Loc}_X$ 中但不在正则子范畴中。</p>
+
+<p>这些失效条件不仅标记了对应的边界，也指引了现代研究的方向：不规则 R-H 对应（处理失效 1）、算术 $\mathcal{D}$-模（处理失效 3）、以及 derived 几何 Langlands（处理更一般的失效）都是活跃的研究前沿。paper-pw-gln-2022 正是在这些方向上推进的代表性工作，它将经典对应推广到包含 Stokes 数据的更一般框架中。</p>

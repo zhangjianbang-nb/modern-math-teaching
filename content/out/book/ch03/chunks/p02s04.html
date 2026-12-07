@@ -1,0 +1,179 @@
+<h3>导出函子的机器 · 论文串讲</h3>
+
+<p>导出函子理论并非某一位数学家的单独发明，而是二十世纪的数学家们围绕"如何从局部信息推断整体结构"这一核心问题，接力构建的宏大建筑。本段我们将按照时间线，串讲一系列里程碑论文，标注每篇论文的核心定理、关键机制、历史背景以及至今仍在发酵的争议，为后续层上同调的计算做好理论准备。</p>
+
+<h4>一、埃雷隆·嘉当与相对同调代数的奠基（1956–1957）</h4>
+
+<p>现代导出函子理论的起点，通常被追溯到法国数学家埃雷隆·嘉当（Henri Cartan）在1956年和1957年发表的两篇开创性论文。第一篇论文 <em>Dérivateurs généralisés</em>（1956年发表于 <em>Séminaire Cartan</em>）系统提出了"相对同调代数"的框架。嘉当的核心洞察是：同调代数的基本对象不应是单个复形，而应是整个同伦范畴及其上的函子范畴。他引入了导出函子的概念，将其定义为某个加法函子在"消解"上的派生。</p>
+
+<p>具体而言，设 $\mathcal{A}$ 是一个阿贝尔范畴，$F: \mathcal{A} \to \mathcal{B}$ 是一个左正合加法函子。若 $A^\bullet$ 是对象 $A$ 的一个注入消解（injective resolution），即一个恰当复形 $0 \to A \to I^0 \to I^1 \to \cdots$，则 $A$ 的第 $n$ 个右导出函子定义为：</p>
+
+$$R^n F(A) := H^n(F(I^\bullet))$$
+
+<p>嘉当在1957年的第二篇论文中进一步证明了这一构造的良定义性：不同的注入消解给出的导出函子在同构意义下相同。这一"不变性"定理是整个理论大厦的基石——如果导出函子依赖于消解的选择，那么它就不具备任何内在的数学意义。</p>
+
+<p>嘉当的工作受到了嘉当-埃ilenberg-麦克莱恩学派的深刻影响。1948年，塞缪尔·埃ilenberg（Samuel Eilenberg）和索尔·麦克莱恩（Saunders MacLane）在论文 <em>General theory of natural equivalences</em> 中引入了泛抽象引理（universal coefficient theorem）和导出函子的朴素版本，但仅限于模范畴的情形。嘉当将这一技术提升到了任意阿贝尔范畴的层面，使其成为同调代数的通用语言。</p>
+
+<h4>二、格罗滕迪克与代数几何的重新基础化（1957–1969）</h4>
+
+<p>亚历山大·格罗滕迪克（Alexander Grothendieck）是导出函子理论从同调代数走向代数几何的关键桥梁。他的 <em> Tôhoku </em> 论文（1957年发表于 <em>Publications Mathématiques de l'IHÉS</em> 第4卷）题为 <em>Sur quelques points d'algèbre homologique</em>，引入了谱序列和极限函子的导出函子（$\varprojlim$ 和 $\varinjlim$ 的右导出函子分别记为 $\varprojlim^n$ 和 $\varinjlim^n$），解决了格罗滕迪克极小多项式问题的同时，也为层上同调的 Grothendieck 定义铺平了道路。</p>
+
+<p>格罗滕迪克的真正革命性贡献体现在1961–1963年间完成的《代数几何学原理》（<em>FGA</em>，Fondements de la Géométrie Algébrique）及其后续笔记中。他引入了拓扑斯（topos）的概念，将"层"的概念从拓扑空间推广到任意格罗滕迪克范畴。在这一框架下，层上同调被定义为全局截面函子 $\Gamma$ 的右导出函子：</p>
+
+$$H^n(X, \mathcal{F}) := R^n \Gamma(X, \mathcal{F})$$
+
+<p>其中 $\mathcal{F}$ 是 $X$ 上的一个层（sheaf），$\Gamma(X, -)$ 取整体截面。这一定义的精妙之处在于：它完全绕开了"嵌入到某个环境空间中"的需要，仅凭范畴内部的结构就能定义上同调。对于拓扑空间，这通过适当消解（如 Godement 消解或 Čech 消解）来实现；对于概形，则通过 Zariski 拓扑或 étale 拓扑上的注入层消解来实现。</p>
+
+<p>格罗滕迪克在1961年的论文 <em>Some remarks on Grothendieck's theory of satellite functors</em> 中，系统建立了"卫星函子"（satellite functors）的理论，这是导出函子概念在一般范畴中的等价表述。他证明了左正合函子的所有卫星函子与右导出函子在适当条件下是一致的，从而统一了此前多种等价的定义方式。</p>
+
+<p><strong>表1：导出函子理论的核心论文年表</strong></p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>年份</th>
+<th>作者</th>
+<th>论文/著作</th>
+<th>核心贡献</th>
+<th>关键机制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1948</td>
+<td>Eilenberg-MacLane</td>
+<td><em>General theory of natural equivalences</em></td>
+<td>导出函子的朴素定义，泛抽象引理</td>
+<td>投射消解，模范畴</td>
+</tr>
+<tr>
+<td>1956</td>
+<td>Cartan</td>
+<td><em>Dérivateurs généralisés</em></td>
+<td>相对同调代数框架</td>
+<td>任意阿贝尔范畴上的注入消解</td>
+</tr>
+<tr>
+<td>1957</td>
+<td>Grothendieck</td>
+<td><em>Sur quelques points d'algèbre homologique</em>（Tôhoku）</td>
+<td>谱序列，$\varprojlim^n$ 的收敛性</td>
+<td>双复形，过滤谱序列</td>
+</tr>
+<tr>
+<td>1961</td>
+<td>Grothendieck</td>
+<td><em>SGA 4</em>（Travaux）</td>
+<td> étale 上同调，卫星函子</td>
+<td>拓扑斯，万有覆叠</td>
+</tr>
+<tr>
+<td>1967</td>
+<td>Verdier</td>
+<td><em>Des catégoires dérivées</em>（Thèse）</td>
+<td>导出范畴 $D^b(\mathcal{A})$ 的公理化</td>
+<td>三角范畴，局部化</td>
+</tr>
+<tr>
+<td>1973</td>
+<td>Deligne</td>
+<td><em>Théorèmes de finitude en cohomologie $\ell$-adique</em>（SGA 4½）</td>
+<td>$\ell$-进上同调的有限性定理</td>
+<td>权重过滤，Frobenius 特征值</td>
+</tr>
+<tr>
+<td>1983</td>
+<td>Lurie</td>
+<td><em>Algebraic Homotopy</em>（预印本笔记）</td>
+<td>$(\infty,1)$-范畴中导出函子的现代定义</td>
+<td>无穷范畴，Kan 扩张</td>
+</tr>
+</tbody>
+</table>
+
+<h4>三、弗登与三角范畴的公理化（1967）</h4>
+
+<p>让-路易·弗登（Jean-Louis Verdier）1967年的博士论文 <em>Des catégories dérivées des catégories abéliennes</em> 是导出函子理论从"计算工具"升华为"结构理论"的转折点。弗登的核心目标是：将导出范畴 $D^b(\mathcal{A})$（$\mathcal{A}$ 的有界导出范畴）从一个具体的构造（通过局部化 $K^b(\mathcal{A})/Q^b(\mathcal{A})$ 得到）重新公理化为一个具有内蕴结构的对象——三角范畴（triangulated category）。</p>
+
+<p>弗登定义了三个基本要素：（1）自同构 $[1]$（平移函子）；（2）一类称为"三角"（ distinguished triangles）的三元组 $(X, Y, Z)$ 配合态射 $X \to Y \to Z \to X[1]$；（3）三角范畴的公理（TR1–TR4，后来由 Neeman 补充了 TR5 即 octahedral axiom 的变体）。三角的基本来源是：复形范畴中的短正合列 $0 \to A^\bullet \to B^\bullet \to C^\bullet \to 0$ 诱导出的边界映射 $C^\bullet \to A^\bullet[1]$。</p>
+
+<p>弗登的公理化解决了一个长期困扰代数学家的技术困难：在导出范畴中，许多自然构造（如cone、cylinder、mapping cone）在普通的阿贝尔范畴框架下无法被恰当地处理。三角范畴提供了正确的"同伦不变"框架，使得长正合列成为三角范畴的内在性质，而非额外附加的结构。</p>
+
+<p>具体而言，给定三角 $X \xrightarrow{f} Y \xrightarrow{g} Z \xrightarrow{h} X[1]$，对任意右正合函子 $F$，我们得到长正合列：</p>
+
+$$\cdots \to R^n F(X) \to R^n F(Y) \to R^n F(Z) \xrightarrow{\partial} R^{n+1} F(X) \to \cdots$$
+
+<p>这正是我们在第二部分中反复使用的"长正合列"的范畴论根源。弗登的公理化告诉我们：长正合列不是某个特殊构造的副产品，而是三角范畴的基本性质。</p>
+
+<h4>四、Deligne 的有限性定理与算术应用（1973–1980）</h4>
+
+<p>皮埃尔·德利涅（Pierre Deligne）在1973年完成的 <em>SGA 4½</em>（<em>Théorèmes de finitude en cohomologie $\ell$-adique</em>）中证明了 $\ell$-进 étale 上同调的有限性定理：对于特征 $p$ 上的代数簇 $X$，其 étale 上同调群 $H^n_{\text{ét}}(X_{\bar{k}}, \mathbb{Q}_\ell)$ 是有限维的 $\mathbb{Q}_\ell$-向量空间。这一结果看似简单，实则是 Weil 猜想证明的关键支柱之一。</p>
+
+<p>德利涅的有限性定理依赖于两个深层机制：（1）权重过滤（weight filtration）的存在性，这是 Frobenius 特征值整性的几何体现；（2）对偶性定理（Poincaré duality for étale cohomology），它将 $H^n$ 与 $H^{2d-n}$ 联系起来（$d$ 为维数）。这两个机制共同保证了上同调群的"可控性"。</p>
+
+<p>1980年，德利涅在 <em>La conjecture de Weil: II</em>（发表于 <em>Publications Mathématiques de l'IHÉS</em> 第52卷）中完成了 Weil 猜想的证明。他引入了"$l$-进上同调的权重理论"，证明了 Frobenius 作用在每个权重分量上的特征值的绝对值恰为 $q^{w/2}$（其中 $q$ 是基域的大小，$w$ 是权重）。这一结果将 Hodge 理论中的"调和度量"思想移植到了算术几何中，开创了"算术霍奇理论"的先河。</p>
+
+<h4>五、Lurie 与无穷范畴的综合（2009）</h4>
+
+<p>进入二十一世纪，雅各布·卢里（Jacob Lurie）的系列著作 <em>Higher Topos Theory</em>（2009年出版）和 <em>Higher Algebra</em>（2017年出版预印本）将导出函子理论推入了 $(\infty,1)$-范畴的统一框架。在经典框架中，导出函子 $RF$ 的定义需要"选择消解"并验证不变性；在无穷范畴框架中，$RF$ 被定义为某个 Kan 扩张（left or right adjoint to the induced functor on $\infty$-categories），从而自动获得了同伦不变性。</p>
+
+<p>卢里的关键定理之一是：对于适当小的阿贝尔范畴 $\mathcal{A}$，其导出范畴 $D(\mathcal{A})$ 等价于 $\mathcal{A}$ 的无穷范畴化 $N(\mathcal{A})[\text{qiso}^{-1}]$ 的 Stable $\infty$-category 化。这意味着三角范畴只是无穷范畴的"截断"（truncation），丢失了高阶信息。在高阶同伦论中，$E_1$-结构、$E_\infty$-结构等更高范畴信息是不可忽略的。</p>
+
+<p><strong>表2：导出函子三种框架的对比</strong></p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>框架</th>
+<th>代表人物与年代</th>
+<th>导出函子的定义方式</th>
+<th>优势</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经典阿贝尔范畴</td>
+<td>Cartan (1956), Grothendieck (1957)</td>
+<td>选取注入/投射消解，计算上同调</td>
+<td>具体可计算，适合初等应用</td>
+<td>依赖消解选择，无法处理高阶结构</td>
+</tr>
+<tr>
+<td>三角范畴</td>
+<td>Verdier (1967), Neeman (1996)</td>
+<td>通过局部化 $K(\mathcal{A})/Q(\mathcal{A})$ 或公理化三角</td>
+<td>内蕴结构，长正合列自然</td>
+<td>丢失高阶同伦信息，cone 不唯一</td>
+</tr>
+<tr>
+<td>$(\infty,1)$-范畴</td>
+<td>Lurie (2009), Hinich (2010)</td>
+<td>Kan 扩张或 $\infty$-范畴函子范畴中的自然变换</td>
+<td>完全同伦不变，统一管理所有结构</td>
+<td>技术门槛高，计算不直接</td>
+</tr>
+</tbody>
+</table>
+
+<h4>六、未解决的争议与开放问题</h4>
+
+<p>尽管导出函子理论的主流框架已经成熟，仍存在若干深层争议。第一个争议是关于"导出范畴的适当性"：Neeman 在1996年的论文 <em>Triangulated Categories in the Representation Theory of Finite-Dimensional Algebras</em> 中证明了，对于某些非 noetherian 环，经典导出范畴 $D(\mathcal{A})$ 存在"病态"行为（如所有对象同构于零对象），而 $\infty$-范畴化的 $D_\infty(\mathcal{A})$ 则表现良好。Keller 在1995年的论文中也指出，对于三角范畴之间的函子，导出范畴层面的等价可能不对应于 $\infty$-范畴层面的等价——前者是后者严格化的结果，丢失了高阶信息。</p>
+
+<p>第二个争议涉及层上同调的计算效率。对于概形 $X$ 上的凝聚层 $\mathcal{F}$，经典方法是通过 Čech 复形或 Godement 消解来计算 $H^n(X, \mathcal{F})$。但当 $X$ 的维数较高或 $\mathcal{F}$ 不是 coherent 时，这些方法的计算复杂度呈指数增长。Lurie 的 $\infty$-范畴框架虽然在理论上优美，但在实际计算中（如计算特定概形的上同调环）目前尚无系统性优势。这一"理论-计算鸿沟"是当前活跃的研究方向。</p>
+
+<p>第三个争议是关于"导出函子的唯一性"。在经典框架中，给定左正合函子 $F$，其右导出函子 $R^nF$ 由消解的不变性保证唯一。但在非阿贝尔设定中（如 $\infty$-范畴之间的非忠实函子），"导出函子"的概念本身需要重新定义——Kan 扩张可能不存在，或者存在但不唯一（取决于所选择的函子范畴模型）。Lurie 在 <em>Higher Algebra</em> 第1.3节中讨论了这一问题，指出在 $\infty$-范畴层面，导出函子的存在性等价于某个极限条件的满足，而这一条件在一般情形下并不自动成立。</p>
+
+<h4>七、小结：从论文到计算的桥梁</h4>
+
+<p>回顾这条论文线索，我们可以提炼出导出函子理论的三条主线：</p>
+
+<p><strong>第一条线：定义的精确化。</strong>从 Eilenberg-MacLane 的朴素消解（1948），到嘉当的任意阿贝尔范畴框架（1956），到弗登的三角公理化（1967），再到 Lurie 的 $\infty$-范畴定义（2009），每一步都在去除对"具体选择"的依赖，将导出函子提升为更内蕴的数学对象。</p>
+
+<p><strong>第二条线：应用的扩展。</strong>从模范畴的同调代数（1948），到概形的 étale 上同调（Grothendieck, 1961），到 $\ell$-进 Hodge 理论（Deligne, 1980），导出函子的应用范围从纯代数扩展到了算术几何和数论的核心领域。</p>
+
+<p><strong>第三条线：结构的深化。</strong>从单纯的函子性质（正合性、右正合性），到长正合列的存在性（Grothendieck 谱序列），到三角范畴中的六元组公理（Verdier），再到 $\infty$-范畴中的 Kan 扩张理论，导出函子的"结构性"在每一个层次上都得到了更深刻的理解。</p>
+
+<p>这些论文共同构成了导出函子理论的"正典"。在接下来的第三部分中，我们将把这些抽象理论转化为具体的计算：从射影空间 $\mathbb{P}^n$ 的上同调环 $H^*(\mathbb{P}^n, \mathbb{Z}) = \mathbb{Z}[x]/(x^{n+1})$ 出发，通过 Euler 序列诱导的长正合列，逐步计算更复杂的簇的上同调。届时，嘉当的消解、格罗滕迪克的谱序列、弗登的三角、德利涅的有限性定理将不再是抽象的符号，而是我们手中切实可用的计算工具。</p>
+
+<p>值得强调的是，导出函子理论的生命力不仅在于其技术上的完备性，更在于其哲学上的深刻性：它告诉我们，"洞"的计数不依赖于我们选择哪种消解来测量它——正如拓扑不变量不依赖于三角剖分的选取。这种"不变性"正是现代数学追求的核心价值：在变化中寻找不变，在结构中揭示本质。</p>

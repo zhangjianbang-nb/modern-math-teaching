@@ -1,0 +1,116 @@
+<h3>核心机制与主公式</h3>
+
+<h4>一、从 Yang–Mills 泛函到自对偶方程</h4>
+
+Donaldson 理论的起点是在四维闭 Riemann 流形 $(X,g)$ 上取一个 $SU(2)$-主丛 $P$，其上所有光滑连接构成仿射空间 $\mathcal{A}(P)$。对任意连接 $A$，其曲率 $F_A$ 是取值在 $\mathrm{su}(2)$ 的李代数丛中的 2-形式。在四维情形，Hodge 星算子 $*_g$ 作用于 2-形式满足 $*^2 = 1$（因为 $(-1)^{k(n-k)} = (-1)^{4} = 1$ 当 $n=4, k=2$），从而可将 2-形式丛分解为自对偶与反自对偶两部分：
+
+$$\Lambda^2_X = \Lambda^+_X \oplus \Lambda^-_X, \qquad F_A = F_A^+ + F_A^-$$
+
+其中 $F_A^{\pm} = \frac{1}{2}(F_A \pm *F_A)$。Yang–Mills 能量泛函定义为
+
+$$\mathcal{YM}(A) = \frac{1}{2}\int_X |F_A|^2 \, d\mathrm{vol}_g$$
+
+利用 $|F_A|^2 = |F_A^+|^2 + |F_A^-|^2$ 以及拓扑恒等式（由 Chern–Weil 理论给出）
+
+$$\int_X \left(|F_A^+|^2 - |F_A^-|^2\right) d\mathrm{vol}_g = 8\pi^2 c_2(P, [A])$$
+
+这里 $c_2(P,[A])$ 是连接 $A$ 所确定的第二 Chern 数的具体代表值，可以推导出 Bogomolny 不等式
+
+$$\mathcal{YM}(A) \geq 8\pi^2 |c_2(P)|$$
+
+等号成立当且仅当 $F_A^- = 0$（SD 方程）或 $F_A^+ = 0$（ASD 方程）。Donaldson 理论聚焦于 ASD 方程 $F_A^+ = 0$，这是 Euler–Lagrange 方程的绝对极小值条件，比一般临界点（满足 $d_A^* F_A = 0$）具有更强的分析结构。
+
+<h4>二、模空间与指标公式</h4>
+
+ASD 方程在规范群 $\mathcal{G}(P) = \mathrm{Aut}(P)$ 的作用下具有规范不变性：若 $u$ 是主丛的规范变换，则 $u^*A$ 满足相同的方程。因此，物理上有意义的解空间是商空间
+
+$$M(P,g) = \{A \in \mathcal{A}(P) \mid F_A^+ = 0\} \,/\, \mathcal{G}(P)$$
+
+这就是自对偶连接的模空间。为了计算其维数，需要分析线性化 ASD 方程的形变复形。在连接 $A$ 处，形变复形为
+
+$$0 \longrightarrow \Omega^0(X; \mathrm{ad}\,P) \xrightarrow{d_A} \Omega^1(X; \mathrm{ad}\,P) \xrightarrow{d_A^+} \Omega^2_+(X; \mathrm{ad}\,P) \longrightarrow 0$$
+
+其中 $d_A$ 是协变外微分，$d_A^+$ 是 $d_A$ 后复合到自对偶部分的投影。该复形的指标（Euler 示性数）由 Atiyah–Singer 指标定理给出。对 $SU(2)$-丛，指标公式为
+
+$$\mathrm{ind}(D_A) = \dim \ker - \dim \mathrm{coker} = -2\left(\kappa(P) + \frac{3}{2}\chi(X) + \frac{1}{2}\sigma(X)\right)$$
+
+其中 $\kappa(P) = -\langle p_1(\mathrm{ad}\,P), [X]\rangle$ 是第一 Pontryagin 数，$\chi(X)$ 是 Euler 示性数，$\sigma(X)$ 是签名。利用关系 $c_2(P) = -\kappa(P)/4$ 以及 Hirzebruch 符号定理 $\sigma(X) = \frac{1}{3}\langle p_1, [X]\rangle$，上式可改写为更常用的形式：
+
+$$\dim M(P,g) = 8c_2(P) - 3(1 + b_2^+(X))$$
+
+其中 $b_2^+(X)$ 是自对偶第二 Betti 数，即 $\Lambda^+_X$ 的上同调类的维数。
+
+下面给出主公式中每个符号的精确含义：
+
+<table>
+<thead>
+<tr><th>符号</th><th>含义</th><th>取值范围与约束</th></tr>
+</thead>
+<tbody>
+<tr><td>$X$</td><td>闭的、可定向光滑四维流形</td><td>紧无边缘，$b_2^+ > 1$ 为理论适用条件</td></tr>
+<tr><td>$g$</td><td>$X$ 上的 Riemann 度量</td><td>光滑度量，不变量在连续形变下不变</td></tr>
+<tr><td>$P$</td><td>$X$ 上的 $SU(2)$-主丛</td><td>由 $c_2(P)$ 分类（$H^4(X;\mathbb{Z}) \cong \mathbb{Z}$ 时）</td></tr>
+<tr><td>$A$</td><td>主丛 $P$ 上的光滑连接</td><td>$\mathcal{A}(P)$ 中元素，仿射空间</td></tr>
+<tr><td>$F_A$</td><td>连接 $A$ 的曲率 2-形式</td><td>$\Gamma(\Lambda^2 \otimes \mathrm{ad}\,P)$ 的截面</td></tr>
+<tr><td>$F_A^+$</td><td>曲率在 $\Lambda^+_X$ 上的自对偶投影</td><td>$\Lambda^+_X$ 是秩 3 的实向量丛</td></tr>
+<tr><td>$c_2(P)$</td><td>主丛 $P$ 的第二 Chern 类</td><td>整数，$c_2 \geq 0$</td></tr>
+<tr><td>$b_2^+(X)$</td><td>自对偶第二 Betti 数</td><td>$b_2^+ \geq 1$；理论要求 $b_2^+ > 1$</td></tr>
+<tr><td>$M(P,g)$</td><td>ASD 模空间</td><td>有限维光滑流形（在不可约部分）</td></tr>
+<tr><td>$D_A$</td><td>形变复形的椭圆算子</td><td>Fredholm 算子，作用在 Sobolev 空间上</td></tr>
+</tbody>
+</table>
+
+<h4>三、Uhlenbeck 紧化与模空间结构</h4>
+
+ASD 模空间 $M(P,g)$ 本身通常不是紧致的。当 $c_2(P)$ 较大时，模空间中可能出现"气泡"现象——曲率在一点处集中（浓度趋于零），导致连接序列在 $C^0$ 拓扑下不收敛。Uhlenbeck 的关键贡献是建立了紧化定理：在适当选取规范（如 Coulomb 规范 $d_A^*(A - A_0) = 0$）之后，任意 ASD 连接序列在有限个点处发生浓度集中，其余部分在 $C^\infty$ 拓扑下收敛到光滑 ASD 连接。紧化后的模空间 $\bar{M}(P,g)$ 是一个紧致的 Hausdorff 空间，其奇点由可约连接（reducible connections）和浓度气泡标记。
+
+在 $b_2^+ > 0$ 且度量-generic 的条件下，可约连接模空间 $M^{\mathrm{red}}(P,g)$ 是有限维的，维数为 $b_2^+(X) - 1$（对 $SU(2)$-丛）。不可约部分 $M^*(P,g)$ 在横截性条件下是光滑流形，维数由上述指标公式给出。Donaldson 的理论正是在不可约部分上运作。
+
+<h4>四、具体数字走查</h4>
+
+为了展示公式的实际计算，取 $X = \mathbb{CP}^2$（复射影平面），其拓扑不变量为 $b_2^+ = 1$，$b_2^- = 0$，$\chi = 3$，$\sigma = 1$。取 $SU(2)$-丛 $P$ 使得 $c_2(P) = 2$。代入指标公式：
+
+$$\dim M(P,g) = 8 \times 2 - 3(1 + 1) = 16 - 6 = 10$$
+
+模空间是 10 维的。但注意 $b_2^+ = 1$ 时理论存在壁-crossing 问题——Donaldson 不变量的定义在此情形下不够稳定（虽然 Donaldson 本人通过巧妙论证仍能得到结果）。
+
+再取 $X$ 为 K3 曲面，$b_2^+ = 3$，$b_2^- = 19$，$\chi = 24$，$\sigma = -16$。取 $c_2(P) = 3$：
+
+$$\dim M(P,g) = 8 \times 3 - 3(1 + 3) = 24 - 12 = 12$$
+
+模空间维数为正，且 $b_2^+ = 3 > 1$，理论条件满足。
+
+再考虑一个维数为负的极端情形：$X$ 同上 K3 曲面，取 $c_2(P) = 1$：
+
+$$\dim M(P,g) = 8 \times 1 - 3(1 + 3) = 8 - 12 = -4$$
+
+维数为负意味着在一般度量下模空间为空（没有不可约 ASD 解），此时 Donaldson 不变量平凡为零，无法提供流形区分信息。因此，$c_2(P)$ 必须足够大以使模空间维数为正：$8c_2 > 3(1+b_2^+)$，即 $c_2 > \frac{3(1+b_2^+)}{8}$。
+
+<h4>五、Donaldson 定理与核心应用</h4>
+
+Donaldson 1983 年的奠基性定理可表述如下：设 $X$ 是闭的、可定向、光滑四维流形，满足 $b_2^+(X) > 1$，且 $X$ 的交截型正定（positive definite）。若 $X$ 上的 $SU(2)$-丛 $P$ 满足 $c_2(P) > 0$ 且模空间维数为正，则 $X$ 的微分同胚类型受到严格限制。具体而言：
+
+**定理（Donaldson, 1983）：** 若闭光滑四维流形 $X$ 的交截型为负定（negative definite），则 $X$ 的微分同胚同构于 $\#_n \mathbb{CP}^2$（$n$ 个 $\mathbb{CP}^2$ 的连通和）。特别地，不存在具有负定交截型的闭光滑四维流形，除非它是标准的光滑流形。
+
+该定理的推论之一是：$K3$ 曲面不能承载度量使截面曲率严格为正（与 Yau 定理互补），且复曲面 $\mathbb{CP}^2$ 的交截型 $(+1)$ 与 $3\mathbb{CP}^2$ 的交截型 $(+1,+1,+1)$ 虽然在代数上可以通过稳定同胚实现，但 Donaldson 理论证明了它们不同微分同胚——因为它们的模空间拓扑结构不同。
+
+<h4>六、输入/输出/失败模式对照</h4>
+
+<table>
+<thead>
+<tr><th>项目</th><th>内容</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>输入</td><td>闭可定向光滑四维流形 $X$，度量 $g$，$SU(2)$-丛 $P$（由 $c_2$ 确定）</td><td>需要 $X$ 具有光滑结构；拓扑流形若无光滑结构则不适用</td></tr>
+<tr><td>输出</td><td>Donaldson 不变量 $\lambda(X, P, g) \in \mathbb{Z}$（或 $\mathbb{Z}/2$ 等系数群）</td><td>微分同胚不变量：若 $X_1$ 与 $X_2$ 微分同胚，则对应不变量相等</td></tr>
+<tr><td>失败模式 1</td><td>$b_2^+ = 1$ 时出现壁-crossing</td><td>度量变化可能改变不变量值；需额外分析（Donaldson 对 $b_2^+=1$ 有专门处理）</td></tr>
+<tr><td>失败模式 2</td><td>模空间维数为负（$8c_2 < 3(1+b_2^+)$）</td><td>模空间为空，不变量恒为零，无区分能力</td></tr>
+<tr><td>失败模式 3</td><td>横截性不成立</td><td>形变复形的上同调非平凡，模空间有奇点；需 Taubes 的泛函分析工作处理</td></tr>
+<tr><td>失败模式 4</td><td>丛 $P$ 有非平凡的可约约化子群</td><td>可约连接处模空间奇异，紧化结构复杂</td></tr>
+<tr><td>计算复杂度</td><td>需要求解非线性椭圆 PDE + 椭圆算子谱分析 + 横截性论证</td><td>非算法化；高度依赖解析技巧，无法机械化</td></tr>
+</tbody>
+</table>
+
+<h4>七、失效条件总结</h4>
+
+Donaldson 理论的适用有严格的几何与拓扑前提。第一，$b_2^+(X) > 1$ 是避免壁-crossing 的关键条件。当 $b_2^+ = 1$ 时，度量的连续变化可能使 ASD 解在某个"壁"上发生拓扑改变，导致不变量跳变。Donaldson 在原始论文中通过对 $b_2^+ = 1$ 情形的精细分析绕过了这一困难，但一般情形下的不变量定义需要更谨慎的处理。第二，模空间维数必须为正，即 $c_2(P) > \frac{3(1+b_2^+)}{8}$。对 $SU(2)$-丛，这要求 $c_2 \geq 1$ 且流形的 $b_2^+$ 不能太大。第三，理论要求流形具有光滑结构。对于仅有拓扑流形结构而无光滑结构的四维流形（如 $E_8$-流形），Donaldson 理论无法直接应用——事实上 Freedman 在 1982 年构造的 $E_8$-流形正是利用拓扑方法而非规范场论。第四，横截性问题。ASD 方程是非线性椭圆方程，其解空间的横截性（即线性化算子 $d_A^+$ 是满射）在一般情形下并非自动成立。Taubes 在 1990 年代的一系列工作证明了在适当条件下横截性成立，但这些条件本身依赖于丛和流形的具体拓扑。

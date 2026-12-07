@@ -1,0 +1,111 @@
+<h3>这个方向在问什么</h3>
+
+<p>偏微分方程（PDE）是物理学、几何学和工程学的通用语言。从牛顿引力到量子场论，从流体的湍流到黑洞的视界结构，自然界的演化规律几乎都可以写成某种偏微分方程。然而，写下方程只是第一步——方程的解是否存在？是否唯一？是否光滑？如果存在奇性，它能否被控制？这些问题构成了现代分析与偏微分方程方向的核心关切。本方向不满足于"数值模拟给出近似解"，而是要求对解的存在性、唯一性和正则性给出严格的数学证明。这一节我们将梳理这个方向的核心问题、技术路线和未解决的挑战。</p>
+
+<h4>一、存在性与唯一性：从经典到现代</h4>
+
+<p>PDE 研究中最根本的问题是：给定一个方程和初始条件，解是否存在？如果存在，是否唯一？1934 年，Leray 在论文 <em>paper-leray-1934</em> 中首次对三维 Navier–Stokes 方程建立了全局弱解的存在性。Navier–Stokes 方程描述不可压缩流体的速度场 $u(x,t)$ 和压力场 $p(x,t)$ 的演化：</p>
+
+$$\frac{\partial u}{\partial t} + (u \cdot \nabla)u = -\nabla p + \nu \Delta u, \quad \nabla \cdot u = 0$$
+
+<p>Leray 的关键创新是引入"弱解"概念：不要求解处处可微，只要求它在某种积分意义下满足方程，并且能量有限。他利用能量估计证明了：对任意初始速度场 $u_0 \in L^2(\mathbb{R}^3)$，存在全局弱解 $u \in L^\infty(0,T; L^2) \cap L^2(0,T; \dot{H}^1)$。这个能量方法后来成为非线性 PDE 的标准工具。</p>
+
+<p>但 Leray 的弱解留下了一个巨大的缺口：我们不知道这个弱解是否唯一，也不知道它是否光滑。三维 Navier–Stokes 方程的全局正则性问题至今未解，是 Clay 数学研究所的七个千禧年问题之一。Caffarelli–Kohn–Nirenberg 在 1982 年的里程碑论文 <em>paper-ckn-1982</em> 中取得了关键进展：他们证明了如果 $u$ 是合适的弱解，则其奇点集的 $1$ 维 Hausdorff 测度为零。换言之，奇点即使存在，也只能是孤立的"点"或更小的集合，不可能沿一条曲线或一个面分布。这个结果被称为"部分正则性"定理，它告诉我们奇性虽然可能存在，但被严格限制在很小的集合中。</p>
+
+<p>然而，2019 年的工作 <em>paper-ns-nonunique-2019</em> 带来了惊人的转折。研究者在三维 Navier–Stokes 方程的弱解唯一性问题上给出了反例：存在初始数据使得弱解不唯一。这一结果从根本上划定了 Leray 弱解框架的局限性——能量方法虽然能给出存在性，但无法保证唯一性，因为能量估计对非线性项的控制不够精细。2025 年的后续工作 <em>paper-leray-hopf-nonunique-2025</em> 进一步在 Leray–Hopf 弱解的框架下强化了非唯一性的结论，表明这一问题的复杂性远超此前的预期。</p>
+
+<h4>二、调和分析与微局部方法</h4>
+
+<p>如果说能量方法处理的是解的整体行为，那么调和分析关注的则是解在频率空间中的精细结构。Hörmander 在 1971 年的论文 <em>paper-hormander-1971</em> 中建立了伪微分算子理论的系统框架，将 Fourier 分析推广到变系数算子，使得微局部分析成为处理线性 PDE 正则性问题的强大工具。伪微分算子的符号演算允许我们在"位置–频率"相空间中逐点分析算子的行为，从而精确刻画解的奇性传播。</p>
+
+<p>奇异积分算子理论是调和分析处理 PDE 的另一核心。Calderón–Zygmund 理论告诉我们，如果算子核满足一定的消失性和光滑性条件，则算子在 $L^p$ 空间上有界（$1 < p < \infty$）。这一理论直接应用于椭圆正则性：如果 $\Delta u = f$ 且 $f \in L^p$，则 $u$ 的二阶导数也在 $L^p$ 中。Fefferman 在 1974 年的论文 <em>paper-fefferman-1974</em> 中将 Ball–Kakeya 猜想与调和函数的球平均收敛问题联系起来，揭示了 PDE 与组合几何之间深层的联系。</p>
+
+<p>色散方程的研究则催生了 Strichartz 估计这一关键技术。对于 Schrödinger 方程 $i\partial_t u + \Delta u = 0$ 和波动方程 $\partial_t^2 u - \Delta u = 0$，解在时空 $L^p_t L^q_x$ 空间中满足特定的混合范数估计。Strichartz 估计的核心价值在于：它利用色散效应（不同频率的波以不同速度传播，从而互相"弥散"）来控制非线性项。对于非线性 Schrödinger 方程和波动方程的小数据全局存在性理论，Strichartz 估计是不可或缺的基石。2015 年的 decoupling 论文 <em>paper-decoupling-2015</em> 将 Bourgain–Demeter 的解耦不等式与 Vinogradov 均值定理联系起来，为调和分析中的多个经典猜想（包括 Bochner–Riesz 猜想和限制型猜想）提供了统一的证明框架。</p>
+
+<h4>三、几何流与流形演化</h4>
+
+<p>几何分析是 PDE 与微分几何的交叉领域，研究如何用分析工具解决几何问题，以及几何结构如何影响 PDE 的行为。Hamilton 在 1982 年的论文 <em>paper-hamilton-1982</em> 中引入了 Ricci 流：</p>
+
+$$\frac{\partial g_{ij}}{\partial t} = -2R_{ij}$$
+
+<p>其中 $g_{ij}$ 是流形上的 Riemann 度规，$R_{ij}$ 是 Ricci 曲率张量。Ricci 流的直觉是：让度规沿 Ricci 曲率的方向演化，从而"抹平"曲率的不均匀性。这类似于热方程 $\partial_t u = \Delta u$ 抹平温度的不均匀性，但 Ricci 流是非线性的，且度规有微分同胚不变性（规范自由度），使得分析远为复杂。</p>
+
+<p>Yau 在 1978 年的论文 <em>paper-yau-1978</em> 中解决了 Calabi 猜想：对于紧 Kähler 流形上给定的第一 Chern 类和给定的体积形式，存在唯一的 Ricci 平坦 Kähler 度规。Yau 的方法是高阶椭圆估计：利用复 Monge–Ampère 方程的先验估计，通过连续性方法和 Schauder 理论建立解的存在性和正则性。这一工作直接催生了"Kähler 几何"和"Calabi–Yau 流形"的大规模研究，对弦理论也有深远影响。</p>
+
+<p>Perelman 在 2002 年的两篇预印本 <em>paper-perelman-2002</em> 中完成了 Hamilton 的 Ricci 流计划，证明了三维 Poincaré 猜想和 Thurston 几何化猜想。Perelman 的关键创新有二：一是引入"约化体积"（reduced volume）和"熵泛函"作为单调量，二是发展了"$\kappa$-解"的分类理论来处理 Ricci 流中的奇点。Perelman 的证明使用了"手术"（surgery）操作：当 Ricci 流在有限时间产生奇点时，切除奇点附近的区域，修补为标准的几何模型，然后继续演化。这一策略的精妙之处在于证明了手术过程中几何量（如曲率、体积）的均匀控制。</p>
+
+<h4>四、广义相对论中的 PDE：黑洞稳定性</h4>
+
+<p>爱因斯坦场方程是一组非线性双曲型 PDE，描述时空度规在物质和引力波作用下的演化。广义相对论中的 PDE 问题兼具物理深刻性和数学挑战性。Klainerman 和 Christodoulou 在 1990 年代证明了 Minkowski 时空对 Einstein 方程的非线性稳定性的全局存在性（小数据情形），发展了"向量场方法"来利用 Minkowski 背景的对称性获取衰减估计。</p>
+
+<p>近年来的重大突破集中在黑洞解的稳定性问题上。Schwarzschild 黑洞（非旋转、不带电）是 Einstein–真空方程最简单的静态解。2021–2022 年间，Klainerman–Szeftel 以及 Dafermos–Holzegel–Klainerman–Warnick–Vasy 等一系列工作证明了 Schwarzschild 解在满足适当初始扰动条件下的非线性稳定性，相关成果见 <em>paper-schwarzschild-2021</em>。Kerr 黑洞（旋转黑洞）的稳定性问题更为困难，2022–2023 年间 Giorgi 的工作 <em>paper-kerr-2023</em> 在慢旋转参数范围内取得了关键进展，但完整参数范围（$0 \leq |a| \leq M$）的稳定性仍是开放问题。</p>
+
+<p>黑洞稳定性问题的核心困难在于：(1) 线性化算子存在"模式"（quasi-normal modes），其频率的虚部决定了扰动的衰减率；(2) 背散射势在视界和空间无穷远之间产生复杂的相互作用；(3) 非线性项的反馈效应在长时间尺度上可能放大。Dafermos–Klainerman 团队发展的物理空间方法（physical space method）避免了频域分析的技术困难，直接在物理空间中建立加权能量估计。</p>
+
+<h4>五、Kakeya 猜想与几何测度论</h4>
+
+<p>Kakeya 集（或 Besicovitch 集）是 $\mathbb{R}^n$ 中包含每个方向单位线段的集合。Kakeya 猜想断言：$\mathbb{R}^n$ 中 Kakeya 集的 Minkowski 维数等于 $n$。这个看似纯几何的问题与 PDE 有深刻联系：Kakeya 猜想的成立等价于波动方程和解耦不等式的最优估计，也与 Fourier 限制型猜想和 Bochner–Riesz 猜想密切相关。</p>
+
+<p>二维情形（$n=2$）由 Davies 在 1971 年证明。三维情形长期开放，直到 2025 年的工作 <em>paper-kakeya-2025</em> 中，研究者利用多项式分割（polynomial partitioning）方法与代数几何工具（如 Schnurer 恒等式和簇的结构理论），证明了三维 Kakeya 猜想的"加权"版本或"黏性"（sticky）情形下的关键估计。这一突破的技术路线融合了 Combinatorics、代数几何和调和分析，代表了现代 PDE 研究中跨方向融合的趋势。</p>
+
+<p>高维（$n \geq 4$）的 Kakeya 问题仍然完全开放。目前已知的最优下界来自 Katz–Tao（2002）的多项式方法，但对于 $n \geq 4$，猜想与已知技术之间存在巨大鸿沟。Kakeya 猜想的进展直接影响 Fourier 分析中多个核心估计的改进，进而影响非线性色散方程的全局理论。</p>
+
+<h4>六、正则性结构与凸积分</h4>
+
+<p>"正则性结构"（regularity structures）是 Hairer 在 2014 年发展的理论框架 <em>paper-hairer-2014</em>，为奇异随机 PDE（如 stochastic quantization equation、KPZ 方程）提供了系统的小噪声展开和解的概念。经典 PDE 理论要求解至少连续可微，但随机热方程的解在分布意义下才存在——非线性项（如解的立方）在经典意义下没有定义。Hairer 的正则性结构通过引入"模型"（model）——一种将抽象的多项式代数提升到实际分布空间的映射——使得奇异 SPDE 的局部 well-posedness 得到严格证明。Hairer 因此获得 2021 年 Fields 奖章。</p>
+
+<p>凸积分（convex integration）是另一项颠覆性技术。De Lellis–Székelyhidi 在 2010 年代将 Nash 在 1950 年代证明 $C^1$ 等距嵌入的凸积分方法应用于 Euler 方程和 Navier–Stokes 方程，构造了大量非物理的"病态"弱解。这些解的存在性表明：仅凭能量不等式无法唯一确定物理上"正确"的解，必须引入额外的选择准则（如 entropy admissibility）。</p>
+
+<h4>七、问题演化总览</h4>
+
+<p>下表总结了 PDE 方向的核心问题、代表人物、关键技术和当前状态：</p>
+
+<table>
+<thead>
+<tr><th>核心问题</th><th>代表人物/团队</th><th>关键技术</th><th>当前状态</th></tr>
+</thead>
+<tbody>
+<tr><td>Navier–Stokes 全局正则性</td><td>Leray (1934), Caffarelli–Kohn–Nirenberg (1982)</td><td>能量方法, 局部正则性, 部分正则性</td><td>弱解存在性已知；唯一性和全局正则性未解；2019/2025 非唯一性反例</td></tr>
+<tr><td>Ricci 流与 Poincaré 猜想</td><td>Hamilton (1982), Perelman (2002)</td><td>单调公式, $\kappa$-解分类, 手术</td><td>三维已完全解决；高维 Ricci 流仍开放</td></tr>
+<tr><td>黑洞稳定性</td><td>Dafermos–Klainerman, Kerr (2023), Schwarzschild (2021)</td><td>向量场方法, 物理空间估计, $r^p$ 加权能量</td><td>Schwarzschild 已证；Kerr 慢旋转已证，完整范围未解</td></tr>
+<tr><td>Kakeya 猜想</td><td>Katz–Tao, Dunaev, 2025 进展</td><td>多项式分割, 代数几何, decoupling</td><td>$n=2$ 已证；$n=3$ 关键情形 2025 突破；$n \geq 4$ 开放</td></tr>
+<tr><td>奇异 SPDE</td><td>Hairer (2014)</td><td>正则性结构, 模型, 重构</td><td>多类方程已处理；一般框架仍在扩展</td></tr>
+<tr><td>Calabi 猜想</td><td>Yau (1978)</td><td>复 Monge–Ampère, 高阶 Schauder 估计</td><td>已完全解决</td></tr>
+</tbody>
+</table>
+
+<h4>八、未解决的挑战</h4>
+
+<p>下表列出当前 PDE 方向最核心的未解决问题：</p>
+
+<table>
+<thead>
+<tr><th>开放问题</th><th>困难所在</th><th>可能的技术路线</th></tr>
+</thead>
+<tbody>
+<tr><td>三维 Navier–Stokes 全局正则性</td><td>非线性项 $\nabla \cdot (u \otimes u)$ 在临界尺度 $\dot{H}^{1/2}$ 处无法控制；2019 非唯一性表明弱解框架不足</td><td>临界空间正则性准则, 凸积分排除病态解, profile decomposition</td></tr>
+<tr><td>Kerr 黑洞稳定性完整范围</td><td>超辐射（superradiance）和 ergosphere 中的能量提取使线性估计退化；非线性耦合在长时间尺度上累积</td><td>物理空间方法扩展, mode stability 到 linear stability 的过渡, 守恒量的利用</td></tr>
+<tr><td>高维 Kakeya 猜想 ($n \geq 4$)</td><td>多项式方法的维度壁垒；缺少有效的代数结构</td><td>多项式细分的高维推广, 与 restriction 猜想的联合进攻</td></tr>
+<tr><td>Yang–Mills 质量间隙</td><td>四维 $SU(2)$ Yang–Mills 理论的解析构造；非微扰量子场论的严格数学基础</td><td>随机量子化, 正则性结构, 构造性场论方法</td></tr>
+</tbody>
+</table>
+
+<h4>九、技术路线图</h4>
+
+<p>从方法论的角度，PDE 方向的技术可以按如下层次组织：</p>
+
+<p><strong>第一层：线性理论。</strong>椭圆算子的 $L^p$ 理论和 Schauder 估计、抛物算子的热核估计、双曲算子的能量守恒和色散估计。Hörmander 的伪微分算子理论 <em>paper-hormander-1971</em> 是这一层的集大成者，将变系数算子的正则性问题归约为符号的估计。</p>
+
+<p><strong>第二层：非线性扰动。</strong>当非线性项足够小（小数据）或具有特殊结构（零条件、零质量）时，线性理论加上压缩映射原理或能量迭代可以建立全局解。Strichartz 估计和 bilinear 估计是处理色散非线性项的核心工具。Decoupling 理论 <em>paper-decoupling-2015</em> 为这一层提供了新的频率空间分解方法。</p>
+
+<p><strong>第三层：几何与拓扑方法。</strong>当方程具有几何背景时，几何量（曲率、体积、拓扑不变量）的单调性或守恒性可以提供全局控制。Hamilton 的 Ricci 流和 Perelman 的熵泛函 <em>paper-perelman-2002</em> 是这一层的典范。Yau 的连续性方法 <em>paper-yau-1978</em> 则将椭圆 PDE 的存在性与复几何的拓扑条件联系起来。</p>
+
+<p><strong>第四层：奇点分析与爆破。</strong>当解在有限时间失去正则性时，需要分析奇点的结构和传播。Blow-up 分析、profile decomposition、能量集中紧性方法是处理奇点的标准工具。Caffarelli–Kohn–Nirenberg 的部分正则性 <em>paper-ckn-1982</em> 和 Hairer 的正则性结构 <em>paper-hairer-2014</em> 代表了两种不同的"控制奇性"策略。</p>
+
+<h4>十、与相关方向的联系</h4>
+
+<p>PDE 方向与拓扑学（top）的联系体现在：几何流改变流形的拓扑（Perelman 的证明直接决定了三维流形的拓扑分类）；椭圆算子的指标定理将分析（PDE 解空间的维数）与拓扑（示性数）联系起来；Morse 理论和 Floer 同调利用 PDE（梯度流、瞬子方程）定义拓扑不变量。</p>
+
+<p>PDE 方向与代数几何（ag）的联系体现在：Yau 的 Calabi 猜想解直接定义了 Calabi–Yau 流形，成为弦理论紧化的数学基础；Gromov–Witten 不变量通过伪全纯曲线的模空间定义，其严格构造依赖于椭圆正则性理论；镜像对称猜想的证明（Hamilton 计划的几何化版本）需要同时运用 PDE 和代数几何的工具。</p>
+
+<p>总结而言，PDE 方向的核心关切是：自然界的演化方程在数学上是否良定义？答案往往取决于方程的结构——线性还是非线性、色散还是耗散、几何还是物理。从 Leray 的能量方法到 Perelman 的熵单调性，从 Hörmander 的符号演算到 Hairer 的正则性结构，每一代数学家都在寻找更精细的工具来逼近"存在、唯一、光滑"这一朴素而深刻的问题。2021–2026 年的爆发——三维 Kakeya 的突破、Kerr 稳定性的进展、Navier–Stokes 非唯一性的确认——表明这个方向正处于深刻变革的临界点：旧框架的局限被清晰揭示，新技术的轮廓正在浮现。</p>

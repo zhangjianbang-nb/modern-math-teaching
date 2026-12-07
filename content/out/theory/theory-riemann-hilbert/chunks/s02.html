@@ -1,0 +1,111 @@
+<h3>公式、变量与推导</h3>
+
+<p>在上一节中我们已经建立了平坦联络与局部系统之间的字典：给定一个流形 $X$ 上的平坦向量丛 $(E, \nabla)$，其水平截面构成一个局部系统；反过来，给定一个局部系统，可以唯一地装备平坦联络。本节将把这条分析侧的线索与代数侧的 $\mathcal{D}$-模理论对接起来，核心公式为：</p>
+
+$$\operatorname{Loc}_X^{\mathrm{an}} \simeq \operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{hol}}$$
+
+<p>这条等价关系的含义是：在适当有限性或正则性条件下，$X$ 上具有正则奇点的 holonomic $\mathcal{D}$-模范畴与 $X$ 上的有限维局部系统范畴（等价地，$\pi_1(X)$ 的有限维复表示范畴）之间存在范畴等价。下面逐符号解释这条公式。</p>
+
+<h4>逐符号解释</h4>
+
+<p><strong>$\operatorname{Loc}_X^{\mathrm{an}}$</strong>：这是 $X$ 上有限维局部系统的范畴。对象是 $X$ 上局部常值的层 $\mathcal{L}$，即对 $X$ 的任何单连通开集 $U$，$\mathcal{L}|_U$ 是常层 $\mathbb{C}^n$；态射是层的同态。当 $X$ 是局部单连通的复流形时，$\operatorname{Loc}_X^{\mathrm{an}}$ 等价于 $\pi_1(X)$ 的有限维复表示的范畴。</p>
+
+<p><strong>$\simeq$</strong>：范畴等价，意味着存在两个函子互为逆（在自然同构的意义下）。这比同构弱，比包含强——它保持所有范畴结构：纤维积、零对象、扩张群等。</p>
+
+<p><strong>$\operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{hol}}$</strong>：这是 $X$ 上 holonomic $\mathcal{D}_X$-模的范畴。回忆 $\mathcal{D}_X$ 是 $X$ 上全纯微分算子环，当 $\dim X = n$ 时，一个 $\mathcal{D}_X$-模 $\mathcal{M}$ 称为 holonomic，如果其特征簇的维数满足：</p>
+
+$$\dim \operatorname{char}(\mathcal{M}) \leq \dim X$$
+
+<p>更精确地说，如果 $\mathcal{M}$ 的特征簇 $\operatorname{char}(\mathcal{M}) \subset T^*X$ 的每个不可约分量的维数恰好等于 $\dim X$，则称 $\mathcal{M}$ 为 holonomic。这个条件是"最小可能"的——非零 holonomic 模的特征簇是 $n$ 维的（满维），这对应于微分方程组的解空间维数有限。</p>
+
+<p><strong>正则性条件</strong>：上述等价并非对全部 holonomic $\mathcal{D}$-模成立。需要限制到<strong>正则 holonomic</strong>（regular holonomic）$\mathcal{D}$-模。正则性是对奇点处增长速度的约束：在 $X$ 的任何紧子集的邻域内，解的增长被多项式控制（而非指数增长）。Kashiwara 的正则性理论保证了这一限制下的等价。</p>
+
+<h4>变量表</h4>
+
+<table>
+<thead>
+<tr><th>符号</th><th>含义</th><th>取值范围/约束</th></tr>
+</thead>
+<tbody>
+<tr><td>$X$</td><td>复流形（基空间）</td><td>光滑、有限维，通常取 $\dim_{\mathbb{C}} X = n$</td></tr>
+<tr><td>$\mathcal{D}_X$</td><td>$X$ 上全纯微分算子层</td><td>局部为 $\mathcal{O}_X\langle \partial_1, \ldots, \partial_n \rangle$</td></tr>
+<tr><td>$\mathcal{M}$</td><td>左 $\mathcal{D}_X$-模</td><td>拟凝聚 $\mathcal{O}_X$-模，带 $\mathcal{D}_X$-作用</td></tr>
+<tr><td>$\operatorname{char}(\mathcal{M})$</td><td>$\mathcal{M}$ 的特征簇</td><td>$T^*X$ 中的 $n$ 维解析子集</td></tr>
+<tr><td>$\mathcal{L}$</td><td>局部系统</td><td>$X$ 上局部常值层，茎为有限维 $\mathbb{C}$-向量空间</td></tr>
+<tr><td>$\pi_1(X)$</td><td>基本群</td><td>拓扑基本群，可能非交换</td></tr>
+<tr><td>$\rho: \pi_1(X) \to \operatorname{GL}(r, \mathbb{C})$</td><td>单值表示</td><td>$r$ 为局部系统的秩</td></tr>
+<tr><td>$\nabla$</td><td>平坦联络</td><td>全纯向量丛上的联络，曲率 $F_\nabla = 0$</td></tr>
+<tr><td>$\mathcal{O}_X$</td><td>全纯函数层</td><td>$\mathcal{D}_X$ 的"系数环"</td></tr>
+<tr><td>$\operatorname{Sol}(\mathcal{M})$</td><td>解函子</td><td>$\operatorname{Hom}_{\mathcal{D}_X}(\mathcal{M}, \mathcal{O}_X)$</td></tr>
+</tbody>
+</table>
+
+<h4>两个方向的函子构造</h4>
+
+<p>范畴等价由两个互逆函子实现。我们分别构造它们。</p>
+
+<p><strong>方向一：从局部系统到 $\mathcal{D}$-模（de Rham 函子的对偶）。</strong>给定局部系统 $\mathcal{L}$，对应的平坦向量丛为 $E = \mathcal{L} \otimes_{\mathbb{C}} \mathcal{O}_X$（即 $\mathcal{L}$ 的茎"张开"成全纯丛）。平坦联络 $\nabla$ 作用在截面上，使得 $\mathcal{D}_X$ 通过联络作用在 $E$ 上：向量场 $\partial$ 作用为 $\nabla_\partial$。形式地：</p>
+
+$$\operatorname{Loc} \to \operatorname{Mod}_{\mathcal{D}_X}: \quad \mathcal{L} \mapsto \mathcal{L} \otimes_{\mathbb{C}} \mathcal{O}_X$$
+
+<p>这里 $\mathcal{L} \otimes_{\mathbb{C}} \mathcal{O}_X$ 的含义是：对每个开集 $U$，取 $\mathcal{L}(U)$ 的茎（局部常值层的截面）张量 $\mathcal{O}_X(U)$，得到全纯截面构成的层。$\mathcal{D}_X$-作用由平坦联络给出，局部坐标下 $\partial_i$ 作用为 $\frac{\partial}{\partial z_i}$（因为联络平坦，联络矩阵为零）。</p>
+
+<p><strong>方向二：从 $\mathcal{D}$-模到局部系统（de Rham 上同调/解函子）。</strong>给定 holonomic $\mathcal{D}_X$-模 $\mathcal{M}$，取其 de Rham 复形：</p>
+
+$$\operatorname{DR}(\mathcal{M}) = \mathcal{M} \otimes^{\mathbb{L}}_{\mathcal{D}_X} \mathcal{O}_X$$
+
+<p>展开为复形（以 $\dim X = n$ 为例）：</p>
+
+$$0 \to \mathcal{M} \to \mathcal{M} \otimes \mathcal{D}_X / (\mathcal{D}_X \cdot \partial_1) \to \cdots \to \mathcal{M} \otimes \bigwedge^n \mathcal{D}_X / (\mathcal{D}_X \cdot \partial_1, \ldots) \to 0$$
+
+<p>对于正则 holonomic 模，de Rham 复形的上同调集中在第零度，即 $\mathcal{H}^0(\operatorname{DR}(\mathcal{M})) = \operatorname{Hom}_{\mathcal{D}_X}(\mathcal{M}, \mathcal{O}_X)$ 是局部系统，其余上同调为零。这个解函子 $\operatorname{Sol}$ 就是方向二的函子。</p>
+
+<h4>推导脉络与关键引理</h4>
+
+<p>整个等价的建立依赖以下关键步骤：</p>
+
+<p><strong>步骤 1：Riemann-Hilbert 对应（曲线情形）。</strong>设 $X = X \setminus S$，其中 $S$ 是有限个点。Plemelj-Sokhotski 公式给出了边值问题的解法：在 $X$ 上取正则奇点 $\mathcal{D}_X$-模，其解空间由积分方程刻画。具体地，Fuchs 关系（正则奇点处解的多项式增长条件）保证了单值矩阵良定义。</p>
+
+<p><strong>步骤 2：Kashiwara 的正则性定理。</strong>这步将曲线情形的结果推广到高维。Kashiwara 证明了：正则 holonomic $\mathcal{D}$-模的 de Rham 复形的上同调是构造性的（constructible），且解函子与 de Rham 函子互为逆。关键引理如下：</p>
+
+<p><strong>关键引理（正则 holonomic 的 de Rham 上同调集中性）：</strong>若 $\mathcal{M}$ 是正则 holonomic $\mathcal{D}_X$-模，则对任意 $i \neq 0$，有 $\mathcal{H}^i(\operatorname{DR}(\mathcal{M})) = 0$。因此 $\operatorname{DR}(\mathcal{M})$ 集中在零度，其零次上同调 $\mathcal{H}^0(\operatorname{DR}(\mathcal{M}))$ 是一个局部系统。</p>
+
+<p><strong>步骤 3：可逆性验证。</strong>需要验证两个方向的复合是恒等函子。即：</p>
+
+$$\operatorname{Sol}(\operatorname{Loc}(\mathcal{L})) \simeq \mathcal{L}, \quad \operatorname{Loc}(\operatorname{Sol}(\mathcal{M})) \simeq \mathcal{M}$$
+
+<p>第一个同构由平坦联络的定义直接给出：$\operatorname{Hom}_{\mathcal{D}_X}(\mathcal{L} \otimes \mathcal{O}_X, \mathcal{O}_X)$ 恰好是水平截面层。第二个同构的证明较深，需要利用 holonomic 模的滤过结构和特征簇的几何。</p>
+
+<p><strong>步骤 4：拓扑侧的翻译。</strong>当 $X$ 是光滑仿射簇时，$\operatorname{Loc}_X$ 等价于 $\pi_1(X^{\mathrm{an}})$ 的有限维表示范畴。这将代数几何（$\mathcal{D}$-模）与同伦论（基本群表示）连接起来。</p>
+
+<h4>数字例子：圆去心与幂次模</h4>
+
+<p>取 $X = \mathbb{C}^* = \mathbb{C} \setminus \{0\}$，$\dim X = 1$。此时 $\mathcal{D}_X = \mathcal{O}_X\langle z \frac{d}{dz} \rangle$，因为在全纯坐标 $z$ 下，$\mathcal{D}_{\mathbb{C}^*}$ 由 $\mathcal{O}_{\mathbb{C}^*}$ 和 Euler 算子 $\theta = z\frac{d}{dz}$ 生成。</p>
+
+<p>考虑 $\mathcal{D}_X$-模 $\mathcal{M} = \mathcal{D}_X / \mathcal{D}_X \cdot (z\frac{d}{dz} - \alpha)$，其中 $\alpha \in \mathbb{C}$。这是秩为 1 的 holonomic 模（特征簇是余切丛的零截面，维数为 1 = $\dim X$，满足 holonomic 条件）。</p>
+
+<p>其解空间为：</p>
+
+$$\operatorname{Sol}(\mathcal{M}) = \operatorname{Hom}_{\mathcal{D}_X}(\mathcal{M}, \mathcal{O}_X) = \{f \in \mathcal{O}(\mathbb{C}^*) : zf'(z) = \alpha f(z)\}$$
+
+<p>解为 $f(z) = z^\alpha = \exp(\alpha \log z)$。当 $\alpha \notin \mathbb{Z}$ 时，$z^\alpha$ 是多值函数，沿 $\pi_1(\mathbb{C}^*) = \mathbb{Z}$ 的正生成元旋转一圈后乘以 $e^{2\pi i \alpha}$。单值表示为：</p>
+
+$$\rho: \mathbb{Z} \to \operatorname{GL}(1, \mathbb{C}), \quad 1 \mapsto e^{2\pi i \alpha}$$
+
+<p>当 $\alpha \in \mathbb{Z}$ 时，$z^\alpha$ 是单值的，局部系统平凡，单值表示为恒等。这恰好对应 $\mathcal{M}$ 在整数 $\alpha$ 处的"退化"——此时 $\mathcal{M} \simeq \mathcal{O}_X$ 作为 $\mathcal{D}_X$-模（平凡联络）。</p>
+
+<p>再取一个秩为 2 的例子：$\mathcal{M} = \mathcal{D}_X^{\oplus 2} / \mathcal{D}_X^{\oplus 2} \cdot (A - z\frac{d}{dz})$，其中 $A$ 是 $2 \times 2$ 矩阵。若 $A$ 相似于 Jordan 块 $J = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$，则解为 $f(z) = z^A \cdot c$，其中 $z^A = \exp(A \log z)$。由于 $A$ 是幂零的，$z^A = I + A\log z$，单值矩阵为 $\exp(2\pi i A) = I + 2\pi i A$，这是非平凡的（非恒等），对应非平凡局部系统。</p>
+
+<h4>适用条件与失效情形</h4>
+
+<p>主公式 $\operatorname{Loc}_X^{\mathrm{an}} \simeq \operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{hol,reg}}$ 的成立需要以下条件：</p>
+
+<p><strong>条件 1（正则性）：</strong>$\mathcal{D}$-模必须是正则的。非正则 holonomic 模（如 Irregular 型，特征簇有斜则结构）不对应局部系统。例如 Airy 方程 $\epsilon^2 f'' = z f$ 对应的 $\mathcal{D}$-模是 holonomic 但非正则的，其 Stokes 数据比单值表示更丰富，不能用经典的 Riemann-Hilbert 对应捕捉。</p>
+
+<p><strong>条件 2（奇点集为法交叉）：</strong>当 $X$ 是开簇 $U = \overline{U} \setminus S$ 时，补集 $S$ 应为法交叉除数（或至少是光滑除数的并）。若 $S$ 有更严重的奇异性（如 cusp 奇点），则需要修改对应关系——此时 $\mathcal{D}$-模范畴更大，包含不可约但非 holonomic 的对象。</p>
+
+<p><strong>条件 3（有限性）：</strong>局部系统必须有限秩。无穷维局部系统（如 Formal completion 层面的）对应 $\widehat{\mathcal{D}}$-模，属于形式局部化的范畴，不在此等价中。</p>
+
+<p><strong>失效条件（具体反例）：</strong>设 $X = \mathbb{C}$，考虑 $\mathcal{M} = \mathcal{D}_X / \mathcal{D}_X \cdot (\frac{d}{dz} - \frac{1}{z^2})$。这个模在 $z = 0$ 处有不可约奇点，解为 $f(z) = \exp(-1/z)$，在 $z = 0$ 处有本质奇点，增长是指数型的（非多项式有界）。因此 $\mathcal{M}$ 不正则，$\operatorname{Sol}(\mathcal{M}) = 0$（没有全纯解在包含 0 的邻域上），对应平凡的局部系统——信息完全丢失。这说明了正则性条件不可省略。</p>
+
+<p>总结：主公式的精确陈述应当是——在 $X$ 为复流形、$\mathcal{M}$ 为正则 holonomic $\mathcal{D}_X$-模的范围内，$\operatorname{Loc}$ 与 $\operatorname{Sol}$ 构成范畴等价。超出正则性范围，需要引入增强 de Rham 函子（enhanced de Rham functor）和 Stokes 结构来恢复丢失的信息，这属于更高级的理论（Sabbah, Kontsevich-Soibelman 的工作），不在本理论卡的核心范围内。</p>

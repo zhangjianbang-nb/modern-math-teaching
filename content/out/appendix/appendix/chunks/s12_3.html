@@ -1,0 +1,141 @@
+<h3>数学写作规范（第三部分）：边界、争议与现代发展</h3>
+
+<p>在前两部分中，我们建立了定义与起源的书写框架，以及核心条目与对照表的编制方法。本部分将聚焦于写作中更为棘手的三个维度：边界条件的标注规范、学术争议的客观呈现，以及如何将现代发展纳入历史脉络的叙述体系。这三者在数学写作中往往被忽视，却恰恰是区分专业写作与业余表述的关键分水岭。</p>
+
+<h4>一、边界条件的标注规范</h4>
+
+<p>数学写作中一个常见错误是省略定理成立的边界条件。以素数定理为例，许多非专业写作仅写"素数计数函数 $\pi(x)$ 渐近于 $x/\ln x$"，却不交代这一结论的完整前提。规范的写法应当给出完整的定量表述：</p>
+
+$$\pi(x) \sim \frac{x}{\ln x} \quad (x \to \infty)$$
+
+<p>并进一步指出，更强的形式是由 Hadamard（1896）与 de la Vallée Poussin（1896）独立证明的：</p>
+
+$$\pi(x) = \mathrm{li}(x) + O\!\left(x\,e^{-c\sqrt{\ln x}}\right)$$
+
+<p>其中 $\mathrm{li}(x) = \int_2^x \frac{dt}{\ln t}$ 是对数积分函数，$c > 0$ 为某一可计算常数。写作时必须标明：此结论等价于 Riemann zeta 函数 $\zeta(s)$ 在直线 $\mathrm{Re}(s) = 1$ 上无零点。省略这一等价条件，就等于切断了素数定理与解析数论核心猜想之间的桥梁。</p>
+
+<p>下表整理了常见数学结论中容易被忽略的边界条件：</p>
+
+<table>
+<thead>
+<tr><th>结论名称</th><th>常见简化写法</th><th>必须补充的边界条件</th><th>失效反例</th></tr>
+</thead>
+<tbody>
+<tr><td>素数定理</td><td>$\pi(x) \sim x/\ln x$</td><td>等价于 $\zeta(1+it) \neq 0$ 对所有实数 $t$ 成立</td><td>若存在零点则在直线上出现系统偏差</td></tr>
+<tr><td>Fourier 级数收敛</td><td>"连续函数可展为 Fourier 级数"</td><td>需 Du Bois-Reymond（1873）反例：存在连续函数其 Fourier 级数在某点发散</td><td>Du Bois-Reymond 函数</td></tr>
+<tr><td>中心极限定理</td><td>"独立随机变量之和趋于正态"</td><td>需 Lindeberg 条件或 Lyapunov 条件；同分布并非必要但矩条件不可省</td><td>Cauchy 分布的样本均值不服从正态</td></tr>
+<tr><td>矩阵可对角化</td><td>"$n \times n$ 矩阵有 $n$ 个特征值"</td><td>需 $n$ 个线性无关特征向量；亏损矩阵（defective）不满足</td><td>Jordan 块 $\begin{pmatrix}0&1\\0&0\end{pmatrix}$</td></tr>
+<tr><td>不动点定理</td><td>"压缩映射有唯一不动点"</td><td>需完备度量空间且 Lipschitz 常数 $L < 1$</td><td>$f(x)=x+1$ 在 $\mathbb{R}$ 上无不动点</td></tr>
+</tbody>
+</table>
+
+<p>写作规范的核心原则是：每一个定理条目必须同时给出"正向陈述"与"逆向边界"。所谓逆向边界，即指明在条件不满足时结论如何失效。上表中每一行的"失效反例"列都应当作为写作模板的一部分予以保留。特别地，对于分析学中的极限定理，必须标明收敛速度或误差阶；对于代数学中的结构性定理，必须标明适用范围（有限维/无限维、交换/非交换、特征零/特征 $p$）。</p>
+
+<p>以 Serre 对有限群上同调的工作为例。规范写法不应仅写"有限群的群上同调 $H^n(G, M)$ 在 $n > |G|$ 时为零"，而应补充：这里 $G$ 是有限群，$M$ 是 $G$-模，且上同调取群上同调（group cohomology）而非连续上同调（continuous cohomology）。当 $G$ 为有限 $p$-群且 $M$ 为 $\mathbb{F}_p$-表示时，$H^n(G, \mathbb{F}_p)$ 在 $n > 0$ 时可以非零，这与 Poincaré 对偶 $H^n(G, \mathbb{F}_p) \cong H_0(G, \mathbb{F}_p)^*$ 相联系。</p>
+
+<h4>二、学术争议的客观呈现</h4>
+
+<p>数学写作中不可避免涉及学术争议。规范的做法不是回避争议，也不是选边站队，而是以时间线的方式客观呈现各方立场。以下通过三个具体案例说明写作方法。</p>
+
+<p><strong>案例一：四色定理的证明争议（1976）。</strong>Appel 与 Haken 于 1976 年发表了借助计算机完成四色定理证明的论文。争议的焦点不在于数学推理本身，而在于计算机验证是否构成严格的数学证明。1977 年，Appel 与 Haken 在 <em>Illinois Journal of Mathematics</em> 上发表了论文 "The Four-Color Theorem: A Preliminary Report"（实际发表标题为 "Solution of the Four-Color Map Problem"，<em>Mathematics of Computation</em>, vol. 30, pp. 1–28），同时多位独立学者（如 K. Appel, W. Haken, J. Koch）重新审视了证明。写作规范要求：在叙述此类争议时，应列出关键年份、争议焦点、各方代表人物及其核心论点，并注明最终学术共同体的接受状态。1996 年 Robertson、Sanders、Seymour 与 Thomas 给出了另一组不含可约构型的证明方案，1997 年在 <em>Journal of Combinatorial Theory, Series B</em> 上发表，这为四色定理提供了不依赖穷举的新路径。</p>
+
+<p><strong>案例二：非标准分析的奠基争议。</strong>A. Robinson 于 1960 年代建立了非标准分析的模型论基础，其 1966 年著作 <em>Non-Standard Analysis</em> 是里程碑。然而，Robinson 的超实数系统 $\mathbb{R}^*$ 的构造依赖于模型论中的超积方法，这与早期 Levy（1955）构造的递归非标准模型在哲学立场和构造方式上存在差异。写作规范建议在处理此类争议时，使用如下结构：</p>
+
+<ul>
+<li>先驱工作与原始动机（标注年份与文献）</li>
+<li>不同学派的公理化选择（如 Robinson 的内部集/外部集区分 vs. Nelson 的内逻辑 ISE）</li>
+<li>各方案在技术上的优劣比较（如超积构造需要选择公理，而某些构造可在 ZF 内完成）</li>
+</ul>
+
+<p><strong>案例三：Langlands 纲领的"完成度"争议。</strong>Langlands 纲领自 1967 年提出以来，其范围从自守表示的互易律扩展到几何 Langlands 对应。V. Lafforgue 于 1998 年（函数域情形）和 L. Lafforgue 于 2016–2019 预印本系列（数域情形的 GL 情形）分别做出了重大贡献。写作规范要求：在描述纲领进展时，必须区分"已证明的定理"与"纲领性预期"，对预印本主张应明确标注其发表状态。例如，L. Lafforgue 的工作截至 2024 年仍以预印本形式存在，尚未完成同行评审，写作中应标注为"预印本主张"。</p>
+
+<p>下表给出了处理学术争议时的标准写作要素：</p>
+
+<table>
+<thead>
+<tr><th>要素</th><th>说明</th><th>示例</th></tr>
+</thead>
+<tbody>
+<tr><td>争议起源</td><td>标明首次提出异议的年份、人物、文献</td><td>Bishop（1967）对经典数学中排中律的质疑，引发构造主义运动</td></tr>
+<tr><td>各方立场</td><td>至少列出两方的核心论点，使用中性措辞</td><td>经典派：排中律是逻辑公理；构造主义：数学对象必须由构造给出</td></tr>
+<tr><td>技术分歧点</td><td>具体到哪个数学步骤或公理选择产生分歧</td><td>是否接受选择公理（AC）；是否接受可数无限集的存在性</td></tr>
+<tr><td>当前状态</td><td>标注"已解决"、"部分解决"、"开放"或"预印本主张"</td><td>Langlands 纲领数域 GL 情形：预印本主张（L. Lafforgue, 2016–2019）</td></tr>
+<tr><td>后续影响</td><td>争议是否推动了新问题或新工具的产生</td><td>构造主义推动了类型论（Martin-Löf, 1972）与 Homotopy type theory（Voevodsky, 2010 前后）</td></tr>
+</tbody>
+</table>
+
+<p>需要特别强调的是，在数学写作中引用争议时，禁止使用带有价值判断的措辞。不应写"错误的猜想"或"不严谨的证明"，而应写"该猜想在某条件下被证伪"或"该证明在某步骤中引入了未经验证的假设"。这一规范同样适用于对已故数学家的评价——写作中应聚焦于学术内容本身，避免对人身的评判。</p>
+
+<h4>三、现代发展的纳入规范</h4>
+
+<p>数学写作中，将 20 世纪以后的现代发展与古典脉络衔接，是一项需要技巧的工作。核心原则是：现代概念必须回溯到其历史起源，同时古典结果必须在现代框架中重新定位。</p>
+
+<p>以 Galois 理论为例。Galois 于 1832 年（年仅 20 岁）在论文 "Mémoire sur les conditions de résolubilité des équations par radicaux" 中引入了群的概念来研究代数方程的可解性。现代写作中，我们通常用域扩张的 Galois 群来表述这一理论：设 $L/K$ 是有限 Galois 扩张，则 Galois 群 $\mathrm{Gal}(L/K)$ 的子群与中间域之间存在反序一一对应：</p>
+
+$$\{H : H \leq \mathrm{Gal}(L/K)\} \longleftrightarrow \{F : K \subseteq F \subseteq L\}$$
+
+<p>且该对应满足 $|H| = [L : F]$ 和 $[K : F] = [\mathrm{Gal}(L/K) : H]$。然而，规范的写作应当指出：Galois 原始论文中的"可解方程"概念对应于现代语言中"可解群"的概念——即 Galois 群 $\mathrm{Gal}(L/K)$ 拥有合成列，各商群为循环群。这一对应直到 Artin（1942）和 van der Waerden（1930）的教材化之后才完全清晰。写作中若跳过这一历史层次，直接以现代 Galois 对应呈现，会使读者失去对理论动机的理解。</p>
+
+<p>另一个典型例子是 Grothendieck 的概型理论对代数几何的重构。Weil 于 1946 年出版 <em>Fondements de la géométrie algébrique</em>（即"FGA"），建立了基于交换代数的概型概念。Grothendieck 在 1960 年的 IHÉS 讲稿 <em>Éléments de géométrie algébrique</em>（EGA, 1960–1967）和 <em>Le language des schémas</em>（FGA, 1961）中将其推广到任意基环上的概型范畴。现代写作规范要求：</p>
+
+<ul>
+<li>引入概型 $\mathrm{Spec}(A)$ 时，应同时给出经典簇（variety）作为特例的对照。具体地，当 $A$ 是有限域 $\mathbb{F}_q$ 上的有限生成代数且 $\dim A = n$ 时，$\mathrm{Spec}(A)$ 的闭点恰好是 $n$ 维仿射簇中的极大理想，每个闭点对应一个不可约代数集。</li>
+<li>层上同调 $H^i(X, \mathcal{F})$ 的定义应追溯到 Sheaf 概念的历史：Leray（1945–1947）引入层与上同调的动机来自代数拓扑中纤维丛的理论，而 Serre 在 1955 年的论文 <em>Géométrie algébrique et géométrie analytique</em>（GAGA）中将其系统应用于代数几何。</li>
+</ul>
+
+<p>在涉及现代发展的写作中，以下公式模板具有普适性。当引入一个新结构时，应同时给出其"退化特例"：</p>
+
+$$\text{新结构}(参数) \xrightarrow{\text{特殊化}} \text{经典结构}$$
+
+<p>例如，椭圆曲线的现代定义是光滑射影亏格 1 曲线，但当判别式 $\Delta = 0$ 时退化为节点有理曲线。这一退化过程在模空间 $\overline{M}_{1,1}$ 的紧化中具有核心意义（Deligne 与 Mumford, 1978, "Irreducibility of the space of curves of given genus"，<em>Publications IHES</em>, vol. 46, pp. 75–109）。</p>
+
+<h4>四、写作中的引用与溯源规范</h4>
+
+<p>数学写作中的引用不仅是学术诚信的要求，更是知识传承的必要手段。以下是分类型的引用规范：</p>
+
+<p><strong>（1）定理溯源。</strong>每个重要定理应标注原始论文的作者、年份与期刊。例如，Fermat 最后定理由 Wiles 于 1995 年在 <em>Annals of Mathematics</em>（vol. 141, no. 2, pp. 399–457）发表证明，其核心是证明半稳定的椭圆曲线的 Taniyama–Shimura 猜想（后经 Breuil、Conrad、Diamond、Taylor 于 1999 年补充完善）。</p>
+
+<p><strong>（2）术语溯源。</strong>专业术语应标注首次引入者。例如，"Hilbert 空间"这一术语虽以 Hilbert 命名，但完整的外公理系统主要由 Fréchet（1906）和 von Neumann（1929, 1932）建立。写作中应区分 Hilbert 1909 年关于积分方程的工作与 von Neumann 1929–1932 年关于量子力学中无穷维空间的工作。</p>
+
+<p><strong>（3）反例溯源。</strong>每个"然而"之后都应附有出处。例如，在叙述"连续函数在闭区间上有界"时，应同时指出该结论依赖于闭区间 $[a,b]$ 的紧性。在一般度量空间中，连续函数未必有界——经典反例为 $f(x) = 1/x$ 在开区间 $(0,1)$ 上连续但无界。</p>
+
+<p>下表汇总了写作中常见的溯源错误及其修正方法：</p>
+
+<table>
+<thead>
+<tr><th>常见错误</th><th>错误示例</th><th>规范修正</th></tr>
+</thead>
+<tbody>
+<tr><td>以讹传讹的命名</td><td>"Cauchy–Schwarz 不等式"</td><td>Schwarz 1888 年独立发表，Cauchy 1821 年更早；应写 "Cauchy–Schwarz" 或 "Cauchy–Bunyakovsky–Schwarz"</td></tr>
+<tr><td>省略中间贡献者</td><td>"Euler 证明了 $e^{i\pi}+1=0$"</td><td>Euler 1748 年在 <em>Introductio in analysin infinitorum</em> 中写下此公式，但其严格证明依赖于指数函数的幂级数定义，这一工作在 19 世纪由 Weierstrass 完成</td></tr>
+<tr><td>混淆预印本与正式发表</td><td>"Perelman 证明了 Poincaré 猜想（2003）"</td><td>Perelman 的两篇论文以 arXiv 预印本形式发布（arXiv:math/0211159 和 arXiv:math/0307245），2014 年获 Fields 奖，但始终未在任何同行评审期刊上发表</td></tr>
+<tr><td>年代错误</td><td>"Gauss 1801 年证明了二次互反律"</td><td>Gauss 1796 年（非 1801）在 <em>Disquisitiones Arithmeticae</em> 的手稿中首次给出证明（第 357 条），1801 年出版的正式版本给出了第六个证明</td></tr>
+</tbody>
+</table>
+
+<h4>五、跨学科写作的衔接规范</h4>
+
+<p>现代数学高度交叉，写作中经常需要在不同学科之间架桥。规范的做法是：在引入跨学科概念时，先给出该概念在本学科中的原始定义，再说明其在目标学科中的对应物。例如：</p>
+
+<ul>
+<li><strong>范畴论与拓扑学。</strong>Eilenberg 与 Mac Lane 于 1945 年在论文 "General theory of natural equivalences"（<em>Transactions of the American Mathematical Society</em>, vol. 58, pp. 231–294）中引入范畴的概念，最初动机是解决同调代数的自然性问题。写作中引入范畴 $\mathbf{C}$ 时，应同时给出对象类 $\mathrm{Ob}(\mathbf{C})$ 和态射类 $\mathrm{Hom}(A,B)$ 的定义，并指出这与 Grothendieck 在 1957 年前后将其系统应用于代数几何的关系。</li>
+<li><strong>概率论与泛函分析。</strong> Kolmogorov 于 1933 年在 <em>Grundbegriffe der Wahrscheinlichkeitsrechnung</em> 中将概率论公理化为测度论的分支。现代写作中引入概率空间 $(\Omega, \mathcal{F}, P)$ 时，应追溯至 Kolmogorov 的三组公理：$P(\Omega)=1$、$P(A) \geq 0$、可数可加性。同时应指出，$L^2(\Omega, \mathcal{F}, P)$ 作为 Hilbert 空间的结构（由 Fréchet 1906 年奠基）为条件期望的投影解释提供了框架。</li>
+</ul>
+
+<p>在数学写作中，当涉及跨学科公式时，必须统一符号系统。例如，在量子力学的数学表述中，态矢量 $|\psi\rangle$ 属于 Hilbert 空间 $\mathcal{H}$，其内积记为 $\langle\phi|\psi\rangle$。这一 Dirac 符号与泛函分析中的标准内积 $\langle \phi, \psi \rangle$ 在数学上是等价的，但写作中应明确说明符号转换规则，避免读者混淆物理惯例与纯数学惯例。</p>
+
+<h4>六、写作中的常见失效模式总结</h4>
+
+<p>综合以上讨论，数学写作中的常见失效模式可归纳为以下几类，每类都附有具体的修正策略：</p>
+
+<p><strong>失效模式 1：无边界陈述。</strong>仅给出定理的正向结论，不标注适用条件。修正策略：每个定理条目强制包含"适用条件"与"失效条件"两栏。</p>
+
+<p><strong>失效模式 2：无溯源引用。</strong>使用术语或结论但不标注来源。修正策略：建立术语溯源表，每个术语至少标注一位首创者和一位系统化者。</p>
+
+<p><strong>失效模式 3：争议回避或偏袒。</strong>对学术争议要么完全不提，要么只呈现一方观点。修正策略：使用上文表 2 的五要素框架，对每个争议列出起源、各方立场、技术分歧、当前状态与后续影响。</p>
+
+<p><strong>失效模式 4：现代概念脱离历史。</strong>以现代语言重写古典结果但不交代历史脉络。修正策略：每个现代概念必须回溯到至少一位历史人物及其原始文献。</p>
+
+<p><strong>失效模式 5：符号系统混乱。</strong>在同一篇文章中混用不同流派的符号。修正策略：在文章开头设立符号表，统一全文符号；若必须使用不同符号，应在首次出现时明确说明对应关系。</p>
+
+<p>以上规范并非僵化的教条，而是基于数学知识传承的实际需要而提炼的实践准则。写作规范的最终目标是：使读者能够在不查阅原始文献的情况下，理解一个数学结论的完整语境——它从哪里来、在什么条件下成立、与谁的工作相关、当前处于什么状态。遵循这些规范，数学写作才能真正成为知识传播的工具，而非仅仅是结论的搬运。</p>

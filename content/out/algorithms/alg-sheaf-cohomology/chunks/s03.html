@@ -1,0 +1,206 @@
+<h3>执行流程与数字走查</h3>
+
+<p>层上同调的核心操作可以浓缩为一条流水线：从给定的层出发，经过内射消解、全局截面函子、上同调群的提取，最终得到一组度量"截面不可拼接程度"的代数不变量。本节将逐一拆解五个步骤的输入、输出与失败模式，并以一个具体的数字例子完成端到端的走查。</p>
+
+<h4>一、五步执行流程总览</h4>
+
+<p>整条流水线可以用下面的主公式概括其目标：</p>
+
+$$H^i(X,\mathcal{F})=R^i\Gamma(X,\mathcal{F})$$
+
+<p>其中 $X$ 是拓扑空间（或概形、流形等），$\mathcal{F}$ 是其上的层，$\Gamma(X,-)$ 是全局截面函子，$R^i$ 表示右导出函子。以下分五步展开。</p>
+
+<table border="1" style="border-collapse:collapse;width:100%">
+<thead>
+<tr>
+<th style="padding:8px">步骤</th>
+<th style="padding:8px">操作</th>
+<th style="padding:8px">输入</th>
+<th style="padding:8px">输出</th>
+<th style="padding:8px">失败模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:8px">1</td>
+<td style="padding:8px">取层 $\mathcal{F}$</td>
+<td style="padding:8px">拓扑空间 $X$，层的数据结构</td>
+<td style="padding:8px">一个满足层公理的 $\mathcal{F}$</td>
+<td style="padding:8px">给出的"层"不满足粘合公理或分离公理</td>
+</tr>
+<tr>
+<td style="padding:8px">2</td>
+<td style="padding:8px">选内射消解 $I^\bullet$</td>
+<td style="padding:8px">层 $\mathcal{F}$</td>
+<td style="padding:8px">正合序列 $0 \to \mathcal{F} \to I^0 \to I^1 \to \cdots$</td>
+<td style="padding:8px">范畴中无足够内射对象；消解不唯一但导出同构</td>
+</tr>
+<tr>
+<td style="padding:8px">3</td>
+<td style="padding:8px">应用全局截面函子</td>
+<td style="padding:8px">复形 $I^\bullet$</td>
+<td style="padding:8px">复形 $\Gamma(X, I^\bullet)$</td>
+<td style="padding:8px">$X$ 非拓扑流形时截面函子行为病态</td>
+</tr>
+<tr>
+<td style="padding:8px">4</td>
+<td style="padding:8px">取上同调群</td>
+<td style="padding:8px">复形 $\Gamma(X, I^\bullet)$</td>
+<td style="padding:8px">群 $H^i(X,\mathcal{F}) = \ker/\operatorname{im}$</td>
+<td style="padding:8px">高阶群结构复杂，无法显式描述元素</td>
+</tr>
+<tr>
+<td style="padding:8px">5</td>
+<td style="padding:8px">拼接长正合列</td>
+<td style="padding:8px">层短正合列 $0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$</td>
+<td style="padding:8px">长正合列连接 $H^i$ 群</td>
+<td style="padding:8px">连接同态的符号约定不一致导致计算错误</td>
+</tr>
+</tbody>
+</table>
+
+<h4>二、各步骤机制详解</h4>
+
+<p><strong>步骤 1：取层 $\mathcal{F}$。</strong> 输入是一个拓扑空间 $X$ 以及一个预层加上层公理的验证。层公理要求：(a) 分离性——若两个截面在某个开覆盖的每个开集上相等，则它们整体相等；(b) 粘合性——若一族局部截面两两在交集上一致，则存在整体截面粘合它们。失败模式：若只给出预层而未验证粘合公理，则后续的上同调群可能不反映几何信息。例如，常值预层在 $S^1$ 上不是层（粘合条件失效），需要先做层化。</p>
+
+<p><strong>步骤 2：选内射消解 $I^\bullet$。</strong> 在层范畴 $\operatorname{Sh}(X)$ 中，任意层都可以嵌入某个内射层中。反复取商，得到消解：
+
+$$0 \to \mathcal{F} \to I^0 \to I^1 \to I^2 \to \cdots$$
+
+这一步的困难在于：内射层在层范畴中极其庞大，没有简单的显式构造。实际计算中通常用 Godement 消解（取每一点的茎层再取乘积）或 Cartan 消解（在概形上用语偶形层）来替代。失败模式：消解的存在性有保证，但选取不同消解得到的复形 $\Gamma(X, I^\bullet)$ 不同；然而由同调代数基本定理，所得上同调群同构于 $R^i\Gamma(X,\mathcal{F})$，与消解选取无关。</p>
+
+<p><strong>步骤 3：应用全局截面函子 $\Gamma(X,-)$。</strong> 将复形 $I^\bullet$ 的每一项取全局截面，得到链复形：
+
+$$0 \to \Gamma(X, I^0) \to \Gamma(X, I^1) \to \Gamma(X, I^2) \to \cdots$$
+
+注意 $\Gamma(X,-)$ 是左正合函子，因此 $\Gamma(X, I^\bullet)$ 未必在 $\mathcal{F}$ 的位置正合——这恰恰是上同调群非零的来源。失败模式：若 $X$ 不是豪斯多夫空间或没有良好拓扑性质，全局截面函子的行为可能难以控制。</p>
+
+<p><strong>步骤 4：取上同调群。</strong> 对复形 $\Gamma(X, I^\bullet)$ 取同调：
+
+$$H^i(X,\mathcal{F}) = \frac{\ker(\Gamma(X,I^i) \to \Gamma(X,I^{i+1}))}{\operatorname{im}(\Gamma(X,I^{i-1}) \to \Gamma(X,I^i))}$$
+
+失败模式：高阶上同调群（$i \geq 2$）的元素往往没有直观的几何解释，且计算复杂度随 $i$ 指数增长。</p>
+
+<p><strong>步骤 5：拼接长正合列。</strong> 给定层短正合列 $0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$，存在连接同态 $\delta$ 使得：
+
+$$\cdots \to H^i(X,\mathcal{F}') \to H^i(X,\mathcal{F}) \to H^i(X,\mathcal{F}'') \xrightarrow{\delta} H^{i+1}(X,\mathcal{F}') \to \cdots$$
+
+这条长正合列是层上同调最重要的计算工具。失败模式：连接同态 $\delta$ 的符号依赖于约定的选择（通常取"边界映射"的标准符号），若不同文献约定不一致，拼接时会差一个符号。</p>
+
+<h4>三、数字走查：圆 $S^1$ 上的常层上同调</h4>
+
+<p>下面用一个完整的数值例子演示上述流程。取 $X = S^1$（单位圆），$\mathcal{F} = \mathbb{Z}_{S^1}$（常层）。</p>
+
+<p><strong>步骤 1：确认层。</strong> 常值层 $\mathbb{Z}_{S^1}$ 将每个开集 $U \subseteq S^1$ 映为 $\mathbb{Z}$（若 $U$ 连通）或 $\mathbb{Z}^k$（若 $U$ 有 $k$ 个连通分支），限制映射为restriction。分离性和粘合性显然成立。全局截面为 $\Gamma(S^1, \mathbb{Z}_{S^1}) = \mathbb{Z}$。</p>
+
+<p><strong>步骤 2：构造消解。</strong> 使用 Čech 覆盖方法代替显式内射消解（两者结果同构）。取 $S^1$ 的 Good 覆盖：令 $U_1$ 为去掉北极点的弧，$U_2$ 为去掉南极点的弧。则 $U_1 \cap U_2$ 有两个连通分支（上弧和下弧）。Čech 复形为：
+
+$$0 \to \check{C}^0 \to \check{C}^1 \to 0 \to \cdots$$
+
+其中 $\check{C}^0 = \mathbb{Z} \oplus \mathbb{Z}$（$U_1$ 和 $U_2$ 各贡献一个 $\mathbb{Z}$），$\check{C}^1 = \mathbb{Z}^2$（$U_1 \cap U_2$ 的两个分支各贡献一个 $\mathbb{Z}$）。</p>
+
+<p><strong>步骤 3：应用全局截面。</strong> Čech 上链复形的微分 $\delta^0: \check{C}^0 \to \check{C}^1$ 定义为：
+
+$$\delta^0(a, b) = (b|_{U_1 \cap U_2, \text{上}} - a|_{U_1 \cap U_2, \text{上}}, \quad b|_{U_1 \cap U_2, \text{下}} - a|_{U_1 \cap U_2, \text{下}})$$
+
+对于常层，限制映射就是恒等映射，因此 $\delta^0(a,b) = (b - a, b - a)$，其中第一个分量对应上分支，第二个对应下分支。</p>
+
+<p><strong>步骤 4：计算上同调群。</strong></p>
+
+<p>$H^0$ 的计算：$\ker \delta^0 = \{(a,b) : b-a = 0, b-a=0\} = \{(a,a) : a \in \mathbb{Z}\} \cong \mathbb{Z}$。因此 $H^0(S^1, \mathbb{Z}) = \mathbb{Z}$，与直接计算全局截面一致。</p>
+
+<p>$H^1$ 的计算：$\operatorname{coker} \delta^0 = \mathbb{Z}^2 / \operatorname{im} \delta^0$。像 $\operatorname{im} \delta^0 = \{(m, m) : m \in \mathbb{Z}\}$（对角线子群）。因此：
+
+$$H^1(S^1, \mathbb{Z}) = \mathbb{Z}^2 / \{(m,m) : m \in \mathbb{Z}\} \cong \mathbb{Z}$$
+
+具体地，商群 $\mathbb{Z}^2 / \Delta\mathbb{Z}$ 同构于 $\mathbb{Z}$，代表元可取 $(1,0)$ 或 $(0,1)$，它们相差对角线元素所以等价。</p>
+
+<p><strong>结果汇总：</strong></p>
+
+<table border="1" style="border-collapse:collapse;width:80%">
+<thead>
+<tr>
+<th style="padding:8px">上同调群</th>
+<th style="padding:8px">值</th>
+<th style="padding:8px">几何意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:8px">$H^0(S^1, \mathbb{Z}_{S^1})$</td>
+<td style="padding:8px">$\mathbb{Z}$</td>
+<td style="padding:8px">连通分支数（$S^1$ 连通，故秩为 1）</td>
+</tr>
+<tr>
+<td style="padding:8px">$H^1(S^1, \mathbb{Z}_{S^1})$</td>
+<td style="padding:8px">$\mathbb{Z}$</td>
+<td style="padding:8px">第一贝蒂数 $b_1 = 1$，反映圆有一个"洞"</td>
+</tr>
+<tr>
+<td style="padding:8px">$H^i(S^1, \mathbb{Z}_{S^1})$，$i \geq 2$</td>
+<td style="padding:8px">$0$</td>
+<td style="padding:8px">一维空间的高阶上同调消失</td>
+</tr>
+</tbody>
+</table>
+
+<p>这个结果与奇异同调的对偶一致：$H^i_{\text{sing}}(S^1) = H^i_{\text{de Rham}}(S^1) = H^i_{\text{sheaf}}(S^1, \mathbb{Z})$（对良好空间，层上同调与奇异上同调同构）。</p>
+
+<h4>四、第二个数字走查：环面上的系数层</h4>
+
+<p>取 $X = T^2 = S^1 \times S^1$，$\mathcal{F} = \mathbb{Z}_{T^2}$。用库恩内斯（Künneth）公式或直接用 Čech 方法，可得贝蒂数为 $b_0 = 1$，$b_1 = 2$，$b_2 = 1$。因此：
+
+$$H^0(T^2, \mathbb{Z}) = \mathbb{Z}, \quad H^1(T^2, \mathbb{Z}) = \mathbb{Z}^2, \quad H^2(T^2, \mathbb{Z}) = \mathbb{Z}$$
+
+$H^1 = \mathbb{Z}^2$ 反映了环面有两个独立的 1-圈（经向和纬向）。$H^2 = \mathbb{Z}$ 对应基本类（环面的"面"）。若误用 $S^1$ 的结果（$H^1 = \mathbb{Z}$）来估计环面，就会丢失一个维度——这正是上同调群精确区分拓扑空间的威力所在。</p>
+
+<h4>五、失效条件与复杂度对照</h4>
+
+<p>层上同调的计算在以下条件下会失效或变得不可行：</p>
+
+<p><strong>失效条件 1：非准拟紧空间。</strong> 对于非准拟紧的拓扑空间，有限覆盖不存在，Čech 复形可能无限维。此时需要引入谱序列（如 Leray 谱序列）来逐步逼近，计算复杂度从有限维线性代数升级为无限维同调代数。</p>
+
+<p><strong>失效条件 2：凝聚层在奇点概形上。</strong> 在奇异概形（如节点曲线、尖点）上，内射消解不再具有光滑概形上的良好性质。Godement 消解虽然存在但不显式，实际计算需借助局部化技巧或谱序列。</p>
+
+<p><strong>失效条件 3：系数层非平凡时的高阶计算。</strong> 当 $\mathcal{F}$ 不是常层而是扭转层（如 $\mathcal{O}(n)$ 在射影空间上），$H^i$ 的计算依赖于 Serre 消没定理：对 $\mathbb{P}^n$ 上的相干层 $\mathcal{F}$，当 $i > n$ 时 $H^i(\mathbb{P}^n, \mathcal{F}) = 0$。这给出一个有用的上界，但对于 $0 \leq i \leq n$ 的计算仍然困难。</p>
+
+<p><strong>复杂度对照表：</strong></p>
+
+<table border="1" style="border-collapse:collapse;width:100%">
+<thead>
+<tr>
+<th style="padding:8px">方法</th>
+<th style="padding:8px">适用范围</th>
+<th style="padding:8px">计算复杂度</th>
+<th style="padding:8px">主要瓶颈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:8px">直接内射消解</td>
+<td style="padding:8px">任意有足够内射对象的阿贝耳范畴</td>
+<td style="padding:8px">理论存在，实践不可计算</td>
+<td style="padding:8px">内射层无显式描述</td>
+</tr>
+<tr>
+<td style="padding:8px">Čech 上同调</td>
+<td style="padding:8px">有 Good 覆盖的空间</td>
+<td style="padding:8px">多项式时间（固定覆盖大小）</td>
+<td style="padding:8px">覆盖选取影响复形大小</td>
+</tr>
+<tr>
+<td style="padding:8px">Leray 谱序列</td>
+<td style="padding:8px">有态射 $f: X \to Y$ 的场景</td>
+<td style="padding:8px">$E_2$ 页可能非平凡，收敛步数不定</td>
+<td style="padding:8px">微分 $d_r$ 的计算</td>
+</tr>
+<tr>
+<td style="padding:8px">Serre 对偶 + 消没</td>
+<td style="padding:8px">射影概形上的相干层</td>
+<td style="padding:8px">给出有限非零范围</td>
+<td style="padding:8px">中间页仍可能复杂</td>
+</tr>
+</tbody>
+</table>
+
+<p>总结：层上同调的执行流程在理论上完全清晰——五步流水线对任意拓扑空间和任意层都有效。但在实践中，步骤 2（内射消解）的不可构造性是主要障碍。Čech 方法是绕开这一障碍的实用替代，其代价是依赖覆盖的选取。数字走查表明，对于简单空间（如 $S^1$、$T^2$）上的常层，整个流程可以在几步线性代数内完成；但对于复杂空间或扭转系数层，必须借助谱序列和消没定理来缩减计算量。</p>

@@ -1,0 +1,143 @@
+<h3>失效条件、调参与三问自测</h3>
+
+<p>极小模型程序（MMP）虽然在理论上为代数簇的双有理分类提供了完整框架，但在实际执行过程中存在多个层次的失效条件。理解这些失效边界对于正确使用 MMP 至关重要。本节从失效条件、调参策略、常见误用三个角度展开分析，并通过具体数字走查展示程序在不同场景下的行为，最后以三问自测收束。</p>
+
+<h4>一、失效条件总览</h4>
+
+<p>MMP 的失效可以从输入条件、中间步骤和终止性三个层面来分类。以下逐一说明：</p>
+
+<p><strong>失效条件 1：输入簇的奇异性超出 klt 范围。</strong>MMP 的标准理论要求起始簇 $X$ 具有 $\mathbb{Q}$-因子奇点且为 klt（Kawamata log terminal）或至少是 log canonical。若 $X$ 的奇异性不是 klt，则翻转的存在性定理可能失效。具体而言，Birkar-Cascini-Hacon-McKernan（2012）证明终止性时依赖 klt 条件，若输入簇仅为 lc 但非 klt，程序可能在翻转步骤产生非终止序列。</p>
+
+<p><strong>失效条件 2：正特征域上的翻转存在性。</strong>在特征 $p > 0$ 的代数簇上，翻转的存在性至今未被完全证明。Mori 1988 年的原始论文在特征零下工作。Hacon-McKernan-Xiao（2017）在特定条件下证明了三维正情形的翻转存在性，但一般维数和一般奇异性下仍是开放问题。因此，若输入簇定义在正特征域上，MMP 可能在翻转步骤无法继续。</p>
+
+<p><strong>失效条件 3：典范除子 $K_X$ 非 $\mathbb{Q}$-Cartier。</strong>收缩定理要求 $K_X$ 是 $\mathbb{Q}$-Cartier 的，即存在正整数 $m$ 使得 $mK_X$ 是 Cartier 除子。若 $K_X$ 连 $\mathbb{Q}$-Cartier 条件都不满足，则无法直接应用锥定理和收缩定理。例如，某些非 $\mathbb{Q}$-因子簇（如一般 Weil 奇异性的簇）上 $K_X$ 可能不是 $\mathbb{Q}$-Cartier 的。</p>
+
+<p><strong>失效条件 4：Mori 锥的局部结构病态。</strong>Mori 锥定理保证极小射线由一条 $K_X$-负性曲线生成，但该射线的性质可能退化。若极小射线不是有理生成（即不由单条曲线生成），或者射线对应的收缩不是射影的（即收缩态射不是射影态射），则程序的标准执行流程需要修改。在三维情形下，Kawamata 证明了 Mori 锥定理；但在四维及以上，锥定理的结构更为复杂。</p>
+
+<p><strong>失效条件 5：翻转的维数过高导致计算不可行。</strong>即使翻转在理论上存在，当簇的维数 $n \geq 4$ 时，翻转的构造和验证在计算层面极为困难。目前完全构造性证明的 MMP 仅在 $n \leq 3$ 时完整可用。</p>
+
+<h4>二、失效条件的形式化描述</h4>
+
+<p>下面给出 MMP 在关键步骤的失效判据。设 $X$ 为正规射影簇，$K_X$ 为典范除子，MMP 第 $i$ 步的输入为 $X_i$，输出为 $X_{i+1}$。程序在第 $i$ 步失效的条件可形式化为：</p>
+
+$$\text{Failure at step } i \iff \begin{cases} K_{X_i} \text{ is not } \mathbb{Q}\text{-Cartier} & \text{(条件 3)} \\ X_i \text{ is not klt} & \text{(条件 1)} \\ \text{char}(k) > 0 \text{ and flip does not exist} & \text{(条件 2)} \\ \dim(X_i) \geq 4 \text{ and termination unknown} & \text{(条件 5)} \end{cases}$$
+
+<p>其中终止性的完整陈述为：设 $(X, \Delta)$ 为 klt 对，$K_X + \Delta$ 是 $\mathbb{Q}$-Cartier 的，则任何 $K_X + \Delta$-负性翻转的序列在有限步内终止。这是 BCHM（2012）的核心定理，但其前提条件（klt、特征零、$\mathbb{Q}$-Cartier）缺一不可。</p>
+
+<h4>三、调参建议</h4>
+
+<p>虽然 MMP 是一个理论程序，但在实际应用中（如计算代数几何、Fano 簇分类）需要做出若干"调参"决策。以下给出具体建议：</p>
+
+<p><strong>调参 1：选择边界除子 $\Delta$。</strong>在执行 MMP 时，通常考虑对 $(X, \Delta)$ 而非单独的 $X$。$\Delta$ 的选择影响 klt 条件的满足和终止性。建议取 $\Delta$ 为有效 $\mathbb{Q}$-除子，使得 $K_X + \Delta$ 是 $\mathbb{Q}$-Cartier 的，且 $(X, \Delta)$ 是 klt 对。若 $\Delta = 0$（纯极小模型程序），条件最强但适用范围最窄。</p>
+
+<p><strong>调参 2：选择翻转规则。</strong>当存在多条 $K$-负性曲线时，需要选择沿哪条射线执行翻转。不同的选择可能导致不同的极小模型。BCHM 的终止性证明对任意选择都有效，但具体输出依赖于选择策略。实践中常采用"最左射线优先"或"按维数降序处理"的策略。</p>
+
+<p><strong>调参 3：维数截断。</strong>对于 $n \geq 4$ 的高维簇，建议先执行纤维化缩减（run relative MMP），将问题降到较低维数的纤维上处理。具体而言，若存在纤维化 $f: X \to B$ 且 $\dim(B) < \dim(X)$，则在一般纤维上执行 MMP 可能比在整体上执行更有效。</p>
+
+<p><strong>调参 4：奇点处理策略。</strong>若 $X$ 的奇异性不是 klt，可先执行一个分辨率 $\pi: \tilde{X} \to X$，在 $\tilde{X}$ 上执行 MMP（此时 $\tilde{X}$ 光滑，自然 klt），然后通过下推得到 $X$ 的某种"弱极小模型"。但需注意分辨率可能引入额外的负性曲线，增加程序步数。</p>
+
+<h4>四、输入/输出/失败模式对照表</h4>
+
+<table>
+<thead>
+<tr><th>输入条件</th><th>期望输出</th><th>失败模式</th><th>补救措施</th></tr>
+</thead>
+<tbody>
+<tr><td>$X$ 光滑射影，$\dim X = 2$</td><td>极小模型或 $\mathbb{P}^2$ 的吹起</td><td>无（曲面 MMP 完全已知）</td><td>不适用</td></tr>
+<tr><td>$X$ 光滑射影，$\dim X = 3$，klt</td><td>极小模型或 Mori 纤维化</td><td>计算复杂度高但理论保证完整</td><td>使用纤维化缩减降维</td></tr>
+<tr><td>$X$ klt，$\dim X \geq 4$，特征零</td><td>极小模型或 Mori 纤维化</td><td>终止性已证明但构造性未知</td><td>依赖 BCHM 非构造性证明</td></tr>
+<tr><td>$X$ 非 klt（如 lc 但非 klt）</td><td>不确定</td><td>翻转可能不终止</td><td>先做 klt 化（如取 log resolution）</td></tr>
+<tr><td>$X$ 定义在 $\mathbb{F}_p$ 上，$\dim X = 3$</td><td>不确定</td><td>翻转存在性部分已知</td><td>限制在特定类型（如 toroidal）</td></tr>
+<tr><td>$K_X$ 非 $\mathbb{Q}$-Cartier</td><td>无法执行标准 MMP</td><td>收缩定理不适用</td><td>先做 $\mathbb{Q}$-因子化或取覆盖</td></tr>
+<tr><td>$X$ 仿射簇（非射影）</td><td>极小模型（可能非射影）</td><td>Mori 锥理论需修改</td><td>使用代数空间版本的 MMP</td></tr>
+</tbody>
+</table>
+
+<h4>五、数字走查：三维极小模型程序的具体执行</h4>
+
+<p>下面通过一个具体的三维例子走查 MMP 的执行过程。设 $X$ 为三次超曲面在 $\mathbb{P}^4$ 中的光滑 blow-up 沿一条直线。</p>
+
+<p><strong>初始状态：</strong>$X_0$ 是 $\mathbb{P}^4$ 中三次超曲面 $S: \{x_0^3 + x_1^3 + x_2^3 + x_3^3 + x_4^3 = 0\}$ 沿直线 $L = \{x_0 = x_1 = 0\}$ 的 blow-up。$S$ 是 Calabi-Yau 三维簇（$K_S \sim 0$），blow-up 后典范除子变为：</p>
+
+$$K_{X_0} = \pi^* K_S + 2E = 2E$$
+
+<p>其中 $E$ 是例外除子（$\mathbb{P}^1$-纤维化 over $L$）。由于 $L \cong \mathbb{P}^1$ 上的例外曲线 $C$（$E$ 中的一条纤维）满足 $K_{X_0} \cdot C = 2E \cdot C = -1 < 0$（因为 $E|_C$ 的次数为 $-1$），所以 $K_{X_0}$ 不是 nef 的。</p>
+
+<p><strong>第一步收缩：</strong>沿由 $C$ 生成的极小射线 $R$ 执行收缩。由于 $E$ 是例外除子且 $K_{X_0} \cdot C < 0$，收缩 $f_1: X_0 \to X_1$ 将 $E$ 缩回为点（或低维子簇）。这里收缩是小的（small contraction），因为例外集 $E$ 的维数为 2，而像的维数也是 2（$L$ 的像）。等等——实际上 blow-up 沿一条曲线的例外除子维数为 2（纤维维数 1，底维数 1），收缩后回到 $S$ 本身，所以这不是小收缩而是 divisorial contraction（$\text{codim}_X E = 1$）。</p>
+
+<p>修正：blow-up 沿余维数 3 的曲线（在三维簇 $S$ 中，曲线 $L \cap S$ 是有限点或余维数 2 的轨迹）。让我们换一个更清晰的例子。</p>
+
+<p><strong>替代例子：</strong>设 $X_0 = \mathbb{P}^3$ blow-up 沿一条直线 $L$。则 $K_{X_0} = \pi^*(-4H) + 2E$，其中 $H$ 是 $\mathbb{P}^3$ 中的超平面类，$E$ 是例外除子。取 $E$ 中的一条曲线 $C$（$E \cong \mathbb{P}^1 \times \mathbb{P}^1$ 中的一条纤维），计算得 $K_{X_0} \cdot C = 2E \cdot C = 2 \cdot (-1) = -2 < 0$。同时 $(-K_{X_0}) \cdot C = 2 > 0$，所以沿 $R = \mathbb{R}_{\geq 0}[C]$ 执行的是 $K$-负性收缩。</p>
+
+<p><strong>执行收缩：</strong>收缩 $f: X_0 \to \mathbb{P}^3$（即吹-down 映射），得到 $X_1 = \mathbb{P}^3$。这是一个 divisorial contraction（例外除子 $E$ 被缩为直线 $L$）。在 $X_1 = \mathbb{P}^3$ 上，$K_{X_1} = -4H$，显然 $K_{X_1}$ 不是 nef（因为 $K_{X_1} \cdot \ell = -4 < 0$，其中 $\ell$ 是直线类）。</p>
+
+<p><strong>继续程序：</strong>在 $\mathbb{P}^3$ 上取一条直线 $\ell$，$K_{\mathbb{P}^3} \cdot \ell = -4 < 0$。沿此射线执行收缩：$\mathbb{P}^3$ 上没有 $K$-负性射线对应的非平凡收缩（$\mathbb{P}^3$ 的 Mori 锥只有一条射线，由直线类生成，对应的收缩是恒等映射）。因此 $\mathbb{P}^3$ 是一个 Mori 空间但不是极小模型——它是一个 Fano 簇，MMP 在此终止，输出为 Mori 纤维化（平凡纤维化 $\mathbb{P}^3 \to \text{pt}$）。</p>
+
+<p><strong>总结走查：</strong>从 $X_0 = \text{Bl}_L \mathbb{P}^3$ 出发，经过一步 divisorial contraction 回到 $\mathbb{P}^3$，程序终止。输出：Mori 纤维化（纤维为点，底空间为点），$-K$ ample。</p>
+
+<h4>六、常见误用</h4>
+
+<p><strong>误用 1：混淆"极小模型"与"极小簇"。</strong>极小模型（minimal model）是指 $K_X$ nef 的模型，而极小簇（Mori fiber space 的纤维）可能完全不同。有人错误地认为 MMP 的输出一定是 $K_X \sim 0$ 的 Calabi-Yau 簇，这是不正确的。MMP 的输出可以是 Fano 簇（$-K_X$ ample）、Calabi-Yau 簇（$K_X \sim 0$）、或一般型簇（$K_X$ nef 且大）。</p>
+
+<p><strong>误用 2：忽略 $\mathbb{Q}$-Cartier 条件。</strong>在非 $\mathbb{Q}$-因子簇上直接应用 MMP 是无效的。例如，锥 $xy = zw$ 在原点的 blow-up 产生非 $\mathbb{Q}$-Cartier 的典范除子，此时标准 MMP 不适用，需要先做 $\mathbb{Q}$-因子化。</p>
+
+<p><strong>误用 3：认为 MMP 输出唯一。</strong>MMP 的输出（极小模型）在双有理等价意义下唯一，但具体模型依赖于翻转选择。不同的翻转序列可能到达不同的极小模型代表元。唯一性仅在"任何两个极小模型之间存在双有理映射"的意义上成立。</p>
+
+<p><strong>误用 4：将 MMP 与最小模型混淆。</strong>"最小模型"（minimal model）在某些文献中指的是维数最低的模型，这与 MMP 中的"极小模型"（$K$ nef）完全不同。阅读文献时必须注意上下文。</p>
+
+<p><strong>误用 5：在正特征中直接套用特征零结果。</strong>如前所述，正特征中翻转的存在性和终止性均未完全解决。将 BCHM 2012 的结论直接应用于正特征簇是严重的逻辑错误。</p>
+
+<h4>七、复杂度与可行性分析</h4>
+
+<p>MMP 的执行复杂度取决于多个因素。下面给出不同维度和条件下的可行性评估：</p>
+
+<table>
+<thead>
+<tr><th>维数 $n$</th><th>特征</th><th>奇异性条件</th><th>翻转存在性</th><th>终止性</th><th>构造性</th></tr>
+</thead>
+<tbody>
+<tr><td>$n = 2$</td><td>任意</td><td>光滑或 klt</td><td>已知（Mori 1988 曲面版）</td><td>已知</td><td>完全构造性</td></tr>
+<tr><td>$n = 3$</td><td>$\text{char} = 0$</td><td>klt</td><td>已知（Mori 1988, KMM 等）</td><td>已知（BCHM 2012）</td><td>部分构造性</td></tr>
+<tr><td>$n = 3$</td><td>$\text{char} = p > 0$</td><td>klt</td><td>部分已知</td><td>开放问题</td><td>不可用</td></tr>
+<tr><td>$n = 4$</td><td>$\text{char} = 0$</td><td>klt</td><td>已知（非构造性）</td><td>已知（BCHM 2012）</td><td>非构造性</td></tr>
+<tr><td>$n \geq 5$</td><td>$\text{char} = 0$</td><td>klt</td><td>已知（非构造性）</td><td>已知（BCHM 2012）</td><td>非构造性</td></tr>
+</tbody>
+</table>
+
+<p>从上表可以看出，完全构造性的 MMP 仅在 $n = 2$ 时可用。在 $n = 3$ 且特征零时，理论完整但计算实现困难。在 $n \geq 4$ 时，BCHM 的证明是非构造性的——它证明了翻转序列终止，但没有给出有效的终止界或构造算法。</p>
+
+<p>具体而言，BCHM 证明中关键的终止性论证依赖于以下数值估计：设 $(X, \Delta)$ 为 klt 对，$\dim X = n$，则任何 $K_X + \Delta$-负性翻转序列的长度被一个仅依赖于 $n$ 和 $\Delta$ 的系数的常数所界。但这个界是极其松散的（tower-type 估计），没有实用价值。</p>
+
+<h4>八、失效条件的深入分析</h4>
+
+<p>让我们更仔细地分析每个失效条件的技术细节。</p>
+
+<p><strong>关于 klt 条件的必要性：</strong>klt 条件要求存在某个 $s > 0$ 使得 $(X, \Delta)$ 是 klt 对，即对于任何 blow-up $\pi: Y \to X$，判别式除子的系数严格小于 1。若奇异性恰好为 lc（系数等于 1），则可能出现"crepant flip"导致无限循环。具体例子：考虑 $X = \mathbb{C}^3 / (\mathbb{Z}/2)$ 其中 $\mathbb{Z}/2$ 作用为 $(x,y,z) \mapsto (-x,-y,-z)$，这是一个 $A_1$ 奇点。虽然这个奇点本身是 terminal（比 klt 更强），但若在边界除子中加入系数恰为 1 的除子，则可能破坏 klt 条件。</p>
+
+<p><strong>关于正特征中的困难：</strong>在正特征中，Frobenius 映射的存在使得某些特征零技术（如 Kodaira 消失定理）不再直接可用。Cascini-Xiao-Xu 等人的工作表明，三维正情形的翻转存在性在附加条件下成立，但一般情形仍是开放问题。特别地，Shokurov 关于三维翻转存在性的证明依赖于特征零中的多重除子理论，这些理论在正特征中的推广尚未完成。</p>
+
+<p><strong>关于 $\mathbb{Q}$-Cartier 条件：</strong>若 $K_X$ 不是 $\mathbb{Q}$-Cartier 的，则 $K_X \cdot C$ 可能没有定义（对于某些曲线 $C$）。此时"Mori 锥"的概念需要重新定义。Kawamata 和 Birkar 等人发展了"非 $\mathbb{Q}$-因子 MMP"的理论，但这超出了标准 MMP 的范畴。</p>
+
+<h4>九、三问自测</h4>
+
+<p><strong>问题 1（机制）：MMP 中翻转（flip）与收缩（contraction）的本质区别是什么？为什么有了收缩还需要翻转？</strong></p>
+
+<p>答：收缩 $f: X \to Y$ 是将 $X$ 中某些曲线缩为点或低维子簇，得到像簇 $Y$。收缩后 $Y$ 上的典范除子 $K_Y$ 可能不再是 $\mathbb{Q}$-Cartier 的，或者即使 $K_Y$ 是 $\mathbb{Q}$-Cartier 的，$Y$ 可能引入了"更坏"的奇异性。关键区别在于：收缩是"降维"操作（例外集的像维数低于例外集本身维数），而翻转是"等维"操作——翻转后的簇 $X^+$ 与 $X$ 有相同的维数，但 $K_{X^+}$ 沿翻转轨迹变为 ample（正性改善）。若只有收缩没有翻转，程序可能在到达极小模型之前就"卡住"——收缩后得到的 $Y$ 上 $K_Y$ 可能不是 $\mathbb{Q}$-Cartier 的，程序无法继续。翻转的作用正是在保持 $\mathbb{Q}$-因子性的前提下，将负性曲线翻转为正性曲线，使程序可以继续。</p>
+
+<p><strong>问题 2（数字）：对于 $X = \mathbb{P}^3$，MMP 需要多少步？输出是什么？</strong></p>
+
+<p>答：$X = \mathbb{P}^3$ 上 $K_X = -4H$（$H$ 为超平面类）。对任何曲线 $C$（如直线 $\ell$），$K_X \cdot \ell = -4 < 0$，所以 $K_X$ 不是 nef 的。但 $\mathbb{P}^3$ 的 Mori 锥 $\overline{NE}(\mathbb{P}^3) = \mathbb{R}_{\geq 0}[\ell]$ 只有一条射线，由直线类生成。沿此射线的极小射线收缩对应的是恒等映射（$\mathbb{P}^3$ 本身就是一个 Mori 空间，没有非平凡的 $K$-负性收缩）。因此 MMP 在零步后终止，输出为 Mori 纤维化：$f: \mathbb{P}^3 \to \text{Spec}(\mathbb{C})$，纤维维数为 3（整个簇），$-K_X$ ample。这是一个 Fano 簇，是 MMP 最简单的输出类型之一。</p>
+
+<p><strong>问题 3（边界）：BCHM 2012 的终止性定理在哪些条件下失效？给出一个具体的失效场景。</strong></p>
+
+<p>答：BCHM 终止性定理要求：(a) 特征为零；(b) $(X, \Delta)$ 是 klt 对；(c) $K_X + \Delta$ 是 $\mathbb{Q}$-Cartier 的。失效场景举例：设 $X$ 是定义在 $\mathbb{F}_p$（$p > 0$）上的三维簇，$X$ 有一个 klt 奇点。虽然 BCHM 的条件 (b) 和 (c) 可能满足，但条件 (a) 不满足。此时我们无法保证翻转序列终止。具体地，Hacon 和 Waldron（2019）构造了正特征中三维非终止翻转序列的候选例子（虽然完整构造仍在进行中），表明正特征中的终止性确实是一个本质性困难而非技术性问题。另一个失效场景：设 $X$ 是一个四维簇，$K_X$ 是 $\mathbb{Q}$-Cartier 的但 $(X, 0)$ 不是 klt（例如 $X$ 有一个非孤立奇点，其奇异性类型为 canonical 但非 terminal）。此时 BCHM 定理不直接适用，需要先做 klt 化或 log resolution 才能应用程序。</p>
+
+<h4>十、总结性失效判据公式</h4>
+
+<p>综合以上分析，MMP 从输入 $(X, \Delta)$ 成功执行的充分条件可以总结为：</p>
+
+$$\text{MMP terminates} \iff \begin{cases} \text{char}(k) = 0 \\ (X, \Delta) \text{ is klt} \\ K_X + \Delta \text{ is } \mathbb{Q}\text{-Cartier} \\ X \text{ is a normal algebraic variety (projective or algebraic space)} \end{cases}$$
+
+<p>若上述条件中任何一条不满足，则标准 MMP 不能保证终止。特别强调：在 $n \leq 3$ 且特征零时，即使 BCHM 终止性不适用（例如非 klt 情形），三维 MMP 的完整理论仍然可用（由 Mori、Kawamata、KMM、Shokurov 等人的工作建立）。但对于 $n \geq 4$，BCHM 是唯一的终止性保证，其条件不可削弱。</p>
+
+<p>最后需要指出，MMP 的"失效"并不意味着理论框架的崩溃——它意味着需要发展替代理论。例如，在非 $\mathbb{Q}$-因子情形下，Kawamata 发展了"准极小模型"理论；在正特征中，学者们探索了"Frobenius 分裂"方法作为替代工具。这些替代方案各有适用范围，但都尚未达到特征零 klt MMP 的完整程度。</p>

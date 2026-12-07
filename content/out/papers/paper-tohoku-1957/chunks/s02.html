@@ -1,0 +1,105 @@
+<h3>二、核心思想与架构：把什么换成了什么</h3>
+
+<p>Grothendieck 的 Tohoku 论文完成了一次根本性的视角转换：将同调代数的基本对象从<strong>具体模范畴中的链复形与消解</strong>替换为<strong>抽象 Abel 范畴上的加性函子及其导出函子的泛性质</strong>。在 Cartan 与 Eilenberg 1956 年的著作中，$\operatorname{Ext}^i$ 与 $\operatorname{Tor}_i$ 的定义依赖于具体范畴中投射消解或内射消解的存在性，整个理论被锁定在模范畴、群表示等具体场景中。Grothendieck 的核心洞察是：同调代数的全部力量来自三个结构性要素——Abel 范畴的核与上核、加性函子的正合性分类、以及导出函子的泛性质——这些要素可以在完全不依赖具体消解构造的层面被公理化地提取出来。</p>
+
+<p>这一替换的具体操作分为三个层次。第一个层次是<strong>范畴的公理化</strong>：Grothendieck 定义了 Abel 范畴的五条公理（记为 A0--A4），要求范畴是加性的、具有核与上核、每态射有唯一的像-余像分解、且所有态射可用有限步分解为核与上核。这五条公理恰好是 $\mathbb{Z}$-模范畴 $\text{Mod}_\mathbb{Z}$ 所满足性质的最小公理化集合，但同时被层范畴 $\operatorname{Sh}(X)$、拟凝聚层范畴 $\operatorname{QCoh}(X)$ 等更广泛的 Abel 范畴所满足。第二个层次是<strong>函子的导出</strong>：对于右正合加性函子 $F: \mathcal{A} \to \mathcal{B}$，右导出函子 $R^iF$ 不再通过选取具体消解来定义，而是通过泛性质来刻画——在具有足够内射对象的范畴中，$R^iF(M)$ 等于将 $M$ 嵌入内射对象后取复形的第 $i$ 个上同调，但这个定义的存在性与唯一性由泛性质保证，而非由消解的具体形式决定。第三个层次是<strong>极限条件的分级</strong>：Grothendieck 引入 AB3、AB4、AB4*、AB5、AB6* 等公理来刻画 Abel 范畴中无穷直和与过滤极限的正合性程度，这些条件直接决定了导出函子的极限交换定理是否成立。</p>
+
+<p>下面用一张表格总结"替换前"与"替换后"的对照关系：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Cartan--Eilenberg（1956）</th>
+<th>Grothendieck（Tohoku, 1957）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基本范畴</td>
+<td>$R$-模范畴（$R$ 为具体环）</td>
+<td>抽象 Abel 范畴 $\mathcal{A}$，满足公理 A0--A4</td>
+</tr>
+<tr>
+<td>$\operatorname{Ext}^i$ 的定义</td>
+<td>通过具体投射消解 $\cdots \to P_1 \to P_0 \to M \to 0$ 计算</td>
+<td>通过内射消解的泛性质定义，或由 Yoneda 扩张类解释</td>
+</tr>
+<tr>
+<td>导出函子的存在性</td>
+<td>需要范畴中有足够投射对象</td>
+<td>在 AB3 + 有足够内射对象的条件下存在；泛性质保证唯一性</td>
+</tr>
+<tr>
+<td>极限交换</td>
+<td>模范畴中逐条验证</td>
+<td>AB4/AB5 公理化，定理给出充分条件</td>
+</tr>
+<tr>
+<td>谱序列</td>
+<td>作为辅助计算工具出现</td>
+<td>提升为复合导出函子的基本结构定理</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>$\operatorname{Mod}_R$，有限群表示范畴</td>
+<td>$\operatorname{Sh}(X)$、$\operatorname{QCoh}(X)$、任意满足公理的 Abel 范畴</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>现在进入机制的核心：Grothendieck 如何在 Abel 范畴中定义右导出函子。设 $\mathcal{A}$ 是一个 Abel 范畴，$F: \mathcal{A} \to \mathcal{B}$ 是一个左正合加性函子（$\mathcal{B}$ 也是 Abel 范畴）。经典做法是：对每个对象 $M \in \mathcal{A}$，取一个内射消解</p>
+
+$$0 \to M \to I^0 \to I^1 \to I^2 \to \cdots$$
+
+<p>将 $F$ 作用于消解得到复形 $0 \to F(I^0) \to F(I^1) \to F(I^2) \to \cdots$，然后定义 $R^iF(M) = H^i(F(I^\bullet))$。关键问题是：这个定义是否依赖于消解的选取？Grothendieck 的回答是：不依赖，因为任意两个内射消解之间存在链同伦等价（由内射对象的提升性质保证），而同伦等价的复形具有同构的上同调。但更深层的洞察是：内射消解本身可以被遗忘，导出函子可以通过泛性质来刻画。具体而言，$R^iF$ 是唯一（同构意义下）满足以下条件的正序列函子：(1) $R^0F = F$；(2) 对所有内射对象 $I$，$R^jF(I) = 0$（$j > 0$）；(3) 从任意短正合序列 $0 \to A \to B \to C \to 0$ 诱导长正合序列</p>
+
+$$0 \to F(A) \to F(B) \to F(C) \to R^1F(A) \to R^1F(B) \to R^1F(C) \to R^2F(A) \to \cdots$$
+
+<p>这组条件唯一确定了 $R^iF$，从而将定义从"选取消解再计算"提升为"泛性质的存在唯一性"。在 Grothendieck 的框架中，这种泛性质定义不需要范畴中有足够内射对象就能陈述——它只是断言：如果满足条件的函子存在，则唯一。足够内射对象的存在性则是保证这种存在性的充分条件。</p>
+
+<p>接下来讨论 Grothendieck 范畴公理的分级。AB4 公理要求：Abel 范畴中任意一族子对象的交仍为子对象，等价地，无穷直和函子 $\bigoplus$ 是正合的。用更精确的语言：设 $\{A_i\}_{i \in I}$ 是 $\mathcal{A}$ 中的一族对象，$\{M_i \hookrightarrow A_i\}$ 是一族单态射，则</p>
+
+$$\bigoplus_{i \in I} M_i \hookrightarrow \bigoplus_{i \in I} A_i$$
+
+<p>仍是单态射。对偶地，AB4* 要求无穷积函子正合。AB5 是最强的条件之一：它要求过滤极限与有限极限的交换性。精确地说，设 $\{A_n\}$ 是 $\mathcal{A}$ 中的一个过滤系统（即 $A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots$），$\{B_n\}$ 是另一个过滤系统，$\{f_n: A_n \to B_n\}$ 是相容态射族，则自然映射</p>
+
+$$\varinjlim_n \ker(f_n) \cong \ker\left(\varinjlim_n A_n \to \varinjlim_n B_n\right)$$
+
+<p>是同构。AB5 的意义在于：它保证了导出函子与过滤极限的交换性，从而使得局部到整体的上同调迁移成为可能。在层范畴 $\operatorname{Sh}(X)$ 中，AB5 通常成立（因为层的过滤极限仍然是层），但需要小心处理——Grothendieck 指出在某些非局部化的范畴中 AB5 可能失效。</p>
+
+<p>有了这些工具，Grothendieck 建立了谱序列理论。设 $F: \mathcal{A} \to \mathcal{B}$ 和 $G: \mathcal{B} \to \mathcal{C}$ 是两个左正合加性函子，$F$ 将内射对象映为 $G$-适应的对象（即对每个内射对象 $I$，$R^qG(F(I)) = 0$ 对所有 $q > 0$ 成立），则存在收敛谱序列</p>
+
+$$E_2^{p,q} = R^pG(R^qF(M)) \Longrightarrow R^{p+q}(G \circ F)(M)$$
+
+<p>这个谱序列的构造思路是：取 $M$ 的内射消解 $I^\bullet$，先对 $I^\bullet$ 应用 $F$ 得到复形 $F(I^\bullet)$，其第 $q$ 阶上同调为 $R^qF(M)$；再对 $F(I^\bullet)$ 取内射消解（在 $\mathcal{B}$ 中），应用 $G$，得到双复形，其谱序列的 $E_2$ 页恰好是 $R^pG(R^qF(M))$。收敛性需要额外的条件——Grothendieck 在论文中给出了第一象限谱序列的收敛性条件：当双复形的项在某个方向上有界时，谱序列收敛。这是谱序列从辅助计算工具提升为基本结构定理的关键一步。</p>
+
+<p>作为具体的验证，考虑走查中的计算。取 $\mathcal{A} = \operatorname{Mod}_\mathbb{Z}$，$M = \mathbb{Z}/2\mathbb{Z}$，$N = \mathbb{Z}/3\mathbb{Z}$。由于 $\gcd(2,3) = 1$，$\mathbb{Z}/3\mathbb{Z}$ 作为 $\mathbb{Z}$-模是内射的充要条件不满足（$\mathbb{Z}$-模内射等价于可除），但我们可以用周期消解直接计算。$\mathbb{Z}/2\mathbb{Z}$ 的标准消解为</p>
+
+$$\cdots \xrightarrow{2} \mathbb{Z} \xrightarrow{2} \mathbb{Z} \xrightarrow{\epsilon} \mathbb{Z}/2\mathbb{Z} \to 0$$
+
+<p>其中 $\epsilon$ 是自然投影。将 $\operatorname{Hom}_\mathbb{Z}(-, \mathbb{Z}/3\mathbb{Z})$ 作用于消解（去掉 $\mathbb{Z}/2\mathbb{Z}$），得到复形</p>
+
+$$0 \to \mathbb{Z}/3\mathbb{Z} \xrightarrow{2^*} \mathbb{Z}/3\mathbb{Z} \xrightarrow{2^*} \mathbb{Z}/3\mathbb{Z} \to \cdots$$
+
+<p>由于 $2$ 在 $\mathbb{Z}/3\mathbb{Z}$ 上是可逆的（$2 \cdot 2 = 4 \equiv 1 \pmod{3}$），映射 $2^*$ 是同构，因此所有上同调为零：$\operatorname{Ext}^n_\mathbb{Z}(\mathbb{Z}/2\mathbb{Z}, \mathbb{Z}/3\mathbb{Z}) = 0$ 对所有 $n \geq 0$。这与互素模的张量积为零一致：$\mathbb{Z}/2\mathbb{Z} \otimes_\mathbb{Z} \mathbb{Z}/3\mathbb{Z} = 0$，且所有高阶 Tor 也为零。这个计算验证了 Grothendieck 的公理化定义在具体模范畴中退化为经典结果。</p>
+
+<p>但如果换为 $\operatorname{Ext}^n_\mathbb{Z}(\mathbb{Z}/2\mathbb{Z}, \mathbb{Z}/2\mathbb{Z})$，则用同一个消解应用 $\operatorname{Hom}_\mathbb{Z}(-, \mathbb{Z}/2\mathbb{Z})$，得到复形</p>
+
+$$0 \to \mathbb{Z}/2\mathbb{Z} \xrightarrow{0} \mathbb{Z}/2\mathbb{Z} \xrightarrow{0} \mathbb{Z}/2\mathbb{Z} \to \cdots$$
+
+<p>因为 $2 \equiv 0 \pmod{2}$，所有映射为零，因此 $\operatorname{Ext}^n_\mathbb{Z}(\mathbb{Z}/2\mathbb{Z}, \mathbb{Z}/2\mathbb{Z}) = \mathbb{Z}/2\mathbb{Z}$ 对所有 $n \geq 0$。注意 $\operatorname{Ext}^0 = \operatorname{Hom}_\mathbb{Z}(\mathbb{Z}/2, \mathbb{Z}/2) = \mathbb{Z}/2$，与 $n = 0$ 的结果一致，验证了 $R^0F = F$ 的条件。</p>
+
+<p>论文的整体架构可以用一条清晰的 pipeline 来描述。第一步，定义 Abel 范畴公理与正合函子：给定满足 A0--A4 的范畴 $\mathcal{A}$，分类加性函子为正合的、左正合的、右正合的三类，并建立内 Hom 函子 $\operatorname{Hom}(A, -)$ 与张量积 $A \otimes_-$ 的伴随关系。第二步，用内射消解构造右导出函子 $R^iF$，证明其存在性与唯一性（依赖足够内射对象的条件）。第三步，建立 $\operatorname{Ext}$ 函子的 Yoneda 解释：$\operatorname{Ext}^n(M, N)$ 同构于 $M$ 到 $N$ 的 $n$-扩张的等价类群，这将抽象的导出函子与具体的正合序列分类联系起来。第四步，引入 AB4/AB5 公理，证明在 AB4 范畴中导出函子与无穷直和交换，在 AB5 范畴中导出函子与过滤极限交换。第五步，从双复形构造谱序列，给出 $E_2$ 页到收敛目标的映射。第六步，应用谱序列计算复合导出函子。第七步，推导平坦维数与对偶性结果。</p>
+
+<p>每个模块都有明确的失败模式。第一步的失败条件是：如果范畴不满足 Abel 公理（例如缺少核或上核），则正合函子的分类不再成立，整个后续理论无法搭建。例如，拓扑空间的开集范畴（以包含关系为态射）不是 Abel 范畴，无法直接应用此框架。第二步的失败条件是：如果范畴中没有足够内射对象，则内射消解不存在，右导出函子无法通过消解构造。Grothendieck 在论文中通过引入"足够多内射对象"的条件（记为 AB3 + 某个集合条件）来保证这一点，但对于不满足此条件的范畴（如某些非局部化的预层范畴），需要 Verdier 的导出范畴理论来替代。第三步的 Yoneda 解释在一般 Abel 范畴中成立，但如果范畴不是小的（即态射类不是集合），则需要集合论层面的额外处理。第四步中 AB4 和 AB5 是最常被引用的条件，它们的失效有具体后果：若去掉 AB4，无穷直和的精确性不再保证，导出函子与直和的交换性失效，导致在层范畴中无法将局部计算拼合为整体信息；若去掉 AB5，过滤极限的正合性丧失，Grothendieck 的极限定理不再适用，从而无法保证上同调函子在仿射覆盖下的 Mayer--Vietoris 型收敛。第五步中谱序列的收敛性需要额外的有界性或完备性条件——Grothendieck 在论文中给出了第一象限和第二象限的收敛条件，但未给出最一般的陈述，这一缺口后来由 Loday、Boardman 等人补完。第六步和第七步的失败通常源于前序步骤的条件缺失，例如在平坦维数的计算中，如果范畴不满足 AB5，则从局部平坦性到整体平坦性的迁移可能失败。</p>
+
+<p>值得特别强调的是 Grothendieck 对 Ext 函子的 Yoneda 解释。设 $\mathcal{A}$ 是 Abel 范畴，$M, N \in \mathcal{A}$。一个 $n$-扩张是长度为 $n+2$ 的正合序列</p>
+
+$$0 \to N \to X_1 \to X_2 \to \cdots \to X_n \to M \to 0$$
+
+<p>两个 $n$-扩张若通过恒等于 $M$ 和 $N$ 的链映射同伦等价，则视为同一个扩张类。所有等价类的集合（在 Yoneda 意义下赋予加法结构）构成一个 Abel 群，Grothendieck 证明这个群自然同构于 $\operatorname{Ext}^n(M, N)$。这个结果的意义在于：它将抽象的导出函子（通过消解或泛性质定义）与具体的正合序列分类（一个纯范畴论的概念）等同起来，从而使得 $\operatorname{Ext}$ 的计算可以完全在范畴论语言中进行，无需任何环或模的具体结构。在层范畴中，这意味着层扩张的分类由层上同调群 $\operatorname{Ext}^i$ 完全控制，这是概型上同调理论中许多对偶性定理的出发点。</p>
+
+<p>最后，从全局视角看，Grothendieck 的架构可以概括为一个"输入-输出"模型。输入是：一个 Abel 范畴 $\mathcal{A}$（满足适当公理）、一个加性函子 $F$、一个极限条件（AB4/AB5/AB6*）。输出是：导出函子 $R^iF$ 的存在唯一性、长正合序列、极限交换定理、以及（当有两个函子复合时）谱序列。这个架构的优雅之处在于：所有具体范畴（模范畴、层范畴、表示范畴）中的同调代数结果都成为这个统一框架的特例，而新的 Abel 范畴（如概型上的拟凝聚层范畴）自动获得完整的同调代数工具，无需逐条验证。这正是 Grothendieck 所说的"把什么换成了什么"的精髓：用公理化体系替换具体计算，用泛性质替换消解构造，用谱序列替换逐项验证——从而将同调代数从一门技巧转变为一门结构科学。</p>

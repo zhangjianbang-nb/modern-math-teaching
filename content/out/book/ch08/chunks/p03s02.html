@@ -1,0 +1,130 @@
+<h3>Donaldson 的规范场 · 核心机制</h3>
+
+<p>上一段我们概述了 Seiberg-Witten 理论和 Taubes 的工作。但要理解这场革命的全貌，必须回到核心机制本身：Donaldson 的理论究竟如何运作？为什么 Yang-Mills 泛函分析能产生纯拓扑的结论？这一节我们将拆解整个论证链条，从曲率的几何到模空间的拓扑，再到最终的定理。</p>
+
+<h4>一、从能量泛函到模空间：ASD 方程的分析基础</h4>
+
+<p>设 $E$ 是闭的、光滑的四维流形 $X$ 上的 $SU(2)$-主丛。联络 $A$ 的曲率 $F_A$ 是一个取值于 $\Lambda^2 \otimes \text{ad}(E)$ 的 2-形式。在四维中，Hodge 星算子 $*$ 作用于 2-形式上满足 $*^2 = 1$，因此 $\Lambda^2$ 分解为自对偶部分 $\Lambda^+$ 和反自对偶部分 $\Lambda^-$：</p>
+
+$$F_A = F_A^+ + F_A^-, \quad *F_A^{\pm} = \pm F_A^{\pm}$$
+
+<p>Yang-Mills 泛函定义为 $YM(A) = \int_X |F_A|^2 \, d\text{vol}$。通过 Bochner weitzenack 技巧可以证明下述关键恒等式：</p>
+
+$$YM(A) = 8\pi^2 k(E) + \int_X |F_A^+|^2 \, d\text{vol}$$
+
+<p>其中 $k(E)$ 是第二 Chern 类（或等价地，Pontryagin 数）。这个公式的含义极为深刻：泛函有一个拓扑决定的下界 $8\pi^2 k$，且等号成立当且仅当 $F_A^+ = 0$，即联络是反自对偶的（ASD）。ASD 联络是 Yang-Mills 泛函的绝对极小点，它们满足一阶方程，比 Euler-Lagrange 方程更容易分析。这就是所谓的"Bogomny 现象"：在四维中，二阶的 Yang-Mills 方程被一阶的 ASD 方程所控制。</p>
+
+<p>给定一个 ASD 联络 $A$，我们考虑其规范轨道。Infinitesimal 形变由椭圆算子 $d_A^+$ 的余核描述，而障碍由 $d_A^+$ 的上同调 $H^1_A = \text{coker}(d_A^+)$ 给出。由 Atiyah-Singer 指标定理，模空间的期望维数为：</p>
+
+$$\dim \mathcal{M}_k = 8k - 3(1 + b_1(X) - b_2^+(X))$$
+
+<p>这里 $k$ 是 Chern 类，$b_1, b_2^+$ 分别是第一 Betti 数和自对偶第二 Betti 数。当 $b_2^+ > 0$ 且 $k$ 足够大时，模空间维数为正，且 Donaldson 证明了（在适当的技术条件下）模空间是光滑的有限维流形。这是整个理论的分析基石。</p>
+
+<h4>二、紧性、可约性与横截性：Kronheimer-Mrowka 的精细分析</h4>
+
+<p>Donaldson 原始工作（1983 年论文 "The structure of self-dual connected SU(2)-monopoles" 及 1986-1987 年的系列论文）面临的核心分析困难是紧性。Uhlenbeck 的紧性定理（1982）保证了模空间的闭包由 ASD 联络（可能带奇点）组成。在四维中，奇点集的 Hausdorff 维数至多为零——这是 Urakawa、Price、Kronheimer 等人逐步证明的结果。但更关键的困难来自可约联络：当丛 $E$ 分裂为线丛之和时，可约联络的模空间维数可能大于不可约部分，导致"溢出"。</p>
+
+<p>Donaldson 的原始策略是选择 $b_2^+ > 0$ 且 $b_1 = 0$ 的流形，并取适当的 $k$，使得可约模空间维数为负（从而在"一般"度量下不出现）。但这一论证需要仔细处理度量扰动的问题。Kronheimer 和 Mrowka（1991-1994 年的系列工作）给出了系统化的处理：他们证明了在 $b_2^+ > 1$ 的条件下，通过适当的度量扰动，不可约模空间是光滑紧致的，而可约部分被限制在低维子集中，不影响整体拓扑。</p>
+
+<h4>三、相交形式与 Donaldson 定理的证明</h4>
+
+<p>Donaldson 理论的核心拓扑输入是模空间上的相交理论。设 $[\omega_1], [\omega_2] \in H^2(X; \mathbb{R})$ 是两个自对偶 2-形式类。它们通过模空间 $\mathcal{M}_k$ 上的自然 2-形式（由 $P$-迹映射和 Hodge 对偶给出）定义了一个相交对：</p>
+
+$$q_k([\omega_1], [\omega_2]) = \int_{\mathcal{M}_k} \mu(\omega_1) \wedge \mu(\omega_2)$$
+
+<p>其中 $\mu(\omega_i)$ 是由 $\omega_i$ 诱导的模空间上的闭 2-形式。Donaldson 证明了：当 $k$ 足够大时，这个相交形式 $q_k$ 与流形的相交形式 $Q_X$ 之间存在精确的比例关系。具体地，对于 $SU(2)$-丛且 $c_2(E) = k$，有：</p>
+
+$$q_k(\alpha, \alpha) = -k \cdot Q_X(\alpha, \alpha) \quad \text{(在适当归一化下)}$$
+
+<p>这个公式的力量在于：如果 $Q_X$ 是正定的（即 $b_2^+ > 0$ 且所有自对偶类都有正自相交），那么 Donaldson 相交形式也是正定的。但模空间 $\mathcal{M}_k$ 的拓扑（通过其维数和结构）对此施加了限制。当这些限制被违反时，就产生了拓扑障碍。</p>
+
+<p>更精确地说，Donaldson 的第一个主要定理（1987 年发表于 "An application of gauge theory to four-dimensional topology"）如下：</p>
+
+<p><strong>定理（Donaldson, 1987）：</strong>设 $X$ 是闭的、单连通的、光滑的四维流形，满足 $b_2^+ > 0$。如果 $X$ 有一个光滑的、无扭转的、负定的超平面（即存在 $H \in H_2(X;\mathbb{Z})$ 使得 $Q_X(H,H) = -1$ 且 $H$ 可由嵌入的 $S^2$ 表示），那么 $b_2^+ = 1$。特别地，$K3$ 曲面的相交形式不满足此条件时，任何与之同胚的光滑流形都不能有负定的光滑超平面。</p>
+
+<p>这个定理的推论是惊人的：$E_8$-流形（Freedman 用拓扑方法构造的、相交形式为 $E_8$-格的单连通闭 4-流形）不能光滑化。如果它光滑化了，那么它的相交形式（正定的 $E_8$-格）将与 Donaldson 定理矛盾。</p>
+
+<h4>四、Furuta 的 10/8 定理与进一步的障碍</h4>
+
+<p>Donaldson 理论的后续发展进一步限制了可光滑化的 4-流形。Furuta（1990 年代）利用有限维近似和 Borsuk-Ulam 定理，证明了著名的 10/8 定理：</p>
+
+<p><strong>定理（Furuta, 1990 年代中期）：</strong>若闭的、单连通的光滑四维流形 $X$ 满足 $b_2^+ > 1$，则</p>
+
+$$b_2^+ \geq \frac{10}{8} |b_2^-| - 1$$
+
+<p>更一般地，对于带边界的四维流形，有 Furuta 的 10/8-定理的推广形式。这个不等式对相交形式的符号差施加了严格的线性约束，排除了大量可能的光滑结构。</p>
+
+<h4>五、关键定理与年份总结</h4>
+
+<table>
+<thead>
+<tr><th>年份</th><th>人物</th><th>核心贡献</th><th>技术工具</th></tr>
+</thead>
+<tbody>
+<tr><td>1982</td><td>Uhlenbeck</td><td>紧性定理：ASD 模空间的闭包结构</td><td>椭圆正则性、小能量正则性</td></tr>
+<tr><td>1983</td><td>Donaldson</td><td>ASD 模空间的局部结构分析</td><td>隐函数定理、Kuranishi 模型</td></tr>
+<tr><td>1986</td><td>Donaldson</td><td>第一个光滑障碍定理（关于超曲面）</td><td>相交形式、指标定理</td></tr>
+<tr><td>1987</td><td>Donaldson</td><td>$E_8$-流形不可光滑化</td><td>模空间上相交形式的符号</td></tr>
+<tr><td>1991-94</td><td>Kronheimer-Mrowka</td><td>可约性的系统处理</td><td>谱流、有限维约化</td></tr>
+<tr><td>1994</td><td>Kronheimer-Mrowka</td><td>出版专著《Pseudoholomorphic Curves in Gauge Theory》</td><td>完整理论体系</td></tr>
+<tr><td>1994</td><td>Seiberg-Witten</td><td>用物理学超对偶理论替代 ASD 方程</td><td>单调性公式、有限维模空间</td></tr>
+<tr><td>1995</td><td>Witten</td><td>Seiberg-Witten 不变量的数学严格化</td><td>单调性公式、紧性</td></tr>
+<tr><td>1996</td><td>Furuta</td><td>10/8 定理</td><td>有限维近似、Borsuk-Ulam</td></tr>
+<tr><td>2000</td><td>Taubes</td><td>SW = Gromov（$b_2^+ > 1$ 情形）</td><td>SW 方程与伪全纯曲线的比较</td></tr>
+</tbody>
+</table>
+
+<h4>六、Donaldson 多项式的定义与计算困难</h4>
+
+<p>Donaldson 不变量的严格定义需要考虑度量的选择。对于固定的 Riemann 度量 $g$，ASD 模空间 $\mathcal{M}_k(X,g)$ 是紧致的（在 $b_2^+ > 1$ 且适当条件下）。但度量变化时，模空间会经历"壁-墙穿越"（wall-crossing）现象。Donaldson 证明了：当度量在连通空间中变化时，不变量的变化是可控的，且对于 $b_2^+ > 1$，不变量实际上是度量无关的。</p>
+
+<p>具体而言，设 $\mathcal{G}$ 是度量的参数空间。如果 $b_2^+ > 1$，则 Donaldson 多项式 $D_{X,k}: \text{Sym}^d(H_2(X)) \to \mathbb{Z}$ 不依赖于度量 $g$ 的选择。这里 $d$ 由维数公式决定。但当 $b_2^+ = 1$ 时，存在壁-墙现象：不同的度量可能给出不同的不变量，需要通过 wall-crossing 公式来追踪变化。</p>
+
+<p>计算 Donaldson 不变量的实际困难是巨大的。模空间 $\mathcal{M}_k$ 的维数随 $k$ 线性增长，而相交形式的计算需要理解模空间的整体拓扑。对于大多数流形，精确计算是不现实的。这就是为什么 Seiberg-Witten 理论的出现如此重要：SW 方程是一阶的 Spin-c 方程，其模空间维数更低（通常为 0 维，即有限个点），使得计算原则上可行。</p>
+
+<h4>七、从 Donaldson 到 Seiberg-Witten：单调性公式的革命</h4>
+
+<p>Seiberg-Witten 理论的核心优势在于单调性公式。设 $(X,g)$ 是闭的、带 Riemann 度量的三维流形，$(A, \psi)$ 是 SW 方程的解（$A$ 是 Spin-c 联络，$\psi$ 是自旋量）。Witten（1994）证明了：</p>
+
+$$\frac{1}{4} \int_X (|\psi|^4 + |F_A^+|^2) \, d\text{vol} = 2\pi i c_1(L) \cdot [\omega] + \text{拓扑项}$$
+
+<p>这个公式的左边是非负的，右边由拓扑量控制。它立即给出了 $\psi$ 的 $C^0$-估计（不存在"气泡"现象），从而模空间的紧性是初等的。与 ASD 理论相比，SW 理论完全避开了 Uhlenbeck 紧性的技术困难。</p>
+
+<p>更精确地说，对于 $c_1(L)^2 > 0$ 的 Spin-c 结构，SW 模空间是零维的（有限个点），其有向计数给出不变量 $SW(X,g)$。Witten 证明了这些点数为度量无关的（当 $b_2^+ > 1$ 时），从而定义了光滑不变量。Monopole 类（即 $SW \neq 0$ 的流形类）包含了大量非单连通流形，这是 Donaldson 理论无法触及的。</p>
+
+<h4>八、Donaldson 理论的局限与争议</h4>
+
+<p>尽管 Donaldson 理论是革命性的，它也有明确的局限：</p>
+
+<p>第一，计算复杂性。Donaldson 不变量的定义涉及高维模空间上的相交理论，实际计算极为困难。对于 $k \geq 3$，模空间的维数至少为 16 以上，直接计算不相交形式的符号几乎不可能。这使得 Donaldson 定理更多是存在性结果，而非分类工具。</p>
+
+<p>第二，$b_2^+ = 1$ 的情形。当 $b_2^+ = 1$ 时，Donaldson 理论遇到壁-墙困难，不变量不再是度量无关的。Kronheimer 和 Mrowka 发展了 $b_2^+ = 1$ 的理论，但不变量的解释更加复杂。相比之下，Seiberg-Witten 理论对 $b_2^+ = 1$ 有完善的 chamber structure 理论。</p>
+
+<p>第三，关于不变量的独立性争议。Donaldson 原始论文（1987, 1990 年代）中的一些技术细节——特别是横截性的实现和可约联络的处理——在发表时并未完全严格。Kronheimer-Mrowka 的专著（1994-2006 年间的修订版）填补了这些缺口。2006 年版中，Kronheimer-Mrowka 增加了对 $b_2^+ = 1$ 情形的完整处理，并修正了早期版本中的若干错误。</p>
+
+<p>第四，关于"规范群的作用"的哲学争议。一些拓扑学家（如 Hambleton 和 Kreck）质疑：规范场理论是否真正探测了光滑结构，还是仅仅探测了某种"规范等价类"的信息？这个争议在 1990 年代的多次会议上反复出现。主流观点（由 Donaldson、Kronheimer、Mrowka、Freedman 等人代表）认为答案明确是肯定的：Donaldson 不变量确实是光滑不变量，它们对同胚但不同胚的流形给出不同的值。</p>
+
+<h4>九、四维规范场理论的整体图景</h4>
+
+<table>
+<thead>
+<tr><th>特征</th><th>Donaldson 理论</th><th>Seiberg-Witten 理论</th></tr>
+</thead>
+<tbody>
+<tr><td>基本方程</td><td>ASD 方程（Yang-Mills 的约化）</td><td>Monopole 方程（Spin-c 的一阶系统）</td></tr>
+<tr><td>规范群</td><td>$SU(2)$ 或 $SO(3)$</td><td>$U(1)$（Spin-c 规范群）</td></tr>
+<tr><td>模空间维数</td><td>$8k - 3(1+b_1-b_2^+)$，通常 $> 0$</td><td>通常为 0（当 $c_1(L)^2 > 0$）</td></tr>
+<tr><td>紧性工具</td><td>Uhlenbeck 紧性（高度技术化）</td><td>单调性公式（初等）</td></tr>
+<tr><td>适用条件</td><td>$b_2^+ > 1$（原始形式）</td><td>$b_2^+ \geq 1$（含 chamber structure）</td></tr>
+<tr><td>对单连通流形的力量</td><td>强（相交形式障碍）</td><td>较弱（$b_1 = 0$ 时 SW = 0）</td></tr>
+<tr><td>对非单连通流形的力量</td><td>弱</td><td>强（Adams 不等式、Thom 猜想）</td></tr>
+<tr><td>计算可行性</td><td>极低</td><td>中等（有时可显式计算）</td></tr>
+<tr><td>与辛几何的联系</td><td>无直接联系</td><td>Taubes：SW = Gromov（$b_2^+ > 1$）</td></tr>
+</tbody>
+</table>
+
+<p>从历史角度看，Donaldson 的工作（1986-1987）是第一个证明四维光滑结构与拓扑结构不同的工具。在此之前，人们甚至不知道如何区分同胚但不同胚的光滑 4-流形。Freedman（1982）的拓扑分类告诉我们"有哪些拓扑流形"，但 Donaldson 的理论告诉我们"哪些拓扑流形可以光滑化"。这两个结果合在一起，构成了四维拓扑学的基石。</p>
+
+<p>Seiberg-Witten 理论（1994-1995）则提供了更强大、更易用的工具。虽然它对单连通流形的力量不如 Donaldson 理论（因为 $b_1 = 0$ 时 SW 不变量恒为零），但它对非单连通流形（如纤维丛、超曲面补）有巨大的应用价值。Taubes（2000-2001）的 SW = Gromov 定理进一步将规范场理论与辛几何连接起来，证明了在 $b_2^+ > 1$ 的辛流形上，SW 不变量等于 Gromov 的伪全纯曲线不变量。这揭示了四维拓扑中两条独立发展路线的深层统一性。</p>
+
+<p>最终，Donaldson 规范场理论的核心教训可以概括为一句话：四维流形的光滑结构包含了拓扑无法捕捉的信息，而这些信息可以通过分析规范场方程来探测。这个原理不仅改变了四维拓扑的面貌，也深刻影响了对低维流形的整体理解——正如 Michael Atiyah 在 2004 年 Abel 奖演讲中所说："四维是特殊的，但正是这种特殊性使得我们从物理中借来的数学工具具有了独特的力量。"</p>

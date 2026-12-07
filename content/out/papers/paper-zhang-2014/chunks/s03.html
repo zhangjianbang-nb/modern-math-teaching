@@ -1,0 +1,152 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>本节深入剖析 Zhang 证明的核心分析工具。整个论证的出发点是 Goldston–Pintz–Yıldırım（GPY）方法中的混合相关量，经过 Zhang 的关键改造后，形成了本文的主公式体系。理解这些公式的每一个符号、每一个参数的取值范围、以及推导过程中每一步的条件限制，是把握全文逻辑链的关键。我们首先建立基本框架，再逐步引入 Zhang 的创新性修改，最后讨论公式在何种条件下失效。</p>
+
+<h4>3.1 基础框架：GPY 型加权和相关</h4>
+
+<p>设 $\Lambda(n)$ 为 von Mangoldt 函数，$\phi$ 为 Euler 函数。Zhang 的证明围绕如下形式的加权和展开。对于给定的维数 $d_0$（在论文中取 $d_0 = 50$）和参数 $R$（取 $R = \log^{36+6\epsilon} x$），定义</p>
+
+$$\psi(x; q, a) = \sum_{\substack{n \leq x \\ n \equiv a \pmod{q}}} \Lambda(n) - \frac{x}{\phi(q)}$$
+
+<p>这是素数在算术级数中的偏差量。GPY 方法的核心是考察形如</p>
+
+$$S = \sum_{d_1, \ldots, d_{k_0} \leq D} \Lambda(d_1 + h_1) \cdots \Lambda(d_{k_0} + h_{k_0}) \left( \sum_{\substack{n \equiv -d_i \pmod{[d_1,\ldots,d_{k_0}]} \\ (n, W) = 1}} 1 - \frac{\phi(W)}{W} \right)$$
+
+<p>的表达式，其中 $h_1, \ldots, h_{k_0}$ 是 admissible 元组，$W = \prod_{p < D_0} p$ 是一个光滑化因子。但 Zhang 的实际处理更为精细，他引入了 Selberg 筛法和 Dirichlet 卷积来替代简单的 GPY 权函数。</p>
+
+<h4>3.2 Zhang 的主公式：离散 Selberg 筛与光滑权</h4>
+
+<p>Zhang 的核心创新在于用光滑权函数替代 GPY 中的多项式权。设 $F: [0,1]^{k_0} \to \mathbb{R}_{\geq 0}$ 是一个分段光滑的非负函数，在单纯形 $\mathcal{R}_{k_0} = \{(t_1, \ldots, t_{k_0}): 0 \leq t_1 \leq \cdots \leq t_{k_0} \leq 1\}$ 上支撑。定义主量为</p>
+
+$$\mathcal{S} = \sum_{\substack{d_1, \ldots, d_{k_0} \leq D \\ [d_1, \ldots, d_{k_0}] \leq R}} \left( \prod_{i=1}^{k_0} \Lambda(d_i + h_i) \right) F\left(\frac{\log d_1}{\log D}, \ldots, \frac{\log d_{k_0}}{\log D}\right)$$
+
+<p>这里各符号的含义如下：$k_0 = m + 2m_1$，其中 $m$ 对应 admissible 元组的长度参数，$m_1$ 是为控制误差引入的辅助参数；$D = x^{\varpi}$ 是筛法水平，$\varpi$ 是一个小于某个临界值的正指数；$R$ 控制公倍数的上界，取 $R = x^{\varpi - \epsilon}$ 形式；$h_1 < h_2 < \cdots < h_{k_0}$ 是一个 admissible 元组，即对每个素数 $p$，集合 $\{h_i \pmod{p}\}$ 不包含完全剩余系。</p>
+
+<p>与主量 $\mathcal{S}$ 对应的线性形式为</p>
+
+$$\mathcal{A} = \sum_{\substack{d_1, \ldots, d_{k_0} \leq D \\ [d_1, \ldots, d_{k_0}] \leq R}} \left( \prod_{i=1}^{k_0} \mu(d_i) \log D \cdot F\left(\frac{\log d_1}{\log D}, \ldots, \frac{\log d_{k_0}}{\log D}\right) \right) \left( \sum_{\substack{n \leq x \\ n \equiv -h_i \pmod{[d_1,\ldots,d_{k_0}]} \,\forall i}} \Lambda(n) - \frac{x}{[d_1, \ldots, d_{k_0}]} \right)$$
+
+<p>其中 $\mu$ 是 Möbius 函数。Zhang 证明的核心不等式是：若 $\mathcal{S} > C \cdot \mathcal{A}$ 对某个正常数 $C$ 成立，则存在无穷多对相邻素数，其间隙不超过某个常数 $H$。具体地，最终得到的界为 $H = 70{,}000{,}000$。</p>
+
+<h4>3.3 关键参数与变量表</h4>
+
+<p>下表列出 Zhang 论文中出现的所有关键变量、其含义、取值或约束条件，以及在推导中的作用维度。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值/约束</th>
+<th>作用维度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$x$</td>
+<td>主渐变量（上界参数）</td>
+<td>$x \to \infty$</td>
+<td>渐近分析的主变量</td>
+</tr>
+<tr>
+<td>$D$</td>
+<td>筛法水平</td>
+<td>$D = x^{\varpi}$，$\varpi < 1/2$（需 Bombieri–Vinogradov）</td>
+<td>控制求和范围</td>
+</tr>
+<tr>
+<td>$R$</td>
+<td>公倍数上界</td>
+<td>$R = x^{\varpi - \delta}$，$\delta > 0$ 小</td>
+<td>限制 $[d_1,\ldots,d_{k_0}]$ 的大小</td>
+</tr>
+<tr>
+<td>$k_0$</td>
+<td>维数参数</td>
+<td>$k_0 = m + 2m_1$，Zhang 取 $m = 25$，$m_1 = 25$</td>
+<td>决定 admissible 元组长度</td>
+</tr>
+<tr>
+<td>$D_0$</td>
+<td>光滑化除数</td>
+<td>$D_0 = \log^{2} x$ 量级</td>
+<td>定义 $W = \prod_{p < D_0} p$</td>
+</tr>
+<tr>
+<td>$W$</td>
+<td>光滑化因子</td>
+<td>$W = \prod_{p < D_0} p$</td>
+<td>排除小素数干扰</td>
+</tr>
+<tr>
+<td>$F$</td>
+<td>光滑权函数</td>
+<td>分段 $C^{\infty}$，非负，支撑在 $\mathcal{R}_{k_0}$ 上</td>
+<td>优化主项与误差的比值</td>
+</tr>
+<tr>
+<td>$\vartheta$</td>
+<td>DHL[$\vartheta, k$] 中的指数</td>
+<td>$\vartheta = 1/2$（由 Bombieri–Vinogradov 定理保证）</td>
+<td>等分布的深度</td>
+</tr>
+<tr>
+<td>$\theta$</td>
+<td>素数分布的幂省指数</td>
+<td>$\theta > 0$（Zhang 证明 $\theta > 0$ 即可）</td>
+<td>改进 Bombieri–Vinogradov 的余量</td>
+</tr>
+<tr>
+<td>$\Sigma$</td>
+<td>奇异级数相关量</td>
+<td>$\Sigma > 0$（由 admissibility 保证）</td>
+<td>主项的非零性</td>
+</tr>
+<tr>
+<td>$H$</td>
+<td>最终素数间隙界</td>
+<td>$H = 70{,}000{,}000$</td>
+<td>定理结论</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>3.4 推导脉络：从主公式到最终结论</h4>
+
+<p>整个推导可以分解为四个关键步骤，每一步都有明确的数学对象和条件约束。</p>
+
+<p><strong>第一步：建立分布水平。</strong> Zhang 证明了如下的推广 Bombieri–Vinogradov 定理。设 $a, q$ 满足 $(a, q) = 1$ 且 $q \leq x^{1/2 - \epsilon}$，则</p>
+
+$$\sum_{\substack{q \leq x^{1/2} / (\log x)^{B} \\ q \equiv a \pmod{W}}} \left| \psi(x; q, a) - \frac{x}{\phi(q)} \right| \ll \frac{x}{(\log x)^{A}}$$
+
+<p>对任意 $A > 0$ 成立，但这里的求和限制在 $q$ 为光滑数（即 $q$ 的所有素因子均不超过 $x^{\theta}$）时，分布水平可以从 $x^{1/2}$ 提升到 $x^{1/2 + \theta/(1+2\theta)}$ 形式。这一步是整个证明的引擎，其成立的条件是 $W$ 的光滑化结构使得 Poisson 求和公式中的振荡项可以被有效控制。</p>
+
+<p><strong>第二步：构造光滑权并展开主项。</strong> 选取函数 $F$ 使得对应的变分问题</p>
+
+$$\sup_{F} \frac{\int_{\mathcal{R}_{k_0}} \left( \int_{[0,1]} F(t_1, \ldots, t_{k_0}) \, dt_{k_0} \right)^2 / \left( \int_{[0,1]} F(t_1, \ldots, t_{k_0}) \, dt_1 \cdots dt_{k_0} \right)}{\text{（误差项的上界）}}$$
+
+<p>达到最大值。这个变分问题的解决定了 $k_0$ 的最优取值。Zhang 的计算表明，当 $k_0 = 50$ 时，主项与误差项的比值恰好超过临界阈值 1，从而保证了 $\mathcal{S} > C \cdot \mathcal{A}$ 的成立。</p>
+
+<p><strong>第三步：控制误差项。</strong> 误差项的核心估计依赖于对 Kloosterman 和与 Bessel 函数的分析。具体地，需要证明</p>
+
+$$\sum_{\substack{c \leq R \\ c \equiv 0 \pmod{[d_1,\ldots,d_{k_0}]} \\ (c, W) = 1}} \frac{1}{c} \cdot S(n, n'; c) \cdot J_k\left(\frac{4\pi\sqrt{n n'}}{c}\right) \ll \frac{x}{(\log x)^{A}}$$
+
+<p>其中 $S(n, n'; c)$ 是 Kloosterman 和，$J_k$ 是第一类 Bessel 函数。这一步的技术困难在于 $[d_1, \ldots, d_{k_0}]$ 可能非常大，Zhang 通过对 $d_i$ 施加额外的光滑性约束（即要求 $d_i$ 的素因子分解具有良好的结构）来绕过这一困难。</p>
+
+<p><strong>第四步：admissibility 与最终界。</strong> 给定 $k_0 = 50$，需要构造一个 admissible 元组 $\{h_1, \ldots, h_{k_0}\}$ 使得所有 $h_i$ 之间的最大间隙（即 $h_{k_0} - h_1$）尽可能小。Zhang 通过计算机搜索找到了满足条件的元组，其直径为 70,000,000。admissibility 的条件是：对每个素数 $p \leq k_0$，模 $p$ 的剩余类集合 $\{h_1 \bmod p, \ldots, h_{k_0} \bmod p\}$ 不等于 $\mathbb{Z}/p\mathbb{Z}$ 的完整剩余系。这一条件保证了奇异级数 $\Sigma$ 严格为正。</p>
+
+<h4>3.5 公式的边界条件与失效情形</h4>
+
+<p>主公式体系在以下条件下失效或需要修正：</p>
+
+<p>（一）当筛法水平 $\varpi \geq 1/2$ 时，Bombieri–Vinogradov 定理不再适用，分布水平的提升失效。Zhang 的方法本质上卡在 $\varpi$ 略小于 $1/2$ 的位置，这正是 Elliott–Halberstam 猜想所覆盖的区域。若 Elliott–Halberstam 猜想成立（即分布水平可达 $1/2 + \epsilon$ 对所有 $\epsilon > 0$），则 $k_0$ 可以降至 6 甚至更低，对应间隙界可压缩至 12 以内。</p>
+
+<p>（二）当光滑化因子 $D_0$ 取为 $x$ 的多项式量级（而非对数量级）时，Poisson 求和公式中的对偶和不再可控，误差项将压倒主项。Zhang 选择 $D_0 = \log^2 x$ 是经过精确计算的，使得对偶和中的贡献恰好可以被主项吸收。</p>
+
+<p>（三）当 admissible 元组的直径 $H$ 超过由 $k_0$ 和 $\varpi$ 联合决定的临界值时，奇异级数 $\Sigma$ 虽然仍为正，但主项与误差项的比值将低于 1，无法产生无穷多素数对的结论。对 Zhang 的参数选择，这个临界直径恰好对应 70,000,000 这一数值。</p>
+
+<p>（四）公式推导中隐含要求 $x$ 充分大。所有渐近估计中的隐含常数依赖于 $A$（任意大的对数幂节省）和 $\epsilon$（任意小的正数），但对于 $x$ 不够大的情形，这些常数可能使得不等式方向反转。论文未给出统一的有效 $x$ 下界数值，但所有结论均为"存在无穷多"形式的渐近陈述，不依赖 $x$ 的具体大小。</p>
+
+<p>综合来看，Zhang 的主公式体系是一个精密平衡的产物：光滑权函数 $F$ 的选择、筛法水平 $D$ 的取值、维数 $k_0$ 的确定、以及 admissible 元组的搜索，四者相互制约，共同锁定了 70,000,000 这一最终常数。每一个参数的微调都会影响其他参数的最优取值，这种全局耦合性正是证明技术难度的根源所在，也是后续 Maynard–Tao 多维优化方法得以大幅改进的切入点。</p>

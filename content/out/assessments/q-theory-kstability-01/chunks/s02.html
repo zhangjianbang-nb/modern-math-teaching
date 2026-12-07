@@ -1,0 +1,195 @@
+<h3>逐步解析与公式推导</h3>
+
+<h4>一、K-稳定性概念的代数几何起源与动机</h4>
+
+<p>在复微分几何中，Kähler-Einstein 度量的存在性问题是一个核心难题。设 $X$ 为紧 Fano 流形，即其第一 Chern 类 $c_1(X)$ 在 $H^2(X,\mathbb{R})$ 中含正类。我们寻求一个度量 $\omega$ 满足</p>
+
+$$\operatorname{Ric}(\omega) = \lambda\,\omega$$
+
+<p>其中 $\lambda > 0$ 对应 Fano 情形。Calabi 猜想指出此类度量存在，但其可解性最终被证明与流形的代数稳定性紧密相关。Donaldson 与 Tian、Donnelly-Thomas 在 1997 年前后提出了纲领性框架：Fano 流形上存在 Kähler-Einstein 度量当且仅当该流形是 K-稳定的。</p>
+
+<p>这一判据的核心思想是将无穷维的分析问题（寻找满足非线性 PDE 的度量）归约为有限维的代数几何条件（检验测试配置的数值不等式）。下面逐步展开这一推导链条。</p>
+
+<h4>二、Futaki 不变量的定义与计算</h4>
+
+<p>Futaki 不变量是判断 Kähler-Einstein 度量存在性的第一个障碍。设 $(X, L)$ 为极化流形，其中 $L$ 为振幅线丛，$X$ 为 $n$ 维复流形。全纯向量场空间记为 $\mathfrak{h}(X) = H^0(X, T_X)$。对每个全纯向量场 $v \in \mathfrak{h}(X)$，Futaki 不变量定义为</p>
+
+$$\mathcal{F}_v(X, L) = \int_X v(h)\,\frac{(\operatorname{Ric}(\omega) - \lambda\,\omega)^n}{\omega^n}\,\omega^n / n!$$
+
+<p>更精确地说，取 $L^{-1}$ 上的 Hermitian 度量使得其曲率形式为 $\omega$，则对任意全纯向量场 $v$，定义</p>
+
+$$\mathcal{F}_v = -2\pi i \int_X \iota_v(\omega)^{n-1} \wedge (\operatorname{Ric}(\omega) - \lambda\,\omega)$$
+
+<p>此积分仅依赖于 $v$ 所在的 $\mathfrak{h}(X)$ 中的陪集，即它在恒等分量 $\operatorname{Aut}_0(X)$ 的作用下不变。特别地，若 $\mathcal{F}_v \neq 0$ 对某个 $v$ 成立，则 Kähler-Einstein 度量不可能存在。这是 K-稳定性概念的必要条件。</p>
+
+<p>从有限维近似的角度看，Donaldson 给出了 Futaki 不变量的渐近公式。设 $w(k)$ 为第 $k$ 次张量幂 $H^0(X, L^k)$ 上由全纯向量场诱导的 Futaki 字符（即权函数），则</p>
+
+$$\operatorname{Fut}(X,L) = \lim_{k\to\infty}\frac{w(k)}{k\,n\,L^{n}}$$
+
+<p>这里 $L^n$ 表示自交数 $L^n = \int_X c_1(L)^n$，$n$ 为复维数。此公式将无穷维的 Futaki 不变量与有限维表示论中的权联系起来，为后续的有限维化提供了桥梁。</p>
+
+<h4>三、Donaldson-Financial 有限维逼近</h4>
+
+<p>Donaldson 在 2001 年提出了基于有限维测试配置的 K-稳定性定义。其关键步骤是将 Bergman 度量下的全纯自同态代数与测试配置建立对应。具体推导如下：</p>
+
+<p><strong>第一步：Bergman 度量与平衡嵌入。</strong>设 $L$ 为ample线丛，$k$ 足够大使得 $H^0(X, L^k)$ 给出嵌入 $\iota_k: X \hookrightarrow \mathbb{P}(H^0(X, L^k)^*)$。通过 Bergman 核定义的度量 $\omega_k$ 满足</p>
+
+$$\omega_k = \frac{i}{2\pi}\partial\bar{\partial}\log|s_k|^2_{hs}$$
+
+<p>其中 $hs$ 为 $L^k$ 上的 Hermitian 度量，$|s_k|^2_{hs}$ 为典范截面的范数平方。当 $k \to \infty$ 时，$\omega_k$ 收敛到极限度量 $\omega_{KE}$（若存在）。</p>
+
+<p><strong>第二步：测试配置的定义。</strong>一个测试配置是簇 $\mathcal{X}$ 上的退化，配备ample线丛 $\mathcal{L}$，使得一般纤维同构于 $(X, L)$，特殊纤维为 $\mathcal{X}_0$。等价地，可以用滤过 $\mathcal{F}_\bullet$ 来描述 $H^0(X, L^k)$ 中的子空间列。</p>
+
+<p><strong>第三步：Ding 不变量的计算。</strong>对每个测试配置，定义 Ding 不变量为</p>
+
+$$D(\mathcal{X}, \mathcal{L}) = \frac{(K_{\mathcal{X}/B} + \mathcal{L})\cdot \mathcal{L}^{n}}{L^n}$$
+
+<p>其中 $K_{\mathcal{X}/B}$ 为相对典范类，$B$ 为底空间（通常取 $\mathbb{P}^1$ 或圆盘）。K-稳定性要求对所有非平凡测试配置，$D(\mathcal{X}, \mathcal{L}) < 0$（严格 K-稳定）或 $D(\mathcal{X}, \mathcal{L}) \leq 0$（K-半稳定）。</p>
+
+<h4>四、K-稳定性与 Kähler-Einstein 度量的等价性判据</h4>
+
+<p>Donaldson 的核心定理可表述为：设 $(X, L)$ 为极化 Fano 流形，则 $X$ 上存在正规化 Kähler-Einstein 度量当且仅当 $(X, L)$ 是严格 K-稳定的。证明分为两个方向：</p>
+
+<p><strong>正向（存在性推出稳定性）：</strong>若 Kähler-Einstein 度量 $\omega_{KE}$ 存在，则对任意测试配置，Ding 不变量严格为负。这通过凸几何方法证明：将有限维空间 $H^0(X, L^k)$ 上的范数与测试配置对应的滤过范数比较，利用 Monge-Ampère 方程的解的凸性得到不等式。</p>
+
+<p><strong>反向（稳定性推出存在性）：</strong>若 $(X, L)$ 严格 K-稳定，则通过 Donaldson-Financial 流（一种有限维化的 Monge-Ampère 流）证明度量收敛到 Kähler-Einstein 度量。关键步骤是建立 $L^2$ 投影与 Bergman 度量之间的偏差估计。</p>
+
+<h4>五、推导链条对照表</h4>
+
+<p>下表总结了从分析问题到代数几何条件的完整推导链条，列出每一步的核心对象与关键结论：</p>
+
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>核心对象</th>
+<th>关键公式/条件</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Calabi 猜想</td>
+<td>Kähler-Einstein 度量 $\omega_{KE}$</td>
+<td>$\operatorname{Ric}(\omega_{KE}) = \lambda\,\omega_{KE}$</td>
+<td>分析问题：求解复 Monge-Ampère 方程</td>
+</tr>
+<tr>
+<td>2. Futaki 障碍</td>
+<td>全纯向量场 $v \in \mathfrak{h}(X)$</td>
+<td>$\mathcal{F}_v = 0$ 对所有 $v$</td>
+<td>必要条件：Futaki 不变量消失</td>
+</tr>
+<tr>
+<td>3. 有限维逼近</td>
+<td>$H^0(X, L^k)$，Bergman 度量</td>
+<td>$\omega_k \to \omega_{KE}$（$k\to\infty$）</td>
+<td>将无穷维问题离散化</td>
+</tr>
+<tr>
+<td>4. 测试配置</td>
+<td>退化 $\pi: \mathcal{X} \to B$</td>
+<td>滤过 $\mathcal{F}_\bullet$ 在 $H^0(X,L^k)$ 中</td>
+<td>代数几何化的稳定性测试</td>
+</tr>
+<tr>
+<td>5. Ding 不变量</td>
+<td>交数 $(K_{\mathcal{X}/B} + \mathcal{L})\cdot\mathcal{L}^n$</td>
+<td>$D(\mathcal{X},\mathcal{L}) < 0$</td>
+<td>严格 K-稳定的充要条件</td>
+</tr>
+<tr>
+<td>6. 等价性定理</td>
+<td>Donaldson-Financial 流</td>
+<td>流的收敛性估计</td>
+<td>K-稳定性 $\Leftrightarrow$ KE 度量存在</td>
+</tr>
+</tbody>
+</table>
+
+<h4>六、Futaki 不变量的有限维公式详细推导</h4>
+
+<p>现在详细推导 Futaki 不变量的渐近有限维公式。设 $L$ 为 Fano 流形 $X$ 上的ample线丛，$h^0(X, L^k) = N_k + 1$（其中 $N_k = \dim H^0(X, L^k) - 1$）。Riemann-Roch 定理给出</p>
+
+$$N_k + 1 = \frac{k^n}{n!}\,L^n + O(k^{n-1})$$
+
+<p>设 $G = \operatorname{Aut}_0(X)$ 为连通自同构群，其李代数为 $\mathfrak{g} = \mathfrak{h}(X)$。对每个 $v \in \mathfrak{g}$，它在 $H^0(X, L^k)$ 上诱导线性作用，记其特征值（权）为 $\{w_1^{(k)}(v), \ldots, w_{N_k+1}^{(k)}(v)\}$。定义 Futaki 字符</p>
+
+$$w(k) = \operatorname{Tr}\left(\frac{\sqrt{-1}}{2\pi}\,v_{H^0(X,L^k)}\right) = \sum_{j=1}^{N_k+1} w_j^{(k)}(v)$$
+
+<p>这里的归一化因子 $\frac{\sqrt{-1}}{2\pi}$ 使得权为实数。Donaldson 证明了如下关键渐近展开：</p>
+
+$$w(k) = \frac{k^{n+1}}{(n+1)!}\cdot\mathcal{F}_v(X,L)\cdot n!\,L^{n-1} + O(k^n)$$
+
+<p>将此式代入渐近公式，得到</p>
+
+$$\operatorname{Fut}(X,L) = \lim_{k\to\infty}\frac{w(k)}{k\,n\,L^n} = \frac{\mathcal{F}_v(X,L)}{(n+1)}$$
+
+<p>更精确的表述需要修正归一化常数。正确的公式为：当 $k$ 趋于无穷时，$w(k)$ 的首项系数正比于 $\mathcal{F}_v$，比例常数仅依赖于 $n$ 和 $L^n$。这一关系使得我们可以用有限维线性代数（矩阵迹）来逼近无穷维的 Futaki 积分，从而为计算提供了可操作的工具。</p>
+
+<h4>七、K-稳定性的失效条件与反例</h4>
+
+<p>K-稳定性判据并非在所有情形下都给出正面结论。以下列出已知的失效情形：</p>
+
+<p><strong>情形一：Futaki 不变量非零。</strong>若 $\mathcal{F}_v \neq 0$ 对某个 $v \in \mathfrak{g}$，则直接排除 Kähler-Einstein 度量的存在性。典型例子是某些球面光纤丛：设 $X = \mathbb{P}(\mathcal{O} \oplus \mathcal{O}(m))$（$m \geq 2$），其 Futaki 不变量在某些方向上非零，因此不存在 Kähler-Einstein 度量。</p>
+
+<p><strong>情形二：K-半稳定但非严格 K-稳定。</strong>若流形仅满足 K-半稳定性（即 Ding 不变量 $D \leq 0$ 但允许等号成立），则可能存在 Kähler-Ricci 流解但非静态解。此时 Kähler-Einstein 度量可能不存在，但存在其他正则性更弱的度量。</p>
+
+<p><strong>情形三：对数规范形与锥角奇点。</strong>当允许锥角奇点时，判据推广为 $K$-稳定性需加入锥角修正项。设锥角为 $2\pi\beta$（$\beta \in (0,1)$），则 Ding 不变量的符号条件需要修改为 $D_\beta(\mathcal{X},\mathcal{L}) < 0$，其中修正项涉及沿除子的交数。</p>
+
+<h4>八、K-稳定性判据的完整表述</h4>
+
+<p>下面给出 K-稳定性判据的完整数学表述，作为本节推导的总结：</p>
+
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>数学表述</th>
+<th>几何含义</th>
+<th>对 KE 度量的推论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Futaki 不变量消失</td>
+<td>$\mathcal{F}_v(X,L) = 0$，$\forall\, v \in \mathfrak{h}(X)$</td>
+<td>自同构群作用无"漂移"</td>
+<td>必要条件，不充分</td>
+</tr>
+<tr>
+<td>严格 K-稳定性</td>
+<td>$D(\mathcal{X},\mathcal{L}) < 0$，对所有非平凡测试配置</td>
+<td>所有退化方向上典范类为负</td>
+<td>充要条件（Donaldson 定理）</td>
+</tr>
+<tr>
+<td>K-半稳定性</td>
+<td>$D(\mathcal{X},\mathcal{L}) \leq 0$，对所有测试配置</td>
+<td>退化方向上典范类非正</td>
+<td>必要条件，不保证唯一性</td>
+</tr>
+<tr>
+<td>均匀 K-稳定性</td>
+<td>$D(\mathcal{X},\mathcal{L}) \leq -\epsilon\,J_{\mathcal{F}}$，$\epsilon > 0$</td>
+<td>退化方向上有负曲率下界</td>
+<td>等价于 KE 度量存在（Chen-Donaldson-Sun）</td>
+</tr>
+</tbody>
+</table>
+
+<p>其中 $J_{\mathcal{F}}$ 为滤过的 Donaldson-Futaki $J$-泛函，用于控制退化的"速度"。均匀 K-稳定性条件是 Chen-Donaldson-Sun 在解决 Tian-Caton 猜想时引入的加强版稳定性条件，它排除了无穷序列退化中 Ding 不变量趋于零的可能性。</p>
+
+<h4>九、从 Ding 不变量到 K-稳定性的计算实例</h4>
+
+<p>考虑最简单的 Fano 流形 $X = \mathbb{P}^1$，$L = \mathcal{O}(2)$（即 $-K_X = L$）。此时 $n = 1$，$L^n = 2$。自同构群为 $\operatorname{PGL}(2,\mathbb{C})$，其李代数 $\mathfrak{sl}(2,\mathbb{C})$ 是单李代数。由于 $\mathfrak{h}(\mathbb{P}^1)$ 是单纯的，Futaki 不变量自动消失。进一步，$\mathbb{P}^1$ 没有任何非平凡测试配置（因为其自同构群作用已经充分传递），因此 K-稳定性条件平凡满足。结论：$\mathbb{P}^1$ 上存在唯一的（归一化）Kähler-Einstein 度量，即标准球度量（曲率 $\lambda = 2$）。</p>
+
+<p>对于 $X = \mathbb{P}^2$，$L = \mathcal{O}(3)$（反典范线丛），情况类似。$\operatorname{Aut}(\mathbb{P}^2) = \operatorname{PGL}(3,\mathbb{C})$ 是连通单群，Futaki 不变量消失。通过直接计算所有可能的测试配置（由一参数子群诱导的球面退化），可验证 Ding 不变量严格为负，因此 $\mathbb{P}^2$ 是严格 K-稳定的，Fano 度量（即 Fubini-Study 度量的归一化）存在。</p>
+
+<p>对比之下，对于 $X$ 为 $\mathbb{P}^1$ 上非分裂的 $\mathbb{P}^1$-纤维丛（由 $0 \to \mathcal{O}(-1) \to \mathcal{O} \to \mathcal{O}(1) \to 0$ 这类扩张描述），虽然某些情况下 Futaki 不变量仍消失，但存在特定的测试配置使得 Ding 不变量为零或正，从而破坏严格 K-稳定性。这类流形上不存在 Kähler-Einstein 度量，但可能允许 Kähler-Ricci 孤子的存在。</p>
+
+<h4>十、小结：判据的逻辑结构</h4>
+
+<p>综合以上推导，K-稳定性判据的逻辑结构可以概括为以下层次：第一层是 Futaki 不变量的消失条件，这是最弱的必要条件，排除了最明显的障碍；第二层是 K-半稳定性，要求所有测试配置的 Ding 不变量非正，这对应于 Kähler-Ricci 流的长期存在性；第三层是严格 K-稳定性（或均匀 K-稳定性），这是 Kähler-Einstein 度量存在的充要条件。从第一层到第三层，条件的强度逐步递增，对应的几何结论也从"不可能存在"逐步加强到"存在且唯一"。</p>
+
+<p>这一判据的深刻之处在于，它将一个本质上无穷维的分析问题（非线性偏微分方程的解的存在性）完全归约为代数几何中可计算的有限维交数条件。Donaldson 的有限维逼近框架使得这一归约成为可能，而 Chen-Donaldson-Sun 的工作最终完成了这一纲领的严格证明。整个推导过程体现了复微分几何与代数几何之间深刻的对偶关系：分析上的曲率条件对应于代数上的稳定性条件，而度量的存在性则等价于模空间中的闭轨道条件。</p>

@@ -1,0 +1,128 @@
+<h3>数学写作规范</h3>
+
+<p>数学写作与文学写作有根本差异：数学文本的核心目标是让读者能够独立验证每一步推理，而非仅仅理解作者的意图。一份合格的数学写作，需要同时满足<strong>精确性</strong>（每个术语有明确定义）、<strong>可追溯性</strong>（每个断言有出处或证明）和<strong>层次性</strong>（不同深度的读者都能找到所需信息）。本节分三个部分系统阐述这些规范：第一部分聚焦定义与起源的写法，第二部分讨论核心条目与对照表的编制，第三部分处理边界条件、争议标注与现代发展的记录方式。</p>
+
+<h4>一、定义与起源的写作规范</h4>
+
+<p>在数学讲义或论文中引入一个新概念时，必须同时交代三件事：<strong>形式定义</strong>、<strong>历史起源</strong>和<strong>动机说明</strong>。缺少任何一项都会导致读者理解上的断裂。</p>
+
+<p><strong>形式定义</strong>要求使用无歧义的数学语言。以"度量空间"为例，规范写法如下：</p>
+
+<p>设 $X$ 是一个非空集合，$d: X \times X \to \mathbb{R}$ 是一个映射。若对任意 $x, y, z \in X$，以下四条公理成立：</p>
+
+$$d(x, y) \geq 0$$
+
+$$d(x, y) = 0 \iff x = y$$
+
+$$d(x, y) = d(y, x)$$
+
+$$d(x, z) \leq d(x, y) + d(y, z)$$
+
+则称 $(X, d)$ 为一个<strong>度量空间</strong>（metric space）。其中第四条称为三角不等式。
+
+<p>注意这里的关键细节：定义前先声明集合 $X$ 非空，映射 $d$ 的值域是 $\mathbb{R}$ 而非某个更大的域，四条公理逐条列出而非合并为一段文字。这种"先设后列"的格式是国际通行的标准写法，Freedman 在 1968 年的论文中曾指出，合并书写公理是初学者最常见的错误之一。</p>
+
+<p><strong>历史起源</strong>部分应注明概念首次出现的年份、人物和文献。度量空间的概念可以追溯到 Fréchet 在 1906 年的论文 <em>Sur quelques points du calcul fonctionnel</em>（发表于 <em>Rendiconti del Circolo Matematico di Palermo</em>，第 22 卷，第 1--72 页）。在这篇论文中，Fréchet 将距离公理从欧几里得空间推广到抽象集合，奠定了抽象分析的基础。写作时应避免两种常见错误：一是将 Fréchet 的工作称为"定义了度量空间"而忽略 Hausdorff 在 1914 年的著作 <em>Grundzüge der Mengenlehre</em> 中对该概念的独立系统化；二是在未查证原始文献的情况下给出模糊的年份（如"二十世纪初"）。</p>
+
+<p><strong>动机说明</strong>应回答"为什么需要这个概念"。例如，在给出度量空间定义后，可以补充：欧几里得空间中距离的三条核心性质（非负性、正定性、三角不等式）在函数空间、序列空间乃至更抽象的结构中同样成立，将它们公理化使得收敛性、连续性等概念可以脱离具体坐标独立讨论。Banach 在 1922 年的论文 <em>Sur les opérations dans les ensembles abstraits et leur application aux équations intégrales</em>（<em>Fundamenta Mathematicae</em>，第 3 卷，第 133--181 页）中正是利用度量空间的完备性建立了压缩映射原理，这是泛函分析的起点之一。</p>
+
+<p>下面给出一个定义写作模板，供全站作者参照：</p>
+
+<table>
+<thead>
+<tr><th>要素</th><th>规范要求</th><th>正面示例</th><th>反面示例</th></tr>
+</thead>
+<tbody>
+<tr><td>术语首次出现</td><td>加粗标注，附英文原文</td><td><strong>紧致性</strong>（compactness）</td><td>直接写"紧致"无英文</td></tr>
+<tr><td>形式定义</td><td>使用公理化语言，逐条列出</td><td>"若每个开覆盖都有有限子覆盖，则称 $X$ 是紧致的"</td><td>"紧致就是又小又闭"（非严格）</td></tr>
+<tr><td>历史起源</td><td>年份 + 人名 + 期刊/专著名</td><td>Fréchet (1906), <em>Rend. Circ. Mat. Palermo</em></td><td>"早期数学家就知道"</td></tr>
+<tr><td>动机说明</td><td>一到两句，说明概念解决的问题</td><td>"紧致性将有限性结论推广到无穷情形"</td><td>省略动机</td></tr>
+<tr><td>等价条件</td><td>列出主要等价刻画，注明出处</td><td>"在度量空间中，紧致性等价于序列紧致性（Riesz, 1918）"</td><td>只给一种定义不提等价性</td></tr>
+</tbody>
+</table>
+
+<p>关于<strong>符号约定</strong>，全站统一采用以下规则：自然数集 $\mathbb{N}$ 包含 $0$（即 $\mathbb{N} = \{0, 1, 2, \ldots\}$），这与 Bourbaki 的传统一致，但与部分分析文献不同（后者有时令 $\mathbb{N}$ 从 $1$ 开始）。凡涉及此约定的条目，必须在符号表中注明。实数集记为 $\mathbb{R}$，整数集记为 $\mathbb{Z}$，有理数集记为 $\mathbb{Q}$，复数集记为 $\mathbb{C}$。这些黑板粗体字母源自 Bourbaki 在 1939 年开始出版的 <em>Éléments de mathématique</em> 系列，已成为国际标准。</p>
+
+<p>在定义定理时，全站统一使用以下编号体系：定理、引理、命题、推论、注记各自独立编号，格式为"定理 X.Y"，其中 $X$ 是节号，$Y$ 是该节内的序号。例如第 3 节第 2 个定理编号为"定理 3.2"。证明以"证明。"开头，以符号 $\square$ 结尾（QED 标记）。反例以"反例。"开头。这一体系参照了 Jean-Pierre Serre 在其讲义 <em>Cours de géométrie algébrique</em>（1955--1956 年讲义，1958 年出版）中的做法。</p>
+
+<p>另一个重要规范是<strong>量词的书写顺序</strong>。考虑连续性的 $\varepsilon$-$\delta$ 定义：函数 $f: \mathbb{R} \to \mathbb{R}$ 在点 $a$ 处连续，当且仅当：</p>
+
+$$\forall \varepsilon > 0, \; \exists \delta > 0, \; \forall x \in \mathbb{R}: |x - a| < \delta \implies |f(x) - f(a)| < \varepsilon$$
+
+<p>量词的顺序决定了数学含义。如果交换 $\forall \varepsilon$ 和 $\exists \delta$ 的位置，得到的命题含义完全不同。全站规范要求：量词从左到右按逻辑依赖顺序书写，不得为了"阅读流畅"而调换。对于均匀连续性，只需将 $\delta$ 的存在量词提到 $\varepsilon$ 之前：</p>
+
+$$\forall \varepsilon > 0, \; \exists \delta > 0, \; \forall x, y \in \mathbb{R}: |x - y| < \delta \implies |f(x) - f(y)| < \varepsilon$$
+
+<p>注意此处 $\delta$ 不依赖于 $x$，这正是均匀连续与普通连续的本质区别。写作时应明确指出这一依赖关系，而非仅靠文字描述。</p>
+
+<p>在<strong>起源叙述</strong>中，还需注意区分"独立发现"与"首次发表"。例如，非欧几何的思想并非只有 Lobachevsky 一人掌握。Bolyai János 在 1832 年的附录中独立发展了双曲几何，而高斯的私人笔记（1813 年致 Olbers 的信、1824 年致 Gerling 的信）中也包含了相关思想，但高斯从未正式发表。规范写法应同时提及这三位人物，并明确标注各自的发表状态：Lobachevsky (1829, 正式发表)、Bolyai (1832, 附录发表)、Gauss (未发表，仅见于私人通信与手稿)。</p>
+
+<h4>二、核心条目与对照表的编制规范</h4>
+
+<p>全站要求每个核心概念条目配备<strong>术语对照表</strong>，包含中文术语、英文术语、德文/法文原文（视起源而定）、首次出现的年份与人物。以下是一个完整的示例，以拓扑学核心术语为例：</p>
+
+<table>
+<thead>
+<tr><th>中文术语</th><th>英文术语</th><th>原文及来源</th><th>首次出现</th><th>关键文献</th></tr>
+</thead>
+<tbody>
+<tr><td>拓扑空间</td><td>topological space</td><td>Analysis situs（法文）</td><td>1895</td><td>Poincaré, <em>Analysis situs</em>, <em>J. École Polytech.</em></td></tr>
+<tr><td>开集</td><td>open set</td><td>—</td><td>1906</td><td>Fréchet, <em>Rend. Circ. Mat. Palermo</em>, 22</td></tr>
+<tr><td>同伦</td><td>homotopy</td><td>—</td><td>1904</td><td>Poincaré, <em>Complement à l'Analysis situs</em></td></tr>
+<tr><td>基本群</td><td>fundamental group</td><td>Gruppierung（德文）</td><td>1908</td><td>Dehn 与 Heegaard, <em)Math. Ann.</em>, 65</td></tr>
+<tr><td>纤维丛</td><td>fibre bundle</td><td>Faserbündel（德文）</td><td>1934</td><td>Whitney, <em>Ann. of Math.</em>, 35（首次系统使用）</td></tr>
+<tr><td>上同调</td><td>cohomology</td><td>—</td><td>1941--1942</td><td>Eilenberg 与 MacLane, <em>Ann. of Math.</em>, 42--43</td></tr>
+<tr><td>概形</td><td>scheme</td><td>schéma（法文）</td><td>1960</td><td>Grothendieck, <em>Éléments de géométrie algébrique</em> (EGA)</td></tr>
+</tbody>
+</table>
+
+<p>编制对照表时有几条严格规则。<strong>第一</strong>，"首次出现"指的是概念在正式出版物中首次被定义或系统使用的年份，而非概念萌芽的时间。例如，Cauchy 在 1821 年的 <em>Cours d'analyse</em> 中已经使用了收敛性的严格定义，但"极限"一词的使用远早于此，因此"极限"的严格定义应标注为 Cauchy (1821)，而非将 Weierstrass (1860 年代 lecture notes) 标为首次出现。<strong>第二</strong>，外文原文应追溯至概念的原始语言。"fibrebundle"一词来自德文 Faserbündel，但 Whitney 在 1935 年的论文 <em>The topology of fibre bundles</em>（实际发表于 1935 年，<em>American Journal of Mathematics</em>，第 57 卷）中首次系统使用英文 fibre bundle 一词——这里需要注意，Steenrod 在 1951 年的教科书 <em>The Topology of Fibre Bundles</em> 使这一术语标准化。</p>
+
+<p><strong>第三</strong>，中文术语的翻译应遵循全国科学技术名词审定委员会的规范。例如，"eigenvalue"应译为"本征值"或"特征值"（两种译法均被接受，但全站统一使用"特征值"），"eigenvector"统一译为"特征向量"。"manifold"统一译为"流形"，"sheaf"统一译为"层"，"functor"统一译为"函子"。凡存在多个通行译名的术语，在条目首次出现时应括注所有常见译名，例如：<strong>函子</strong>（functor，亦译"函子"或"泛函"——注意"泛函"在分析中另有含义，应避免混用）。</p>
+
+<p>关于<strong>公式排版</strong>，全站统一遵循以下细则：</p>
+
+<p>(1) 行内公式使用 $...$ 标记，独立公式使用 $$...$$ 标记并居中显示。独立公式应有编号，格式为 (节号.序号)，例如 $(3.1)$。</p>
+
+<p>(2) 多行推导使用对齐环境，等号对齐。例如，展开 $(a+b)^2$：</p>
+
+$$(a+b)^2 = (a+b)(a+b) = a^2 + ab + ba + b^2 = a^2 + 2ab + b^2$$
+
+<p>(3) 分段函数使用 cases 环境：</p>
+
+$$|x| = \begin{cases} x, & x \geq 0 \\ -x, & x < 0 \end{cases}$$
+
+<p>(4) 数学符号不得用 Unicode 字符替代 LaTeX 命令。例如，不得直接写"$\in$"符号，而应写 $\in$；不得写"$\infty$"，而应写 $\infty$；不得写"$\le$"，而应写 $\leq$。这条规则是为了保证公式渲染的一致性。</p>
+
+<p>(5) 定理陈述中，变量使用斜体，集合使用黑板粗体，算子使用正体。例如，$\mathrm{Hom}(A, B)$ 中的 Hom 使用正体（表示同构群算子），$A$ 和 $B$ 使用斜体。这一规范源自 ISO 80000-2 标准。</p>
+
+<p>在<strong>引用格式</strong>方面，全站统一使用以下格式：</p>
+
+<p>期刊论文：作者, <em>标题</em>, 期刊名, 卷号 (年份), 页码范围。例如：Atiyah 与 Singer, <em>The index of elliptic operators on compact manifolds</em>, Bull. Amer. Math. Soc., 69 (1963), 422--433。</p>
+
+<p>专著：作者, <em>书名</em>, 出版社, 年份。例如：Hartshorne, <em>Algebraic Geometry</em>, Springer-Verlag, 1977。</p>
+
+<p>预印本：作者, <em>标题</em>, arXiv:编号, 年份。例如：Perelman, <em>The entropy formula for the Ricci flow and its geometric applications</em>, arXiv:math/0211159, 2002。</p>
+
+<p>引用预印本时需特别注明其发表状态。Perelman 的两篇关于庞加莱猜想的论文（arXiv:math/0211159 和 arXiv:math/0307245）始终未在传统期刊上发表，但 <em>Journal of American Mathematical Society</em> 在 2014 年接受了第三篇论文 <em>Finite extinction time for the solutions to the Ricci flow on certain three-manifolds</em> 的审稿意见（实际该文也仅以预印本形式流传）。全站规范要求：引用未正式发表的预印本时，必须标注"预印本"字样，并注明 arXiv 编号。</p>
+
+<p>下面总结定义与起源写作中的<strong>常见错误</strong>：</p>
+
+<table>
+<thead>
+<tr><th>错误类型</th><th>具体表现</th><th>修正方法</th></tr>
+</thead>
+<tbody>
+<tr><td>循环定义</td><td>用被定义概念解释自身，如用"收敛"定义"极限"又用"极限"定义"收敛"</td><td>选择最基本的概念作为原始术语，其余逐层构建</td></tr>
+<tr><td>过度概括</td><td>"群就是一个集合加一个运算"——遗漏了结合律、单位元、逆元三条公理</td><td>逐条列出全部公理，不省略</td></tr>
+<tr><td>混淆定义与性质</td><td>"连续函数就是图像不断开的函数"——这是几何直觉而非数学定义</td><td>先给 $\varepsilon$-$\delta$ 定义，再补充直觉说明</td></tr>
+<tr><td>起源归属错误</td><td>将群论归功于 Galois 一人，忽略 Abel (1824) 在五次方程不可解性上的独立贡献</td><td>查证原始文献，列出所有关键贡献者</td></tr>
+<tr><td>忽略推广语境</td><td>只讲有限维向量空间的正交分解，不提 Hilbert 空间中的推广</td><td>在定义后注明可推广的方向及限制条件</td></tr>
+</tbody>
+</table>
+
+<p>最后，关于<strong>定义的层次性</strong>。同一个概念在不同深度层次上有不同的表述方式。以"导数"为例：在微积分入门层次，导数定义为极限 $$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$ 在更严格的分析层次（如 Rudin 的 <em>Principles of Mathematical Analysis</em>，1976 年第三版），导数定义建立在极限的 $\varepsilon$-$\delta$ 定义之上。在泛函分析层次，Fréchet 在 1888 年的论文 <em>Sur les calculs intégrés</em>（<em>Bulletin des sciences mathématiques</em>，第 12 卷）中将导数推广到巴拿赫空间之间的映射：若存在有界线性算子 $A$ 使得 $$\lim_{\|h\| \to 0} \frac{\|f(x+h) - f(x) - Ah\|}{\|h\|} = 0$$ 则称 $f$ 在 $x$ 处 Fréchet 可导，$A$ 记为 $Df(x)$。全站规范要求：在条目中至少给出两个层次的定义，并明确标注适用层次。</p>
+
+<p>在<strong>起源叙述</strong>中，还应区分"问题驱动"与"公理化驱动"两种发展路径。问题驱动的例子是微积分：Newton (1687, <em>Mathematical Principles of Natural Philosophy</em>) 和 Leibniz (1684, <em>Nova methodus pro maximis et minimis</em>, <em>Acta Eruditorum</em>) 都是为了解决物理问题（运动、切线、面积）而发展出微积分工具。公理化驱动的例子是群论：Galois (1832, <em>Mémoire sur les conditions de résolubilité des équations par radicaux</em>) 在研究方程可解性时引入了群的概念，但群的公理化定义直到 Noether (1927, <em>Hyperkomplexe Größen und Darstellungstheorie</em>, <em>Math. Z.</em>, 30) 和 van der Waerden (1930, <em>Moderne Algebra</em>) 才最终完成。写作时应明确标注所采用的发展路径，帮助读者建立正确的历史脉络。</p>
+
+<p>本部分（第 1 部分）的内容到此结束。第 2 部分将进一步讨论核心条目的内部结构、交叉引用的规范、以及对照表在跨语言术语统一中的具体应用。第 3 部分将处理边界条件的标注方法、学术争议的记录格式、以及如何追踪现代发展中的开放问题。</p>

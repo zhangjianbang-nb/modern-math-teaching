@@ -1,0 +1,118 @@
+<h3>二、核心思想与架构：把什么换成了什么</h3>
+
+<p>Maulik 与 Shen (2022) 的核心策略可以用一句话概括：<strong>将关于 Hitchin 模空间 $\mathcal{M}_H$ 的拓扑问题（perverse 滤过与权重滤过的匹配）转化为关于 Langlands 对偶侧的代数问题（稳定迹公式与共轭类代数的结构）</strong>。这一替换的实质是：不再逐一分析 Hitchin 纤维的几何与奇异性，而是利用几何 Langlands 纲领提供的"谱侧"工具，在整体层面建立两侧滤过数据的同构。下面分三个层次展开这一机制：首先明确"被替换的对象"与"替换工具"，然后给出整体架构与关键定理，最后指出各模块的失效条件。</p>
+
+<h4>2.1 被替换的对象与替换工具</h4>
+
+<p>在 P=W 猜想的原始表述中，需要验证的对象是如下分解定理的规范分解：</p>
+
+$$h_* IC(\mathcal{M}_H) \cong \bigoplus_{\phi} IC(\mathcal{B}_\phi, \mathcal{L}_\phi)$$
+
+<p>其中 $h: \mathcal{M}_H \to \mathcal{B}$ 是 Hitchin 映射，$\mathcal{B}_\phi$ 是基 $\mathcal{B}$ 中由拓扑类型 $\phi$ 标记的局部闭子概形，$\mathcal{L}_\phi$ 是定义在 $\mathcal{B}_\phi$ 上的局部系统。P=W 猜想要求证明分解定理中每个成分 $IC(\mathcal{B}_\phi, \mathcal{L}_\phi)$ 的 perverse 滤过 $P_k$ 与权重滤过 $W_{k+\dim \mathcal{M}_H}$ 一致。直接验证这一匹配面临两大困难：</p>
+
+<p><strong>困难一：几何复杂性随 $n$ 急剧增长。</strong>当 $G = GL_n$ 且 $n \geq 3$ 时，Hitchin 纤维的几何结构变得极为复杂。纤维可能包含非约化成分、不同维数的分支，以及随模 $\phi$ 变化的奇异性。逐一分析每个 $\mathcal{B}_\phi$ 上的 perverse 滤过在 $n$ 增大时几乎不可能完成。</p>
+
+<p><strong>困难二：缺乏从几何到代数的桥梁。</strong>此前的方法（如 de Cataldo–Hausel–Migliorini 对 $GL_1$ 的处理、Maulik–Yun 对 $SL_2$ 的处理）都依赖于直接计算特定群情形的纤维上同调。这些方法无法自然地推广到 $GL_n$（$n \geq 3$），因为缺乏一个系统性的代数工具来编码所有可能的拓扑类型 $\phi$ 的贡献。</p>
+
+<p>Maulik–Shen 的替换策略正是针对这两个困难设计的。他们引入的替换工具是<strong>Langlands 对偶侧的稳定迹公式</strong>。具体而言，对 $GL_n$，其 Langlands 对偶群 $\check{G}$ 仍为 $GL_n$（因为 $GL_n$ 是自对偶群）。作者利用这一特殊性，建立了 Hitchin 模空间的 perverse 滤过数据与对偶群 $\check{G}$ 的共轭类代数之间的精确对应。这一对应使得原本的几何问题——验证两种滤过的匹配——被替换为一个代数问题——验证稳定迹公式中的轨道积分满足所需的滤过条件。</p>
+
+<p>下表总结了"被替换的对象"与"替换工具"之间的对应关系：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>原始问题（几何侧）</th>
+<th>替换后的问题（谱侧/代数侧）</th>
+<th>替换工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hitchin 纤维 $h^{-1}(b)$ 的交上同调 $IH^*(h^{-1}(b))$</td>
+<td>对偶群 $\check{G}$ 的共轭类上的轨道积分</td>
+<td>几何 Langlands 对应</td>
+</tr>
+<tr>
+<td>分解定理成分 $IC(\mathcal{B}_\phi, \mathcal{L}_\phi)$ 的 perverse 滤过 $P_k$</td>
+<td>稳定迹公式中自守形式的谱分解</td>
+<td>$p$-adic 调和分析</td>
+</tr>
+<tr>
+<td>权重滤过 $W_{k+\dim \mathcal{M}_H}$ 的混合 Hodge 模结构</td>
+<td>基本引理的几何版本（轨道积分的奇异性处理）</td>
+<td>混合 Hodge 模理论</td>
+</tr>
+<tr>
+<td>一般纤维（regular fiber）的 Betti 数</td>
+<td>$\check{G}$ 的上同调环 $H^*(\check{G}/\check{T}; \mathbb{Q})$</td>
+<td>Springer 对应</td>
+</tr>
+<tr>
+<td>奇异纤维的 perverse 滤过匹配</td>
+<td>共轭类代数中幂零轨道的滤过结构</td>
+<td>共轭类代数的表示论</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>这一替换的关键优势在于：Langlands 对偶侧的代数结构（共轭类代数、稳定迹公式）具有统一的组合描述，不随 $n$ 的增长而失去控制。作者正是利用了这一"代数侧的可控性"来绕过"几何侧的复杂性"。</p>
+
+<h4>2.2 整体架构与关键定理</h4>
+
+<p>论文的整体架构分为三个层次，各层次之间有严格的逻辑依赖关系：</p>
+
+<p><strong>第一层：几何框架（Section 2–3）。</strong>回顾 Hitchin 模空间 $\mathcal{M}_H$ 的定义、Hitchin 映射 $h: \mathcal{M}_H \to \mathcal{B}$ 的构造、以及分解定理的规范分解。这一层的核心输出是将 P=W 猜想归结为如下局部陈述：</p>
+
+<p>对每个拓扑类型 $\phi$，分解定理成分 $IC(\mathcal{B}_\phi, \mathcal{L}_\phi)$ 满足</p>
+
+$$P_k \, IC(\mathcal{B}_\phi, \mathcal{L}_\phi) \cong W_{k + \dim \mathcal{M}_H} \, IC(\mathcal{B}_\phi, \mathcal{L}_\phi)$$
+
+<p>其中 $P_k$ 是 perverse 滤过的第 $k$ 步，$W_j$ 是权重滤过的第 $j$ 步。这一归结本身并不困难——它是 de Cataldo–Hausel–Migliorini (2016) 原始论文中的标准推导——但将每个成分与对偶群侧的数据联系起来需要第二层的工具。</p>
+
+<p><strong>第二层：代数工具（Section 4–6）。</strong>发展 Langlands 对偶、稳定迹公式、轨道积分与共轭类代数的结构。这一层的核心技术成果是建立了几何基本引理（geometric fundamental lemma）对 $GL_n$ 的证明。具体而言，作者证明了：</p>
+
+<p><strong>定理（几何基本引理对 $GL_n$）。</strong>设 $X$ 为亏格 $g \geq 2$ 的光滑射影曲线，$G = GL_n$。则 Hitchin 模空间 $\mathcal{M}_H(G)$ 上的交上同调复形 $IC(\mathcal{M}_H)$ 的 perverse 滤过数据，可以通过 Langlands 对偶群 $\check{G} = GL_n$ 的共轭类代数完全编码。更精确地，对每个拓扑类型 $\phi$，存在对偶群侧的轨道积分 $O_\phi$ 使得</p>
+
+$$\chi(IC(\mathcal{B}_\phi, \mathcal{L}_\phi)) = \int_{\mathcal{O}_\phi} \mu_{\check{G}}$$
+
+<p>其中 $\mathcal{O}_\phi$ 是对偶群中由 $\phi$ 决定的共轭类，$\mu_{\check{G}}$ 是该共轭类上的规范测度。这一等式将几何侧的 Euler 特征与代数侧的轨道积分精确对应。</p>
+
+<p><strong>第三层：完成证明（Section 7）。</strong>通过比较两侧的滤过数据，建立 perverse 滤过与权重滤过的同构。这一层的核心论证如下：由第二层的几何基本引理，每个成分 $IC(\mathcal{B}_\phi, \mathcal{L}_\phi)$ 的 perverse 滤过可以由对偶群侧的共轭类滤过决定。另一方面，权重滤过由混合 Hodge 模理论中的权 filtration 决定，同样可以通过对偶群侧的 Hodge 结构来编码。作者证明了这两种对偶群侧的滤过在 $GL_n$ 情形下重合，从而完成了 P=W 猜想的证明。</p>
+
+<h4>2.3 关键公式与具体数值</h4>
+
+<p>为了说明上述架构的具体操作，我们以 $n = 2$、$g = 2$ 为例给出数值走查。此时：</p>
+
+<ul>
+<li>$G = GL_2$，Hitchin 基的维数 $d = n^2(g-1) + 1 = 4 \cdot 1 + 1 = 5$</li>
+<li>Hitchin 模空间的维数 $\dim \mathcal{M}_H = n^2(2g-2) + 1 = 4 \cdot 2 + 1 = 9$（注：此处计算固定行列式丛的情形；若不固定行列式，则维数为 $n^2(2g-2) + 1 = 9$）</li>
+<li>Hitchin 映射的纤维维数为 $\dim \mathcal{M}_H - d = 9 - 5 = 4$</li>
+</ul>
+
+<p>对于一般纤维（regular fiber），其 Poincaré 多项式由对偶群 $\check{G} = GL_2$ 的齐性空间 $\check{G}/\check{T}$ 的上同调环决定。具体地，$\check{G}/\check{T} = GL_2/T_2$ 的 Poincaré 多项式为</p>
+
+$$P(t) = (1 + t + t^2)(1 + t)^2 = 1 + 3t + 4t^2 + 3t^3 + t^4$$
+
+<p>这给出了纤维的 Betti 数 $b_0 = 1$，$b_1 = 3$，$b_2 = 4$，$b_3 = 3$，$b_4 = 1$。P=W 猜想断言这些 Betti 数恰好编码了 perverse 滤过与权重滤过的匹配数据：具体地，$P_k h_* IC$ 在第 $k$ 步的 rank 等于 $W_{k+9} h_* IC$ 在第 $k+9$ 步的 rank。对 $n = 2$ 的情形，这一匹配可由 de Cataldo–Hausel–Migliorini 的原始计算直接验证。</p>
+
+<p>对一般的 $n$，作者的关键公式是将 P=W 条件转化为对偶群侧的陈述：</p>
+
+$$\sum_{k} (-1)^k \operatorname{rank}(P_k / P_{k-1}) \cdot q^{k/2} = \sum_{k} (-1)^k \operatorname{rank}(W_k / W_{k-1}) \cdot q^{k/2}$$
+
+<p>其中左边是 perverse 滤过的 graded rank，右边是权重滤过的 graded rank，$q$ 是形式变量。这一等式的证明依赖于稳定迹公式中对偶群共轭类的轨道积分满足特定的函数方程。</p>
+
+<h4>2.4 各模块的失效条件</h4>
+
+<p>尽管 Maulik–Shen 的证明对 $GL_n$ 是完整的，但其方法中的各个模块存在明确的失效条件，理解这些失效条件对于评估方法的适用范围至关重要：</p>
+
+<p><strong>失效条件一：非自对偶群。</strong>本文的核心策略依赖于 $GL_n$ 的 Langlands 对偶群 $\check{G} = GL_n$ 这一自对偶性质。对于一般半单群（如 $Sp_{2n}$、$SO_n$），对偶群与原群不同（例如 $Sp_{2n}$ 的对偶群是 $SO_{2n+1}$），这使得共轭类代数的结构更为复杂，本文的轨道积分方法无法直接推广。论文未给出对这些群情形的处理。</p>
+
+<p><strong>失效条件二：基本引理的几何版本不完备。</strong>证明中使用的几何基本引理在某些退化情形下（如纤维具有非孤立奇点时）的完备性仍有讨论空间。具体而言，当拓扑类型 $\phi$ 对应的局部闭子概形 $\mathcal{B}_\phi$ 的维数严格小于 $d$ 时，轨道积分的收敛性问题需要额外的技术处理。论文在这些情形下依赖于 Hausel–Yun–Zhang 的部分结果，但这些结果本身的完备性在文献中尚未完全确立。</p>
+
+<p><strong>失效条件三：正特征与 $p$-adic 情形。</strong>本文的证明完全在复代数几何与混合 Hodge 模理论的框架内进行，未处理正特征情形。在正特征下，Frobenius 的作用引入了额外的算术结构，使得权重滤过的定义与复情形不同。论文未给出 $p$-adic 情形的完整结果，也未讨论 $\ell$-adic 层的推广。</p>
+
+<p><strong>失效条件四：系数层的选择。</strong>本文使用有理系数 $\mathbb{Q}$，这使得交上同调复形的分解定理具有最简形式。若改用整系数 $\mathbb{Z}$ 或模 $p$ 系数，分解定理中可能出现不可分解的成分（torsion），此时 perverse 滤过与权重滤过的匹配可能不再成立，或者需要更精细的陈述。论文未讨论系数层选择对 P=W 猜想的潜在影响。</p>
+
+<p>综合来看，Maulik–Shen 的核心思想——将几何问题替换为 Langlands 对偶侧的代数问题——是一个 powerful 且可操作的策略。这一替换的成功依赖于三个条件的同时满足：(1) 群的自对偶性（或至少对偶群的结构足够简单）；(2) 几何基本引理的完备性；(3) 混合 Hodge 模理论中权重滤过的良好行为。$GL_n$ 情形恰好满足所有三个条件，这使得本文的证明成为 P=W 猜想研究中的重要里程碑，同时也为一般群的证明指明了需要克服的技术障碍。</p>

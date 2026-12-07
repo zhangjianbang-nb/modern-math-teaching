@@ -1,0 +1,140 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>本节聚焦 Alexeev–Engel 论文中构造完备模空间 $\overline{F}_d$ 的核心公式体系。我们首先阐明这些公式的几何机制，再逐一给出定理级结论与数值约束，最后指出各公式的适用边界与失效条件。</p>
+
+<h4>1. 极化 K3 曲面的基本数值关系</h4>
+
+<p>一切从极化 K3 曲面的定义出发。设 $X$ 为复 K3 曲面，满足 $K_X \equiv 0$ 且 $h^{1,1}(X) = 20$。极化线丛 $L$ 是一个ample线丛，其自交数定义为极化度：</p>
+
+$$d = L^2 = L \cdot L$$
+
+<p>由 Riemann–Roch 定理，对 K3 曲面有 $h^0(L) = \frac{d}{2} + 2$（当 $d$ 为偶数且 $L$ 非超椭圆时）。这一公式决定了射影嵌入的维度：极化度为 $d$ 的 K3 曲面通过线性系统 $|L|$ 嵌入到 $\mathbb{P}^{d/2+1}$ 中。具体地，当 $d = 2$ 时嵌入到 $\mathbb{P}^2$（作为二次曲线），当 $d = 4$ 时嵌入到 $\mathbb{P}^3$（作为 Quartic 曲面），当 $d = 2g - 2$ 时嵌入到 $\mathbb{P}^g$ 作为 genus $g$ 的典型曲线。</p>
+
+<p>粗模空间 $F_d$ 的维数由 Hodge 理论确定。K3 曲面的周期落在格 $\Lambda = U^{\oplus 3} \oplus E_8(-1)^{\oplus 2}$ 中，该格的签名是 $(2, 20)$。极化类 $L$ 固定后，周期落在 $L^\perp$ 中，其签名为 $(2, 19)$。因此粗模空间（即周期域除以算术群后的商）的维数为：</p>
+
+$$\dim F_d = 19$$
+
+<p>这一维数对所有 $d \geq 2$ 保持不变，是 Dolgachev–Pjatecki–Shafarevich 理论的直接推论。$F_d$ 是一个不可约的 19 维准投射概（quasi-projective variety），但并非完备——它的缺失恰好对应于 K3 曲面退化为奇异对象的边界点。</p>
+
+<h4>2. KSBA 稳定性条件与主公式</h4>
+
+<p>完备化的核心机制来自 KSBA（Kollár–Shepherd-Barron–Alexeev）稳定化理论。考虑一族极化 K3 曲面 $\{X_t\}_{t \in \Delta^*}$ 在模空间中趋向边界点 $t \to 0$。通过适当的射影嵌入和平坦化，极限纤维 $X_0$ 是一个有 normal crossing 或更一般规范奇点的曲面。KSBA 框架要求极限对象是一个"对" $(X_0, D)$，其中 $D$ 是边界除子（记录退化信息），满足稳定性条件：</p>
+
+$$K_{X_0} + \epsilon D \equiv 0 \quad \text{（数值意义下，对充分小的 } \epsilon > 0\text{）}$$
+
+<p>这里 $K_{X_0}$ 是 $X_0$ 的典范除子类（$\mathbb{Q}$-Weil 典范除子），$D$ 是有效 $\mathbb{Q}$-除子，$\epsilon$ 是一个充分小的正有理数。这一条件的几何含义是：退化曲面 $X_0$ 的典范类虽然不再严格为零（因为奇点的贡献），但通过减去适当权重的边界除子，可以恢复到数值零。这恰好是 Minimal Model Program 中"log canonical"条件的体现。</p>
+
+<p>更精确地，Alexeev–Engel 证明的完备化 $\overline{F}_d$ 由所有满足以下条件的 KSBA 稳定对 $(X_0, \epsilon D)$ 参数化：</p>
+
+<p>(a) $X_0$ 是一个正常射影曲面，具有半对数典范奇点（semi-log-canonical singularities）；</p>
+<p>(b) $K_{X_0} + \epsilon D \equiv 0$ 且 $K_{X_0} + \epsilon D$ 是 $\mathbb{Q}$-Cartier 的；</p>
+<p>(c) 对任意有效 $\mathbb{Q}$-除子 $D' \leq D$，若 $K_{X_0} + D'$ 数值平凡，则必有 $D' = D$（稳定性条件，排除无穷自同构）。</p>
+
+<p>完备模空间的构造可以表述为：</p>
+
+$$\overline{F}_d = \mathrm{Proj}\left(\bigoplus_{m \geq 0} H^0(X_0, \mathcal{O}_{X_0}(m(K_{X_0} + \epsilon D)))\right)$$
+
+<p>但当 $K_{X_0} \equiv 0$ 时，上述 Proj 构造退化为平凡情形。实际上，Alexeev–Engel 的做法是从 K3 曲面族的平坦退化出发，利用 KSBA 理论证明退化极限的唯一性和存在性，从而将 $\overline{F}_d$ 实现为参数空间的射影闭包。具体而言，$\overline{F}_d$ 是 $F_d$ 在某个射影嵌入下的 Zariski 闭包，其边界 $\overline{F}_d \setminus F_d$ 由非光滑的 KSBA 稳定对组成。</p>
+
+<h4>3. 变量表与数值约束</h4>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值范围/约束</th>
+<th>几何角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$d$</td>
+<td>极化度，$L^2$</td>
+<td>$d \geq 2$，正整数</td>
+<td>决定嵌入维数与模空间 $F_d$ 的定义</td>
+</tr>
+<tr>
+<td>$X_0$</td>
+<td>退化族的极限纤维</td>
+<td>正常射影曲面，有 slc 奇点</td>
+<td>KSBA 稳定的退化 K3 曲面</td>
+</tr>
+<tr>
+<td>$K_{X_0}$</td>
+<td>$X_0$ 的 $\mathbb{Q}$-典范除子类</td>
+<td>$K_{X_0} \equiv 0$（数值意义）</td>
+<td>保持 K3 性质的核心条件</td>
+</tr>
+<tr>
+<td>$D$</td>
+<td>边界除子（奇点轨迹）</td>
+<td>有效 $\mathbb{Q}$-除子，$\epsilon D$ 为 $\mathbb{Q}$-Cartier</td>
+<td>记录退化信息，控制稳定性</td>
+</tr>
+<tr>
+<td>$\epsilon$</td>
+<td>KSBA 参数</td>
+<td>$0 < \epsilon \ll 1$，正有理数</td>
+<td>控制 log canonical 阈值的权重</td>
+</tr>
+<tr>
+<td>$L$</td>
+<td>极化线丛</td>
+<td>ample，$L^2 = d$</td>
+<td>射影嵌入与模问题的极化</td>
+</tr>
+<tr>
+<td>$F_d$</td>
+<td>粗模空间（开部分）</td>
+<td>19 维不可约准投射概</td>
+<td>光滑极化 K3 曲面的参数空间</td>
+</tr>
+<tr>
+<td>$\overline{F}_d$</td>
+<td>完备化模空间</td>
+<td>19 维射影概</td>
+<td>包含所有退化极限的紧化</td>
+</tr>
+<tr>
+<td>$k$</td>
+<td>允许奇点的最大数目</td>
+<td>$k \leq f(d)$，受 $d$ 约束</td>
+<td>控制退化程度的数值界限</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>关于奇点数目的数值约束，Alexeev–Engel 给出了精确的上界。设 $X_0$ 有 $k$ 个孤立奇点，每个奇点类型为 ADE 型（即 Du Val 奇点）或 $cA_n$ 型（即循环商奇点）。由于 $K_{X_0} \equiv 0$ 的条件，这些奇点不能任意增多。具体地，对 ADE 奇点，每个 $A_n$ 型奇点对典范类的贡献为 $n/(n+1)$（在某个归一化意义下），因此：</p>
+
+$$\sum_{i} \frac{n_i}{n_i + 1} \leq 24$$
+
+<p>这里的上界 24 来自 Euler 示性数 $\chi(\mathcal{O}_{K3}) = 24$ 的约束。对 $d = 2$ 的具体情形，$X_0$ 嵌入为 $\mathbb{P}^2$ 中的曲线，退化时最多出现有限个 $A_1$ 奇点（节点），且总数受 Betti 数守恒的约束。Alexeev (1996) 对 $d \leq 3$ 的完整分析表明：$d = 2$ 时极限对象是带有至多 2 个 $cA_1$ 奇点的曲面；$d = 3$ 时允许更丰富的奇点组合，但总数仍受上述不等式约束。</p>
+
+<h4>4. 推导脉络：从退化族到稳定对</h4>
+
+<p>整个推导可以概括为以下步骤的逻辑链：</p>
+
+<p><strong>步骤一：</strong>取 $F_d$ 中一条解析曲线 $\gamma: \Delta^* \to F_d$，对应一族极化度 $d$ 的 K3 曲面 $\{X_t\}$。由 Kollár 的平坦化定理，可以构造一个平坦族 $\mathcal{X} \to \Delta$，使得对 $t \neq 0$ 纤维为 $X_t$，中心纤维 $X_0$ 可能有奇点。</p>
+
+<p><strong>步骤二：</strong>对 $X_0$ 进行 KSBA 稳定化。这包括：(i) 取 $X_0$ 的规范覆叠或 Hironaka 降奇；(ii) 调整边界除子 $D$ 使得 $(X_0, \epsilon D)$ 满足 log canonical 条件；(iii) 执行相对 Minimal Model Program（即翻转和收缩），得到唯一的 KSBA 稳定对 $(X_0^{\mathrm{st}}, \epsilon D^{\mathrm{st}})$。</p>
+
+<p><strong>步骤三：</strong>证明稳定化后的对象仍满足 $K_{X_0^{\mathrm{st}}} + \epsilon D^{\mathrm{st}} \equiv 0$。这是 Alexeev–Engel 的核心技术困难——需要证明翻转过程不改变典范类的数值性质。论文利用 K3 曲面的特殊 Hodge 结构（$h^{2,0} = 1$，$p_g = 1$）来控制这一过程。</p>
+
+<p><strong>步骤四：</strong>证明所有边界点对应唯一的稳定对类型，从而 $\overline{F}_d$ 的边界具有有限的轨道分解。这依赖于对自同构群有限性的论证——KSBA 稳定性条件恰好排除了具有连续自同构群的退化对象。</p>
+
+<h4>5. 失效条件与适用边界</h4>
+
+<p>上述公式体系在以下条件下失效或需要修正：</p>
+
+<p><strong>(i) 特征 $p > 0$ 的情形。</strong>Kollár–Shepherd-Barron 的奇点分类在正特征中不再完全成立。具体地，$cA_n$ 奇点的正常化行为在特征 2 和特征 3 中出现额外病理（如非正常覆叠分支）。Alexeev–Engel 的论证依赖于特征 0 中的 Kodaira 消失定理和 Bertini 定理，这些工具在正特征中失效。</p>
+
+<p><strong>(ii) $\epsilon$ 不充分的条件。</strong>当 $\epsilon$ 不取充分小的值时，稳定性条件 $K_{X_0} + \epsilon D \equiv 0$ 可能不再成立。具体地，若 $\epsilon$ 过大，则 $K_{X_0} + \epsilon D$ 不再是数值零（而变为正数类），此时极限对象不再是"K3 类型"而是"Fano 类型"的退化。论文中 $\epsilon$ 的选取需满足 $\epsilon < 1/(n_{\max} + 1)$，其中 $n_{\max}$ 是允许的最大奇点指数。</p>
+
+<p><strong>(iii) 非正常平坦族。</strong>若退化族 $\mathcal{X} \to \Delta$ 不是平坦的（即出现嵌入维数跳变），则极限纤维不再是纯 2 维曲面，KSBA 框架不直接适用。Alexeev–Engel 通过预先 blow-up 和调整来保证平坦性，但这要求模空间 $F_d$ 具有某种"射影嵌入的一致性"——对大 $d$ 值，这一条件的验证变得极为复杂。</p>
+
+<p><strong>(iv) 粗模空间到细模空间的映射。</strong>本文构造的 $\overline{F}_d$ 是粗模空间的紧化。若需要细模空间（即参数化带标记的 Hodge 结构），则需要额外处理自同构群的商问题。当退化对象具有非平凡有限自同构群时，粗模空间的边界点可能不对应唯一的 Hodge 结构——这是从 $\overline{F}_d$ 到周期域紧化的映射中产生的层叠（stackiness）问题。</p>
+
+<p>总结而言，Alexeev–Engel 的主公式体系以 KSBA 稳定性条件 $K_{X_0} + \epsilon D \equiv 0$ 为核心，将 K3 曲面退化的极限对象精确刻画为半对数典范的退化曲面对。极化度 $d$ 通过 Riemann–Roch 公式控制嵌入维数，通过奇点计数不等式约束退化程度，而 19 维的维数公式则保证了完备化 $\overline{F}_d$ 与原始模空间 $F_d$ 之间仅差一个余维数至少为 1 的闭子集——即模空间的"边界"。这一公式体系在特征 0、$\epsilon$ 充分小、且退化族平坦的条件下给出完备且唯一的分类结果，构成了本文从局部退化分析到全局模空间构造的完整逻辑骨架。</p>

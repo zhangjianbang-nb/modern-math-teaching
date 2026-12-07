@@ -1,0 +1,158 @@
+<h3>执行流程与数字走查</h3>
+
+<p>本节将局部朗兰兹对应的 Fargues–Scholze 几何化框架分解为五个可操作的执行步骤，逐一说明每步的输入、输出、核心机制与典型失败模式，最后以一个具体数字走查（以 $F = \mathbb{Q}_p$、$G = \mathrm{GL}_2$ 为例）贯穿整个流程。</p>
+
+<h4>步骤一：取局部域 $F$，确定 Weil 群与对偶群</h4>
+
+<p><strong>机制：</strong>局部域 $F$ 是完备离散赋值域，分为特征零情形（$F$ 为 $\mathbb{Q}_p$ 的有限扩张）与正特征情形（$F$ 为 $\mathbb{F}_q((t))$）。对特征零情形，绝对 Galois 群 $\Gamma_F = \mathrm{Gal}(\bar{F}/F)$ 是 profinite 群，Weil 群 $W_F$ 是 $\Gamma_F$ 的一个扩张，由惯性子群 $I_F$ 与 Frobenius 元 $\mathrm{Frob}$ 生成，满足关系式：</p>
+
+$$\mathrm{Frob} \cdot x \cdot \mathrm{Frob}^{-1} = |x|_F^{-1}, \quad \forall\, x \in I_F$$
+
+<p>其中 $|\cdot|_F$ 是 $F$ 上的归一化赋值。对正特征情形，$W_F$ 的结构类似但 Frobenius 的阶由剩余域 $\mathbb{F}_q$ 决定。</p>
+
+<p>同时选定连通重约 $F$ 群 $G$，并确定其 Langlands 对偶群 $\hat{G}$。对偶群的根数据与 $G$ 的根数据互偶：$G$ 的根是 $\hat{G}$ 的共根，反之亦然。例如 $G = \mathrm{GL}_n$ 时 $\hat{G} = \mathrm{GL}_n(\mathbb{C})$；$G = \mathrm{GSp}_4$ 时 $\hat{G} = \mathrm{GSp}_4(\mathbb{C})$（自对偶）。</p>
+
+<p><strong>输入：</strong>局部域 $F$（给定赋值与剩余域信息）；连通重约群 $G$ 的 Chevalley 分类数据。</p>
+
+<p><strong>输出：</strong>Weil 群 $W_F$ 的拓扑生成元与关系；对偶群 $\hat{G}$ 的根数据与权格；Langlands 参数空间 $Z^1(W_F \times \mathrm{SL}_2, \hat{G})$ 的初步描述。</p>
+
+<p><strong>失败模式：</strong>若 $G$ 非连通或非约（如含 torus 因子），则对偶群的定义需要修正，标准 Langlands 对偶不再直接适用。此外，若未正确区分分圆特征（分裂与非分裂），后续 Fargues–Fontaine 曲线的构造将出现拓扑不匹配。</p>
+
+<h4>步骤二：构造 Fargues–Fontaine 曲线</h4>
+
+<p><strong>机制：</strong>Fargues–Fontaine 曲线 $X_F$ 是一个定义在 $\breve{F}$（$F$ 的完备化代数闭包）上的完美拟稳形式模空间。其构造基于 Fontaine 的周期环：取 $\breve{F}$ 上整数环 $\mathcal{O}_{\breve{F}}$ 的完备化，考虑 $p$ 进周期环 $B_{\mathrm{cris}}^+$ 的某种变体，通过取商得到完美空间。具体地，设 $v$ 是 $\breve{F}$ 上的一个赋值，则 $X_F$ 可以描述为满足特定收敛条件的点的集合：</p>
+
+$$X_F = \{(x, y) \in \breve{F}^\flat \times \breve{F}^\flat : [x] \neq 0,\; y / [x]^{p^n} \to 0\} / \sim$$
+
+<p>其中 $\breve{F}^\flat$ 是倾斜极限（tilt），$[\cdot]$ 是 Thrce 截面。$X_F$ 上自然带有 Frobenius 自同构 $\varphi$（第 $p$ 幂 Frobenius 在倾斜坐标下的拉回），商空间 $Y_F = X_F / \varphi^{\mathbb{Z}}$ 是一个完美空间，承载了 $p$ 进 Hodge–Tate 对应的几何信息。</p>
+
+<p><strong>输入：</strong>局部域 $F$；倾斜极限 $\breve{F}^\flat$ 的构造；Frobenius 作用 $\varphi$。</p>
+
+<p><strong>输出：</strong>完美拟稳曲线 $X_F$；商空间 $Y_F$；周期映射与 Hodge–Tate 栈的几何实现。</p>
+
+<p><strong>失败模式：</strong>在正特征情形下，倾斜操作是恒等的（$\breve{F}^\flat = \breve{F}$），$X_F$ 的构造退化为经典曲线论的对象，此时几何化框架的 $p$ 进 Hodge 理论部分需要替换为 Fargues–Kato 的局部 $S$-模型方法。若错误地在正特征情形下照搬特征零构造，将导致 Frobenius 作用不忠实。</p>
+
+<h4>步骤三：参数化 $G$ 丛——构造模栈 $\mathrm{Bun}_G(X_F)$</h4>
+
+<p><strong>机制：</strong>模栈 $\mathrm{Bun}_G(X_F)$ 的参数化 $X_F$ 上的 $G$ 主齐性丛（扭等变层）。在 v-拓扑下，该栈是一个完美栈（v-stack），其切复形与局部域的算术不变量（如 Galois 上同调群）紧密相关。具体而言，$\mathrm{Bun}_G$ 在一个平凡丛 $P_0$ 处的切空间为：</p>
+
+$$T_{P_0} \mathrm{Bun}_G = H^1_{\text{pro-\'et}}(X_F, \mathrm{ad}(P_0))$$
+
+<p>其中 $\mathrm{ad}(P_0)$ 是由 $P_0$ 通过伴随作用诱导的 $G$ 丛。该上同调群编码了丛的形变信息，其维数与 $G$ 的李代数 $\hat{\mathfrak{g}}$ 的维数及 $X_F$ 的几何亏格相关。</p>
+
+<p><strong>输入：</strong>Fargues–Fontaine 曲线 $X_F$；连通重约群 $G$；v-拓扑下的下降理论。</p>
+
+<p><strong>输出：</strong>完美 v-栈 $\mathrm{Bun}_G(X_F)$；其上的 Hecke 栈 $\mathrm{Hecke}_G$（用于定义 Hecke 算子）；导出范畴 $D(\mathrm{Bun}_G)$ 的结构。</p>
+
+<p><strong>失败模式：</strong>$\mathrm{Bun}_G$ 通常不是准仿射的，其连通分支由 Kottwitz 映射（或 $\pi_1(G)_\Gamma$ 的元素）标记。若忽略连通分支的分解，Hecke 算子的作用将不封闭。此外，v-拓扑下的下降在 $G$ 非单连通时可能引入额外的栈层结构，需要仔细处理。</p>
+
+<h4>步骤四：建立 Langlands 参数的对应</h4>
+
+<p><strong>机制：</strong>在谱侧，考虑 Langlands 参数的模空间。Langlands 参数是连续同态：</p>
+
+$$\phi: W_F \times \mathrm{SL}_2(\mathbb{C}) \to \hat{G}(\mathbb{C})$$
+
+<p>其中 $\phi$ 限制在 $W_F$ 上是半单的，限制在 $\mathrm{SL}_2$ 上是代数的。$\mathrm{SL}_2$ 因子编码了单值（monodromy）信息：当 $\phi$ 限制在 $\mathrm{SL}_2$ 上非平凡时，对应的 $\phi$ 称为非模板（non-tempered）参数，对应超尖表示。参数模空间 $Z^1(W_F \times \mathrm{SL}_2, \hat{G})$ 在共轭作用下的商空间 $\mathrm{Loc}_{\hat{G}}(W_F)$ 是局部朗兰兹对应的算术侧几何载体。</p>
+
+<p>几何谱论的核心定理（Scholze 2017，Fargues–Scholze 2021 完善）建立了自然函子：</p>
+
+$$\mathrm{S} : D(\mathrm{Bun}_G(X_F), \overline{\mathbb{Q}}_\ell) \to D_{\mathrm{lis}}([\mathrm{Loc}_{\hat{G}}/ \hat{G}])$$
+
+<p>该函子将 $\mathrm{Bun}_G$ 上的导出范畴映射到参数栈的表示范畴，且与 Hecke 算子的作用兼容。</p>
+
+<p><strong>输入：</strong>模栈 $\mathrm{Bun}_G(X_F)$ 及其导出范畴；参数栈 $[\mathrm{Loc}_{\hat{G}} / \hat{G}]$；Hecke 栈 $\mathrm{Hecke}_G$。</p>
+
+<p><strong>输出：</strong>谱函子 $\mathrm{S}$；Hecke 特征标与参数轨道函数的匹配；局部朗兰兹对应的几何版本。</p>
+
+<p><strong>失败模式：</strong>对于一般的连通重约群 $G$，谱函子 $\mathrm{S}$ 的完全性（full faithfulness）目前仅在 $G = \mathrm{GL}_n$ 时有完整证明。对于更一般的群（如正交群、酉群），需要额外的稳定迹公式输入，且对应的稳定性问题尚未完全解决。</p>
+
+<h4>步骤五：验证 Hecke 特征</h4>
+
+<p><strong>机制：</strong>Hecke 算子代数 $\mathcal{H}(G(F), G(\mathcal{O}_F))$ 由 $G(\mathcal{O}_F)$ 双陪集 $G(\mathcal{O}_F) \backslash G(F) / G(\mathcal{O}_F)$ 上的紧支函数构成。在几何框架下，Hecke 算子是 Hecke 栈 $\mathrm{Hecke}_G$ 上的对应，自然作用于 $D(\mathrm{Bun}_G)$。每个不可容许表示 $\pi$ 的特征标 $\Theta_\pi$ 是 $\mathcal{H}$ 上的线性函数，在 Langlands 对应下应映射为参数 $\phi_\pi$ 的轨道积分：</p>
+
+$$\Theta_\pi(f) = \mathrm{Tr}(\pi(f)) \quad \longleftrightarrow \quad \mathrm{trace}_{\phi_\pi}(\hat{f})$$
+
+<p>其中右侧是谱侧的轨道积分，由 Langlands–Shelstad 转移因子联系。验证的核心是证明迹公式的匹配。</p>
+
+<p><strong>输入：</strong>Hecke 代数 $\mathcal{H}$；不可容许表示 $\pi$ 的特征标表；Langlands 参数 $\phi_\pi$；转移因子。</p>
+
+<p><strong>输出：</strong>Hecke 特征标与谱侧轨道函数的匹配验证；局部朗兰兹对应在 Hecke 层面的确认。</p>
+
+<p><strong>失败模式：</strong>转移因子的计算在一般群上极其复杂，尤其当 $G$ 含有外自同构时（如正交群），需要 Arthur–Selberg 迹公式的修正项。若忽略这些修正，迹公式将不匹配。</p>
+
+<h4>输入/输出/失败模式总览</h4>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr style="background-color: #f0f0f0;">
+<th style="padding: 8px; text-align: left;">步骤</th>
+<th style="padding: 8px; text-align: left;">输入</th>
+<th style="padding: 8px; text-align: left;">输出</th>
+<th style="padding: 8px; text-align: left;">典型失败模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px;">1. 取局部域与对偶群</td>
+<td style="padding: 6px;">$F$ 的赋值与剩余域；$G$ 的 Chevalley 数据</td>
+<td style="padding: 6px;">$W_F$ 的生成元关系；$\hat{G}$ 的根数据</td>
+<td style="padding: 6px;">$G$ 非连通或非约时对偶群定义失效</td>
+</tr>
+<tr>
+<td style="padding: 6px;">2. 构造 Fargues–Fontaine 曲线</td>
+<td style="padding: 6px;">$\breve{F}^\flat$ 的倾斜极限；Frobenius $\varphi$</td>
+<td style="padding: 6px;">完美曲线 $X_F$；商空间 $Y_F$</td>
+<td style="padding: 6px;">正特征情形下倾斜操作退化</td>
+</tr>
+<tr>
+<td style="padding: 6px;">3. 参数化 $G$ 丛</td>
+<td style="padding: 6px;">$X_F$；$G$；v-拓扑</td>
+<td style="padding: 6px;">完美 v-栈 $\mathrm{Bun}_G$；Hecke 栈</td>
+<td style="padding: 6px;">连通分支未分解导致 Hecke 作用不封闭</td>
+</tr>
+<tr>
+<td style="padding: 6px;">4. 对应 Langlands 参数</td>
+<td style="padding: 6px;">$D(\mathrm{Bun}_G)$；参数栈 $[\mathrm{Loc}_{\hat{G}}/\hat{G}]$</td>
+<td style="padding: 6px;">谱函子 $\mathrm{S}$；几何局部朗兰兹对应</td>
+<td style="padding: 6px;">一般群上完全性未证明</td>
+</tr>
+<tr>
+<td style="padding: 6px;">5. 验证 Hecke 特征</td>
+<td style="padding: 6px;">$\mathcal{H}(G(F), G(\mathcal{O}_F))$；$\phi_\pi$；转移因子</td>
+<td style="padding: 6px;">迹公式匹配确认</td>
+<td style="padding: 6px;">外自同构导致修正项遗漏</td>
+</tr>
+</tbody>
+</table>
+
+<h4>数字走查：以 $F = \mathbb{Q}_p$、$G = \mathrm{GL}_2$ 为例</h4>
+
+<p>下面用一个具体的小例子逐步走完五个步骤，取 $p = 5$，$F = \mathbb{Q}_5$，$G = \mathrm{GL}_2$。</p>
+
+<p><strong>第一步。</strong>$F = \mathbb{Q}_5$ 是 $\mathbb{Q}_p$ 在 $p = 5$ 时的特例（即自身）。绝对 Galois 群 $\Gamma_F = \mathrm{Gal}(\bar{\mathbb{Q}}_5 / \mathbb{Q}_5)$，Weil 群 $W_F$ 由 $I_F$ 和 $\mathrm{Frob}$ 生成，赋值归一化满足 $|5|_F = 1/5$。对偶群 $\hat{G} = \mathrm{GL}_2(\mathbb{C})$，其李代数 $\hat{\mathfrak{g}} = \mathfrak{gl}_2(\mathbb{C})$ 维数为 $4$。Langlands 参数是连续同态 $\phi: W_F \times \mathrm{SL}_2(\mathbb{C}) \to \mathrm{GL}_2(\mathbb{C})$。</p>
+
+<p><strong>第二步。</strong>构造 $X_F$。$\breve{F} = \mathbb{Q}_5$ 的完备化代数闭包 $\bar{\mathbb{Q}}_5$ 的完备化。倾斜极限 $\breve{F}^\flat$ 由相容序列 $(x^{1/5^n})_{n \geq 0}$ 组成。Fargues–Fontaine 曲线 $X_F$ 是 $\breve{F} \times \mathrm{Spa}(\breve{F})$ 上的完美空间，其几何亏格（在形式模意义下）与 $p = 5$ 的剩余域 $\mathbb{F}_5$ 的阶相关。具体地，$X_F$ 的约化（specialization）是一个射影直线 $\mathbb{P}^1_{\mathbb{F}_5}$，有 $5 + 1 = 6$ 个 $\mathbb{F}_5$ 有理点（在射影直线上）。</p>
+
+<p><strong>第三步。</strong>构造 $\mathrm{Bun}_{\mathrm{GL}_2}(X_F)$。由于 $\mathrm{GL}_2$ 的 $\pi_1$ 为 $\mathbb{Z}$（由行列式映射），$\mathrm{Bun}_{\mathrm{GL}_2}$ 的连通分支由 $\mathbb{Z}$ 标记（Kottwitz 映射的值）。平凡丛处的切空间为 $H^1(X_F, \mathfrak{gl}_2)$，其维数由 Euler 示性数公式给出。对于亏格 $g$ 的曲线和秩 $r$ 的丛，$\dim H^1 = r^2(2g - 2) + \dim \hat{G}$ 的类比在此处的完美空间版本中需要修正，但关键结构是：每个连通分支的光滑部分是一个无限维完美空间，其经典点分类了不可约的 $\mathrm{GL}_2$ 丛。</p>
+
+<p><strong>第四步。</strong>建立对应。考虑一个具体的 Langlands 参数：取 $\phi$ 为二维 Frobenius 半单表示的直和，即 $\phi = \chi_1 \oplus \chi_2$，其中 $\chi_1, \chi_2$ 是 $W_F$ 的一维特征。具体地，取 $\chi_1$ 为未分歧特征（即 $I_F$ 上平凡），$\chi_2 = \chi_1 \cdot |\cdot|_F^{s}$，其中 $s \in \mathbb{C}$ 是谱参数。则 $\phi$ 是模板参数（$\mathrm{SL}_2$ 上平凡），对应的表示 $\pi$ 是主系列表示 $\mathrm{Ind}_B^G(\chi_1 |\cdot|^s \otimes \chi_2 |\cdot|^{-s})$。在 $p = 5$ 时，未分歧特征 $\chi_1$ 由 $\mathbb{Q}_5^\times$ 到 $\mathbb{C}^\times$ 的同态给出，其在 $\mathbb{Z}_5^\times$ 上的限制是 $\mathbb{Z}_5^\times \cong \mathbb{Z}/4\mathbb{Z} \times \mathbb{Z}_p$ 的一个特征。</p>
+
+<p><strong>第五步。</strong>验证 Hecke 特征。取 Hecke 算子为特征函数 $f = \mathbf{1}_{K \mathrm{Frob} K}$，其中 $K = \mathrm{GL}_2(\mathbb{Z}_5)$，$\mathrm{Frob} = \mathrm{diag}(5, 1)$ 是一个单陪集代表。则 $K \backslash G / K$ 有两个陪集：平凡陪集 $K$ 和 $\mathrm{Frob}$ 陪集。Hecke 代数 $\mathcal{H}(G, K)$ 由这两个函数张成（在 $\mathrm{GL}_2$ 的情形下，Satake 同构将其映射为对称多项式环）。对于主系列表示 $\pi_s = \mathrm{Ind}_B^G(|\cdot|^s \otimes |\cdot|^{-s})$，Hecke 特征标为：</p>
+
+$$\Theta_{\pi_s}(f) = 5^s + 5^{-s}$$
+
+<p>在谱侧，对应的 Langlands 参数 $\phi_s = \mathrm{diag}(5^s, 5^{-s})$（作为 Frobenius 的特征值），轨道函数给出相同的值 $5^s + 5^{-s}$。取 $s = 1$，则 $\Theta_{\pi_1}(f) = 5 + 1/5 = 26/5 = 5.2$，与谱侧轨道积分一致。这验证了 Hecke 特征在 $p = 5$、$\mathrm{GL}_2$ 情形下的匹配。</p>
+
+<h4>失效条件与局限性</h4>
+
+<p>上述流程在以下条件下可能失效或需要修正：</p>
+
+<p><strong>条件一：$G$ 非 $\mathrm{GL}_n$ 型。</strong>当 $G$ 是正交群 $\mathrm{SO}_{2n+1}$ 或辛群 $\mathrm{Sp}_{2n}$ 时，对偶群与 $G$ 不同（如 $\hat{G} = \mathrm{Sp}_{2n}$ 对 $\mathrm{SO}_{2n+1}$），且参数空间中存在刚性现象（rigid phenomena），即某些参数不能连续形变，导致模栈的几何结构更复杂。此时步骤四中的谱函子完全性需要额外的稳定性输入。</p>
+
+<p><strong>条件二：$p = 2$ 或小的素数。</strong>当 $p = 2$ 时，Fargues–Fontaine 曲线的几何性质发生退化：倾斜极限的结构更复杂，Frobenius 作用的不动点集可能出现非约化行为。具体地，$X_F$ 的约化不再是光滑曲线，而是带有奇异点的曲线，这使得步骤三中的切复形计算需要引入修正项。</p>
+
+<p><strong>条件三：非半单参数。</strong>当 Langlands 参数 $\phi$ 在 $\mathrm{SL}_2$ 上的限制非平凡（即非模板参数）时，对应的表示是超尖表示。超尖表示的 Hecke 特征标不在通常的 Satake 同构的像中，需要通过 Bernstein–Zelevinsky 诱导结构或 Bushnell–Henniart 的局部 Langlands 对应来处理。在几何框架下，超尖表示对应于 $\mathrm{Bun}_G$ 的某个特殊连通分支上的层，其 Hecke 作用可能将该分支映射到其他分支，导致 Hecke 算子不保持分支结构。</p>
+
+<p><strong>条件四：系数域的特征。</strong>上述流程默认系数域为 $\overline{\mathbb{Q}}_\ell$（$\ell \neq p$）。若系数域的特征为 $p$（即模 $p$ 表示），则 Fargues–Fontaine 曲线的完美空间结构与 coline 层理论之间的兼容性出现根本困难，目前模 $p$ 局部朗兰兹对应的几何化方法尚未建立完整的框架。Emerton–Hellme–Hellme 等人的工作在此方向上有重要进展，但完整理论仍在发展中。</p>
+
+<p>综上，Fargues–Scholze 几何化框架在 $\mathrm{GL}_n$ 情形下已经建立了坚实的对应，但在一般群、小素数、超尖表示和模 $p$ 系数等边界条件下仍存在开放问题。这些失效条件标记了当前研究的活跃前沿。</p>

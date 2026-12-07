@@ -1,0 +1,286 @@
+<h3>16 个算法索引</h3>
+
+<h4>核心条目详述（续）</h4>
+
+<p>在第一部分中，我们给出了 16 个算法的定义与起源。本部分将逐一展开每个算法的核心思想、关键公式、计算复杂度，并在末尾以对照表汇总。我们将按照算法在数学中的功能角色，分为四类：数值计算类、组合优化类、代数计算类与概率模拟类。</p>
+
+<p><strong>算法 1：高斯消元法（Gaussian Elimination）。</strong>该算法由卡尔·弗里德里希·高斯在 1810 年前后用于天体力学中的最小二乘问题，其核心是通过初等行变换将线性方程组 $Ax = b$ 的增广矩阵 $[A|b]$ 化为上三角形式，再回代求解。设 $A$ 为 $n \times n$ 矩阵，前向消元需 $$\frac{n^3 - n}{3}$$ 次乘除运算，总运算量为 $O(n^3)$。数值稳定性依赖于部分主元策略：在第 $k$ 步消元时，选取第 $k$ 列中绝对值最大的元素作为主元，即 $$|a_{i_k,k}| = \max_{k \leq i \leq n} |a_{i,k}|$$ 若不选主元，当矩阵接近奇异时误差可被放大至 $O(n \cdot \epsilon_{\text{mach}})$ 量级，其中 $\epsilon_{\text{mach}}$ 为机器精度。该算法的失效条件是矩阵严格奇异（$\det(A) = 0$），此时方程组无解或有无穷多解。</p>
+
+<p><strong>算法 2：快速傅里叶变换（FFT）。</strong>库利（James Cooley）与图基（John Tukey）于 1965 年在《Mathematics of Computation》发表论文 "An Algorithm for the Machine Calculation of Complex Fourier Series"，将离散傅里叶变换的计算复杂度从 $O(n^2)$ 降至 $O(n \log n)$。设序列 $x_0, x_1, \ldots, x_{n-1}$，其中 $n = 2^m$，其离散傅里叶变换定义为 $$X_k = \sum_{j=0}^{n-1} x_j \, e^{-2\pi i jk/n}, \quad k = 0, 1, \ldots, n-1$$ 基-2 库利-图基算法利用旋转因子 $w_n = e^{-2\pi i / n}$ 的周期性 $w_n^{k+n} = w_n^k$ 和对称性 $w_n^{k+n/2} = -w_n^k$，将长度为 $n$ 的 DFT 分解为两个长度为 $n/2$ 的子问题。递归深度为 $m = \log_2 n$，每层需 $n$ 次复数乘法与 $2n$ 次复数加法。该算法要求序列长度为 2 的幂；对于任意长度，需使用混合基算法或 Bluestein 算法（1970）作为补充。</p>
+
+<p><strong>算法 3：最速下降法（Steepest Descent）。</strong>由奥古斯丁-路易·柯西（Augustin-Louis Cauchy）于 1847 年提出，是最早的无约束优化迭代方法之一。给定目标函数 $f: \mathbb{R}^n \to \mathbb{R}$，迭代格式为 $$x_{k+1} = x_k - \alpha_k \nabla f(x_k)$$ 其中步长 $\alpha_k > 0$ 由精确线搜索确定，即 $$\alpha_k = \arg\min_{\alpha > 0} f(x_k - \alpha \nabla f(x_k))$$ 对于二次函数 $f(x) = \frac{1}{2} x^T Q x - b^T x$，当 $Q$ 的条件数 $\kappa(Q) = \lambda_{\max}/\lambda_{\min}$ 较大时，收敛速度极慢，收敛率约为 $$\left(\frac{\kappa - 1}{\kappa + 1}\right)^2$$ 每步迭代。这一缺陷催生了共轭梯度法与拟牛顿法。</p>
+
+<p><strong>算法 4：共轭梯度法（Conjugate Gradient）。</strong>由赫斯顿（Hestenes）与斯蒂费尔（Stiefel）于 1952 年在论文 "Methods of Conjugate Gradients for Solving Linear Systems" 中提出。对于对称正定线性系统 $Ax = b$，共轭梯度法生成 $A$-共轭方向 $\{d_0, d_1, \ldots\}$，满足 $$d_i^T A d_j = 0, \quad i \neq j$$ 在精确算术下，算法至多 $n$ 步收敛到精确解。迭代公式为：$$r_{k+1} = r_k - \alpha_k A d_k, \quad d_{k+1} = -r_{k+1} + \beta_k d_k$$ 其中 $$\alpha_k = \frac{r_k^T r_k}{d_k^T A d_k}, \quad \beta_k = \frac{r_{k+1}^T r_{k+1}}{r_k^T r_k}$$ 该算法的失效条件是矩阵 $A$ 非正定；此时需使用广义极小残量法（GMRES）或双共轭梯度法（BiCG）。</p>
+
+<p><strong>算法 5：单纯形法（Simplex Method）。</strong>乔治·丹齐格（George Dantzig）于 1947 年提出，用于求解标准线性规划问题 $$\min \; c^T x \quad \text{s.t.} \quad Ax = b, \; x \geq 0$$ 算法在可行域的顶点上迭代，每步沿使目标函数下降最快的棱移动至相邻顶点。理论最坏情况指数级（Klee-Minty 立方体，1972），但实践中通常仅需 $O(m)$ 到 $O(3m)$ 次迭代，其中 $m$ 为约束数。1984 年卡马卡（Karmarkar）提出的内点法打破了单纯形法的垄断地位，引发大规模优化算法的第二次革命。</p>
+
+<p><strong>算法 6：Dijkstra 最短路径算法。</strong>荷兰计算机科学家艾兹赫尔·戴克斯特拉（Edsger W. Dijkstra）于 1959 年提出，用于在带非负权有向图中求单源最短路径。使用优先队列维护候选节点，每次取出距离最小的节点并松弛其出边。使用二叉堆实现时复杂度为 $$O((m + n) \log n)$$ 其中 $n$ 为节点数，$m$ 为边数。该算法要求所有边权非负；若存在负权边，需改用 Bellman-Ford 算法（1958），其复杂度为 $O(nm)$。</p>
+
+<p><strong>算法 7：快速排序（Quicksort）。</strong>托尼·霍尔（Tony Hoare）于 1960 年提出。核心操作是分区（partition）：选取基准元素 $p$，将数组分为 $\{x : x < p\}$、$\{p\}$、$\{x : x > p\}$ 三部分，再递归排序。平均时间复杂度为 $O(n \log n)$，最坏情况（已排序输入且总是选最小或最大元素为基准）为 $O(n^2)$。现代实现采用"三数取中"或"随机基准"策略避免最坏情况。空间复杂度为 $O(\log n)$（递归栈深度）。</p>
+
+<p><strong>算法 8：格罗布纳基（Gröbner Basis）算法。</strong>布鲁诺·布赫伯格（Bruno Buchberger）于 1965 年在博士论文中提出，用于求解多项式方程组。给定多项式理想 $I = \langle f_1, \ldots, f_s \rangle \subset k[x_1, \ldots, x_n]$，Gröbner 基是理想的一组生成元，使得多项式除法的余数唯一。核心步骤是计算 S-多项式：$$S(f_i, f_j) = \frac{x^\gamma}{\text{LM}(f_i)} f_i - \frac{x^\gamma}{\text{LM}(f_j)} f_j$$ 其中 $x^\gamma = \text{lcm}(\text{LM}(f_i), \text{LM}(f_j))$，$\text{LM}$ 表示首项单项式。若 $S(f_i, f_j)$ 对基 $G$ 的余数为零，则可删除该对；否则将其加入基中。Buchberger 算法终止性由 Hilbert 基定理保证，但计算复杂度可达双重指数 $O(2^{d^n})$，其中 $d$ 为多项式次数，$n$ 为变量数。Faugère、Lazard 等人后续提出了 F4（1999）和 F5（2002）算法以改善效率。</p>
+
+<p><strong>算法 9：RSA 公钥加密算法。</strong>由里维斯特（Ron Rivest）、沙米尔（Adi Shamir）与伦斯特拉（Leonard Adleman）于 1977 年在论文 "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems" 中提出。密钥生成：选取大素数 $p, q$，令 $N = pq$，$\phi(N) = (p-1)(q-1)$，选取 $e$ 满足 $\gcd(e, \phi(N)) = 1$，计算 $d \equiv e^{-1} \pmod{\phi(N)}$。加密：$c \equiv m^e \pmod{N}$；解密：$m \equiv c^d \pmod{N}$。安全性基于大整数分解的计算困难性。现代 RSA 密钥长度通常为 2048 位（约 617 位十进制数），分解 2048 位 RSA 模数在经典计算机上被认为不可行。</p>
+
+<p><strong>算法 10：梅特ropolis-黑斯廷斯算法（Metropolis-Hastings）。</strong>由梅特罗波利斯（Nicholas Metropolis）等人于 1953 年在论文 "Equation of State Calculations by Fast Computing Machines" 中提出，黑斯廷斯（W. K. Hastings）于 1970 年推广至非对称提议分布。给定目标分布 $\pi(x)$ 和提议分布 $q(x'|x)$，迭代步骤为：从 $q(x'|x_k)$ 采样候选 $x'$，计算接受概率 $$\alpha(x_k, x') = \min\left(1, \frac{\pi(x') q(x_k|x')}{\pi(x_k) q(x'|x_k)}\right)$$ 以概率 $\alpha$ 接受 $x_{k+1} = x'$，否则 $x_{k+1} = x_k$。该算法保证马尔可夫链的平稳分布为 $\pi$。失效场景：当目标分布维度极高或存在多峰结构时，混合时间可能指数增长。</p>
+
+<p><strong>算法 11：LLL 格基约化算法（Lenstra-Lenstra-Lovász）。</strong>由阿尔扬·伦斯特拉（Arjen Lenstra）、亨德里克·伦瓦（Hendrik Lenstra）与洛维兹（László Lovász）于 1982 年在论文 "Factoring Polynomials with Rational Coefficients" 中提出。给定格 $L$ 的基 $\{b_1, \ldots, b_n\}$，LLL 约化基满足 Lovász 条件：对所有 $1 \leq k < n$，$$|\mu_{k,k-1}| \leq \frac{1}{2}$$ 且 $$\|b_k^*\|^2 \leq \left(\frac{3}{4} + \mu_{k,k-1}^2\right) \|b_{k-1}^*\|^2$$ 其中 $b_k^*$ 为 Gram-Schmidt 正交化向量，$\mu_{i,j}$ 为 Gram-Schmidt 系数。LLL 算法在多项式时间内运行，复杂度为 $O(n^5 \log B)$，其中 $B$ 为基向量长度的上界。该算法是密码分析（如攻击低维格密码）和整数关系检测的核心工具。</p>
+
+<p><strong>算法 12：蒙特卡洛积分（Monte Carlo Integration）。</strong>该方法的名称源自摩纳哥赌城，由冯·诺依曼（John von Neumann）与乌拉姆（Stanislaw Ulam）在 1940 年代曼哈顿计划期间发展。估计 $d$ 维积分 $$I = \int_{\Omega} f(x) \, dx$$ 的方法为：在 $\Omega$ 中均匀采样 $x_1, \ldots, x_N$，估计值为 $$\hat{I} = \frac{|\Omega|}{N} \sum_{k=1}^{N} f(x_k)$$ 误差以高概率 $O(N^{-1/2})$ 衰减，与维度 $d$ 无关（这是相对于传统网格法 $O(N^{-2/d})$ 的核心优势）。方差缩减技术包括对偶变量法、分层采样与重要性采样。</p>
+
+<p><strong>算法 13：Krylov 子空间方法（GMRES）。</strong>由伊尔泽·萨阿德（Yousef Saad）与马丁·舒尔茨（Martin Schultz）于 1986 年在论文 "A Generalized Minimal Residual Method for Solving Large Sparse Linear Systems" 中提出。GMRES 在第 $k$ 步最小化残量范数 $$\|b - Ax_k\|_2$$ 在 Krylov 子空间 $x_0 + \mathcal{K}_k(A, r_0)$ 上，其中 $\mathcal{K}_k(A, r_0) = \text{span}\{r_0, Ar_0, \ldots, A^{k-1}r_0\}$。实现依赖 Arnoldi 过程生成正交基 $\{v_1, \ldots, v_k\}$，将 $A$ 投影为上 Hessenberg 矩阵。存储需求随迭代步数线性增长，因此实际中使用重启策略（GMRES($m$)）。</p>
+
+<p><strong>算法 14：Box-Muller 变换。</strong>由乔治·E·P·博克斯（George E. P. Box）与穆勒（Mervin E. Muller）于 1958 年提出，用于从均匀分布生成标准正态随机变量。给定独立均匀随机变量 $U_1, U_2 \sim \text{Uniform}(0,1)$，令 $$Z_0 = \sqrt{-2 \ln U_1} \cos(2\pi U_2), \quad Z_1 = \sqrt{-2 \ln U_1} \sin(2\pi U_2)$$ 则 $Z_0, Z_1$ 为独立标准正态随机变量。该变换的几何本质是极坐标下二维正态分布的旋转不变性。现代高效实现（如 Marsaglia 极坐标法，1964）避免了对数与三角函数的计算。</p>
+
+<p><strong>算法 15：Shor 量子分解算法。</strong>彼得·肖尔（Peter Shor）于 1994 年在论文 "Algorithms for Quantum Computation: Discrete Logarithms and Factoring" 中提出。核心思想是将整数分解问题归约为阶查找问题：对随机选取的 $a$ 与 $N$ 互素时，计算 $a$ 模 $N$ 的阶 $r$（即最小正整数使 $a^r \equiv 1 \pmod{N}$），然后若 $r$ 为偶数且 $a^{r/2} \not\equiv -1 \pmod{N}$，则 $\gcd(a^{r/2} \pm 1, N)$ 给出 $N$ 的非平凡因子。量子部分使用量子傅里叶变换在多项式时间内完成周期查找。该算法在容错量子计算机上分解 $n$ 位整数的复杂度为 $O(n^2 (\log n)(\log \log n)(\log \log \log n))$。截至 2024 年，实验上仅分解了 21（$3 \times 7$）这样的极小整数，距离实用化 RSA 破解仍有巨大工程距离。</p>
+
+<p><strong>算法 16：谱聚类（Spectral Clustering）。</strong>由科因（Liping Jing）、什莫利卡（Stefano Shmueli）与徐（Jianbo Shi）等人在 2000 年前后系统提出（Ng, Jordan, Weiss 2001; Shi & Malik 2000）。给定数据点集 $\{x_1, \ldots, x_n\}$，构建相似度图 $W$（如高斯核 $w_{ij} = \exp(-\|x_i - x_j\|^2 / 2\sigma^2)$），计算拉普拉斯矩阵 $L = D - W$（其中 $D$ 为度矩阵），取 $L$ 最小的 $k$ 个特征值对应的特征向量，将数据点映射到这些特征向量张成的空间中，再用 K-means 聚类。谱聚类的理论基础是图割（graph cut）的松弛，与谱图理论中的 Cheeger 不等式密切相关：$$h(G) = \min_{S \subset V} \frac{|\partial S|}{\min(\text{vol}(S), \text{vol}(V \setminus S))} \leq \sqrt{2\lambda_2}$$ 其中 $\lambda_2$ 为归一化拉普拉斯矩阵的第二小特征值。</p>
+
+<h4>算法对照表</h4>
+
+<p>下表从复杂度、适用条件与失效边界三个维度对 16 个算法进行对照。</p>
+
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>算法名称</th>
+<th>提出年份</th>
+<th>核心人物</th>
+<th>时间复杂度</th>
+<th>适用条件</th>
+<th>失效边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>高斯消元法</td>
+<td>约 1810</td>
+<td>Gauss</td>
+<td>$O(n^3)$</td>
+<td>一般线性方程组</td>
+<td>矩阵奇异时无解</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FFT</td>
+<td>1965</td>
+<td>Cooley, Tukey</td>
+<td>$O(n \log n)$</td>
+<td>$n$ 为 2 的幂</td>
+<td>非 2 的幂需混合基算法</td>
+</tr>
+<tr>
+<td>3</td>
+<td>最速下降法</td>
+<td>1847</td>
+<td>Cauchy</td>
+<td>每步 $O(n)$</td>
+<td>可微目标函数</td>
+<td>病态条件数下收敛极慢</td>
+</tr>
+<tr>
+<td>4</td>
+<td>共轭梯度法</td>
+<td>1952</td>
+<td>Hestenes, Stiefel</td>
+<td>至多 $n$ 步</td>
+<td>$A$ 对称正定</td>
+<td>非正定矩阵不适用</td>
+</tr>
+<tr>
+<td>5</td>
+<td>单纯形法</td>
+<td>1947</td>
+<td>Dantzig</td>
+<td>最坏指数级</td>
+<td>标准 LP 问题</td>
+<td>Klee-Minty 实例退化</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Dijkstra 算法</td>
+<td>1959</td>
+<td>Dijkstra</td>
+<td>$O((m+n)\log n)$</td>
+<td>非负边权图</td>
+<td>负权边导致错误</td>
+</tr>
+<tr>
+<td>7</td>
+<td>快速排序</td>
+<td>1960</td>
+<td>Hoare</td>
+<td>平均 $O(n \log n)$</td>
+<td>可比较元素</td>
+<td>已排序输入最坏 $O(n^2)$</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Gröbner 基</td>
+<td>1965</td>
+<td>Buchberger</td>
+<td>双重指数</td>
+<td>多项式理想</td>
+<td>高变量数时计算不可行</td>
+</tr>
+<tr>
+<td>9</td>
+<td>RSA</td>
+<td>1977</td>
+<td>Rivest, Shamir, Adleman</td>
+<td>$O(n^3)$（模幂）</td>
+<td>大整数分解困难</td>
+<td>量子计算机可破解</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Metropolis-Hastings</td>
+<td>1953/1970</td>
+<td>Metropolis 等; Hastings</td>
+<td>依赖混合时间</td>
+<td>可计算目标分布比值</td>
+<td>高维多峰时混合极慢</td>
+</tr>
+<tr>
+<td>11</td>
+<td>LLL 格基约化</td>
+<td>1982</td>
+<td>Lenstra, Lenstra, Lovász</td>
+<td>$O(n^5 \log B)$</td>
+<td>格基约化</td>
+<td>高维下近似比退化</td>
+</tr>
+<tr>
+<td>12</td>
+<td>蒙特卡洛积分</td>
+<td>1940s</td>
+<td>von Neumann, Ulam</td>
+<td>$O(N)$</td>
+<td>可采样可求值</td>
+<td>精度仅 $O(N^{-1/2})$</td>
+</tr>
+<tr>
+<td>13</td>
+<td>GMRES</td>
+<td>1986</td>
+<td>Saad, Schultz</td>
+<td>$O(kn)$ 每步</td>
+<td>一般方阵系统</td>
+<td>存储随 $k$ 线性增长</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Box-Muller 变换</td>
+<td>1958</td>
+<td>Box, Muller</td>
+<td>$O(1)$ 每对</td>
+<td>生成正态随机数</td>
+<td>含超越函数，速度受限</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Shor 算法</td>
+<td>1994</td>
+<td>Shor</td>
+<td>$O(n^2 \log n \log \log n)$</td>
+<td>量子计算机</td>
+<td>当前硬件规模不足</td>
+</tr>
+<tr>
+<td>16</td>
+<td>谱聚类</td>
+<td>2000-2001</td>
+<td>Shi, Malik; Ng 等</td>
+<td>$O(n^3)$（特征分解）</td>
+<td>非凸簇结构</td>
+<td>大规模数据需近似方法</td>
+</tr>
+</tbody>
+</table>
+
+<h4>算法间的关系与演化脉络</h4>
+
+<p>上述 16 个算法并非孤立存在，而是形成了若干清晰的演化链条。第一条链条是线性代数计算：高斯消元法（算法 1）提供了直接法的原型，但其 $O(n^3)$ 复杂度在大规模问题中不可接受；共轭梯度法（算法 4）与 GMRES（算法 13）作为迭代法，利用稀疏性将每步成本降至 $O(n)$（稀疏矩阵-向量乘法），但收敛速度取决于谱性质。最速下降法（算法 3）是共轭梯度法的前身，后者通过共轭方向消除了最速下降法的锯齿现象。</p>
+
+<p>第二条链条是优化与规划：单纯形法（算法 5）统治线性规划近半个世纪；Karmarkar 内点法（1984）的出现开启了凸优化新纪元；而最速下降法（算法 3）则是非线性优化的基石，其改进版本（如 L-BFGS、Adam）支撑了现代深度学习训练。</p>
+
+<p>第三条链条是概率与随机方法：蒙特卡洛积分（算法 12）提供了高维数值积分的通用框架；Metropolis-Hastings（算法 10）将蒙特卡洛思想推广到从复杂分布中采样；Box-Muller 变换（算法 14）则是连接均匀随机数与正态随机数的桥梁，为前两者提供基础采样能力。谱聚类（算法 16）则融合了线性代数（特征分解）与概率图论，体现了跨算法协作的趋势。</p>
+
+<p>第四条链条是数论与密码学：RSA（算法 9）的安全性建立在大整数分解困难性假设之上；Shor 量子算法（算法 15）从根本上威胁了这一假设；LLL 算法（算法 11）则是格密码分析的标准工具，与后量子密码学的安全性评估直接相关。</p>
+
+<p>下表展示算法间的依赖与改进关系：</p>
+
+<table>
+<thead>
+<tr>
+<th>源算法</th>
+<th>改进/替代算法</th>
+<th>改进动机</th>
+<th>关键年份</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最速下降法</td>
+<td>共轭梯度法</td>
+<td>消除锯齿，加速收敛</td>
+<td>1952</td>
+</tr>
+<tr>
+<td>共轭梯度法（对称正定）</td>
+<td>GMRES（一般矩阵）</td>
+<td>推广到非对称系统</td>
+<td>1986</td>
+</tr>
+<tr>
+<td>DFT 朴素计算</td>
+<td>FFT（Cooley-Tukey）</td>
+<td>分治降低复杂度</td>
+<td>1965</td>
+</tr>
+<tr>
+<td>单纯形法</td>
+<td>内点法（Karmarkar）</td>
+<td>多项式时间保证</td>
+<td>1984</td>
+</tr>
+<tr>
+<td>均匀采样</td>
+<td>Metropolis-Hastings</td>
+<td>复杂分布采样</td>
+<td>1953</td>
+</tr>
+<tr>
+<td>RSA 假设</td>
+<td>Shor 算法威胁</td>
+<td>量子计算破解分解</td>
+<td>1994</td>
+</tr>
+<tr>
+<td>K-means 聚类</td>
+<td>谱聚类</td>
+<td>处理非凸簇形状</td>
+<td>2000</td>
+</tr>
+<tr>
+<td>Buchberger 算法</td>
+<td>F4 / F5 算法</td>
+<td>矩阵化提升效率</td>
+<td>1999/2002</td>
+</tr>
+</tbody>
+</table>
+
+<h4>复杂度对比的直觉说明</h4>
+
+<p>理解算法复杂度需要建立量级直觉。设 $n = 10^6$（一百万），则 $O(n^2) = 10^{12}$ 次运算在现代计算机上需数小时，而 $O(n \log n) \approx 2 \times 10^7$ 次运算仅需毫秒级。这解释了为何 FFT（$O(n \log n)$）取代了朴素 DFT（$O(n^2)$）成为信号处理的标准工具，也解释了为何快速排序（平均 $O(n \log n)$）在大多数场景下优于选择排序（$O(n^2)$）。</p>
+
+<p>然而，渐近复杂度掩盖了常数因子。例如，Strassen 矩阵乘法算法（1969）的理论复杂度为 $O(n^{2.807})$，优于朴素方法的 $O(n^3)$，但常数因子较大，仅当 $n$ 超过约 1000 时才实际优于朴素实现。类似地，F4 算法虽然理论上优于 Buchberger 原始算法，但在小变量数问题上 Buchberger 算法的简单实现可能更快。</p>
+
+<p>另一个常被忽视的维度是空间复杂度。GMRES（算法 13）在 $k$ 步迭代后需存储 $k$ 个基向量，总空间为 $O(kn)$；当 $k$ 接近 $n$ 时，内存需求与直接法相当，迭代法的优势消失。重启策略 GMRES($m$) 将存储限制在 $O(mn)$，但以牺牲收敛质量为代价。</p>
+
+<p>对于随机算法（如蒙特卡洛积分、Metropolis-Hastings），"复杂度"的概念需要重新审视。蒙特卡洛积分的误差为 $\epsilon$ 时需要 $N = O(\epsilon^{-2})$ 次采样，这在高精度要求下（如 $\epsilon = 10^{-6}$）需要 $10^{12}$ 次采样，计算量巨大。但在高维问题中（$d > 10$），传统确定性方法（如 Simpson 法则）的复杂度为 $O(N^{-2/d})$，维度灾难使其完全不可行，蒙特卡洛方法反而成为唯一选择。</p>
+
+<p>总结本部分：16 个算法覆盖了现代数学与计算科学的四大支柱——数值分析、组合优化、代数计算与概率模拟。它们之间的演化关系揭示了数学算法发展的核心驱动力：降低复杂度、扩展适用范围、提高数值稳定性。在第三部分中，我们将讨论这些算法的边界条件、已知争议以及 2020 年代的最新进展，包括量子优势的实际验证、深度学习中的优化算法选择，以及格密码标准化对 LLL 算法的新需求。</p>

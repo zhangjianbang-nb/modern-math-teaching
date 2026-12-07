@@ -1,0 +1,147 @@
+<h3>复杂度、正确性与相邻算法对照</h3>
+
+<p>极小模型程序（MMP）作为一种算法框架，其"复杂度"的含义与计算复杂性理论中的时间复杂度有本质区别。MMP 并非一个可以在有限步骤内由计算机直接执行的算法，而是一系列代数几何操作的有序组合。然而，我们仍然可以从以下几个维度对其"计算复杂度"进行有意义的讨论：每一步操作的理论代价、程序整体的终止性保证、以及在实际计算中的可实现性。</p>
+
+<h4>一、正确性论证</h4>
+
+<p>MMP 的正确性建立在一组深层定理的链条之上。我们逐一梳理这些定理及其逻辑依赖关系。</p>
+
+<p><strong>第一步：负性曲线的存在性。</strong>若典范除子 $K_X$ 不是 nef 的，则存在一条有理曲线 $C \subset X$ 使得 $K_X \cdot C < 0$。这是 nef 定义的直接推论：
+
+$$K_X \text{ nef} \iff K_X \cdot C \geq 0 \quad \forall\, C \subset X \text{ 为不可约曲线}$$
+
+若 $K_X$ 非 nef，则否定定义即得负性曲线的存在。</p>
+
+<p><strong>第二步：极小射线收缩的存在性。</strong>Mori 在 1988 年的开创性论文中证明了著名的 Mori 弯曲引理（Cone Theorem 的关键组成部分），其核心断言为：若 $X$ 是一个 $\mathbb{Q}$-factorial 射影簇且 $K_X$ 不是 nef 的，则存在一条有理曲线 $C$ 满足
+
+$$K_X \cdot C < 0, \quad -K_X \cdot C \leq \dim X + 1$$
+
+这个上界 $\dim X + 1$ 被称为 Mori 界，它保证了负性曲线的"长度"是有控制的。由此可以构造极小射线 $R \subset \overline{NE}(X)$，并应用 Cone Theorem 得到相应的收缩态射。</p>
+
+<p><strong>第三步：收缩定理（Contraction Theorem）。</strong>BCHM（Birkar-Cascini-Hacon-McKernan）在其 2012 年的系列论文中证明了：设 $(X, \Delta)$ 是一个 klt 对，$f: X \to Y$ 是一个 $K_X + \Delta$-负性的极小射线收缩，则像簇 $Y$ 仍然是正规的，且 $K_Y$ 是 $\mathbb{Q}$-Cartier 的。这保证了收缩操作不会破坏程序继续执行所需的基本条件。</p>
+
+<p><strong>第四步：翻转的存在性。</strong>对于小收缩 $f: X \to Y$（例外集余维数 $\geq 2$），需要在 $Y$ 上构造翻转 $X^+ \to Y$，使得 $K_{X^+}$ 沿翻转轨迹是 ample 的。翻转的存在性在特征零代数闭域上由 BCHM 的工作得到保证。关键的不等式为：若 $f^+: X^+ \to Y$ 是翻转，则
+
+$$K_{X^+} \cdot C^+ > 0 > K_X \cdot C$$
+
+其中 $C$ 和 $C^+$ 分别是在 $X$ 和 $X^+$ 上对应的曲线。这意味着翻转将负性翻转为正性，从而在数值上改善了典范除子的正性。</p>
+
+<p><strong>第五步：终止性。</strong>这是 MMP 中最困难的部分。BCHM 在 2012 年的论文《Existence of minimal models and flips》中证明了：在特征零代数闭域上，对于 klt 对 $(X, \Delta)$ 且 $\Delta$ 是有效 $\mathbb{Q}$-除子，$K_X + \Delta$ 是 $\mathbb{R}$-Cartier 的情形，任意 MMP 步骤序列（包括所有翻转和纤维型收缩）必在有限步内终止。终止性的证明依赖于一个关键的数值不变量——discrepancy 的有界性。具体而言，所有可能出现的翻转中的 log canonical threshold 的集合满足 ASCC（Ascending Chain Condition）条件，从而排除了无限递降序列的存在。</p>
+
+<p>综合以上五步，MMP 的正确性可以表述为以下定理：</p>
+
+<p><strong>定理（MMP 基本定理，特征零 klt 情形）。</strong>设 $(X, \Delta)$ 是一个 klt 对，$X$ 是 Normal 代数空间，$\Delta$ 是有效 $\mathbb{Q}$-除子。则 MMP 程序在有限步内终止，输出以下三者之一：(1) 极小模型 $X_{\min}$，满足 $K_{X_{\min}} + \Delta_{\min}$ 是 nef 的；(2) Mori 纤维化 $f: X \to Z$，满足 $K_{X_{\min}} + \Delta_{\min}$ 数值平凡于纤维方向；(3) 一般模型（general model），即 $K_{X_{\min}} + \Delta_{\min}$ 的大模（big）但非 nef 的情形。</p>
+
+<h4>二、复杂度分析</h4>
+
+<p>虽然 MMP 不是传统意义上的计算算法，但我们可以从以下角度量化其"复杂度"：</p>
+
+<p><strong>步数上界。</strong>在 MMP 的每一步翻转中，典范除子的数值严格改善。利用 $-K_X \cdot C \leq \dim X + 1$ 这一 Mori 界，可以给出步数的粗略上界。设 $X$ 的度数为 $d$，维度为 $n$，则 MMP 的步数至多为 $O(d \cdot n)$ 量级（这是一个启发式估计，精确上界依赖于具体几何）。更精确地说，Shokurov 证明了对于三维情形，在适当条件下 MMP 的步数有显式上界。</p>
+
+<p><strong>每步操作的理论代价。</strong>每步 MMP 操作涉及以下计算：(a) 确定 Mori 锥中的极小射线——这需要计算所有 $K_X$-负性曲线类，在射影嵌入下等价于寻找特定锥的极端射线，其复杂度与 Hilbert 多项式和 Gröbner 基计算相关；(b) 执行收缩或翻转——这涉及 Rees 代数 $\bigoplus_{m \geq 0} f_* \mathcal{O}_X(m(K_X + \Delta))$ 的构造和层结构分析，在计算代数几何中对应于理想层的饱和与消去运算。</p>
+
+<p><strong>实际计算中的复杂度。</strong>在计算机代数系统（如 Macaulay2、Singular、Magma）中实现 MMP 的计算示例表明：对于维度 $n = 2$（曲面），Enriques-Kodaira 分类已经给出完整的极小模型分类，无需迭代程序。对于 $n = 3$（三维），Cortex 等软件可以处理简单的翻转计算，但涉及复杂奇异性的情形仍然极具挑战。对于 $n \geq 4$，目前尚无系统性的计算实现。</p>
+
+<p>下面给出 MMP 与相邻算法的复杂度对照：</p>
+
+<table>
+<thead>
+<tr>
+<th>算法名称</th>
+<th>输入</th>
+<th>输出</th>
+<th>终止性</th>
+<th>每步核心操作</th>
+<th>已知复杂度估计</th>
+<th>失效模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>极小模型程序 (MMP)</strong></td>
+<td>klt 对 $(X, \Delta)$，$X$ 为 Normal 代数空间</td>
+<td>极小模型 / Mori 纤维化 / 一般模型</td>
+<td>特征零 klt 条件下已证（BCHM 2012）；正特征中开放</td>
+<td>极小射线收缩或翻转</td>
+<td>步数有限但无上界公式（三维有显式界）；每步涉及 Rees 代数构造</td>
+<td>正特征中翻转不存在（如 Kollár 的反例）；非 klt 奇异性下终止性未知</td>
+</tr>
+<tr>
+<td><strong>Enriques-Kodaira 曲面分类</strong></td>
+<td>光滑射影曲面 $S$</td>
+<td>极小曲面（$K_S$ nef）或 $\mathbb{P}^2$ / 有理曲面</td>
+<td>无条件终止（最多有限次 (-1)-曲线爆破的逆运算）</td>
+<td>爆破/收缩 (-1)-曲线（$K \cdot C = -1, C^2 = -1$）</td>
+<td>步数 $\leq 12\nu(S) + 3$，其中 $\nu$ 为拓扑欧拉示性数相关量</td>
+<td>不适用于奇异曲面（需先做极小化分辨）；正特征中 Castelnovo 发现了新的病理现象</td>
+</tr>
+<tr>
+<td><strong>模空间构造（GIT 商）</strong></td>
+<td>参数空间上的代数群作用</td>
+<td>Good moduli space 或 semistable quotient</td>
+<td>无条件终止（GIT 是有限步代数操作）</td>
+<td>Hilbert-Mumford 稳定性判定，不稳定轨的移除</td>
+<td>复杂度由 Hilbert 多项式的次数和群维数控制</td>
+<td>不稳定性判据依赖线性化选择；非闭轨的存在可能导致商空间非分离</td>
+</tr>
+<tr>
+<td><strong>运行约化（Reduction to Normal Form）</strong></td>
+<td>椭圆曲线上的点或形式群</td>
+<td>形式群的约化表示</td>
+<td>在 $p$-adic Hodge 理论框架下终止</td>
+<td> Tate 曲线的级数展开与系数约化</td>
+<td>步数与 Tate 不变量相关</td>
+<td>在 $p = 2, 3$ 时行为异常（wild ramification）</td>
+</tr>
+</tbody>
+</table>
+
+<p>此表揭示了 MMP 的独特定位：它是唯一一种终止性需要最深层代数几何工具才能证明的程序。曲面分类的终止性是初等的（Castelnuovo 定理），而 MMP 的终止性直到 2012 年才被证明，且其证明本身获得了 Fields 奖章。</p>
+
+<h4>三、数字走查：三维 MMP 的具体实例</h4>
+
+<p>为了具体说明 MMP 的执行过程，我们给出一个经典的三维例子。设 $X$ 是 $\mathbb{P}^3$ 沿一条光滑三次曲线 $C$ 的锥（cone over a cubic scroll），即 $X \subset \mathbb{P}^4$ 由 $C$ 的投射锥给出。更具体地，取 $X = \mathbb{P}^3$，$C \subset \mathbb{P}^3$ 是一条次数为 $d$ 的光滑曲线，考虑 $C$ 在 $\mathbb{P}^3$ 中的嵌入。</p>
+
+<p>设 $X = \mathbb{P}^3$，$\Delta = 0$，则 $K_X = \mathcal{O}_{\mathbb{P}^3}(-4)$。取一条直线 $L \subset \mathbb{P}^3$，计算：
+
+$$K_X \cdot L = (-4H) \cdot L = -4$$
+
+其中 $H$ 是 hyperplane class。由于 $K_X \cdot L = -4 < 0$，$X$ 不是极小模型（但 $\mathbb{P}^3$ 本身没有 $K$-负性极小射线，因为 $\mathbb{P}^3$ 的 Mori 锥由 $[L]$ 生成且收缩到点是允许的）。这个例子说明 MMP 的第一步可能直接输出 $\mathbb{P}^3$ 作为极小模型（事实上 $K_{\mathbb{P}^3}$ 不是 nef 的，但 $\mathbb{P}^3$ 没有小收缩，其极小射线收缩是纤维型的或态射型的）。</p>
+
+<p>更有启发性的例子：设 $X$ 是一个 Fano 三维簇，$X = \mathbb{P}(\mathcal{O} \oplus \mathcal{O}(2))$ over $\mathbb{P}^2$。计算 $K_X$ 与各种曲线的交数，找到 $K$-负性射线，执行相应的翻转，观察 $K$ 的正性如何逐步改善。具体地，设 $\pi: X \to \mathbb{P}^2$ 是射影线丛，则存在一个截面 $E$ 使得 $K_X \cdot E < 0$。沿此截面执行收缩得到节点簇 $Y$，再执行 Atiyah 翻转得到 $X^+$，使得 $K_{X^+}$ 沿翻转轨迹为正。</p>
+
+<p>在这个具体例子中，MMP 在一步翻转后终止，输出极小模型 $X^+$，其中 $K_{X^+}$ 是 nef 的。步数为 1，涉及的计算主要是射影线丛的截面理论和翻转的局部坐标描述。</p>
+
+<h4>四、失效条件与局限性</h4>
+
+<p>MMP 在以下条件下可能失效或无法执行：</p>
+
+<p><strong>失效条件 1：正特征中的翻转不存在。</strong>Kollár 构造了正特征 $p \geq 5$ 中翻转不存在的例子。具体而言，存在一个三维簇 $X$ 和一条小收缩 $f: X \to Y$，使得在 $Y$ 上不存在满足翻转条件的 $X^+ \to Y$。这意味着 MMP 在正特征中无法保证每一步都能执行。目前正特征中的 MMP 仅在三维的某些特殊情形下部分建立（如 Hacon 等人的工作），一般情形的终止性仍是开放问题。</p>
+
+<p><strong>失效条件 2：非 klt 奇异性。</strong>若簇 $X$ 的奇异性不是 klt（Kawamata log terminal）而是更一般的 lc（log canonical）甚至非纯，则 MMP 的基本定理不适用。具体而言，在 lc 情形下，翻转的存在性已经由 Prokhorov 和 Shokurov 部分证明，但终止性仍未完全建立。在非纯理想的情形下，MMP 甚至可能产生非正规簇作为中间步骤，破坏了程序的基本框架。</p>
+
+<p><strong>失效条件 3：非射影代数空间。</strong>MMP 的标准陈述通常要求 $X$ 是射影簇或至少是 $\mathbb{Q}$-factorial 的代数空间。对于一般的代数空间（如非 $\mathbb{Q}$-factorial 的），$\mathbb{Q}$-Cartier 条件可能不满足，导致 $K_X$ 无法与曲线做交，MMP 的第一步就无法执行。</p>
+
+<p><strong>失效条件 4：计算可实现性。</strong>即使理论上的 MMP 保证终止，实际计算中的瓶颈在于：(a) 确定 Mori 锥的极端射线需要解一个高维凸几何问题；(b) 翻转的局部构造涉及 Rees 代数的层结构，其计算复杂度随维度指数增长。对于维度 $n \geq 5$ 的一般 klt 簇，目前没有任何计算系统能够执行完整的 MMP。</p>
+
+<p><strong>失效条件 5：Mori 纤维化的终止。</strong>当 MMP 进入纤维型收缩阶段时，需要分析纤维的结构。对于高维纤维（纤维维数 $\geq 2$），纤维空间的几何可能非常复杂，导致后续步骤难以控制。Kawamata 的变分理论（Variation of Mori Fiber Spaces）提供了处理这种情况的框架，但其应用需要额外的假设。</p>
+
+<h4>五、正确性的数值验证</h4>
+
+<p>尽管 MMP 的完整正确性依赖于深层定理，但在低维情形下可以进行显式验证。以三维为例，设 $X$ 是一个 $\mathbb{Q}$-factorial 终端三维簇，$D$ 是一个有效 $\mathbb{Q}$-除子。MMP 对 $(X, D)$ 的执行可以分解为有限步，每一步的数值效果可以通过交数计算来追踪。</p>
+
+<p>设 $D_0 = D$，经过第 $i$ 步 MMP 后得到除子 $D_i$ 和簇 $X_i$。定义数值不变量：
+
+$$\delta_i = \max_{C_i \subset X_i} \{-(K_{X_i} + D_i) \cdot C_i\}$$
+
+其中最大值取遍所有 $X_i$ 上的有理曲线。Mori 界保证 $\delta_i \leq 3\dim X_i + 1 = 10$（三维情形）。每步翻转后，虽然 $\delta_i$ 不一定单调递减，但 log discrepancy 的 ASCC 性质保证了某种"意义下的"递减，从而推出终止性。</p>
+
+<p>在实际计算中，可以追踪以下数值序列来验证 MMP 的执行：典范除子与测试曲线的交数 $K_{X_i} \cdot C_i$、翻转前后的 log discrepancy 值、以及例外集维度的变化。这些数值的有界性和单调性是正确性的数值体现。</p>
+
+<h4>六、与 K-stability 和模空间理论的接口</h4>
+
+<p>MMP 不仅是双有理分类的工具，也是连接多个现代数学分支的桥梁。在 K-stability 理论中，Fano 簇的 K-半稳定性等价于其在 MMP 意义下存在 Kähler-Einstein 度量。具体而言，若 $X$ 是一个 Fano 簇（$-K_X$ ample），则 $X$  admits Kähler-Einstein metric 当且仅当 $X$ 是 K-polystable 的。这个结果（Chen-Donaldson-Sun, 2015-2017）将 MMP 的代数操作与微分几何的解析条件联系起来。</p>
+
+<p>在模空间理论中，MMP 被用来构造稳定对的紧化模空间。设 $\overline{M}_{g,n}$ 是亏格 $g$、$n$ 标记点的稳定曲线模空间，其构造本质上是对所有稳定曲线执行 MMP 的结果：从光滑曲线出发，通过收缩 $K$-负性有理曲线（即节点处的 $(-2)$-曲线），得到稳定曲线（允许节点奇异但 $K$ nef）。这个过程是 MMP 在曲线情形下的具体实现。</p>
+
+<p>总结而言，MMP 的正确性建立在特征零 klt 条件下的完整定理链之上，其复杂度在低维情形下可控但在高维情形下计算不可行，其失效条件主要集中在正特征、非 klt 奇异性、以及非射影代数空间等情形。与相邻算法的对照表明，MMP 是终止性证明最为困难的代数几何程序，但其理论深度和广泛应用使其成为现代代数几何的基石之一。</p>

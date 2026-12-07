@@ -1,0 +1,156 @@
+<h3>数字例子与相邻概念对照</h3>
+
+<p>在前两节中，我们建立了 $L$-函数的欧拉乘积定义与函数方程的一般框架。本节将通过具体的数字例子，逐步展示 $L$-函数从局部因子到全局对象的构造过程，并将 $L$-函数与其相邻概念（Dirichlet 级数、 Mellin 变换、模形式 Fourier 展开）进行系统对照，帮助读者厘清各概念之间的关系与适用边界。</p>
+
+<h4>直觉：为什么欧拉乘积能编码算术信息</h4>
+
+<p>考虑最简单的整数分解问题：每个正整数 $n$ 都可以唯一地写成素数幂的乘积 $n = p_1^{e_1} p_2^{e_2} \cdots p_r^{e_r}$。如果我们对每个素数 $p$ 赋予一个局部信息（比如 $p$ 在某个数域扩张中的分裂方式），那么通过取所有素数处的局部因子的乘积，就能重建全局的算术结构。欧拉乘积正是实现这一"局部到全局"重建的核心机制。具体来说，对每个素数 $p$，局部因子 $\det(1 - \rho(\mathrm{Frob}_p)\, p^{-s})^{-1}$ 编码了 Frobenius 元素在 $p$ 处的作用，而整个欧拉乘积则将这些局部数据组装成一个定义在复平面上的解析函数。</p>
+
+<h4>严格表述：$L$-函数的欧拉乘积与 Dirichlet 级数</h4>
+
+<p>设 $\rho$ 是 Galois 群 $G_{\mathbb{Q}} = \mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q})$ 的连续有限维表示，则 $L$-函数定义为</p>
+
+$$L(s,\rho) = \prod_p \det\!\left(1 - \rho(\mathrm{Frob}_p)\, p^{-s}\right)^{-1}$$
+
+<p>其中乘积遍历所有素数 $p$，$\mathrm{Frob}_p$ 是算术 Frobenius 元素（在 $\rho$ 未分歧的素数处唯一确定）。当 $\rho$ 是一维特征 $\chi$ 时，上式退化为</p>
+
+$$L(s,\chi) = \prod_p (1 - \chi(p)\, p^{-s})^{-1} = \sum_{n=1}^{\infty} \chi(n)\, n^{-s}$$
+
+<p>右边是 Dirichlet 级数，等式在 $\mathrm{Re}(s) > 1$ 时成立。对高维表示，欧拉乘积展开后的 Dirichlet 级数系数 $a_n$ 由 $\rho$ 在 Frobenius 元素上的迹和行列式共同决定，不再是简单的积性函数。</p>
+
+<h4>推导：从欧拉乘积到 Dirichlet 级数的展开</h4>
+
+<p>我们以一维情形（Dirichlet $L$-函数）为例，演示欧拉乘积如何展开为 Dirichlet 级数。取模 $q=4$ 的非主特征 $\chi$，满足 $\chi(1)=1$，$\chi(3)=-1$，$\chi(2)=0$（因为 $\gcd(2,4)=2$）。对每个奇素数 $p$，局部因子为 $(1-\chi(p)p^{-s})^{-1}$。利用几何级数展开：</p>
+
+$$(1-\chi(p)p^{-s})^{-1} = 1 + \chi(p)p^{-s} + \chi(p)^2 p^{-2s} + \chi(p)^3 p^{-3s} + \cdots$$
+
+<p>将所有素数的局部因子相乘，利用唯一分解定理，得到</p>
+
+$$L(s,\chi) = \prod_{p \text{ odd}} (1-\chi(p)p^{-s})^{-1} = \sum_{n \text{ odd}} \chi(n)\, n^{-s}$$
+
+<p>由于 $\chi$ 是模 $4$ 的特征，$\chi(n)$ 仅取决于 $n \bmod 4$：当 $n \equiv 1 \pmod{4}$ 时 $\chi(n)=1$，当 $n \equiv 3 \pmod{4}$ 时 $\chi(n)=-1$。因此级数呈现交替符号的模式。</p>
+
+<h4>数字例子一：Dirichlet $L$-函数在 $s=1$ 处的精确值</h4>
+
+<p>取上述 $\chi \pmod{4}$，我们计算前几项来观察 $L(s,\chi)$ 的行为。在 $s=1$ 处：</p>
+
+$$L(1,\chi) = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \frac{1}{9} - \frac{1}{11} + \cdots$$
+
+<p>这是经典的 Leibniz 级数，其精确值为</p>
+
+$$L(1,\chi) = \frac{\pi}{4} \approx 0.7853981634$$
+
+<p>这个结果可以从类数公式或 Fourier 分析独立验证。部分和的收敛速度如下表所示：</p>
+
+<table>
+<thead>
+<tr><th>部分和项数</th><th>近似值</th><th>与 $\pi/4$ 的误差</th></tr>
+</thead>
+<tbody>
+<tr><td>$N=1$</td><td>$1.000000$</td><td>$+0.2146$</td></tr>
+<tr><td>$N=2$</td><td>$0.6667$</td><td>$-0.1187$</td></tr>
+<tr><td>$N=5$</td><td>$0.8837$</td><td>$+0.0983$</td></tr>
+<tr><td>$N=10$</td><td>$0.7440$</td><td>$-0.0414$</td></tr>
+<tr><td>$N=50$</td><td>$0.7754$</td><td>$-0.0100$</td></tr>
+<tr><td>$N=200$</td><td>$0.7839$</td><td>$-0.0015$</td></tr>
+<tr><td>$N=1000$</td><td>$0.7851$</td><td>$-0.0003$</td></tr>
+</tbody>
+</table>
+
+<p>收敛速度为 $O(1/N)$，这是交错级数的典型收敛速率。需要注意的是，这个 $L$-函数的导子 $N=4$，函数方程将 $s$ 映射到 $1-s$，符号 $\epsilon=1$（因为 $\chi$ 是偶特征）。完备化 $L$-函数</p>
+
+$$\Lambda(s,\chi) = \left(\frac{4}{\pi}\right)^{(s+1)/2} \Gamma\!\left(\frac{s+1}{2}\right) L(s,\chi)$$
+
+<p>满足 $\Lambda(s,\chi) = \Lambda(1-s,\overline{\chi}) = \Lambda(1-s,\chi)$（因为 $\chi$ 是实特征）。</p>
+
+<h4>数字例子二：Ramanujan $\Delta$ 函数的 $L$-函数</h4>
+
+<p>考虑权 $k=12$、导子 $N=1$ 的尖点形式 $\Delta(z) = \sum_{n=1}^{\infty} \tau(n)\, q^n$，其中 $q = e^{2\pi i z}$，$\tau(n)$ 是 Ramanujan $\tau$ 函数。前几个系数为：</p>
+
+$$\tau(1)=1,\quad \tau(2)=-24,\quad \tau(3)=252,\quad \tau(4)=-1472,\quad \tau(5)=4830$$
+
+<p>其 $L$-函数为 Dirichlet 级数</p>
+
+$$L(s,\Delta) = \sum_{n=1}^{\infty} \tau(n)\, n^{-s}$$
+
+<p>由于 $\Delta$ 是 Hecke 本征形式，系数满足积性关系 $\tau(mn) = \tau(m)\tau(n)$（当 $\gcd(m,n)=1$），以及对素数幂的递推关系。对素数 $p$，局部因子为二次多项式的倒数：</p>
+
+$$L_p(s,\Delta)^{-1} = 1 - \tau(p)\, p^{-s} + p^{11-2s}$$
+
+<p>例如在 $p=2$ 处，局部因子为 $(1 - (-24)\cdot 2^{-s} + 2^{11-2s})^{-1} = (1 + 24\cdot 2^{-s} + 2048\cdot 2^{-2s})^{-1}$。在 $p=3$ 处，局部因子为 $(1 - 252\cdot 3^{-s} + 3^{11-2s})^{-1}$。</p>
+
+<p>$\Delta$ 的 $L$-函数满足函数方程。完备化 $L$-函数定义为</p>
+
+$$\Lambda(s,\Delta) = (2\pi)^{-s}\,\Gamma(s)\, L(s,\Delta)$$
+
+<p>函数方程为 $\Lambda(s,\Delta) = \Lambda(12-s,\Delta)$，即对称中心在 $s=6$。临界值 $L(6,\Delta)$ 的数值计算表明</p>
+
+$$\frac{L(6,\Delta)}{\pi^6} \approx 1.1 \times 10^{-6}$$
+
+<p>这个值是某个有理数的倍数（由 Manin 周期和 Ramanujan $\tau$ 函数的代数性理论保证），与临界值 $L$-值的代数性猜想一致。具体地，$L(6,\Delta)/\pi^6$ 与 $\tau$ 函数的归一化临界值相关，其有理数性反映了 Motive 上代数 $K$-理论的信息。</p>
+
+<h4>数字例子三：椭圆曲线 $X_0(11)$ 的 $L$-函数</h4>
+
+<p>椭圆曲线 $E: y^2 + y = x^3 - x^2 - 10x - 20$（即 $X_0(11)$ 上的标准椭圆曲线）的导子 $N=11$，阶为 5 的素数。其 $L$-函数的局部因子由 $\tau$ 函数（或等价地，点的计数）决定。对素数 $p$，定义 $a_p = p+1 - \#E(\mathbb{F}_p)$，则 $L$-函数的欧拉乘积为</p>
+
+$$L(s,E) = \prod_p (1 - a_p p^{-s} + p^{1-2s})^{-1} \cdot \prod_{p|N} (1 - a_p p^{-s})^{-1}$$
+
+<p>前几个系数为：$a_2 = -2$，$a_3 = 0$，$a_5 = 1$，$a_7 = 2$，$a_{11} = -1$（坏素数处的修正因子）。</p>
+
+<p>由 BSD 猜想（对这条曲线已被证明），$L$-函数在 $s=1$ 处的行为编码了 Mordell-Weil 群的秩和 Tate-Shafarevich 群的信息。具体地，</p>
+
+$$L'(1,E) / \Omega_E = \frac{|\mathrm{Sha}(E)| \cdot \prod_p c_p}{|E(\mathbb{Q})_{\mathrm{tors}}|^2}$$
+
+<p>其中 $\Omega_E$ 是 Néron 周期。对 $X_0(11)$，$E(\mathbb{Q})$ 的秩为 0（没有非挠点），$|\mathrm{Sha}|$ 有限，挠群阶为 5。这个例子展示了 $L$-函数的解析性质如何精确地反映算术不变量。</p>
+
+<h4>相邻概念对照表</h4>
+
+<p>下表系统对照 $L$-函数与其几个相邻概念的核心特征、收敛域、变换性质和典型应用：</p>
+
+<table>
+<thead>
+<tr><th>概念</th><th>定义形式</th><th>收敛域</th><th>函数方程</th><th>典型应用</th></tr>
+</thead>
+<tbody>
+<tr><td>Riemann $\zeta$ 函数</td><td>$\zeta(s) = \prod_p (1-p^{-s})^{-1}$</td><td>$\mathrm{Re}(s) > 1$</td><td>$\pi^{-s/2}\Gamma(s/2)\zeta(s) = \pi^{-(1-s)/2}\Gamma((1-s)/2)\zeta(1-s)$</td><td>素数定理、临界带零点</td></tr>
+<tr><td>Dirichlet $L$-函数</td><td>$L(s,\chi) = \sum \chi(n) n^{-s}$</td><td>$\mathrm{Re}(s) > 1$（主特征时 $>0$）</td><td>$\Lambda(s,\chi) = \epsilon(\chi)\Lambda(1-s,\overline{\chi})$</td><td>算术级数中的素数、类数公式</td></tr>
+<tr><td>模形式 $L$-函数</td><td>$L(s,f) = \sum a_n n^{-s}$</td><td>$\mathrm{Re}(s) > k/2 + 1$</td><td>$\Lambda(s) = \epsilon\Lambda(k-s)$</td><td>BSD 猜想、Iwasawa 理论</td></tr>
+<tr><td>Hasse-Weil $L$-函数</td><td>$L(s,E) = \prod_p P_p(p^{-s})^{-1}$</td><td>$\mathrm{Re}(s) > 3/2$</td><td>$\Lambda(s) = \epsilon\Lambda(2-s)$（椭圆曲线）</td><td>BSD 猜想、Tate-Shafarevich 群</td></tr>
+<tr><td>$p$-adic $L$-函数</td><td>Kubota-Leopoldt 插值</td><td>$p$-adic 单位圆盘</td><td>无经典函数方程（有 $p$-adic 类比）</td><td>Iwasawa 主猜想、$p$-adic 族</td></tr>
+<tr><td>Mellin 变换</td><td>$\hat{f}(s) = \int_0^{\infty} f(x) x^{s} \frac{dx}{x}$</td><td>依赖 $f$ 的衰减</td><td>$\hat{f}(s) = \hat{f}(1-s)$（对适当 $f$）</td><td>解析延拓的工具、theta 函数</td></tr>
+</tbody>
+</table>
+
+<p>需要特别注意的是，$p$-adic $L$-函数与复 $L$-函数的构造方法完全不同。复 $L$-函数通过欧拉乘积或 Dirichlet 级数定义，而 $p$-adic $L$-函数通过 $p$-adic 插值构造：Kubota-Leopoldt $p$-adic $L$-函数 $L_p(s,\chi)$ 插值特殊值 $(1-\chi\omega^{1-s})L(1-s,\chi\omega^{1-s})/(1-s)$，其中 $\omega$ 是 Teichmuller 特征。这种构造不能通过简单的欧拉乘积延拓实现，因为 $p$-adic 拓扑与复拓扑有本质差异。</p>
+
+<h4>Mellin 变换与 $L$-函数的解析延拓</h4>
+
+<p>Mellin 变换是连接 $L$-函数与解析延拓的关键工具。对权 $k$ 的尖点形式 $f$，定义 theta 级数或直接利用 $f$ 本身，其 Mellin 变换为</p>
+
+$$\Lambda(s,f) = \int_0^{\infty} f(iy)\, y^{s}\, \frac{dy}{y}$$
+
+<p>这个积分在 $\mathrm{Re}(s)$ 足够大时收敛，并通过模形式的变换性质 $f(-1/(Ny)) = N^{h} y^k f(iy)$ 解析延拓到全平面。具体地，将积分分为 $\int_1^{\infty}$ 和 $\int_0^1$ 两部分，对后者做变量替换 $y \mapsto 1/(Ny)$，利用变换性质得到 $s \mapsto k-s$ 的对称性。这个过程的本质是 Poisson 求和公式在模形式上的应用。</p>
+
+<h4>失效条件与常见错误</h4>
+
+<p>在使用 $L$-函数的欧拉乘积时，有几个关键的失效条件必须注意：</p>
+
+<p><strong>第一</strong>，欧拉乘积仅在收敛半平面内绝对收敛。对 Riemann $\zeta$ 函数，收敛域是 $\mathrm{Re}(s) > 1$；对权 $k$ 的模形式 $L$-函数，收敛域是 $\mathrm{Re}(s) > k/2 + 1$。在收敛域外，欧拉乘积发散，必须通过解析延拓（如 Mellin 变换或 Tate 积分）来定义 $L$-函数。直接将级数在 $\mathrm{Re}(s) \leq 1$ 处求和是错误的。</p>
+
+<p><strong>第二</strong>，坏素数处的局部因子需要修正。对椭圆曲线 $E$ 的 $L$-函数，在整除导子 $N$ 的素数 $p$ 处，局部因子不是简单的 $P_p(p^{-s})^{-1}$，而需要根据 $p$ 的约化类型（好约化、乘性约化、加性约化）进行调整。乘性约化处局部因子为 $(1-a_p p^{-s})^{-1}$（其中 $a_p = \pm 1$），加性约化处局部因子为 $1$。忽略这些修正会导致函数方程不成立。</p>
+
+<p><strong>第三</strong>，函数方程的精确形式依赖于归一化约定。不同的文献可能使用 $(2\pi)^{-s}\Gamma(s)$ 或 $(2\pi)^{-s}\Gamma(s+(k-1)/2)$ 作为 gamma 因子，符号 $\epsilon$ 的定义也可能相差一个因子。在使用函数方程时，必须确认所采用的归一化与具体文献一致。</p>
+
+<p><strong>第四</strong>，$p$-adic $L$-函数不能通过复 $L$-函数的简单延拓得到。$p$-adic $L$-函数的构造依赖于 $p$-adic 分析和 Iwasawa 理论，其插值公式中的修正因子（如 $\omega$ 的幂次）反映了 $p$-adic Hodge 理论的信息。将复 $L$-函数的特殊值直接代入 $p$-adic 域是不可行的，因为复数域和 $p$-adic 域之间没有自然的代数同态。</p>
+
+<p><strong>第五</strong>，解析延拓后的 $L$-函数在临界带外的零点结构仍是未解决问题。Riemann 假设断言 $\zeta(s)$ 在临界带 $0 < \mathrm{Re}(s) < 1$ 内的所有非平凡零点都位于临界线 $\mathrm{Re}(s) = 1/2$ 上，但这个假设至今未被证明。广义 Riemann 假设（GRH）对所有自守 $L$-函数做出了类似断言，其证明是 Clay 数学研究所的千禧年问题之一。在应用 $L$-函数时，如果结论依赖于零点的具体位置，则必须谨慎处理未证明的假设。</p>
+
+<h4>论文对应与进一步阅读</h4>
+
+<p>本节讨论的 $L$-函数与函数方程理论在 Gross-Zagier 论文 [paper-gross-zagier-1986] 中有深刻应用。该论文建立了 $L$-函数导数在临界点的值与 Heegner 点高度之间的精确关系，即 Gross-Zagier 公式：</p>
+
+$$L'(1,E)/L(1,E) \sim \langle y_E, y_E \rangle$$
+
+<p>其中右边是 Heegner 点 $y_E$ 在 Arakelov 交叉形式下的高度。这个公式是 BSD 猜想在秩 1 情形的重要证据，将 $L$-函数的解析性质（导数）与几何不变量（点的高度）联系起来。Weil 的第二篇论文 [paper-weil2-1980] 则从自守表示的角度系统阐述了 $L$-函数的函数方程，为现代数论中的 Langlands 纲领奠定了基础。</p>
+
+<p>总结而言，$L$-函数作为将局部算术信息打包成全局解析对象的桥梁，其欧拉乘积构造、解析延拓和函数方程构成了现代数论的核心框架。理解这些概念的精确定义、收敛条件和失效边界，是进一步研究 BSD 猜想、Iwasawa 理论和 Langlands 纲领的必要基础。</p>

@@ -1,0 +1,167 @@
+<h3>粘合与态射 · 算法与计算</h3>
+
+<p>概形理论的核心操作——粘合与态射——在抽象层面具有惊人的优雅，但一旦进入具体计算，问题便变得极其复杂。二十世纪六十年代以来，代数几何学家发展出一系列算法工具，使得仿射概形的粘合、概形态射的验证、以及纤维积的构造能够在计算机辅助下完成。本段将系统梳理这些算法与计算方法的数学基础、历史脉络、当前进展以及尚未解决的核心困难。</p>
+
+<p><strong>一、粘合的算法框架</strong></p>
+
+<p>概形的粘合本质上是将一族仿射概形 $\{X_i\}_{i \in I}$ 沿开浸入粘贴为整体概形。关键数据包括：重叠部分 $U_{ij} \subseteq X_i$、粘合同构 $\varphi_{ij}: U_{ij} \to U_{ji}$、以及相容性条件（上循环条件）：</p>
+
+<p>$$\varphi_{ik} = \varphi_{jk} \circ \varphi_{ij} \quad \text{在} \quad U_{ij} \cap U_{ik} \text{上成立}$$</p>
+
+<p>对任意 $\sigma \in I$，其中 $\varphi_{ii} = \mathrm{id}$。这个条件在环论层面的翻译是：设 $U_{ij} = D(f_j) \subseteq \operatorname{Spec} A_i$，粘合同构对应环同态 $\varphi_{ij}^*: (A_i)_{f_j} \to (A_j)_{f_i}$，则上循环条件要求对每个三元组 $(i,j,k)$，两个从 $(A_i)_{f_j f_k}$ 到 $(A_k)_{f_i f_j}$ 的限制映射相等。这是一个有限可检验的条件——只需验证有限多个环同态的相等性，而环同态的相等性可以通过检验生成元在目标环中的像来完成。</p>
+
+<p>然而，真正的计算困难不在相容性检验，而在<strong>粘合结果的显式描述</strong>。粘合后的概形 $X$ 不再是仿射的（除非退化情形），因此无法用单个环来完全刻画。我们需要的是：(1) 一个覆盖 $\{X_i\}$；(2) 每个 $X_i$ 上的结构层 $\mathcal{O}_{X_i}$；(3) 截面粘合规则。当覆盖中的仿射开集足够多时，全局截面 $\Gamma(X, \mathcal{O}_X)$ 的计算变成了层上同调问题，而层上同调的算法计算至今仍是活跃的研究领域。</p>
+
+<p><strong>二、射影概形与 Hilbert 多项式方法</strong></p>
+
+<p>最成功的一类粘合计算围绕射影概形展开。设 $S = k[x_0, \ldots, x_n]$ 为分次多项式环，射影空间 $\mathbb{P}^n_k = \operatorname{Proj} S$ 由 $n+1$ 个仿射开集 $U_i = D_+(x_i)$ 粘合而成，每个 $U_i \cong \mathbb{A}^n_k$。粘合映射为坐标变换：在 $U_i \cap U_j$ 上，从 $U_i$ 的坐标 $(x_1/x_i, \ldots, \hat{x_i/x_i}, \ldots, x_n/x_i)$ 到 $U_j$ 的坐标通过除以 $x_j/x_i$ 来过渡。</p>
+
+<p>更一般的射影概形 $X \subseteq \mathbb{P}^n_k$ 由齐次理想 $I \subseteq S$ 定义，其计算核心是 <strong>Hilbert 函数</strong>。对每个整数 $d$，定义</p>
+
+<p>$$h_X(d) = \dim_k (S/I)_d$$</p>
+
+<p>其中 $(S/I)_d$ 是商环的第 $d$ 次齐次分量。Hilbert 定理（Hilbert, 1890）保证存在唯一多项式 $P_X(d)$，使得 $h_X(d) = P_X(d)$ 对所有充分大的 $d$ 成立。这个多项式的首项系数 $e$（次数为 $\dim X$）定义了概形的<strong>度</strong>，而次低系数则编码了算术亏格等不变量。</p>
+
+<p>Hilbert 多项式的计算直接关联到 Gröbner 基算法。给定 $S$ 中理想 $I$ 的生成元集，Buchberger 算法（1965）通过 Buchberger 准则计算 Gröbner 基，从而可以读出每个齐次分量的维数。Macaulay 2 和 Singular 等计算机代数系统正是基于此实现了射影概形的 Hilbert 多项式计算、正则性计算和维度判定。</p>
+
+<p><strong>三、概形态射的表示与验证</strong></p>
+
+<p>概形态射 $f: X \to Y$ 由连续映射 $f: X \to Y$ 和层态射 $f^\#: \mathcal{O}_Y \to f_* \mathcal{O}_X$ 组成。当 $X = \operatorname{Spec} B$，$Y = \operatorname{Spec} A$ 均为仿射时，态射等价于环同态 $\varphi: A \to B$。此时验证态射的性质（如有限性、平坦性、光滑性）归结为对环同态的代数检验：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th style="padding: 8px; background: #f0f0f0;">态射性质</th>
+<th style="padding: 8px; background: #f0f0f0;">仿射情形的代数条件</th>
+<th style="padding: 8px; background: #f0f0f0;">算法可检验性</th>
+<th style="padding: 8px; background: #f0f0f0;">主要计算工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 8px;">有限型</td>
+<td style="padding: 8px;">$B$ 作为 $A$-代数是有限生成的</td>
+<td style="padding: 8px;">完全可检验</td>
+<td style="padding: 8px;">Gröbner 基</td>
+</tr>
+<tr>
+<td style="padding: 8px;">有限态射</td>
+<td style="padding: 8px;">$B$ 作为 $A$-模是有限生成的</td>
+<td style="padding: 8px;">完全可检验</td>
+<td style="padding: 8px;">模的消去理论</td>
+</tr>
+<tr>
+<td style="padding: 8px;">平坦性</td>
+<td style="padding: 8px;">$B$ 作为 $A$-模是平坦的</td>
+<td style="padding: 8px;">Noether 局部情形可检验</td>
+<td style="padding: 8px;">Tor 函子计算</td>
+</tr>
+<tr>
+<td style="padding: 8px;">光滑性</td>
+<td style="padding: 8px;">Jacobi 矩阵在闭点处满秩</td>
+<td style="padding: 8px;">完全可检验</td>
+<td style="padding: 8px;">线性代数</td>
+</tr>
+<tr>
+<td style="padding: 8px;">闭浸入</td>
+<td style="padding: 8px;">$\varphi$ 是满射，核为理想</td>
+<td style="padding: 8px;">完全可检验</td>
+<td style="padding: 8px;">理想运算</td>
+</tr>
+<tr>
+<td style="padding: 8px;">开浸入</td>
+<td style="padding: 8px;">局部化为 $A_f \to B_g$ 的同构</td>
+<td style="padding: 8px;">可检验但需覆盖</td>
+<td style="padding: 8px;">局部环运算</td>
+</tr>
+</tbody>
+</table>
+
+<p>对于非仿射概形之间的态射，问题变得复杂得多。态射必须通过仿射开覆盖上的环同态来局部描述，然后验证这些局部数据在重叠部分的一致性。这本质上回到了粘合问题：态射的像的粘合是否与目标概形的粘合相容。</p>
+
+<p><strong>四、纤维积的计算</strong></p>
+
+<p>概形的纤维积 $X \times_Y Z$ 是粘合理论的重要应用。对仿射概形 $\operatorname{Spec} B$ 和 $\operatorname{Spec} C$ 在 $\operatorname{Spec} A$ 上的纤维积为 $\operatorname{Spec}(B \otimes_A C)$。这个张量积的计算是交换代数的基本操作，但非仿射情形的纤维积需要粘合：选取 $Y$ 的仿射开覆盖 $\{V_\alpha\}$，则 $X \times_Y Z$ 可由 $\{(f^{-1}(V_\alpha) \cap g^{-1}(V_\alpha))\}$ 覆盖，各块上的环为 $B_\alpha \otimes_A C_\alpha$，粘合映射由张量积的泛性质自动给出。</p>
+
+<p>具体例子：射影直线 $\mathbb{P}^1_k$ 与仿射直线 $\mathbb{A}^1_k$ 在点 $\operatorname{Spec} k$ 上的纤维积。利用 $\mathbb{P}^1_k = U_0 \cup U_1$，$U_0 \cong \mathbb{A}^1$，$U_1 \cong \mathbb{A}^1$，粘合映射为 $t \mapsto 1/t$（在 $k[t, t^{-1}]$ 上），纤维积的每个仿射块为 $\operatorname{Spec}(k[t] \otimes_k k[s]) = \operatorname{Spec} k[t,s]$，粘合仍由 $t \mapsto 1/t$ 给出第二个坐标，结果是一个曲面。</p>
+
+<p><strong>五、上同调与粘合的深层计算</strong></p>
+
+<p>粘合理论的最深层计算涉及层上同调。Cech 上同调是计算凝聚层上同调的标准工具。给定仿射开覆盖 $\mathcal{U} = \{U_i\}$ 和凝聚层 $\mathcal{F}$，Cech 复形</p>
+
+<p>$$0 \to \Gamma(X, \mathcal{F}) \to \bigoplus_i \mathcal{F}(U_i) \to \bigoplus_{i<j} \mathcal{F}(U_{ij}) \to \cdots$$</p>
+
+<p>的第 $p$ 项为 $\bigoplus_{i_0 < i_1 < \cdots < i_p} \mathcal{F}(U_{i_0 \cdots i_p})$。Serre 的 GAGA 原理（Serre, 1955）和有限性定理（Grothendieck, 1957 的 EGA III）保证了当覆盖由射影空间的标准仿射开集组成时，Cech 上同调计算代数上同调 $H^p(X, \mathcal{F})$。</p>
+
+<p>计算中的关键困难在于：当覆盖集数目 $n$ 增大时，Cech 复形的规模以 $2^n$ 增长。对 $\mathbb{P}^n$ 的标准覆盖（$n+1$ 个仿射开集），最高非零上同调维数为 $\binom{n+1}{n} = n+1$（对 $\mathcal{O}(-n-1)$ 层），但中间步骤的模块规模可能非常大。Macaulay 2 中的 Cech 复形实现使用了稀疏矩阵技术和分次模的度过滤来管理这种组合爆炸。</p>
+
+<p><strong>六、形式粘合与完备化</strong></p>
+
+<p>形式粘合是 Grothendieck 在 EGA（1961-1967）中发展的另一类粘合。与通常粘合不同，形式粘合沿闭子集进行，其输出不是概形而是形式概形。形式函数原理（EGA III, 第 5 部分）指出：在适当有限性条件下，形式概形上的态射可以唯一代数化。这为粘合提供了"局部到整体"的代数化路径。</p>
+
+<p>具体而言，设 $X$ 为沿闭子概形 $X_0$ 的形式完备概形，$A$ 为 $X_0$ 的形式邻域中的坐标环。形式粘合的算法实现需要计算完备局部环之间的同态，这涉及 $I$-adic 拓扑下的收敛性问题。在计算机代数中，这对应于幂级数环上的运算，Macaulay 2 通过截断到有限阶 $I^n/I^{n+1}$ 来近似处理。</p>
+
+<p><strong>七、当前计算瓶颈与开放问题</strong></p>
+
+<p>概形粘合与态射的算法计算面临以下核心困难：</p>
+
+<p>第一，<strong>非仿射性的本质困难</strong>。粘合结果通常不是仿射概形，因此无法用单个环来编码。虽然可以通过仿射开覆盖来描述，但覆盖的选择不是唯一的，不同覆盖之间的比较本身就是一个非平凡的计算问题。</p>
+
+<p>第二，<strong>粘合的规范表示问题</strong>。给定粘合数据，如何找到"最小"的仿射覆盖？这与概形的不可约分量的计算相关，而不可约性判定在一般情形下是指数时间困难问题。对超曲面等特殊类概形，已有基于 Hilbert 多项式和正则性的多项式时间算法（Eisenbud–Sturmfels, 1990s），但一般情形仍开放。</p>
+
+<p>第三，<strong>导出概形与无穷范畴</strong>。Voevodsky（2014）的未解决定理（Univalent Foundations）和 Lurie 的导出代数几何（2009-2017）将概形理论推广到导出概形和谱概形。在这些框架中，粘合涉及无穷范畴中的极限和余极限，传统的有限步算法不再直接适用。到 2024 年为止，导出概形的粘合仍缺乏系统性的计算机实现。</p>
+
+<p>第四，<strong>模空间的粘合</strong>。模空间（如 Deligne–Mumford 空间 $\overline{M}_g$）的构造本质上是大范围的粘合操作，涉及无限多个点的稳定子群和轨道空间。Alper 的 Halpern–Lurie–Heinloth 框架（2021-2023）给出了叠的模空间的存在性定理，但具体的计算——例如 $\overline{M}_g$ 的 Chow 环或上同调环——仍主要依赖手工构造和几何技巧，而非通用算法。</p>
+
+<p><strong>八、历史总结与展望</strong></p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th style="padding: 8px; background: #f0f0f0;">年代</th>
+<th style="padding: 8px; background: #f0f0f0;">里程碑</th>
+<th style="padding: 8px; background: #f0f0f0;">人物</th>
+<th style="padding: 8px; background: #f0f0f0;">对粘合/态射计算的贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 8px;">1890</td>
+<td style="padding: 8px;">Hilbert 多项式定理</td>
+<td style="padding: 8px;">Hilbert</td>
+<td style="padding: 8px;">射影概形粘合的数值不变量</td>
+</tr>
+<tr>
+<td style="padding: 8px;">1960-67</td>
+<td style="padding: 8px;">EGA/SGA 纲领</td>
+<td style="padding: 8px;">Grothendieck</td>
+<td style="padding: 8px;">粘合的公理化框架与形式粘合</td>
+</tr>
+<tr>
+<td style="padding: 8px;">1965</td>
+<td style="padding: 8px;">Buchberger 算法</td>
+<td style="padding: 8px;">Buchberger</td>
+<td style="padding: 8px;">Gröbner 基使仿射运算可机器化</td>
+</tr>
+<tr>
+<td style="padding: 8px;">1990s</td>
+<td style="padding: 8px;">Macaulay 2 / Singular</td>
+<td style="padding: 8px;">Grayson 等 / Decker 等</td>
+<td style="padding: 8px;">概形运算的计算机实现</td>
+</tr>
+<tr>
+<td style="padding: 8px;">2009-17</td>
+<td style="padding: 8px;">导出代数几何</td>
+<td style="padding: 8px;">Lurie</td>
+<td style="padding: 8px;">粘合推广到无穷范畴层面</td>
+</tr>
+<tr>
+<td style="padding: 8px;">2021-23</td>
+<td style="padding: 8px;">模空间新框架</td>
+<td style="padding: 8px;">Alper, Halpern-Leistner, Heinloth</td>
+<td style="padding: 8px;">叠的粘合存在性定理</td>
+</tr>
+</tbody>
+</table>
+
+<p>综观全局，概形粘合与态射的算法计算经历了从纯手工（Grothendieck 时代）到计算机辅助（Gröbner 基时代）再到无穷范畴挑战（导出代数几何时代）的三个阶段。每个阶段都扩展了可计算的范围，同时也揭示了更深层的不可判定性。可以预见，随着同伦类型论与代数几何的进一步融合，粘合理论的计算将面临全新的数学结构——那些结构或许不再允许有限的算法描述，但将提供更深刻的几何洞察。</p>

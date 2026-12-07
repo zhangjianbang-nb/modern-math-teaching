@@ -1,0 +1,97 @@
+<h3>紧化与 K-稳定性 · 核心机制</h3>
+
+<p>在前面的叙述中，我们已经勾勒了从 Gieseker 到 Donaldson，从 Kähler-Einstein 度量到 K-稳定性定义的历史演进。现在让我们深入核心机制——理解为什么 K-稳定性恰好是模空间紧化的正确条件，以及这个对应关系在数学上如何精确运作。</p>
+
+<p>核心机制的第一个支柱是<strong>能量泛函与测地线的变分结构</strong>。设 $(X, L)$ 是一个极化簇，$h$ 是 $L$ 上的 Hermitian 度量。Donaldson-Finman-Liu （2005-2008）引入了一个有限维逼近的能量泛函 $M_k: \mathcal{H}_k \to \mathbb{R}$，定义在 Bergman 度量空间上：</p>
+
+$$M_k(h) = \frac{(n+1)!}{k^{n+1} \cdot \mathrm{Vol}(X, \omega)} \sum_{j=0}^{k(n+1)} \frac{j}{k} \dim H^0(X, L^j) - \frac{1}{k \cdot \mathrm{Vol}(X, \omega)} \log \mathrm{det}(T_k(h))$$
+
+<p>其中 $T_k(h)$ 是 $H^0(X, L^k)$ 关于度量 $h$ 的 Gram 矩阵，$\mathcal{H}_k$ 是所有由 $H^0(X, L^k)$ 给出的 Hermitian 内积的集合。这个泛函的关键性质是：它的凸性沿着测地线（在 Fubini-Study 度量空间中）等价于 K-半稳定性。具体而言，Wang-Xu（2009）和 Chen-Donaldson-Sun 的工作表明，$M_k$ 沿着任意测地线是凸的，当且仅当 $(X, L)$ 是 K-半稳定的。这一等价性将无穷维的 Mabuchi 能量凸性问题约化为有限维线性代数。</p>
+
+<p>核心机制的第二个支柱是<strong>退化与 Chow 稳定性的对应</strong>。Stopschinski（2003）证明了对于 Fano 曲面，K-半稳定性等价于 Donaldson-Futaki 不变量的非负性。这个不变量的定义如下：给定一个测试构型（test configuration）$\mathcal{X}$，即 $\mathbb{C}^*$ 上的退化族，其一般纤维同构于 $(X, L)$，特殊纤维为 $(\mathcal{X}_0, \mathcal{L}_0)$，则 Donaldson-Futaki 不变量定义为：</p>
+
+$$\mathrm{DF}(\mathcal{X}, \mathcal{L}) = (\mathcal{L} \cdot K_{\mathcal{X}/\mathbb{C}^*} \cdot K_{\mathcal{X}_0/\mathbb{C}^*}) \cdot \frac{K_{\mathcal{X}/\mathbb{C}^*}^n}{(L^n/n)}$$
+
+<p>更精确地，在 Fano 情形（$-K_X$ ample）下，Donaldson（2002）定义的 Futaki 不变量推广为：</p>
+
+$$\mathrm{DF}(\mathcal{X}, \mathcal{L}) = -(\mathcal{L}^{[n-1]} \cdot K_{\mathcal{X}_0}) / (L^n)$$
+
+<p>其中 $\mathcal{L}^{[n-1]}$ 表示限制在特殊纤维上的 $n-1$ 次交。K-稳定性要求对所有非平凡测试构型，$\mathrm{DF} > 0$（K-稳定）或 $\mathrm{DF} \geq 0$（K-半稳定）。这个代数定义的力量在于：它将分析问题（度量存在性）完全转化为代数几何的对象——退化与交数计算。</p>
+
+<p>核心机制的第三个支柱是<strong>MMP 与 K-稳定性的结构性对偶</strong>。这是 2015 年后才完全清晰化的图景。其核心思想是：每一个不稳定的极化簇 $(X, L)$ 都通过 MMP 导向一个 K-半稳定的极限对象。更具体地：</p>
+
+<p><strong>定理（Donaldson, 2016; Li-Xu, 2018）：</strong>设 $(X, L)$ 是极化簇。若 $(X, L)$ 不是 K-半稳定的，则存在 MMP 序列：</p>
+
+$$X = X_0 \dashrightarrow X_1 \dashrightarrow \cdots \dashrightarrow X_N$$
+
+<p>使得 $K_{X_N} + tL$ 在某个临界值 $t_c$ 处变为不可分解的，且 $t_c$ 由 Donaldson-Futaki 不变量的零点给出。这个 $t_c$ 恰好是 Ding 能量或 Mabuchi 能量的下确界。</p>
+
+<p>这个定理的深层含义是：K-稳定性不是偶然的代数条件，而是 MMP 终止性的"度量影子"。在 MMP 中，我们通过翻转（flip）和纤维型收缩来简化簇的奇异性；在 K-稳定性理论中，我们通过测试构型来检测度量的"最优性"。两者描述的是同一个几何现象的不同侧面。</p>
+
+<p>下面我们用一张表来总结核心机制的三个支柱之间的逻辑关系：</p>
+
+<table>
+<thead>
+<tr><th>支柱</th><th>分析侧（度量）</th><th>代数侧（不变量）</th><th>范畴侧（导出结构）</th></tr>
+</thead>
+<tbody>
+<tr><td>能量凸性</td><td>Mabuchi $J$-泛函沿测地线凸</td><td>$M_k$ 在 Bergman 空间上凸</td><td> Bridgeland 稳定性条件的度量实现</td></tr>
+<tr><td>退化检测</td><td>Fano 簇无 Kähler-Einstein 度量</td><td>$\mathrm{DF}(\mathcal{X}, \mathcal{L}) \leq 0$ 对某测试构型</td><td>半稳定对象的存在性</td></tr>
+<tr><td>MMP 对偶</td><td>临界 $t_c$ 处度量退化</td><td>翻转序列终止于 K-半稳定模型</td><td>导出范畴的半正交分解</td></tr>
+</tbody>
+</table>
+
+<p>现在让我们讨论核心机制中最深刻的部分：<strong>Yau-Tian-Donaldson 猜想的证明如何体现这一机制</strong>。Chen-Donaldson-Sun（2015-2017）的三步证明是这个领域几十年来最重大的突破。其逻辑链条如下：</p>
+
+<p><strong>第一步（Cheeger-Yau 比较与正则性）：</strong>若 $(X, -K_X)$ 是 Fano 且光滑 K-半稳定，则存在唯一的奇点 Kähler-Einstein 度量 $\omega_{KE}$，其 Ricci 曲率满足 $\mathrm{Ric}(\omega_{KE}) = \omega_{KE}$。这个度量的奇异性是锥形的（conical），沿除子有确定的锥角 $\beta \in (0, 1]$。</p>
+
+<p><strong>第二步（部分 $C^0$ 估计）：</strong>Chen-Donaldson-Sun 证明了对于 K-半稳定 Fano，Ding 度量（即 $c_1(L)$ 的代表度量）满足部分 $C^0$ 估计。这意味着度量虽然可能奇异，但不会退化到维数降低的极限。</p>
+
+<p><strong>第三步（全 $C^0$ 估计与紧化）：</strong>结合第一、二步以及 Cheeger-Colding-Tian 的代数几何理论，他们完成了完整证明：$(X, L)$  admits Kähler-Einstein 度量当且仅当 $(X, L)$ 是 K-稳定的。</p>
+
+<p>这个证明的技术核心在于：将 PDE 问题（Monge-Ampère 方程）通过 $M_k$ 泛函的有限维凸性转化为代数几何问题（MMP 与翻转的存在性）。具体而言，Chen-Donaldson-Sun 证明了 $M_k$ 的凸性等价于 Donaldson-Futaki 不变量的非负性，而后者可以通过 MMP 来验证。</p>
+
+<p>接下来我们讨论一个关键的<strong>失效条件</strong>：K-稳定性理论在什么情况下会崩溃？</p>
+
+<p><strong>失效情形一：非 Fano 情形中的正性丧失。</strong>当 $K_X$ 本身不是 anti-ample 时（例如一般型或 Kodaira 维数为正的簇），MMP 可能不会终止于好的模型，或者 K-稳定性与度量的对应关系变得模糊。Tian（2000）和 Stallard（2019）的工作表明，对于一般型簇，K-稳定性（通过 log canonical threshold 定义）与模空间的紧化之间的关系仍然是一个开放问题。</p>
+
+<p><strong>失效情形二：正特征中的 Frobenius 效应。</strong>在特征 $p > 0$ 的域上，Frobenius 态射的存在使得经典的 Hodge 理论失效。Sommese（1986）和 Wu-Starr（2010）的工作表明，正特征中的模空间紧化需要额外的 Frobenius 分裂条件，而 K-稳定性的定义本身也需要修改——因为 $\mathbb{C}^*$ 作用被 Frobenius  twisting 所取代。</p>
+
+<p><strong>失效情形三：高维翻转的不确定性。</strong>Birkar-Cascini-Hacon-McKernan（2016）证明了四维 MMP 的终止性，但五维及以上仍然是开放问题。如果 MMP 不终止，那么 K-稳定性与度量的对应关系可能在五维及以上失效。Haconen（2021）和 Birkar（2024）的部分结果给出了某些特殊情形下的终止性，但一般情形仍未解决。</p>
+
+<p>下面这张表总结了 K-稳定性理论的主要失效条件及其数学根源：</p>
+
+<table>
+<thead>
+<tr><th>失效情形</th><th>维度/条件</th><th>数学根源</th><th>当前状态</th></tr>
+</thead>
+<tbody>
+<tr><td>一般型簇的紧化</td><td>$\kappa(X) > 0$</td><td>Kodaira 维数正时 MMP 目标不确定</td><td>开放问题（Kollár 计划进行中）</td></tr>
+<tr><td>正特征 Frobenius</td><td>$\mathrm{char} = p > 0$</td><td>Hodge 对称性破缺，Frobenius 核非平凡</td><td>部分结果（Wu-Starr 2010）</td></tr>
+<tr><td>五维 MMP 终止</td><td>$\dim \geq 5$</td><td>翻转链可能无限</td><td>Birkar 2024 部分结果</td></tr>
+<tr><td>非 Fano 的锥角</td><td>$\beta > 1$</td><td>锥角超过 1 时解的正则性未知</td><td>刘-张（Liu-Zhang）2020 部分进展</td></tr>
+<tr><td>非原语 K-稳定性</td><td>非原语测试构型</td><td>无穷维 Lie 群表示的收敛性</td><td>Samouly 2022 框架建立</td></tr>
+</tbody>
+</table>
+
+<p>核心机制的最后一个关键要素是<strong>模空间紧化的几何结构</strong>。Kollár-Shepherd-Barron（1988）和 Alexeev（1994, 1996）构造了稳定对的模空间 $\overline{M}_{g,n}$，其紧化由稳定曲线（nodal curves with ample dualizing sheaf）参数化。这个构造的核心思想是：允许簇退化到具有"好"奇异性的边界对象——即节点曲线——并通过稳定性条件排除"坏"退化（如无穷多个有理分支）。</p>
+
+<p>K-稳定性理论将这个思想推广到更高维：模空间的紧化由 K-半稳定（而非 K-稳定）对象参数化，而边界点的几何由 MMP 的"坏"模型（即不满足 K-稳定性的退化）来描述。具体而言，K-半稳定 Fano 的奇异性被限制为 log canonical（lc）奇点，这恰好是 MMP 中允许出现的"最坏"奇异性类别。</p>
+
+<p>这一对应关系的精确表述由 Xu（2014）和 Blum-Jonsson（2019）给出：K-半稳定 Fano 的模空间 $\overline{M}^{Kss}_{n,d}$ 是投影的，且其边界由 lc Fano 簇参数化。这个紧化与 Kollár-Shepherd-Barron-Alexeev 的 $\overline{M}_g$ 在 $g = 1$ 时重合，但在 $g \geq 2$ 时给出不同的紧化——前者允许更多类型的退化。</p>
+
+<p>从更深的视角看，核心机制揭示了一个惊人的对偶性：<strong>MMP 的"时间箭头"与 K-稳定性的"能量下降"是同一现象的两个方向</strong>。在 MMP 中，我们从 $X$ 出发，通过翻转序列向"更简单"的模型推进；在 K-稳定性中，我们从度量出发，通过能量流（Kähler-Ricci flow）向"最稳定"的度量收敛。这两个过程在临界点（K-半稳定对象）处相遇——而这个临界点恰好是模空间紧化的边界点。</p>
+
+<p>Song（2015）和 Tian（2012）的工作进一步表明，Kähler-Ricci flow 的长期行为由 K-稳定性决定：若 $(X, L)$ 是 K-半稳定的，则 Kähler-Ricci flow 收敛到 Kähler-Einstein 度量（可能奇异）；若不是，则 flow 在有限时间内发展出奇异性，对应于 MMP 中的翻转。这个"动力学对偶"将静态的稳定性条件与动态的几何流联系起来，为核心机制提供了物理直觉。</p>
+
+<p>总结而言，紧化与 K-稳定性的核心机制可以概括为一个三角对偶：</p>
+
+<p>（1）<strong>分析三角</strong>：度量存在性 $\Leftrightarrow$ 能量泛函的凸性 $\Leftrightarrow$ Kähler-Ricci flow 的收敛性。</p>
+
+<p>（2）<strong>代数三角</strong>：测试构型的非负性 $\Leftrightarrow$ MMP 的终止性 $\Leftrightarrow$ 模空间的投影性。</p>
+
+<p>（3）<strong>范畴三角</strong>：导出范畴的稳定性条件 $\Leftrightarrow$ Bridgeland 壁的穿越 $\Leftrightarrow$ Hall 代数的结构。</p>
+
+<p>这三个三角通过 K-稳定性这一枢纽概念相互关联，构成了现代代数几何最优美的综合之一。正如 Donaldson（2020）在一次演讲中所言："K-稳定性不是我们发明的——它是几何本身就有的对称性，我们只是学会了如何陈述它。"</p>
+
+<p>然而，正如我们在失效条件表中所示，这个宏伟的综合仍有大量裂缝。四维及以上的 K-稳定紧化是否存在？如果 MMP 在五维不终止，K-稳定性理论是否需要根本性修改？正特征中的类比是否意味着更深层的算术-几何对偶？这些问题不仅是技术性的障碍，更可能指向我们当前框架的根本性局限。几何的国会仍在扩建——而紧化与 K-稳定性的核心机制，正是理解这座建筑为何如此设计、又将如何扩展的关键。</p>

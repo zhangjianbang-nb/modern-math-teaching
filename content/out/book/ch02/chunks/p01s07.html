@@ -1,0 +1,157 @@
+<h3>从簇到概形 · 未来与自测</h3>
+
+<p>概形理论从 1958 年 Grothendieck 的 <em>FAC</em>（Fondements d'Algèbre Géométrique, <em>Publications Mathématiques de l'IHÉS</em>, vol. 4 与 vol. 8, 1960--1961）算起，至今已经走过了六十余年的历程。在这段历程中，概形不仅成为代数几何的标准语言，而且渗透到数论、表示论、数学物理等广泛领域。本节的目的不是再引入新的概念，而是对整个第一部分"从簇到概形"做系统回顾，并通过一组自测题帮助读者检验理解、发现自己的薄弱点。我们将把历史线索、核心机制、关键定理与开放争议编织在一起，形成一幅可供反复查阅的知识地图。</p>
+
+<h4>一、从经典簇到概形：历史脉络的凝缩回顾</h4>
+
+<p>代数几何的核心张力在于：几何直觉要求我们研究"空间"，而代数工具要求我们操作"环"。经典代数几何（19 世纪至 20 世纪中叶）通过仿射簇与射影簇在这两者之间架桥，但它面临三重根本困难：</p>
+
+<ol>
+  <li><strong>域的限制</strong>：经典理论通常假设基域是代数闭域（如 $\mathbb{C}$），而数论中自然出现的域是 $\mathbb{Q}$、$\mathbb{F}_p$ 或它们的有限扩张。在 $\mathbb{F}_p$ 上，方程 $x^2 + 1 = 0$ 当 $p \equiv 3 \pmod{4}$ 时无解，簇的"点"不够丰富。</li>
+  <li><strong>重数与退化</strong>：两条曲线相切时，交集的"点"应该被计为二重还是保留为一个点？经典簇理论无法自然地处理带重数的交点，而概形通过局部环 $\mathcal{O}_{X,x}$ 的结构自动编码了重数信息。</li>
+  <li><strong>函子性缺失</strong>：经典簇范畴中，态射的定义不够灵活，难以构造自然的参数空间（模空间）。概形理论通过引入相对结构与函子视角，使得模空间问题变得可系统研究。</li>
+</ol>
+
+<p>Grothendieck 的解决方案是将"点"重新定义为素理想，将"函数"重新定义为局部环中的元素。具体地，对于交换环 $A$，仿射概形 $\operatorname{Spec} A$ 的点集是 $A$ 的全部素理想的集合，而结构层 $\mathcal{O}_{\operatorname{Spec} A}$ 在基本开集 $D(f) = \{ \mathfrak{p} \in \operatorname{Spec} A : f \notin \mathfrak{p} \}$ 上赋值 $A_f$（$A$ 在 $f$ 处的局部化）。这一构造的核心公式为：</p>
+
+$$\mathcal{O}_{\operatorname{Spec} A}(D(f)) = A_f = A\left[\frac{1}{f}\right] = \left\{ \frac{a}{f^n} : a \in A,\; n \geq 0 \right\}$$
+
+<p>当 $A = \mathbb{C}[x_1, \ldots, x_n]/I$ 时，$\operatorname{Spec} A$ 的闭点（极大理想对应的点）与经典仿射簇 $V(I) \subset \mathbb{C}^n$ 的点一一对应（由 Hilbert 零次定理保证），但 $\operatorname{Spec} A$ 还额外包含非闭点（素理想对应的点），这些点对应簇的子簇。换言之，概形把"点和点之间的关系"直接内化到空间本身的结构中，而经典簇理论需要借助 Zariski 拓扑来间接捕捉这种关系。</p>
+
+<h4>二、核心机制对照表</h4>
+
+<p>下表总结了从经典簇到概形过渡中几个关键的机制性提升。每一行展示一个方面在两种框架下的处理方式，帮助读者建立清晰的对照。</p>
+
+<table>
+<thead>
+<tr><th>方面</th><th>经典簇（Var. over $k = \bar{k}$）</th><th>概形（Scheme）</th><th>提升的关键</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td>点的定义</td>
+  <td>极大理想（闭点），即 $k$-代数同态 $\operatorname{Hom}_{k\text{-alg}}(A, k)$</td>
+  <td>素理想 $\mathfrak{p} \subset A$，包含闭点与非闭点</td>
+  <td>子簇成为空间中的点，几何层次内嵌</td>
+</tr>
+<tr>
+  <td>函数值</td>
+  <td>有理函数在正则点处取值</td>
+  <td>结构层 $\mathcal{O}_X$ 的截面，每个点携带完整局部环 $\mathcal{O}_{X,x}$</td>
+  <td>奇点、重数、形式信息统一处理</td>
+</tr>
+<tr>
+  <td>基域推广</td>
+  <td>需要 $k$ 代数闭</td>
+  <td>任意交换环 $A$ 均可，包括 $\mathbb{Z}$、$\mathbb{Z}_p$、$k[t]/(t^2)$</td>
+  <td>算术概形 $\operatorname{Spec} \mathbb{Z}$ 与几何概形统一</td>
+</tr>
+<tr>
+  <td>纤维积</td>
+  <td>需要验证非空性与不可约性</td>
+  <td>$X \times_S Y = \operatorname{Spec}(A \otimes_C B)$ 总存在，可能为空</td>
+  <td>极限存在性保证范畴论工具可用</td>
+</tr>
+<tr>
+  <td>平坦性</td>
+  <td>难以定义，通常回避</td>
+  <td>$\mathcal{O}_{X,s}$ 作为 $\mathcal{O}_{S,f(s)}$-模是平坦模</td>
+  <td>退化族与模空间理论的基础</td>
+</tr>
+<tr>
+  <td>上同调</td>
+  <td>Serre 的凝聚层上同调（1953--1955）</td>
+  <td>Grothendieck 拓扑与谱序列，EGA/SGA 体系</td>
+  <td>有限性定理、对偶性定理等深层结果</td>
+</tr>
+</tbody>
+</table>
+
+<p>值得强调的是，概形并非简单地"推广"簇——它改变了对"什么是几何对象"的根本理解。在经典框架下，一个簇就是多项式方程组的解集；在概形框架下，一个概形是一个局部同构于仿射概形的赋环空间 $(X, \mathcal{O}_X)$，其中局部环的结构本身携带了几何信息。这种从"外延定义"（解集）到"内涵定义"（带环空间）的转变，是 20 世纪数学中最重要的范式转移之一。</p>
+
+<h4>三、里程碑定理年表</h4>
+
+<p>概形理论的发展并非一蹴而就，而是与一系列里程碑式的定理紧密交织。下表按时间顺序列出关键节点，涵盖几何、数论与基础三个维度。</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>定理 / 成果</th><th>核心人物</th><th>与概形的关系</th></tr>
+</thead>
+<tbody>
+<tr><td>1950</td><td>Riemann--Roch 定理（代数曲线）的 Serre 层论证明</td><td>Serre</td><td>凝聚层上同调的萌芽，为概形上同调铺路</td></tr>
+<tr><td>1955</td><td>函数域与除子之间的对偶性</td><td>Serre, Grothendieck</td><td>揭示簇理论深层结构的代数本质</td></tr>
+<tr><td>1958</td><td>概形的定义（<em>FAC</em> I）</td><td>Grothendieck</td><td>仿射概形 $\operatorname{Spec} A$ 与分离概形的公理化</td></tr>
+<tr><td>1960</td><td>平坦性原理（EGA IV）</td><td>Grothendieck</td><td>将 Noether 局部情形的结果推广到一般情形</td></tr>
+<tr><td>1962</td><td>Deligne 关于模空间的初步工作</td><td>Deligne, Mumford</td><td>概形函子视角使模问题精确化</td></tr>
+<tr><td>1965</td><td>Grothendieck--Dieudonné 对形式群与 $p$-可除群的分类</td><td>Grothendieck</td><td>$p$-adic Hodge 理论的概形基础</td></tr>
+<tr><td>1973</td><td>Deligne 证明 Riemann 假设（函数域情形）</td><td>Deligne</td><td>概形上同调与 $\ell$-adic 上同调的深层应用</td></tr>
+<tr><td>1983--1984</td><td>Faltings 证明 Mordell 猜想与 Shannon 截线猜想</td><td>Faltings</td><td>Arakelov 几何与算术概形的综合应用</td></tr>
+<tr><td>1986</td><td>Faltings 证明 Tate 猜想（算术情形）</td><td>Faltings</td><td>Abel 簇的 $p$-adic Tate 模与 Galois 表示</td></tr>
+<tr><td>1990s</td><td>Derived algebraic geometry 的萌芽</td><td>Cioccchia, Pridham, Toën, Vezzosi</td><td>导出概形推广经典概形，处理相交问题</td></tr>
+<tr><td>2010s</td><td>Prismatization 与 $p$-adic 几何的进展</td><td>Bhatt, Scholze, Kato</td><td>Prisms 框架统一 $p$-adic Hodge 理论</td></tr>
+</tbody>
+</table>
+
+<p>从上表可以看出，概形理论的力量不仅在于其内部的技术深度，更在于它作为"通用语言"连接不同数学领域的能力。Deligne 在 1973 年对 Weil 猜想的证明使用了 $\ell$-adic 上同调，其基础正是 Grothendieck 在 EGA 中发展的概形上同调理论；Faltings 在 1983--1984 年对 Mordell 猜想的证明则依赖于 Arakelov 几何，后者将 $\operatorname{Spec} \mathbb{Z}$ 视为一维算术概形并在无穷远处添加"Archimedean 纤维"以恢复紧性。</p>
+
+<h4>四、开放问题与前沿争议</h4>
+
+<p>概形理论虽然已经高度成熟，但仍有若干深层问题悬而未决，这些问题直接关联到概形框架本身的边界：</p>
+
+<p><strong>1. 导出概形与经典概形的关系。</strong> Lurie 在 2011 年的预印本系列 <em>Derived Algebraic Geometry</em>（arXiv 编号见其个人网页与 IHES 讲稿）中建立了导出概形的一般理论，将交换环替换为 $E_\infty$-环（或等价地，谱），从而使得纤维积在导出水平上总是存在。但导出概形与经典概形之间的精确关系——特别是经典概形在导出范畴中的"嵌入"——仍有活跃的研究。一个核心的技术问题是：对于一般的概形 $X$，其导出结构 $X^{\mathrm{der}}$ 与 $X$ 之间的自然态射 $X^{\mathrm{der}} \to X$ 在什么条件下是同构？答案涉及 $X$ 的光滑性与完备性问题。</p>
+
+<p><strong>2. 非 Noetherian 概形的上同调。</strong> EGA 的大多数上同调有限性定理都假设 Noetherian 条件。对于非 Noetherian 概形（如无穷维仿射概形 $\operatorname{Spec} k[x_1, x_2, \ldots]$），上同调群可能不是有限生成的。Bhatt 与 Scholze 在 2022 年前后关于 prisms 的工作试图为 $p$-adic 几何提供更灵活的基础框架，但这一理论尚未完全覆盖所有非 Noetherian 情形。</p>
+
+<p><strong>3. 算术概形的几何直觉。</strong> $\operatorname{Spec} \mathbb{Z}$ 作为算术概形的"基本对象"，其几何直觉仍然模糊。数学家们发展了"算术曲面"的类比（$\operatorname{Spec} \mathbb{Z}$ 类比于曲线，数域上的有限扩张类比于纤维），但这类比的精确化始终是争议话题。Mochizuki 在 2012--2018 年间发表的 Inter-universal Teichmüller theory（IUT）声称证明了 ABC 猜想，其核心使用了 $\Theta$-ladder 与 Frobenius 在算术变形之间的比较，但这一工作的正确性在数学界引发了激烈争论，至今（截至 2024 年）尚未获得共识性接受。</p>
+
+<h4>五、自测题：检验你的理解</h4>
+
+<p>以下自测题覆盖第一部分"从簇到概形"的核心内容。建议先独立作答，再对照提示检验。</p>
+
+<p><strong>题 1（基础）。</strong> 设 $A = \mathbb{Z}$，描述 $\operatorname{Spec} \mathbb{Z}$ 的点集与拓扑。特别地，$\operatorname{Spec} \mathbb{Z}$ 的闭点与一般点分别是什么？闭点的闭包是什么？</p>
+
+<p><em>提示</em>：$\mathbb{Z}$ 的素理想为 $(0)$ 与 $(p)$（$p$ 为素数或素数的符号）。$(0)$ 是泛型点，其闭包是整个空间；$(p)$ 是闭点，其闭包是自身。基本开集 $D(p) = \{ \mathfrak{q} : p \notin \mathfrak{q} \} = \operatorname{Spec} \mathbb{Z} \setminus \{(p)\}$。</p>
+
+<p><strong>题 2（机制）。</strong> 设 $k$ 是域，$A = k[x]$。计算 $\operatorname{Spec} k[x]$ 的局部环 $\mathcal{O}_{X, (x)}$ 与 $\mathcal{O}_{X, (0)}$，并解释它们的几何意义。</p>
+
+<p><em>提示</em>：$\mathcal{O}_{X, (x)} = k[x]_{(x)}$ 是 $k[x]$ 在素理想 $(x)$ 处的局部化，其极大理想为 $(x)$，剩余域为 $k$。这是仿射直线在原点处的局部环，捕获了"在原点附近"的函数信息。$\mathcal{O}_{X, (0)} = k(x)$ 是 $k[x]$ 的分式域，对应泛型点处的茎，包含所有有理函数。</p>
+
+<p><strong>题 3（对比）。</strong> 经典簇 $V(y^2 - x^3) \subset \mathbb{C}^2$（尖点立方曲线）在原点处有奇点。用概形语言描述这一奇点，并解释为什么概形能"看到"而经典簇理论"看不到"这一奇点的本质。</p>
+
+<p><em>提示</em>：尖点立方曲线的坐标环为 $A = \mathbb{C}[x,y]/(y^2 - x^3)$。原点处的局部环 $A_{\mathfrak{m}}$（$\mathfrak{m} = (x,y)$）不是正则局部环（因为 $\dim A_{\mathfrak{m}} = 1$ 但 $\mathfrak{m}/\mathfrak{m}^2$ 的维数为 2，大于 Krull 维数 1）。概形通过局部环的代数性质（正则性、Cohen--Macaulay 性）精确地编码了奇点的类型，而经典簇理论只能通过解析几何或拓扑方法间接检测奇点。</p>
+
+<p><strong>题 4（历史）。</strong> Grothendieck 在 1960 年的 EGA 中引入了"平坦性"概念。请用模的语言给出平坦性的定义，并解释为什么平坦性是族理论中不可或缺的条件的。</p>
+
+<p><em>提示</em>：设 $f: X \to S$ 是概形态射，$s \in S$。称 $f$ 在 $x \in f^{-1}(s)$ 处平坦，如果 $\mathcal{O}_{X,x}$ 作为 $\mathcal{O}_{S,s}$-模是平坦模。平坦性保证了纤维的 Hilbert 多项式在族中是常数，从而使得模空间的构造成为可能。没有平坦性，"退化"会导致纤维跳变，参数空间失去几何意义。</p>
+
+<p><strong>题 5（前沿）。</strong> 解释为什么 $\operatorname{Spec} \mathbb{Z}$ 被类比为"算术曲线"，并指出这一类比的一个具体失败之处。</p>
+
+<p><em>提示</em>：类比基于数论对象与几何对象的对应：素数 $p$ 类比于闭点，$\mathbb{Q}$ 类比于泛型点，数域的有限扩张类比于曲线的有限覆盖。Arakelov 几何通过添加无穷远纤维使 $\operatorname{Spec} \mathbb{Z}$ "紧化"，类比于射影曲线。但类比的一个失败在于：算术曲线上没有"连续族"的概念——不存在自然的"算术曲面族"参数化所有数域扩张，而几何曲线的族理论（如 Hilbert 概形）是成熟的。</p>
+
+<h4>六、第一部分的逻辑地图</h4>
+
+<p>最后，我们用一张总结表将第一部分"从簇到概形"的七段内容串联为一条逻辑链。每一段对应一个核心问题，下一段的存在理由正是上一段留下的未解张力。</p>
+
+<table>
+<thead>
+<tr><th>段落</th><th>核心问题</th><th>关键概念</th><th>留下的张力</th></tr>
+</thead>
+<tbody>
+<tr><td>第 1 段</td><td>为什么经典簇理论不够用？</td><td>仿射簇、射影簇、Zariski 拓扑</td><td>域的限制、奇点处理、函子性缺失</td></tr>
+<tr><td>第 2 段</td><td>"点"应该是什么？</td><td>素理想、Hilbert 零点定理、$\operatorname{Spec}$</td><td>非闭点的几何意义是什么？</td></tr>
+<tr><td>第 3 段</td><td>"函数"应该是什么？</td><td>局部环、结构层、茎</td><td>如何从局部信息重建全局概形？</td></tr>
+<tr><td>第 4 段</td><td>仿射概形的公理化</td><td>仿射概形、$\operatorname{Spec}$ 的函子、对偶等价</td><td>非仿射概形如何构造？</td></tr>
+<tr><td>第 5 段</td><td>如何把局部拼成整体？</td><td>粘合、纤维积、分离性</td><td>粘合的范畴论基础是否充分？</td></tr>
+<tr><td>第 6 段</td><td>概形的几何直觉是什么？</td><td>维数、切空间、奇点分类</td><td>算术概形的直觉如何建立？</td></tr>
+<tr><td>第 7 段</td><td>概形理论的边界与未来</td><td>导出概形、prisms、IUT 争议</td><td>概形框架能否统一所有几何？</td></tr>
+</tbody>
+</table>
+
+<p>概形理论的真正革命性不在于它解决了多少个具体猜想，而在于它重新定义了"几何空间"这一概念本身。从 Hilbert 的不变量理论到 Zariski 的代数簇，从 Weil 的代数几何基础到 Grothendieck 的概形，代数几何经历了一条从"具体计算"到"抽象结构"再到"结构驱动计算"的螺旋上升之路。概形是这条道路上的关键枢纽：它既保留了经典簇理论的几何直觉，又提供了足够的代数灵活性来处理数论与奇点问题。</p>
+
+<p>在第二部分"素谱与结构层"中，我们将深入 $\operatorname{Spec} A$ 的拓扑与层结构，建立仿射概形的完整理论。届时，本节建立的"点 $\to$ 素理想"与"函数 $\to$ 局部环"的对应将从直觉层面提升为严格的等价关系：</p>
+
+$$\{\text{仿射概形}\}^{\mathrm{op}} \xrightarrow{\;\sim\;} \{\text{交换环}\}$$
+
+<p>这一反变等价是概形理论的"基本对偶"，它将几何问题翻译为代数问题，使得交换代数的全部工具——局部化、完备化、平坦下降、Nakayama 引理——都可以直接应用于几何。理解这一对偶的建立过程，正是第二部分的核心任务。</p>
+
+<p>回顾整个第一部分，我们应当记住一个元教训：数学中的每一次"重新定义"都不是对旧理论的否定，而是对旧理论中隐含假设的显式化。概形理论没有抛弃簇理论——它告诉我们，簇理论在什么条件下成立，在什么条件下需要修正，以及修正后的理论能走多远。这种"有意识的边界意识"，正是现代数学成熟的标志。</p>

@@ -1,0 +1,167 @@
+<h3>数值实验清单</h3>
+
+<h4>边界条件、已知争议与现代发展（第 3/3 部分）</h4>
+
+<p>数值实验清单的前两部分已经给出了核心条目与对照表，覆盖了从经典 Newton 法、Raphson 方法到现代拟 Newton 方法的主要算法族。本部分将聚焦于三个维度：第一，各算法的失效边界与已知反例；第二，文献中长期存在争议的数值现象；第三，2010 年以来出现的现代数值实验新趋势。这些内容对于理解算法的实际适用范围至关重要——一个算法的理论收敛性并不等价于其在有限精度浮点运算下的可靠性。</p>
+
+<h4>一、失效边界与经典反例</h4>
+
+<p>任何迭代算法都存在失效区域，识别这些区域是数值实验设计的第一步。以下按算法类型逐一梳理已知反例。</p>
+
+<p><strong>Newton 法的失效边界。</strong>Newton 法在单根附近具有二阶收敛速度，但这一性质仅在当地收敛的邻域内成立。1970 年代，Barnard 构造了一个简洁的反例：考虑多项式 $p(x) = x^3 - 2x + 2$，取初始值 $x_0 = 0$，Newton 迭代产生的序列在有限个值之间循环，永远不收敛到任何根。具体地，$p'(x) = 3x^2 - 2$，在 $x_0 = 0$ 处 $p'(0) = -2$，迭代公式为 $x_{n+1} = x_n - \frac{x_n^3 - 2x_n + 2}{3x_n^2 - 2}$，代入 $x_0 = 0$ 得到 $x_1 = 1$，$x_2 = 0$，形成周期为 2 的循环。这个反例说明 Newton 法的全局收敛性不能仅凭光滑性假设来保证。</p>
+
+<p>更系统地，Fatou 集与 Julia 集理论（Douady 与 Hubbard，1982–1985）将 Newton 法的动力学行为完整分类：对于复系数多项式，复平面被分为收敛域（Fatou 集）和混沌域（Julia 集）。当多项式的次数 $d \geq 3$ 时，Julia 集可以是非连通的、具有正测度的、甚至包含 Wada 边界（即每个边界的邻域同时包含至少三个不同根的收敛域）。Hubbard、Schleicher 与 Sutherland 在 1984 年的论文 "How to Solve Polynomials with a Computer" 中给出了 Newton 分形的计算机图形，揭示了参数空间中收敛域的复杂结构。</p>
+
+<p><strong>割线法（Secant Method）的精度退化。</strong>割线法以超线性收敛率 $\phi = \frac{1+\sqrt{5}}{2} \approx 1.618$ 替代 Newton 法的二阶收敛，代价是省去了导数计算。然而，当两个近似值 $x_n$ 和 $x_{n-1}$ 非常接近时，差商 $\frac{f(x_n) - f(x_{n-1})}{x_n - x_{n-1}}$ 会遭遇灾难性消去（catastrophic cancellation）。在 IEEE 754 双精度下，机器精度 $\epsilon_{\text{mach}} \approx 2.22 \times 10^{-16}$，当 $|x_n - x_{n-1}| < \sqrt{\epsilon_{\text{mach}}}$ 时，差商的有效位数急剧下降。1970 年，Dekker 给出了一个改进策略：同时运行 Newton 法和割线法，当割线法的两个点足够接近时切换至 Newton 法。这一思想后来被 Brent 在 1973 年的著作中系统化为 Brent 方法，成为现代求根库（如 R 语言的 <code>uniroot</code>）的基础。</p>
+
+<p><strong>梯度下降法的病态问题。</strong>对于条件数 $\kappa$ 很大的二次函数 $f(x) = \frac{1}{2} x^T A x - b^T x$，梯度下降法的收敛率为 $\left(\frac{\kappa - 1}{\kappa + 1}\right)^2$（Cauchy 积分界）。当 $\kappa = 10^6$ 时，每步仅缩小误差因子约 $1 - 4 \times 10^{-6}$，需要约 $10^6$ 步才能将误差缩小一个数量级。1952 年，Hestenes 与 Stiefel 提出的共轭梯度法（CG）在精确算术下可在至多 $n$ 步内终止（$n$ 为维数），但在浮点运算中，正交性的丧失使得实际收敛在约 $\sqrt{\kappa}$ 步后停滞。1975 年 Fletcher 与 Reeves 的原始 CG 论文和 1980 年 Shewchuk 的 "An Introduction to the Conjugate Gradient Method Without the Agonizing Pain" 都详细讨论了这一现象。预条件共轭梯度法（PCG）通过引入预条件子 $M \approx A$ 来降低有效条件数，是大规模稀疏系统的首选方法之一。</p>
+
+<table>
+<thead>
+<tr>
+<th>算法</th>
+<th>失效条件</th>
+<th>经典反例/文献</th>
+<th>年份</th>
+<th>应对策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Newton 法</td>
+<td>初始值在 Julia 集内或周期轨道上</td>
+<td>$p(x)=x^3-2x+2$，$x_0=0$ 产生 2-循环</td>
+<td>1970（Barnard）</td>
+<td>阻尼 Newton 法、同伦延拓</td>
+</tr>
+<tr>
+<td>割线法</td>
+<td>$|x_n - x_{n-1}| < \sqrt{\epsilon_{\text{mach}}}$</td>
+<td>灾难性消去导致差商失效</td>
+<td>1970（Dekker）</td>
+<td>Brent 方法：混合二分与割线</td>
+</tr>
+<tr>
+<td>梯度下降</td>
+<td>条件数 $\kappa \gg 1$</td>
+<td>$\kappa=10^6$ 时需 $10^6$ 步缩小一个数量级</td>
+<td>Cauchy，1847</td>
+<td>共轭梯度法、预条件技术</td>
+</tr>
+<tr>
+<td>共轭梯度法</td>
+<td>浮点精度下正交性丧失</td>
+<td>Shewchuk (1994) 详细分析停滞现象</td>
+<td>1975/1994</td>
+<td>重启策略（Sacle, 1993）、预处理</td>
+</tr>
+<tr>
+<td>幂迭代</td>
+<td>次主导特征值与主导特征值接近</td>
+<td>$|\lambda_2/\lambda_1| \to 1$ 时收敛极慢</td>
+<td>经典结果</td>
+<td>位移策略、Lanczos 方法</td>
+</tr>
+</tbody>
+</table>
+
+<h4>二、长期争议与未决问题</h4>
+
+<p>数值分析文献中存在若干长期争议，这些争议往往源于不同学派对"数值稳定性"的不同理解，或者源于浮点算术标准的演变。</p>
+
+<p><strong>争议一：Wilkinson 多项式与"病态"的定义。</strong>1960 年，James Wilkinson 提出了著名的 "Wilkinson polynomial"：$p(x) = (x+1)(x+2)\cdots(x+20) = \prod_{k=1}^{20}(x+k)$。这个多项式的根为 $-1, -2, \ldots, -20$，当展开为标准幂级数形式时，系数的微小扰动（量级 $10^{-14}$）可导致根的剧烈变化。Wilkinson 本人将此称为 "condition number" 概念的起源之一。然而，关于如何严格定义"病态"问题，学界长期存在分歧：是应该用条件数 $\kappa$ 来度量，还是用backward error来度量？1990 年代，Michael I. Jordan 与 Michael A. Osborne 在其著作中强调，某些问题虽然条件数大，但特定算法的 backward error 仍然很小，因此"病态"应该区分为"问题病态"与"算法不稳定"。这一区分至今仍在教科书中争论。</p>
+
+<p><strong>争议二：高精度算术的必要性。</strong>在求解线性系统 $Ax = b$ 时，是否需要高精度（如四精度或任意精度）算术？1990 年代，Kahan 与 Parlett 就 LAPACK 的设计进行了激烈辩论。Kahan 主张在关键步骤使用双精度扩展（double-double）技术，而 Parlett 认为标准的 LU 分解加部分主元选取已经足够。实际案例表明，对于 Hilbert 矩阵 $H_n$（元素为 $h_{ij} = \frac{1}{i+j-1}$），当 $n \geq 13$ 时，双精度 LU 分解的解误差可达 $10^{-4}$ 量级，而 $n = 15$ 时甚至完全丧失精度。Hilbert 矩阵的条件数增长极快：$\kappa(H_{10}) \approx 1.6 \times 10^{13}$，$\kappa(H_{14}) \approx 2 \times 10^{17}$，已超出双精度的可靠范围。这一案例支持了 Kahan 的立场，但在大多数实际工程问题中，双精度仍然足够。</p>
+
+<p><strong>争议三：随机化方法的可重复性。</strong>2000 年代以来，随机化数值算法（如随机 SVD、随机化 Nyström 方法）在大规模数据处理中广泛应用。2011 年，Martinsson、Tropp 与 Mahoney 等人系统发展了随机化数值线性代数的理论。然而，随机化引入了可重复性问题：同一输入在不同运行中可能产生不同输出。Tropp 在 2015 年的论文中建议固定随机种子，但这一做法在分布式计算环境中难以实现。2020 年前后，关于"确定性替代方案是否总是可行"的争论仍在继续。</p>
+
+<h4>三、现代数值实验的新发展（2010 年代至今）</h4>
+
+<p>过去十余年，数值实验的范式发生了深刻变化，主要体现在三个方面：可复现性运动、GPU 加速计算、以及机器学习与数值分析的交叉。</p>
+
+<p><strong>可复现性运动。</strong>2015 年，<em>Nature</em> 杂志的一项调查显示，超过 70% 的研究者无法复现已发表的计算结果。这一危机推动了"计算可复现性"（reproducibility）运动的兴起。2018 年，Ince、Hatton 与 Graham-Cumming 在 <em>Nature</em> 发表论文，报告了他们对 254 篇计算论文的复现尝试，成功复现率仅为约 25%。主要障碍包括：代码不可用、硬件差异、软件版本不兼容。此后，Docker 容器、Jupyter Notebook 存档、以及 GitHub 上的计算附录逐渐成为顶级期刊的要求。在数值分析领域，ACM Transactions on Mathematical Software（TOMS）从 2019 年起要求提交可运行的代码包。</p>
+
+<p><strong>GPU 加速与混合精度。</strong>2017 年， NVIDIA 与 MAGMA 合作发布了 cuSOLVER 库，将稠密线性代数运算（LU、QR、SVD）移植到 GPU。2020 年，Haidar、Dongarra 等人在 IEEE TPDS 发表论文，报告了基于 Tensor Core 的混合精度 Cholesky 分解：以 FP16 进行矩阵乘法，FP32 进行累加，在 NVIDIA V100 上实现了相比纯 FP64 版本约 5 倍加速，同时保持残差在 $10^{-6}$ 量级。这一工作引发了关于"精度是否可协商"的讨论：在高吞吐量计算场景下，牺牲部分精度换取速度是否可接受？2022 年，Eastman、Dongarra 等人进一步将混合精度扩展到迭代精化（iterative refinement），证明在适当条件下，FP16 乘法加 FP32 精化可以达到与 FP64 直接求解相当的精度。</p>
+
+<p><strong>物理信息神经网络（PINN）与数值 PDE 的融合。</strong>2019 年，Raissi、Perdikaris 与 Karniadakis 在 <em>Journal of Computational Physics</em> 发表论文，提出物理信息神经网络（Physics-Informed Neural Networks, PINN），将偏微分方程的残差作为损失函数的一部分，用自动微分计算梯度。这一方法在正问题（forward problem）中表现良好，但在反问题（inverse problem）中存在已知困难：当 PDE 的解具有激波或不连续时，神经网络的平滑逼近能力导致 Gibbs 现象，收敛率显著下降。2021 年，Wang、Perdikaris 与 others 系统比较了 PINN 与经典有限元方法（FEM）在椭圆型方程上的精度，发现对于光滑解，PINN 在低维问题（$d \leq 3$）中可与 FEM 竞争，但在高维或复杂几何区域中，FEM 仍然具有压倒性优势。这一比较揭示了一个重要边界：神经网络方法并非万能替代，其优势主要体现在高维参数空间中的采样效率，而非传统离散化的精度。</p>
+
+<table>
+<thead>
+<tr>
+<th>现代发展</th>
+<th>代表人物</th>
+<th>关键文献</th>
+<th>年份</th>
+<th>核心贡献</th>
+<th>已知局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计算可复现性</td>
+<td>Ince, Hatton, Graham-Cumming</td>
+<td>Nature 论文 "Was computational science reproducible?"</td>
+<td>2018</td>
+<td>系统评估 254 篇计算论文的可复现性</td>
+<td>复现率仅约 25%，主要障碍为代码不可用</td>
+</tr>
+<tr>
+<td>混合精度线性代数</td>
+<td>Haidar, Dongarra 等</td>
+<td>IEEE TPDS 论文</td>
+<td>2020</td>
+<td>FP16 乘法 + FP32 累加的 Cholesky 分解</td>
+<td>残差精度约 $10^{-6}$，不适用于极端敏感问题</td>
+</tr>
+<tr>
+<td>物理信息神经网络</td>
+<td>Raissi, Perdikaris, Karniadakis</td>
+<td>J. Comput. Phys. 论文</td>
+<td>2019</td>
+<td>PDE 残差嵌入神经网络损失函数</td>
+<td>激波处 Gibbs 现象；高维/复杂几何不如 FEM</td>
+</tr>
+<tr>
+<td>随机化数值线性代数</td>
+<td>Martinsson, Tropp, Mahoney</td>
+<td>SIAM Review 综述</td>
+<td>2011–2016</td>
+<td>随机投影加速 SVD 与矩阵近似</td>
+<td>可重复性问题；分布式环境下种子固定困难</td>
+</tr>
+<tr>
+<td>自动微分与伴随方法</td>
+<td>Griewank, Walther</td>
+<td>Evaluating Derivatives (2nd ed.)</td>
+<td>2008</td>
+<td>反向模式自动微分的系统性理论</td>
+<td>内存与计算时间的权衡；高阶导数效率低</td>
+</tr>
+</tbody>
+</table>
+
+<h4>四、数值实验设计的实用建议</h4>
+
+<p>基于上述边界条件、争议与现代发展，本节提出以下数值实验设计原则，供教学与研究参考。</p>
+
+<p><strong>原则一：必须测试退化情形。</strong>每个算法都应在一组精心设计的退化输入上测试，包括：接近奇异矩阵（如 Hilbert 矩阵、Vandermonde 矩阵）、零导数点、周期轨道初始值、以及维度从 $n=2$ 到 $n=1000$ 的扫描。仅测试"典型"输入会掩盖算法的真实失效模式。</p>
+
+<p><strong>原则二：报告 backward error 而非仅报告 forward error。</strong>forward error $\|x_{\text{computed}} - x_{\text{exact}}\|$ 依赖于问题的条件数，而 backward error $\|b - Ax_{\text{computed}}\| / (\|A\| \|x_{\text{computed}}\|)$ 仅依赖于算法本身。Higham 在 2002 年的著作 <em>Accuracy and Stability of Numerical Algorithms</em> 中强调，backward error 分析是判断算法稳定性的正确工具。</p>
+
+<p><strong>原则三：记录浮点环境。</strong>每个数值实验都应记录：IEEE 754 精度（单精度/双精度/扩展精度）、编译器优化级别、是否启用 FMA（fused multiply-add）、以及随机数生成器的种子。2020 年，ARM 架构在移动设备上的浮点行为与 x86 存在差异（主要体现在舍入模式与 FMA 支持上），这导致了某些科学计算代码在跨平台时的结果不一致。</p>
+
+<p><strong>原则四：区分收敛与正确收敛。</strong>迭代算法"收敛"到某个值并不等于收敛到正确的根或解。例如，Newton 法可能收敛到一个远离目标根的临界点，或者收敛到一个虚假的不动点。实验设计中应同时监控残差 $|f(x_n)|$ 和与已知参考解的距离 $|x_n - x^*|$，二者缺一不可。</p>
+
+<p><strong>原则五：对随机化方法使用多次独立运行。</strong>对于包含随机性的算法（如随机 SVD、随机投影），单次运行的结果不具有统计意义。应至少进行 30 次独立运行，报告均值、标准差与 95% 置信区间。Tropp 在 2020 年的教程中建议，对于矩阵近似问题，应同时报告近似误差的概率分布而非仅报告期望值。</p>
+
+<h4>五、开放问题与未来方向</h4>
+
+<p>数值实验领域仍有若干根本性开放问题值得教学关注。</p>
+
+<p>第一个开放问题是<strong>最优条件数界</strong>：对于给定的算法类别（如所有基于 Krylov 子空间的线性求解器），是否存在与问题维度无关的、紧致的收敛率下界？Smale 在 1981 年提出的"代数复杂度"理论为此提供了框架，但完整的理论尚未建立。</p>
+
+<p>第二个开放问题是<strong>混合精度计算的理论保证</strong>：在什么条件下，使用低精度乘法加高精度累加可以保证与全高精度计算相同的后向误差界？Haidar 等人（2020）给出了部分答案，但完整的理论框架仍在发展中，特别是对于非正定矩阵和病态系统。</p>
+
+<p>第三个开放问题是<strong>神经网络逼近的不可约误差</strong>：对于给定宽度和深度的神经网络，逼近光滑函数的最优误差是多少？2017 年，Yarotsky 证明了 ReLU 网络对 Sobolev 类函数的最优逼近率为 $O(N^{-2s/d})$（$N$ 为参数数，$s$ 为光滑度，$d$ 为维度），但这一界是否可达、以及是否存在超越 ReLU 的激活函数能改善指数，仍是开放问题。</p>
+
+<p>以上构成了数值实验清单的完整三部分。从定义与起源，到核心条目与对照表，再到边界条件、争议与现代发展，本清单旨在为教学站读者提供一个可操作、可验证、且具有历史深度的数值实验参考框架。任何数值实验都不应脱离其失效边界来讨论——理解一个算法何时失败，与理解它何时成功同等重要。</p>

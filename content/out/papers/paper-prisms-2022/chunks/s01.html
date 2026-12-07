@@ -1,0 +1,85 @@
+<h3>一、问题史与上一代方法的瓶颈</h3>
+
+<p>p-adic Hodge 理论的诞生源于一个深刻而具体的算术动机：对于定义在 p-adic 域上的代数簇，其 p-adic étale 上同调携带着 Galois 表示的全部算术信息，但这种信息过于"离散"，难以直接与代数几何的连续工具（如 de Rham 余复形）进行对接。20 世纪 60 至 80 年代，Grothendieck 在代数几何纲领中提出了标准猜想（standard conjectures），其中 Lefschetz 线性对合与 Hodge 标准猜想暗示：对良好约化的簇，étale 上同调应当与某种"上同调理论"之间存在系统比较。Fontaine 在 1979 年的开创性工作中，通过引入周期环 $B_{\mathrm{cris}}$、$B_{\mathrm{dR}}$、$B_{\mathrm{st}}$ 等，建立了 p-adic Hodge 理论的比较同构框架。具体地，对 Galois 表示 $V$（取值于 $\mathbb{Q}_p$-向量空间），Fontaine 证明了如下基本比较定理：</p>
+
+$$V \otimes_{\mathbb{Q}_p} B_{\mathrm{cris}} \cong H^i_{\mathrm{\text{ét}}}(V) \otimes B_{\mathrm{cris}}$$
+
+<p>在适当范畴下成立，其中 $B_{\mathrm{cris}}$ 是 Fontaine 构造的周期环，携带 Frobenius $\phi$ 和 Filtration 结构。这一框架的成功是巨大的，但它从一开始就面临一个根本性的限制：所有比较同构都在 $\mathbb{Q}_p$-系数层面成立，即需要"翻转 p"（inversion of p）。从整数层面（$\mathbb{Z}_p$-系数）出发，各种上同调理论之间的比较同构无法自然建立。</p>
+
+<p>让我们更具体地审视上一代方法的机制与瓶颈。经典 p-adic Hodge 理论的核心架构可以概括为三种上同调理论的并行发展：</p>
+
+<p><strong>第一，crystalline 上同调。</strong>Berthelot 与 Grothendieck 在 1970 年代末发展的 crystalline 上同调，是对特征 p 概形的一种"提升"上同调理论。对光滑 proper $W(k)$-概形 $X$（$k$ 为特征 p 域），crystalline 上同调 $H^i_{\mathrm{crys}}(X/W(k))$ 是一个 $W(k)$-模，携带 Frobenius 结构。关键定理（Berthelot-Ogus，1975 前后的工作）表明：对好的超曲面，crystalline 上同调与 de Rham 上同调之间存在比较同构。然而，这一比较仅在光滑 proper 情形下成立，对更一般的概形（如非 proper 或具有奇异约化的情形），需要引入对数结构（log crystalline），技术复杂性急剧上升。</p>
+
+<p><strong>第二，de Rham 上同调。</strong>对 $p$-adic 光滑形式概形 $X$，代数 de Rham 上同调 $H^*_{\mathrm{dR}}(X)$ 通过代数 de Rham 余复形计算：</p>
+
+$$\Omega^*_{R/W(k)}: \quad 0 \to R \to \Omega^1_{R/W(k)} \to \Omega^2_{R/W(k)} \to \cdots$$
+
+<p>其中 $R$ 是 $X$ 的坐标环。de Rham 上同调携带 Hodge 过滤（而非 Frobenius），这使其与 étale 上同调的比较需要通过周期环 $B_{\mathrm{dR}}$ 来实现。但 $B_{\mathrm{dR}}$ 本身是一个非 Noetherian 环，其整数结构（即 $\mathbb{Z}_p$-上的整环提升）难以自然定义。</p>
+<p><strong>第三，étale 上同调。</strong>$\mathbb{Z}_p$-étale 上同调 $H^i_{\text{ét}}(X_{\overline{K}}, \mathbb{Z}_p)$ 是 p-adic Hodge 理论的"起点"，携带连续的 Galois 作用。但 $\mathbb{Z}_p$-étale 上同调的 Galois 表示通常不是"半稳定的"（即不是 crystalline 或 semistable），除非对 $X$ 施加强条件（如好约化）。Faltings 在 1989 年的工作中，通过几乎 étale（almost étale）上同调的部分结果，首次触及了整数层面的比较问题，但其方法依赖于 Faltings 的几乎 étale 态射构造，适用范围有限。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>上同调理论</th>
+<th>系数层面</th>
+<th>适用对象</th>
+<th>携带结构</th>
+<th>与 étale 比较的方式</th>
+<th>整数层面困难</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>crystalline 上同调</td>
+<td>$W(k)$-模</td>
+<td>光滑 proper 概形</td>
+<td>Frobenius $\phi$</td>
+<td>通过 $B_{\mathrm{cris}}$</td>
+<td>$B_{\mathrm{cris}}$ 非 Noetherian，整数结构不自然</td>
+</tr>
+<tr>
+<td>de Rham 上同调</td>
+<td>$W(k)$-模</td>
+<td>p-adic 光滑形式概形</td>
+<td>Hodge 过滤</td>
+<td>通过 $B_{\mathrm{dR}}$</td>
+<td>$B_{\mathrm{dR}}$ 的整环提升困难</td>
+</tr>
+<tr>
+<td> étale 上同调</td>
+<td>$\mathbb{Z}_p$-模</td>
+<td>任意分离概形</td>
+<td>Galois 作用</td>
+<td>自身即为起点</td>
+<td>Galois 表示不一定是 crystalline 的</td>
+</tr>
+<tr>
+<td>log crystalline</td>
+<td>$W(k)$-模</td>
+<td>对数光滑概形</td>
+<td>Frobenius + 单值</td>
+<td>通过 $B_{\mathrm{cris}}$ 与 monodromy</td>
+<td>对数结构的引入增加技术复杂性</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>这三种上同调理论各自独立发展了数十年，它们之间的关系——即所谓的"比较同构"——在 $\mathbb{Q}_p$-系数层面已经被 Fontaine 的周期环方法完全建立。但整数层面的困难是根本性的，原因如下。</p>
+
+<p><strong>瓶颈一：周期环的整数结构问题。</strong>Fontaine 的周期环 $B_{\mathrm{cris}}$ 和 $B_{\mathrm{dR}}$ 是通过 p-adic 完备化构造的，它们本质上是 $\mathbb{Q}_p$-向量空间上的环。虽然可以取 $A_{\mathrm{cris}} = W(\mathcal{O}_{\overline{K}}^\flat)$ 作为 $B_{\mathrm{cris}}$ 的"整数形式"，但 $A_{\mathrm{cris}}$ 上的 Frobenius $\phi$ 并非自同构（它只是 $\phi(u) = u^p$ 的 Frobenius 提升），导致在整数层面无法直接定义 $\phi$-模的等价范畴。具体地，比较同构</p>
+
+$$H^i_{\text{ét}}(X_{\overline{K}}, \mathbb{Z}_p) \otimes_{\mathbb{Z}_p} A_{\mathrm{cris}} \cong H^i_{\mathrm{crys}}(X) \otimes_{W(k)} A_{\mathrm{cris}}$$
+
+<p>在整数层面并不成立为规范同构，而需要额外的"几乎 étale"修正（Faltings 的方法）或者取商后在 $\mathbb{Q}_p$-层面重新建立。这意味着整数信息在经典比较过程中不可避免地丢失。</p>
+
+<p><strong>瓶颈二：不同上同调之间缺乏统一基座。</strong>crystalline 上同调建立在 $W(k)$ 上的提升理论上，de Rham 上同调建立在形式几何的 de Rham 余复形上，étale 上同调建立在 profinite Galois 群的上同调上。这三种理论各自有不同的"自然栖息地"，它们之间的比较同构是通过周期环这一"外部工具"人为搭建的桥梁，而非某种内蕴的 functor 性的推论。这种"外搭桥梁"的方式导致比较同构的规范性（naturality）和函子性（functoriality）在整数层面难以控制。例如，crystalline 上同调与 de Rham 上同调之间的比较（对光滑 proper 情形，由 Berthelot-Ogus 定理给出）在 δ-环意义下并不自动成立，需要额外的谱序列收敛论证。</p>
+
+<p><strong>瓶颈三：非光滑与非 proper 情形的技术困难。</strong>经典 p-adic Hodge 理论的大多数结果都假设概形是光滑且 proper 的（或至少是好约化的）。对于更一般的 p-adic 形式概形——例如具有半稳定约化的算术概形，或者非 proper 的 Shimura 簇的积分模型——经典方法需要引入对数几何（log geometry）和 Kato 的对数 crystalline 上同调，技术链条变得极为冗长。Tsuji 在 1999 年的工作中，通过对数几何和 Faltings 的几乎 étale 方法，建立了半稳定情形下的整数比较同构，但其证明依赖于大量的谱序列计算和 Faltings 构造的特殊性质，缺乏概念上的统一性。</p>
+
+<p><strong>瓶颈四：Breuil-Kisin 模理论的孤立性。</strong>Kisin 在 2006 年前后的工作中，建立了有限 Galois 表示与 Breuil-Kisin 模之间的等价。具体地，对 $K = W(k)[1/p]$ 上的有限 Galois 表示 $T$（自由 $\mathbb{Z}_p$-模），Kisin 证明了 $T$ 的"强半稳定性"等价于存在 Breuil-Kisin $S$-模（$S = W(k)[[u]]$）上的结构，满足 Frobenius $\phi: \phi^* M \to M$ 在 $S[1/u]$ 上为同构。这一结果在整数 p-adic Hodge 理论中具有核心地位，但 Kisin 的证明是高度技术性的，且 Breuil-Kisin 模与 crystalline 上同调或 de Rham 上同调之间的关系在 Kisin 的原始框架中并不清晰。需要一个更基本的代数结构来"解释"Breuil-Kisin 模为何出现以及它如何与各种上同调理论对接。</p>
+
+<p>上述四个瓶颈共同指向一个根本性问题：<strong>p-adic Hodge 理论缺乏一个统一的代数基座</strong>，使得 crystalline、de Rham 和 étale 上同调能够作为同一 functor 的不同特殊化而自然出现，同时保持整数系数的完整性。Bhatt 与 Scholze 在 2019 年的预印本（后发表于 Annals of Mathematics 2022 年）中提出的棱镜上同调，正是为了回应这一根本性需求。他们的核心洞察是：存在一种新的代数结构——prisms——它同时编码了 Frobenius 结构和 Hodge 过滤的信息，使得不同的经典上同调理论成为 prism 基变换的不同"切片"。这一洞察的深层动机来自 Fontaine 周期环 $A_{\mathrm{inf}} = W(\mathcal{O}^\flat_{\mathbb{C}_p})$ 的结构：$A_{\mathrm{inf}}$ 上的 Frobenius $\phi$ 和理想 $\ker(\theta)$（其中 $\theta: A_{\mathrm{inf}} \to \mathcal{O}_{\mathbb{C}_p}$ 是 Fontaine 的满射）恰好暗示了一种"棱镜"结构，而 Bhatt-Scholze 的工作将这一暗示提升为完整的公理化理论。</p>
+
+<p>在 Bhatt-Scholze 之前，Scholze 本人在 2013-2015 年的讲义和预印本中已经提出了 prismatic cohomology 的纲领性构想，但完整的构造——包括 prisms 的公理化定义、棱镜上同调复形的导出代数几何构造、与经典上同调的系统比较——全部在 2022 年的论文中完成。这篇论文的核心突破不在于单个技术结果，而在于提供了一个概念上统一的框架，使得"为什么 crystalline 上同调和 de Rham 上同调之间存在比较同构"这一问题获得了结构性的解释：它们都是同一棱镜上同调在不同 prism 选择下的特殊化。这一视角的转变，标志着 p-adic Hodge 理论从"个案比较"时代进入了"统一框架"时代，也为后续在 log prisms、凝聚态上同调以及 p-adic 局部模型猜想等方向的研究奠定了不可或缺的基础。理解这一历史转折的逻辑——上一代方法在哪里卡住、为什么必须换语言——是进入棱镜上同调技术细节之前必须建立的概念地图。</p>

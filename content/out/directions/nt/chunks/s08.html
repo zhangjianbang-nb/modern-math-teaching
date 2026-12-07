@@ -1,0 +1,77 @@
+<h3>三问自测</h3>
+
+<p>以下三组问题分别对应数论的三条主线：模性与费马大定理、素数分布与筛法、局部-整体原理与朗兰兹纲领。每组问题按照"机制—数字—边界"的层次展开，帮助检验对本方向核心内容的掌握程度。</p>
+
+<h4>第一组：模性与费马大定理</h4>
+
+<p><strong>问题 1（机制）：Wiles 证明费马大定理所用的核心策略是什么？为什么模形式能控制椭圆曲线？</strong></p>
+
+<p>回答要点：Wiles 在 1995 年的论文中证明了一个关键的模性提升定理（modularity lifting theorem）。其策略是反证法：假设费马方程 $a^n + b^n = c^n$ 存在非平凡整数解，则 Frey 曲线 $y^2 = x(x - a^n)(x + b^n)$ 是一条半稳定椭圆曲线，其 Galois 表示具有异常性质。Ribet 在 1986 年的工作（Level Lowering）已将费马大定理归结为：所有半稳定椭圆曲线都是模的（即其 Galois 表示来自权 2 的模形式）。Wiles 的核心贡献是发展了 Iwasawa 理论下的变形环方法：通过计算 Galois 变形环与 Hecke 代数的切空间，证明二者同构，从而建立模性提升。具体地，若 $\bar{\rho}: G_{\mathbb{Q}} \to \mathrm{GL}_2(\mathbb{F}_q)$ 是不可约的模表示，在适当条件下（包括 $\det \bar{\rho} \cong \chi^{k-1}\omega$ 的限制），任何提升都是模的。这里的"变形环"参数化了所有保持局部性质的 Galois 表示，而"Hecke 代数"参数化了模形式空间——二者的同构就是模性。</p>
+
+<p><strong>问题 2（数字）：Taylor–Wiles 方法中，变形环的维数与 Hecke 代数的维数如何匹配？</strong></p>
+
+<p>回答要点：对于全实域上的椭圆曲线，变形环 $R$ 的 Krull 维数由局部条件决定。在全局域 $\mathbb{Q}$ 的情形，$R$ 的维数等于 $1 + \sum_{v | q} \dim H^1(G_{\mathbb{Q}_v}, \mathrm{ad}^0\bar{\rho})$ 减去整体对偶空间的维数。Taylor–Wiles 在 1995 年第二篇论文中引入了"泰勒–维尔斯补丁论证"（Taylor–Wiles patching），通过构造辅助素数集合 $Q$ 使得变形问题"数值平衡"（numerically benign），即 $R$ 和 Hecke 代数 $T$ 都是同一诺特环上的有限模，且秩相同。关键数字条件是：辅助素数集合的大小必须足够大以消解 congruence ideal 的障碍，但又不能太大以免超出 Hecke 代数的控制范围。</p>
+
+<p><strong>问题 3（边界）：模性提升定理在哪些情况下失效？Caraiani–Newton 的工作如何推进了边界？</strong></p>
+
+<p>回答要点：经典 Taylor–Wiles 方法要求残数表示 $\bar{\rho}$ 的像足够大（排除二面体表示和可约情形），且需要 $\bar{\rho}$ 在 $p$ 处"普通"（ordinary）或满足其他局部条件。对于全实域上的 Hilbert 模曲线情形，传统方法失效，因为相应的 Hecke 代数可能不是完全交的。Caraiani 和 Newton 在 2020 年代的工作（参见 paper-modularity-iq-2023）利用 p 进 Hodge–Tate 理论和田村簇的上同调，证明了虚二次域上所有椭圆曲线的模性，从而解决了偏序情形。他们的方法绕过了经典 patching 对"数值平衡"的要求，转而利用 $T$-代数在特征零处的正则性。这标志着模性提升从"条件性结果"向"无条件结果"的关键推进。</p>
+
+<h4>第二组：素数分布与筛法</h4>
+
+<p><strong>问题 4（机制）：筛法的基本原理是什么？为什么素数定理的证明需要筛法之外的工具？</strong></p>
+
+<p>回答要点：筛法的核心思想是从一个集合中"筛去"具有特定素因子的元素，从而估计剩余元素的数量。经典筛法（如 Eratosthenes 筛、Selberg 筛、Rosser–Iwaniec 筛）给出上界和下界的估计。对于素数计数函数 $\pi(x)$，筛法本身只能给出形如 $\pi(x) \ll x/\log x$ 的界，无法给出精确渐近。精确的素数定理 $\pi(x) \sim x/\log x$ 需要复分析工具——具体地说，需要 Riemann zeta 函数 $\zeta(s)$ 在直线 $\mathrm{Re}(s) = 1$ 上无零点这一事实。筛法的根本局限在于"奇偶性问题"（parity problem）：Selberg 证明了纯筛法无法区分素数与两个素数之积，因此无法单独证明孪生素数猜想。</p>
+
+<p><strong>问题 5（数字）：Maynard–Tao 方法在 2014 年取得了什么具体数值突破？张益唐的结果如何改进？</strong></p>
+
+<p>回答要点：张益唐在 2014 年发表的论文中证明了存在无穷多对素数，其差不超过 $7 \times 10^7$。他的方法基于 Maynard 发展的多维筛法（基于 GPY 筛的改进），将素数间隔的上界从 Goldston–Pintz–Yıldırım 的 $O(p_n^{0.525})$ 改进到有限数。具体地，张益唐证明了lim inf $(p_{n+1} - p_n) \leq 70{,}000{,}000$。Maynard 在同一时期的独立工作给出了更优的筛法维度选择，将界改进到 246（在 Polymath 8b 项目的协作优化下）。Maynard 的方法核心是引入了一个灵活的多维变分问题：选择最优的光滑权重函数 $F(\alpha_1, \ldots, \alpha_k)$ 使得筛法不等式中的常数 $4m/(4m+2)$ 中的参数 $m$ 最大化。当 $k = 5{,}000{,}000$ 时，$4m/(4m+2)$ 趋近于 1，这是维数优势的关键数字。</p>
+
+<p><strong>问题 6（边界）：筛法方法在哪些根本性问题上遇到了不可逾越的障碍？</strong></p>
+
+<p>回答要点：奇偶性问题是最根本的障碍。具体而言，任何仅基于筛法公理的系统都无法区分 Liouville 函数 $\lambda(n) = (-1)^{\Omega(n)}$ 的行为（$\Omega(n)$ 为带重数的素因子个数）。这意味着纯筛法无法证明：(1) 孪生素数猜想（无穷多对 $p, p+2$ 均为素数）；(2) 黎曼猜想；(3) 任何涉及素数在算术progression中均匀分布的精确结果。要突破这些障碍，需要"双线性形式"或"Type II 信息"——即加法组合或代数几何的输入。Zhang 和 Maynard 的方法虽然超越了 GPY，但仍然无法给出有限间隙的猜想的完整证明，因为需要证明 admissible $k$-元组的存在性（这本身是初等的）之外的更深结构。</p>
+
+<h4>第三组：局部-整体原理与 L-函数</h4>
+
+<p><strong>问题 7（机制）：Hasse–Minkowski 定理如何体现"局部信息拼成整体"的原则？这一原则在现代数论中如何推广？</strong></p>
+
+<p>回答要点：Hasse–Minkowski 定理指出：二次型在 $\mathbb{Q}$ 上有非平凡零点的充要条件是它在所有 $\mathbb{Q}_p$（$p$ 为素数）和 $\mathbb{R}$ 上都有非平凡零点。这是局部-整体原理最成功的案例。其证明机制是：二次型的 Hasse 不变量满足互反律 $S_p = 0$（对所有 $p$ 取 Hilbert 符号的乘积为零），这保证了局部可解性蕴含整体可解性。Selmer 在 1950 年代发现了三次形式不满足此原理的例子：某些三次曲线局部处处有解但整体无解，障碍由 Brauer 群 $H^2(\mathbb{Q}, \mu_n)$ 中的 Brauer–Manin 障碍给出。现代推广通过代数几何中的"精确序列"实现：对于 Fano 簇，Manin 猜想预测局部-整体原理成立；对于一般类型簇，则通常失败。</p>
+
+<p><strong>问题 8（数字）：Gross–Zagier 公式中，L-函数的导数与 Heegner 点的高度之间是什么定量关系？</strong></p>
+
+<p>回答要点：Gross 和 Zagier 在 1986 年的开创性论文中证明了：对于模曲线 $X_0(N)$ 上的 Heegner 点 $P$（对应虚二次域 $K$ 的理想类），椭圆曲线 $E/\mathbb{Q}$ 的模参数化 $\phi: X_0(N) \to E$ 下的像满足公式 $$L'(E, 1) = \frac{\Omega_E \cdot \hat{h}(\phi(P))}{u^2} \cdot c$$ 其中 $\hat{h}$ 是 Néron–Tate 高度，$\Omega_E$ 是周期，$u$ 是自同构数，$c$ 是某个显式常数。这个公式将解析对象（L-函数导数）与算术对象（点的高度）精确对应，是 BSD 猜想在解析秩为 1 情形的完全证明。具体数值例子：对于 $E: y^2 + y = x^3 - x$（ conductor 37），$L'(E,1)$ 的值可以通过 Gross–Zagier 公式与 Heegner 点的计算高度相互验证。</p>
+
+<p><strong>问题 9（边界）：BSD 猜想在秩大于 1 时为什么如此困难？Andre 和 Oort 等人的工作如何推进？</strong></p>
+
+<p>回答要点：BSD 猜想的解析侧由 L-函数在 $s=1$ 处的阶数给出（通过 BSD 公式），而代数侧由 Mordell–Weil 群的秩和 Tate–Shafarevich 群的阶给出。当秩为 0 时，Kolyvagin–Gross–Zagier 方法（利用 Euler 系统和 Heegner 点）给出完整结果。当秩为 1 时，BSD 对 $\mathbb{Q}$ 上的椭圆曲线已由 Bump–Friedberg–Hoffstein、Vatsal、Skinner–Zhang 等人部分证明。但当秩 $\geq 2$ 时，目前没有已知方法能同时控制所有相关量。核心困难在于：(1) 无法构造足够多的独立 Heegner 点来生成整个 Mordell–Weil 群；(2) Shafarevich–Tate 群的高阶结构无法用现有 Euler 系统方法完全控制。Andre 在 2021年前后的工作（参见 paper-andre-oort-2021）利用 p 进 Hodge 理论和非交换 Iwasawa 理论，对函数域上的椭圆曲线证明了 BSD 的高秩情形，这是通过几何方法（而非算术方法）实现的关键突破。</p>
+
+<h4>第四组：朗兰兹纲领与几何化</h4>
+
+<p><strong>问题 10（机制）：Fargues–Scholze 的局部朗兰兹几何化纲领的核心思想是什么？</strong></p>
+
+<p>回答要点：经典局部朗兰兹对应建立了 $p$ 进群 $G(\mathbb{Q}_p)$ 的光滑表示与威格纳表示之间的双射。Fargues 和 Scholze 从 2017 年开始的工作（在 paper-duffin-schaeffer-2020 和后续论文中系统化）将这一对应"几何化"：不再直接构造表示之间的映射，而是构造两个"模空间"——谱作用模空间（Bun$_G$，即 $G$-丛的模空间）和朗兰兹对偶侧的模空间（Loc$_G^\vee$，即对偶群的局部系统模空间），然后证明这两个模空间之间存在自然的同构或至少是纤维级的对应。具体地，他们证明了 $p$-adic 群的上同调可以通过"局部模型"（local models）和"Period morphism"来描述，将表示论问题转化为代数几何中层的计算问题。这一纲领的关键技术创新是引入了"完美空间"（perfectoid space）和"vybartoid 空间"（vysartoid space）作为几何对象。</p>
+
+<p><strong>问题 11（数字）：p 进丢番图逼近中，Duffin–Schaeffer 猜想的证明给出了什么精确定量结果？</strong></p>
+
+<p>回答要点：Duffin–Schaeffer 猜想的经典形式涉及：给定逼近函数 $\psi: \mathbb{N} \to \mathbb{R}^+$，问有多少既约分数 $p/q$ 满足 $|x - p/q| < \psi(q)/q$ 对无穷多 $q$ 成立。Duffin 和 Schaeffer 在 1941 年猜测：如果 $\sum \psi(q)/q = \infty$，则对几乎处处 $x$ 有无穷多解（在"fibrewise"条件下）。这个猜想在经典 Khintchine 定理中没有"fibrewise"条件时是错误的（由 Erdős 给出反例）。Duffin–Schaeffer 猜想的证明（参见 paper-padic-duffin-2021 及相关工作）最终通过多项傅里叶分析和筛法的组合方法完成，证明了在适当的"fibrewise"非退化条件下，Duffin–Schaeffer 猜想的模拟形式成立。具体地，对于 $p$ 进情形，相应的结果建立了 $\mathbb{Q}_p$ 上的丢番图逼近的完整度量理论。</p>
+
+<p><strong>问题 12（边界）：全局朗兰兹对应中，函子性原理在哪些情形已被证明？根本性障碍是什么？</strong></p>
+
+<p>回答要点：全局朗兰兹对应预测：对于连通约化群 $G$，其自守表示与 Galois 表示之间存在自然的映射。函子性原理（Functoriality Conjecture）是这一纲领的核心：对于 $G$ 到 $H$ 的 $L$-同态 $\xi: {}^L G \to {}^L H$，应存在自守表示之间的转移映射。目前已证明的特殊情形包括：(1) Langlands 和 Arthur 对经典群的工作（Arthur 的终结分类，2013 年完成）；(2) Hoth–Scholze–Zhang 等人对某些酉群的自守提升；(3) Scholze 等人对一般线性群 $GL_n$ 的局部对应。根本性障碍在于：(a) 对于一般辛群和正交群，Arthur 的迹公式方法需要稳定的迹公式，而基本引理（fundamental lemma）仅在 $p$-进情形由 Hales 等人证明，在阿基米德情形尚未完全解决；(b) 几何朗兰兹对应（由 Frenkel、Gaitsgory、Vilonen、Mirković 等人建立）证明了 de Rham 版本的几何朗兰兹，但与 Betti 版本和算术版本的联系仍不完全清晰。</p>
+
+<h4>第五组：综合与前沿</h4>
+
+<p><strong>问题 13（机制）：Weil 猜想的证明如何体现"几何方法解决算术问题"的原则？</strong></p>
+
+<p>回答要点：Weil 在 1940 年代猜想：定义在有限域 $\mathbb{F}_q$ 上的代数簇的 zeta 函数的零点具有特定的解析性质（Riemann 假设的类比）。具体地，对于 $n$ 维非奇异射影簇 $X/\mathbb{F}_q$，其 zeta 函数 $Z(X, t)$ 的零点形如 $q^{n/2} \cdot \alpha_i$，其中 $|\alpha_i| = 1$（在复嵌入下）。Deligne 在 1974 年的划时代论文中证明了这些猜想，方法是发展了 $\ell$-进上同调理论：对 $X$ 的每个素数 $\ell \neq p$，构造 $\ell$-进上同调群 $H^i_{\text{et}}(X_{\bar{\mathbb{F}}_q}, \mathbb{Q}_\ell)$，Frobenius 作用在这些有限维向量空间上，zeta 函数由交截公式表达为行列式的乘积。Weil 猜想的本质是 Frobenius 作用的本征值的绝对值为 $q^{i/2}$，这由上同调的 Poincaré 对偶和 Hodge 指标定理保证。</p>
+
+<p><strong>问题 14（数字）：abc 猜想的数值证据有多强？Mochizuki 的证明为何未被接受？</strong></p>
+
+<p>回答要点：abc 猜想断言：对任意 $\epsilon > 0$，只有有限多对互素正整数 $(a, b)$ 满足 $a + b = c$ 且 $c < \mathrm{rad}(abc)^{1+\epsilon}$，其中 $\mathrm{rad}(n)$ 是 $n$ 的所有不同素因子的乘积。数值验证已进行到 $c$ 高达 $10^{17}$ 的范围（由 multiple 研究者完成），未发现反例。最显著的数值例子包括 $1 + 2^3 \cdot 79^2 = 3^5 \cdot 23$（$\mathrm{rad} = 2 \cdot 3 \cdot 79 \cdot 23 = 10902$，而 $c = 294339$，比值 $c/\mathrm{rad}(abc) \approx 27$）。Mochizuki 在 2012–2014 年发表的"Inter-tea"系列论文声称证明了 abc 猜想，但 Scholze、Stix、Wewers 等人指出其 Inter-tea 理论中的基础引理存在不可修复的缺陷。2018 年的公开研讨会（Scholze 主持）进一步确认了这些疑虑。目前 abc 猜想仍被视为未解决，尽管它已有大量条件性应用（如 Fontaine–Mazur 猜想的若干情形）。</p>
+
+<p><strong>问题 15（边界）：广义黎曼猜想（GRH）如果成立，能推导出哪些具体的数论结果？如果失败，后果是什么？</strong></p>
+
+<p>回答条件：GRH 断言所有 Dirichlet L-函数 $L(s, \chi)$ 的非平凡零点都位于临界线 $\mathrm{Re}(s) = 1/2$ 上。如果 GRH 成立，可以证明：(1) 最小素数理想在数域中的分布满足最优界；(2) Artin 猜想对阿贝尔扩张成立（从而类域论的定量版本成立）；(3) 素数在算术progression中的最小素数满足 $p \ll (\log q)^2$（Linnik 型结果的最佳形式）；(4) 椭圆曲线的 Hasse 界在有限域上的误差项最优。如果 GRH 失败（即存在零点偏离临界线），则上述所有结果的最优界都将被削弱，且 L-函数的解析性质将与算术性质脱节，使得大量条件性结果失去基础。特别地，Riemann zeta 函数的零点偏离临界线将意味着素数分布中存在不可预测的"共振"，这将深刻改变我们对算术结构的理解。</p>
+
+<h4>一句话总结</h4>
+
+<p>数论的当代图景是：从 Wiles 的模性提升（1995）到 Fargues–Scholze 的几何朗兰兹（2020s），从 Maynard 的多维筛法（2015）到 p 进丢番图逼近的度量理论（2021），核心动力始终是"用更深的结构解释更初等的问题"——而广义黎曼猜想、BSD 高秩情形和 abc 猜想仍是这一纲领尚未攻克的山峰。</p>

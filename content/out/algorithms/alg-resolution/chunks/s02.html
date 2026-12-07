@@ -1,0 +1,137 @@
+<h3>核心机制与主公式</h3>
+
+<p>奇点消解的核心机制可以概括为一句话：通过有限步允许爆破（allowed blow-up），将奇异簇逐步替换为光滑簇，同时保持双有理等价类不变。下面我们从主公式出发，逐符号拆解其几何含义，再进入算法的具体步骤、数字走查与失效条件。</p>
+
+<h4>一、主公式逐符号解释</h4>
+
+<p>算法的目标由以下主公式编码：</p>
+
+$$\pi:\tilde X\to X,\qquad \pi^{-1}(X_{\mathrm{sing}})=D\ \text{为 SNC 除子}$$
+
+<p>我们逐一解释其中每个符号的精确含义。</p>
+
+<p><strong>$X$</strong>：初始概形（或簇），定义在域 $k$ 上。$X$ 可以有奇异点，即 $X$ 未必是光滑的。在 Hironaka (1964) 的原始定理中，$k$ 是特征零的代数闭域，$X$ 是概形（scheme）；后来 Bierstone-Milman (2007) 将结果推广到更一般的设定。</p>
+
+<p><strong>$X_{\mathrm{sing}}$</strong>：$X$ 的奇异 locus，即 $X$ 中所有非光滑点构成的闭子概形。它由 Jacobi 矩阵的秩亏条件定义。例如，对于超曲面 $X=\{f=0\}\subset\mathbb{A}^n$，有 $X_{\mathrm{sing}}=\{f=0,\,\partial_1 f=0,\,\ldots,\,\partial_n f=0\}$。</p>
+
+<p><strong>$\tilde{X}$</strong>：消解后的光滑簇。"光滑"意味着 $\tilde{X}$ 的每个点的局部环都是正则局部环，即其 Zariski 切空间维数等于 Krull 维数。$\tilde{X}$ 是算法的输出。</p>
+
+<p><strong>$\pi$</strong>：从 $\tilde{X}$ 到 $X$ 的 proper 双有理态射。"proper"保证 $\pi$ 是紧的（类比于紧映射），"双有理"意味着 $\pi$ 在某个稠密开集上是同构，因此 $\tilde{X}$ 和 $X$ 在双有理等价类中是同一个对象。关键约束：$\pi$ 限制在 $X\setminus X_{\mathrm{sing}}$ 上的逆像上是同构，即消解不改变光滑部分。</p>
+
+<p><strong>$D$</strong>：例外除子 $\pi^{-1}(X_{\mathrm{sing}})$。算法要求 $D$ 是 SNC（simple normal crossing，简单正规交叉）除子。SNC 意味着 $D$ 的每个连通分支都是光滑的，且任意若干分支的交集也是光滑的，局部地看，$D$ 在每一点附近同构于坐标超平面的并 $\{x_1 x_2 \cdots x_r = 0\}\subset\mathbb{A}^n$ 的某个坐标子集。SNC 除子上的余切复形是完全可裂的，这使得上同调计算大幅简化。</p>
+
+<p>主公式的完整解读是：存在 proper 双有理态射 $\pi$，使得 $\pi$ 将 $X$ 的奇异 locus 拉回到一个 SNC 除子 $D$，而 $\pi$ 在 $X$ 的光滑部分上保持同构。注意，$\pi^{-1}(X_{\mathrm{sing}})$ 为 SNC 这一条件比"$\tilde{X}$ 光滑"更强——它不仅要求 $\tilde{X}$ 本身光滑，还要求例外除子的几何结构是可控的。</p>
+
+<h4>二、核心算法步骤</h4>
+
+<p>消解算法的执行分为以下六步，循环执行直到终止：</p>
+
+<p><strong>步骤 1：定位奇异点。</strong>确定 $X_{\mathrm{sing}}$ 的局部结构与维数。具体地，在当前概形 $X_i$（初始时 $X_0=X$）上计算 Jacobi 矩阵，确定奇异 locus 的维数 $d_i=\dim X_{\mathrm{sing}}(X_i)$。这是算法终止性的关键度量——每一步必须严格降低某个不变量。</p>
+
+<p><strong>步骤 2：计算奇点理想。</strong>计算 $I(X_{\mathrm{sing}})\subset\mathcal{O}_{X_i}$，它编码了奇异 locus 的嵌入信息。对于局部嵌入维数 $e$ 的概形，这个理想由所有 $e\times e$ 子式生成。</p>
+
+<p><strong>步骤 3：选择允许中心。</strong>选取光滑闭子概形 $Y\subset X_i$，要求 $Y$ 与当前例外除子的 SNC 结构相容。精确地说，$Y$ 必须是"允许中心"（allowed center）：在 $Y$ 的每一点处，$Y$ 与例外除子的每个分支的交集必须是 SNC 的。这一步是算法中最具技术难度的环节，Hironaka 使用了一般位置定理来保证允许中心的存在性。</p>
+
+<p><strong>步骤 4：执行爆破。</strong>构造 $\mathrm{Bl}_Y X_i\to X_i$，得到新概形 $X_{i+1}$。爆破的例外除子为 $E=\mathbb{P}(N_{Y/X_i})$，它是法丛 $N_{Y/X_i}$ 的射影化，纤维为 $\mathbb{P}^{r-1}$，其中 $r=\mathrm{codim}(Y,X_i)$。爆破的泛性质保证：任何从 $Y$ 拉回的 Cartier 除子在 $\mathrm{Bl}_Y X_i$ 上都变为 Cartier 除子。</p>
+
+<p><strong>步骤 5：验证 SNC 条件。</strong>检查 $X_{i+1}$ 的例外除子是否仍为 SNC。如果不是，则需要调整后续爆破策略。Hironaka 证明了允许爆破自动保持 SNC 结构。</p>
+
+<p><strong>步骤 6：检查终止条件。</strong>若 $X_{i+1}$ 已光滑（即 $X_{\mathrm{sing}}(X_{i+1})=\emptyset$），则算法终止，输出 $\tilde{X}=X_{i+1}$。否则回到步骤 1。</p>
+
+<h4>三、关键不变量与终止性</h4>
+
+<p>算法的终止性由 Hironaka 引入的不变量理论保证。定义以下不变量：</p>
+
+$$\mathrm{inv}(X_i) = \left(\max\dim X_{\mathrm{sing}}(X_i),\; \max\text{-mult},\; \ldots\right)$$
+
+<p>其中第一个分量是奇异 locus 的最大维数，第二个分量是最大 Hilbert-Samuel 重数（maximal multiplicity），后续分量是更精细的不变量（如高阶切锥的维数）。Hironaka 证明：每步允许爆破后，$\mathrm{inv}(X_i)$ 在某个良序集上严格递减。由于良序集上不存在无穷递降序列，算法必在有限步终止。</p>
+
+<p>下面用表格总结各步的输入、输出与可能的失败模式：</p>
+
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入</th>
+<th>输出</th>
+<th>失败模式</th>
+<th>补救措施</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 定位奇异点</td>
+<td>当前概形 $X_i$</td>
+<td>$X_{\mathrm{sing}}(X_i)$ 的维数与局部结构</td>
+<td>奇异 locus 不可约或不可计算（特征 $p$ 中 Frobenius 扭曲）</td>
+<td>使用 Frobenius 分裂或 test ideal 替代</td>
+</tr>
+<tr>
+<td>2. 计算奇点理想</td>
+<td>$X_{\mathrm{sing}}(X_i)$</td>
+<td>理想层 $I(X_{\mathrm{sing}})$</td>
+<td>理想非凝聚（非 Noetherian 情形）</td>
+<td>限制到仿射开集上计算</td>
+</tr>
+<tr>
+<td>3. 选择允许中心</td>
+<td>$X_i$、例外除子 $D_i$</td>
+<td>光滑闭子概形 $Y\subset X_i$</td>
+<td>不存在与 $D_i$ 相容的光滑中心（特征 $p$ 中 Abhyankar 问题）</td>
+<td>特征零下由一般位置定理保证存在；特征 $p$ 下可能无解</td>
+</tr>
+<tr>
+<td>4. 执行爆破</td>
+<td>中心 $Y$</td>
+<td>$X_{i+1}=\mathrm{Bl}_Y X_i$，例外除子 $E$</td>
+<td>爆破产生非 Cohen-Macaulay 奇点（$Y$ 非正则时）</td>
+<td>要求 $Y$ 正则（允许中心条件的一部分）</td>
+</tr>
+<tr>
+<td>5. 验证 SNC</td>
+<td>$X_{i+1}$ 的例外除子</td>
+<td>SNC 验证结果</td>
+<td>爆破后例外除子非 SNC（中心选择不当）</td>
+<td>回溯重新选择中心（Hironaka 证明允许爆破自动保持 SNC）</td>
+</tr>
+<tr>
+<td>6. 终止检查</td>
+<td>$X_{i+1}$</td>
+<td>终止或继续</td>
+<td>不变量不降（理论上不应发生）</td>
+<td>检查中心选择是否满足允许条件</td>
+</tr>
+</tbody>
+</table>
+
+<h4>四、数字走查：一个具体例子</h4>
+
+<p>考虑 $k=\mathbb{C}$ 上的三次锥面 $X=\{x^2+y^2+z^2=0\}\subset\mathbb{A}^3_k$。这是最简单的奇异超曲面之一。</p>
+
+<p><strong>步骤 1：</strong>计算 Jacobi 矩阵。$f=x^2+y^2+z^2$，$\nabla f=(2x,2y,2z)$。奇异 locus 由 $f=0$ 且 $x=y=z=0$ 定义，即 $X_{\mathrm{sing}}=\{O\}$，是原点处的一个约化点，维数 $d_0=0$。</p>
+
+<p><strong>步骤 2：</strong>奇点理想为 $I=(x,y,z)\subset\mathcal{O}_X$，即原点处的极大理想。</p>
+
+<p><strong>步骤 3：</strong>选择允许中心 $Y=\{O\}$，即原点本身。$Y$ 是光滑的（零维簇平凡光滑），且与空例外除子（初始时无例外除子）自动相容。</p>
+
+<p><strong>步骤 4：</strong>执行爆破 $\mathrm{Bl}_O\mathbb{A}^3\to\mathbb{A}^3$。例外除子 $E=\mathbb{P}^2$（因为 $\mathrm{codim}(Y)=3$，$r=3$，$E=\mathbb{P}^{3-1}=\mathbb{P}^2$）。在标准图表 $\{xy=zw\}$ 中，$X$ 的严格变换为 $x^2+y^2+z^2=0$ 在图表 I（$x\neq 0$，设 $x=1$）中变为 $1+(y/x)^2+(z/x)^2=0$，即 $u^2+v^2=-1$（其中 $u=y/x$，$v=z/x$），这是光滑的。在图表 II（$y\neq 0$，设 $y=1$）中类似地得到光滑方程。</p>
+
+<p><strong>步骤 5：</strong>验证：$\mathrm{Bl}_O X$ 的奇异 locus 为空（每个图表中的方程都是光滑的），例外除子 $E\cap\tilde{X}$ 是 $\mathbb{P}^2$ 中的圆锥曲线 $u^2+v^2+1=0$（在射影坐标下），这是一个光滑二次曲线，因此 SNC 条件自动满足（单个光滑除子平凡 SNC）。</p>
+
+<p><strong>步骤 6：</strong>$X_{\mathrm{sing}}(\tilde{X})=\emptyset$，算法终止。消解态射 $\pi:\tilde{X}\to X$ 就是一次爆破 $\mathrm{Bl}_O X\to X$，步数为 1。</p>
+
+<p>这个例子虽然简单，但展示了算法的核心流程。对于更复杂的奇异点（如 $A_n$ 型、$D_n$ 型奇点，或更高维的交叉），需要多步爆破，每步选择一个更精细的中心。</p>
+
+<h4>五、失效条件与已知边界</h4>
+
+<p>奇点消解算法在以下条件下失效或未被证明：</p>
+
+<p><strong>特征 $p>0$ 且维数 $\geq 3$：</strong>这是最著名的开放问题。Abhyankar (1957) 证明了特征 $p$ 中曲面的消解存在性，但三维及以上至今无一般性证明。Cutkosky、Spivakovsky 等人给出了部分结果（如三维中某些特殊奇点类型），但一般情形仍开放。根本困难在于：特征 $p$ 中缺乏特征零可用的解析工具（如解析函数展开）和一般位置定理的某些形式。</p>
+
+<p><strong>等变消解（equivariant resolution）：</strong>当 $X$ 带有群 $G$ 的作用时，要求消解态射 $\pi$ 是 $G$-等变的，即 $G$ 作用提升到一个 $G$-作用在 $\tilde{X}$ 上，且 $\pi$ 与 $G$-作用交换。Bierstone-Milman-Pawucki (2007) 在特征零情形下证明了等变消解的存在性（对有限群作用），但对一般代数群作用或算术情形（如 $p$-adic 域上的 Galois 作用）仍不完整。</p>
+
+<p><strong>有效界（effective bound）：</strong>Hironaka 的证明是纯存在性的，不给出爆破步数的有效界。也就是说，即使我们知道算法一定终止，也无法从初始数据 $(X,\dim X,\deg X)$ 显式估计步数。Viale (2020) 给出了基于动形理论（motivic integration）的替代证明，但同样不给出有效界。这使得算法复杂度在理论上不可控。</p>
+
+<p><strong>非代数闭域：</strong>Hironaka 的原始定理要求 $k$ 代数闭。对于非闭域（如 $\mathbb{Q}$ 或有限域），消解的存在性是一个更微妙的问题。de Jong (1995) 在算术曲面情形下给出了部分结果，但一般情形仍开放。</p>
+
+<p>总结而言，奇点消解的核心机制是"允许爆破 + 不变量递降"，主公式 $\pi:\tilde{X}\to X$ 编码了消解的全部几何信息。这一机制在特征零代数闭域上已被完全建立，但在特征 $p$、等变、算术等方向上仍有深刻的开放问题。</p>

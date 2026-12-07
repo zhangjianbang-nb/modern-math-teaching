@@ -1,0 +1,132 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>Hamilton 1982 年论文的核心分析对象是 Ricci 流方程本身。在紧致三维黎曼流形 $(M, g_0)$ 上，Ricci 流的演化方程为</p>
+
+$$\frac{\partial}{\partial t} g_{ij} = -2 R_{ij}$$
+
+<p>其中 $g_{ij}$ 是随时间演化的黎曼度量张量的分量，$R_{ij}$ 是对应时刻的 Ricci 曲率张量。这个方程是一个弱双曲型（在适当规范下为强抛物型）的非线性偏微分方程组。理解这个方程的关键在于：度量 $g_{ij}$ 出现在 Ricci 张量 $R_{ij}$ 的定义中，而 Ricci 张量涉及度量的二阶空间导数，因此方程关于 $g_{ij}$ 是二阶非线性的。</p>
+
+<p>Hamilton 的核心技术贡献不是直接求解度量方程，而是推导 Ricci 张量本身满足的抛物型演化方程。这一步骤的推导依赖于 Bochner-Weitzenböck 公式和 Ricci 恒等式。具体地，对 Ricci 张量关于时间求导，利用度量演化和 Bianchi 恒等式，可以得到 Ricci 张量分量的演化方程。在三维情形下，Riemann 曲率张量 $R_{ikjl}$ 可以完全用 Ricci 张量和标量曲率来表达，这是因为三维中 Weyl 共形曲率张量恒为零。这一代数事实是 Hamilton 方法能够在三维中闭合的关键。</p>
+
+<p>三维中 Riemann 曲率张量的分解公式为：</p>
+
+$$R_{ikjl} = R_{ij} g_{kl} - R_{il} g_{kj} - R_{kj} g_{il} + R_{kl} g_{ij} - \frac{R}{2}(g_{kj} g_{il} - g_{kl} g_{ij})$$
+
+<p>其中 $R = g^{ij} R_{ij}$ 为标量曲率。利用这个分解，所有 Riemann 曲率都可以用 Ricci 张量和度量来表达，从而 Ricci 张量的演化方程是封闭的——不需要引入更高阶的曲率量。这一封闭性是三维特有的代数优势，在 $n \geq 4$ 维时 Weyl 张量不为零，曲率演化方程将耦合进 Weyl 张量的演化，系统不再封闭。</p>
+
+<p>Ricci 张量 $R_{ij}$ 在 Ricci 流下的精确演化方程为</p>
+
+$$\frac{\partial}{\partial t} R_{ij} = \Delta_L R_{ij}$$
+
+<p>这里 $\Delta_L$ 是 Lichnerowicz-Laplacian（也称 Hodge-de Rham Laplacian 在对称 2-张量丛上的限制）。更具体地，用坐标表达式写出，Lichnerowicz-Laplacian 作用于对称 2-张量 $h_{ij}$ 的定义为：</p>
+
+$$(\Delta_L h)_{ij} = \Delta h_{ij} - 2 R_{ikjl} h^{kl} + \nabla_i(\nabla^k h_{kj}) + \nabla_j(\nabla^k h_{ki}) - \nabla_i \nabla_j (\mathrm{tr}\, h)$$
+
+<p>其中 $\Delta = \nabla^k \nabla_k$ 是粗糙 Laplacian（Bochner-Laplacian），$\nabla$ 是 Levi-Civita 协变导数，$R_{ikjl}$ 是 Riemann 曲率张量，$\mathrm{tr}\, h = g^{kl} h_{kl}$。当 $h_{ij} = R_{ij}$（即 Ricci 张量自身）时，上式中的迹项 $\mathrm{tr}\, h = R$ 不为零，因此 $\Delta_L$ 的各项都不平凡。</p>
+
+<p>Hamilton 证明正 Ricci 曲率保持的核心工具是一个张量形式的 maximum principle。其思想如下：将 Ricci 张量视为从切丛到自身的一个自伴算子，在每一点选取单位正交标架，考察 Ricci 张量的特征值。定义曲率算子的"正定性"为所有特征值严格为正。利用 Hamilton 的张量 maximum principle（作用于二次型或子流形上的张量），可以证明：若初始时刻 Ricci 张量正定，则在流的短时间存在区间内正定性保持。</p>
+
+<p>更技术性地，Hamilton 考虑的是 Ricci 张量作为二次型对应的 Grassmann 量。设 $\{e_1, e_2, e_3\}$ 是局部正交标架场，Ricci 曲率在方向 $e_i$ 上的值为 $R_{ii}$（对角化后）。正 Ricci 条件等价于 $R_{ii} > 0$ 对所有 $i$ 成立。通过对 Ricci 张量的演化方程应用标量 maximum principle 于特征值函数，可以得到保持性结论。关键的不等式估计出现在处理交叉项 $-2R_{ikjl} R^{kl}$ 时——在三维中利用前述分解公式，这一项可以被 Ricci 张量的二次表达式控制。</p>
+
+<p>下面给出论文中涉及的主要变量及其含义的完整列表：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>数学含义</th>
+<th>取值范围与约束</th>
+<th>在推导中的角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$g_{ij}$</td>
+<td>黎曼度量张量的分量</td>
+<td>正定对称 $(0,2)$-张量，随时间演化</td>
+<td>Ricci 流的基本未知量</td>
+</tr>
+<tr>
+<td>$R_{ij}$</td>
+<td>Ricci 曲率张量</td>
+<td>对称 $(0,2)$-张量；正 Ricci 条件要求 $R_{ij} > 0$（正定）</td>
+<td>演化方程的右端项；maximum principle 的作用对象</td>
+</tr>
+<tr>
+<td>$R_{ikjl}$</td>
+<td>Riemann-Christoffel 曲率张量</td>
+<td>满足反对称性和第一 Bianchi 恒等式</td>
+<td>通过三维分解公式用 $R_{ij}$ 表达</td>
+</tr>
+<tr>
+<td>$R$</td>
+<td>标量曲率</td>
+<td>$R = g^{ij} R_{ij}$；正 Ricci 蕴含 $R > 0$</td>
+<td>出现在 Lichnerowicz-Laplacian 的迹项中</td>
+</tr>
+<tr>
+<td>$\Delta_L$</td>
+<td>Lichnerowicz-Laplacian</td>
+<td>作用于对称 2-张量丛的截面，二阶椭圆算子</td>
+<td>Ricci 张量演化方程的主部（扩散项）</td>
+</tr>
+<tr>
+<td>$\Delta$</td>
+<td>粗糙 Laplacian（Bochner-Laplacian）</td>
+<td>$\Delta f = g^{ij} \nabla_i \nabla_j f$，作用于标量函数</td>
+<td>$\Delta_L$ 的组成部分</td>
+</tr>
+<tr>
+<td>$\nabla_i$</td>
+<td>Levi-Civita 协变导数</td>
+<td>由度量 $g$ 唯一确定，无挠率</td>
+<td>出现在 Bianchi 恒等式和演化方程推导中</td>
+</tr>
+<tr>
+<td>$t$</td>
+<td>Ricci 流的演化时间参数</td>
+<td>$t \in [0, T)$，$T$ 为流的奇异时间</td>
+<td>抛物型方程的时间变量</td>
+</tr>
+<tr>
+<td>$\Gamma$</td>
+<td>有限群，$S^3$ 的等距变换群</td>
+<td>$\Gamma \subset \mathrm{Isom}(S^3)$，有限且自由作用</td>
+<td>描述收敛极限空间 $S^3/\Gamma$ 的拓扑</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>现在详细追踪从度量演化方程到 Ricci 张量演化方程的推导脉络。第一步，对 $R_{ij}$ 关于时间求导。Ricci 张量由 Christoffel 符号的二阶导数缩并得到，而 Christoffel 符号涉及度量的一阶导数，因此 $R_{ij}$ 涉及度量的二阶导数。对时间求导时，$\partial_t$ 和 $\nabla$ 不对易——交换会产生由度量演化本身引起的项。具体计算如下：</p>
+
+<p>由 $\partial_t g_{ij} = -2R_{ij}$，可以推出逆度量的演化为 $\partial_t g^{ij} = 2R^{ij}$。Christoffel 符号 $\Gamma^k_{ij} = \frac{1}{2} g^{kl}(\nabla_i g_{lj} + \nabla_j g_{li} - \nabla_l g_{ij})$ 的时间导数为 $\partial_t \Gamma^k_{ij} = g^{kl}(\nabla_i R_{lj} + \nabla_j R_{li} - \nabla_l R_{ij})$（利用 $\nabla$ 与 $\partial_t$ 的交换关系以及 Bianchi 恒等式）。Riemann 曲率张量的时间导数为</p>
+
+$$\frac{\partial}{\partial t} R^i_{jkl} = \nabla_k (\partial_t \Gamma^i_{lj}) - \nabla_l (\partial_t \Gamma^i_{kj})$$
+
+<p>将上述 Christoffel 符号的时间导数代入，缩并得到 Ricci 张量的演化方程。经过一系列利用第二 Bianchi 恒等式 $\nabla^k R_{ikjl} = \nabla_i R_{jl} - \nabla_j R_{il}$ 的化简，最终得到</p>
+
+$$\frac{\partial}{\partial t} R_{ij} = \Delta R_{ij} + 2 R_{ikjl} R^{kl} - 2\nabla_i \nabla_j R / 2$$
+
+<p>更精确地说，利用三维分解公式将 $R_{ikjl} R^{kl}$ 中的 Riemann 张量替换为 Ricci 张量的组合后，演化方程完全用 Ricci 张量和标量曲率表达。这正是 Lichnerowicz-Laplacian $\Delta_L$ 作用于 $R_{ij}$ 的结果。Hamilton 证明了以下精确关系：</p>
+
+$$\frac{\partial}{\partial t} R_{ij} = \Delta_L R_{ij}$$
+
+<p>其中 $\Delta_L$ 的定义如前所述。这个方程的结构是：主部 $\Delta R_{ij}$（粗糙 Laplacian）提供抛物型扩散，而其余项（$-2R_{ikjl}R^{kl}$ 和含 $\nabla_i \nabla_j R$ 的项）是低阶的曲率耦合项。在三维中，由于 Riemann 张量可由 Ricci 张量重构，这些耦合项是 Ricci 张量的二次多项式——方程是封闭的。</p>
+
+<p>Hamilton 的 maximum principle 论证的具体步骤如下。考虑 Ricci 张量作为对称 $(0,2)$-张量，在正交标架下对角化为 $R_{ij} = \mathrm{diag}(\lambda_1, \lambda_2, \lambda_3)$。定义最小特征值 $\lambda_{\min}(x,t)$。Hamilton 证明的关键引理是：若 $\lambda_{\min}(x,0) > 0$，则 $\lambda_{\min}(x,t) > 0$ 对所有 $t \in [0, T)$ 成立。证明方法是反证法：假设存在第一次时刻 $t_0 > 0$ 和点 $x_0$ 使得 $\lambda_{\min}(x_0, t_0) = 0$。在该时刻应用 maximum principle 于特征值函数，利用演化方程在 $x_0$ 处的计算（此时 $\nabla \lambda_{\min} = 0$ 且 $\Delta \lambda_{\min} \leq 0$），导出矛盾。</p>
+
+<p>具体地，在 $x_0$ 处取使 Ricci 张量对角化的标架，设 $\lambda_1(x_0, t_0) = 0$ 为最小特征值。对 $\lambda_1$ 的演化方程进行估计，利用三维分解公式，交叉项 $R_{ikjl}R^{kl}$ 在特征方向上的贡献为 $2(R_{ii} + R_{jj})R_{ii}$（对某指标对 $i,j$ 求和时的具体形式）。当 $R_{ii} = 0$ 时，这些项非负或可被控制，从而演化方程给出 $\partial_t \lambda_1 \geq 0$ 于该点——这与 $\lambda_1$ 正在穿越零相矛盾。</p>
+
+<p>正 Ricci 曲率保持之后，Hamilton 的收敛性论证分为几步。首先，正 Ricci 条件意味着标量曲率 $R > 0$ 处处成立。由演化方程可以证明 $R$ 在流下趋于无穷（度量在有限时间收缩到点）。为了获得非平凡的极限，引入标准化度量 $\tilde{g}(t) = R_{\max}(t) \cdot g(t)$，其中 $R_{\max}(t) = \max_M R(x,t)$。标准化后的度量满足归一化条件 $\max_M \tilde{R} = 1$。</p>
+
+<p>对标准化度量，Hamilton 证明了曲率的有界性估计：存在常数 $C > 0$ 使得 $|\mathrm{Rm}|_{\tilde{g}(t)} \leq C$ 对所有 $t$ 成立。这利用正 Ricci 保持性和 Hamilton 的 Harnack 型不等式。曲率有界加紧致流形保证了 Hamilton 紧致性定理的适用：存在光滑收敛子列 $\tilde{g}(t_k) \to g_\infty$。极限度量 $g_\infty$ 满足 $R_{ij} = \lambda g_{\infty, ij}$（Einstein 条件），在三维中等价于常截面曲率。由 Hamilton 的三维分类，常截面曲率的紧致三维空间形式必为 $S^3/\Gamma$，其中 $\Gamma$ 是 $S^3$ 的有限等距变换群。</p>
+
+<p>现在讨论公式的失效条件和适用范围。首先，Lichnerowicz-Laplacian $\Delta_L$ 的椭圆性要求度量正定——这在 Ricci 流的短时间存在定理中由抛物性自动保证。但在流发展出奇点时（曲率爆破），$\Delta_L$ 的系数可能退化，此时 maximum principle 不再适用。其次，三维分解公式 $R_{ikjl} = \ldots$（用 Ricci 张量表达 Riemann 张量）仅在 $n = 3$ 时成立。在 $n \geq 4$ 维时，Weyl 张量 $W_{ikjl}$ 不为零，Riemann 曲率的分解为 $R_{ikjl} = W_{ikjl} + \text{Ricci 部分}$，而 Weyl 张量自身满足独立的演化方程，与 Ricci 演化耦合但不封闭。这使得高维情形中 Hamilton 的方法无法直接推广。</p>
+
+<p>第三个失效条件是正 Ricci 假设的不可去除性。若初始度量仅满足 $\mathrm{Ric} \geq 0$（半正定而非正定），则 Ricci 张量可能在某些点退化为零，maximum principle 的论证中 $\lambda_{\min} = 0$ 处的严格不等号失效。具体反例：平环面 $T^3$ 上取平坦度量，$\mathrm{Ric} = 0$，Ricci 流保持度量不变（平凡解），不收敛到球面空间形式。又如某些 Berger 球上的度量可以具有正截面曲率但 Ricci 在某方向退化——此时 Hamilton 的定理不适用。</p>
+
+<p>第四个技术限制涉及收敛性论证中的紧致性。Hamilton 紧致性定理要求极限空间是光滑的——即曲率有界且无塌缩（non-collapsing）。正 Ricci 条件通过曲率下界隐含地排除了塌缩（体积比较定理给出 $\mathrm{Vol}(B_r) \geq c r^3$），但如果去掉正 Ricci 假设，塌缩可能发生在极限中，使得极限空间为低维对象（如绳图或轨道空间），而非光滑流形。这正是 Hamilton 后续需要发展 surgery 技术的原因——surgery 通过在奇点处截断和粘合来恢复光滑性，从而处理一般初始度量。</p>
+
+<p>最后需要指出，Hamilton 1982 年论文中的演化方程推导依赖于特定的符号约定和维度假设。论文使用的 Riemann 曲率符号约定为 $R^i_{jkl} e_i = [\nabla_k, \nabla_l] e_j$（即标准约定），Ricci 张量为 $R_{jl} = R^i_{jil}$（对第一个和第三个指标缩并）。在这些约定下，球面 $S^n$ 的截面曲率为正，Ricci 张量为 $R_{ij} = (n-1)K g_{ij}$（$K > 0$ 为常数截面曲率）。对三维单位球面，$K = 1$，$R_{ij} = 2g_{ij}$，$R = 6$。这些具体数值在验证演化方程和 maximum principle 的估计中反复出现，是论文分析框架的基本参照点。Hamilton 通过上述完整的演化方程推导、maximum principle 保持性证明和收敛性论证，建立了从正 Ricci 初值到球面空间形式极限的严格数学通道，这一通道的每一个环节都依赖于三维特有的代数结构和抛物型 PDE 的正则性理论，使得整个证明在三维情形下无懈可击。</p>

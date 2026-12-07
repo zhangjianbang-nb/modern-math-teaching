@@ -1,0 +1,84 @@
+<h3>核心机制与主公式</h3>
+
+<p>极小模型程序（Minimal Model Program, MMP）的核心机制可以概括为一句话：在代数簇上寻找典范除子 $K_X$ 的"负方向"，并沿该方向执行有控制的几何变换，直到 $K_X$ 在所有曲线上交数非负为止。这一机制的数学基础是 Mori 在 1988 年建立的极小射线定理（Cone Theorem）与收缩定理（Contraction Theorem），以及随后 Birkar-Cascini-Hacon-McKernan 在 2012 年完成的终止性证明。本节将逐层拆解这一程序的核心机制与主公式，给出具体步骤、数字走查与失效条件。</p>
+
+<h4>一、主公式与逐符号解释</h4>
+
+<p>MMP 的主公式为：</p>
+
+$$K_X \cdot C < 0 \quad \Rightarrow \quad \exists\ \text{contraction or flip}$$
+
+<p>下面逐符号解释每个成分的含义与几何角色。</p>
+
+<p><strong>$X$</strong>：起始的正规代数簇，通常是射影代数簇或代数空间。在 MMP 的语境中，$X$ 可以是任意维数的正规射影簇，维数 $n \geq 2$。当 $n = 2$ 时，MMP 退化为经典的曲面分类（Enriques-Kodaira 分类），此时负性曲线可以直接通过吹垂（blow-down）处理，无需翻转。</p>
+
+<p><strong>$K_X$</strong>：簇 $X$ 上的典范除子（canonical divisor）。典范除子是余切丛 $\Omega_X^n$ 的除子表示，其中 $n = \dim X$。它编码了簇的内蕴曲率信息。在 MMP 中，我们关心的是 $K_X$ 的正性：若 $K_X$ 是 nef 的（numerically eventually free，即对 $X$ 上所有不可约曲线 $C$ 都有 $K_X \cdot C \geq 0$），则称 $X$ 为极小模型（minimal model）。典范除子的一个重要性质是它是双有理不变量：若 $X$ 与 $X'$ 双有理等价，则 $K_X$ 与 $K_{X'}$ 在对应的开集上一致。</p>
+
+<p><strong>$C$</strong>：$X$ 上的有理曲线（即同构于 $\mathbb{P}^1$ 的不可约闭曲线）。当 $K_X \cdot C < 0$ 时，称 $C$ 为负性曲线（negative curve）或 Mori 曲线。Mori 在 1988 年的关键贡献是证明了：在特征零的代数闭域上，若 $X$ 是射影簇且 $K_X$ 不是 nef 的，则一定存在负性有理曲线。这一存在性定理是整个 MMP 的起点。</p>
+
+<p><strong>$R$</strong>：Mori 锥（cone of curves）中的一条极小射线。Mori 锥 $\overline{NE}(X)$ 是 $N_1(X)$（一维同调群的实向量空间）中所有有效曲线类生成的闭凸锥。极小射线是 $\overline{NE}(X)$ 的一条边界射线 $R = \mathbb{R}_{\geq 0}[C]$，满足存在一个 $K_X$-超平面使得 $R$ 在该超平面的负侧。Mori 锥定理告诉我们，$K_X$-负的部分 $\overline{NE}(X)_{K_X < 0}$ 是由可数多条极小射线生成的。</p>
+
+<p><strong>$f: X \to Y$</strong>：极小射线收缩态射。给定极小射线 $R$，收缩定理保证存在一个态射 $f$，使得 $f$ 恰好在 $R$ 中的曲线类上收缩（即将这些曲线映为点），且 $Y$ 仍是正规簇。收缩分为两种类型：若 $f$ 的例外集是余维数至少为 2 的子集（即不编码任何除子信息），称为小收缩（small contraction）；若例外集包含一个除子，称为纤维型收缩（fiber type contraction）或二项式收缩（divisorial contraction）。</p>
+
+<p><strong>$Y$</strong>：收缩态射的像簇。$Y$ 是正规簇，但通常比 $X$ 更奇异。关键的是，$Y$ 上的典范除子 $K_Y$ 仍然是 $\mathbb{Q}$-Cartier 的（即某个正整数倍 $mK_Y$ 是 Cartier 除子），这使得我们可以在 $Y$ 上继续执行 MMP。</p>
+
+<p><strong>$X^+$</strong>：翻转后的新簇。当收缩 $f: X \to Y$ 是小收缩时，$X$ 上的负性曲线被收缩为 $Y$ 上的一个奇点，而 $K_X$ 沿这些曲线的交数为负。翻转的操作是：在 $Y$ 上沿例外轨迹做基变换，得到一个新品种 $X^+ \to Y$，使得 $K_{X^+}$ 沿翻转轨迹变为 ample 的。具体地说，$X$ 和 $X^+$ 都是 $Y$ 的部分消解（partial resolution），它们之间有有理映射关系，但没有正则态射从 $X$ 到 $X^+$。</p>
+
+<h4>二、核心机制的具体步骤</h4>
+
+<p>MMP 的执行可以分解为以下六个步骤，每一步都对应一个精确的代数几何定理：</p>
+
+<p><strong>步骤 1：检查 $K_X$ 的正性。</strong>计算 $K_X$ 与 $X$ 上所有不可约曲线的交数。若对所有曲线 $C$ 都有 $K_X \cdot C \geq 0$，则 $K_X$ 是 nef 的，$X$ 已是极小模型，程序终止。在实际操作中，这通常通过检查 Mori 锥的 $K_X$-负部分是否为空来实现。</p>
+
+<p><strong>步骤 2：寻找极小射线。</strong>若 $K_X$ 不是 nef 的，则 Mori 锥定理保证 $\overline{NE}(X)_{K_X < 0} \neq \emptyset$。选取其中一条极小射线 $R = \mathbb{R}_{\geq 0}[C]$，其中 $C$ 是生成 $R$ 的负性有理曲线。极小射线的选取方式会影响后续程序的效率，但终止性保证（在 BCHM 定理的条件下）意味着无论怎样选取，程序都将在有限步内终止。</p>
+
+<p><strong>步骤 3：执行收缩。</strong>对极小射线 $R$ 应用收缩定理，得到收缩态射 $f: X \to Y$。收缩定理的核心内容是：(a) $f$ 存在且唯一；(b) $f_* \mathcal{O}_X = \mathcal{O}_Y$（即 $f$ 是双有理的或纤维型的）；(c) $K_Y$ 是 $\mathbb{Q}$-Cartier 的；(d) $Y$ 上的奇点满足 klt（Kawamata log terminal）条件。条件 (d) 至关重要，因为它保证了在 $Y$ 上可以继续执行 MMP。</p>
+
+<p><strong>步骤 4：判断收缩类型。</strong>若 $f$ 是纤维型收缩（例外集包含除子），则 $Y$ 具有纤维结构 $Y \to Z$，其中 $Z$ 的维数严格小于 $Y$ 的维数。此时 MMP 转向相对极小模型程序（relative MMP），在纤维的基上做归纳。若 $f$ 是小收缩（例外集余维数至少为 2），则进入步骤 5。</p>
+
+<p><strong>步骤 5：执行翻转。</strong>对小收缩 $f: X \to Y$，定义翻转 $X^+ \to Y$ 如下：令 $X^+ \to Y$ 为 $Y$ 上 $K_Y$ 的另一个部分消解，使得 $K_{X^+}$ 沿翻转轨迹是 ample 的。具体构造使用基变换：设 $g: X^+ \to Y$ 满足 $g^* K_Y$ 在 $X^+$ 的例外轨迹上是 nef 的，且 $K_{X^+}$ 在该轨迹上是 ample 的。翻转的存在性在特征零、klt 条件下由 Mori 和后续工作（Kawamata, Mori, Shokurov 等）建立。</p>
+
+<p><strong>步骤 6：重复或终止。</strong>在 $X^+$ 上回到步骤 1，检查 $K_{X^+}$ 是否为 nef。若否，继续寻找负性射线并执行收缩或翻转。BCHM 定理（2012）保证：在特征零代数闭域上，若起始簇是 klt 的，则 MMP 中的任何翻转序列都将在有限步内终止。因此，程序最终产出极小模型（$K_X$ nef）或 Mori 纤维化（存在纤维型收缩 $X \to Z$，$\dim Z < \dim X$，且 $K_X$ 在纤维上是 nef 的）。</p>
+
+<h4>三、关键定理与数字走查</h4>
+
+<p>以下用一个具体的低维例子来走查 MMP 的执行过程。考虑三次曲面 $X \subset \mathbb{P}^3$，即 $\mathbb{P}^2$ 上两个点的吹垂。更具体地，取 $X = \text{Bl}_{p_1, p_2} \mathbb{P}^2$，其中 $p_1, p_2$ 是 $\mathbb{P}^2$ 上两个不同的点。此时 $X$ 是射影曲面，典范除子为：</p>
+
+$$K_X = \pi^* K_{\mathbb{P}^2} + 2E_1 + 2E_2 = \pi^*(-3H) + 2E_1 + 2E_2$$
+
+<p>其中 $\pi: X \to \mathbb{P}^2$ 是吹垂映射，$H$ 是 $\mathbb{P}^2$ 上的超平面类，$E_1, E_2$ 是两条例外 $(-1)$-曲线。考虑曲线 $E_1$：$K_X \cdot E_1 = (\pi^*(-3H) + 2E_1 + 2E_2) \cdot E_1 = 0 + 2 \cdot (-1) + 0 = -2 < 0$。因此 $E_1$ 是负性曲线。</p>
+
+<p>执行 MMP：沿 $E_1$ 做收缩 $f: X \to X_1$，将 $E_1$ 收缩为一个点。$X_1$ 是 $\mathbb{P}^2$ 上另一个点 $p_2$ 的吹垂，即 $X_1 = \text{Bl}_{p_2} \mathbb{P}^2$。此时 $K_{X_1}$ 与例外曲线 $E_1'$（$E_2$ 的像）的交数为 $K_{X_1} \cdot E_1' = -1 < 0$，因此 $E_1'$ 仍是负性曲线。再次收缩 $E_1'$，得到 $\mathbb{P}^2$，此时 $K_{\mathbb{P}^2} = -3H$，$K_{\mathbb{P}^2} \cdot H = -3 < 0$。$\mathbb{P}^2$ 上所有曲线都是负性的，没有极小射线收缩可以执行（因为 $\mathbb{P}^2$ 上没有 $(-1)$-曲线了）。这对应于 Mori 纤维化的情形：$\mathbb{P}^2$ 是 Fano 簇（$-K$ ample），MMP 以纤维型收缩终止。</p>
+
+<p>这个例子虽然简单，但展示了 MMP 的完整流程：负性曲线的识别、收缩的执行、终止条件的判断。在高维情形中，情况要复杂得多，因为收缩可能产生更严重的奇异性，需要通过翻转来处理小收缩。</p>
+
+<h4>四、输入/输出与失败模式对照</h4>
+
+<p>下表总结了 MMP 的输入、输出、关键依赖定理以及可能的失败模式：</p>
+
+<table>
+<thead>
+<tr><th>项目</th><th>内容</th><th>依赖定理</th><th>失败条件</th></tr>
+</thead>
+<tbody>
+<tr><td>输入</td><td>正规射影簇 $X$，$K_X$ 为 $\mathbb{Q}$-Cartier，$X$ 具有 klt 奇点</td><td>—</td><td>若 $K_X$ 不是 $\mathbb{Q}$-Cartier，需先做 $\mathbb{Q}$-因子化（$\mathbb{Q}$-factorization），这在一般情形下是开放问题</td></tr>
+<tr><td>步骤 1：正性检查</td><td>判断 $K_X$ 是否 nef</td><td>Mori 锥理论</td><td>Mori 锥可能不是有理多面体锥，导致无法有限描述</td></tr>
+<tr><td>步骤 2：射线选取</td><td>选取 $K_X$-负性极小射线 $R$</td><td>Cone Theorem (Mori 1988, 1991)</td><td>在正特征域中，负性有理曲线的存在性未完全证明</td></tr>
+<tr><td>步骤 3：收缩</td><td>执行极小射线收缩 $f: X \to Y$</td><td>Cone Theorem, Contraction Theorem</td><td>收缩后的 $Y$ 可能不满足 klt 条件（在一般型情形下已避免）</td></tr>
+<tr><td>步骤 4-5：翻转</td><td>对小收缩执行翻转 $X \dashrightarrow X^+$</td><td>Flip existence (Mori, Kawamata, etc.)</td><td>翻转的存在性在正特征域中是开放问题；在特征零中由 BCHM 保证</td></tr>
+<tr><td>步骤 6：终止性</td><td>翻转序列在有限步内终止</td><td>BCHM (2012)</td><td>仅在特征零、klt 条件下成立；正特征域中终止性未证明</td></tr>
+<tr><td>输出</td><td>极小模型（$K$ nef）或 Mori 纤维化（$X \to Z$, $\dim Z < \dim X$）</td><td>BCHM (2012)</td><td>若终止性失败，程序可能无限循环</td></tr>
+</tbody>
+</table>
+
+<h4>五、失效条件与边界情形</h4>
+
+<p>MMP 并非在所有情形下都能完美执行。以下是三个关键的失效条件：</p>
+
+<p><strong>失效条件 1：非 $\mathbb{Q}$-因子化簇。</strong>MMP 要求 $K_X$ 是 $\mathbb{Q}$-Cartier 的，即存在正整数 $m$ 使得 $mK_X$ 是 Cartier 除子。若 $X$ 不是 $\mathbb{Q}$-因子化的（即某些余维数 1 的子簇不是任何除子的支撑），则 $K_X$ 可能不是 $\mathbb{Q}$-Cartier 的。此时需要先做 $\mathbb{Q}$-因子化，即在双有理等价类中找到一个 $\mathbb{Q}$-因子化的模型。$\mathbb{Q}$-因子化定理在维数 $\leq 3$ 时成立（由 Mori, Kollár 等人证明），但在维数 $\geq 4$ 时是开放问题。这意味着高维 MMP 的执行可能需要额外的假设。</p>
+
+<p><strong>失效条件 2：正特征域。</strong>BCHM 定理（2012）仅在特征零代数闭域上成立。在正特征域（特征 $p > 0$）中，翻转的存在性和终止性都是开放问题。具体而言，已知在特征 $p > 0$ 中存在某些 3-折叠（3-fold）的无限翻转序列（由 Shokurov 和 others 构造的反例暗示），但完整的反例尚未在文献中给出。因此，正特征域中的 MMP 尚未完全建立，这是一个活跃的研究方向。</p>
+
+<p><strong>失效条件 3：非 klt 奇点。</strong>BCHM 定理要求起始簇具有 klt（Kawamata log terminal）奇点。若 $X$ 具有更严重的奇异性（如 lc 但非 klt 的奇点），则翻转的存在性和终止性可能失效。例如，在 lc 但非 klt 的情形下，已知存在无限翻转序列的例子（尽管这些例子通常出现在非射影或特殊构造中）。因此，MMP 的标准形式要求在 klt 类别中执行，这限制了对某些奇异簇的适用性。</p>
+
+<p>总结而言，MMP 的核心机制是通过沿负性曲线的收缩与翻转，系统性地将代数簇推向典范除子具有良好正性的标准形。这一机制的严格性依赖于特征零、klt 条件、$\mathbb{Q}$-因子化等假设。在这些假设下，BCHM 定理保证了程序的终止性，使得 MMP 成为现代代数几何中最强大的分类工具之一。然而，在正特征域、高维 $\mathbb{Q}$-因子化、或非 klt 奇点等边界情形下，MMP 的某些关键步骤仍然是开放问题，这构成了当前代数几何研究的前沿。</p>

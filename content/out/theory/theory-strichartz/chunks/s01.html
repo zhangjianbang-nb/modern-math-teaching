@@ -1,0 +1,250 @@
+<h3>直觉与严格定义</h3>
+
+<h4>一、直觉：色散如何创造额外的时空可积性</h4>
+
+<p>在开始严格定义之前，我们先理解 Strichartz 估计背后的物理与几何直觉。考虑 $n$ 维自由 Schrödinger 方程</p>
+
+$$i\partial_t u + \Delta u = 0, \quad u(0, x) = u_0(x), \quad x \in \mathbb{R}^n$$
+
+<p>其解由色散群 $u(t, x) = e^{it\Delta}u_0(x)$ 给出。在 Fourier 空间中，解的表达式为</p>
+
+$$\widehat{u}(t, \xi) = e^{-it|\xi|^2}\hat{u}_0(\xi)$$
+
+<p>能量守恒告诉我们 $\|u(t)\|_{L^2_x} = \|u_0\|_{L^2_x}$ 对所有时间 $t$ 成立。这意味着解在任何时刻的 $L^2$ 范数都不变——能量既不增加也不减少。然而，能量守恒只给出了 $L^2_x$ 方向的控制，它无法告诉我们解在时空两个方向联合起来具有怎样的可积性。</p>
+
+<p>Strichartz 估计的核心洞察是：<strong>色散效应使得解在时空的混合范数下获得了超越能量守恒的控制</strong>。这里的"色散"指的是不同频率的平面波以不同的群速度传播——频率为 $\xi$ 的波的群速度为 $2\xi$（因为色散关系 $\omega(\xi) = |\xi|^2$，群速度 $\nabla_\xi \omega = 2\xi$）。由于不同频率的波以不同速度散开，波包在时间演化中会"摊开"，从而在空间上变得更大但更低。这种展宽效应反映在估计上就是：解在 $L^r_x$（$r > 2$）意义下会比 $L^2_x$ 更快衰减，进而使得时空混合范数 $L^q_t L^r_x$（其中 $q$ 可以小于 $\infty$，$r$ 可以大于 $2$）有限。</p>
+
+<p>更具体地说，由驻相法（stationary phase）可以估计色散群的核函数。自由演化算子的核为</p>
+
+$$e^{it\Delta}u_0(x) = \frac{1}{(4\pi it)^{n/2}} \int_{\mathbb{R}^n} e^{i|x-y|^2/(4t)} u_0(y)\, dy$$
+
+<p>当 $|t|$ 较大时，相位 $|x-y|^2/(4t)$ 的变化非常剧烈，积分通过振荡相消而衰减。对核取绝对值积分得到 $|t|$ 上的衰减率：</p>
+
+$$\|e^{it\Delta}u_0\|_{L^\infty_x} \leq \frac{C}{|t|^{n/2}} \|u_0\|_{L^1_x}$$
+
+<p>这就是所谓的色散估计（dispersive estimate）。将此估计与 $L^2$ 能量守恒通过 Riesz-Thorin 插值结合，就可以得到 $L^2_x \to L^r_x$ 的估计（$2 \leq r \leq \infty$），再通过对时间方向的积分得到时空混合范数的 Strichartz 估计。因此，<strong>色散估计 + 能量守恒 + 插值</strong> 构成了 Strichartz 估计的三大支柱。</p>
+
+<h4>二、严格定义：容许对与 Strichartz 估计</h4>
+
+<p>下面给出精确的数学表述。设 $n \geq 1$ 为空间维数。</p>
+
+<p><strong>定义（Schrödinger 容许对）。</strong>称一组时空指标对 $(q, r)$ 为 Schrödinger-容许的（Schrödinger-admissible），如果</p>
+
+$$\frac{2}{q} + \frac{n}{r} = \frac{n}{2}, \quad q \in [2, \infty], \quad r \in [2, \frac{2n}{n-2}) \text{（当 } n \geq 3\text{）}$$
+
+<p>当 $n = 1$ 时，$r$ 的范围扩展为 $r \in [2, \infty]$；当 $n = 2$ 时，$r \in [2, \infty)$。注意 $n \geq 3$ 时端点 $r = 2n/(n-2)$ 被排除（经典理论中不成立，需对数修正）。</p>
+
+<p><strong>定义（齐次 Strichartz 估计）。</strong>对每个 Schrödinger-容许对 $(q, r)$，存在仅依赖于 $n, q, r$ 的常数 $C > 0$，使得</p>
+
+$$\|e^{it\Delta}u_0\|_{L^q_t(\mathbb{R}) L^r_x(\mathbb{R}^n)} \leq C \|u_0\|_{L^2(\mathbb{R}^n)}$$
+
+<p>对所有 $u_0 \in L^2(\mathbb{R}^n)$ 成立。这里混合时空范数的含义是</p>
+
+$$\|F\|_{L^q_t L^r_x} = \left(\int_{\mathbb{R}} \left(\int_{\mathbb{R}^n} |F(t,x)|^r\, dx\right)^{q/r} dt\right)^{1/q}$$
+
+<p>当 $q = \infty$ 或 $r = \infty$ 时，相应地用上确界或 ess sup 替代积分。</p>
+
+<p><strong>定义（$\dot{H}^s$ 版本）。</strong>更一般地，当初始数据属于齐次 Sobolev 空间 $\dot{H}^s(\mathbb{R}^n)$ 时，容许对 $(q, r)$ 对应的正则性指标 $s$ 由标度关系确定：</p>
+
+$$s = \frac{n}{2} - \frac{n}{r}$$
+
+<p>此时 Strichartz 估计写为</p>
+
+$$\|e^{it\Delta}u_0\|_{L^q_t L^r_x} \leq C \|u_0\|_{\dot{H}^s}$$
+
+<p>这个标度关系并非偶然——它反映了方程的缩放对称性。若 $u(t, x)$ 是 Schrödinger 方程的解，则对任意 $\lambda > 0$，$u_\lambda(t, x) = u(\lambda^2 t, \lambda x)$ 也是解。要求估计在缩放下不变，即 $\|u_\lambda(0)\|_{\dot{H}^s} = \|u_0\|_{\dot{H}^s}$，便唯一确定了 $s = n/2 - n/r$。</p>
+
+<p><strong>定义（非齐次 Strichartz 估计）。</strong>设 $(q, r)$ 和 $(\tilde{q}, \tilde{r})$ 均为容许对，且满足严格条件 $\tilde{q} < q$（或 $\tilde{q} \leq q$ 且 $(q, r) \neq (\tilde{q}, \tilde{r})$）。则存在常数 $C > 0$ 使得</p>
+
+$$\left\|\int_0^t e^{i(t-\tau)\Delta} f(\tau)\, d\tau\right\|_{L^q_t L^r_x} \leq C \|f\|_{L^{\tilde{q}'}_t L^{\tilde{r}'}_x}$$
+
+<p>其中 $(\tilde{q}', \tilde{r}')$ 是 $(\tilde{q}, \tilde{r})$ 的共轭指标，即 $1/\tilde{q} + 1/\tilde{q}' = 1$，$1/\tilde{r} + 1/\tilde{r}' = 1$。</p>
+
+<h4>三、容许条件的必要性：为什么是 $2/q + n/r = n/2$</h4>
+
+<p>容许性条件 $2/q + n/r = n/2$ 不是任意写出的，而是由 Schrödinger 方程的内蕴缩放对称性唯一确定的。我们详细推导这一点。</p>
+
+<p>Schrödinger 方程 $i\partial_t u + \Delta u = 0$ 具有如下缩放不变性：若 $u(t, x)$ 是解，则对任意 $\lambda > 0$，函数</p>
+
+$$u_\lambda(t, x) = u(\lambda^2 t, \lambda x)$$
+
+<p>也是 Schrödinger 方程的解。我们计算缩放对两种范数的影响。对空间 $L^r_x$ 范数：</p>
+
+$$\|u_\lambda(0, \cdot)\|_{L^r_x} = \lambda^{-n/r} \|u_0\|_{L^r_x}$$
+
+<p>对时间 $L^q_t$ 范数（对 $u_\lambda$ 先取 $L^r_x$ 范数再取 $L^q_t$ 范数）：</p>
+
+$$\|u_\lambda\|_{L^q_t L^r_x} = \lambda^{-n/r} \cdot \lambda^{-2/q} \|u\|_{L^q_t L^r_x}$$
+
+<p>这里 $\lambda^{-2/q}$ 来自时间变量的缩放 $t \mapsto \lambda^2 t$，产生 Jacobian $(\lambda^2)^{-1/q} = \lambda^{-2/q}$。</p>
+
+<p>同时，$\dot{H}^s$ 范数在缩放下变换为</p>
+
+$$\|u_\lambda(0)\|_{\dot{H}^s} = \lambda^{s - n/2 + n/r} \|u_0\|_{\dot{H}^s}$$
+
+<p>要使估计 $\|u\|_{L^q_t L^r_x} \leq C\|u_0\|_{\dot{H}^s}$ 在所有缩放下保持形式不变（即常数 $C$ 不依赖于 $\lambda$），左右两边的缩放因子必须相等：</p>
+
+$$\lambda^{-n/r - 2/q} = \lambda^{s - n/2 + n/r}$$
+
+<p>这要求 $-n/r - 2/q = s - n/2 + n/r$，即 $s = n/2 - 2/q$。结合标度关系 $s = n/2 - n/r$，我们得到</p>
+
+$$\frac{n}{2} - \frac{n}{r} = \frac{n}{2} - \frac{2}{q}$$
+
+<p>化简即得容许性条件 $2/q + n/r = n/2$。因此，<strong>容许性条件是缩放不变性的直接推论</strong>，不满足此条件的指标对必然导致估计在缩放下不一致，从而不可能成立。</p>
+
+<h4>四、数字例子：三维与低维的具体容许对</h4>
+
+<p>以下表格列出了不同空间维数下若干重要的容许对及其对应的正则性指标。</p>
+
+<table>
+<thead>
+<tr>
+<th>维数 $n$</th>
+<th>容许对 $(q, r)$</th>
+<th>验证 $2/q + n/r$</th>
+<th>正则性 $s = n/2 - n/r$</th>
+<th>估计内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$n = 1$</td>
+<td>$(\infty, 2)$</td>
+<td>$0 + 1/2 = 1/2$</td>
+<td>$s = 0$</td>
+<td>$\|u\|_{L^\infty_t L^2_x} \leq C\|u_0\|_{L^2}$（能量守恒）</td>
+</tr>
+<tr>
+<td>$n = 1$</td>
+<td>$(4, \infty)$</td>
+<td>$1/2 + 0 = 1/2$</td>
+<td>$s = 1/2$</td>
+<td>$\|u\|_{L^4_t L^\infty_x} \leq C\|u_0\|_{\dot{H}^{1/2}}$</td>
+</tr>
+<tr>
+<td>$n = 1$</td>
+<td>$(\infty, \infty)$</td>
+<td>$0 + 0 = 0 \neq 1/2$</td>
+<td>——</td>
+<td><strong>不满足容许条件</strong>，估计不成立</td>
+</tr>
+<tr>
+<td>$n = 2$</td>
+<td>$(\infty, 2)$</td>
+<td>$0 + 1 = 1$</td>
+<td>$s = 0$</td>
+<td>能量守恒</td>
+</tr>
+<tr>
+<td>$n = 2$</td>
+<td>$(4, 4)$</td>
+<td>$1/2 + 1/2 = 1$</td>
+<td>$s = 0$</td>
+<td>$\|u\|_{L^4_t L^4_x} \leq C\|u_0\|_{L^2}$</td>
+</tr>
+<tr>
+<td>$n = 3$</td>
+<td>$(\infty, 2)$</td>
+<td>$0 + 3/2 = 3/2$</td>
+<td>$s = 0$</td>
+<td>能量守恒</td>
+</tr>
+<tr>
+<td>$n = 3$</td>
+<td>$(2, 6)$</td>
+<td>$1 + 1/2 = 3/2$</td>
+<td>$s = 0$</td>
+<td>$\|u\|_{L^2_t L^6_x} \leq C\|u_0\|_{L^2}$</td>
+</tr>
+<tr>
+<td>$n = 3$</td>
+<td>$(\infty, 6)$</td>
+<td>$0 + 1/2 = 1/2 \neq 3/2$</td>
+<td>——</td>
+<td><strong>不满足容许条件</strong></td>
+</tr>
+<tr>
+<td>$n = 3$</td>
+<td>$(8, 12)$</td>
+<td>$1/4 + 1/4 = 1/2 \neq 3/2$</td>
+<td>——</td>
+<td><strong>不满足容许条件</strong></td>
+</tr>
+</tbody>
+</table>
+
+<p>让我们详细验证几个关键例子。</p>
+
+<p><strong>例 1：$n = 3$，$(q, r) = (2, 6)$。</strong>容许性检验：$2/2 + 3/6 = 1 + 1/2 = 3/2 = n/2$，满足条件。正则性 $s = 3/2 - 3/2 = 0$。估计为</p>
+
+$$\|e^{it\Delta}u_0\|_{L^2_t L^6_x(\mathbb{R} \times \mathbb{R}^3)} \leq C \|u_0\|_{L^2(\mathbb{R}^3)}$$
+
+<p>这个估计的物理意义是：虽然能量守恒只控制 $L^2_x$ 范数，但色散效应使得解在 $L^2_t L^6_x$ 意义下也是有限的。$L^6_x$ 恰好是三维 Sobolev 嵌入 $\dot{H}^1 \hookrightarrow L^6$ 中的指标，这并非巧合——容许对 $(2, 6)$ 与 Sobolev 不等式在缩放意义下是一致的。</p>
+
+<p><strong>例 2：$n = 3$，$(q, r) = (\infty, 2)$。</strong>容许性检验：$2/\infty + 3/2 = 0 + 3/2 = 3/2$，满足条件。正则性 $s = 3/2 - 3/2 = 0$。估计退化为</p>
+
+$$\sup_{t \in \mathbb{R}} \|e^{it\Delta}u_0\|_{L^2_x} \leq C\|u_0\|_{L^2}$$
+
+<p>这恰好就是能量守恒（Plancherel 定理），说明能量估算是 Strichartz 框架的一个特例。</p>
+
+<p><strong>例 3：$n = 3$，$(q, r) = (4, 12)$。</strong>容许性检验：$2/4 + 3/12 = 1/2 + 1/4 = 3/4 \neq 3/2$。不满足容许条件。因此不存在常数 $C$ 使得 $\|e^{it\Delta}u_0\|_{L^4_t L^{12}_x} \leq C\|u_0\|_{L^2}$ 成立。事实上，若我们计算标度正则性，$s = 3/2 - 3/12 = 3/2 - 1/4 = 5/4$，但缩放不变性要求 $s = n/2 - 2/q = 3/2 - 1/2 = 1$，两者矛盾（$5/4 \neq 1$），进一步确认该对不可用。</p>
+
+<p><strong>例 4：$n = 1$，$(q, r) = (4, \infty)$。</strong>容许性检验：$2/4 + 1/\infty = 1/2 + 0 = 1/2 = n/2$，满足条件。正则性 $s = 1/2 - 0 = 1/2$。估计为</p>
+
+$$\|e^{it\Delta}u_0\|_{L^4_t L^\infty_x} \leq C\|u_0\|_{\dot{H}^{1/2}}$$
+
+<p>这在非线性色散理论中非常有用：一维 Schrödinger 方程中的点态非线性（如 $|u|^2 u$）可以通过 $L^\infty_x$ 控制，而 $L^4_t L^\infty_x$ 估计恰好提供了这种时空控制。</p>
+
+<h4>五、推导思路：从色散估计到 Strichartz 估计</h4>
+
+<p>Strichartz 估计的标准证明遵循如下逻辑链条：</p>
+
+<p><strong>第一步：色散估计。</strong>由驻相法，对 $t \neq 0$ 有</p>
+
+$$\|e^{it\Delta}f\|_{L^\infty_x} \leq \frac{1}{(4\pi|t|)^{n/2}} \|f\|_{L^1_x}$$
+
+<p>这给出了从 $L^1_x$ 到 $L^\infty_x$ 的算子范数界，衰减率为 $|t|^{-n/2}$。</p>
+
+<p><strong>第二步：能量估计。</strong>由 Plancherel 定理，$\|e^{it\Delta}f\|_{L^2_x} = \|f\|_{L^2_x}$，即从 $L^2_x$ 到 $L^2_x$ 的算子范数为 $1$。</p>
+
+<p><strong>第三步：Riesz-Thorin 插值。</strong>在 $L^1_x \to L^\infty_x$（范数 $\sim |t|^{-n/2}$）和 $L^2_x \to L^2_x$（范数 $= 1$）之间插值。设 $\theta \in [0, 1]$ 使得 $1/p = (1-\theta)/2$（即 $p = 2/\theta$，$2 \leq p \leq \infty$），则</p>
+
+$$\|e^{it\Delta}f\|_{L^p_x} \leq C|t|^{-\frac{n}{2}(1 - \frac{2}{p})} \|f\|_{L^{p'}_x}$$
+
+<p>其中 $1/p + 1/p' = 1$。这就是 $L^{p'} \to L^p$ 的色散估计。</p>
+
+<p><strong>第四步：$TT^*$ 方法与 Strichartz 估计。</strong>定义算子 $Tf = e^{it\Delta}f$。则 $TT^*$ 的核为</p>
+
+$$(TT^*)F(t, x) = \int_{\mathbb{R}} e^{i(t-s)\Delta} F(s, \cdot)\, ds$$
+
+<p>利用第三步的色散估计和 Schlichting 引理（或 Christ-Kiselev 引理），可以从 $L^{p'} \to L^p$ 的色散估计推出时空估计 $\|Tf\|_{L^q_t L^r_x} \leq C\|f\|_{L^2}$，其中 $(q, r)$ 满足</p>
+
+$$\frac{2}{q} = \frac{n}{2} - \frac{n}{r}$$
+
+<p>这正是容许性条件。</p>
+
+<p><strong>第五步：$\dot{H}^s$ 版本。</strong>对 $s \in \mathbb{R}$，利用 $|\nabla|^s$ 与 $e^{it\Delta}$ 的交换性（即 $|\nabla|^s e^{it\Delta} = e^{it\Delta}|\nabla|^s$），将 $L^2$ 版本的结果推广到 $\dot{H}^s$：</p>
+
+$$\|e^{it\Delta}u_0\|_{L^q_t L^r_x} \leq C\||\nabla|^s u_0\|_{L^2} = C\|u_0\|_{\dot{H}^s}$$
+
+<p>其中 $s = n/2 - n/r$ 由标度关系确定。</p>
+
+<h4>六、与相邻概念的分界</h4>
+
+<p>Strichartz 估计与以下概念密切相关但有本质区别：</p>
+
+<p><strong>与 Sobolev 嵌入的分界。</strong>Sobolev 嵌入 $\dot{H}^s \hookrightarrow L^r$ 是纯空间估计，对所有函数成立，不涉及时间演化。Strichartz 估计则仅对色散群的演化 $e^{it\Delta}u_0$ 成立——一般的 $L^2$ 函数 $f$ 并不满足 $\|f\|_{L^q_t L^r_x} \leq C\|f\|_{L^2}$。换言之，Strichartz 估计利用了解的时间结构（色散），而不仅仅是空间正则性。</p>
+
+<p><strong>与色散估计的分界。</strong>色散估计 $\|e^{it\Delta}f\|_{L^\infty_x} \leq C|t|^{-n/2}\|f\|_{L^1}$ 是固定时刻的点态衰减估计，涉及 $L^1 \to L^\infty$ 的映射。Strichartz 估计是时空积分范数下的估计，涉及 $L^2 \to L^q_t L^r_x$ 的映射。前者是后者的推导工具之一。</p>
+
+<p><strong>与非线性估计的分界。</strong>Strichartz 估计本身是线性估计。在非线性色散方程（如 NLS $i\partial_t u + \Delta u = |u|^{p-1}u$）中，Strichartz 估计被用于控制 Duhamel 项中的非线性部分，但方程的解本身不再是线性演化——需要压缩映射或 Bourgain 空间等工具进行微扰分析。</p>
+
+<h4>七、失效条件与边界</h4>
+
+<p>以下情形中 Strichartz 估计不成立或需要修正：</p>
+
+<p><strong>1. 不满足容许条件。</strong>若 $2/q + n/r \neq n/2$，则估计不可能成立。例如 $n = 3$ 时 $(q, r) = (\infty, 6)$ 不满足条件（$0 + 1/2 = 1/2 \neq 3/2$），因此 $\|e^{it\Delta}u_0\|_{L^\infty_t L^6_x} \leq C\|u_0\|_{L^2}$ 不成立。可以用缩放论证严格证明这一点：构造 $u_0^\lambda(x) = \lambda^{n/2}\hat{u}_0(\lambda\xi)^\vee$（集中到高频），则左边的缩放因子与右边不一致。</p>
+
+<p><strong>2. 端点情形。</strong>当 $n \geq 3$ 时，$r = 2n/(n-2)$ 是容许性条件允许的上界，但经典 Strichartz 估计在此端点不成立。例如 $n = 3$ 时 $r = 6$ 是允许的（$r < 2n/(n-2) = 6$ 不包含端点），但 $r = 6$ 恰好对应 $(q, r) = (2, 6)$，此时 $r = 6 = 2n/(n-2)$ 实际上在严格不等式 $r < 2n/(n-2)$ 的边界上。对于 $n = 2$，端点 $r = \infty$（对应 $q = \infty$）不成立，需要 Keel-Tao 方法处理部分端点情形或引入对数修正。</p>
+
+<p><strong>3. 非齐次估计的严格性要求。</strong>非

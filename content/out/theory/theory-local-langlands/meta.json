@@ -1,0 +1,58 @@
+{
+ "id": "theory-local-langlands",
+ "title": "局部朗兰兹对应",
+ "direction": "nt",
+ "prereq": [
+  "theory-galois-rep"
+ ],
+ "plain": "局部朗兰兹对应是数论与表示论之间的一座核心桥梁。它断言：对于每个连通复约化群 $G$ 及其 Langlands 对偶群 $\\hat{G}$，$p$ 进局部域 $F$ 上的 $G(F)$ 的不可约光滑表示与 Weil 群 $W_F$（或更精确地 $W_F \\times \\mathrm{SL}_2$）到 $\\hat{G}$ 的某个有界 admissible 同态之间存在自然的有限到一映射。这一对应将调和分析（自守表示的分类）与算术几何（Galois 表示的变形理论）统一在一个框架下，是现代数论中最深刻的猜想之一。",
+ "definition": "设 $F$ 为非阿基米德局部域，$G$ 为 $F$ 上的连通约化代数群。局部朗兰兹对应（局部 Langlands 参数化）断言存在一个单射 $$\\phi: \\Pi(G(F)) \\hookrightarrow \\Phi(G)$$ 其中 $\\Pi(G(F))$ 是 $G(F)$ 的等价类集合中的不可约、容许、光滑表示，$\\Phi(G) = \\operatorname{Hom}_{\\text{cont,bounded}}(W_F \\times \\mathrm{SL}_2(\\mathbb{C}),\\, \\hat{G}) / \\hat{G}\\text{-conjugation}$ 是 Langlands 群参数集合。每个参数 $\\phi$ 伴随一个有限表示簇 $S_\\phi$（即中央化子的连通分量群），使得 $\\Pi(G(F))$ 可分解为按 $S_\\phi$ 指标的 L-包。",
+ "formula": "$$\\operatorname{Bun}_G(X_F)\\simeq\\operatorname{Rep}(W_F\\times\\mathrm{SL}_2)$$",
+ "variables": [
+  {
+   "sym": "F",
+   "meaning": "非阿基米德局部域，如 $\\mathbb{Q}_p$ 或有限域的 Laurent 级数域 $\\mathbb{F}_q((t))$"
+  },
+  {
+   "sym": "G",
+   "meaning": "$F$ 上的连通约化代数群，如 $\\mathrm{GL}_n$"
+  },
+  {
+   "sym": "\\hat{G}",
+   "meaning": "$G$ 的 Langlands 对偶群（复连通约化群，根数据对偶）"
+  },
+  {
+   "sym": "W_F",
+   "meaning": "局部域 $F$ 的绝对 Weil 群"
+  },
+  {
+   "sym": "\\mathrm{SL}_2",
+   "meaning": "主 $\\mathrm{SL}_2$ 因子，用于编码参数的单值性"
+  },
+  {
+   "sym": "\\phi",
+   "meaning": "Langlands 参数：从 $W_F \\times \\mathrm{SL}_2$ 到 $\\hat{G}$ 的连续有界同态"
+  },
+  {
+   "sym": "S_\\phi",
+   "meaning": "参数 $\\phi$ 的中央化子在 $\\hat{G}$ 中的连通分量群"
+  },
+  {
+   "sym": "\\Pi(G(F))",
+   "meaning": "$G(F)$ 的不可约容许光滑表示的等价类集合"
+  }
+ ],
+ "derivation": "局部朗兰兹对应的建立依赖于多条路线的汇合。首先，Langlands 对 $\\mathrm{GL}_n$ 的情形证明了局部 Langlands 对应：通过 Langlands 的逆定理，每个 $\\mathrm{GL}_n(F)$ 的不可约容许表示 $\\pi$ 唯一对应一个 $n$ 维 Frobenius 半单表示 $\\phi$ 的 Weil 群表示，满足 $L$ 函数与 $\\varepsilon$ 因子的匹配条件。其次，对于一般的约化群 $G$，Fargues–Scholze 利用几何 Satake 等价和仿射 Grassmannian 的几何结构，在函数域情形建立了谱侧 $\\operatorname{Bun}_G$ 与自守对偶侧的等价。关键步骤是证明 Hecke 代数（Berkowitz–Gross 的 Satake 范畴化）作用在 $\\operatorname{Bun}_G$ 上的谱分解恰好给出 $\\hat{G}$ 的表示范畴。V. Lafforgue 对函数域上一般群的全局朗兰兹对应（2018）为此提供了强有力的输入，通过压缩 Satake 同构和遍历论技术完成了从全局到局部的传递。",
+ "example": "取 $G = \\mathrm{GL}_2$，$F = \\mathbb{Q}_p$（$p$ 为奇素数）。Langlands 对偶群 $\\hat{G} = \\mathrm{GL}_2(\\mathbb{C})$。考虑主表示 $\\pi = |\\cdot|^{1/2}\\chi_1 \\times |\\cdot|^{-1/2}\\chi_2$，其中 $\\chi_1, \\chi_2$ 是 $\\mathbb{Q}_p^\\times$ 的特征标。对应的 Langlands 参数为 $$\\phi(w) = \\begin{pmatrix} \\chi_1(\\iota(w))|w|^{1/2} & 0 \\\\ 0 & \\chi_2(\\iota(w))|w|^{-1/2} \\end{pmatrix}$$ 其中 $\\iota: W_F \\to W_F^{\\mathrm{ab}} \\cong \\mathbb{Q}_p^\\times$ 是 Artin 映射（经局部类域论）。例如取 $p=5$，$\\chi_1$ 为二次特征标（对应 $\\mathbb{Q}_5^\\times$ 中单位元的 Legendre 符号），$\\chi_2 = 1$，则 $\\phi$ 是二维、不可约、Frobenius-半单的参数，$S_\\phi$ 为 $\\{\\pm 1\\} \\cong \\mathbb{Z}/2\\mathbb{Z}$，对应 L-包中有两个表示。",
+ "pseudocode": "def local_langlands_param(G, F):\n    Ghat = langlands_dual(G)\n    WF = weil_group(F)\n    # 构造参数空间\n    params = bounded_hom(WF x SL2, Ghat)\n    # 对每个参数 phi 计算中央化子\n    for phi in params:\n        S_phi = centralizer_components(phi, Ghat)\n        # L-包 = Irr(S_phi) 的子集\n        L_packet = l_packet(S_phi)\n        yield (phi, L_packet)",
+ "limits": [
+  "该对应在 $p$ 进域上对经典群（$\\mathrm{GL}_n$, $\\mathrm{GSp}_{2n}$, $\\mathrm{U}(n)$ 等）已由 Harris–Taylor、Henniart、Scholze 等人证明，但对例外群（如 $G_2$, $E_8$）的局部对应仍部分开放。",
+  "对应一般只保证单射方向（表示到参数），满射性（每个参数是否对应表示）在阿基米德域上由 Muić–Barbasch–Vogan 的 L-包理论处理，$p$ 进域上对一般群仍依赖 Fargues–Scholze 几何框架的最新进展。",
+  "公式 $\\operatorname{Bun}_G(X_F)\\simeq\\operatorname{Rep}(W_F\\times\\mathrm{SL}_2)$ 是启发式类比而非严格等式——严格版本需要 $X$ 为曲线、$F$ 为全局域，且对应的是谱分解而非集合论意义下的双射。",
+  "对于非阿基米德域，对应依赖于光滑表示的容许性条件；对于 $p$ 进 Banach 空间表示（如完备特征标表示）的朗兰兹对应仍在积极研究中。"
+ ],
+ "system_note": "公式中的 Bun_G(X_F) 写法来自函数域几何 Langlands 纲领（Fargues–Scholze），在数域局部情形应理解为谱侧的类比。",
+ "papers": [
+  "paper-geometrization-2021"
+ ]
+}

@@ -1,0 +1,204 @@
+<h3>学习路线与开放问题</h3>
+
+<p>代数几何的学习路线之所以复杂，是因为这门学科同时要求交换代数的计算能力、拓扑学的直觉以及数论的算术思维。从 Grothendieck 在 1960 年代发表的 EGA（Éléments de Géométrie Algébrique）和 SGA 开始，概形理论成为现代代数几何的标准语言，但这也意味着入门者面对一道极高的门槛。本节将梳理一条经过验证的学习路径，标注每个阶段的核心技术、关键文献与常见陷阱，并列出当前仍未解决的重大开放问题。</p>
+
+<h4>第一阶段：经典代数几何与交换代数基础</h4>
+
+<p>在学习概形之前，必须先建立对仿射簇和射影簇的直觉。推荐从 Hartshorne 的《Algebraic Geometry》（1977）的前三章入手，配合 Atiyah–Macdonald 的《Introduction to Commutative Algebra》（1969）同步推进交换代数。核心概念包括 Noether 环、理想、局部化、离散赋值环以及模的正合列。</p>
+
+<p>一个关键的技术桥梁是 Zariski 切空间与局部环的余切空间的对应关系。设 $k$ 为代数闭域，$X$ 为 $k$ 上的概形，点 $x \in X$ 处的 Zariski 切空间定义为：</p>
+
+$$T_x X = \operatorname{Hom}_{\mathcal{O}_{X,x}}(\mathfrak{m}_x / \mathfrak{m}_x^2,\, k(x))$$
+
+<p>其中 $\mathfrak{m}_x$ 是结构层在 $x$ 处的极大理想，$k(x)$ 是剩余域。这个公式把几何中的"切方向"翻译为纯代数的对象，是从经典进入概形世界的第一个关键翻译。</p>
+
+<p><strong>避坑提示：</strong>许多初学者跳过交换代数直接读 Hartshorne，结果在第二章的层上同调处全面崩溃。交换代数不是"工具"，它是概形理论的语法。没有它，概形公理就是不可理解的符号堆砌。</p>
+
+<h4>第二阶段：概形理论与上同调</h4>
+
+<p>掌握经典代数几何后，进入概形理论。推荐路线是 Vakil 的《The Rising Sea: Foundations of Algebraic Geometry》（2017 在线版）或 Ravi 的同名教材，配合 EGA 的部分章节作为参考。核心内容包括：</p>
+
+<ul>
+<li>Scheme 的定义：局部环的粘合，$\operatorname{Spec}$ 函子的构造</li>
+<li>态射的分离性、有限性、平坦性</li>
+<li>Quasi-coherent 模与 $\mathcal{O}_X$-模的关系</li>
+<li>平坦基变换与纤维的半连续性</li>
+</ul>
+
+<p>上同调是概形理论的核心计算工具。Grothendieck 在 SGA 4 和 SGA 5 中建立了 étale 上同调与 cristaux 上同调的框架。对于概形 $X$ 上的 abelian 层 $\mathcal{F}$，上同调群 $H^i(X, \mathcal{F})$ 度量了层的"整体障碍"。一个经典结果是 Serre 对偶性：对于射影概形 $X$ 上的局部自由层 $\mathcal{F}$，有</p>
+
+$$H^i(X, \mathcal{F}) \cong H^{n-i}(X, \mathcal{F}^\vee \otimes \omega_X)^\vee$$
+
+<p>其中 $n = \dim X$，$\omega_X$ 是对偶层（canonical sheaf），$(-)^\vee$ 表示 $\operatorname{Hom}(-, \mathcal{O}_X)$。这个对偶性把高维上同调的计算归结为低维，是 Hodge 理论在代数几何中的类比。</p>
+
+<p><strong>关键论文节点：</strong>Grothendieck 的 SGA 5（1965–1966）建立了 étale 基本群与 l-adic 上同调的理论，直接启发了 Deligne 在 Weil 猜想证明中的工作。paper-tohoku-1957 对应的是 Serre 的早期 FAC（Faisceaux Algébriques Cohérents）思想在代数几何中的应用前奏，而 paper-fac-1955 则是 Serre 的 FAC 论文本身——这篇论文首次把层论系统地引入代数几何，是概形理论的历史前提。</p>
+
+<h4>第三阶段：双有理几何与极小模型纲领</h4>
+
+<p>双有理几何研究代数簇在双有理等价下的分类。核心工具是最小模型纲领（Minimal Model Program, MMP），由 Mori 在 1988 年的里程碑论文中开创。Mori 证明了三维代数簇上极小有理曲线的存在性（即 Mori 定理），由此启动了 MMP 的纲领：</p>
+
+<ul>
+<li>若典范类 $K_X$ 非 nef，则存在极小射线（extremal ray）</li>
+<li>沿极小射线做 Mori 收缩或翻转（flip）</li>
+<li>重复此过程，期望终止于 $K_X$ nef 的模型</li>
+</ul>
+
+<p>Birkar 等人在 2010 年代的系列工作（paper-bchm-2010）证明了 log canonical 奇点对的 MMP 在任意维度下的终止性，这是 MMP 理论的基石之一。具体而言，BCHM 证明了：对于 log 终端对 $(X, \Delta)$，若 $K_X + \Delta$ 伪有效，则存在 log 终端模型。这解决了高维 MMP 中存在多年的终止性猜想。</p>
+
+<p><strong>未解决：</strong>高维（$d \geq 4$）极小模型终止性在终端奇点情形下仍未被完全证明。Birkar 的结果覆盖了 log 终端情形，但纯终端奇点的 flip 终止性问题仍开放。Hacon–McKernan 在其 2013 年的专著中详细讨论了这一困难。</p>
+
+<h4>第四阶段：模空间与 K-稳定性</h4>
+
+<p>模空间是参数化某类代数簇的几何对象。Gaitsgory 的几何朗兰兹纲领（paper-pw-gln-2022）将模空间的表示论结构推到极致，证明了仿射 Grassmann 层的范畴与对偶群表示范畴的等价性。这一结果的核心技术是几何 Satake 等价与晶形（crystal）范畴的构造。</p>
+
+<p>K-稳定性是模空间存在性的度量判据。Donaldson 与 Tian 在 20 世纪初将 K-稳定性与 Kaehler–Einstein 度量的存在性联系起来，而 Chen–Donaldson–Sun 在 2014–2015 年的工作最终证明了：Fano 簇存在 Kaehler–Einstein 度量当且仅当它是 K-稳定的。这一结果被形式化为 YTD（Yau–Tian–Donaldson）猜想，paper-kstab-2021 对应的是这一方向的后续进展，包括对 log Fano 对的推广。</p>
+
+<p><strong>关键联系：</strong>K-稳定性与模空间的 GIT 商之间存在深层对应。对于 Fano 簇 $X$，其 K-稳定性等价于某个无穷维模空间上的 GIT 半稳定性条件。这为模空间的紧化问题提供了全新的视角。</p>
+
+<h4>第五阶段：棱镜上同调与算术几何前沿</h4>
+
+<p>Bhatt–Scholze 的棱镜上同调（prismatic cohomology，paper-prisms-2022）是 2020 年代算术几何最重要的统一框架。它将 p-adic Hodge 理论、crystalline 上同调与 de Rham 上同调统一在一个框架下。核心对象是棱镜 $(A, I)$，其中 $A$ 是某个导出环，$I$ 是其理想，满足特定的完备性条件。</p>
+
+<p>棱镜上同调的基本构造如下：给定 p-进形式概形 $X$ 与棱镜 $(A, I)$，定义棱镜上同调为某个特定 prism 上的上同调理论，它在不同的极限下退化为已知的上同调理论。具体地：</p>
+
+<ul>
+<li>当 $I$ 取特定值时，棱镜上同调退化为 crystalline 上同调</li>
+<li>当取商 $A/I$ 时，得到 de Rham 上同调</li>
+<li>当做 p-进完备化时，得到 $p$-adic 上同调</li>
+</ul>
+
+<p>这一统一性使得 p 进理论中的许多困难问题可以在棱镜框架下被重新表述并部分解决。Bhatt–Scholze 用棱镜上同调重新证明了 p 进 Hodge 理论的多个基本比较定理，并将其推广到更一般的算术概形上。</p>
+
+<p><strong>学习建议：</strong>棱镜上同调要求深厚的导出代数几何与 p-adic Hodge 理论背景。建议先掌握 Bhatt 的 prism 综述（2022 年 ICM 报告），再深入原始论文。切勿在未理解 crystalline 上同调的情况下直接读棱镜论文——这是最常见的入门错误。</p>
+
+<h4>学习路线总览表</h4>
+
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>核心技术</th>
+<th>关键文献</th>
+<th>前置要求</th>
+<th>预计时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 经典代数几何</td>
+<td>仿射簇、射影簇、Zariski 拓扑</td>
+<td>Hartshorne (1977) Ch.1–3; Atiyah–Macdonald (1969)</td>
+<td>点集拓扑、抽象代数</td>
+<td>6–12 个月</td>
+</tr>
+<tr>
+<td>2. 概形与层</td>
+<td>Spec、Quasi-coherent 模、上同调</td>
+<td>Vakil (2017); EGA 0–III; SGA 4–5</td>
+<td>同调代数基础</td>
+<td>12–18 个月</td>
+</tr>
+<tr>
+<td>3. 双有理几何</td>
+<td>Mori 理论、翻转、终止性</td>
+<td>Mori (1988); BCHM (2010); Kollár–Mori (1998)</td>
+<td>概形理论、典范奇点分类</td>
+<td>12–24 个月</td>
+</tr>
+<tr>
+<td>4. 模空间与 K-稳定性</td>
+<td>几何不变量理论、YTD 猜想</td>
+<td>Gaitsgory (2022); Chen–Donaldson–Sun (2014)</td>
+<td>几何表示论、Kaehler 几何</td>
+<td>18–36 个月</td>
+</tr>
+<tr>
+<td>5. 棱镜上同调</td>
+<td>Prism、导出代数几何</td>
+<td>Bhatt–Scholze (2022); Bhatt ICM (2022)</td>
+<td>导出概形、p-adic Hodge 理论</td>
+<td>24–48 个月</td>
+</tr>
+</tbody>
+</table>
+
+<h4>开放问题与当前争议</h4>
+
+<p><strong>问题一：正特征奇点消解。</strong>在特征零下，Hironaka（1964，paper-hironaka-1964）证明了代数簇的奇点可以通过有限次爆破消解。但在正特征 $p > 0$ 下，这一结果仍然开放。Cutkosky 与 Włodarczyk 在 2000 年代曾宣布过证明，但细节存在争议。Abhyankar 在 1950–60 年代证明了曲面情形的正特征奇点消解，但高维情形至今未解决。这一问题的困难在于正特征下缺乏 Hironaka 证明中依赖的解析分支理论与一般位置论证。</p>
+
+<p><strong>问题二：几何朗兰兹的量化版本。</strong>Gaitsgory 团队在 paper-pw-gln-2022 中证明了几何朗兰兹猜想的经典版本，但量化版本（即引入普朗克常数 $\hbar$ 的变形）仍面临技术障碍。具体而言，当前框架下 Whittaker 系数与自守形式的 $\hbar$-变形之间的对应关系尚未建立完整的函子性。Frenkel 与 Gaitsgory 在 2023–2024 年的预印本中提出了部分解决方案，但完整证明尚未发表。</p>
+
+<p><strong>问题三：模空间的紧化与稳定性判据的统一。</strong>对于 K3 曲面，paper-k3-moduli-2023 给出了模空间的紧化构造，但高维 Calabi–Yau 簇的模空间紧化问题仍未解决。核心困难在于：当簇退化时，极限对象的稳定性条件（K-稳定性、DST-稳定性、或 GIT 半稳定性）之间的等价关系在高维下是否成立，目前只有部分结果。</p>
+
+<p><strong>问题四：棱镜上同调的收敛性问题。</strong>Bhatt–Scholze 的棱镜上同调在 p 进完备化的极限下与 crystalline 上同调的比较定理已被证明，但在更一般的基环（如混合特征 Dedekind 环）上的收敛性与函子性仍存在技术缺口。Scholze 在 2023 年的系列讲座中提出了一个可能的修复方案，但尚未被完全验证。</p>
+
+<h4>各阶段关键争议汇总</h4>
+
+<table>
+<thead>
+<tr>
+<th>开放问题</th>
+<th>当前状态</th>
+<th>主要困难</th>
+<th>关键团队</th>
+<th>预计突破时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正特征奇点消解 ($d \geq 3$)</td>
+<td>开放；Cutkosky–Włodarczyk 证明有争议</td>
+<td>缺乏解析分支理论；特征 p 下 Frobenius 行为复杂</td>
+<td>Hauser, Spivakovsky, Cutkosky</td>
+<td>论文未给出统一估计</td>
+</tr>
+<tr>
+<td>高维极小模型终止性（终端奇点）</td>
+<td>部分解决（log 终端情形由 BCHM 2010 证明）</td>
+<td>终端 flip 的无限序列可能不终止</td>
+<td>Birkar, Cascini, Hacon, McKernan</td>
+<td>论文未给出统一估计</td>
+</tr>
+<tr>
+<td>几何朗兰兹量化版本</td>
+<td>经典版本已证（Gaitsgory 2022）；量化版本开放</td>
+<td>$\hbar$-变形下的函子性缺失</td>
+<td>Frenkel, Gaitsgory, Raskin</td>
+<td>预印本主张 2025–2027</td>
+</tr>
+<tr>
+<td>K3 与高维 CY 模空间紧化</td>
+<td>K3 情形已解决（2023）；高维 CY 开放</td>
+<td>退化极限的稳定性判据不统一</td>
+<td>Alexeev, Kerr, Zhang</td>
+<td>论文未给出统一估计</td>
+</tr>
+<tr>
+<td>棱镜上同调在非完备基环上的收敛性</td>
+<td>p 进完备化情形已证；一般基环开放</td>
+<td>导出极限与上同调的交换性</td>
+<td>Bhatt, Scholze, Mann</td>
+<td>预印本主张 2025–2026</td>
+</tr>
+</tbody>
+</table>
+
+<h4>入门避坑指南</h4>
+
+<p><strong>陷阱一：跳过交换代数。</strong>这是最常见的错误。概形理论的语言完全建立在交换代数之上。如果你不熟悉平坦模、局部化与 Nakayama 引理，概形定义中的"局部环的粘合"将毫无意义。建议至少完成 Atiyah–Macdonald 全书与 Matsumura 的《Commutative Ring Theory》前六章。</p>
+
+<p><strong>陷阱二：试图一次读完 EGA。</strong>EGA 共四册、数百页，是参考书而非教材。Grothendieck 的写作风格极其抽象，适合已经掌握概形理论后查阅，而非初次学习。Vakil 的教材或 Stacks Project 是更好的入门选择。</p>
+
+<p><strong>陷阱三：忽视具体例子。</strong>纯理论推导容易让人迷失在抽象定义中。建议对每个新概念都构造至少两个具体例子（一个光滑的、一个奇异的），并计算其局部环、切空间与上同调群。Shafarevich 的《Basic Algebraic Geometry》提供了丰富的具体例子。</p>
+
+<p><strong>陷阱四：混淆拓扑直觉与 Zariski 拓扑。</strong>Zariski 拓扑与通常的欧氏拓扑截然不同：闭集由多项式零点集构成，开集极其"大"（余有限集是 Zariski 开集）。这导致许多拓扑直觉失效。例如，$\operatorname{Spec}(\mathbb{Z})$ 中的点 $(p)$（素理想）的闭包是整条素理想链，这与流形的直觉完全不同。建议先熟悉 étale 拓扑与 fppf 拓扑的动机，再处理 Zariski 拓扑的病态行为。</p>
+
+<p><strong>陷阱五：低估导出代数几何的门槛。</strong>棱镜上同调、 Derived scheme 等现代工具要求深厚的导出范畴与模型范畴背景。Lurie 的《Higher Algebra》与《Higher Topos Theory》是标准参考，但难度极高。建议先通过 Huybrechts 的《Derived Categories of Coherent Sheaves》建立导出范畴的几何直觉，再进入更高阶的导出几何。</p>
+
+<p><strong>陷阱六：忽视数论背景。</strong>代数几何与数论的联系极为紧密（Weil 猜想、Mordell 猜想、Taniyama–Shimura 猜想等）。paper-weil1-1974 对应的 Deligne 对 Weil 猜想的证明（实际发表于 1974）展示了 étale 上同调如何成为数论与几何的桥梁。忽视数论应用会使学习失去方向感。</p>
+
+<h4>与相关方向的接口</h4>
+
+<p>代数几何与数论（nt）的接口主要在算术概形、l-adic 上同调与模形式理论。与拓扑（top）的接口则通过同伦论方法（$\mathbb{A}^1$-同伦论、动机上同调）与规范理论（Kaehler–Einstein 度量、规范场论中的模空间）实现。2021–2026 年的趋势表明，算术化与几何化的双向渗透正在加速：棱镜上同调统一了 p 进理论，几何朗兰兹证明了长期猜想，P=W 与 K-稳定性把模空间与度量几何联系起来。这些进展意味着，未来的代数几何研究者需要同时掌握至少两个相邻方向的工具，才能在前沿保持竞争力。</p>
+
+<p>最后需要强调的是：代数几何的学习没有捷径。Grothendieck 学派用二十年的时间建立了概形理论的完整框架，Mori 用一篇论文改变了三维几何的面貌，Bhatt–Scholze 用十年发展了棱镜上同调。每一位突破者都经历了漫长的基础积累。学习路线的意义不在于缩短时间，而在于避免走弯路——在正确的阶段做正确的事，把精力集中在真正困难的问题上。</p>

@@ -1,0 +1,176 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>本节聚焦 Dafermos–Holzegel–Rodnianski–Taylor（2021）论文中支撑 Schwarzschild 族非线性稳定性证明的核心数学公式与变量体系。整个证明的出发点是将 Einstein 真空方程写成相对于 Schwarzschild 背景度规的扰动方程，然后通过精细的能量估计和坐标条件控制扰动的发展。我们逐一展开主公式的推导脉络、每个变量的物理与几何含义，并明确公式在何种条件下失效。</p>
+
+<h4>3.1 度规分解与 Einstein 真空方程</h4>
+
+<p>论文的根本设定是将物理时空度规 $g_{\mu\nu}$ 写成一个 Schwarzschild 背景度规 $g^M$ 加上一个扰动 $h_{\mu\nu}$：</p>
+
+$$g_{\mu\nu} = g^M_{\mu\nu} + h_{\mu\nu}$$
+
+<p>其中 Schwarzschild 背景度规在 Schwarzschild 坐标下为</p>
+
+$$g^M_{\mu\nu} = \text{diag}\left(-(1-\frac{2M}{r}),\; (1-\frac{2M}{r})^{-1},\; r^2,\; r^2\sin^2\theta\right)$$
+
+<p>这里 $M$ 是 Schwarzschild 质量参数，$r$ 是面积半径（area radius），即球面面积等于 $4\pi r^2$ 所定义的径向坐标。Einstein 真空方程要求</p>
+
+$$R_{\mu\nu}(g) = 0$$
+
+<p>其中 $R_{\mu\nu}(g)$ 是度规 $g$ 对应的 Ricci 曲率张量。将 $g = g^M + h$ 代入后，$R_{\mu\nu}(g)$ 展开为关于 $h$ 的非线性 PDE 系统。线性化部分由 Lichnerowicz 算子控制，非线性部分则是 $h$ 及其导数的高阶乘积项。论文的关键技术挑战在于：非线性项的结构必须在能量估计中可控，否则 Gronwall 闭合将失败。</p>
+
+<h4>3.2 变量体系与几何意义</h4>
+
+<p>下面给出论文中使用的全部核心变量，按其在证明中的角色分类。每个变量注明符号、含义、取值范围以及在证明中出现的区域（外部 $r > 2M$ 或内部 $r < 2M$）。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值/量级</th>
+<th>出现区域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$g_{\mu\nu}$</td>
+<td>演化的 Einstein 度规，满足 $R_{\mu\nu}(g)=0$</td>
+<td>Lorentz 签名 $(-,+,+,+)$</td>
+<td>全域</td>
+</tr>
+<tr>
+<td>$g^M_{\mu\nu}$</td>
+<td>质量为 $M$ 的 Schwarzschild 背景度规</td>
+<td>$M > 0$，参考常数</td>
+<td>全域</td>
+</tr>
+<tr>
+<td>$h_{\mu\nu}$</td>
+<td>度规扰动张量</td>
+<td>$\|h\|_{H^k_{\text{wt}}} \leq \epsilon$，$\epsilon$ 为小量</td>
+<td>全域</td>
+</tr>
+<tr>
+<td>$M$</td>
+<td>背景 Schwarzschild 质量参数</td>
+<td>固定正常数，几何单位下取 $M=1$</td>
+<td>全域</td>
+</tr>
+<tr>
+<td>$M'$</td>
+<td>演化终态趋近的 Schwarzschild 质量</td>
+<td>$|M' - M| = O(\epsilon)$</td>
+<td>外部区域晚期</td>
+</tr>
+<tr>
+<td>$r$</td>
+<td>面积半径坐标</td>
+<td>$r \in (0, \infty)$，视界处 $r = 2M$</td>
+<td>全域</td>
+</tr>
+<tr>
+<td>$r^*$</td>
+<td>Regge–Wheeler tortoise 坐标</td>
+<td>$r^* = r + 2M\ln|r/2M - 1|$</td>
+<td>外部区域</td>
+</tr>
+<tr>
+<td>$v$</td>
+<td>Eddington–Finkelstein 类 null 坐标（$v = t + r^*$）</td>
+<td>$v \in [2M, \infty)$ 在事件视界上</td>
+<td>内部区域为主</td>
+</tr>
+<tr>
+<td>$\mathcal{H}^+$</td>
+<td>未来事件视界</td>
+<td>零超曲面，$r = 2M$ 在背景中</td>
+<td>视界上</td>
+</tr>
+<tr>
+<td>$V(r)$</td>
+<td>Regge–Wheeler 有效势</td>
+<td>$V(r) = 2(1-2M/r)/r^3$（$s=2$ 模）</td>
+<td>外部区域</td>
+</tr>
+<tr>
+<td>$\psi$</td>
+<td>Regge–Wheeler 变量（曲率分量）</td>
+<td>由曲率张量投影定义</td>
+<td>外部区域</td>
+</tr>
+<tr>
+<td>$\Gamma^\alpha_{\beta\gamma}$</td>
+<td>Christoffel 符号</td>
+<td>由度规一阶导数确定</td>
+<td>全域</td>
+</tr>
+<tr>
+<td>$Z$</td>
+<td>Klainerman 交换向量场集合</td>
+<td>包含平移、旋转、boost、scaling</td>
+<td>外部区域</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>上表中，$r^*$ 坐标的定义值得注意：$r^* = r + 2M\ln|r/(2M) - 1|$ 将外部区域 $r > 2M$ 映射到 $r^* \in (-\infty, \infty)$，将视界 $r = 2M$ 推向 $r^* = -\infty$。这一坐标变换在 Regge–Wheeler 方程中将径向部分化为标准的 $1+1$ 维波动方程形式，使得色散估计可以直接应用。而 $v$ 坐标在内部区域的引入则是为了在事件视界上保持坐标正则性——在标准 Schwarzschild 坐标下，视界处度规分量 $(1-2M/r)^{-1}$ 发散，但在 Eddington–Finkelstein 坐标下度规分量保持有限。</p>
+
+<h4>3.3 外部区域：Regge–Wheeler 方程与衰减估计</h4>
+
+<p>在外部区域 $r > 2M$，球对称扰动下的曲率分量 $\psi$（具体为 Zerilli 函数在球对称情形的退化）满足如下 Regge–Wheeler 型方程：</p>
+
+$$\partial_{r^*}^2 \psi - \partial_t^2 \psi + V(r)\psi = 0$$
+
+<p>其中有效势 $V(r) = 2(1-2M/r)/r^3$。这一势函数在 $r = 2M$ 处为零，在 $r \to \infty$ 时以 $r^{-3}$ 衰减，在 $r = 6M$（光子球）附近达到正极值。论文利用这一势的结构建立如下关键衰减估计：对于初始数据满足 $\|\psi(0, \cdot)\|_{H^k} \leq \epsilon$ 的解，在外部区域有</p>
+
+$$|\psi(t, r)| \leq C\epsilon \cdot (1+t+r)^{-1}(1+|t-r|)^{-1/2}$$
+
+<p>这一估计的物理含义是：波沿光锥向外传播时，振幅以 $t^{-1}$ 衰减（在固定 $r$ 处），沿零锥面传播时有额外的 $(t-r)^{-1/2}$ 衰减（这是 $1+1$ 维波动方程的基本特征）。常数 $C$ 仅依赖于 $M$ 和 Sobolev 阶数 $k$，不依赖于 $\epsilon$。</p>
+
+<p>论文中进一步利用 Klainerman 向量场方法，将上述衰减估计推广到任意交换向量场 $Z^I \psi$ 的作用。具体而言，对多指标 $I$（$|I| \leq k$），有</p>
+
+$$|Z^I \psi| \leq C\epsilon \cdot v^{-1} t^{-1}$$
+
+<p>其中 $v = t + r^*$ 是 Eddington–Finkelstein 坐标。这一估计是闭合非线性 Gronwall 论证的基础： nonlinear 项中出现的所有二次乘积项都可以被这些衰减界控制，使得积分</p>
+
+$$\int_v^\infty \epsilon^2 s^{-3} ds < \infty$$
+
+<p>收敛，从而 Gronwall 不等式给出扰动 $h$ 的全局一致界。这里 $s^{-3}$ 的衰减率来源于两个 $t^{-1}$ 衰减因子和一个额外的 $v^{-1}$ 因子的乘积，而 $v^{-3}$ 在 $v \to \infty$ 时积分收敛是 Gronwall 闭合的关键数值条件。</p>
+
+<h4>3.4 内部区域：双曲坐标与事件视界稳定性</h4>
+
+<p>在事件视界内部 $r < 2M$，情况发生质的变化。标准 Schwarzschild 坐标中 $r$ 变为时间坐标，$t$ 变为空间坐标，度规的 $(t,t)$ 分量变为正号，$(r,r)$ 分量变为负号。此时 $r = 2M$ 处的坐标奇异性必须通过坐标变换消除。论文采用的策略是引入双曲坐标系统，使得 Einstein 方程在该坐标下保持严格双曲性。</p>
+
+<p>具体地，论文使用形如 $(v, r)$ 的坐标（或等价的 double null 坐标），其中 $v$ 是向外的 null 坐标。在这一坐标下，事件视界 $\mathcal{H}^+$ 对应于 $v$ 的某个固定值（或参数化曲线），度规分量 $g_{\mu\nu}$ 在视界上保持有限。关键的内部区域度规 ansatz 为：</p>
+
+$$ds^2 = -e^{2\mu(v,r)}dv^2 + 2e^{\mu+\lambda}dvdr + r^2 d\Omega^2$$
+
+<p>其中 $\mu(v,r)$ 和 $\lambda(v,r)$ 是待定的度规函数。Einstein 方程在这一坐标下化为一组耦合的双曲 PDE，其中 $r$ 在视界内部扮演时间角色。论文证明的核心结果是：在球对称小扰动下，$\mu$ 和 $\lambda$ 在事件视界上保持一致有界，度规可以光滑延拓到视界内部，不产生曲率奇点。</p>
+
+<p>这一结论的成立高度依赖球对称性。在一般（非球对称）情形下，Belinskii–Khalatnikov–Lifshitz（BKL）不稳定性预言视界附近会出现振荡行为，导致度规不可控。球对称性通过消除角向模式的耦合，使得 Einstein 方程的内部区域系统退化为一个可积的 $2+1$ 维问题，从而压制了 BKL 机制。</p>
+
+<h4>3.5 内外拼接与最终趋近性</h4>
+
+<p>论文的最终结论是将外部区域的衰减估计与内部区域的稳定性结果拼接，得到完整的非线性稳定性定理。拼接的技术核心在于：在外部区域建立的加权能量估计提供了足够的控制，使得内部区域的初始数据（在视界附近）满足小量条件，从而内部区域的局部存在性和正则性可以被证明。</p>
+
+<p>形式化地，论文的主定理可以表述如下：给定 Schwarzschild 初始数据 $(g^M, K^M)$ 附近的渐近平坦、球对称、足够小的扰动初始数据集 $(g^M + h_0, K^M + k_0)$，满足</p>
+
+$$\|h_0\|_{H^k_\delta} + \|k_0\|_{H^{k-1}_{\delta-1}} \leq \epsilon$$
+
+<p>其中 $\|\cdot\|_{H^k_\delta}$ 表示加权 Sobolev 范数，权重为 $r^\delta$（$\delta$ 为衰减阶数），$\epsilon$ 足够小。则 Einstein 真空方程的最大演化解 $(\mathcal{M}, g)$ 具有如下性质：(1) 时空 $\mathcal{M}$ 包含完整的事件视界 $\mathcal{H}^+$，度规在 $\mathcal{H}^+$ 上光滑；(2) 在黑洞外部区域，解在时间趋于无穷时趋近于某个 Schwarzschild 解 $g^{M'}$，其中 $|M' - M| \leq C\epsilon$；(3) 所有曲率分量在外部区域以 $t^{-1}$ 速率衰减。</p>
+
+<h4>3.6 公式失效条件与局限性</h4>
+
+<p>上述全部公式和估计的有效性依赖以下关键条件，任一条件被破坏则结论失效：</p>
+
+<p><strong>第一，小量条件。</strong>扰动 $\epsilon$ 必须足够小。若 $\epsilon$ 增大至非小量，非线性项的二次乘积不再可积——具体而言，积分 $\int_v^\infty |h|^2 s^{-1} ds$ 可能发散，Gronwall 闭合失败。论文未给出 $\epsilon$ 的显式上界数值，仅要求 $\epsilon$ 小于某个仅依赖于 $M$ 和 Sobolev 阶数的正常数。</p>
+
+<p><strong>第二，球对称性。</strong>全部内部区域的稳定性结论依赖球对称假设来压制 BKL 不稳定性。若允许角向扰动模式（$l \geq 1$ 的球谐函数模），则视界附近的动力学可能产生不稳定的振荡行为，当前技术无法控制由此产生的非线性耦合项。论文的近球对称推广仅处理了角向模的高阶小量贡献，而非完全一般的非球对称扰动。</p>
+
+<p><strong>第三，渐近平坦性。</strong>所有外部区域的衰减估计都假设时空在空间无穷远处渐近平坦。若背景为 de Sitter 或反 de Sitter 时空，有效势 $V(r)$ 的结构发生本质变化（例如出现宇宙学常数项 $\Lambda r^2/3$），Regge–Wheeler 方程的色散估计需要根本性修改，本文的 Gronwall 闭合策略不再直接适用。</p>
+
+<p><strong>第四，双曲坐标条件。</strong>内部区域的 PDE 系统要求坐标选择保持 Einstein 方程的严格双曲性。若坐标条件退化（例如坐标行列式趋零），则系统失去双曲性，标准能量方法无法应用。论文通过精细的 gauge 分析确保坐标条件在演化过程中始终维持，但这一控制本身依赖于小量假设和球对称性。</p>
+
+<p>综合而言，Dafermos–Holzegel–Rodnianski–Taylor 的主公式体系将 Einstein 真空方程的非线性几何与 $1+1$ 维波动方程的色散理论有机结合，通过球对称性将无限维的几何演化问题约化为一组可控的 PDE 系统。外部区域的 Klainerman 向量场方法与内部区域的双曲坐标分析在事件视界处自然衔接，构成了一个完整的证明架构。这一架构的每一个环节都有明确的失效边界，理解这些边界对于将该方法推广至更一般的 Kerr 稳定性问题至关重要。</p>

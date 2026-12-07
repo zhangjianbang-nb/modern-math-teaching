@@ -1,0 +1,157 @@
+<h3>粘合与态射 · 核心机制</h3>
+
+<p>概形粘合的严格化源于 Grothendieck 在 1960 年发表的《代数几何原本》（EGAG I），其中第 II 章系统建立了概形范畴的粘合理论。然而，粘合思想的历史根源可以追溯到 19 世纪中叶：Riemann 在 1857 年关于 Abel 函数的论文中，已经通过切割与粘贴的方式构造了 Riemann 曲面。Chevalley 在 1946 年的《李群论》中首次将簇的粘合用层论语言重新表述。但真正将粘合提升为公理化、可操作之数学工具的，是 Grothendieck。他在 1958 年国际数学家大会（爱丁堡）上的报告《代数几何学原理》中，明确提出了用局部仿射概形粘合来构造一般概形的方案，并给出了粘合数据的精确代数条件。这一方案的核心优势在于：它完全绕开了经典簇论中对嵌入空间的依赖，使得代数几何可以在内蕴的层面自由运作。</p>
+
+<p>粘合的第一块基石是<strong>层论的语言</strong>。设 $X$ 是一个拓扑空间，$\mathcal{O}_X$ 是 $X$ 上的一个层（sheaf）。若对每个开集 $U \subseteq X$，环 $\mathcal{O}_X(U)$ 都是交换环，且对每个点 $x \in X$，茎 $\mathcal{O}_{X,x}$ 都是局部环，则称 $(X, \mathcal{O}_X)$ 是一个<strong>局部环空间</strong>（locally ringed space）。概形就是满足额外条件的局部环空间：它需要被仿射概形局部覆盖，且覆盖中的每个局部同构都必须是概形的同构。这个定义看似抽象，但其核心机制可以用粘合引理精确刻画。</p>
+
+<p><strong>粘合引理</strong>（Gluing Lemma）的完整陈述如下。设 $\{(X_i, \mathcal{O}_{X_i})\}_{i \in I}$ 是一族概形，对每一对指标 $(i, j)$，给定一个开子概形 $U_{ij} \subseteq X_i$（从而也有 $U_{ji} \subseteq X_j$），以及一个同构 $\varphi_{ji}: U_{ij} \xrightarrow{\sim} U_{ji}$，满足以下三个条件：</p>
+
+<p>(i) $U_{ii} = X_i$，且 $\varphi_{ii} = \mathrm{id}_{X_i}$；</p>
+<p>(ii) 对任意三个指标 $(i, j, k)$，在 $U_{ij} \cap U_{ik}$ 上有 $\varphi_{ki} \circ \varphi_{ij} = \varphi_{kj}$（上闭链条件 / cocycle condition）；</p>
+<p>(iii) $\varphi_{ji} = \varphi_{ij}^{-1}$（相容逆条件）。</p>
+
+<p>则存在一个概形 $X$（在同构意义下唯一），以及开子概形的嵌入 $X_i \hookrightarrow X$，使得 $X = \bigcup_i X_i$，且 $X_i \cap X_j = U_{ij}$，粘合映射恰好是 $\varphi_{ji}$。此外，$X$ 上的结构层 $\mathcal{O}_X$ 由 $\mathcal{O}_{X_i}$ 通过层论的粘合唯一确定。</p>
+
+<p>这个引理的证明思路并不复杂，但需要仔细处理层论的细节。构造分为三步。第一步，在集合层面粘合：取不交并 $\coprod_i X_i$，用等价关系 $x \sim \varphi_{ji}(x)$（其中 $x \in U_{ij}$）来粘合各 $X_i$ 的重叠部分，得到商集合 $X$。第二步，赋予商拓扑：$U \subseteq X$ 是开集当且仅当每个逆像 $U \cap X_i$ 在 $X_i$ 中是开集。第三步，定义结构层：对每个开集 $U \subseteq X$，令</p>
+
+<p>$$\mathcal{O}_X(U) = \{f \in \prod_i \mathcal{O}_{X_i}(U \cap X_i) \mid f_j|_{U \cap U_{ij}} = \varphi_{ij}^*(f_i|_{U \cap U_{ij}})\}$$</p>
+
+<p>即截面必须在粘合映射下相容。上闭链条件 (ii) 保证了这个定义是良定义的——它确保了相容关系具有传递性。若缺少条件 (ii)，粘合映射之间就会出现矛盾，所得到的"空间"将不具备良定义的层结构。这正是粘合引理中 cocycle condition 的深层含义：它编码了局部数据能够全局一致化的代数充要条件。</p>
+
+<p>粘合引理的重要性远超其技术表面。在 Grothendieck 之前，代数几何的基本对象是仿射簇——即仿射代数集，它们与有限生成约化 $k$-代数一一对应。但仿射簇有一个根本性的局限：它们不能容纳"全局非平凡"的几何对象。最经典的例子是射影直线 $\mathbb{P}^1_k$：它不能被一个仿射概形覆盖，而必须用两个仿射开集 $\mathrm{Spec}\, k[t]$ 和 $\mathrm{Spec}\, k[s]$ 粘合而成，粘合映射由 $s = 1/t$ 给出。Grothendieck 的粘合方案使得这类对象自然地进入代数几何的视野，而无需诉诸射影嵌入。</p>
+
+<p>下面我们通过一个具体的表格来对比仿射概形与非仿射概形在粘合前后的结构差异。这个对比清晰地展示了粘合引理如何扩展了代数几何的对象范围。</p>
+
+<table>
+<thead>
+<tr>
+<th>性质</th>
+<th>仿射概形 $\mathrm{Spec}\, A$</th>
+<th>射影直线 $\mathbb{P}^1_k$</th>
+<th>射影平面 $\mathbb{P}^2_k$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最小仿射覆盖数</td>
+<td>1</td>
+<td>2（$D_+(x_0)$ 与 $D_+(x_1)$）</td>
+<td>3（$D_+(x_i)$, $i=0,1,2$）</td>
+</tr>
+<tr>
+<td>粘合映射</td>
+<td>无（无需粘合）</td>
+<td>$t \mapsto 1/t$，在 $k[t, t^{-1}]$ 上</td>
+<td>$x_i/x_j$，在分式环 $k[x_i/x_j]$ 上</td>
+</tr>
+<tr>
+<td>整体截面环</td>
+<td>$\Gamma(\mathrm{Spec}\, A, \mathcal{O}) = A$</td>
+<td>$\Gamma(\mathbb{P}^1_k, \mathcal{O}) = k$</td>
+<td>$\Gamma(\mathbb{P}^2_k, \mathcal{O}) = k$</td>
+</tr>
+<tr>
+<td>是否有整体坐标</td>
+<td>是</td>
+<td>否（非仿射）</td>
+<td>否（非仿射）</td>
+</tr>
+<tr>
+<td>上同调 $H^1(\mathcal{O})$</td>
+<td>$0$（仿射概形的高上同调消失）</td>
+<td>$k$（一维）</td>
+<td>$0$（$H^1(\mathbb{P}^2, \mathcal{O}) = 0$）</td>
+</tr>
+<tr>
+<td>粘合引理中的 cocycle 数</td>
+<td>无</td>
+<td>1 个（$U_{01} = D_+(x_0 x_1)$）</td>
+<td>3 个（$U_{ij}$, $i \neq j$）</td>
+</tr>
+</tbody>
+</table>
+
+<p>这张表格揭示了粘合引理的一个关键推论：一个概形是仿射的，当且仅当它可以被单个仿射概形覆盖（即不需要粘合）。而一旦需要两个或更多仿射概形来覆盖，粘合映射就携带了不可忽略的几何信息。射影直线 $\mathbb{P}^1_k$ 的非平凡性完全体现在它的粘合映射 $t \mapsto 1/t$ 中：正是这个看似简单的代数关系，使得 $\mathbb{P}^1_k$ 的整体截面环缩小为 $k$，使得 $H^1(\mathbb{P}^1_k, \mathcal{O}) \neq 0$，从而使得 $\mathbb{P}^1_k$ 上的向量丛分类成为一个非平凡的问题（由 Grothendieck 在 1957 年的经典定理完全解决：任何 $\mathbb{P}^1$ 上的全纯向量丛都同构于线丛的直和 $\bigoplus \mathcal{O}(a_i)$）。</p>
+
+<p>粘合引理的第二层重要性在于它与<strong>概形态射</strong>理论的深刻联系。设 $f: X \to Y$ 是两个概形之间的态射。按照定义，$f$ 是一个连续映射 $f: X \to Y$，连同结构层的一个态射 $f^\#: \mathcal{O}_Y \to f_* \mathcal{O}_X$，使得对每个点 $x \in X$，诱导的局部环同态 $f_x^\#: \mathcal{O}_{Y, f(x)} \to \mathcal{O}_{X, x}$ 都是局部环的同态。这个定义看似简单，但它蕴含了丰富的结构。</p>
+
+<p><strong>仿射函子原理</strong>（Affineness Theorem / Affine Local Criterion）是概形态射理论的基石之一。它断言：若 $f: X \to Y$ 是概形态射，$V = \mathrm{Spec}\, B \subseteq Y$ 是 $Y$ 的仿射开子集，且 $f^{-1}(V) = \mathrm{Spec}\, A$ 也是仿射的，则 $A$ 自然地是一个 $B$-代数，且 $f|_{f^{-1}(V)}$ 对应于环同态 $B \to A$。换言之，仿射概形之间的态射完全由环同态决定：</p>
+
+<p>$$\mathrm{Hom}_{\mathrm{Sch}}(\mathrm{Spec}\, B, \mathrm{Spec}\, A) = \mathrm{Hom}_{\mathrm{Alg}}(A, B)$$</p>
+
+<p>这个等式是概形理论中"对偶性"的最初体现——它表明仿射概形的范畴与交换环的范畴是对偶的（反变等价）。正是这个对偶性，使得 Grothendieck 能够将几何问题翻译为代数问题，反之亦然。例如，$\mathrm{Spec}\, A$ 的闭子概形与 $A$ 的理想一一对应；$\mathrm{Spec}\, A$ 的开覆盖与 $A$ 的幂等元（或更精确地说，与 $A$ 的有限族元素 $\{f_1, \ldots, f_n\}$ 使得 $(f_1, \ldots, f_n) = A$）一一对应。</p>
+
+<p>概形态射的粘合构造还有一个重要的应用：它使得<strong>纤维积</strong>（fiber product）在概形范畴中普遍存在。设 $f: X \to Z$ 和 $g: Y \to Z$ 是两个概形态射，则纤维积 $X \times_Z Y$ 存在且在概形范畴中满足万有性质。具体构造如下：若 $X = \mathrm{Spec}\, A$，$Y = \mathrm{Spec}\, B$，$Z = \mathrm{Spec}\, C$，则 $X \times_Z Y = \mathrm{Spec}(A \otimes_C B)$，其中 $A \otimes_C B$ 是张量积（取为环的推环）。对于一般的概形，纤维积可以通过粘合引理由仿射覆盖构造出来。纤维积的存在性使得概形范畴成为一个纤维积范畴（fibred category），这是后续发展概形上同调（特别是 Grothendieck 拓扑和谱序列工具）的前提条件。</p>
+
+<p>态射的<strong>分离性</strong>（separatedness）是概形理论中最重要的类粘性条件之一。它的定义直接模仿了经典拓扑中 Hausdorff 条件的推广。设 $f: X \to Y$ 是概形态射。称 $f$ 是<strong>分离的</strong>（separated），如果对任意仿射概形 $\mathrm{Spec}\, A$ 及两个 $Y$-态射 $\mathrm{Spec}\, A \rightrightarrows X$（即两个映射 $g_1, g_2: \mathrm{Spec}\, A \to X$ 使得 $f \circ g_1 = f \circ g_2$），它们的等化子（equalizer）$\mathrm{Eq}(g_1, g_2) \subseteq \mathrm{Spec}\, A$ 是闭的。等价地，$f$ 是分离的当且仅当对角映射 $\Delta_{X/Y}: X \to X \times_Y X$ 是闭嵌入。</p>
+
+<p>分离性的几何意义可以用一个具体的例子来说明。考虑直线 $X = \mathbb{A}^1_k$ 和"带双原点的直线"（doubled line）$X'$，它是通过将两条 $\mathbb{A}^1_k$ 沿 $D_+(t)$ 粘合而成的概形。$X'$ 到 $\mathbb{A}^1_k$ 的自然映射不是分离的，因为对角映射的像不是闭集——两个原点无法被不相交的开集分离。这个例子说明，分离性是概形理论中"Hausdorff 条件"的正确替代物，而它在代数几何中比在拓扑中更加微妙和有用。</p>
+
+<p>下面给出概形态射的几个关键类粘性条件的对比表，包括它们的定义、几何直觉、以及与经典拓扑概念的对应关系。</p>
+
+<table>
+<thead>
+<tr>
+<th>性质</th>
+<th>定义（概形语言）</th>
+<th>几何直觉</th>
+<th>经典拓扑对应</th>
+<th>关键定理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分离性 (Separated)</td>
+<td>对角映射 $\Delta_{X/Y}$ 是闭嵌入</td>
+<td>"点可以被分离"，类似 Hausdorff</td>
+<td>Hausdorff</td>
+<td>有限生成 $k$-代数上的概形自动分离（EGA II, 5.1.2）</td>
+</tr>
+<tr>
+<td>固有性 (Proper)</td>
+<td>$f$ 分离、有限型、且万有闭</td>
+<td>"像保持紧性"，类似紧流形上的固有映射</td>
+<td>固有映射（闭且紧纤维）</td>
+<td>Valuative criterion（EGA IV, 7.3.8 / Hartshorne II, 4.6）</td>
+</tr>
+<tr>
+<td>仿射性 (Affine)</td>
+<td>存在仿射覆盖 $\mathrm{Spec}\, B_\alpha \to X$ 使得 $f^{-1}(\mathrm{Spec}\, B_\alpha)$ 仿射</td>
+<td>局部地，态射由环同态决定</td>
+<td>局部平凡覆盖</td>
+<td>仿射态射的复合是仿射的（EGA I, 6.5.1）</td>
+</tr>
+<tr>
+<td>有限型 (Locally of finite type)</td>
+<td>局部地由有限生成环同态 $B \to A$ 描述</td>
+<td>"维数有限"，类似簇论中的有限生成</td>
+<td>局部有限覆盖</td>
+<td>有限型态射在基变换下稳定</td>
+</tr>
+<tr>
+<td>光滑性 (Smooth)</td>
+<td>平坦、局部有限表现、几何纤维光滑</td>
+<td>"没有奇点"，微分几何中的亚mersive 映射</td>
+<td>局部同胚（复情形下为纤维丛）</td>
+<td>Jacobian criterion（EGA IV, 17.1.1）</td>
+</tr>
+</tbody>
+</table>
+
+<p>这张表格中的"关键定理"一栏引出了概形态射理论的深层结构。特别值得指出的是<strong>固有性的赋值判别法</strong>（valuative criterion for properness）。这个判别法由 Grothendieck 在 EGA II（1961）中建立，其陈述如下：设 $f: X \to Y$ 是有限型分离态射。则 $f$ 是固有的，当且仅当对任意赋值环 $R$（商域为 $K$），以及交换图</p>
+
+<p>$$\begin{array}{ccc} \mathrm{Spec}\, K & \to & X \\ \downarrow & & \downarrow f \\ \mathrm{Spec}\, R & \to & Y \end{array}$$</p>
+
+<p>存在唯一的提升 $\mathrm{Spec}\, R \to X$。这个判别法的优美之处在于，它将一个关于所有基变换的全局性质（万有闭性）归约为一个关于赋值环的局部条件。赋值环在数论中也有重要角色（它们是 Dedekind 域的局部化），因此这个判别法成为连接代数几何与算术几何的桥梁之一。</p>
+
+<p>粘合与态射的理论还有一个经常被忽视但极为重要的应用：<strong>Quotient 概形</strong>的构造。设群概形 $G$ 作用在概形 $X$ 上，我们想要构造商 $X/G$。在经典簇论中，这个构造通常需要 Geometric Invariant Theory（GIT），由 Mumford 在 1965 年的《几何不变量论》中系统化。但 Grothendieck 的粘合方案提供了一个更根本的视角：商概形（如果存在）可以通过粘合引理由 $X$ 的覆盖构造出来，粘合映射由群作用给出。具体地说，若 $\{U_i\}$ 是 $X$ 的 $G$-不变仿射开覆盖，且每个稳定子群 $G_x$（$x \in U_i$）都是有限的（或更一般地，是有限型的），则商 $X/G$ 可以作为概形存在，并且其结构由粘合数据 $\{U_i/G, \varphi_{ij}\}$ 唯一确定。这个观点在 Deligne 和 Mumford 1978 年的论文《在 $\mathbb{P}^1$ 上堆叠的首次示例》中被推广到堆叠（stack）的框架，其中商可能不是概形而是更一般的堆叠。</p>
+
+<p>粘合引理在<strong>基变换</strong>下的行为也是概形理论的核心机制之一。设 $f: X \to Y$ 是概形态射，$Y' \to Y$ 是另一个态射。基变换给出 $X_{Y'} = X \times_Y Y' \to Y'$。粘合数据在基变换下的行为由平坦性控制：若 $Y' \to Y$ 是平坦态射，则 $X_{Y'}$ 的仿射覆盖由 $X$ 的仿射覆盖与 $Y'$ 的仿射覆盖的纤维积给出。这个机制在概形的<strong>族</strong>理论中至关重要——它使得我们可以研究一个概形族在参数空间中的变化，特别是当参数退化时（即当 $Y'$ 趋近于 $Y$ 的某个特殊点时）。Deligne 和 Faltings 在 1980 年代关于算术概形族的退化理论，以及后续 Mumford 关于紧化模空间的工作，都深度依赖于粘合在基变换下的这个行为。</p>
+
+<p>最后一个值得强调的机制是粘合引理与<strong>层上同调</strong>的联系。粘合引理本质上是一个 Mayer-Vietoris 型序列的概形版本。设 $X = X_1 \cup X_2$，其中 $X_1, X_2$ 是开子概形，$U = X_1 \cap X_2$。则对任意 $\mathcal{O}_X$-模 $\mathcal{F}$，存在精确序列</p>
+
+<p>$$0 \to \mathcal{F}(X) \to \mathcal{F}(X_1) \oplus \mathcal{F}(X_2) \to \mathcal{F}(U)$$</p>
+
+<p>这个序列可以扩展为一个长正合序列（通过导出函子），从而给出概形的上同调与局部数据之间的关系。Serre 在 1955 年的《复解析函数层的凝聚模》中，已经利用类似的粘合机制建立了凝聚层的上同调理论。Grothendieck 在 1957 年的托内会议上将这一理论推广到一般概形，证明了著名的<strong>Serre 投射 Nullstellensatz</strong> 和<strong>上同调与层的确切性</strong>定理。粘合引理为这些定理提供了构造上的基础：概形的上同调可以通过开覆盖的 nerve（神经）来计算，而 nerve 的结构完全由粘合数据决定。</p>
+
+<p>总结而言，粘合与态射构成了概形理论的"动力学"。如果说素谱 $\mathrm{Spec}\, A$ 提供了概形理论的"静力学"——即单个仿射概形的内部结构——那么粘合引理和态射理论就提供了"动力学"——即如何将局部数据组装成全局对象，以及这些全局对象之间如何相互关联。Grothendieck 在 1960 年的《原本》中通过公理化这一机制，将代数几何从簇的约束中解放出来，使其成为一个可以独立发展的数学分支。理解粘合引理的精确陈述、证明思路及其与态射性质的深层联系，是掌握概形理论的关键一步，也是通往后续章节中概形上同调、平坦性理论和形变理论的必经之路。</p>

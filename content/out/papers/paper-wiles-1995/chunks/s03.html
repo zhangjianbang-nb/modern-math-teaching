@@ -1,0 +1,132 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>Wiles 论文的核心命题可以压缩成一条等式：在适当的变形条件与局部条件下，通用变形环 $R^{\mathrm{univ}}$ 与 Hecke 代数 $T$ 同构。这条同构一旦成立，任何满足相同变形条件的伽罗瓦表示——特别是椭圆曲线 $E$ 的 $p$ 进表示 $\rho_{E,p}$——就必然来自某个 Hecke 特征形式 $f$，即 $E$ 是模的。下面逐符号拆解这条主公式，再给出推导脉络与失效条件。</p>
+
+<h4>1. 主公式的逐符号解释</h4>
+
+<p>主公式为：</p>
+
+$$R^{\mathrm{univ}}\xrightarrow{\ \cong\ }T,\qquad \rho_{E,p}\cong\rho_{f,p}$$
+
+<p>左侧 $R^{\mathrm{univ}}$ 是一个完备 Noether 局部环，它参数化剩余表示 $\bar\rho$ 的所有提升（deformation），这些提升需满足一组预先规定的局部条件——包括在 $p$ 处的半稳定性（即有限平坦）条件、行列式条件（$p$ 进 Hodge-Tate 权为 $-k$）以及可能的固定惯性作用条件。通用性质意味着：对任何满足相同条件的完备局部 $W(\mathbb{F}_p)$-代数 $A$，提升 $\rho: G_{\mathbb{Q}} \to \mathrm{GL}_2(A)$ 与一个唯一的同态 $R^{\mathrm{univ}} \to A$ 一一对应。因此 $R^{\mathrm{univ}}$ 的素谱就是所有合格提升的「参数空间」。</p>
+
+<p>右侧 $T$ 是 Hecke 代数，具体说是作用在某个权 $k$、水平 $N$、特征 $\chi$ 的模形式空间 $S_k(\Gamma_1(N))$ 上的 Hecke 算子环在特定极大理想 $\mathfrak{m}$ 处的局部化。更精确地，$T_{\mathfrak{m}}$ 是由 Hecke 算子 $T_\ell$（$\ell \nmid Np$）与 $U_p$（若 $p \| N$）生成的 $\mathbb{Z}_p$-代数在极大理想 $\mathfrak{m}$ 处的完备局部化，$\mathfrak{m}$ 由剩余表示 $\bar\rho$ 的迹与行列式的 Hecke 特征值确定。$T_{\mathfrak{m}}$ 上的万有提升给出一个伽罗瓦表示 $\rho_T: G_{\mathbb{Q}} \to \mathrm{GL}_2(T_{\mathfrak{m}})$，它自然地满足变形条件，因此诱导出一个同态 $T_{\mathfrak{m}} \to R^{\mathrm{univ}}$。Wiles 证明这个同态是同构。</p>
+
+<p>第二部分的 $\rho_{E,p} \cong \rho_{f,p}$ 是同构的推论：椭圆曲线 $E$ 的 $p$ 挠子群 $E[p]$ 给出表示 $\rho_{E,p}: G_{\mathbb{Q}} \to \mathrm{Aut}(E[p]) \cong \mathrm{GL}_2(\mathbb{F}_p)$，其 $p$ 进提升 $\rho_{E,p}$ 落在 $R^{\mathrm{univ}}$ 的参数空间里；$R = T$ 后，这个提升对应 $T_{\mathfrak{m}}$ 中的一个点，即一个 Hecke 特征形式 $f$，使得 $\rho_{E,p}$ 与 $f$ 关联的伽罗瓦表示 $\rho_{f,p}$ 同构。</p>
+
+<h4>2. 变量表</h4>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值范围与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$E$</td>
+<td>定义在 $\mathbb{Q}$ 上的半稳定椭圆曲线</td>
+<td>每个坏约化素数处为乘法约化（Kodaira 类型 $I_n$）；Frey 曲线是其特例</td>
+</tr>
+<tr>
+<td>$p$</td>
+<td>素数，费马指数或模表示的剩余特征</td>
+<td>$p \geq 3$（$p=2$ 需单独处理）；费马应用中 $p$ 为奇素数指数</td>
+</tr>
+<tr>
+<td>$\bar\rho_{E,p}$</td>
+<td>$E$ 的 $p$ 挠给出的模 $p$ 伽罗瓦表示</td>
+<td>$G_{\mathbb{Q}} \to \mathrm{GL}_2(\mathbb{F}_p)$；要求绝对不可约（否则需可约情形分析）</td>
+</tr>
+<tr>
+<td>$N$</td>
+<td>椭圆曲线的导子（Serre 水平）</td>
+<td>半稳定曲线的导子等于 $|\Delta_E|$ 的素因子之积；Frey 曲线给出 $N=2$</td>
+</tr>
+<tr>
+<td>$R^{\mathrm{univ}}$</td>
+<td>通用变形环</td>
+<td>完备 Noether 局部 $W(\mathbb{F}_p)$-代数；有限 $W(\mathbb{F}_p)$-模</td>
+</tr>
+<tr>
+<td>$T_{\mathfrak{m}}$</td>
+<td>Hecke 代数在极大理想 $\mathfrak{m}$ 处的局部化</td>
+<td>有限平坦的 $\mathbb{Z}_p$-代数（Wiles 引理）；Gorenstein 环</td>
+</tr>
+<tr>
+<td>$\mathfrak{m}$</td>
+<td>Hecke 代数的极大理想</td>
+<td>由 $\bar\rho$ 的迹与行列式特征值确定</td>
+</tr>
+<tr>
+<td>$S_2(\Gamma_0(N))$</td>
+<td>水平 $N$、权 2 的尖点模形式空间</td>
+<td>$\dim S_2(\Gamma_0(2)) = 0$；$\dim S_2(\Gamma_0(1)) = 0$</td>
+</tr>
+<tr>
+<td>$\Delta_E$</td>
+<td>椭圆曲线的极小判别式</td>
+<td>Frey 曲线：$\Delta_E = (abc)^{2p}$（差一个 2 的幂次因子）</td>
+</tr>
+<tr>
+<td>$\mathrm{rad}(abc)$</td>
+<td>$abc$ 的素因子之积</td>
+<td>Frey 曲线的导子整除 $\mathrm{rad}(abc)$；费马应用中 $N = \mathrm{rad}(abc)/2$ 或类似</td>
+</tr>
+<tr>
+<td>$H^1_{\mathcal{L}}(G_{\mathbb{Q},S}, \mathrm{ad}^0\bar\rho(n))$</td>
+<td>Selmer 群（带局部条件 $\mathcal{L}$）</td>
+<td>有限 $\mathbb{F}_p$-向量空间；其维数控制 $R^{\mathrm{univ}}$ 的切空间</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>3. 推导脉络</h4>
+
+<p>从费马方程到主公式的推导链条如下。设 $p \geq 5$ 为素数，假设 $x^p + y^p = z^p$ 有互素正整数解 $(a, b, c)$，其中 $a$ 奇、$b$ 偶、$c$ 奇且 $a \equiv -1 \pmod{4}$。Frey 构造椭圆曲线：</p>
+
+$$E: y^2 = x(x - a^p)(x + b^p)$$
+
+<p>其极小判别式为 $\Delta_E = (abc)^{2p}/16$（在适当模型下）。由于半稳定性假设，$E$ 在每个素数 $q | abc$ 处为乘法约化，在 2 处的约化类型由 $a \equiv -1 \pmod{4}$ 的条件控制。Serre 水平（导子）为 $N = \mathrm{rad}(abc)/2$（在 $p \geq 5$ 且 $a \equiv -1 \pmod{4}$ 的条件下），权 $k = 2$。</p>
+
+<p>Ribet 1990 年的水平降低定理（Theorem 0.1 的引用）指出：若 $\bar\rho_{E,p}$ 模（即来自某个权 2、水平 $N$ 的 Hecke 特征形式），则可降到水平 $\mathrm{rad}(abc)/2$ 的对应形式。结合强模性猜想（Serre 的 $\epsilon$-猜想），Frey 曲线的模表示应来自水平 2、权 2 的空间。而：</p>
+
+$$\dim S_2(\Gamma_0(2)) = 0$$
+
+<p>这是因为 $X_0(2)$ 的亏格为 0（它是 $\mathbb{P}^1$），没有非零的权 2 尖形式。因此若 $E$ 模，则 $\bar\rho_{E,p}$ 来自一个零维空间，矛盾。</p>
+
+<p>现在进入 Wiles 的核心工作。要得到矛盾，需要证明 $E$ 确实模。Wiles 的策略是证明更一般的定理：所有半稳定椭圆曲线都模。技术路线分三步。</p>
+
+<p><strong>第一步：建立变形条件与 Selmer 群。</strong>固定剩余表示 $\bar\rho = \bar\rho_{E,p}$，定义变形问题 $\mathcal{D}$：提升 $\rho: G_{\mathbb{Q},S} \to \mathrm{GL}_2(A)$（$A$ 为完备局部 $\mathbb{Z}_p$-代数），要求 (i) 行列式为 $p$ 进分圆标度；(ii) 在每个坏约化素数处满足有限平坦条件；(iii) 在 $p$ 处满足半稳定性条件。通用变形环 $R_{\mathcal{D}}$ 存在且为有限 $W(\mathbb{F}_p)$-代数，其切空间由 Selmer 群 $H^1_{\mathcal{L}}(G_{\mathbb{Q},S}, \mathrm{ad}^0\bar\rho)$ 控制：</p>
+
+$$\mathfrak{m}_R / \mathfrak{m}_R^2 \hookrightarrow H^1_{\mathcal{L}}(G_{\mathbb{Q},S}, \mathrm{ad}^0\bar\rho)$$
+
+<p>当对偶 Selmer 群 $H^1_{\mathcal{L}^\perp}$ 为零时（由 Bloch-Kato 猜想或可计算情形保证），注入变成同构，$R$ 的光滑维数等于 $\dim H^1_{\mathcal{L}}$。</p>
+
+<p><strong>第二步：构造 Hecke 代数并证明 Gorenstein 性。</strong>定义 Hecke 代数 $T$ 为作用在 $S_2(\Gamma_1(N))$ 上、由与 $\bar\rho$ 匹配的特征值选取的 Hecke 算子生成的 $\mathbb{Z}_p$-代数在极大理想 $\mathfrak{m}$ 处的局部化。Wiles 利用 Deligne 的构造（每个模 $p$ 表示来自某个模形式）得到满同态 $R \to T$。关键引理是 $T$ 为 Gorenstein 环——即 $T$ 作为自身上的模，其 Hom-对偶是自由的秩 1 模。这通过对 Hecke 代数的算术性质（Petersson 内积与 Hecke 算子的自伴性）以及水平降低的归纳论证得到。</p>
+
+<p><strong>第三步：证明 $R = T$。</strong>由于 $R \to T$ 是满射且 $T$ 是 Gorenstein 环，$R = T$ 等价于 $T$ 是 $R$ 上的自由秩 1 模。这通过比较两边的「正切维数」与「余切维数」来实现。具体地，定义对偶 Selmer 群 $H^1_{\mathcal{L}^\perp}$ 的维数，利用 Taylor-Wiles 系统（引入辅助素数集合 $Q$，使得 patch 后的变形环成为正则局部环），证明：</p>
+
+$$\dim_{\mathbb{F}_p} H^1_{\mathcal{L}}(G_{\mathbb{Q},S}, \mathrm{ad}^0\bar\rho) = \dim_{\mathbb{F}_p} H^1_{\mathcal{L}^\perp}(G_{\mathbb{Q},S}, \mathrm{ad}^0\bar\rho(1)) + \text{修正项}$$
+
+<p>当两边维数匹配且 $T$ 的 Gorenstein 性给出「无多余自由因子」时，$R \to T$ 必须是同构。这就是 Theorem 0.2（最小情形）与 Theorem 0.3（一般情形的归约）的内容。</p>
+
+<p>对于剩余表示 $\bar\rho$ 可约的情形，Wiles 借助 Langlands-Tunnell 定理（像为可解群的二维 Odd 不可约表示来自权 1 的自守形式）与 3-5 切换技术：若 $\bar\rho$ 在 $p=5$ 处可约但不可通过直接变形处理，则利用 $\bar\rho$ 模 3 的表示（通过构造适当的 3-5 切换）将其归约到 $p=3$ 的情形，在那里 Langlands-Tunnell 直接给出模性。</p>
+
+<h4>4. 边界条件与失效情形</h4>
+
+<p>$R = T$ 定理的成立依赖以下关键假设，每一条失效都会导致论证中断：</p>
+
+<p><strong>(a) 半稳定性假设。</strong>若 $E$ 在某个素数处为非半稳定约化（加法约化或更复杂的类型），则 $p$ 处的局部变形条件不再是有限平坦的，Taylor-Wiles 系统的摊平论证需要额外的局部模型分析。1995 年的论文不覆盖此情形；这一缺口直到 2001 年 Breuil-Conrad-Diamond-Taylor 借助 Breuil 的局部模型与可能提升的潜在 Barsotti-Tate 条件才被补上。</p>
+
+<p><strong>(b) 剩余表示的不可约性。</strong>若 $\bar\rho$ 可约（即存在一维 $G_{\mathbb{Q}}$-稳定子空间），Selmer 群的结构发生本质变化：切空间维数计数中需要处理 Eisenstein 理想，$R$ 不再是整局部环而可能有零因子。Wiles 通过引入 Eisenstein 完备性判据与 3-5 切换绕过此困难，但这些技术依赖 $p = 3$ 或 $p = 5$ 的特殊结构，对一般素数 $p$ 需要另起论证。</p>
+
+<p><strong>(c) 对偶 Selmer 群的消失。</strong>$R = T$ 的证明中需要 $H^1_{\mathcal{L}^\perp} = 0$（或至少维数可控）。这由 Bloch-Kato 对偶猜想（在特定情形下已被证明）或 Taylor-Wiles patch 后的维数公式保证。若对偶 Selmer 群非零且无法通过辅助素数消去，则 $R$ 与 $T$ 的维数不匹配，同构失败。</p>
+
+<p><strong>(d) 费马闭环中的维数计算。</strong>Frey 曲线的导子为 $N = \mathrm{rad}(abc)/2$ 这一步依赖 $p \geq 5$、$a \equiv -1 \pmod{4}$、$\gcd(a,b) = 1$ 等条件。若 $p = 3$，Frey 曲线的导子计算不同（涉及 3 的幂次），需要单独处理。若 $a \equiv 1 \pmod{4}$ 而非 $-1$，则 2 处的约化类型改变，导子可能多出因子 2 或少去因子 2，需要重新计算水平 2 权 2 的空间维数（仍然为零，但论证路径不同）。</p>
+
+<p>总结而言，Wiles 的主公式 $R^{\mathrm{univ}} \cong T$ 是一个精确的代数同构，它的成立把「表示是否模」这个分析-算术问题化为两个有限生成环之间的比较。推导链条从费马方程出发，经 Frey 曲线的构造、Serre 水平与权的计算、Ribet 水平降低、变形环与 Selmer 群的维数计数、Taylor-Wiles 系统的 patch 论证，最终落在 Gorenstein 性与维数匹配的代数判据上。每一步都有明确的假设条件，任何一条假设的失效都对应着后续技术中一个具体的技术缺口，而非抽象的「可能不行」。正是这种从方程到环同构再回到矛盾的闭环结构，使得 Wiles 的证明不仅解决了费马大定理，更为模性提升技术确立了可复用的范式。</p>

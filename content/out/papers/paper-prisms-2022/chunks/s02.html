@@ -1,0 +1,86 @@
+<h3>二、核心思想与架构：把什么换成了什么</h3>
+
+<p>在 Bhatt 与 Scholze 的棱镜上同调理论中，最核心的替换发生在代数基础层面：传统 p-adic Hodge 理论以 $p$ 的幂次滤过和 Frobenius 提升为基本操作工具，而棱镜上同调将这一整套操作替换为一个统一的代数结构——prism。这一替换不只是一个技术改良，而是从根本上改变了对 p-adic Hodge 理论中各种上同调理论之间关系的理解方式。在经典框架下，crystalline 上同调、de Rham 上同调和 étale 上同调各自拥有独立的定义域、独立的计算工具和独立的比较定理，它们之间的联系需要通过精心构造的周期环映射（如 Fontaine 的 $B_{\mathrm{crys}}$、$B_{\mathrm{dR}}$、$B_{\mathrm{et}}$）逐一建立，且在整数层面（$\mathbb{Z}_p$ 系数）这些比较同构往往需要额外的积分结构才能成立。棱镜上同调的核心策略是：构造一个足够丰富的代数参数空间（即 prisms 的范畴），使得每种经典上同调理论都对应于该参数空间中的一个"点"，而不同上同调理论之间的比较同构则对应于这些"点"之间的态射。这样一来，原本需要逐一证明的比较定理就变成了棱镜上同调 functor 性的直接推论。</p>
+
+<p>具体而言，一个 prism 是一个对 $(A, I)$，其中 $A$ 是一个 δ-环，$I$ 是 $A$ 中的一个理想，满足以下公理条件：$A$ 是 $(p,I)$-完备的 δ-环，即 $A$ 同构于其沿 $(p, I)$ 的 (p,I)-完备化；$A/I$ 是光滑代数；理想 $I + \phi(I)A$ 生成整个 $A$，其中 $\phi$ 是某种 Frobenius 提升。这些条件看似抽象，但每一个都对应着经典 p-adic Hodge 理论中的某个关键性质。$(p, I)$-完备性保证了上同调的收敛性和整数系数的自然保留；$A/I$ 是光滑代数，排除了 torsion 干扰，使得约化后的结构清晰可控；Frobenius 条件则确保了上同调复形携带有意义的 $\phi$-模结构，这是与 Galois 表示建立联系的关键桥梁。</p>
+
+<p>棱镜上同调的核心复形定义如下。给定一个维数为 $d$ 的光滑 $p$-adic 形式概形 $X$，其局部坐标环为 $R$，选取一个 prism $(A, I)$，则棱镜上同调复形定义为：</p>
+
+$$\Delta_{A/I}(R) := L_{A/I}(R\{u_1, \ldots, u_d\})^{\wedge}_{(p,I)}$$
+
+<p>其中 $R\{u_1, \ldots, u_d\}$ 表示在 $A$ 上对 $R$ 做多项式代数扩张（$u_i$ 为坐标变元的棱镜提升），$L$ 表示 derived symmetric power（导出对称幂），上标 $^{\wedge}_{(p,I)}$ 表示 $(p, I)$-完备化。这个复形取值于 $A/I$-导出范畴，携带两个基本结构映射：一是自然的 Frobenius 映射 $\phi: \Delta_{A/I}(R) \to \Delta_{A/I}(R)$（通过 prism 结构中的 Frobenius 提升诱导），二是连接同态（connection）$\nabla$（由 $R$ 的光滑性诱导）。这两个结构分别对应于 crystalline 上同调中的 $\phi$-模结构和 de Rham 上同调中的 Gauss-Manin 连接。</p>
+
+<p>从经典框架到棱镜框架的替换可以用下表精确描述。表中每一行对应经典理论中的一个核心对象，右侧给出棱镜框架中的对应物：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>经典 p-adic Hodge 理论对象</th>
+<th>棱镜上同调对应物</th>
+<th>替换的本质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>周期环 $B_{\mathrm{crys}}$（Fontaine）</td>
+<td>Crystalline prism $(W(k)[[u]]/(E(u)), (E(u)))$</td>
+<td>将超越构造的周期环替换为代数化的 prism 参数点</td>
+</tr>
+<tr>
+<td>周期环 $B_{\mathrm{dR}}$（Fontaine）</td>
+<td>De Rham prism $(W(k)[[u]], (u))$</td>
+<td>将 $B_{\mathrm{dR}}$ 的滤过结构编码为 prism 的 $I$-adic 滤过</td>
+</tr>
+<tr>
+<td>周期环 $B_{\mathrm{et}}$</td>
+<td>Étale prism $(\mathcal{O}_{C_p}^{\wedge}, (\mu))$ 类型 prism</td>
+<td>将 $p$-adic 完备化的代数闭包编码为 prism 的完备化条件</td>
+</tr>
+<tr>
+<td>Crystalline 上同调 $H^*_{\mathrm{crys}}(X/W(k))$</td>
+<td>$\Delta_{A/I}(R)|_{A = W(k)[[u]]/(E(u))}$</td>
+<td>将 Berthelot 的 crystalline site 上的上同调替换为 prism 上的基变换</td>
+</tr>
+<tr>
+<td>De Rham 上同调 $H^*_{\mathrm{dR}}(X)$</td>
+<td>$\Delta_{A/I}(R)|_{A = W(k)[[u]]}$ 模 $I$ 约化</td>
+<td>将代数 de Rham 复形替换为 prism 复形的特殊化</td>
+</tr>
+<tr>
+<td>Breuil-Kisin 模（Kisin 2006）</td>
+<td>$\Delta$-余复形的 $\phi$-模结构（prism 上的 $\phi$-模）</td>
+<td>将 $S$-模上的半线性 Frobenius 替换为棱镜上同调的自然 $\phi$-作用</td>
+</tr>
+<tr>
+<td>比较同构 $T_{\mathrm{crys}} \otimes B_{\mathrm{crys}} \cong D_{\mathrm{crys}}(H^*_{\mathrm{et}})$</td>
+<td>Prism 基变换诱导的态射（functoriality）</td>
+<td>将逐一证明的比较定理统一为 prism 范畴中的自然变换</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>这一替换的深层机制可以从范畴论角度精确描述。经典 p-adic Hodge 理论中的各种上同调理论可以视为某个"大范畴"上的不同 sheaf 或 functor，它们之间的联系通过周期环的张量运算建立。Bhatt-Scholze 的关键洞察是：这些 functor 实际上都因子化通过同一个棱镜上同调 functor，而周期环之间的映射对应于 prism 范畴中的态射。更具体地，设 $\mathrm{Prism}$ 为 prisms 的范畴（带适当态射），则存在自然的 functor：</p>
+
+$$\mathrm{Prism}^{\mathrm{op}} \to \mathrm{CAlg}, \quad (A, I) \mapsto \Delta_{A/I}(R/A)$$
+
+<p>这个 functor 的函子性（contravariant）正是统一性的来源：prism 范畴中的每个态射 $(A', I') \to (A, I)$ 诱导棱镜上同调之间的基变换映射 $\Delta_{A/I}(R/A) \otimes_A A' \to \Delta_{A'/I'}(R/A')$，而这些基变换映射的相容性自动给出各种比较同构之间的相容性。例如，从 de Rham prism $(W(k)[[u]], (u))$ 到 crystalline prism $(W(k)[[u]]/(E(u)), (E(u)))$ 的自然态射诱导了从 de Rham 上同调到 crystalline 上同调的比较映射，这正是经典 p-adic Hodge 理论中 $B_{\mathrm{dR}}^+ \to B_{\mathrm{crys}}^+$ 映射的棱镜上同调解释。</p>
+
+<p>论文的整体架构分为三个层次，每一层都对应着从抽象到具体的逐步实现。第一层是 prisms 的形式理论，建立了 prism 范畴的基本性质。这一层的核心定理是 prism 的分类定理：在适当的正则性条件下，所有 prism 可以通过"有界"条件（即 $I$ 由正则元素生成）来刻画，而所有有界 prism 都可以通过基变换从"基本"prism 构造出来。第二层是棱镜上同调的构造，核心工作是证明复形 $\Delta_{A/I}(R)$ 的定义是适定的（well-defined），即其与坐标选取无关（在 derived sense 下），并建立基本的函子性质。第三层是应用层，将第二层的抽象结果特殊化到各种经典情形，导出整数 p-adic Hodge 理论的多个新结果。</p>
+
+<p>在输入输出层面，棱镜上同调理论的输入是一个三元组 $(X, p, \mathfrak{P})$：一个 $p$-adic 光滑形式概形 $X$，一个素数 $p$，以及一个 prism $\mathfrak{P} = (A, I)$。输出是一个 $A/I$-导出范畴中的对象 $\Delta_{A/I}(R)$，携带 Frobenius 结构和连接同态。当 prism 在 prisms 范畴中变化时，输出通过基变换映射组成的系统来追踪。这一输入输出结构的关键优势在于：输入中的概形 $X$ 可以是相当一般的（不要求 proper、不要求半稳定约化），而 prism 的选择则提供了"视角"，决定了从哪个角度观察 $X$ 的上同调。</p>
+
+<p>整个理论的 pipeline 可以分解为以下关键步骤。第一步：定义 prism $(A, I)$ 的公理化条件，验证典型例子（如 $(W(k)[[u]], (u))$、$(W(k)[[u]]/(E(u)), (E(u)))$、$(\mathbb{Z}_p[[u]]/(p - u), (p-u))$ 等）满足这些条件。第二步：对光滑形式概形 $X$ 选取 prism 并构造棱镜上同调复形 $\Delta_{A/I}(R)$，证明其与坐标选取的无关性。第三步：建立棱镜上同调的基变换定理——对 prism 态射 $(A', I') \to (A, I)$，有自然同构 $\Delta_{A'/I'}(R/A') \cong \Delta_{A/I}(R/A) \hat{\otimes}_A A'$。第四步：将棱镜上同调特殊化到 crystalline prism $(W(k)[[u]]/(E(u)), (E(u)))$，证明恢复 Berthelot crystalline 上同调。第五步：特殊化到 de Rham prism $(W(k)[[u]], (u))$，证明恢复代数 de Rham 上同调。第六步：通过 prism 间的基变换态射，导出整数层面的比较同构，恢复 Faltings 和 Tsuji 的部分结果。第七步：建立棱镜上同调与 Breuil-Kisin 模的精确等价，将 Kisin 的 $\phi$-模理论纳入棱镜框架。</p>
+
+<p>这一 pipeline 中每一步都有明确的失效条件。第一步的失效发生在 $p = 2$ 时：某些 prism 定义中需要的正则性条件（特别是 $I$ 由正则元素生成的条件）在 $p = 2$ 时可能需要额外的假设，因为 Eisenstein 多项式 $E(u) = u^p + pa_1 u^{p-1} + \cdots + p$ 的 Eisenstein 性质在 $p = 2$ 时退化为更弱的条件。第二步的失效发生在概形非光滑时：若 $X$ 不是光滑形式概形，则坐标环 $R$ 不具备自由多项式代数的局部结构，棱镜上同调需要通过 prism 的 cosimplicial 结构和 derived 手段进行推广，这在论文主体中未完全处理（后续由 log prisms 理论补充）。第三步的基变换定理在 prism 态射不保持有界性时可能失效：若目标 prism 的 $I'$ 不是正则理想，则 derived tensor product 的行为变得复杂，基变换同构可能需要修正。第四步到第五步的失效最为根本：若移除 prism 的 Frobenius 结构（即不考虑 $\phi$-提升），则棱镜上同调退化为仅携带连接同态的 de Rham 型复形，此时无法恢复 crystalline 上同调中的 $\phi$-模结构，导致与 Galois 表示的 Fontaine 函子 $T_{\mathrm{crys}}$ 的联系完全断裂。</p>
+
+<p>更微妙的是，若允许 $p$-可逆化（即在 $\mathbb{Q}_p$-系数层面工作），则棱镜上同调的经典性质退化为已知的 rational p-adic Hodge 理论。具体而言，在 $\mathbb{Q}_p$-系数下，crystalline 上同调与 de Rham 上同调之间的比较同构（通过 $B_{\mathrm{crys}}$ 张量）早已由 Faltings 建立，棱镜上同调在这一层面的新增内容有限。棱镜上同调的真正威力在于整数层面：它提供了自然的 $\mathbb{Z}_p$-积分结构，使得各种比较同构在不做 $p$-可逆化的情况下成立。例如，论文中证明的整数 crystalline-de Rham 比较定理表明，对 proper 光滑概形 $X/\mathbb{Z}_p$，棱镜上同调的模 $p$ 约化给出 Hodge-Tate 正合列：</p>
+
+$$0 \to H^i_{\mathrm{dR}}(X) \otimes^L_{\mathbb{Z}_p} \mathbb{Z}/p \to H^i_{\Delta}(\mathbb{Z}/p) \to H^{i-1}_{\mathrm{dR}}(X)[p] \to 0$$
+
+<p>这一正合列在经典框架下需要 Hodge-Tate 表示理论作为前提，而在棱镜框架下则是 prism 结构的基本推论，无需额外的表示论输入。</p>
+
+<p>从更宏观的视角看，Bhatt-Scholze 的核心替换可以被理解为：将 p-adic Hodge 理论从"以周期环为中心"的范式转换为"以 prism 范畴为中心"的范式。在旧范式中，各种周期环 $B_{\mathrm{crys}}$、$B_{\mathrm{dR}}$、$B_{\mathrm{et}}$ 是理论的基本对象，上同调理论通过它们之间的张量关系相互联系。在新范式中，prism 范畴是基本对象，周期环变成了 prism 范畴中的导出对象（通过特定的 prism 选取和基变换得到），上同调理论变成了棱镜上同调 functor 在不同 prism 点的特殊化。这一范式转换的好处不仅在于统一性，还在于它自然地适应了导出代数几何的语言：prism 的 $(p, I)$-完备化条件是 derived 条件，棱镜上同调的无关性陈述是 derived 无关性，基变换定理是 derived base change。这使得棱镜上同调天然地与当代代数几何的主流工具（如 $\infty$-范畴、derived scheme、stacky 方法）兼容，为后续推广（如 Bhatt-Lurie 的 prismatic cohomology 在 derived scheme 上的推广、Koshikawa-Scholze 的 log prisms 理论）铺平了道路。</p>
+
+<p>总结而言，棱镜上同调的核心思想可以浓缩为一句话：用一个统一的代数参数空间（prism 范畴）替换 p-adic Hodge 理论中分散的周期环和比较同构，使得各种经典上同调理论成为同一 functor 在不同参数点的特殊化。这一替换在技术上依赖于导出代数几何的语言、prism 的公理化定义、以及棱镜上同调复形的 functor 性构造；在概念上则将 p-adic Hodge 理论从"逐一建立比较"的范式提升为"统一框架下的特殊化"的范式，从而在整数层面实现了 crystalline、de Rham 与 étale 上同调的完全统一。</p>

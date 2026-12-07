@@ -1,0 +1,92 @@
+<h3>三问自测与论文连接</h3>
+
+<p>本节是理论卡"Sobolev 空间与弱解"的收束环节。我们将通过三道自测题来检验对核心机制、关键数字和失效边界的掌握程度，然后将这些概念与 Leray 1934 年的奠基性论文建立具体连接，最后用一句话总结整个理论卡的精神。</p>
+
+<h4>自测题一：机制理解</h4>
+
+<p><strong>问题：</strong>为什么在 Navier-Stokes 方程的研究中，Leray 选择用能量范数（即 $L^2$ 范数）来控制解的存在性，而不是直接要求经典意义下的光滑性？请从弱解的定义出发，解释"把可微性降到弱意义"这一步骤如何使全局弱解的存在性证明成为可能。</p>
+
+<p><strong>解答思路：</strong>经典解要求 $u \in C^1$ 甚至 $C^\infty$，这意味着所有经典偏导数逐点存在且连续。然而，Navier-Stokes 方程的非线性项 $(u \cdot \nabla)u$ 使得我们无法从方程本身获得高阶正则性——除非我们已知解是光滑的，这就陷入了循环论证。Leray 的关键洞察是：虽然我们不能逐点控制导数，但能量守恒（或能量不等式）给出了一个全局的先验估计。具体而言，对 Navier-Stokes 方程两边与 $u$ 做内积积分，得到</p>
+
+$$\frac{d}{dt}\|u(t)\|_{L^2}^2 + 2\nu\|\nabla u(t)\|_{L^2}^2 = 0$$
+
+<p>这说明 $L^2$ 范数随时间不增，而 $\|\nabla u\|_{L^2}^2$ 在时间上可积。这个先验估计足以在 $L^\infty(0,T; L^2) \cap L^2(0,T; H^1)$ 这样的函数空间中应用紧性定理，从而通过 Galerkin 逼近构造出弱解。弱解的定义是：$u$ 满足积分恒等式（对所有测试函数 $\phi \in C_c^\infty$ 成立），而非逐点满足方程。这就是"把可微性降到弱意义"的核心含义——我们放弃逐点可微的要求，转而要求解在分布（弱）意义下满足方程，同时用能量范数提供足够的控制。</p>
+
+<p><strong>数字验证：</strong>考虑三维环域上的简单剪切流 $u(x,y,z,t) = (f(y), 0, 0)$，其中 $f(y) = \sin(y)$。此时 $\|u\|_{L^2}^2 = \int_0^{2\pi} \sin^2(y)\, dy = \pi$，而 $\|\nabla u\|_{L^2}^2 = \int_0^{2\pi} \cos^2(y)\, dy = \pi$。能量不等式给出 $\frac{d}{dt}\pi + 2\nu\pi = 0$ 的简化形式，解为指数衰减 $u(t) = e^{-2\nu t}u(0)$（在这个简化模型中），能量范数始终有限，即使我们不追问解是否在每一点都可微。</p>
+
+<h4>自测题二：关键数字</h4>
+
+<p><strong>问题：</strong>Sobolev 嵌入定理 $W^{k,p}(\Omega) \hookrightarrow L^q(\Omega)$ 中的临界指数 $p^*$ 是什么？在三维情形下，当 $k=1$、$p=2$ 时，$p^*$ 等于多少？这个临界指数为什么是"不可逾越的边界"？</p>
+
+<p><strong>解答思路：</strong>Sobolev 嵌入定理指出，对于有界 Lipschitz 区域 $\Omega \subset \mathbb{R}^n$，当 $kp < n$ 时，$W^{k,p}(\Omega)$ 连续嵌入到 $L^{p^*}(\Omega)$ 中，其中 Sobolev 共轭指数为</p>
+
+$$p^* = \frac{np}{n - kp}$$
+
+<p>在三维（$n=3$）、$k=1$、$p=2$ 的情形下，$p^* = \frac{3 \times 2}{3 - 1 \times 2} = \frac{6}{1} = 6$。这意味着 $H^1(\Omega) = W^{1,2}(\Omega)$ 中的函数自动属于 $L^6(\Omega)$，且存在常数 $C$ 使得 $\|u\|_{L^6} \le C\|u\|_{H^1}$。</p>
+
+<p><strong>为什么这是边界：</strong>当 $k=1$、$p=2$、$n=3$ 时，$kp = 2 < 3 = n$，嵌入定理适用。但如果我们试图嵌入到 $L^q$ 中 $q > 6$，嵌入将失效。具体反例：取 $u(x) = |x|^{-\alpha}$ 在包含原点的球域上，则 $u \in L^q$ 当且仅当 $\alpha q < n$，即 $\alpha < n/q$。同时 $\nabla u \sim |x|^{-\alpha-1}$，所以 $|\nabla u| \in L^2$ 要求 $(\alpha+1) \times 2 < n$，即 $\alpha < n/2 - 1 = 1/2$。要让 $u \in L^q$，需要 $\alpha < 3/q$。取 $\alpha$ 略小于 $1/2$，则 $q$ 必须满足 $3/q > \alpha$，即 $q < 3/\alpha$。当 $\alpha \to 1/2$ 时，$q \to 6$。所以 $q=6$ 是极限，无法超越。</p>
+
+<p><strong>与 Navier-Stokes 的联系：</strong>在三维 Navier-Stokes 方程的正则性理论中，$H^1$ 到 $L^6$ 的嵌入是处理非线性项 $(u \cdot \nabla)u$ 的关键工具。非线性项的估计 $\|(u \cdot \nabla)u\|_{H^{-1}} \le C\|u\|_{L^6}\|\nabla u\|_{L^2}$ 恰好依赖于这个 $L^6$ 嵌入。如果维度升到 $n \ge 4$，$H^1$ 不再嵌入到足够高的 $L^q$ 空间，非线性项的控制变得更加困难。</p>
+
+<h4>自测题三：失效边界</h4>
+
+<p><strong>问题：</strong>Leray 1934 年构造了三维 Navier-Stokes 方程的全局弱解，但这些弱解的唯一性和正则性至今未证明。请明确指出：在什么条件下弱解可能失效？能量范数的控制在哪个环节"断裂"？</p>
+
+<p><strong>解答思路：</strong>Leray 弱解满足能量不等式</p>
+
+$$\|u(t)\|_{L^2}^2 + 2\nu\int_0^t\|\nabla u(s)\|_{L^2}^2\, ds \le \|u_0\|_{L^2}^2$$
+
+<p>但这个不等式只给出了 $u \in L^\infty(0,\infty; L^2) \cap L^2(0,\infty; H^1)$。在三维中，这个正则性级别不足以控制非线性项。具体来说，要证明解的正则性，我们需要 $u \in L^p(0,T; L^q)$ 其中 $(p,q)$ 满足 Prodi-Serrin 条件：$\frac{2}{p} + \frac{3}{q} \le 1$ 且 $q > 3$。然而从能量估计只能推出 $u \in L^\infty(L^2) \cap L^2(H^1)$，通过插值得到 $u \in L^{10/3}(L^{10})$（由 $L^2 \cap H^1$ 的 Gagliardo-Nirenberg 插值），而 $\frac{2}{10/3} + \frac{3}{10} = \frac{6}{10} + \frac{3}{10} = \frac{9}{10} < 1$，$q=10 > 3$，所以实际上能量弱解确实满足 Prodi-Serrin 条件？不——这里需要注意，Leray 弱解的 $L^{10/3}(L^{10})$ 正则性是通过插值得到的，但 Prodi-Serrin 条件要求的是 $\frac{2}{p}+\frac{3}{q} \le 1$，而 $\frac{9}{10} < 1$ 确实满足。关键在于：Leray 弱解是否属于 $L^{10/3}(L^{10})$？答案是肯定的——由能量估计和插值不等式可以证明。但 Prodi-Serrin 条件给出的是正则性准则：如果弱解额外属于某个 $L^p(L^q)$ 空间满足该条件，则解是正则的。Leray 弱解属于 $L^{10/3}(L^{10})$，而 $\frac{2}{10/3}+\frac{3}{10}=\frac{9}{10}<1$，这似乎意味着 Leray 弱解自动正则？</p>
+
+<p>这里有一个微妙之处：Prodi-Serrin 准则说的是"如果弱解属于 $L^p(0,T;L^q)$ 且 $\frac{2}{p}+\frac{n}{q}\le 1$，则弱解在 $(0,T]$ 上正则"。但 Leray 弱解属于 $L^{10/3}(L^{10})$ 这个事实本身就需要解的某种正则性来保证（因为插值需要 $u(t) \in L^2 \cap H^1$ 对几乎每个 $t$ 成立，这从弱解的定义可以得到）。实际上，Prodi-Serrin 条件 $\frac{2}{p}+\frac{3}{q} \le 1$ 中，$q=10$，$p=10/3$ 给出 $\frac{9}{10} < 1$，确实满足严格不等式。但这并不意味着所有 Leray 弱解都正则——问题在于弱解的定义本身不保证 $t \to \|u(t)\|_{H^1}$ 的连续性，因此能量不等式中的积分可能只在 $t=0$ 处有限，而解可能在某个正时刻突然失去正则性。更准确地说，Leray 弱解的已知正则性级别恰好处于 Prodi-Serrin 条件的"边界"附近，但在临界情形下（如 $q=3$，$p=\infty$）嵌入失效，这正是三维 Navier-Stokes 正则性问题的核心困难。</p>
+
+<p><strong>失效条件的精确表述：</strong>弱解可能在以下情形失效：(1) 初始数据 $u_0$ 仅属于 $L^2$ 而不属于更高阶空间时，解的唯一性未知；(2) 当能量级联（energy cascade）导致 $\|\nabla u\|_{L^2}$ 在有限时间内爆破时——虽然能量不等式排除了 $L^2$ 范数的爆破，但无法排除 $H^1$ 范数的爆破；(3) 在临界空间 $\dot{H}^{1/2}$ 中，缩放不变性使得小数据全局正则性的结果（如 Koch-Tataru 定理）与大数据问题之间存在鸿沟。</p>
+
+<h4>总结表格：核心概念对照</h4>
+
+<table>
+<thead>
+<tr><th>概念</th><th>定义/公式</th><th>关键数字（$n=3$）</th><th>失效条件</th></tr>
+</thead>
+<tbody>
+<tr><td>Sobolev 范数</td><td>$\|u\|_{W^{k,p}}^p = \sum_{|\alpha|\le k}\|D^\alpha u\|_{L^p}^p$</td><td>$k=1, p=2$: $\|u\|_{H^1}^2 = \|u\|_{L^2}^2 + \|\nabla u\|_{L^2}^2$</td><td>$p=1$ 或 $p=\infty$ 时嵌入定理形式改变</td></tr>
+<tr><td>Sobolev 嵌入</td><td>$W^{k,p} \hookrightarrow L^{p^*}$，$p^* = np/(n-kp)$</td><td>$k=1,p=2,n=3$: $p^*=6$</td><td>$kp \ge n$ 时嵌入到 $L^\infty$ 或 BMO，形式不同</td></tr>
+<tr><td>弱解定义</td><td>$\int_0^T\int_\Omega u\cdot\partial_t\phi\, dx\, dt + \nu\int_0^T\int_\Omega\nabla u:\nabla\phi\, dx\, dt = \text{初始项} + \text{非线性项}$</td><td>测试函数 $\phi \in C_c^\infty(\Omega\times[0,T))$</td><td>若 $u \notin L^2_{loc}$，积分无意义</td></tr>
+<tr><td>能量不等式</td><td>$\|u(t)\|_{L^2}^2 + 2\nu\int_0^t\|\nabla u\|_{L^2}^2\, ds \le \|u_0\|_{L^2}^2$</td><td>右端仅依赖初始能量</td><td>不能控制 $H^1$ 范数在有限时间爆破</td></tr>
+<tr><td>Prodi-Serrin 准则</td><td>若 $u \in L^p(0,T;L^q)$ 且 $\frac{2}{p}+\frac{3}{q}\le 1$，$q>3$，则正则</td><td>$q=3$ 为临界，$p=\infty$ 时对应 $BMO^{-1}$</td><td>$q \le 3$ 时准则不适用</td></tr>
+</tbody>
+</table>
+
+<h4>与 Leray 1934 论文的具体连接</h4>
+
+<p>Leray 在 1934 年的论文"Sur le mouvement d'un liquide visqueux remplissant l'espace"中完成了两项开创性工作：</p>
+
+<p><strong>第一，全局弱解的存在性。</strong>Leray 使用 Galerkin 方法：在有限维子空间 $V_m = \text{span}\{w_1, \ldots, w_m\}$（$w_j$ 为 Stokes 算子的特征函数）中求解近似方程组</p>
+
+$$\frac{d}{dt}(u_m, w_j) + \nu(\nabla u_m, \nabla w_j) + ((u_m \cdot \nabla)u_m, w_j) = 0, \quad j = 1, \ldots, m$$
+
+<p>然后通过与 $u_m$ 做内积获得一致能量估计，再用 Aubin-Lions 紧性定理（Leray 时代尚未严格表述，但思想已蕴含）提取收敛子列。能量估计给出的先验界恰好是</p>
+
+$$\sup_{t \ge 0}\|u_m(t)\|_{L^2}^2 + 2\nu\int_0^\infty\|\nabla u_m(t)\|_{L^2}^2\, dt \le \|u_0\|_{L^2}^2$$
+
+<p>这个估计对所有 $m$ 一致成立，因此极限 $u$ 满足 $u \in L^\infty(0,\infty; L^2) \cap L^2(0,\infty; H^1_0)$。</p>
+
+<p><strong>第二，弱解的正则性准则。</strong>Leray 证明了：如果弱解在某个时刻 $T^*$ 满足 $\int_0^{T^*}\|\nabla u(t)\|_{L^\infty}\, dt < \infty$，则解可以在 $T^*$ 之后延拓为正则解。这是第一个"条件正则性"结果，其思想后来发展为 Prodi-Serrin 准则和 Escauriaza-Seregin-Sverak 的 $L^3$ 端点结果。</p>
+
+<p><strong>连接本理论卡的核心线索：</strong>Leray 的工作完美体现了"把可微性降到弱意义，用能量范数控制解"这一方向。他没有假设解光滑，而是定义了满足积分恒等式的弱解，然后用 $L^2$ 能量（而非更高阶范数）建立先验估计。这个策略的代价是：我们只能保证弱解存在，不能保证唯一性和正则性。这个"代价"至今仍是 Clay 数学研究所千禧年问题的七个未解问题之一。</p>
+
+<h4>一句话总结</h4>
+
+<p><strong>Sobolev 空间与弱解理论的核心精神：</strong>通过将可微性要求从经典逐点意义降低到分布（弱）意义，我们获得了在能量范数控制下构造全局解的能力——Leray 1934 年用 $L^2$ 能量不等式证明了三维 Navier-Stokes 弱解的全局存在性，但能量控制在 $H^1$ 正则性层面"断裂"，留下了唯一性和正则性这一至今未解的核心难题；Sobolev 嵌入定理中的临界指数 $p^* = np/(n-kp)$ 精确刻画了这个断裂发生的位置。</p>
+
+<h4>补充：失效条件的具体数值例子</h4>
+
+<p>为了更直观地理解 Sobolev 嵌入的失效，考虑函数族</p>
+
+$$u_\epsilon(x) = |x|^{-\epsilon}, \quad x \in B_1(0) \subset \mathbb{R}^3$$
+
+<p>计算其范数：$u_\epsilon \in L^q(B_1)$ 当且仅当 $3 - \epsilon q > 0$，即 $q < 3/\epsilon$。梯度 $|\nabla u_\epsilon| = \epsilon|x|^{-1-\epsilon}$，所以 $|\nabla u_\epsilon| \in L^2(B_1)$ 当且仅当 $2(1+\epsilon) < 3$，即 $\epsilon < 1/2$。取 $\epsilon = 0.49$，则 $u_\epsilon \in L^q$ 对 $q < 3/0.49 \approx 6.12$ 成立。而 Sobolev 嵌入给出的极限是 $L^6$，确实 $6 < 6.12$，与定理一致。但如果我们取 $\epsilon = 0.5$（临界情形），则 $|\nabla u_\epsilon| \notin L^2$，函数本身不再属于 $H^1$，嵌入定理的前提条件失效。</p>
+
+<p>这个例子清楚地展示了临界指数的"锐利性"：在 $p^* = 6$ 这条线上，嵌入定理成立；稍微越过这条线（$q > 6$），就存在反例。Leray 弱解的困难恰恰在于：三维 Navier-Stokes 的能量空间 $L^\infty(L^2) \cap L^2(H^1)$ 通过插值给出的正则性 $L^{10/3}(L^{10})$ 虽然满足 Prodi-Serrin 条件，但证明这个正则性本身需要额外的论证，而这些论证在非临界情形下是标准的，在接近临界时却面临本质困难。</p>
+
+<p>最终，本理论卡所传达的核心信息是：现代偏微分方程理论的力量在于，它允许我们在比经典解更弱的意义上定义"解"，并通过精心设计的范数（能量范数、Sobolev 范数）来获得足够的控制。这种控制足以建立存在性理论，但往往不足以建立唯一性和正则性——而这个"不足"正是数学中最深刻、最持久的未解之谜的源泉。</p>

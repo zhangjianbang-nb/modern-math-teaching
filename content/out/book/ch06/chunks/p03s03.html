@@ -1,0 +1,159 @@
+<h3>朗兰兹的猜想 · 关键人物与学派</h3>
+
+<p>Langlands 纲领并非一个人在书斋中独自完成的抽象构建，而是一场跨越数十年、涉及数十个国家与数代数学家的宏大协作。要理解这一纲领的全貌，我们必须回到历史现场，追溯关键人物的思想源流、学派之间的竞争与融合，以及那些改变数学走向的决定性论文。本节将围绕五个核心人物群体——Langlands 本人、Arthur 的渐近展开体系、Nguyen Hue Hang 与 Vogan 的局部表示论、以及 Fargues-Scholze 的几何化革命——展开叙述，将人物、论文、争议与定理编织成一条清晰的线索。</p>
+
+<h4>一、Robert Langlands：一封邮件改变了一切</h4>
+
+<p>1967 年，加拿大数学家 Robert Langlands 写给数学家 André Weil 的一封长达五页的信件（通常被称为"Long Letter"），被公认为整个纲领的起点。Langlands 当时年仅 32 岁，在普林斯顿高等研究院工作。他在信中提出了一个大胆的猜想：对于一般的连通 reductive 群 $G$，其自守表示应当与 $\hat{G}$（Langlands 对偶群）的 Galois 表示之间存在深层对应关系。这封信的背景是：Atle Selberg 在 1956 年已经证明了 Ramanujan 猜想的某种弱形式，而 Weil 在 1960 年代为一般自守 L-函数建立了函数方程与解析延拓的框架。Langlands 的洞见在于，他看到了这些散落的碎片背后隐藏着一个统一的对称性原理。</p>
+
+<p>Langlands 纲领的核心公式可以概括为如下对应关系：对于整体域 $F$ 上的连通 reductive 群 $G$，Langlands 猜想预言了一个从自守表示到 Galois 表示的自然映射：</p>
+
+$$L(s, \pi) = L(s, \phi) \quad \text{其中 } \pi \leftrightarrow \phi, \quad \phi: W_F \to {}^{\vee}G$$
+
+<p>这里 $W_F$ 是绝对 Galois 群，${}^{\vee}G$ 是 Langlands 对偶群，$L(s, \pi)$ 是自守 L-函数，$L(s, \phi)$ 是 Galois 侧的 Artin L-函数。这个等式看似简单，其内涵却极其深远：它意味着数论中两个本质不同的对象——来自调和分析的自守形式与来自代数几何的 Galois 表示——在 L-函数的层面上完全一致。</p>
+
+<p>Langlands 的思想并非凭空而来。1950 年代，Selberg 在研究特征值问题时发现了自守谱与素数分布之间的深刻联系。1960 年代，Ilya Piatetski-Shapiro 在研究 $\mathrm{GL}(2)$ 的解析理论时，已经隐约感觉到了某种对偶性。Langlands 的天才在于，他将这些零散的观察提升为一个统一的群论框架，并预言了函子性（functoriality）——即不同群之间的表示可以通过对偶群的嵌入相互传递。这一预言的精确形式至今仍是未解之谜，但它已经激发了半个多世纪以来最深刻的数学工作。</p>
+
+<h4>二、James Arthur：渐近展开与迹公式的帝国</h4>
+
+<p>如果说 Langlands 提供了纲领的蓝图，那么 James Arthur（1944--）则用数十年的心血建造了这座大厦中最宏伟的部分之一。Arthur 是多伦多学派的领军人物，他从 1970 年代起就开始研究实 reductive 群上的调和分析。他的核心工具是<strong>迹公式</strong>（trace formula）与<strong>渐近展开</strong>（asymptotic expansion），这两者的结合构成了 Arthur 学派的标志性方法论。</p>
+
+<p>Arthur 的最重要成果是<strong>不变迹公式</strong>（invariant trace formula）。Selberg 在 1956 年为 $\mathrm{GL}(2)$ 建立了迹公式，但 Arthur 将其推广到了经典的 reductive 群。Arthur 的迹公式将谱侧（自守表示的迹）与几何侧（轨道积分）精确地联系起来，其一般形式可以表述为：</p>
+
+$$\int_{[G]} K_f(x,x)\,dx = \sum_{\pi} m_\pi \cdot \mathrm{tr}(\pi(f)) = \sum_{\{\gamma\}} \mathrm{vol}(G_\gamma(\mathbb{R})\backslash G(\mathbb{R})) \cdot J_\gamma(f)$$
+
+<p>其中左边是自守谱的迹，右边是几何侧的 orbital integral 之和。Arthur 的关键创新在于引入了<strong>截断</strong>（truncation）技术来处理发散问题，并利用<strong>渐近展开</strong>将轨道积分分解为与 unipotent 类相关的项。这一技术使得他能够从迹公式中提取出自守表示的精细信息。</p>
+
+<p>Arthur 的终极目标是证明所谓的<strong>Arthur 猜想</strong>：对于经典群 $G$（正交群与辛群），其离散自守谱应当完全参数化为由整体 A-参数（global A-parameters）组成的集合。这一猜想的证明历程横跨三十年。2008 年前后，Arthur 完成了 $\mathrm{SO}(2n+1)$ 情形的部分结果，而最终在 2020 年代初期，通过与 Scholze 等人的几何化方法的结合，Arthur 猜想的大部分内容被宣告证明。 Arthur 的工作之所以关键，是因为他提供了<strong>谱侧的精确分类</strong>——没有这种分类，Langlands 对应就缺乏具体的对象可以操作。</p>
+
+<h4>三、Nguyen Hue Hang 与 Vogan 学派：局部表示论的精细化</h4>
+
+<p>整体 Langlands 对应的证明需要以局部 Langlands 对应为基础。在局部层面，核心问题是：局部域 $F_v$（无论是 $\mathbb{R}$、$\mathbb{C}$、p-adic 域还是形式 Laurent 域）上的 reductive 群的不可分解表示，如何与局部 Galois 表示对应？</p>
+
+<p>对于 p-adic 域，局部 Langlands 对应的证明经历了几个关键阶段。1970 年代末至 1980 年代初，Langlands 本人证明了 $\mathrm{GL}(2)$ 的局部 Langlands 对应（对于 p-adic 域）。随后，Deligne（1973 年在 $\ell$-adic Hodge 理论中）和 Laumon、Nguyen Hue Hang（1980 年代后期至 1990 年代）将这一结果推广到更高维。然而，真正具有决定性意义的进展来自 <strong>Nguyen Hue Hang 与 Vogan</strong> 在 1990 年代至 2000 年代的工作。</p>
+
+<p>David Vogan（MIT）在表示论的几何化方面做出了开创性贡献。他引入了<strong>同调表示论</strong>（homological representation theory）的视角，将 $(\mathfrak{g}, K)$-模与层论工具联系起来。Vogan 的学生和追随者们发展了一套精密的<strong>字符协调</strong>（character coherence）理论，为局部 Langlands 对应中的 L-包（L-packet）结构提供了表示论基础。</p>
+
+<p>在 p-adic 情形，局部 Langlands 对应的完整证明（对于 $\mathrm{GL}(n)$）主要归功于 Harris-Taylor（1999 年，关于 Shimura 簇上的 $\ell$-adic 上同调）与 Scholze（2013 年前后，关于局部 Shimura 簇与完美空间）。Harris-Taylor 的关键定理是：对于 $\mathrm{GL}(n)/F$（$F$ 为 p-adic 域），局部 Langlands 对应可以通过 Shimura 簇的 $\ell$-adic 上同调来实现。具体而言，他们证明了：</p>
+
+<p>对于每个离散系列表示 $\pi$ of $\mathrm{GL}_n(F)$，存在唯一的 Frobenius-semisimple Weil-Deligne 表示 $\mathrm{rec}(\pi)$，使得 L-函数与 $\varepsilon$-因子在对应下保持不变。</p>
+
+<p>这一结果的证明依赖于<strong>Taylor 的权重</strong>与<strong>Harris 的 GSp(4) 与 GL(4) 之间的比较定理</strong>，是 20 世纪末代数几何与数论深度融合的典范。</p>
+
+<h4>四、Fargues-Scholze：几何化革命</h4>
+
+<p>进入 2020 年代，Langlands 纲领迎来了又一次范式转换。<strong>Fargues-Scholze 理论</strong>（2020 年前后完成）将局部 Langlands 对应从"表示与表示之间的对应"提升为"范畴之间的等价"。Laurent Fargues（巴黎）与 Peter Scholze（波恩）合作发展了一套基于<strong>仿射 Grassmann 簇</strong>（affine Grassmannian）与<strong>完美空间</strong>（perfectoid space）的几何框架，将局部 Langlands 对应重新表述为几何 Satake 同构的推广。</p>
+
+<p>Fargues-Scholze 的核心构造是建立了所谓的<strong>Fargues-Scholze 地图</strong>：</p>
+
+$$\mathrm{Satake}: \mathrm{Bun}_G(\mathrm{Fon}) \to [\mathrm{Bun}_{\hat{G}}/\hat{G}]$$
+
+<p>这里 $\mathrm{Fon}$ 是 Fargues-Fontaine 曲线（一个 p-adic 几何对象），$\mathrm{Bun}_G$ 是 $G$-丛的模空间。这一地图将几何对象（丛的模空间）与表示论对象（对偶群的表示范畴）联系起来，其深层含义是：局部 Langlands 对应不是一个偶然的数值巧合，而是由底层几何结构强制决定的范畴等价。</p>
+
+<p>Scholze 的<strong>局部 Shimura 簇</strong>（local Shimura varieties）与<strong>完美空间</strong>理论为这一几何化提供了技术基础。2012 年前后，Scholze 引入完美空间以解决 p-adic Hodge 理论中的整性问题，随后这一工具被证明是研究局部 Langlands 对应的完美载体。Fargues-Scholze 理论的一个直接推论是：对于 $\mathrm{GL}(n)$，局部 Langlands 对应是<strong>满的</strong>（surjective）且<strong>保 L-函数</strong>，这为整体 Langlands 对应的进一步证明提供了关键输入。</p>
+
+<h4>五、学派谱系与关键论文一览</h4>
+
+<p>下表梳理了 Langlands 纲领中各主要学派的核心人物、关键论文与贡献领域：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th style="padding: 6px;">学派/人物</th>
+<th style="padding: 6px;">活跃时期</th>
+<th style="padding: 6px;">关键论文/著作</th>
+<th style="padding: 6px;">核心贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px;">Langlands (普林斯顿)</td>
+<td style="padding: 6px;">1967--</td>
+<td style="padding: 6px;">"Long Letter to Weil" (1967); "Problems in analysis" (1970)</td>
+<td style="padding: 6px;">提出整体与局部 Langlands 猜想；引入对偶群概念</td>
+</tr>
+<tr>
+<td style="padding: 6px;">Arthur (多伦多)</td>
+<td style="padding: 6px;">1970--2020s</td>
+<td style="padding: 6px;">"The invariant trace formula I, II" (1978, 1981); "An introduction to the trace formula" (2005)</td>
+<td style="padding: 6px;">不变迹公式；渐近展开；Arthur 截断；A-参数分类</td>
+</tr>
+<tr>
+<td style="padding: 6px;">Harris-Taylor (普林斯顿/巴黎)</td>
+<td style="padding: 6px;">1995--2001</td>
+<td style="padding: 6px;">"On the local Langlands conjecture for GL(n)" (2001, Annals)</td>
+<td style="padding: 6px;">GL(n) 局部 Langlands 对应的完整证明（p-adic 域）</td>
+</tr>
+<tr>
+<td style="padding: 6px;">Vogan (MIT)</td>
+<td style="padding: 6px;">1980--2000s</td>
+<td style="padding: 6px;">"The principal series representation" (1978); "Irreducible characters of semisimple Lie groups" (1980s)</td>
+<td style="padding: 6px;">同调表示论；字符协调；L-包的表示论结构</td>
+</tr>
+<tr>
+<td style="padding: 6px;">Scholze (波恩)</td>
+<td style="padding: 6px;">2012--</td>
+<td style="padding: 6px;">"Perfectoid spaces" (2012); "Torsion classes in the cohomology of locally symmetric spaces" (2015)</td>
+<td style="padding: 6px;">完美空间；局部 Shimura 簇；p-adic Hodge 理论的整量化</td>
+</tr>
+<tr>
+<td style="padding: 6px;">Fargues (巴黎)</td>
+<td style="padding: 6px;">2010--</td>
+<td style="padding: 6px;">"Courbes de Fargues-Fontaine" (2013); Fargues-Scholze "Geometrization of the local Langlands correspondence" (2020)</td>
+<td style="padding: 6px;">几何 Satake 同构；Bun_G 的几何；局部 Langlands 的范畴化</td>
+</tr>
+</tbody>
+</table>
+
+<h4>六、争议与未决问题</h4>
+
+<p>Langlands 纲领的历史并非一路坦途，其中充满了争议与争论。最核心的争议集中在以下几个方面：</p>
+
+<p><strong>第一，Arthur 猜想与 Langlands 猜想的关系。</strong> Arthur 提出的 A-参数（Arthur parameters）比 Langlands 参数更一般——每个 Langlands 参数对应一个 A-参数，但反之不成立。Arthur 认为离散自守谱应当由 A-参数分类，而 Langlands 的原始框架只涉及 Galois 侧的参数。这一分歧在 2000 年代引发了长期的辩论。Arthur 在其 2013 年的论文中给出了 A-参数的精确分类，但这一分类的证明（特别是对于一般经典群）至今仍在完善之中。</p>
+
+<p><strong>第二，函子性猜想的证明策略之争。</strong> Langlands 函子性猜想（即不同群之间的自守表示传递）的证明策略主要有两种：一种是 Arthur 的<strong>迹公式比较法</strong>（通过比较不同群的迹公式来传递信息），另一种是 Ng\^o Bao Chau 的<strong>基本引理</strong>（fundamental lemma）方法。Ng\^o 在 2008--2010 年间证明了基本引理（这是 Arthur 迹公式比较法的关键技术前提），但这一证明本身依赖于大量前处理工作，包括 Waldspurger 与 Hales 等人的贡献。函子性猜想的完整证明至今仍是开放问题。</p>
+
+<p><strong>第三，几何化方法的边界。</strong> Fargues-Scholze 的几何化理论在 p-adic 域上取得了巨大成功，但能否推广到特征 $p$ 的整体函数域、甚至更一般的算术情形，仍是活跃的研究前沿。V. Lafforgue（2002 年）已经证明了几何 Langlands 对应（对于函数域上的 $\mathrm{GL}(n)$），但算术情形（数域）的几何化仍然遥不可及。</p>
+
+<p>下表总结了 Langlands 纲领中几个最核心的未决问题及其当前状态：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th style="padding: 6px;">未决问题</th>
+<th style="padding: 6px;">提出者/年份</th>
+<th style="padding: 6px;">当前状态</th>
+<th style="padding: 6px;">主要障碍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px;">函子性猜想（一般情形）</td>
+<td style="padding: 6px;">Langlands, 1967</td>
+<td style="padding: 6px;">部分情形已证（Ng\^o 2010; Chan-Savin 等）</td>
+<td style="padding: 6px;">基本引理的推广；迹公式比较的技术复杂性</td>
+</tr>
+<tr>
+<td style="padding: 6px;">Arthur 猜想的完整证明</td>
+<td style="padding: 6px;">Arthur, 1989</td>
+<td style="padding: 6px;">经典群大部分已证（Arthur 2020s; Scholze 等）</td>
+<td style="padding: 6px;">例外群的情形；与几何化方法的衔接</td>
+</tr>
+<tr>
+<td style="padding: 6px;">算术 Langlands 对应的几何化</td>
+<td style="padding: 6px;">Fargues-Scholze, 2020</td>
+<td style="padding: 6px;">p-adic 局部域已建立；整体算术情形未解决</td>
+<td style="padding: 6px;">数域上缺乏类似 Fargues-Fontaine 曲线的全局几何对象</td>
+</tr>
+<tr>
+<td style="padding: 6px;">p-adic Langlands 对应的整性版本</td>
+<td style="padding: 6px;">Breuil, Scholze, 2010s</td>
+<td style="padding: 6px;">GL(2) 已基本完成（Breuil-herzig 等）</td>
+<td style="padding: 6px;">高维群的上同调计算极其困难</td>
+</tr>
+</tbody>
+</table>
+
+<p>从历史脉络来看，Langlands 纲领的发展呈现出清晰的"螺旋上升"模式：每一次局部层面的突破都为整体层面打开新的通道，而整体层面的新问题又反过来刺激局部理论的深化。Langlands 的原始愿景——将数论、调和分析与代数几何统一在一个对称性原理之下——正在被一代代数数论学家逐步实现。从 1967 年那封致 Weil 的信，到 2020 年代 Fargues-Scholze 的范畴等价，超过半世纪的接力跑已经证明了这一纲领的深刻性。正如 Langlands 本人在 2017 年的一次访谈中所说："我从未想过我能看到这一切。这已经超越了我最初的想象。"</p>
+
+<p>在接下来的段落中，我们将深入局部 Langlands 对应的几何化细节，特别是 Fargues-Scholze 理论如何通过仿射 Grassmann 簇与完美空间技术，将 Langlands 纲领推向一个全新的几何高度。</p>

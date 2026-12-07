@@ -1,0 +1,150 @@
+<h3>失效条件与常见误用</h3>
+
+<p>局部朗兰兹对应作为连接 $p$ 进群表示论与 Galois 表示理论的核心桥梁，其成立依赖一系列严格的数学假设。在实际应用和文献阅读中，经常出现的误用和对适用边界的忽视会导致错误的结论。本节系统梳理该对应的主要失效条件、常见误用模式以及在哪些空间、范畴或假设下理论会崩溃，并辅以具体数字例子加以说明。</p>
+
+<h4>一、主公式的启发式本质与严格化边界</h4>
+
+<p>理论卡中给出的主公式 $$\operatorname{Bun}_G(X_F)\simeq\operatorname{Rep}(W_F\times\mathrm{SL}_2)$$ 是一个高度启发式的类比，而非字面意义上的范畴等价。常见误用是将此公式视为一个严格的定理陈述，从而在 $p$ 进域上直接套用。以下分析其失效的具体层面。</p>
+
+<p><strong>直觉层面：</strong>这个公式试图表达"几何侧（模空间 $\operatorname{Bun}_G$ 上的层）与谱侧（Weil 群表示）之间存在对偶"。这种对偶的严格形式需要三个关键条件同时满足：(1) $X$ 是一条光滑投影曲线；(2) $F$ 是 $X$ 之上的全局域（函数域），而非 $p$ 进局部域；(3) 等价关系是在导出范畴意义下，而非集合论意义下的双射。</p>
+
+<p><strong>严格表述：</strong>Fargues–Scholze 几何朗兰兹纲领的严格陈述是：对于曲线 $X$ 定义在有限域 $\mathbb{F}_q$ 上，函数域 $F = \mathbb{F}_q(X)$，存在一个谱分解 $$H^*(\operatorname{Bun}_G, \overline{\mathbb{Q}}_\ell) \simeq \bigoplus_{\phi} V_\phi$$ 其中求和遍历所有 Langlands 参数 $\phi: W_F \times \mathrm{SL}_2 \to \hat{G}$，$V_\phi$ 是与 $\phi$ 关联的表示。这是一个导出范畴层面的等价，而非简单集合之间的双射。</p>
+
+<p><strong>失效条件 1：</strong>当 $F$ 是 $p$ 进局部域（如 $\mathbb{Q}_p$）时，$\operatorname{Bun}_G(X_F)$ 这个对象本身就没有直接的定义——$p$ 进域不是某个曲线的函数域（在通常意义下）。将全局几何框架中的公式直接搬到局部域上是常见的范畴错误。局部朗兰兹对应的正确局部化版本是 Bernstein 块分解和 L-包理论，而非 $\operatorname{Bun}_G$ 的范畴等价。</p>
+
+<p><strong>失效条件 2：</strong>即使在函数域情形，$\operatorname{Bun}_G$ 的几何也不是通常的拓扑空间或流形——它是一个无穷维 Artin 栈。直接将其与有限维表示范畴 $\operatorname{Rep}(W_F \times \mathrm{SL}_2)$ 等同是不合法的。正确的方式是在 $\ell$-进导出范畴中，利用仿射 Grassmannian 的几何和 Hecke 算子的作用来建立谱分解。</p>
+
+<h4>二、单射方向与满射性的不对称</h4>
+
+<p>局部朗兰兹对应的核心断言是一个单射：$$\Pi(G(F))_{\text{irred, adm}} \hookrightarrow \Phi(G)$$ 但许多使用者错误地将其理解为双射，或者忽视满射性在不同群上的不同状态。</p>
+
+<p><strong>常见误用：</strong>假设每个 Langlands 参数 $\phi \in \Phi(G)$ 都对应至少一个不可约容许表示。这在 $G = \mathrm{GL}_n$ 时由 Langlands 的逆定理保证成立，但对一般群 $G$，满射性是一个远为微妙的问题。</p>
+
+<p><strong>严格状态：</strong>对于 $p$ 进域上的经典群（type A 群），Henniart 和 Scholze 的工作证明了 $\mathrm{GL}_n$ 的局部 Langlands 对应是双射。但对于更一般的约化群，情况如下：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>群 $G$</th>
+<th>域 $F$</th>
+<th>单射</th>
+<th>满射</th>
+<th>证明状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathrm{GL}_n$</td>
+<td>$p$ 进域</td>
+<td>已证明</td>
+<td>已证明</td>
+<td>Harris–Taylor, Henniart, Scholze</td>
+</tr>
+<tr>
+<td>$\mathrm{GSp}_{2n}$</td>
+<td>$p$ 进域</td>
+<td>已证明</td>
+<td>部分</td>
+<td>Chan–Kaletha–Manning 等</td>
+</tr>
+<tr>
+<td>$\mathrm{U}(n)$</td>
+<td>$p$ 进域</td>
+<td>已证明</td>
+<td>已证明</td>
+<td>Scholze (2016)</td>
+</tr>
+<tr>
+<td>$G_2$, $E_8$ 等例外群</td>
+<td>$p$ 进域</td>
+<td>部分</td>
+<td>开放</td>
+<td>Fargues–Scholze 框架下的部分结果</td>
+</tr>
+<tr>
+<td>任意约化群</td>
+<td>函数域</td>
+<td>已证明</td>
+<td>开放</td>
+<td>V. Lafforgue (2018) 全局层面</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>数字例子：</strong>取 $G = \mathrm{GSp}_4$，$F = \mathbb{Q}_p$（$p$ 为奇素数）。考虑参数 $\phi$ 为 $\mathrm{SL}_2(\mathbb{C})$ 的主嵌入复合一个 5 维辛表示。这样的参数在 $\Phi(\mathrm{GSp}_4)$ 中是否存在对应的表示，目前只有部分结果。具体地，对于 $p = 7$，文献中已知 Tempered L-包的结构，但非 Tempered 表示的完整分类仍依赖额外的端送性假设。</p>
+
+<p><strong>失效条件 3：</strong>满射性的失效意味着可能存在"孤儿参数"——即形式上属于 $\Phi(G)$ 但没有对应表示的参数。在阿基米德域上，这些问题由 Adams–Barbasch–Vogan 的 L-包理论系统处理（通过 cohomological induction 构造表示）。在 $p$ 进域上，对于非经典群，这一方向的工作仍在进行中。</p>
+
+<h4>三、容许性条件与表示范畴的限制</h4>
+
+<p>局部朗兰兹对应在容许光滑表示的范畴内工作。将这一对应推广到更大的表示范畴时会遇到根本性障碍。</p>
+
+<p><strong>直觉：</strong>容许性条件要求表示在紧开子群下的不变子空间有限维。这保证了 $L$ 函数和 $\varepsilon$ 因子的良好定义。如果放弃容许性，$L$ 函数可能发散，对应的参数化失去意义。</p>
+
+<p><strong>严格表述：</strong>设 $\pi$ 是 $G(F)$ 的光滑表示。容许性要求对所有紧开子群 $K \subset G(F)$，$\pi^K$ 是有限维的。对于 $p$ 进 Banach 空间表示（如完备特征标表示或 $p$ 进主系列表示的 $p$ 进族），这一条件通常不满足。</p>
+
+<p><strong>常见误用：</strong>将 Colmez 的 $p$ 进朗兰兹对应（针对 $\mathrm{GL}_2(\mathbb{Q}_p)$ 的 de Rham 表示）与经典局部朗兰兹对应混淆。Colmez 对应处理的是 $p$ 进 Banach 表示范畴，其目标对象是 $(\varphi, \Gamma)$-模而非 Galois 表示本身。这两个"朗兰兹对应"在范畴、目标和适用范围上完全不同。</p>
+
+<p><strong>失效条件 4：</strong>对于非容许的连续表示（如 $p$ 进补空间表示），经典局部朗兰兹对应的构造方法（通过 Hecke 算子的本征向量或迹公式）全部失效。$p$ 进补空间表示的朗兰兹对应是一个活跃的研究前沿，目前仅在 $\mathrm{GL}_2$ 情形有部分结果（由 Emerton 的 $(\varphi, \Gamma)$-模理论提供）。</p>
+
+<p><strong>数字例子：</strong>考虑 $\mathrm{GL}_2(\mathbb{Q}_p)$ 的补空间表示 $\Pi_0$（$p$ 进权为 0 时的单位连续表示）。这个表示不是容许的——在 $\mathrm{GL}_2(\mathbb{Z}_p)$ 下的不变向量空间是无穷维的。经典 Langlands 对应不直接适用于 $\Pi_0$。但通过 Breuil 的理论，$\Pi_0$ 与一个特定的 $(\varphi, \Gamma)$-模关联，后者又对应一个 de Rham Galois 表示。这一联系是 $p$ 进霍奇理论的一部分，而非经典局部朗兰兹对应的直接推论。</p>
+
+<h4>四、Artin 互反律的方向性问题</h4>
+
+<p>局部类域论提供的 Artin 互反律是局部朗兰兹对应在 $\mathrm{GL}_1$ 情形的特殊实例，但其方向性经常引起混淆。</p>
+
+<p><strong>直觉与误用：</strong>经典局部类域论给出一个同构 $$W_F^{\mathrm{ab}} \cong \hat{F}^\times$$ 其中 $W_F^{\mathrm{ab}}$ 是 Weil 群的算术生成元商。Langlands 对应将此推广为 $\Pi(\mathrm{GL}_1(F)) = \operatorname{Hom}(F^\times, \mathbb{C}^\times)$ 到 $W_F$ 的一维表示的对应。常见误用是混淆"算术归一化"和"几何归一化"两种约定，导致 Frobenius 元素的像相差一个符号或逆元。</p>
+
+<p><strong>严格表述：</strong>在算术归一化下，Frobenius 元素 $\mathrm{Frob}_p$ 对应于几何 Frobenius（即 $x \mapsto x^q$ 的作用）。在几何归一化下，方向相反。Langlands 原始论文使用算术归一化，而许多几何朗兰兹文献使用几何归一化。两种约定下的 $L$ 因子和 $\varepsilon$ 因子满足关系：$$L(s, \pi)_{\text{arith}} = L(1-s, \pi^\vee)_{\text{geom}}^\vee$$ 其中 $\pi^\vee$ 是对偶表示。</p>
+
+<p><strong>失效条件 5：</strong>当从 $\mathrm{GL}_1$ 的类域论推广到 $\mathrm{GL}_n$ 时，Langlands 对应不再是规范的（canonical）——它依赖于所选的加法特征标 $\psi$ 来确定归一化。不同的 $\psi$ 选择会导致对应相差一个 Langlands 的内自同构（即 $\hat{G}$ 的共轭作用）。这意味着"局部朗兰兹对应"严格来说不是一个唯一的映射，而是一个等价类的集合。</p>
+
+<p><strong>数字例子：</strong>取 $F = \mathbb{Q}_p$，$\psi(x) = e^{2\pi i \{x/p\}}$（标准加法特征标）。对于 $\mathrm{GL}_2$ 的主表示 $\pi = |\cdot|^{s} \times |\cdot|^{-s}$，Langlands 参数为 $$\phi_\psi(w) = \begin{pmatrix} |w|^s & 0 \\ 0 & |w|^{-s} \end{pmatrix} \cdot c(\psi, w)$$ 其中 $c(\psi, w)$ 是与 $\psi$ 相关的 $\varepsilon$ 因子修正项。若改用 $\psi'(x) = e^{2\pi i \{x/p^2\}}$，则新参数 $\phi_{\psi'}$ 与 $\phi_\psi$ 通过一个依赖于 $\psi'/\psi$ 的二次特征的 $\varepsilon$ 因子相联系。具体地，$p = 3$ 时，$\psi'/\psi$ 对应 $\mathbb{Q}_3^\times$ 的一个特定特征标，其值可以通过 Gauss 和直接计算。</p>
+
+<h4>五、SL_2 因子与参数的退化</h4>
+
+<p>Langlands 参数定义在 $W_F \times \mathrm{SL}_2(\mathbb{C})$ 上，而非仅在 $W_F$ 上。$\mathrm{SL}_2$ 因子的引入经常引起概念性混淆。</p>
+
+<p><strong>直觉：</strong>$\mathrm{SL}_2$ 因子的作用是编码参数的"单值性"或"非半单性"。当参数仅限制在 $W_F$ 上时，它对应 Tempered 表示（满足某些解析有界性条件）。$\mathrm{SL}_2$ 因子的存在使得参数可以描述非 Tempered（互补系列）表示。</p>
+
+<p><strong>严格表述：</strong>设 $\phi: W_F \times \mathrm{SL}_2(\mathbb{C}) \to \hat{G}$ 是一个 Langlands 参数。$\phi$ 限制在 $\mathrm{SL}_2$ 上的部分决定了参数的"指数"。具体地，$\phi|_{\mathrm{SL}_2}$ 分解为 irreducible $\hat{G}$-表示的直和：$$\phi|_{\mathrm{SL}_2} = \bigoplus_i V_{\lambda_i} \otimes S_{n_i}$$ 其中 $V_{\lambda_i}$ 是 $\hat{G}$-表示，$S_{n_i}$ 是 $\mathrm{SL}_2$ 的 $n_i$ 维不可约表示。参数 $\phi$ 是 Tempered 当且仅当所有 $n_i = 1$（即 $\mathrm{SL}_2$ 作用平凡）。</p>
+
+<p><strong>常见误用：</strong>将 Arthur 参数（用于全局自守表示的分类）与 Langlands 参数混淆。Arthur 参数额外包含一个关于正交群或辛群的离散对角化数据，其定义域不是简单的 $W_F \times \mathrm{SL}_2$ 而是更复杂的群。将 Arthur 参数的理论直接套用于局部 Langlands 参数会导致类型错误。</p>
+
+<p><strong>失效条件 6：</strong>当 $G$ 不是幂单（quasi-split）时，Langlands 参数的定义需要修正。对于内形式群（inner forms），$\hat{G}$ 需要替换为带 $\Gamma$-作用的 $L$-群 ${}^L G = \hat{G} \rtimes W_F$，参数变为截面而非同态。忽视这一点会导致在计算 $\mathrm{U}(n)$ 或 $\mathrm{O}(n)$ 的对应时出现系统性错误。</p>
+
+<p><strong>数字例子：</strong>考虑 $G = \mathrm{U}(1)$（$F$ 的二次扩张 $E/F$ 的正规单元群）。此时 $\hat{G} = \mathrm{GL}_1(\mathbb{C})$，但 $L$-群是 ${}^L U(1) = \mathbb{C}^\times \rtimes \mathrm{Gal}(E/F)$。Langlands 参数不再是 $W_F \to \mathbb{C}^\times$ 的同态，而是 $W_F$ 到 ${}^L U(1)$ 的截面。具体地，对于 $F = \mathbb{Q}_p$，$E = \mathbb{Q}_p(\sqrt{d})$（$d$ 为二次非剩余），参数由二次特征标 $\chi_{E/F}$ 的 twists 参数化。如果错误地使用简单的 $W_F \to \mathbb{C}^\times$ 同态，会得到 $\mathrm{GL}_1(F)$ 的表示而非 $\mathrm{U}(1)(F)$ 的表示——这是一个根本性的类型错误。</p>
+
+<h4>六、几何框架中 Hecke 算子的收敛性</h4>
+
+<p>Fargues–Scholze 框架中，$\operatorname{Bun}_G$ 上的 Hecke 算子作用需要适当的拓扑和收敛性条件。忽视这些条件会导致形式操纵的失效。</p>
+
+<p><strong>严格表述：</strong>Hecke 算子 $T_\mu$（由共轭类 $\mu$ 标记）作用在 $\operatorname{Bun}_G$ 的层上。在函数域情形，这些算子的谱性质依赖于 $\hat{G}$ 的表示环的结构。具体地，Satake 同构 $$\mathbb{C}[\hat{G}^\vee\text{-rep}] \xrightarrow{\sim} \mathcal{H}(G(F), K)$$ 将 Hecke 代数映射到 $\hat{G}$ 的表示环。这个同构的成立要求 $K$ 是超球元（hyperspecial）子群，即 $K = G(\mathbb{F}_q[[t]])$。</p>
+
+<p><strong>失效条件 7：</strong>当 $K$ 不是超球元时（例如 $K$ 是 Iwahori 子群），Hecke 代数的结构变为仿射 Hecke 代数（Ariadki 代数或 Iwahori–Hecke 代数），Satake 同构不再直接适用。此时需要改用 Bernstein 呈现或几何 Satake 等价（由 Zhu 和 Mirkovic–Varshavsky 建立）来处理。将经典 Satake 同构不加修正地用于 Iwahori 层面的 Hecke 代数是一个常见但严重的错误。</p>
+
+<p><strong>数字例子：</strong>取 $G = \mathrm{GL}_2$，$F = \mathbb{F}_q((t))$。超球 Hecke 代数 $\mathcal{H}(\mathrm{GL}_2(F), \mathrm{GL}_2(\mathbb{Z}_q))$ 通过 Satake 同构等价于 $\mathbb{C}[z, z^{-1}]^{W}$（$W$ 为 Weyl 群，此处 $W = \mathbb{Z}/2\mathbb{Z}$）。即 $\mathcal{H} \cong \mathbb{C}[z + z^{-1}]$。但如果取 Iwahori 子群 $I \subset \mathrm{GL}_2(\mathbb{Z}_q)$，则 Hecke 代数是仿射 Hecke 代数 $\mathcal{H}_{\text{aff}}$，它是参数代数 $\mathbb{C}[X^*(T)]^W$ 的非交换变体。当 $q = 5$ 时，$\mathcal{H}_{\text{aff}}$ 由生成元 $T_0, T_1$ 满足二次关系 $(T_i - q^{1/2})(T_i + q^{-1/2}) = 0$ 和辫关系给出——这与经典 Satake 同象 $\mathbb{C}[z+z^{-1}]$ 结构完全不同。</p>
+
+<h4>七、例外群的局部对应：开放问题</h4>
+
+<p>对于例外型群（如 $G_2$、$F_4$、$E_6$、$E_7$、$E_8$），局部朗兰兹对应的完整建立仍是一个重大开放问题。</p>
+
+<p><strong>直觉：</strong>经典群（type A、B、C、D）的局部朗兰兹对应之所以能建立，关键在于它们拥有足够的"经典工具"：$\mathrm{GL}_n$ 的完整分类（作为归纳基础）、Weil 表示（theta 对应）、以及端送性（endoscopy）理论的成熟发展。例外群缺乏这些工具的直接类比。</p>
+
+<p><strong>当前状态：</strong>Fargues–Scholze 的几何框架在原则上适用于所有连通约化群，但其具体实现（特别是从全局到局部的传递）对例外群仍不完整。V. Lafforgue 的 2018 年工作处理了函数域上任意群的全局对应，但由此推导局部对应需要额外的"局部化"步骤，这些步骤对例外群尚未完全建立。</p>
+
+<p><strong>失效条件 8：</strong>例外群的根系统不对称性（$G_2$ 的根长度比为 $\sqrt{3}$，$F_4$ 为 2）使得标准的 Satake 范畴化技术不能直接适用。具体地，几何 Satake 等价 $$\operatorname{Rep}(\hat{G}) \simeq \operatorname{Sph}(Gr_G)$$ 中的仿射 Grassmannian $Gr_G = G(\mathcal{O})/G(\mathcal{K})$ 对例外群的结构远比经典群复杂。例如，$G_2$ 的仿射 Grassmannian 有 3 个轨道（而非 $\mathrm{GL}_n$ 的 $n+1$ 个），其上的 D-模范畴的组合结构需要额外的计算。</p>
+
+<p><strong>数字例子：</strong>考虑 $G = G_2$ 在 $F = \mathbb{F}_q((t))$ 上的情形。对偶群 $\hat{G} = G_2(\mathbb{C})$ 有 2 个不可维表示（维数 1 和 14）和 1 个伴随表示（维数 14）。Langlands 参数集合 $\Phi(G_2)$ 包含从 $W_F \times \mathrm{SL}_2$ 到 $G_2(\mathbb{C})$ 的有界同态的共轭类。对于 $q = 7$，Weil 群 $W_F$ 的 Frobenius 的特征值受 Weil 约束限制为绝对值 $q^{1/2} = \sqrt{7}$ 的倒数。要确定哪些参数对应实际的 $G_2(F)$ 表示，需要计算 $G_2$ 的仿射 Grassmannian 上的层上范畴——目前只有 $p$ 进域上 $G_2$ 的超稳定表示的部分分类结果（由 Gan–Gurevich 等人的工作提供），完整对应仍未建立。</p>
+
+<h4>八、总结：失效条件的层级结构</h4>
+
+<p>将上述分析综合，局部朗兰兹对应的失效条件可以按严重程度分为三个层级：</p>
+
+<p><strong>第一层级（范畴错误）：</strong>在不合适的范畴中使用对应。包括：将 $p$ 进域上的公式与函数域上的全局公式混淆（失效条件 1、2）；将 Arthur 参数与 Langlands 参数混淆（失效条件 6）；混淆算术归一化与几何归一化（失效条件 5）。</p>
+
+<p><strong>第二层级（条件缺失）：</strong>在正确的范畴内但缺少必要的假设。包括：忽视容许性条件（失效条件 4）；忽视超球元条件（失效条件 7）；忽视群的内形式结构（失效条件 6）。</p>
+
+<p><strong>第三层级（技术开放）：</strong>理论框架已知但具体证明未完成。包括：例外群的完整局部对应（失效条件 8）；非经典群上满射性的证明（失效条件 3）；$p$ 进补空间表示的朗兰兹对应（失效条件 4）。</p>
+
+<p>理解这些失效条件不仅是避免计算错误的前提，也是识别当前研究前沿的关键。每一个失效条件都标记着理论的一个开放方向，而对它们的精确刻画本身就是现代数论研究的核心内容。</p>

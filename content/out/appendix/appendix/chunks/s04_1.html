@@ -1,0 +1,154 @@
+<h3>16 个算法索引</h3>
+
+<p>本附录第 15 节"全站导航"之前，我们先给出一个完整的算法索引。所谓"算法索引"，并非简单地罗列计算程序，而是将 16 个对现代数学具有里程碑意义的算法，按其定义、起源、核心思想、关键公式、适用边界与现代发展，逐一梳理。这 16 个算法横跨数论、代数几何、分析、组合优化与密码学，它们共同构成了现代数学计算的骨架。本部分为索引的第 1 段，重点写定义与起源；第 2 段将给出核心条目与对照表；第 3 段将讨论边界、争议与现代发展。</p>
+
+<h4>一、为什么需要算法索引</h4>
+
+<p>数学史往往被写成定理与证明的串联，但真正推动数学前进的，常常是算法——一套可执行的、有限步骤的计算程序。欧几里得算法出现在公元前 300 年左右，距今已超过两千三百年，至今仍是数论计算的基础。高斯在 1801 年的《算术研究》(Disquisitiones Arithmeticae) 中系统化了同余理论与二次互反律的算法证明。到了二十世纪，计算机的出现使得算法从纸笔工具变成了独立的数学研究对象。</p>
+
+<p>我们以 $\gcd(a, b)$ 表示整数 $a$ 与 $b$ 的最大公约数。欧几里得算法的核心递归公式为：</p>
+
+$$\gcd(a, b) = \gcd(b, \ a \bmod b), \quad b \neq 0$$
+
+$$\gcd(a, 0) = |a|$$
+
+<p>这个公式的终止性由 $a \bmod b < b$ 保证，每一步余数严格递减且非负，因此最多经过 $O(\log \min(a,b))$ 步即可终止。这已经是算法复杂度分析的最早雏形。</p>
+
+<h4>二、16 个算法总览</h4>
+
+<p>下表列出本索引收录的 16 个算法，给出其名称、提出者（或关键贡献者）、首次出现的年份与主要应用领域。年份以"首次以完整形式发表"为准；若古代算法无确切发表年份，则取现存最早文献的世纪。</p>
+
+<table>
+<thead>
+<tr><th>序号</th><th>算法名称</th><th>关键人物</th><th>年份/世纪</th><th>主要领域</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>欧几里得算法</td><td>欧几里得 (Euclid)</td><td>约前 300 年</td><td>数论</td></tr>
+<tr><td>2</td><td>试除法与素性检测</td><td>欧几里得 / 拉格朗日</td><td>约前 300 年</td><td>数论</td></tr>
+<tr><td>3</td><td>高斯消元法</td><td>高斯 (C.F. Gauss)</td><td>1810 年</td><td>线性代数</td></tr>
+<tr><td>4</td><td>LU 分解</td><td>图灵 (A.M. Turing) 等</td><td>1948 年</td><td>数值分析</td></tr>
+<tr><td>5</td><td>快速傅里叶变换 (FFT)</td><td>Cooley 与 Tukey</td><td>1965 年</td><td>信号处理 / 计算数学</td></tr>
+<tr><td>6</td><td>Sieve of Eratosthenes</td><td>埃拉托斯特尼 (Eratosthenes)</td><td>约前 240 年</td><td>数论</td></tr>
+<tr><td>7</td><td>连分数展开</td><td>欧拉 (L. Euler) / 拉格朗日</td><td>1748 年 / 1770 年</td><td>丢番图逼近</td></tr>
+<tr><td>8</td><td>LLL 格基约化算法</td><td>Lenstra, Lenstra, Lovász</td><td>1982 年</td><td>格论 / 密码学</td></tr>
+<tr><td>9</td><td>Groebner 基算法</td><td>Buchberger</td><td>1965 年</td><td>代数几何 / 交换代数</td></tr>
+<tr><td>10</td><td>椭圆曲线标量乘法 (Double-and-Add)</td><td>Miller / Koblitz 等</td><td>1985 年</td><td>密码学</td></tr>
+<tr><td>11</td><td>Shor 量子分解算法</td><td>Shor (P. Shor)</td><td>1994 年</td><td>量子计算 / 数论</td></tr>
+<tr><td>12</td><td>单纯形法</td><td>Dantzig (G.B. Dantzig)</td><td>1947 年</td><td>线性规划 / 组合优化</td></tr>
+<tr><td>13</td><td>内点法</td><td>Karmarkar (N. Karmarkar)</td><td>1984 年</td><td>线性规划 / 凸优化</td></tr>
+<tr><td>14</td><td>Monte Carlo 积分</td><td>Metropolis / Ulam / von Neumann</td><td>1949 年</td><td>概率数值方法</td></tr>
+<tr><td>15</td><td>牛顿迭代法</td><td>牛顿 (I. Newton) / Raphson</td><td>1669 年 / 1690 年</td><td>数值分析</td></tr>
+<tr><td>16</td><td>RSA 加密算法</td><td>Rivest, Shamir, Adleman</td><td>1977 年</td><td>密码学 / 数论</td></tr>
+</tbody>
+</table>
+
+<h4>三、定义与起源：古代算法（序号 1、2、6）</h4>
+
+<p><strong>1. 欧几里得算法。</strong>该算法记载于欧几里得《几何原本》第七卷命题 1 与命题 2。其原始表述是几何的：给定两条线段，用"辗转相减"（antiphairesis）求其最大公度。用现代符号，设 $a > b > 0$，则</p>
+
+$$a = q_1 b + r_1, \quad 0 \leq r_1 < b$$
+$$b = q_2 r_1 + r_2, \quad 0 \leq r_2 < r_1$$
+$$\vdots$$
+$$r_{k-1} = q_{k+1} r_k + r_{k+1}$$
+
+<p>当 $r_{k+1} = 0$ 时，$r_k = \gcd(a, b)$。最坏情况下（相邻 Fibonacci 数 $a = F_{n+1}$, $b = F_n$），步数恰为 $n-1$，由 Lamé 定理（1844 年）给出上界：步数不超过 $5$ 倍 $\log_{10} b$ 的位数。扩展欧几里得算法还同时求出 Bézout 系数 $x, y$ 使得</p>
+
+$$ax + by = \gcd(a, b)$$
+
+<p>这一扩展在模运算与密码学中至关重要。</p>
+
+<p><strong>2. 试除法素性检测。</strong>判断正整数 $n$ 是否为素数，最朴素的方法是逐一测试 $2, 3, 5, \ldots, \lfloor\sqrt{n}\rfloor$ 中是否存在 $n$ 的因子。其理论基础是：若 $n$ 为合数，则必有一个素因子不超过 $\sqrt{n}$。试除法的计算复杂度为 $O(\sqrt{n})$，在 $n$ 较大时效率极低，但它是理解更高级素性检测（如 Miller-Rabin、AKS）的逻辑起点。</p>
+
+<p><strong>3. Sieve of Eratosthenes。</strong>埃拉托斯特尼在约公元前 240 年发明了此方法，用于找出给定范围 $[2, N]$ 内的所有素数。其步骤为：从 $2$ 开始，依次标记每个素数 $p$ 的所有倍数 $p^2, p^2+p, p^2+2p, \ldots$ 为合数，未被标记的即为素数。时间复杂度为 $O(N \log \log N)$，空间复杂度为 $O(N)$。这是最早具有亚线性复杂度的数论算法之一，至今仍在素数表的大规模计算中使用。</p>
+
+<h4>四、定义与起源：经典代数与数值算法（序号 3、4、15）</h4>
+
+<p><strong>15. 牛顿迭代法。</strong>牛顿在 1669 年（手稿）和 1671 年的《流数法》中给出了求多项式零点的方法，Joseph Raphson 在 1690 年独立给出了等价的迭代格式。设 $f(x)$ 可微，$x_0$ 为初始近似，则迭代公式为：</p>
+
+$$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$$
+
+<p>在单根附近，牛顿法的收敛速度为二阶（二次收敛），即误差满足 $|e_{n+1}| \leq C |e_n|^2$。但若根的重数 $m > 1$，收敛退化为线性。修正公式</p>
+
+$$x_{n+1} = x_n - m \frac{f(x_n)}{f'(x_n)}$$
+
+<p>可恢复二阶收敛。牛顿法是多维优化与方程组求解的基础，其多维推广依赖于 Jacobian 矩阵 $J_F$ 的逆：</p>
+
+$$\mathbf{x}_{n+1} = \mathbf{x}_n - J_F(\mathbf{x}_n)^{-1} F(\mathbf{x}_n)$$
+
+<p><strong>3. 高斯消元法。</strong>虽然高斯在 1810 年前后已系统使用此法解线性方程组，但历史证据表明 Cramer 和 Titchmarsh 在更早时期已有类似方法。高斯消元法将 $n$ 元线性方程组 $A\mathbf{x} = \mathbf{b}$ 通过初等行变换化为上三角形式，然后回代求解。其运算量为 $\frac{2}{3}n^3 + O(n^2)$ 次浮点运算。部分主元选取（partial pivoting）是保证数值稳定性的关键步骤。</p>
+
+<p><strong>4. LU 分解。</strong>LU 分解将矩阵 $A$ 写成下三角矩阵 $L$ 与上三角矩阵 $U$ 的乘积：$A = LU$。若引入行置换矩阵 $P$，则一般形式为 $PA = LU$。这一方法在图灵 1948 年的报告中被系统提出，用于大规模线性方程组的批量求解——一旦 $A$ 被分解，对不同右端项 $\mathbf{b}$ 只需前代与回代，各需 $O(n^2)$ 运算。LU 分解的存在性条件是 $A$ 的所有顺序主子式非零。</p>
+
+<h4>五、定义与起源：二十世纪算法（序号 5、7、8、9、12、13、14、16）</h4>
+
+<p><strong>5. 快速傅里叶变换 (FFT)。</strong>离散傅里叶变换 (DFT) 的定义为：</p>
+
+$$X_k = \sum_{j=0}^{N-1} x_j \cdot e^{-2\pi i jk / N}, \quad k = 0, 1, \ldots, N-1$$
+
+<p>直接计算需要 $O(N^2)$ 次复数乘法。1965 年，James Cooley 与 John Tukey 在《Mathematics of Computation》第 19 卷第 91 页发表论文"An Algorithm for the Machine Calculation of Complex Fourier Series"，重新发现了 Cooley 在 1942 年为 IBM 机算导弹频谱时已使用的分治策略。FFT 将 DFT 的计算复杂度降至 $O(N \log N)$。其核心思想是将 $N$ 点 DFT 分解为两个 $N/2$ 点 DFT（分偶数索引与奇数索引），利用旋转因子 $\omega_N = e^{-2\pi i / N}$ 的对称性 $\omega_N^{k+N/2} = -\omega_N^k$ 进行合并。FFT 是二十世纪最重要的数值算法之一，广泛应用于信号处理、多项式乘法、大整数乘法等领域。</p>
+
+<p><strong>7. 连分数展开。</strong>任何实数 $x$ 可唯一展开为简单连分数：</p>
+
+$$x = a_0 + \cfrac{1}{a_1 + \cfrac{1}{a_2 + \cfrac{1}{a_3 + \cdots}}}$$
+
+<p>其中 $a_0 = \lfloor x \rfloor$，$a_k = \lfloor 1 / \{x_{k-1}\} \rfloor$（$\{y\}$ 表示小数部分）。欧拉在 1748 年的《分析无穷篇》中系统研究了连分数与级数的关系；拉格朗日在 1770 年证明了二次无理数的连分数展开是最终周期的。连分数是丢番图逼近的最优工具：若 $p/q$ 是 $x$ 的第 $n$ 个渐近分数，则 $|x - p/q| < 1/(q^2 q_{n+1})$。</p>
+
+<p><strong>8. LLL 格基约化算法。</strong>1982 年，Arjen Lenstra、Hendrik Lenstra 与 László Lovász 在《IEEE Transactions on Information Theory》第 28 卷第 4 页发表论文"Factoring Polynomials with Rational Coefficients"，提出了格基约化算法（以三人姓氏首字母命名）。给定整数格 $L$ 的基 $\mathbf{b}_1, \ldots, \mathbf{b}_n$，LLL 算法在多项式时间内产出一组近似最短的基向量，满足 Lovász 条件。LLL 算法的应用极为广泛：求解低维格上的最短向量问题、分解多项式、破译部分密码系统、以及数论中的格计算。</p>
+
+<p><strong>9. Groebner 基算法。</strong>Buchberger 在 1965 年的博士论文中提出了计算多项式理想 Groebner 基的算法，因此也称 Buchberger 算法。设 $I = \langle f_1, \ldots, f_s \rangle$ 是多项式环 $k[x_1, \ldots, x_n]$ 中的理想，给定一个单项式序（如字典序或 graded lex 序），Buchberger 算法通过反复计算 S-多项式并求其余式，直到所有 S-多项式的余式为零。其终止性由 Hilbert 基定理保证。Groebner 基是交换代数与代数几何的核心计算工具，可用于理想 membership 判定、消元、维数计算等。</p>
+
+<p><strong>12. 单纯形法。</strong>1947 年，George Dantzig 在求解美国空军后勤规划问题时发明了单纯形法。线性规划的标准形式为：</p>
+
+$$\text{minimize } \mathbf{c}^T \mathbf{x} \quad \text{subject to } A\mathbf{x} = \mathbf{b},\ \mathbf{x} \geq \mathbf{0}$$
+
+<p>单纯形法在可行域的顶点上迭代，每次沿一条棱移动到目标函数值更小的相邻顶点，直到达到最优。虽然 Khachiyan 在 1979 年证明了线性规划属于 P（椭球算法），但单纯形法在实际中仍然是最高效的线性规划求解器之一，尽管其最坏情况复杂度为指数级（Klee-Minty 立方体）。</p>
+
+<p><strong>13. 内点法。</strong>1984 年，印度裔美国科学家 Narendra Karmarkar 在贝尔实验室提出了第一个多项式时间的实用线性规划算法，称为 Karmarkar 算法。与单纯形法沿边界移动不同，内点法从可行域内部出发，沿中心路径逼近最优解。Karmarkar 原始算法的复杂度为 $O(n^{3.5} L^2)$，其中 $n$ 为变量数，$L$ 为输入编码长度。内点法的思想后来推广到半定规划、凸优化等更广泛的领域。</p>
+
+<p><strong>14. Monte Carlo 积分。</strong>1949 年，Nicholas Metropolis 与 Stanislav Ulam 在洛斯阿拉莫斯实验室为核武器计算提出 Monte Carlo 方法，John von Neumann 提供了理论支撑。其基本思想是：计算 $d$ 维积分</p>
+
+$$I = \int_{\Omega} f(\mathbf{x}) \, d\mathbf{x}$$
+
+<p>时，在 $\Omega$ 中均匀随机取 $N$ 个点 $\mathbf{x}_1, \ldots, \mathbf{x}_N$，用估计量</p>
+
+$$\hat{I} = \frac{|\Omega|}{N} \sum_{k=1}^{N} f(\mathbf{x}_k)$$
+
+<p>近似 $I$。由大数定律，$\hat{I}$ 依概率收敛于 $I$；由中心极限定理，误差以 $O(1/\sqrt{N})$ 的速率衰减，这一速率与维数 $d$ 无关，是 Monte Carlo 方法在高维问题中优于确定性求积规则的根本原因。</p>
+
+<p><strong>16. RSA 加密算法。</strong>1977 年，Ron Rivest、Adi Shamir 与 Leonard Adleman 在 MIT 实现了以三人名首字母命名的公钥密码系统，其数学基础是大整数分解的计算困难性。RSA 的密钥生成过程为：选取两个大素数 $p$ 和 $q$，计算 $n = pq$ 与 Euler 函数 $\phi(n) = (p-1)(q-1)$；选取整数 $e$ 使得 $\gcd(e, \phi(n)) = 1$；计算 $d$ 使得 $ed \equiv 1 \pmod{\phi(n)}$。公钥为 $(n, e)$，私钥为 $d$。加密为 $c = m^e \bmod n$，解密为 $m = c^d \bmod n$。正确性由 Euler 定理保证：当 $\gcd(m, n) = 1$ 时，$m^{ed} = m^{1+k\phi(n)} \equiv m \pmod{n}$。</p>
+
+<h4>六、定义与起源：椭圆曲线与量子算法（序号 10、11）</h4>
+
+<p><strong>10. 椭圆曲线标量乘法。</strong>1985 年，Victor Miller 与 Neal Koblitz 分别独立提出将椭圆曲线群用于密码学。椭圆曲线上的标量乘法 $Q = kP$（即点 $P$ 加自身 $k$ 次）是椭圆曲线密码系统 (ECC) 的核心运算。Double-and-Add 算法利用点的倍加与加法，将标量乘法的复杂度从朴素的 $O(k)$ 降至 $O(\log k)$。具体地，将 $k$ 写成二进制 $k = \sum_{i=0}^{t} b_i 2^i$，然后从最高位开始，依次执行倍加（double）与条件加法（add），每一步复杂度为 $O(1)$ 次椭圆曲线上的群运算。</p>
+
+<p><strong>11. Shor 量子分解算法。</strong>1994 年，贝尔实验室的 Peter Shor 发表了论文"Algorithms for Quantum Computation: Discrete Logarithms and Factoring"（收录于第 35 届 IEEE 基础计算机科学研讨会论文集，第 124--134 页），提出了在量子计算机上分解大整数的多项式时间算法。Shor 算法的核心是将分解问题归约为求阶问题：对整数 $N$，随机选取 $a$ 与 $N$ 互素，求 $a$ 模 $N$ 的阶 $r$（即最小的正整数使得 $a^r \equiv 1 \pmod{N}$），然后利用 $r$ 的奇偶性与 $\gcd(a^{r/2} \pm 1, N)$ 分解 $N$。求阶部分由量子傅里叶变换 (QFT) 实现，这是 FFT 在量子电路中的对应物。Shor 算法的运行时间为 $O((\log N)^2 (\log \log N)(\log \log \log N))$，在足够大的量子计算机上可高效分解 RSA 所用的大整数，这构成了对 RSA 密码系统的根本性威胁。</p>
+
+<h4>七、小结与本段结构</h4>
+
+<p>以上 16 个算法，从欧几里得的前 300 年到 Shor 的 1994 年，跨越了两千三百年的数学史。它们的共同特征是：每一个都将一个数学问题转化为有限步的可执行计算程序，并且每一个都在其诞生的时代产生了深远的影响。下表按时间顺序给出各算法的简要对照：</p>
+
+<table>
+<thead>
+<tr><th>算法</th><th>核心公式或操作</th><th>复杂度</th><th>关键应用</th></tr>
+</thead>
+<tbody>
+<tr><td>欧几里得算法</td><td>$\gcd(a,b) = \gcd(b, a \bmod b)$</td><td>$O(\log \min(a,b))$</td><td>模逆元、分数化简</td></tr>
+<tr><td>试除法素性检测</td><td>测试 $d | n$，$d \leq \sqrt{n}$</td><td>$O(\sqrt{n})$</td><td>小规模素性判定</td></tr>
+<tr><td>Sieve of Eratosthenes</td><td>标记 $p$ 的倍数为合数</td><td>$O(N \log \log N)$</td><td>批量素数生成</td></tr>
+<tr><td>牛顿迭代法</td><td>$x_{n+1} = x_n - f(x_n)/f'(x_n)$</td><td>每步 $O(1)$ 函数求值</td><td>方程求根、优化</td></tr>
+<tr><td>高斯消元法</td><td>行变换化为上三角</td><td>$O(n^3)$</td><td>线性方程组求解</td></tr>
+<tr><td>LU 分解</td><td>$PA = LU$</td><td>$O(n^3)$ 分解 + $O(n^2)$ 求解</td><td>批量线性方程组</td></tr>
+<tr><td>连分数展开</td><td>$x = a_0 + 1/(a_1 + 1/(a_2 + \cdots))$</td><td>逐步计算</td><td>丢番图逼近</td></tr>
+<tr><td>FFT</td><td>分治 DFT，$\omega_N^{k+N/2} = -\omega_N^k$</td><td>$O(N \log N)$</td><td>信号处理、多项式乘法</td></tr>
+<tr><td>单纯形法</td><td>顶点迭代</td><td>最坏指数，实际高效</td><td>线性规划</td></tr>
+<tr><td>内点法</td><td>中心路径逼近</td><td>$O(n^{3.5}L^2)$ (Karmarkar)</td><td>大规模线性规划</td></tr>
+<tr><td>Monte Carlo 积分</td><td>随机采样估计</td><td>$O(1/\sqrt{N})$ 误差</td><td>高维积分、模拟</td></tr>
+<tr><td>LLL 算法</td><td>格基约化，Lovász 条件</td><td>多项式时间</td><td>密码分析、多项式分解</td></tr>
+<tr><td>Groebner 基</td><td>S-多项式归约</td><td>最坏双重指数</td><td>代数几何计算</td></tr>
+<tr><td>椭圆曲线标量乘法</td><td>Double-and-Add</td><td>$O(\log k)$ 群运算</td><td>ECC 密码</td></tr>
+<tr><td>RSA</td><td>$c = m^e \bmod n$，$m = c^d \bmod n$</td><td>模幂 $O(\log e)$ 次乘法</td><td>公钥密码</td></tr>
+<tr><td>Shor 算法</td><td>量子阶查找 + QFT</td><td>$O((\log N)^3)$</td><td>量子分解</td></tr>
+</tbody>
+</table>
+
+<p>本段完成了 16 个算法的定义与起源梳理。在第 2 段中，我们将对每个算法给出更详细的条目说明，包括关键定理的精确陈述、算法伪代码的数学描述、以及算法之间的依赖与对照关系。第 3 段将讨论各算法的适用边界、已知争议（例如 Groebner 基的最坏情况复杂度、单纯形法的平滑分析）以及近年的现代发展（如深度学习中的自动微分与算法的关系、量子算法的最新进展）。</p>

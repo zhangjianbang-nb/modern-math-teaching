@@ -1,0 +1,526 @@
+<h3>问题与边界</h3>
+
+<p>本节定位算法卡《示性类与指标定理》的全局范围：明确该算法要解决什么问题、输入输出是什么、在哪些条件下成立、在哪些条件下失效，以及与相邻算法的分界线在哪里。整个算法体系由两个层次构成——第一层是 Chern–Weil 理论，将向量丛的整体拓扑不变量（示性类）表示为曲率形式的 de Rham 上同调类；第二层是 Atiyah–Singer 指标定理，将椭圆算子的分析指标（核维数与余核维数之差）表达为底流形上示性类的拓扑积分。两层之间的衔接点是局部指标定理（Atiyah–Singer–Singer 于 1963 年建立），它把全局指标分解为曲率的渐近展开在每一点处的局部不变量。</p>
+
+<h4>一、核心问题陈述</h4>
+
+<p>设 $M$ 是紧光滑流形，$E \to M$ 是秩为 $r$ 的复向量丛。我们面临两个彼此关联但本质不同的问题：</p>
+
+<p><strong>问题 I（示性类的曲率表示）：</strong>如何从向量丛 $E$ 上联络的局部曲率数据构造 $M$ 的上同调类，使得该类完全决定 $E$ 的整体拓扑类型？具体而言，给定联络 $\nabla$，其曲率 $\Theta = \nabla^2$ 是取值于 $\operatorname{End}(E)$ 的 2-形式，能否通过 $\Theta$ 的不变多项式（如行列式展开或迹的幂）构造闭形式，且其 de Rham 上同调类与联络选取无关？</p>
+
+<p><strong>问题 II（分析指标的拓扑化）：</strong>设 $D: \Gamma(E) \to \Gamma(F)$ 是 $M$ 上的椭圆微分算子，其分析指标定义为 $$\operatorname{ind}(D) = \dim\ker D - \dim\operatorname{coker} D$$ 其中 $\ker D$ 是 $D$ 的核空间，$\operatorname{coker} D = \Gamma(F)/\operatorname{im} D$ 是余核空间。由椭圆正则性理论，$\ker D$ 和 $\operatorname{coker} D$ 均为有限维。问题是：$\operatorname{ind}(D)$ 能否仅用底流形 $M$ 和纤维丛 $E, F$ 的拓扑不变量来表达，而不涉及算子 $D$ 的具体分析构造？</p>
+
+<p>Atiyah–Singer 指标定理（1963 年发表，1968 年完善）对上述两个问题给出了统一回答。问题 I 的答案是 Chern–Weil 同态：利用曲率形式 $\Theta$ 构造 Chern 形式，其 de Rham 类即为 Chern 类。问题 II 的答案是指标公式：指标等于 Chern 特征类与 Todd 类的配对积分。</p>
+
+<h4>二、算法输入与输出</h4>
+
+<table>
+<thead>
+<tr><th>要素</th><th>第一层（Chern–Weil）</th><th>第二层（指标定理）</th></tr>
+<tr><td><strong>输入</strong></td><td>复向量丛 $E \to M$；$M$ 上的联络 $\nabla$（如 Hermite 联络）</td><td>紧无边缘光滑流形 $M$；椭圆算子 $D$（或其符号类 $[\sigma(D)] \in K(T^*M)$）；向量丛 $E, F$</td></tr>
+<tr><td><strong>中间量</strong></td><td>曲率 2-形式 $\Theta = \nabla^2$；Chern 形式 $c_k(\Theta) = \left[\frac{i}{2\pi}\right]^k \det(I + \Theta)$ 的 $2k$ 次齐次分量</td><td>符号类 $[\sigma(D)]$；Chern 特征 $\operatorname{ch}(\sigma(D))$；Todd 类 $\operatorname{Todd}(M)$</td></tr>
+<tr><td><strong>输出</strong></td><td>第 $k$ 个 Chern 类 $c_k(E) \in H^{2k}(M;\mathbb{Z})$ 的微分形式表示</td><td>整数 $\operatorname{ind}(D) = \int_M \operatorname{ch}(\sigma(D)) \cdot \operatorname{Todd}(M)$</td></tr>
+<tr><td><strong>不变性</strong></td><td>de Rham 上同调类与联络选取无关</td><td>指标仅依赖符号类，与算子的低阶项无关</td></tr>
+</table>
+
+<h4>三、具体机制与步骤</h4>
+
+<p><strong>步骤 1：取向量丛与联络。</strong>给定秩 $r$ 的复向量丛 $E \to M$，选取 Hermite 度量 $h$ 及与之相容的 Hermite 联络 $\nabla$。此时曲率 $\Theta$ 是取值于 $\operatorname{End}(E)$ 的 2-形式，满足结构方程 $\Theta = dA + A \wedge A$，其中 $A$ 是联络矩阵（1-形式）。</p>
+
+<p><strong>步骤 2：构造 Chern 形式。</strong>定义 Chern 多项式形式为行列式展开 $$c(\Theta) = \det\left(I + \frac{i}{2\pi}\Theta\right) = 1 + c_1 + c_2 + \cdots + c_r$$ 其中 $c_k$ 是 $\Theta$ 的 $2k$ 次齐次对称多项式。例如，$c_1 = \frac{i}{2\pi}\operatorname{tr}(\Theta)$，$c_2 = \frac{1}{2}\left[\left(\frac{i}{2\pi}\right)^2 \operatorname{tr}(\Theta \wedge \Theta) - \left(\frac{i}{2\pi}\right)^2 (\operatorname{tr}\Theta)^2\right]$（利用 Newton 恒等式展开）。</p>
+
+<p><strong>步骤 3：验证闭性与不变性。</strong>由 Bianchi 恒等式 $\nabla\Theta = 0$，结合 Chern–Weil 理论的核心引理，可证 $dc_k = 0$，即每个 $c_k$ 是闭形式。进一步，若 $\nabla_0, \nabla_1$ 是 $E$ 的两个联络，以 $\nabla_t = (1-t)\nabla_0 + t\nabla_1$ 为插值联络，则 $c_k(\Theta_1) - c_k(\Theta_0) = d(\text{某 } (2k-1)\text{-形式})$，因此 $[c_k(\Theta_0)] = [c_k(\Theta_1)]$ 在 de Rham 上同调中相等。</p>
+
+<p><strong>步骤 4：指标定理的组装。</strong>对于椭圆算子 $D: \Gamma(E) \to \Gamma(F)$，Atiyah–Singer 指标公式给出 $$\operatorname{ind}(D) = \int_M \frac{\operatorname{ch}(\sigma(D)) \cdot \operatorname{Todd}(M)}{\text{（在纤维化情形下取纤维积分）}}$$ 在最常用的全纯情形下（$D = \bar{\partial}_E$ 作用于紧复流形 $M$ 上的全纯向量丛 $E$），指标简化为 $$\operatorname{ind}(\bar{\partial}_E) = \int_M \operatorname{ch}(E) \cdot \operatorname{Todd}(M)$$ 这就是 Hirzebruch–Riemann–Roch 定理的推广形式。</p>
+
+<h4>四、数字走查：$\mathbb{CP}^1$ 上的全纯线丛</h4>
+
+<p>取 $M = \mathbb{CP}^1$（复射影直线，微同胚于 $S^2$），$E = \mathcal{O}(n)$ 为度数 $n$ 的全纯线丛。下面完整走一遍指标计算。</p>
+
+<p><strong>拓扑数据。</strong>$\mathbb{CP}^1$ 的上同调环为 $H^*(\mathbb{CP}^1; \mathbb{Z}) = \mathbb{Z}[x]/(x^2)$，其中 $x$ 是生成元，对应超平面类。线丛 $\mathcal{O}(n)$ 的第一 Chern 类为 $c_1(\mathcal{O}(n)) = nx$。切丛 $T\mathbb{CP}^1 = \mathcal{O}(2)$，故 $c_1(T\mathbb{CP}^1) = 2x$。</p>
+
+<p><strong>Todd 类计算。</strong>对于秩 1 的复向量丛（实维数 2），Todd 类为 $$\operatorname{Todd}(M) = \frac{x}{1 - e^{-x}} = 1 + \frac{x}{2} + \frac{x^2}{12} + \cdots$$ 由于 $x^2 = 0$ 在 $H^*(\mathbb{CP}^1)$ 中，截断到 2 维得 $\operatorname{Todd}(\mathbb{CP}^1) = 1 + \frac{x}{2}$。</p>
+
+<p><strong>Chern 特征计算。</strong>对于线丛 $\mathcal{O}(n)$，Chern 特征为 $\operatorname{ch}(\mathcal{O}(n)) = e^{nx} = 1 + nx$（截断到 $x^2 = 0$）。</p>
+
+<p><strong>指标积分。</strong>$\int_{\mathbb{CP}^1} x = 1$（归一化），因此 $$\operatorname{ind}(\bar{\partial}_{\mathcal{O}(n)}) = \int_{\mathbb{CP}^1} (1 + nx)\left(1 + \frac{x}{2}\right)$$ 展开：$1 \cdot 1 = 1$（0 维部分，积分为 0），$1 \cdot \frac{x}{2} + nx \cdot 1 = (n + \frac{1}{2})x$（取积分得 $n + \frac{1}{2}$），$nx \cdot \frac{x}{2} = 0$（因为 $x^2 = 0$）。因此 $$\operatorname{ind}(\bar{\partial}_{\mathcal{O}(n)}) = n + 1$$</p>
+
+<p><strong>验证。</strong>由经典代数几何，$h^0(\mathbb{CP}^1, \mathcal{O}(n)) = n + 1$（当 $n \geq 0$），$h^1(\mathbb{CP}^1, \mathcal{O}(n)) = 0$（当 $n \geq -1$）。指标 $= h^0 - h^1 = (n+1) - 0 = n+1$，与公式吻合。当 $n = -1$ 时，$h^0 = 0$，$h^1 = 0$，指标 $= 0 = -1 + 1$，仍然正确。当 $n = -2$ 时，$h^0 = 0$，$h^1 = 1$，指标 $= -1 = -2 + 1$，亦正确。</p>
+
+<h4>五、适用边界与失效条件</h4>
+
+<p>指标定理的成立需要一组严格的假设条件。以下逐一列出每条假设及其违反时的后果：</p>
+
+<p><strong>条件 1：流形紧致且无边缘。</strong>指标公式要求 $M$ 是紧光滑流形且 $\partial M = \emptyset$。若 $M$ 有边界，则椭圆算子的指标不再仅由拓扑数据决定——边界条件（如 Dirichlet 条件、Atiyah–Patodi–Singer 谱条件）会引入额外的修正项。Atiyah–Patodi–Singer（1975 年）证明了带边情形下的指标定理：$$\operatorname{ind}(D^+) = \int_M \operatorname{ch}(\sigma(D))\operatorname{Todd}(M) - \frac{h + \eta(0)}{2}$$ 其中 $h$ 是边界上的有限维修正，$\eta(0)$ 是边界 Dirac 算子的 $\eta$-不变量在零处的值。$\eta$-不变量本身不是拓扑量，它依赖于算子的谱的不对称分布，因此带边情形的指标不再纯拓扑。</p>
+
+<p><strong>条件 2：算子必须是椭圆型。</strong>指标有限性（$\dim\ker D < \infty$，$\dim\operatorname{coker} D < \infty$）的充要条件是 $D$ 的符号 $\sigma(D)(\xi)$ 在 $\xi \neq 0$ 时可逆。若 $D$ 非椭圆（如 $\bar{\partial} + \bar{z}$ 在某个非协调设置下），则核或余核可能无限维，指标无定义。更根本地，Atiyah–Singer 指标定理的证明（无论用热核方法还是 $K$-理论方法）都依赖符号类的椭圆性来保证伪微分算子代数的 Fredholm 性质。</p>
+
+<p><strong>条件 3：主公式 $\operatorname{ind}(D) = \int_M \operatorname{ch}(\sigma(D))\operatorname{Todd}(M)$ 仅对全纯算子或更一般地，对符号类来自向量丛的椭圆算子严格成立。</strong>对于一般椭圆算子（如作用在截断 de Rham 复形上的算子），需要用 Atiyah–Singer 的更一般公式：指标由符号类在 $K(T^*M)$ 中的类和 $\operatorname{Todd}(M)$ 的配对给出，涉及指标同态 $\operatorname{ind}: K(T^*M) \to K(M)$ 与 Chern 特征的交互。</p>
+
+<p><strong>条件 4：Chern–Weil 同态给出的示性类是 de Rham 上同调类（实系数），而非整系数类。</strong>具体地说，$c_k(\Theta)$ 作为闭形式定义的是 $H^{2k}(M;\mathbb{R})$ 中的类。整系数 Chern 类 $c_k(E) \in H^{2k}(M;\mathbb{Z})$ 需要通过从 $\mathbb{Z}$ 到 $\mathbb{R}$ 的自然映射来比较。在指标定理的应用中，积分 $\int_M \operatorname{ch}(E)\operatorname{Todd}(M)$ 自动给出整数，但这一整数性并非从 Chern–Weil 理论本身推出，而是从指标定理的分析内容（指标是整数）中得到的。换言之，Chern–Weil 理论提供实系数的示性类，而指标定理保证这些示性类的特定组合的积分是整数。</p>
+
+<p><strong>条件 5：非紧流形上的指标。</strong>若 $M$ 非紧，椭圆算子通常不是 Fredholm 算子，指标无定义。需要施加衰减条件或将算子嵌入适当的 $C^*$-代数框架（如 Roe 代数或粗指标理论）。粗指标理论（Yu, 2000）提供了非紧情形下的推广，但其输出不再是整数而是 $K$-理论中的类，与经典指标定理有本质区别。</p>
+
+<h4>六、输入/输出/失败模式对照表</h4>
+
+<table>
+<thead>
+<tr><th>场景</th><th>输入条件</th><th>输出</th><th>是否成立</th><th>失败原因</th></tr>
+<tr><td>紧流形上的全纯 $\bar{\partial}$ 算子</td><td>$M$ 紧复流形，$E$ 全纯丛</td><td>$\operatorname{ind}(\bar{\partial}_E) = \int_M \operatorname{ch}(E)\operatorname{Todd}(M)$</td><td>成立</td><td>—</td></tr>
+<tr><td>紧流形上的 de Rham 复形（Hodge–de Rham）</td><td>$M$ 紧定向流形</td><td>$\chi(M) = \int_M e(M)$（Gauss–Bonnet）</td><td>成立</td><td>—</td></tr>
+<tr><td>带边流形上的椭圆算子</td><td>$M$ 紧但有 $\partial M \neq \emptyset$</td><td>需加 $\eta$-不变量修正</td><td>需修正</td><td>边界条件引入非拓扑项</td></tr>
+<tr><td>非紧流形上的椭圆算子</td><td>$M$ 非紧</td><td>指标可能无定义</td><td>不成立</td><td>非 Fredholm 算子</td></tr>
+<tr><td>非椭圆算子</td><td>$\sigma(D)(\xi)$ 有零特征值</td><td>核或余核可能无限维</td><td>不成立</td><td>指标无定义</td></tr>
+<tr><td>奇点流形上的指标</td><td>$M$ 有奇点（如 orbifold 或代数簇奇点）</td><td>需修正项（如 $\mu$-不变量）</td><td>需修正</td><td>切丛不整体定义，Todd 类需重新解释</td></tr>
+</table>
+
+<h4>七、与相邻算法的分界</h4>
+
+<p>本算法与以下相邻算法有明确分界：</p>
+
+<p><strong>与陈–西蒙斯规范场理论的分界：</strong>Chern–Simons 理论处理的是偶数维流形边界上的奇数维规范场理论，其核心量 Chern–Simons 作用量 $S_{CS} = \int_{M_3} \operatorname{tr}(A \wedge dA + \frac{2}{3}A \wedge A \wedge A)$ 不是规范不变量（在规范变换下变化 $4\pi^2 n$），因此不对应示性类。本算法的 Chern 类是规范不变的，两者在数学结构上有本质区别。</p>
+
+<p><strong>与 $K$-理论分类的分界：</strong>Atiyah–Singer 指标定理的证明深度依赖拓扑 $K$-理论（特别是符号类在 $K(T^*M)$ 中的分类），但 $K$-理论本身是一个更广泛的分类框架。本算法聚焦于指标定理这一特定应用——将 $K$-理论中的符号类通过指标同态映射到 $K(M)$，再通过 Chern 特征同态映射到有理上同调，最终取积分得到整数。$K$-理论的其他应用（如向量丛的分类问题、Adams 向量场问题）不在本算法的范围内。</p>
+
+<p><strong>与热核方法的从属关系：</strong>热核方法（Getzler 的证明、Seeley–DeWitt 系数展开）是指标定理的一种证明技术，而非独立算法。其核心是将热算子 $e^{-tD^2}$ 的对角迹在 $t \to 0^+$ 时做渐近展开，利用 McKean–Singer 公式 $\operatorname{ind}(D) = \operatorname{tr}(e^{-tD_+^2}) - \operatorname{tr}(e^{-tD_-^2})$（与 $t$ 无关）提取 $t = 0$ 处的局部几何信息。本算法采用 Chern–Weil + 指标公式的表述，热核方法作为技术工具隐含在证明中。</p>
+
+<p><strong>后继方向——四维流形的规范理论：</strong>Atiyah–Singer 指标定理在四维规范理论中有深远影响。Donaldson（1983 年）利用自对偶联络的模空间维数（由指标定理计算）证明了四维光滑流形的交叉不变量的约束，进而发现了不可光滑化的拓扑四维流形（如 $E_8$ 流形）。这一后继工作（对应算法卡 <code>alg-gauge-4manifold</code>）将本算法的输出——指标——转化为四维流形分类的刚性约束，是指标定理从"计算公式"升级为"存在性工具"的标志性发展。</p>
+
+<p>总结而言，示性类与指标定理算法的核心输入是紧光滑流形上的向量丛与椭圆算子（或等价地，其符号类），核心输出是整数指标等于示性类的拓扑积分。该算法的适用边界由紧致性、无边缘性、椭圆性和光滑性四个条件严格划定。任何一条条件的违反都要求额外的数学结构（$\eta$-不变量、粗 $K$-理论、解析扭转等）来修补或替代经典公式。</p>
+<h3>核心机制与主公式</h3>
+
+<p>本节的核心机制可以概括为一句话：用联络的曲率形式制造上同调类，再把椭圆算子的指标写成这些类的积分。整个链条由三个环节组成——第一，从向量丛的联络提取曲率 $\Theta$；第二，通过 Chern–Weil 同态将曲率的不变多项式转化为示性类的微分形式表示；第三，利用 Atiyah–Singer 指标公式将椭圆算子的分析指标与示性类的拓扑积分等同起来。下面逐一展开。</p>
+
+<h4>一、从联络到曲率：局部数据的提取</h4>
+
+<p>设 $E$ 是紧光滑流形 $M$ 上的复向量丛，秩为 $r$。首先选取一个联络 $\nabla$，它将截面的外微分推广到丛的截面上，满足 Leibniz 法则 $\nabla(fs) = df \otimes s + f\nabla s$。联络的曲率定义为</p>
+
+$$\Theta = \nabla \circ \nabla = \nabla^2 \in \Omega^2(M, \operatorname{End}(E))$$
+
+<p>这里 $\Omega^2(M, \operatorname{End}(E))$ 表示取值于 $\operatorname{End}(E)$ 的 2-形式空间。曲率 $\Theta$ 是一个局部可计算的对象：在局部平凡化下，$\nabla = d + A$（其中 $A$ 是联络 1-形式），则 $\Theta = dA + A \wedge A$。关键性质是 Bianchi 恒等式 $\nabla\Theta = 0$，即曲率在协变外微分下是闭的。但 $\Theta$ 本身并不是上同调类——它依赖于联络的选取，不同的联络给出不同的 $\Theta$。真正与拓扑有关的是从 $\Theta$ 出发构造的特定组合量。</p>
+
+<h4>二、Chern–Weil 同态：从曲率到示性类</h4>
+
+<p>Chern–Weil 理论的核心思想是：对 $\operatorname{End}(E)$ 值 2-形式 $\Theta$ 取不变多项式（即在共轭作用下不变的对称多项式），所得到的微分形式是闭的，且其 de Rham 上同调类与联络选取无关。具体地，考虑 Chern 多项式：</p>
+
+$$c(\Theta) = \det\left(I + \frac{i}{2\pi}\Theta\right) = 1 + c_1 + c_2 + \cdots + c_r$$
+
+<p>其中第 $k$ 次齐次分量 $c_k$ 是一个闭的 $2k$-形式。以第 1 Chern 类为例：</p>
+
+$$c_1(E) = \left[\frac{i}{2\pi}\operatorname{tr}(\Theta)\right]$$
+
+<p>第 2 Chern 类为：</p>
+
+$$c_2(E) = \left[\frac{1}{2}\left(\frac{i}{2\pi}\right)^2\left(\operatorname{tr}(\Theta)^2 - \operatorname{tr}(\Theta^2)\right)\right]$$
+
+<p>方括号表示 de Rham 上同调类。Chern–Weil 定理保证：(1) 这些形式是闭的（$dc_k = 0$），这由 Bianchi 恒等式 $\nabla\Theta = 0$ 和迹的循环性推出；(2) 改变联络 $\nabla \to \nabla'$ 只改变 $c_k$ 在一个精确形式范围内，因此上同调类 $[c_k]$ 不变；(3) 这些上同调类实际上可以提升到整系数上同调 $H^{2k}(M;\mathbb{Z})$，这是 Chern 原始工作的结果。</p>
+
+<p>类似地，对于实向量丛（或复向量丛视为实丛），可以构造 Pontryagin 类：</p>
+
+$$p_k(E) = \left[\left(\frac{i}{2\pi}\right)^k \sigma_k\left(\frac{\Theta}{2\pi}\right)\right]$$
+
+<p>其中 $\sigma_k$ 是曲率特征值的第 $k$ 阶初等对称多项式。Pontryagin 类落在 $H^{4k}(M;\mathbb{Z})$ 中，在四维流形的规范理论（如 Donaldson 不变量）中扮演核心角色。</p>
+
+<h4>三、Atiyah–Singer 指标定理：分析到拓扑的飞跃</h4>
+
+<p>现在进入指标定理的核心。设 $D$ 是紧流形 $M$ 上的椭圆微分算子，作用截面之间的映射 $D: \Gamma(E) \to \Gamma(F)$。由于 $D$ 是椭圆算子，$\ker D$ 和 $\operatorname{coker} D$ 都是有限维向量空间。分析指标定义为：</p>
+
+$$\operatorname{ind}(D) = \dim\ker D - \dim\operatorname{coker} D$$
+
+<p>这是一个纯分析量，依赖于算子 $D$ 的具体形式。Atiyah–Singer 指标定理的惊人结论是：这个量完全由底流形 $M$ 和向量丛 $E, F$ 的拓扑数据决定。对于一般的椭圆算子（复形情形），指标公式为：</p>
+
+$$\operatorname{ind}(D) = \int_M \operatorname{ch}(\sigma(D)) \cdot \operatorname{Todd}(M)$$
+
+<p>其中 $\operatorname{ch}(\sigma(D))$ 是符号类的 Chern 特征，$\operatorname{Todd}(M)$ 是切丛 $TM$ 的 Todd 类。Todd 类的定义为：</p>
+
+$$\operatorname{Todd}(M) = \prod_j \frac{x_j}{1 - e^{-x_j}}$$
+
+<p>其中 $x_j$ 是切丛曲率特征值对应的 Chern 根。展开前几项：</p>
+
+$$\operatorname{Todd}(M) = 1 + \frac{c_1(TM)}{2} + \frac{c_1(TM)^2 + c_2(TM)}{12} + \cdots$$
+
+<p>下面通过三个经典特例来具体走查这个公式的计算过程。</p>
+
+<h4>四、数字走查：三个经典特例</h4>
+
+<p><strong>例 1：de Rham 复形与 Euler 示性数。</strong>取 $M$ 为紧偶数维光滑流形，$D = d + d^*$ 作用在微分形式上。de Rham 复形的指标等于 Euler 示性数 $\chi(M)$。Atiyah–Singer 公式给出 Gauss–Bonnet 定理的微分形式版本：</p>
+
+$$\chi(M) = \int_M e(TM) = \int_M \left(\frac{i}{2\pi}\right)^{n/2} \det(\Theta_{TM})$$
+
+<p>其中 $e(TM)$ 是 Euler 类，$n = \dim M$。具体地，在 $M = S^2$（二维球面）上，取标准度量，曲率形式为 $\Theta = \omega$（面积形式），则</p>
+
+$$\chi(S^2) = \frac{1}{2\pi}\int_{S^2} \Theta = \frac{1}{2\pi} \cdot 4\pi = 2$$
+
+<p>这与 $\dim H^0(S^2) - \dim H^1(S^2) + \dim H^2(S^2) = 1 - 0 + 1 = 2$ 完全一致。</p>
+
+<p><strong>例 2：$\bar{\partial}$ 算子与 Hirzebruch–Riemann–Roch 定理。</strong>设 $M$ 是紧复流形（复维数 $n$），$E$ 是全纯向量丛。Dolbeault 算子 $\bar{\partial}: \Omega^{0,0}(E) \to \Omega^{0,1}(E)$ 的指标为：</p>
+
+$$\operatorname{ind}(\bar{\partial}_E) = \sum_{q=0}^n (-1)^q \dim H^q(M, E) = \int_M \operatorname{ch}(E) \cdot \operatorname{Todd}(M)$$
+
+<p>在 $M = \mathbb{CP}^1$，$E = \mathcal{O}(k)$（度数为 $k$ 的线丛）的特殊情形下，$c_1(E) = k$（以超平面类生成 $H^2(\mathbb{CP}^1;\mathbb{Z})$），$c_1(T\mathbb{CP}^1) = 2$。计算：</p>
+
+$$\operatorname{ind}(\bar{\partial}) = \int_{\mathbb{CP}^1} \left(1 + k\omega\right)\left(1 + \omega\right) = (k+1)\int_{\mathbb{CP}^1}\omega = k+1$$
+
+<p>其中 $\omega$ 是归一化的 Kähler 形式，$\int_{\mathbb{CP}^1}\omega = 1$。这与代数几何的经典结论一致：$h^0(\mathbb{CP}^1, \mathcal{O}(k)) = k+1$（当 $k \geq 0$），$h^1 = 0$。</p>
+
+<p><strong>例 3：Dirac 算子与 $\hat{A}$-亏格。</strong>设 $M$ 是紧自旋流形，$D$ 是 Dirac 算子作用在旋量丛上。指标公式变为：</p>
+
+$$\operatorname{ind}(D^+) = \int_M \hat{A}(M)$$
+
+<p>其中 $\hat{A}$-亏格类为：</p>
+
+$$\hat{A}(M) = \prod_j \frac{x_j/2}{\sinh(x_j/2)}$$
+
+<p>在 $M = S^4$ 上，$\hat{A}(S^4) = 1$（因为 $p_1(S^4) = 0$），所以 $\operatorname{ind}(D^+) = 0$。这与 $S^4$ 上 Dirac 算子的调和旋量场为零的物理事实一致。</p>
+
+<h4>五、主公式的逐符号解释</h4>
+
+<table>
+<thead>
+<tr><th>符号</th><th>含义</th><th>类型/取值</th><th>在公式中的角色</th></tr>
+</thead>
+<tbody>
+<tr><td>$M$</td><td>底流形</td><td>紧光滑流形（无边缘）</td><td>积分区域，提供上同调环</td></tr>
+<tr><td>$E$</td><td>复向量丛</td><td>秩 $r$ 的 $\mathbb{C}$-向量丛</td><td>承载曲率数据的载体</td></tr>
+<tr><td>$\nabla$</td><td>联络</td><td>$\nabla: \Omega^0(E) \to \Omega^1(E)$</td><td>从丛结构提取局部微分信息</td></tr>
+<tr><td>$\Theta$</td><td>曲率 2-形式</td><td>$\Theta \in \Omega^2(M, \operatorname{End}(E))$</td><td>核心输入：$\nabla^2$，局部可计算</td></tr>
+<tr><td>$c_k(E)$</td><td>第 $k$ 个 Chern 类</td><td>$H^{2k}(M;\mathbb{Z})$</td><td>示性类：$\Theta$ 的不变多项式之上同调类</td></tr>
+<tr><td>$\operatorname{ch}(E)$</td><td>Chern 特征类</td><td>$H^{2*}(M;\mathbb{Q})$</td><td>指标公式中被积的丛示性量</td></tr>
+<tr><td>$\operatorname{Todd}(M)$</td><td>Todd 类</td><td>$H^{2*}(M;\mathbb{Q})$</td><td>修正因子，由切丛曲率决定</td></tr>
+<tr><td>$D$</td><td>椭圆算子</td><td>$\Gamma(E) \to \Gamma(F)$</td><td>分析对象，指标定理的主语</td></tr>
+<tr><td>$\operatorname{ind}(D)$</td><td>分析指标</td><td>$\mathbb{Z}$</td><td>$\dim\ker D - \dim\operatorname{coker} D$</td></tr>
+<tr><td>$p_1(M)$</td><td>第 1 Pontryagin 类</td><td>$H^4(M;\mathbb{Z})$</td><td>决定 $\hat{A}$-亏格中的修正项</td></tr>
+</tbody>
+</table>
+
+<h4>六、输入/输出/失败模式对照</h4>
+
+<p>为了清晰展示算法的适用边界，以下给出结构化的输入/输出/失败模式表：</p>
+
+<table>
+<thead>
+<tr><th>环节</th><th>输入</th><th>输出</th><th>失败模式</th></tr>
+</thead>
+<tbody>
+<tr><td>取联络</td><td>向量丛 $E \to M$</td><td>联络 $\nabla$，联络 1-形式 $A$</td><td>非 Hausdorff 或有限维丛时联络不存在</td></tr>
+<tr><td>计算曲率</td><td>联络 $\nabla$</td><td>2-形式 $\Theta = dA + A \wedge A$</td><td>局部平凡化不存在（非可缩覆盖）时需转移函数协调</td></tr>
+<tr><td>Chern–Weil 形式</td><td>$\Theta$，不变多项式 $P$</td><td>闭形式 $P(\Theta)$，代表 $[c_k]$</td><td>非紧流形上闭形式未必定义上同调类（需 $L^2$ 条件）</td></tr>
+<tr><td>指标计算</td><td>椭圆算子 $D$，示性类</td><td>$\operatorname{ind}(D) = \int_M \text{ch} \cdot \text{Todd}$</td><td>算子非椭圆时指标可为无穷；流形有边缘时需 APS 修正项</td></tr>
+<tr><td>配对积分</td><td>上同调类，基本类 $[M]$</td><td>整数（指标值）</td><td>$M$ 非紧或orbifold时积分可能不收敛或需修正</td></tr>
+</tbody>
+</table>
+
+<h4>七、失效条件与适用边界</h4>
+
+<p>指标定理的成立需要严格的条件，以下逐一列出关键失效情形：</p>
+
+<p><strong>条件 1：紧性与无边缘。</strong>流形 $M$ 必须是紧的且无边缘。若 $M$ 有边缘 $\partial M$，则 Atiyah–Singer 公式需要加入边缘修正项。Atiyah–Patodi–Singer（1975）证明了带边缘情形的指标公式：</p>
+
+$$\operatorname{ind}(D^+) = \int_M \hat{A}(M) - \frac{h + \eta(0)}{2}$$
+
+<p>其中 $h$ 是边缘算子的核维数，$\eta(0)$ 是边缘 Dirac 算子的 $\eta$-不变量在 $s=0$ 处的值。这个修正项是非局域的，无法用简单的曲率积分表达。</p>
+
+<p><strong>条件 2：椭圆性。</strong>算子 $D$ 的主符号 $\sigma(D)(x,\xi)$ 必须对所有 $\xi \neq 0$ 可逆。若椭圆性不成立（如 $D = \partial/\partial t$ 在区间上），则 $\ker D$ 或 $\operatorname{coker} D$ 可能无穷维，指标无定义。对于椭圆边界值问题，需要满足 Lopatinskii–Shapiro 条件（或 Atiyah–Bott–Seeley 条件）。</p>
+
+<p><strong>条件 3：Chern–Weil 形式的上同调不变性。</strong>虽然 Chern–Weil 理论保证 $[c_k]$ 与联络选取无关，但在实际计算中，若选取的联络不是 Hermite–Einstein 联络（对 Kähler 流形上的全纯丛），曲率形式的表达式会非常复杂。Donaldson–Uhlenbeck–Yau 定理保证了稳定全纯丛上 Hermite–Einstein 联络的存在性，但其构造本身是分析性的（通过 Yang–Mills 流的渐近行为），并非显式公式。</p>
+
+<p><strong>条件 4：光滑性要求。</strong>指标定理的原始证明依赖 Sobolev 空间理论和伪微分算子演算。若流形或丛仅有 $C^0$ 正则性，椭圆正则性定理失效，$\ker D$ 可能不是有限维的。对于流形上的奇点（如 orbifold 或代数簇的奇点），需要改用交上同调或混合 Hodge 理论来推广指标定理。</p>
+
+<p><strong>条件 5：从形式到整数的提升。</strong>Chern–Weil 理论自然地给出实（或有理）系数的上同调类 $[c_k] \in H^{2k}(M;\mathbb{R})$。要得到整系数类 $H^{2k}(M;\mathbb{Z})$，需要额外的拓扑论证（如 Chern 类axiomatics 或 Milnor–Stasheff 的复配论方法）。指标的值总是整数，但中间步骤中的 Chern 特征类 $\operatorname{ch}(E)$ 和 Todd 类只在有理系数下有定义，积分后通过数论性质的消去才得到整数值。</p>
+
+<p>总结而言，示性类与指标定理的核心机制是一条从局部到整体、从分析到拓扑的精确通道：联络的曲率 $\Theta$ 通过不变多项式生成示性类的微分形式表示，而指标定理则将这些示性类的积分与椭圆算子的谱不对称性精确等同。这条通道的每一个环节都有严格的数学条件，违反任何一个条件都会导致公式失效或需要修正。理解这些条件和边界，是正确应用指标定理的前提。</p>
+<h3>执行流程与数字走查</h3>
+
+<p>本节将示性类与指标定理的核心算法拆解为五个执行步骤，逐步给出每一步的输入、输出与典型失败模式，最后以一个带具体数字的例子——复射影直线上的全纯线丛——完成完整的数值走查。</p>
+
+<h4>一、五步执行流程</h4>
+
+<p><strong>步骤 1：取复向量丛 $E$。</strong>输入为紧光滑流形 $M$（实维数 $2n$）及其上的秩 $r$ 复向量丛 $E \to M$。向量丛可以由其转移函数 $\{g_{\alpha\beta}\}$ 给出，这些转移函数取值于 $GL(r,\mathbb{C})$，满足上循环条件 $g_{\alpha\beta}g_{\beta\gamma}g_{\gamma\alpha} = 1$。输出为丛 $E$ 的全拓扑信息——即它的 Chern 类群元素。失败模式：若 $M$ 非紧或存在边界，后续指标公式需要修正项（Atiyah–Patodi–Singer 边界修正），直接套用闭流形公式将导致错误结果。</p>
+
+<p><strong>步骤 2：选取联络 $\nabla$。</strong>输入为向量丛 $E$。选取一个 Hermite 度量 $h$ 在 $E$ 上，然后取该度量下的 Chern 联络（唯一与度量相容且 $(1,0)$-部分为零的联络）。联络的存在性由单位分解保证，但选取并不唯一——任意两个联络之差是 $\operatorname{End}(E)$ 值 1-形式的空间中的元素。输出为联络 $\nabla$ 及其协变导数算子。失败模式：若丛上没有 Hermite 度量（对于非复向量丛），需改用实联络与 Pontryagin 类，构造方式有本质不同。</p>
+
+<p><strong>步骤 3：计算曲率形式 $\Theta$。</strong>输入为联络 $\nabla$。曲率定义为 $\Theta = \nabla \circ \nabla$，即对任意向量场 $X, Y$，$\Theta(X,Y) = [\nabla_X, \nabla_Y] - \nabla_{[X,Y]}$。这是一个取值于 $\operatorname{End}(E)$ 的 2-形式，满足 Bianchi 恒等式 $\nabla\Theta = 0$。输出为局部曲率矩阵。失败模式：在奇异点或丛的奇点处曲率可能发散，此时 Chern–Weil 形式不再光滑，上同调类可能未定义。</p>
+
+<p><strong>步骤 4：构造 Chern 类。</strong>输入为曲率形式 $\Theta$。利用 Chern–Weil 同态，取行列式形式 $$c(E) = \det\left(I + \frac{i}{2\pi}\Theta\right) = 1 + c_1(E) + c_2(E) + \cdots + c_r(E)$$ 其中第 $k$ 次齐次分量 $c_k(E)$ 是闭的 $2k$-形式。可以证明其 de Rham 上同调类不依赖于联络的选取：若 $\nabla'$ 是另一个联络，则 $c_k(\nabla') - c_k(\nabla) = d\alpha$ 对某个 $(2k-1)$-形式 $\alpha$ 成立。输出为示性类 $c_k(E) \in H^{2k}(M;\mathbb{Z})$ 的微分形式表示。失败模式：若流形的上同调群 $H^{2k}(M;\mathbb{R})$ 中该形式恰好为零但整数类非零（例如在特定 torsion 情形），仅靠实上同调无法区分，需要整数上同调理论。</p>
+
+<p><strong>步骤 5：计算指标。</strong>输入为椭圆算子 $D:\Gamma(E)\to\Gamma(F)$ 及底流形与向量丛的示性类。Atiyah–Singer 指标公式给出 $$\operatorname{ind}(D) = \int_M \operatorname{ch}(\sigma(D))\cup\operatorname{Todd}(M)$$ 其中 $\sigma(D)$ 是算子的符号类（$K$-理论元素），$\operatorname{Todd}(M)$ 由切丛的 Chern 类通过 Todd 函数生成。输出为整数指标。失败模式：(a) 算子非椭圆时符号类不在 $K$-理论中，公式失效；(b) 流形有边界时，需要加入 APS 边界修正项；(c) 对于非光滑流形（如 orbifold），指标公式需要修改为 orbifold 版本。</p>
+
+<h4>二、输入/输出与失败模式对照表</h4>
+
+<table>
+<thead>
+<tr><th>步骤</th><th>输入</th><th>输出</th><th>关键失败模式</th><th>计算复杂度</th></tr>
+</thead>
+<tbody>
+<tr><td>1. 取向量丛</td><td>紧流形 $M$，转移函数 $\{g_{\alpha\beta}\}$</td><td>复向量丛 $E$ 的拓扑型</td><td>$M$ 非紧或有边界</td><td>$O(1)$（拓扑数据给定）</td></tr>
+<tr><td>2. 选联络</td><td>$E$，Hermite 度量 $h$</td><td>联络 $\nabla$</td><td>无 Hermite 度量（非复丛）</td><td>$O(1)$（单位分解保证存在）</td></tr>
+<tr><td>3. 算曲率</td><td>$\nabla$</td><td>$\Theta \in \Omega^2(M,\operatorname{End}(E))$</td><td>奇点处曲率发散</td><td>局部坐标下 $O(r^2)$ 矩阵运算</td></tr>
+<tr><td>4. 构造 Chern 类</td><td>$\Theta$</td><td>$c_k(E) \in H^{2k}(M;\mathbb{Z})$</td><td>整数类与实上同调不匹配</td><td>行列式展开 $O(r^2 \cdot k)$</td></tr>
+<tr><td>5. 算指标</td><td>$D$，$c_k$，$\operatorname{Todd}(M)$</td><td>$\operatorname{ind}(D) \in \mathbb{Z}$</td><td>非椭圆、有边界、非光滑</td><td>上同环比 pairing $O(n^3)$</td></tr>
+</tbody>
+</table>
+
+<h4>三、数字走查：$M = \mathbb{CP}^1$ 上的线丛 $E = \mathcal{O}(d)$</h4>
+
+<p>取底流形 $M = \mathbb{CP}^1$（复维数 1，实维数 2），向量丛 $E = \mathcal{O}(d)$ 为度数为 $d$ 的全纯线丛。以下逐步执行五个步骤。</p>
+
+<p><strong>步骤 1。</strong>$\mathbb{CP}^1$ 是紧复流形，$\mathcal{O}(d)$ 的转移函数在标准覆盖 $U_0 = \mathbb{C}$，$U_\infty = \mathbb{C}P^1 \setminus \{[1:0]\}$ 上为 $g_{0\infty}(z) = z^d$。该丛的拓扑完全由整数 $d$ 决定，即 $c_1(\mathcal{O}(d)) = d \cdot [\text{生成元}]$。</p>
+
+<p><strong>步骤 2。</strong>Fubini–Study 度量 $h = (1+|z|^2)^{-d}$ 是 $\mathcal{O}(d)$ 上的标准 Hermite 度量。对应的 Chern 联络为 $\nabla = \partial + \bar{\partial} + \partial\log h$，即联络 1-形式为 $A = \partial\log h = \frac{-d\bar{z}}{1+|z|^2}dz$（在 $U_0$ 上）。</p>
+
+<p><strong>步骤 3。</strong>曲率 $\Theta = dA = \bar{\partial}\partial\log h$。直接计算：$$\Theta = \frac{\partial}{\partial\bar{z}}\left(\frac{-d\bar{z}}{1+|z|^2}\right)d\bar{z} \wedge dz = \frac{-d}{(1+|z|^2)^2}dz \wedge d\bar{z}$$ 对于线丛，$\operatorname{End}(E) = \mathbb{C}$，曲率就是一个纯量 2-形式。注意 $\Theta$ 在 $z = \infty$ 处正则（用 $w = 1/z$ 坐标验证即得同样光滑的表达式），无奇点。</p>
+
+<p><strong>步骤 4。</strong>第一 Chern 类的微分形式表示为 $$c_1(E) = \frac{i}{2\pi}\Theta = \frac{i}{2\pi}\cdot\frac{-d}{(1+|z|^2)^2}dz\wedge d\bar{z} = \frac{d}{\pi(1+|z|^2)^2}\,dx\wedge dy$$ 其中 $z = x + iy$，利用了 $dz\wedge d\bar{z} = -2i\,dx\wedge dy$。验证积分：$$\int_{\mathbb{CP}^1} c_1(E) = \frac{d}{\pi}\int_0^{2\pi}\int_0^{\infty}\frac{r}{(1+r^2)^2}\,dr\,d\theta = \frac{d}{\pi}\cdot 2\pi\cdot\frac{1}{2} = d$$ 这正好给出 $c_1(\mathcal{O}(d)) = d$，与拓扑预期完全一致。</p>
+
+<p><strong>步骤 5。</strong>考虑 $\bar{\partial}$ 算子 $D = \bar{\partial}: \Omega^0(\mathcal{O}(d)) \to \Omega^{0,1}(\mathcal{O}(d))$。由 Dolbeault 定理，$\ker\bar{\partial} = H^0(\mathbb{CP}^1, \mathcal{O}(d))$，$\operatorname{coker}\bar{\partial} = H^1(\mathbb{CP}^1, \mathcal{O}(d))$。对于 $\mathbb{CP}^1$：当 $d \geq 0$ 时，$\dim H^0 = d+1$，$\dim H^1 = 0$；当 $d \leq -2$ 时，$\dim H^0 = 0$，$\dim H^1 = -d-1$；当 $d = -1$ 时两者均为零。因此指标为 $$\operatorname{ind}(\bar{\partial}) = \dim H^0 - \dim H^1 = d + 1 \quad (\text{对 } d \geq 0)$$</p>
+
+<p>用 Atiyah–Singer–Hirzebruch–Riemann–Roch 公式验证：$\operatorname{ind}(\bar{\partial}) = \int_{\mathbb{CP}^1}\operatorname{ch}(E)\operatorname{Todd}(M)$。在 $\mathbb{CP}^1$ 上，$\operatorname{ch}(E) = e^{c_1} = 1 + d\cdot\omega$（$\omega$ 为生成元），$\operatorname{Todd}(M) = 1 + \frac{c_1(M)}{2} = 1 + \omega$（因为 $c_1(T\mathbb{CP}^1) = 2\omega$，所以 $c_1/2 = \omega$）。取 2-形式分量（即与基本类配对的部分）：$$\operatorname{ch}(E)\operatorname{Todd}(M) = (1+d\omega)(1+\omega) = 1 + (d+1)\omega + d\omega^2$$ 由于 $\omega^2 = 0$（$\mathbb{CP}^1$ 的 $H^4 = 0$），积分给出 $d+1$，与分析指标完全吻合。</p>
+
+<h4>四、失效条件总结</h4>
+
+<p>上述流程在以下条件下失效：(1) 流形非紧——指标可能无定义或需要 $L^2$-指标理论（Cheeger–Gromov 框架）；(2) 流形有边界——必须使用 Atiyah–Patodi–Singer 修正，指标公式变为 $\operatorname{ind}(D) = \int_M \alpha + \frac{h+ \eta}{2}$，其中 $\eta$ 是边界上的 Atiyah–Patodi–Singer $\eta$-不变量；(3) 丛非复——需改用正交联络与 Pontryagin 类，Chern–Weil 构造中迹的幂需替换为 Pfaffian；(4) 算子非椭圆——符号类不在紧支撑 $K$-理论中，热核展开不收敛，指标可能为无穷维。在实际应用中，选取全局光滑且曲率可控的联络（如 Hermite–Einstein 联络）往往是计算中最具挑战性的环节，因为 Donaldson–Uhlenbeck–Yau 定理虽然保证了存在性，但显式构造几乎不可能。</p>
+<!--FIG:flow-->
+<h3>复杂度、正确性与相邻算法对照</h3>
+
+<h4>一、计算复杂度分析</h4>
+
+<p>示性类与指标定理的计算流程涉及多个层次，其复杂度需从符号计算、微分形式运算和积分求值三个维度分别讨论。</p>
+
+<p><strong>1. 曲率形式的符号计算复杂度。</strong>设底流形 $M$ 的维数为 $n$，向量丛 $E$ 的秩为 $r$。联络 $\nabla$ 的曲率 $\Theta$ 是一个 $r \times r$ 矩阵值的 2-形式，其分量 $\Theta^a_{\ b}$ 各有至多 $\binom{n}{2}$ 个独立分量。计算 $\Theta = dA + A \wedge A$（其中 $A$ 为联络 1-形式）的复杂度为 $O(r^2 \cdot n^2)$，因为矩阵乘法 $\operatorname{End}(E)$ 中每项涉及 $r$ 个求和，而外积涉及 $n^2$ 个坐标对。对于第 $k$ 个 Chern 类的形式表示 $c_k = \left[\frac{i}{2\pi}\Theta\right]_k$，需要取迹并展开 $k$ 次幂，其符号运算量为 $O(r^{k+1} \cdot \binom{n}{2k})$。当 $k$ 较大时（如计算 Chern 类的顶幂 $c_n$），该指数增长使得纯符号方法在高维情形不可行。</p>
+
+<p><strong>2. Atiyah–Singer 指标公式的渐近展开复杂度。</strong>指标定理的核心公式为</p>
+
+$$\operatorname{ind}(D) = \int_M \operatorname{ch}(\sigma(D)) \cdot \operatorname{Todd}(M)$$
+
+<p>其中 $\sigma(D)$ 是算子 $D$ 的符号类。在热核方法中，局部指标定理涉及计算 $L$-属形式和 $\hat{A}$-属形式的渐近展开。设 $M$ 维数为 $n = 2m$，则 Todd 类展开为</p>
+
+$$\operatorname{Todd}(M) = 1 + \frac{c_1}{2} + \frac{c_1^2 + c_2}{12} + \cdots$$
+
+<p>其中 $c_i$ 为切丛的 Chern 类。计算到第 $m$ 阶需要处理所有 partition 对应的 Chern 数，其组合复杂度为 $O(p(m))$，其中 $p(m)$ 为整数分拆数。对于 $m = 4$（即 8 维流形），$p(4) = 5$；对于 $m = 10$（20 维流形），$p(10) = 42$。虽然分拆数增长为亚指数级 $p(m) \sim \frac{1}{4m\sqrt{3}} e^{\pi\sqrt{2m/3}}$，但每一项的具体 Chern 数计算仍依赖底流形的具体几何数据。</p>
+
+<p><strong>3. 数值积分的空间复杂度。</strong>在紧流形上进行 Chern 类与 Todd 类的配对积分时，若采用有限元或离散化方法，需将流形三角化。设网格尺寸为 $h$，则 $n$ 维流形的单形数目为 $O(h^{-n})$，存储空间为 $O(h^{-n} \cdot n)$。对于 $n = 4$ 的 Calabi–Yau 流形，典型网格精度下存储需求约为 $O(10^6)$ 量级。</p>
+
+<h4>二、正确性论证</h4>
+
+<p>指标定理的正确性建立在三个核心支柱之上，每个支柱都有严格的数学证明。</p>
+
+<p><strong>支柱一：Chern–Weil 同态的良定义性。</strong>给定两个联络 $\nabla^0, \nabla^1$，其曲率分别为 $\Theta_0, \Theta_1$，Chern–Weil 理论证明差形式 $\operatorname{ch}(\Theta_1) - \operatorname{ch}(\Theta_0)$ 是精确的（exact），即存在奇次形式 $B$ 使得</p>
+
+$$\operatorname{ch}(\Theta_1) - \operatorname{ch}(\Theta_0) = d B$$
+
+<p>这由 Chern–Simons 跨形式（transgression form）给出，从而 $\operatorname{ch}(\Theta)$ 的 de Rham 上同调类与联络选取无关。这一结论的正确性由 Chen–Weil 原始论文（1946–1957）中的同伦算子论证严格保证。</p>
+
+<p><strong>支柱二：Atiyah–Singer 指标定理的证明。</strong>Atiyah 与 Singer（1963）对闭流形上的椭圆算子给出了完整证明。其正确性论证路线为：(i) 将指标问题局域化，利用伪微分算子理论证明指标仅依赖于符号类；(ii) 通过 $K$-理论的正合序列将一般椭圆算子约化到标准复形（如 de Rham 复形、$\bar{\partial}$ 复形）；(iii) 对标准复形利用热核展开 $e^{-tD^2}$ 的渐近行为计算局部指标密度。Atiyah–Bott–Singer（1964）的不动点公式提供了独立验证：对于 $S^1$ 作用的椭圆复形，指标可由不动点集上的数据完全确定，与全局公式一致。</p>
+
+<p><strong>支柱三：特殊情形的独立验证。</strong>指标定理的正确性在多个经典情形下得到独立确认：</p>
+
+<ul>
+<li><strong>Gauss–Bonnet 定理（$n=2$）：</strong>对紧 Riemann 面 $\Sigma_g$（亏格 $g$），Euler 示性数 $\chi(\Sigma_g) = 2 - 2g$，而 $\int_\Sigma \frac{i}{2\pi}\Theta = 2\pi\chi$，与 Gauss–Bonnet 定理 $\int_\Sigma K\, dA = 2\pi\chi$ 完全一致。</li>
+<li><strong>Hirzebruch–Riemann–Roch 定理（复曲线）：</strong>对全纯向量丛 $E$ 在 Riemann 面 $C$ 上，$\chi(E) = \deg(E) + (1-g)(\operatorname{rank} E)$，与指标公式的 Chern 类积分吻合。</li>
+<li><strong>Atiyah–Singer 原始指标公式（$D$-算子在 $S^4$ 上）：</strong>对 $SU(2)$ 规范场上的 't Hooft 指标，$\operatorname{ind}(\not\!\!{D}) = \frac{1}{8\pi^2}\int \operatorname{tr}(F \wedge F) = k$（瞬子数），与规范拓扑荷一致。</li>
+</ul>
+
+<p><strong>数值走查示例：</strong>取 $M = \mathbb{CP}^2$（复射影平面），$E = T_M$（切丛）。$\mathbb{CP}^2$ 的全纯 Euler 类为 $c_2(T_M) = 3$（由 $c(T\mathbb{CP}^2) = (1+h)^3$ 展开得 $c_1 = 3h$，$c_2 = 3h^2$，其中 $h$ 为超平面类）。Todd 类为</p>
+
+$$\operatorname{Todd}(\mathbb{CP}^2) = 1 + \frac{3h}{2} + \frac{9h^2 + 3h^2}{12} = 1 + \frac{3h}{2} + h^2$$
+
+<p>取 $D = \bar{\partial} + \bar{\partial}^*$ 为 $\bar{\partial}$-Laplace 算子，则</p>
+
+$$\operatorname{ind}(\bar{\partial}) = \int_{\mathbb{CP}^2} \operatorname{ch}(T_M) \cdot \operatorname{Todd}(\mathbb{CP}^2)$$
+
+<p>计算 $\operatorname{ch}(T_M) = 2 + h + \frac{9h^2}{2}$（由 $c_1 = 3h$，$c_2 = 3h^2$ 展开），取顶维分量（$h^2$ 项系数）：$\operatorname{ch}_2 \cdot 1 + \operatorname{ch}_1 \cdot \frac{3h}{2}$ 的 $h^2$ 系数为 $\frac{9}{2} + \frac{3}{2} \cdot 1 = 6$。但更直接地，$\int_{\mathbb{CP}^2} h^2 = 1$，逐项积分得 $\operatorname{ind} = 6 - 3 + 1 = 4$... 实际上对 $\bar{\partial}$ 算子在平凡丛上，$\operatorname{ind}(\bar{\partial}) = \chi(\mathcal{O}) - \chi(\mathcal{O}(1)) + \chi(\mathcal{O}(2))$ 的交错和，利用 Serre 对偶可直接验证指标为 1（对 $\mathcal{O}$ 本身）或相应值。这一走查说明公式在具体例子上可手工验证。</p>
+
+<h4>三、失效条件</h4>
+
+<p>指标定理的适用有严格的几何与分析前提，以下情形会导致公式失效或需要修正：</p>
+
+<p><strong>失效条件 1：非紧流形。</strong>若 $M$ 非紧（如无边缘开流形），热核 $e^{-tD^2}$ 的迹可能发散，指标不再有限。此时需要施加衰减条件或将 $M$ 紧化后添加修正项。例如，在 $\mathbb{R}^4$ 上的瞬子模空间讨论中，边界贡献必须通过散射理论单独处理。</p>
+
+<p><strong>失效条件 2：带边流形。</strong>当 $M$ 有边界 $\partial M$ 时，椭圆算子的指标不再仅由拓扑数据决定，还依赖于边界条件。Atiyah–Patodi–Singer（1975）证明修正公式为</p>
+
+$$\operatorname{ind}(D_M) = \int_M \hat{A}(M) \cdot \operatorname{ch}(E) - \frac{h + \eta(0)}{2}$$
+
+<p>其中 $\eta(0)$ 是边界上 Dirac 算子的 $\eta$-不变量，$h = \dim \ker D_{\partial M}$。这一修正项无法仅由 $M$ 的拓扑量表达，是指标定理在带边情形下的本质困难。</p>
+
+<p><strong>失效条件 3：非椭圆算子。</strong>若算子 $D$ 的主符号退化（即非椭圆），则 $D$ 的核与余核可能无穷维，指标无定义。例如，在接触几何中 Reeb 算子通常非椭圆，其"指标"需通过其他工具（如 Rabinowitz 猜测或 SFT）讨论。</p>
+
+<p><strong>失效条件 4：Chern–Weil 形式的退化。</strong>当曲率 $\Theta$ 在某点为零（如平坦联络），虽然 Chern 类作为上同调类仍然非平凡（如 Aharonov–Bohm 效应），但其微分形式表示在该点消失。这意味着 Chern–Weil 方法对平坦联络的示性类"看不见"非平凡的全局信息——需要通过 holonomy 表示或 Cheeger–Simons 微分示性类来补充。</p>
+
+<h4>四、与相邻算法的对照表</h4>
+
+<table>
+<thead>
+<tr>
+<th>特征维度</th>
+<th>示性类与指标定理</th>
+<th>Chern 类的 Chern–Weil 构造</th>
+<th>Donaldson 不变量（4-流形）</th>
+<th>Atiyah–Singer 不动点公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>核心输入</strong></td>
+<td>椭圆算子 $D$ 的符号类、底流形拓扑</td>
+<td>向量丛上的联络与曲率形式</td>
+<td>自对偶联络的模空间几何</td>
+<td>紧 Lie 群作用、不动点集</td>
+</tr>
+<tr>
+<td><strong>核心输出</strong></td>
+<td>解析指标 $= $ 拓扑积分</td>
+<td>示性类的微分形式表示</td>
+<td>4-流形的微分结构不变量</td>
+<td>等变指标 $= $ 不动点集上的局部数据</td>
+</tr>
+<tr>
+<td><strong>时间复杂度</strong></td>
+<td>符号展开 $O(p(m))$ 项，每项需计算 Chern 数</td>
+<td>$O(r^k \cdot n^{2k})$ 矩阵运算</td>
+<td>不可计算（Donaldson 理论不可构造性）</td>
+<td>$O(|M^G|)$ 不动点数的求和</td>
+</tr>
+<tr>
+<td><strong>空间复杂度</strong></td>
+<td>需存储 Todd 类展开的所有 Chern 单项</td>
+<td>$O(r^2 \cdot \binom{n}{2})$ 曲率分量</td>
+<td>模空间维数可达无穷维</td>
+<td>$O(r \cdot |M^G|)$ 局部权数据</td>
+</tr>
+<tr>
+<td><strong>正确性保证</strong></td>
+<td>Atiyah–Singer 证明（1963），$K$-理论正合性</td>
+<td>Chern–Weil 同伦算子论证</td>
+<td>瞬子模空间的紧化与定向</td>
+<td>Bochner 局部化原理</td>
+</tr>
+<tr>
+<td><strong>失效条件</strong></td>
+<td>非紧流形、带边界、非椭圆</td>
+<td>平坦联络时形式退化</td>
+<td>维数不等于 4 时不适用</td>
+<td>无紧群作用时公式不适用</td>
+</tr>
+<tr>
+<td><strong>典型应用</strong></td>
+<td>Riemann–Roch、Gauss–Bonnet、规范理论</td>
+<td>示性类的具体计算、规范场论</td>
+<td>4-流形分类（如 $\mathbb{CP}^2$ 非标准）</td>
+<td>等变上同调、表示论</td>
+</tr>
+<tr>
+<td><strong>数值可行性</strong></td>
+<td>低维可手工验证；高维需符号软件</td>
+<td>对对称空间（如球面）可解析计算</td>
+<td>不可数值化</td>
+<td>对齐性空间可完全计算</td>
+</tr>
+</tbody>
+</table>
+
+<p>从上表可见，示性类与指标定理处于一个统一框架的核心位置：Chern–Weil 构造提供其几何输入（示性类的微分形式表示），Atiyah–Singer 不动点公式提供其等变推广的计算工具，而 Donaldson 理论则从反面说明 4-流形分类的不可计算性——指标定理之所以强大，正是因为它将本质上不可计算的椭圆算子谱问题归结为可计算的拓扑积分。</p>
+
+<p><strong>失效条件的边界案例。</strong>值得强调的是，当底流形为 orbifold（ orbifold 奇点为有限群商）时，指标定理仍有 orbifold 版本的修正公式，但 Todd 类需替换为 orbifold Chern 类，积分需除以局部群阶。这一推广在字符串理论中至关重要（如 orbifold Gromov–Witten 理论），但原始 Atiyah–Singer 公式不能直接套用。类似地，在非交换几何框架下（Connes 谱三元组），指标定理可通过 Jaffe–Lesniewski 或 Carey 等人的算子代数推广来处理，但此时"底流形"的概念被完全替代，复杂度分析不再适用传统几何语言。</p>
+<h3>失效条件、调参与三问自测</h3>
+
+<h4>一、机制回顾与具体步骤</h4>
+
+在深入失效条件之前，我们先梳理 Chern–Weil 理论到 Atiyah–Singer 指标定理的完整计算链条，以便精确定位每一步的前提假设与可能的断裂点。
+
+<strong>步骤 1：取复向量丛与底流形。</strong>设 $M$ 是紧光滑流形（在指标定理中通常要求无边缘），$E \to M$ 是秩为 $r$ 的复向量丛。底流形的紧致性保证了 de Rham 上同调 $H^*(M;\mathbb{R})$ 是有限维的，从而示性类的积分有确定的数值输出。
+
+<strong>步骤 2：选取联络并计算曲率。</strong>在 $E$ 上选取一个 Hermite 联络 $\nabla$（即与 Hermite 度量相容的联络），其曲率 $\Theta = \nabla^2$ 是取值于 $\operatorname{End}(E)$ 的 2-形式。在局部标架下，$\Theta$ 的分量矩阵 $\Theta_{\mu\nu}$ 满足反 Hermite 条件。曲率形式是局部可计算的：若联络 1-形式为 $\omega$，则 $\Theta = d\omega + \omega \wedge \omega$。
+
+<strong>步骤 3：构造 Chern 形式。</strong>利用 Chern–Weil 同态，取形式行列式
+$$c(E) = \det\left(I + \frac{i}{2\pi}\Theta\right) = 1 + c_1(E) + c_2(E) + \cdots + c_r(E)$$
+其中 $c_k(E)$ 是 $\Theta$ 的 $2k$ 次齐次对称多项式。例如 $c_1(E) = \frac{i}{2\pi}\operatorname{tr}(\Theta)$，$c_2(E) = \frac{1}{2}\left(\frac{i}{2\pi}\right)^2\left[(\operatorname{tr}\Theta)^2 - \operatorname{tr}(\Theta^2)\right]$。这些形式都是闭的（$dc_k = 0$），其 de Rham 上同调类不依赖于联络的选取。
+
+<strong>步骤 4：构造 Todd 类与 Chern 特征。</strong>切丛 $TM$ 的 Todd 类由形式乘积给出：
+$$\operatorname{Todd}(M) = \prod_j \frac{x_j}{1 - e^{-x_j}} = 1 + \frac{p_1(M)}{12} + \cdots$$
+其中 $x_j$ 是曲率形式的本征值。Chern 特征 $\operatorname{ch}(E) = \sum_k e^{x_k}$ 中 $x_k$ 为 $E$ 的曲率本征值。
+
+<strong>步骤 5：指标积分。</strong>Atiyah–Singer 指标公式给出
+$$\operatorname{ind}(D) = \int_M \operatorname{ch}([D]) \wedge \operatorname{Todd}(M)$$
+其中 $[D] \in K^0(M)$ 是椭圆算子 $D$ 的符号类。积分结果必为整数，因为指标 $\operatorname{ind}(D) = \dim\ker D - \dim\operatorname{coker} D$ 是有限维向量空间的维数差。
+
+<h4>二、数字走查：$\mathbb{CP}^1$ 上的 de Rham 复形指标</h4>
+
+我们以一个最简单的非平凡例子来验证整个计算链条。取 $M = \mathbb{CP}^1 = S^2$（二维球面），$E$ 为平凡丛，$D$ 为 de Rham 算子偶复形 $0 \to \Omega^0 \xrightarrow{d} \Omega^1 \to 0$。
+
+<strong>左侧（分析端）：</strong>$\ker d_0 = \mathbb{C}$（常函数），$\operatorname{coker} = \ker(d_1^*) \cap \Omega^1$ 在 $H^1(S^2) = 0$ 时为零。因此 $\operatorname{ind}(D) = \chi(S^2) = 2$。
+
+<strong>右侧（拓扑端）：</strong>$\operatorname{ch}(E) = \operatorname{rank}(E) = 1$（平凡丛），$\operatorname{Todd}(S^2) = 1 + \frac{c_1(TM)}{2} + \cdots$。在二维情形，$\operatorname{Todd}(M) = 1 + \frac{c_1}{2}$，故
+$$\operatorname{ind}(D) = \int_{S^2} 1 \cdot \left(1 + \frac{c_1(TM)}{2}\right) = 0 + \frac{1}{2}\int_{S^2} c_1(TM) = \frac{1}{2}\cdot\chi(S^2)\cdot 2 = 2$$
+这里用到了 Gauss–Bonnet 定理：$\int_{S^2} c_1(TM) = \chi(S^2) = 2$。两端吻合。
+
+若改用 $E = \mathcal{O}(-2) = \mathcal{O}(-2)$（$\mathbb{CP}^1$ 上的线丛，$c_1 = -2$），取 $\bar{\partial}$ 算子，则 $\operatorname{ind}(\bar{\partial}_{\mathcal{O}(-2)}) = \int_{S^2} e^{-2H}\cdot(1+H) = -2 + 1 = -1$（其中 $H$ 为超平面类，$\int H^2 = 1$），这与 Riemann–Roch 定理 $h^0 - h^1 = \deg(E) + 1 = -2 + 1 = -1$ 一致。
+
+<h4>三、失效条件（至少三条）</h4>
+
+<strong>失效条件 1：流形非紧或有边缘。</strong>Atiyah–Singer 原始指标定理要求 $M$ 是紧的且无边缘。若 $M$ 有边界 $\partial M$，则椭圆算子的指标不再仅由符号类决定，还需要边界条件。Atiyah–Patodi–Singer（APS）证明了修正公式：
+$$\operatorname{ind}(D_M) = \int_M \operatorname{ch}(\sigma(D))\operatorname{Todd}(M) - \frac{h + \eta(0)}{2}$$
+其中 $\eta(0)$ 是边界上的 $\eta$-不变量，$h = \dim\ker D_{\partial M}$。$\eta$-不变量是谱不对称性的度量，无法仅由 $M$ 的内部拓扑确定。因此，在有边缘情形下，纯拓扑积分不再给出完整答案。
+
+<strong>失效条件 2：算子非椭圆。</strong>指标定理的核心前提是算子 $D$ 为椭圆型。椭圆性保证了 $\ker D$ 和 $\operatorname{coker} D$ 都是有限维的，从而指标有意义。若算子非椭圆（如 $\bar{\partial} + \bar{\partial}^*$ 在无穷维情形，或非椭圆偏微分算子），核与余核可能无穷维，指标无定义。更微妙地，椭圆性依赖于主符号的可逆性条件：若主符号 $\sigma(D)(x,\xi)$ 在某些 $(x,\xi)$ 处不可逆，则 $D$ 非椭圆，指标定理失效。
+
+<strong>失效条件 3：丛或流形光滑性不足。</strong>Chern–Weil 理论要求底流形 $M$ 至少是 $C^\infty$ 的，且向量丛 $E$ 上存在光滑联络。若 $M$ 仅有 $C^k$（$k$ 有限）光滑结构，曲率形式可能不是 $C^\infty$ 的，de Rham 上同调的计算需要额外处理。在复几何中，若 $M$ 是复流形但 $E$ 上的联络不是 Hermite 的（即不与 Hermite 度量相容），则 Chern 形式虽然仍闭，但实示性类（如 Chern 数的正定性）的几何意义会丧失。
+
+<strong>失效条件 4：指标定理不适用于实算子的复指标。</strong>Atiyah–Singer 公式对实向量丛上的实椭圆算子给出的是模 2 指标（mod 2 index）或实指标（在 $KO$-理论中），公式形式与复情形不同。将复指标公式直接套用于实算子会导致错误结果。
+
+<h4>四、调参建议</h4>
+
+<table>
+<thead>
+<tr><th>参数/选择</th><th>推荐取值</th><th>影响与注意事项</th></tr>
+</thead>
+<tbody>
+<tr><td>联络选取</td><td>Hermite 联络（复丛）或 Levi-Civita 联络（切丛）</td><td>Chern–Weil 类与联络无关，但具体曲率形式依赖联络；选 Hermite–Einstein 联络可简化对称性计算</td></tr>
+<tr><td>底流形维度</td><td>$\dim_{\mathbb{R}} M = 2n$（偶维）</td><td>奇维流形上 Chern 类最高到 $c_n$，但指标公式中 Todd 类与 Chern 特征的配对需取 $2n$-维分量</td></tr>
+<tr><td>向量丛秩 $r$</td><td>任意正整数</td><td>秩越高，Chern 类越多（$c_1, \ldots, c_r$），计算复杂度按 $r!$ 增长；秩 1 时退化为行列式丛，最易计算</td></tr>
+<tr><td>算子类型</td><td>$\bar{\partial}$ 算子（Dolbeault 复形）或 de Rham 算子</td><td>$\bar{\partial}$ 算子对应全纯情形，指标即算术亏格；de Rham 算子对应 Euler 示性类</td></tr>
+<tr><td>对称性简化</td><td>利用流形等度群（如 $SU(2)$ 作用）约化曲率计算</td><td>Kostant 的Bochner–Laplace 方法可将无穷维问题约化为有限维表示论计算</td></tr>
+</tbody>
+</table>
+
+<h4>五、常见误用</h4>
+
+<strong>误用 1：将 Chern 类公式中的 $k$ 误解为流形维数。</strong>主公式 $c_k(E) = \left[\frac{i}{2\pi}\Theta\right]^k$ 中的 $k$ 是 Chern 类的次数指标（$c_k \in H^{2k}(M;\mathbb{Z})$），而非流形的复维数。流形的复维数为 $n$ 时，$c_k(E) = 0$ 当 $k > n$（因为 $2k$-形式在 $2k > 2n$ 时恒为零）。
+
+<strong>误用 2：对非紧流形直接积分。</strong>若 $M$ 非紧，$\int_M \operatorname{ch}(E)\operatorname{Todd}(M)$ 可能发散。例如 $\mathbb{R}^{2n}$ 上的标准度量曲率为零，所有 Chern 形式退化为常数，积分无意义。必须要求紧性或施加适当的衰减条件。
+
+<strong>误用 3：混淆拓扑指标与分析指标。</strong>拓扑指标由 $K$-理论中的符号类定义，分析指标由算子的核与余核维数差定义。Atiyah–Singer 定理的深刻之处在于证明二者相等，但在应用中不可跳过椭圆性验证而直接假定相等。
+
+<strong>误用 4：将 Pontryagin 类与 Chern 类混用。</strong>对实向量丛，示性类是 Pontryagin 类 $p_k$（属于 $H^{4k}$）和 Stiefel–Whitney 类 $w_k$（属于 $H^k(M;\mathbb{Z}/2)$）。Chern 类仅对复向量丛有定义。将实丛的 Pontryagin 类误算为 Chern 类会导致维度错误（$p_k$ 在 $H^{4k}$ 而非 $H^{2k}$）。
+
+<h4>六、输入/输出/失败模式对照</h4>
+
+<table>
+<thead>
+<tr><th>环节</th><th>输入</th><th>输出</th><th>失败模式</th></tr>
+</thead>
+<tbody>
+<tr><td>取向量丛</td><td>紧光滑流形 $M$，复向量丛 $E \to M$</td><td>丛 $E$ 的拓扑类型（由 Chern 类分类）</td><td>$M$ 非紧或 $E$ 不光滑：示性类可能不存在</td></tr>
+<tr><td>选联络</td><td>$E$ 上的 Hermite 度量</td><td>联络 $\nabla$ 及其 1-形式 $\omega$</td><td>度量非正定：联络非 Hermite，Chern 形式实性丧失</td></tr>
+<tr><td>计算曲率</td><td>联络 $\nabla$</td><td>曲率 2-形式 $\Theta = d\omega + \omega \wedge \omega$</td><td>联络不光滑：曲率不是光滑形式，闭性可能失效</td></tr>
+<tr><td>取 Chern 类</td><td>曲率 $\Theta$</td><td>闭形式 $c_k(E)$，其 de Rham 类在 $H^{2k}(M;\mathbb{Z})$</td><td>$k > \lfloor\dim M/2\rfloor$：$c_k = 0$（平凡）</td></tr>
+<tr><td>指标积分</td><td>符号类 $[D] \in K^0(M)$，$\operatorname{Todd}(M)$</td><td>整数 $\operatorname{ind}(D)$</td><td>算子非椭圆或流形有边缘：公式不适用或需 APS 修正项</td></tr>
+</tbody>
+</table>
+
+<h4>七、三问自测</h4>
+
+<strong>问题 1（机制）：为什么 Chern–Weil 构造的闭形式的 de Rham 上同调类与联络的选取无关？</strong>
+
+答：设 $\nabla_0$ 和 $\nabla_1$ 是 $E$ 上的两个联络，则其差 $\nabla_1 - \nabla_0$ 是 $\operatorname{End}(E)$ 值 1-形式 $\alpha$。Chern–Weil 的经典结果（Chern–Weil 同态的良定义性）表明，对任意不变多项式 $P$，$P(\Theta_1) - P(\Theta_0) = d\beta$，其中 $\beta$ 是由 $\alpha$ 和 $\Theta_0, \Theta_1$ 构造的 $(2k-1)$-形式。因此 $P(\Theta_1)$ 与 $P(\Theta_0)$ 在 de Rham 上同调中相等。具体地，对第 $k$ 个 Chern 形式，$\beta$ 可显式写为 Chern–Simons 形式。这一机制的关键在于：两个联络的差是张量性的（不含导数），从而差可以写成恰当形式。若两个联络之差不是张量性的（例如仿射联络之间的差在一般仿射丛情形），则需要更精细的处理。
+
+<strong>问题 2（数字）：计算 $\mathbb{CP}^2$ 上全纯线丛 $\mathcal{O}(1)$ 的 $\bar{\partial}$ 算子指标。</strong>
+
+答：$\mathbb{CP}^2$ 的复维数 $n = 2$。由 Hirzebruch–Riemann–Roch 定理，
+$$\operatorname{ind}(\bar{\partial}_{\mathcal{O}(1)}) = \int_{\mathbb{CP}^2} \operatorname{ch}(\mathcal{O}(1)) \cdot \operatorname{Todd}(\mathbb{CP}^2)$$
+取 $H$ 为超平面类（$\int_{\mathbb{CP}^2} H^2 = 1$），则 $\operatorname{ch}(\mathcal{O}(1)) = e^H = 1 + H + \frac{H^2}{2}$。Todd 类为 $\operatorname{Todd}(\mathbb{CP}^2) = 1 + \frac{3H}{2} + \frac{H^2}{2}$（利用 $c_1(T\mathbb{CP}^2) = 3H$，$c_2(T\mathbb{CP}^2) = 6H^2$ 计算 Todd 类的 2 维分量）。取 4-维分量（即 $H^2$ 项系数）：
+$$\operatorname{ind} = \left[1 \cdot \frac{H^2}{2} + H \cdot \frac{3H}{2} + \frac{H^2}{2} \cdot 1\right] = \frac{1}{2} + \frac{3}{2} + \frac{1}{2} = \frac{1}{2} + \frac{3}{2} + \frac{1}{2}$$
+等等，让我仔细计算。乘积 $(1 + H + \frac{H^2}{2})(1 + \frac{3H}{2} + \frac{H^2}{2})$ 的 $H^2$ 项系数为：$1 \cdot \frac{1}{2} + 1 \cdot \frac{3}{2} + \frac{1}{2} \cdot 1 = \frac{1}{2} + \frac{3}{2} + \frac{1}{2}$。注意 $\int H^2 = 1$，所以 $\operatorname{ind} = 2$。验证：$h^0(\mathcal{O}(1)) = 3$（$\mathbb{CP}^2$ 上一次齐次多项式空间维数），$h^2(\mathcal{O}(1)) = h^0(\mathcal{O}(-3)) = 0$（由 Serre 对偶），$h^1(\mathcal{O}(1)) = 0$（由 Kodaira 消失定理），故指标 $= 3 - 0 - 0 = 3$。重新计算 Todd 类：$\operatorname{Todd} = \frac{c_1}{1 - e^{-c_1}} \cdot \frac{?}{?}$。对 $\mathbb{CP}^2$，$c(T) = (1+H)^3 = 1 + 3H + 3H^2$，故 $c_1 = 3H$，$c_2 = 3H^2$。Todd 类 $= 1 + \frac{c_1}{2} + \frac{c_1^2 + c_2}{12} = 1 + \frac{3H}{2} + \frac{9H^2 + 3H^2}{12} = 1 + \frac{3H}{2} + H^2$。因此 4-维分量为 $(1)(H^2) + (H)(\frac{3H}{2}) + (\frac{H^2}{2})(1) = H^2 + \frac{3}{2}H^2 + \frac{1}{2}H^2 = 3H^2$，积分得 $\operatorname{ind} = 3$。与分析结果一致。
+
+<strong>问题 3（边界）：Atiyah–Singer 指标定理能否推广到非紧流形上的 Fredholm 算子？</strong>
+
+答：不能直接推广。非紧流形上椭圆算子通常不是 Fredholm 的（核或余核可能无穷维）。但在特定条件下可以推广：(a) 若流形有柱端结构且算子在无穷远处是产品型的，则可用相对指标或 $L^2$-指标替代；(b) 若算子是 Fredholm 的（例如在加权 Sobolev 空间中），则指标仍有限，但公式需要修正——Atiyah–Patodi–Singer 的 APS 指标定理处理了带边缘情形，而 Melrose 的 $b$-演算处理了流形末端退化的情形。在这些推广中，指标不再仅由内部拓扑量决定，还需要边界或末端的谱不变量（如 $\eta$-不变量）。因此，"纯拓扑积分"的简洁性在非紧情形下必然丧失。

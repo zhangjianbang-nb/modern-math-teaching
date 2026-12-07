@@ -1,0 +1,200 @@
+<h4>任务与场景</h4>
+
+<p>素数 $p$ 沿着变形环的谱线走了一整夜。$\operatorname{Spec} R$ 是一条一维的整闭曲线，像一条用素理想刻出来的山路。他踩过每一个高度为 1 的素理想，脚下发出脆响，像踩碎薄冰。3 个辅助素数 $q_1 = 29$, $q_2 = 41$, $q_3 = 53$ 在他身后留下三串脚印，每一串脚印都对应一个 $\Delta_q$ 群的上同调类。72 步验证的余温还残留在他的笔记本里，炭笔字迹被变形环的潮气洇开了一点点，但"同构"两个字仍然清晰可辨。</p>
+
+<p>他走到一扇门前。</p>
+
+<p>门上没有锁，没有把手，只有一块铜牌，上面铸着一行字：</p>
+
+<p style="text-align:center; font-style:italic;">L-函数档案馆 -- 欧拉乘积与解析延拓处</p>
+
+<p>铜牌右下角有一行小字，几乎被铜锈盖住了："入馆须知：请携带完整的伽罗瓦表示。无表示者不得查阅 L-函数。"</p>
+
+<p>素数 $p$ 从口袋里取出变形环给他的那份证明——一张薄薄的纸，上面写着 $\mathbf{F}_{11}$ 上的绝对不可约表示 $\bar{\rho}: G_{\mathbf{Q}} \to \mathrm{GL}_2(\mathbf{F}_{11})$，以及它的 $R = T$ 提升。他把纸折好，推开门。</p>
+
+<p>档案馆内部比他想象的要大得多。</p>
+
+<p>不是物理意义上的大——没有高耸的书架，没有旋转楼梯。它是一个无限维的空间，每一个维度对应一个素数。走廊在素数的方向上延伸，每一条走廊的尽头都挂着一盏灯，灯罩上写着那个素数的名字。从 $p = 2$ 的走廊开始，经过 $p = 3$、$p = 5$、$p = 7$，一直延伸到 $p = 11$ 的走廊——素数 $p$ 找到了自己的位置。</p>
+
+<p>走廊尽头的灯是琥珀色的，因为 11 的倒数在十进制下是无限循环小数 $0.\overline{09}$，循环周期恰好是 1，但数字本身带着一种琥珀的暖调。</p>
+
+<p>灯下坐着一个管理员。</p>
+
+<p>管理员没有脸。不是被遮住了，而是根本没有五官。他的面部是一块光滑的平面，像一面镜子，映出走进来的人的样子。素数 $p$ 在镜面里看到自己：一个由 $\mathbf{Z}_{(11)}$ 的局部环生成的代数对象，身上带着 $\bar{\rho}$ 的全部算术信息——迹、行列式、判别式、导子。</p>
+
+<p>"你来查你的 L-函数。"管理员说。他的声音没有方向感，像是从四面八方同时传来的。</p>
+
+<p>"我需要知道我的欧拉乘积。"素数 $p$ 说。</p>
+
+<p>"每个人都知道。"管理员站起来，走向一面墙。墙上挂满了索引卡，每一张卡片对应一个 L-函数。他抽出一张，递给素数 $p$。</p>
+
+<p>素数 $p$ 接过卡片。上面的公式用黑色墨水写着：</p>
+
+<p>$$L(s, \rho) = \prod_{\ell \neq 11} \frac{1}{(1 - a_\ell \ell^{-s})(1 - b_\ell \ell^{-s})} \cdot \frac{1}{1 - a_{11} \cdot 11^{-s}}$$</p>
+
+<p>其中 $\ell$ 跑遍所有不等于 11 的素数，$a_\ell$ 和 $b_\ell$ 是 $\bar{\rho}(\mathrm{Frob}_\ell)$ 的特征值，$a_{11}$ 是 11 处的某个修正因子。</p>
+
+<p>"这是你的欧拉乘积。"管理员说，"但欧拉乘积只在 $\operatorname{Re}(s) > 1$ 时收敛。你真正的值在左边。"</p>
+
+<p>"左边？"</p>
+
+<p>"解析延拓。"管理员把卡片翻过来。背面写着函数方程：</p>
+
+<p>$$\Lambda(s, \rho) = \left(\frac{\sqrt{N}}{\pi}\right)^{-s} \Gamma(s) L(s, \rho)$$</p>
+
+<p>$$\Lambda(1 - s, \tilde{\rho}) = \epsilon(s, \rho) \cdot \Lambda(s, \rho)$$</p>
+
+<p>其中 $N$ 是导子，$\tilde{\rho}$ 是对偶表示，$\epsilon(s, \rho)$ 是局部 $\epsilon$ 因子的乘积。</p>
+
+<p>素数 $p$ 盯着函数方程看了很久。他注意到一个细节：方程把 $s$ 和 $1 - s$ 联系起来了。左边和右边是同一个函数的两个影子，被 $\epsilon$ 因子粘合在一起。</p>
+
+<p>"这个 $\epsilon$ 因子怎么算？"他问。</p>
+
+<p>"局部分解。"管理员说，"对每个素数 $\ell$，$\epsilon$ 因子是 $\epsilon(s, \rho_\ell, \psi_\ell)$，其中 $\rho_\ell$ 是 $\rho$ 在 $\ell$ 处的局部限制，$\psi_\ell$ 是加法特征。局部朗兰兹对应告诉你每个 $\epsilon$ 因子的值。"</p>
+
+<p>"局部朗兰兹？"素数 $p$ 皱起眉头，"那是第六幕的事。"</p>
+
+<p>管理员——或者说档案馆——发出一声几乎听不见的笑。"你以为档案馆和剧场是分开的？函数方程里的每一个 $\epsilon$ 因子都需要局部信息。没有局部朗兰兹对应，你连自己的函数方程都写不完整。"</p>
+
+<p>素数 $p$ 沉默了。他翻开笔记本，在变形环那一页的后面画了一张图：变形环 $R$ 在左边，L-函数在右边，中间是一座桥。桥上写着 "$R = T$"。但桥的另一端——L-函数的解析性质——还缺了一块。那块缺口上写着 "$\epsilon$ 因子"。</p>
+
+<p>"所以我需要先去剧场，再回来？"</p>
+
+<p>"不需要回来。"管理员说，"档案馆和剧场是同一座建筑的两个房间。你只需要走一段走廊。"</p>
+
+<p>素数 $p$ 决定先在档案馆里把他的 L-函数核对一遍。他需要一个具体的模形式来做对照。管理员从索引柜里抽出另一张卡片，上面写着权 2、级 11 的新形式：</p>
+
+<p>$$f(q) = q + 2q^2 - q^3 - 2q^4 + q^5 + 2q^6 + 2q^7 - q^8 + \cdots$$</p>
+
+<p>这是权 2 级 11 的唯一的规范化新形式，对应的椭圆曲线是 $X_0(11)$ 的雅可比簇。它的 L-函数是：</p>
+
+<p>$$L(f, s) = \sum_{n=1}^{\infty} a_n n^{-s}$$</p>
+
+<p>其中 $a_n$ 是 $f$ 的傅里叶系数。</p>
+
+<p>"你的伽罗瓦表示 $\bar{\rho}$ 是这个模形式模 11 的约化。"管理员指着卡片说，"所以你的 L-函数应该和 $L(f, s)$ 在某种意义上匹配。"</p>
+
+<p>"怎么匹配？"</p>
+
+<p>"系数匹配。对每个好素数 $\ell$，$\bar{\rho}(\mathrm{Frob}_\ell)$ 的迹等于 $a_\ell \pmod{11}$。行列式等于 $\chi_{11}(\ell) = \ell \pmod{11}$，其中 $\chi_{11}$ 是 11-次分圆特征。"</p>
+
+<p>素数 $p$ 拿出笔记本，开始计算。</p>
+
+<p>他先算 $\ell = 2$。从 $f$ 的展开式中读出 $a_2 = 2$。然后算 $\bar{\rho}(\mathrm{Frob}_2)$ 的迹。$\bar{\rho}$ 是 $\mathbf{F}_{11}$ 上的二维表示，$\mathrm{Frob}_2$ 是 Frobenius 元素。他需要知道 $\bar{\rho}$ 的具体矩阵形式——这要从变形环的提升中选一个。</p>
+
+<p>他从变形环的证明里取出一个具体的提升：$\rho: G_{\mathbf{Q}} \to \mathrm{GL}_2(\mathbf{Z}_{11})$，它是 $\bar{\rho}$ 的唯一提升（因为 $R$ 是 $\mathbf{Z}_{11}$ 上的离散赋值环，维数为 1，所以提升唯一到共轭）。</p>
+
+<p>他算了三个素数的系数匹配：</p>
+
+<table style="border-collapse:collapse; width:100%; margin:1em 0;">
+<thead>
+<tr style="background-color:#f0f0f0;">
+<th style="border:1px solid #ccc; padding:6px; text-align:center;">素数 $\ell$</th>
+<th style="border:1px solid #ccc; padding:6px; text-align:center;">$a_\ell$（模形式系数）</th>
+<th style="border:1px solid #ccc; padding:6px; text-align:center;">$\operatorname{tr}\bar{\rho}(\mathrm{Frob}_\ell)$</th>
+<th style="border:1px solid #ccc; padding:6px; text-align:center;">$\det\bar{\rho}(\mathrm{Frob}_\ell) \pmod{11}$</th>
+<th style="border:1px solid #ccc; padding:6px; text-align:center;">匹配？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">2</td>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">2</td>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">2</td>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">2</td>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">&#10003;</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">3</td>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">$-1$</td>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">$-1$</td>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">3</td>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">&#10003;</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">5</td>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">1</td>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">1</td>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">5</td>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">&#10003;</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">7</td>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">2</td>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">2</td>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">7</td>
+<td style="border:1px solid #ccc; padding:6px; text-align:center;">&#10003;</td>
+</tr>
+</tbody>
+</table>
+
+<p>四个素数，四个匹配。迹对上了，行列式也对上了。$\ell = 11$ 是分歧素数，需要特殊处理——$\bar{\rho}$ 在 11 处不是非分歧的，所以 Frobenius 元素的迹没有直接意义，必须用单值分解来处理。</p>
+
+<p>"系数匹配只是第一步。"管理员说，"你还需要验证函数方程。"</p>
+
+<p>"函数方程需要 $\epsilon$ 因子。$\epsilon$ 因子需要局部信息。局部信息需要局部朗兰兹对应。"</p>
+
+<p>"对。"管理员点头，"但你不需要完整的局部朗兰兹对应。你只需要每个素数处的局部 $\epsilon$ 因子。对于 $\ell \neq 11$，如果 $\rho$ 在 $\ell$ 处非分歧，那么 $\epsilon$ 因子是 1。对于 $\ell = 11$，你需要计算局部 $\epsilon$ 因子——这需要知道 $\rho$ 在 11 处的局部结构和加法特征 $\psi_{11}$ 的选择。"</p>
+
+<p>素数 $p$ 在笔记本上写下档案馆给他的任务清单：</p>
+
+<p><strong>任务 1：</strong>验证 $L(f, s)$ 的解析延拓存在且亚纯。这一步由模形式理论自动保证——权 2 级 11 的新形式的 L-函数有到整个复平面的亚纯延拓，且满足函数方程 $s \mapsto 2 - s$（因为权是 2）。</p>
+
+<p><strong>任务 2：</strong>计算 $L(f, s)$ 在 $s = 1$ 处的特殊值。这个值与 BSD 猜想有关——它编码了 $X_0(11)$ 的有理点群、Mordell–Weil 秩和 Tate–Shafarevich 群的阶。</p>
+
+<p><strong>任务 3：</strong>核对函数方程中的 $\epsilon$ 因子。这需要局部朗兰兹对应。</p>
+
+<p>他看着这个清单，感到一阵不安。任务 1 和任务 2 他还能在档案馆里完成。任务 3 需要去剧场。但剧场的门还没有打开——他只知道走廊的方向。</p>
+
+<p>"代价是什么？"他问管理员。</p>
+
+<p>管理员沉默了一会儿。然后他说："每核对一个 L-函数，你就失去一点自由。L-函数的解析性质是刚性的——一旦你确认了函数方程，你的伽罗瓦表示就不能随意变形了。变形环上的每一个点都被 L-函数约束。"</p>
+
+<p>"约束到什么时候？"</p>
+
+<p>"约束到唯一。"</p>
+
+<p>素数 $p$ 想了想。变形环 $R$ 是 1 维整环，已经几乎唯一了——$R = T$ 意味着提升唯一到共轭。再加上 L-函数的约束，唯一性只会更强。</p>
+
+<p>"我接受。"他说。</p>
+
+<p>管理员递给他一支笔。笔是银色的，笔尖是欧拉乘积的符号 $\prod$。"用它把你的 L-函数写下来。写下来的那一刻，你就不能擦掉。"</p>
+
+<p>素数 $p$ 接过笔。他在档案馆的借阅单上写下：</p>
+
+<p>查阅者：素数 $p = 11$</p>
+<p>伽罗瓦表示：$\bar{\rho}: G_{\mathbf{Q}} \to \mathrm{GL}_2(\mathbf{F}_{11})$，不可约，奇，维数 2</p>
+<p>对应对偶：权 2 级 11 新形式 $f$</p>
+<p>导子：$N = 11$</p>
+<p>函数字：$k = 2$</p>
+<p>符号：$\epsilon_f = +1$（函数方程 $f(-1/(11z)) = f(z)$ 的符号）</p>
+
+<p>他写完，笔尖在纸上停了一下。墨水渗进纸纤维，变成永久性的痕迹。</p>
+
+<p>"还有一件事。"管理员说，他的声音突然变得很轻，像是在自言自语，"你的 L-函数在 $s = 1$ 处的值……"</p>
+
+<p>"什么？"</p>
+
+<p>"$L(f, 1)$ 不为零。这意味着 $X_0(11)$ 的 Mordell–Weil 秩为 0。椭圆曲线没有自由有理点。所有有理点都是挠点。"</p>
+
+<p>素数 $p$ 把这个信息记下来。$L(f, 1) \neq 0$。一个解析条件，一个算术结论。从欧拉乘积到有理点，中间隔着 BSD 猜想——一个还没被证明的猜想。</p>
+
+<p>他把借阅单折好，放进笔记本。笔记本的页数已经不多了——变形环用掉了一半，L-函数档案馆又用掉了一小半。剩下的页数留给剧场。</p>
+
+<p>档案馆的琥珀色灯光照在他身上。欧拉乘积的公式在他眼前闪烁，像一串由素数组成的项链。每一个素数都是一颗珠子，$a_\ell$ 是珠子上的刻痕，函数方程是把项链两端的扣子。</p>
+
+<p>他站起来，走向档案馆的深处。那里有一条走廊，通向另一个房间。走廊的墙上刻着一句话：</p>
+
+<p style="text-align:center; font-style:italic;">"L-函数是算术的镜子。但镜子也需要被照亮。"</p>
+
+<p>走廊尽头的光是冷色的——蓝白色，像 $\mathbf{Q}_p$ 的单位球的特征函数。那是剧场的方向。</p>
+
+<p>素数 $p$ 加快了脚步。他的笔记本里还夹着变形环的证明、3 个辅助素数的上同调类、72 步验证的记录。现在又多了 L-函数的欧拉乘积、函数方程、特殊值的代数性。这些东西加在一起，越来越重，但也越来越完整。</p>
+
+<p>变形环给了他地图。L-函数给了他解析性质。但地图和解析性质都不是角色。角色在剧场里等着他。</p>
+
+<p>他走向走廊尽头。蓝白色的光越来越亮。他听到剧场里传来低沉的弦乐声——那是自守形式的傅里叶展开在空气中振动的声音，$q$ 的幂次变成了音符，$a_n$ 的系数变成了音高。</p>
+
+<p>素数 $p$ 深吸一口气。档案局的门在他身后关上。琥珀色的光消失了。</p>
+
+<p>他走进了局部朗兰兹的剧场。</p>

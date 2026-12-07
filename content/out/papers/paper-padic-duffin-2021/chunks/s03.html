@@ -1,0 +1,150 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>本节逐词拆解 Kristensen 与 Laursen (2021) 的核心定理。我们首先给出主公式的完整形式，再对每个符号进行精确定义，随后沿证明的逻辑链条追溯推导脉络，最后说明公式在哪些条件下失效或需要修正。</p>
+
+<h4>3.1 主公式及其逐符号释义</h4>
+
+<p>论文的核心结果可以表述为以下定理：</p>
+
+<p><strong>定理（p 进 Duffin–Schaeffer 猜想）。</strong> 设 $p$ 为固定素数，$\psi: \mathbb{N} \to \mathbb{R}_{\geq 0}$ 为任意权函数。定义集合</p>
+
+$$W(\psi) = \left\{x \in \mathbb{Z}_p : \left|x - \frac{a}{q}\right|_p < \frac{\psi(q)}{q} \text{ 对无穷多既约分数 } \frac{a}{q} \text{ 成立}\right\}$$
+
+<p>则</p>
+
+$$\mu_p\bigl(W(\psi)\bigr) = 1 \quad \Longleftrightarrow \quad \sum_{q=1}^{\infty} \phi(q)\,\psi(q) = \infty$$
+
+<p>其中 $\mu_p$ 为 $\mathbb{Z}_p$ 上的归一化 Haar 测度，$\phi$ 为 Euler phi 函数。下面逐一解释每个符号。</p>
+
+<p><strong>$p$：</strong>一个固定的素数。它决定了 p 进绝对值 $|\cdot|_p$ 的定义：对非零有理数 $r = p^k \cdot m/n$（其中 $p \nmid m$，$p \nmid n$），定义 $|r|_p = p^{-k}$，并令 $|0|_p = 0$。这个绝对值满足强三角不等式（ultrametric inequality）：</p>
+
+$$|x + y|_p \leq \max\bigl(|x|_p,\, |y|_p\bigr)$$
+
+<p>等号在 $|x|_p \neq |y|_p$ 时自动成立，在 $|x|_p = |y|_p$ 时也可能成立。这一性质是 p 进理论与实数理论最本质的分岔点：它使得 $\mathbb{Q}_p$ 中的球具有"任意两点为球心则必包含第三点"的树状嵌套结构，从而大幅简化了覆盖与分离的组合估计。</p>
+
+<p><strong>$\mathbb{Z}_p$：</strong>$p$ 进整数环，即 $\{x \in \mathbb{Q}_p : |x|_p \leq 1\}$。它是紧致的加法群，在归一化 Haar 测度 $\mu_p$ 下总测度为 1。论文将问题限制在 $\mathbb{Z}_p$ 上而非整个 $\mathbb{Q}_p$，这是因为 $\mathbb{Z}_p$ 上的 Haar 测度是概率测度，且 $\mathbb{Z}_p$ 包含了所有 $p$ 进整数——即 $p$ 进连分数展开的自然定义域。</p>
+
+<p><strong>$a/q$：</strong>既约分数，满足 $a \in \mathbb{Z}$，$q \in \mathbb{N}$，$\gcd(a, q) = 1$。注意这里的 $a/q$ 是通过自然嵌入 $\mathbb{Q} \hookrightarrow \mathbb{Q}_p$ 视为 $\mathbb{Q}_p$ 中的元素。对给定的 $q$，满足 $\gcd(a, q) = 1$ 且 $a \in \{0, 1, \ldots, q-1\}$ 的 $a$ 恰有 $\phi(q)$ 个，因此分母为 $q$ 的既约分数在 $\mathbb{Z}_p$ 中对应 $\phi(q)$ 个点。</p>
+
+<p><strong>$\psi(q)$：</strong>权函数（approximating function），从正整数映射到非负实数。它控制逼近的"精度"：分母为 $q$ 的球 $B_p(a/q, \psi(q)/q)$ 的半径为 $\psi(q)/q$。关键限制在于 $\psi$ 仅依赖于分母 $q$，不依赖于分子 $a$——这是 Duffin–Schaeffer 框架的固有限制，与经典 Khintchine 定理中 $\psi$ 的角色完全平行。</p>
+
+<p><strong>$\phi(q)$：</strong>Euler phi 函数，$\phi(q) = \#\{a \in \{1, \ldots, q\} : \gcd(a, q) = 1\}$。它出现在发散条件 $\sum_q \phi(q)\psi(q)$ 中，其作用是"去重"：分母为 $q$ 的既约分数共有 $\phi(q)$ 个，每个对总测度贡献约 $\psi(q)/q$（由 p 进球的测度公式），因此分母为 $q$ 的层的总贡献约为 $\phi(q) \cdot \psi(q)/q$。发散条件 $\sum \phi(q)\psi(q) = \infty$ 等价于 $\sum \phi(q)\psi(q)/q = \infty$ 乘以某个常数因子，但精确的等价性需要仔细论证——这正是论文的核心技术困难所在。</p>
+
+<p><strong>$\mu_p$：</strong>$\mathbb{Z}_p$ 上的归一化 Haar 测度。对于半径为 $p^{-k}$ 的球 $B_p(\alpha, p^{-k}) = \{x \in \mathbb{Z}_p : |x - \alpha|_p < p^{-k}\}$，其测度为 $\mu_p(B_p(\alpha, p^{-k})) = p^{-k}$。更一般地，对任意半径 $r = \psi(q)/q$（不一定是 $p$ 的负整数幂），球的测度等于包含该球的最小 $p$ 进球的测度，即 $p^{-\lceil \log_p(1/r) \rceil}$。这一离散性使得 p 进测度论与实数测度论有本质差异：在 $\mathbb{R}$ 上，球半径可以连续变化；在 $\mathbb{Q}_p$ 上，球的半径只能取 $p$ 的整数幂次。</p>
+
+<h4>3.2 变量汇总表</h4>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值范围</th>
+<th>在证明中的角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$p$</td>
+<td>固定素数</td>
+<td>$p \in \{2, 3, 5, \ldots\}$</td>
+<td>定义 $|\cdot|_p$ 与 $\mathbb{Q}_p$ 的拓扑</td>
+</tr>
+<tr>
+<td>$q$</td>
+<td>分母</td>
+<td>$q \in \mathbb{N} = \{1, 2, 3, \ldots\}$</td>
+<td>逼近问题的分层参数</td>
+</tr>
+<tr>
+<td>$a$</td>
+<td>分子</td>
+<td>$a \in \mathbb{Z}$，$\gcd(a,q)=1$</td>
+<td>确定有理逼近点 $a/q$</td>
+</tr>
+<tr>
+<td>$\psi(q)$</td>
+<td>权函数</td>
+<td>$\psi: \mathbb{N} \to \mathbb{R}_{\geq 0}$</td>
+<td>控制逼近半径 $\psi(q)/q$</td>
+</tr>
+<tr>
+<td>$\phi(q)$</td>
+<td>Euler phi 函数</td>
+<td>$\phi(q) \in \mathbb{N}$</td>
+<td>计算分母为 $q$ 的既约分数个数</td>
+</tr>
+<tr>
+<td>$\mu_p$</td>
+<td>归一化 Haar 测度</td>
+<td>$\mathbb{Z}_p$ 上的概率测度</td>
+<td>度量"几乎处处"</td>
+</tr>
+<tr>
+<td>$|x - a/q|_p$</td>
+<td>p 进绝对值</td>
+<td>$\in \{0\} \cup \{p^k : k \in \mathbb{Z}\}$</td>
+<td>逼近的精度度量</td>
+</tr>
+<tr>
+<td>$W(\psi)$</td>
+<td>可逼近点集</td>
+<td>$W(\psi) \subseteq \mathbb{Z}_p$</td>
+<td>定理的主对象</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>3.3 推导脉络</h4>
+
+<p>证明的整体策略可以概括为"在超度量设置中重建 Koukoulopoulos–Maynard 的组合-解析框架"。下面沿逻辑链条展开关键步骤。</p>
+
+<p><strong>第一步：坏集的定义与 Borel–Cantelli 类比。</strong> 定义坏集</p>
+
+$$R_q = \bigcup_{\substack{a=1 \\ \gcd(a,q)=1}}^{q} B_p\!\left(\frac{a}{q},\, \frac{\psi(q)}{q}\right)$$
+
+<p>其中 $B_p(\alpha, r) = \{x \in \mathbb{Z}_p : |x - \alpha|_p < r\}$。则 $W(\psi)$ 的补集（即不可逼近点集）为</p>
+
+$$\mathbb{Z}_p \setminus W(\psi) = \limsup_{q \to \infty} R_q^c \text{ 的补} = \left\{x : x \notin R_q \text{ 对充分大 } q\right\}^c$$
+
+<p>更精确地说，$x \notin W(\psi)$ 当且仅当存在 $Q(x)$ 使得对所有 $q > Q(x)$，$x$ 不属于 $R_q$。因此证明 $\mu_p(W(\psi)) = 1$ 等价于证明 $\mu_p(\limsup_{q} R_q^c) = 0$，即几乎所有点最终都进入某个 $R_q$。</p>
+
+<p>在经典 Khintchine 定理（非 Duffin–Schaeffer）中，如果各层 $R_q$ 相互独立，Borel–Cantelli 引理直接给出结论。但 Duffin–Schaeffer 设置中不同分母的球之间存在大量重叠——例如 $q$ 和 $q' = 2q$ 对应的球可能相交——因此不能简单套用独立性。Koukoulopoulos–Maynard 在实数情形中通过引入"图论"方法处理这种相关性；Kristensen–Laursen 在 p 进情形中利用超度量的嵌套结构实现了类似目标，但技术路径不同。</p>
+
+<p><strong>第二步：p 进球的嵌套结构。</strong> 这是 p 进设置相对于实数情形的关键简化。在 $\mathbb{R}$ 中，两个有理数 $a/q$ 和 $a'/q'$ 之间的欧氏距离可以任意小（当 $|qq'|$ 很大时），因此球之间的包含关系很复杂。但在 $\mathbb{Q}_p$ 中，两个有理数 $a/q$ 和 $a'/q'$ 的 p 进距离 $|a/q - a'/q'|_p$ 只能取 $p$ 的整数幂次（或为零），并且由以下公式精确控制：</p>
+
+$$\left|\frac{a}{q} - \frac{a'}{q'}\right|_p = p^{-v_p(aq' - a'q)}$$
+
+<p>其中 $v_p(n)$ 表示 $n$ 的 $p$ 进赋值（即整除 $n$ 的最高 $p$ 幂次）。这个公式将 p 进距离与整除性直接联系起来：当 $q | q'$ 时，$aq' - a'q$ 被 $q$ 整除，因此 $|a/q - a'/q'|_p$ 受到 $q$ 的控制。这种整除关系在实数情形中没有对应物。</p>
+
+<p><strong>第三步：分母的分层与 sieve。</strong> 论文将正整数按 $p$ 进赋值分层。定义</p>
+
+$$\mathbb{N}_k = \{q \in \mathbb{N} : v_p(q) = k\}$$
+
+<p>对每一层 $\mathbb{N}_k$，分母为 $k$ 的有理数 $a/q$ 在 $\mathbb{Z}_p$ 中的分布具有特殊结构：$q = p^k \cdot m$（$p \nmid m$）时，$a/q$ 的 p 进展开的"精度"由 $m$ 控制，而 $p^k$ 决定了 $a/q$ 落在哪个 $p^{-k}$ 精度的球中。论文对每一层分别估计坏集的测度，然后利用层间的嵌套关系将各层估计组装成全局结论。</p>
+
+<p><strong>第四步：发散条件驱动主估计。</strong> 假设 $\sum_q \phi(q)\psi(q) = \infty$。论文证明，在此条件下，可以通过精细的 sieve 不等式（适配超度量设置）证明坏集的测度为零。具体而言，对任意有限子集 $S \subset \mathbb{N}$ 和任意 $\epsilon > 0$，需要构造一个覆盖使得</p>
+
+$$\mu_p\!\left(\bigcup_{q \in S} R_q\right) \geq 1 - \epsilon$$
+
+<p>这需要对分母之间的整除偏序进行精细分析。关键引理涉及对满足 $q | q'$ 的分数对 $(a/q, a'/q')$ 的计数估计，利用 $\phi$ 函数的乘积性质和 $p$ 进赋值的加法性质将问题归结为数论函数求和。</p>
+
+<p><strong>第五步：逆向蕴含。</strong> 若 $\sum_q \phi(q)\psi(q) < \infty$，则由 p 进版本的 Borel–Cantelli 引理（利用超度量下球的测度公式 $\mu_p(B_p(a/q, \psi(q)/q)) \leq \phi(q) \cdot \psi(q)/q \cdot C_p$，其中 $C_p$ 为仅依赖于 $p$ 的常数），得到 $\mu_p(W(\psi)) = 0$。这个方向的证明相对直接，主要困难在于正向蕴含。</p>
+
+<h4>3.4 边界条件与失效情形</h4>
+
+<p>主公式在以下条件下失效或需要修正：</p>
+
+<p><strong>（1）权函数依赖分子。</strong> 若将 $\psi(q)$ 替换为 $\psi(x, q)$（允许逼近半径依赖于目标点 $x$），则发散条件 $\sum \phi(q)\psi(q) = \infty$ 不再是正确的判据。此时问题变为"逐点型"Duffin–Schaeffer 问题，已知的最强结果（在实数情形中由 Koukoulopoulos–Maynard 处理）需要额外的正则性假设。论文未给出统一数值来处理这种推广。</p>
+
+<p><strong>（2）多维或函数域推广。</strong> 定理仅对 $\mathbb{Q}_p$ 的标量情形成立。在 $\mathbb{Q}_p^n$（$n \geq 2$）上，有理点的分布更加复杂，超度量的球嵌套结构不再能简单地分解为一维情形的直积。在函数域 $\mathbb{F}_q((t^{-1}))$ 上的类比是已知的（由 de Mathan 等人发展），但 Kristensen–Laursen 的证明未显式处理函数域设置。</p>
+
+<p><strong>（3）$p$ 进绝对值的离散性导致的精度损失。</strong> 在 $\mathbb{Q}_p$ 中，$|x - a/q|_p$ 只能取离散值 $\{0, 1, p^{-1}, p^{-2}, \ldots\}$。这意味着不等式 $|x - a/q|_p < \psi(q)/q$ 实际上等价于 $|x - a/q|_p \leq p^{-\lceil \log_p(q/\psi(q)) \rceil}$（当 $\psi(q)/q$ 不是 $p$ 的负整数幂时）。这种离散性在 $\psi(q)/q$ 很小时会导致"精度跳跃"——半径从 $p^{-k}$ 跳到 $p^{-(k+1)}$ 时，测度从 $p^{-k}$ 跳到 $p^{-(k+1)}$，跳跃因子为 $p$。这在估计中引入了一个因子 $p/(p-1)$ 的损失，但不影响收敛性判据。</p>
+
+<p><strong>（4）$\psi(q)$ 单调性的缺失。</strong> 经典 Khintchine 定理要求 $\psi(q)$ 单调递减（在实数情形中这是必要的）。在 Duffin–Schaeffer 框架中，$\psi$ 不需要单调性——这恰恰是 Duffin–Schaeffer 比 Khintchine 更困难的原因。Kristensen–Laursen 的证明不要求 $\psi$ 单调，但这一灵活性是以组合估计的复杂性为代价的：非单调的 $\psi$ 可能导致某些层的坏集测度估计需要更精细的分层处理。</p>
+
+<p><strong>（5）$p$ 依赖性问题。</strong> 虽然定理对每个固定的素数 $p$ 成立，但证明中的常数可能依赖于 $p$。特别是，当 $p$ 很大时，$\mathbb{Z}_p$ 中分母为 $q$（$p \nmid q$）的有理点的分布更加"均匀"，超度量的嵌套结构的简化效果减弱。论文未给出关于常数 $p$ 依赖性的显式估计。</p>
+
+<p>总结而言，Kristensen–Laursen 的主公式 $\mu_p(W(\psi)) = 1$ 当 $\sum \phi(q)\psi(q) = \infty$ 是经典 Duffin–Schaeffer 猜想在 p 进度量空间中的精确类比。其证明的核心机制是利用 $\mathbb{Q}_p$ 的超度量结构将分母之间的整除关系转化为球的嵌套关系，从而将实数情形中复杂的间隙估计简化为组合计数问题。这一机制在标量、单素数、权函数仅依赖分母的条件下完全有效，超出此范围则需要额外的技术工具或尚未解决的困难。</p>

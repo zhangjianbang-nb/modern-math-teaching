@@ -1,0 +1,190 @@
+<h3>五、证据链、与前序工作的差异</h3>
+
+<p>Manolescu 2016 年发表于 <em>Journal of the American Mathematical Society</em> 的工作，其核心论证可以拆解为五个逻辑环节，每个环节都依赖前序工作的特定成果，同时在关键点上进行了本质性的改写。本节逐一审查这五环，给出前提、计算、结论与可能的漏洞，然后与前序工作进行系统对比，最后讨论证据链的闭环与局限。</p>
+
+<h4>5.1 第一环：Pin(2)-等变 Seiberg–Witten Floer 同调的定义与良定义性</h4>
+
+<p><strong>前提。</strong>Freedman 1982 对单连通闭拓扑四维流形的分类，以及 Donaldson 1983 关于正定交截形式的结果，表明四维拓扑与光滑范畴之间存在深刻鸿沟。但在三维与四维的交界处，Seiberg–Witten 方程提供了从四维规范理论中提取三维信息的桥梁。Kronheimer 与 Mrowka 在 1994–2004 年间建立了 Seiberg–Witten Floer 同调（SWFH）的完整理论框架，对带 $b_2^+ > 0$ 的四维流形，利用 SW 模空间的紧化与有限维近似，构造了三维流形的 Floer 同调群。Frøyshov 在 2001–2004 年间进一步将 SWFH 与 $b_2^+ = 0$ 的情形（即同调球面）联系起来，引入了修正项（correction term）$h$ 作为同调配边不变量。</p>
+
+<p>Manolescu 的出发点是：当三维流形 $Y$ 是同调球面时，其 SWFH 退化为一个有限维向量空间，但携带额外的对称性——具体地说，$Y$ 上的 spin$^c$ 结构在 $b_2^+ = 0$ 时自然诱导出一个 Pin(2) 作用。Pin(2) 是 $SU(2)$ 的子群，由单位圆 $\{e^{i\theta}\}$ 与共轭元 $\mathbb{Z}/2$ 半直积而成，即 $U(1) \rtimes \mathbb{Z}/2$。这个群在四维规范理论中出现的根源是：$SU(2)$ 上的四维规范场在自对偶条件下，其规范群的复化作用包含一个 $U(1)$ 因子和一个反全纯对合。</p>
+
+<p><strong>计算。</strong>Manolescu 对带 spin 结构的 rational homology 3-sphere $Y$，构造了一个 Pin(2)-等变谱 $\mathrm{SWF}(Y)$，使得其 Pin(2)-等变上同调 $\widetilde{HF}^{*,*}_{\mathrm{Pin}(2)}(\mathrm{SWF}(Y))$ 是一个有限生成的 $\mathbb{F}_2[U]$-模，其中 $U$ 是次数为 $-4$ 的生成元（来自 $H^*(B\mathrm{Pin}(2); \mathbb{F}_2)$ 的多项式环）。关键的技术步骤包括：</p>
+
+<p>(a) 利用 Furuta 1995 的有限维近似方法，将 Seiberg–Witten 方程的解空间限制在一个有限维不变子空间中，使得 Pin(2) 作用可以忠实地作用在这个有限维对象上。</p>
+
+<p>(b) 证明这个有限维近似的选取（包括度量、扰动、截断参数的选择）不影响等变同调的同构类。这一步骤的困难在于：Pin(2) 不是连通群（它有一个 $\pi_0 = \mathbb{Z}/2$ 的成分），因此不能简单地用连通群的表示论来消除歧义。Manolescu 需要证明，不同的选择导致的等变同调之间存在 Pin(2)-等变的同构，这比通常的 Floer 同调不变性多了一层要求。</p>
+
+<p>(c) 建立 blow-up 公式的等变版本：当对 $Y$ 进行 surgery 或改变 spin$^c$ 结构时，等变 SWFH 之间的映射关系与通常 SWFH 之间的映射关系兼容，但需要追踪 Pin(2) 作用的细节。</p>
+
+<p><strong>结论。</strong>Pin(2)-等变 SWFH 是一个良定义的不变量，不依赖于辅助结构的选取。</p>
+
+<p><strong>可能的漏洞。</strong>这一环的技术难度最高。Pin(2) 等变上同调与通常的 $S^1$ 等变上同调（如 Heegaard Floer 同调中的 $u$-映射）有本质区别：Pin(2) 包含一个非平凡的 $\mathbb{Z}/2$ 成分，使得等变上同调不再是 $\mathbb{F}_2[U]$-模的简单范畴，而需要考虑 $\mathbb{Z}/2$ 作用的交叉结构。Manolescu 在论文中通过仔细分析 Pin(2)-谱的 Tate 谱序列来处理这个问题，但这一部分的计算相当复杂，需要读者对 Pin(2) 的表示论有深入理解。此外，有限维近似的存在性依赖于 Furuta 1995 的单调性引理（monotonicity lemma），而该引理在 Pin(2) 等变设置下需要重新验证。</p>
+
+<h4>5.2 第二环：$\alpha$ 不变量是同伦配边不变量</h4>
+
+<p><strong>前提。</strong>第一环建立了 Pin(2)-等变 SWFH 的良定义性。现在需要从这个等变同调中提取一个数值不变量，使其在同伦配边（homology cobordism）意义下不变。回忆：两个 rational homology 3-sphere $Y_0$ 和 $Y_1$ 称为同伦配边，如果存在一个 4-流形 $W$，其边界为 $Y_0 \sqcup (-Y_1)$，且 $H_*(W; \mathbb{Q}) \cong H_*(S^1 \times S^2; \mathbb{Q})$（即 $W$ 具有与 $S^1 \times S^2$ 相同的有理同调）。</p>
+
+<p><strong>计算。</strong>Manolescu 定义 $\alpha$ 不变量的方式如下。对于同调球面 $Y$，其 Pin(2)-等变 SWFH 的 Floer 同调 $HF_*(Y)$ 在某个特定的绝对 $\mathbb{Z}/4$-分次（absolute $\mathbb{Z}/4$-grading）下有一个特定的结构。具体来说，$\alpha(Y)$ 定义为使得 $HF_*(Y)$ 在分次 $d$ 处非零的最小偶数分次 $d$ 满足 $d \leq -2$ 时的某个修正值。更精确地说：</p>
+
+<p>$$\alpha(Y) = \min\{d \in 2\mathbb{Z} \mid d \leq -2, \; HF_d(Y, \mathfrak{s}) \neq 0\}$$</p>
+
+<p>其中 $\mathfrak{s}$ 是 $Y$ 上的 spin 结构，分次取模 4 后提升到整数。这个定义直接类比于 Frøyshov 的修正项 $h$，但关键区别在于：Frøyshov 的 $h$ 不变量取值于 $\mathbb{Z}$，其绝对值通常较小（对于 $S^3$ 有 $h(S^3) = 0$），而 $\alpha$ 不变量的定义中涉及 $\mathbb{Z}/4$-分次的提升，使得 $\alpha$ 在连接和（connected sum）下的行为更加规则。</p>
+
+<p>证明 $\alpha$ 是同伦配边不变量的核心工具是配边映射（map from a 4-manifold to the Floer homology）。设 $W$ 是 $Y_0$ 和 $Y_1$ 之间的同伦配边，Manolescu 构造了一个从 $W$ 的相对上同调到 $\widetilde{HF}_{\mathrm{Pin}(2)}$ 的映射，这个映射满足：如果 $W$ 是零调的（acyclic），则诱导 $Y_0$ 和 $Y_1$ 的 Floer 同调之间的同构，且保持分次结构。由此推出 $\alpha(Y_0) = \alpha(Y_1)$。</p>
+
+<p><strong>结论。</strong>$\alpha$ 是同伦配边不变量，即如果 $Y_0$ 与 $Y_1$ 同伦配边，则 $\alpha(Y_0) = \alpha(Y_1)$。</p>
+
+<p><strong>可能的漏洞。</strong>配边映射的构造需要仔细处理 Pin(2) 等变结构在四维流形上的表现。具体来说，当 $W$ 不是零调而是仅有有理同调平凡时，需要确保配边映射的良定义性不依赖于 $W$ 的具体选取。Manolescu 的处理方式是证明配边映射只依赖于 $W$ 的上同调类，这在技术上是可行的，但需要验证一系列交换图。此外，$\alpha$ 不变量的分次约定（特别是 $\mathbb{Z}/4$-分次到整数分次的提升）必须与 Frøyshov 的修正项的约定一致，否则后续的模 2 约化（第三环）会出现偏差。</p>
+
+<h4>5.3 第三环：$\alpha \bmod 2$ 等于 Rokhlin 不变量</h4>
+
+<p><strong>前提。</strong>第二环建立了 $\alpha$ 的同伦配边不变性。Rokhlin 不变量是 Rokhlin 1952 年引入的一个经典不变量：对于闭定向 3-流形 $Y$ 上的 spin 结构 $\mathfrak{s}$，取一个定义在 $Y \times [0,1]$ 上的 4-流形 $W$（满足某些边界条件），Rokhlin 不变量 $\mu(Y, \mathfrak{s}) \in \mathbb{Z}/2$ 通过签名定理（signature theorem）定义，它度量了 $W$ 上的交截形式在某个特定基下的奇偶性。</p>
+
+<p><strong>计算。</strong>Manolescu 证明 $\alpha(Y) \bmod 2 = \mu(Y, \mathfrak{s})$，即 $\alpha$ 的模 2 约化恰好等于 Rokhlin 不变量。这个结果的证明思路如下：</p>
+
+<p>(a) 首先验证 $S^3$ 上的标准 spin 结构：$\alpha(S^3) = 0$，$\mu(S^3) = 0$，两者模 2 一致。</p>
+
+<p>(b) 然后利用 Rokhlin 不变量的已知性质：Rokhlin 不变量在同伦配边下不变（这是 Rokhlin 1952 的原始结果），且在连接和下是可加的（mod 2）：$\mu(Y_0 \# Y_1) = \mu(Y_0) + \mu(Y_1) \pmod{2}$。</p>
+
+<p>(c) 关键步骤是建立 $\alpha$ 与 Rokhlin 不变量之间的直接联系。Manolescu 利用 Pin(2)-等变 SWFH 的精细结构，特别是 $\mathrm{Pin}(2)$ 作用的不动点集的分析，证明了 $\alpha$ 的模 2 约化与 Rokhlin 不变量一致。这个证明的技术核心是：Pin(2)-等变谱的某个特定等变上同调类（由 $U$-映射的像生成）在模 2 约化后，恰好编码了 Rokhlin 不变量的信息。</p>
+
+<p>更具体地，考虑 Pin(2)-等变 SWFH 的 Tate 谱序列。在这个谱序列中，$U$-映射的核与像的结构决定了 $\alpha$ 不变量的值。Manolescu 证明，当 $Y$ 是同调球面时，$U$-映射的像在分次 $-2$ 处恰好有一个特定的行为，这个行为与 Rokhlin 不变量的定义中的签名条件完全对应。</p>
+
+<p><strong>结论。</strong>$\alpha(Y) \bmod 2 = \mu(Y, \mathfrak{s})$，即 $\alpha$ 的模 2 约化等于 Rokhlin 不变量。</p>
+
+<p><strong>可能的漏洞。</strong>这一环的困难在于 Rokhlin 不变量的定义本身涉及四维流形的选取（需要选取满足特定边界条件的 4-流形），而 $\alpha$ 不变量的定义完全是三维的。因此，证明两者相等需要建立从三维到四维的某种"提升"机制。Manolescu 的处理方式是通过 Pin(2)-等变 SWFH 的内在线性代数结构来绕过这个四维依赖，这是论文最精巧的技术贡献之一。但这也意味着，如果 Pin(2)-等变 SWFH 的某个技术细节（如有限维近似的存在性）出现问题，这一环也会随之崩溃。</p>
+
+<h4>5.4 第四环：可加性 $\alpha(Y \# Y) = 2\alpha(Y)$</h4>
+
+<p><strong>前提。</strong>第二环建立了 $\alpha$ 的同伦配边不变性，第三环建立了 $\alpha \bmod 2 = \mu$。现在需要证明 $\alpha$ 在连接和下满足特定的可加性公式。注意：这里的关键不是 $\alpha(Y_0 \# Y_1) = \alpha(Y_0) + \alpha(Y_1)$（这在一般情况下不成立），而是 $\alpha(Y \# Y) = 2\alpha(Y)$，即同一个流形与自身的连接和。</p>
+
+<p><strong>计算。</strong>Manolescu 利用 Pin(2)-等变 SWFH 在连接和下的行为来证明这个公式。具体来说，对于两个同调球面 $Y_0$ 和 $Y_1$，Pin(2)-等变 SWFH 满足：</p>
+
+<p>$$\widetilde{HF}_{\mathrm{Pin}(2)}(Y_0 \# Y_1) \cong \widetilde{HF}_{\mathrm{Pin}(2)}(Y_0) \otimes \widetilde{HF}_{\mathrm{Pin}(2)}(Y_1)$$</p>
+
+<p>这个张量积分解（在适当的分次约定下）使得 $\alpha$ 在连接和下的行为变得可控。特别地，当 $Y_0 = Y_1 = Y$ 时，$\alpha(Y \# Y)$ 与 $\alpha(Y)$ 之间的关系可以通过分析张量积中 $U$-映射的行为来确定。</p>
+
+<p>Manolescu 证明的核心步骤是：如果 $Y \# Y$ 光滑地界定一个零调 4-流形 $W$，那么由配边映射的性质，$\alpha(Y \# Y) = 0$。这是因为零调 4-流形的存在意味着 $Y \# Y$ 在同伦配边意义下等价于 $S^3$（更准确地说，$Y \# Y$ 与 $S^3$ 之间的同伦配边由 $W$ 给出），而 $\alpha(S^3) = 0$。</p>
+
+<p>另一方面，由连接和下的可加性（在 $\alpha$ 的特定分次约定下），$\alpha(Y \# Y) = 2\alpha(Y)$。这个可加性的证明需要仔细追踪分次的变化：连接和 operation 在 Pin(2)-等变 SWFH 中对应于张量积，而张量积中分次的加法法则导致 $\alpha$ 值的加倍。</p>
+
+<p><strong>结论。</strong>如果 $Y \# Y$ 光滑地界定一个零调 4-流形，则 $2\alpha(Y) = 0$，即 $\alpha(Y) = 0$。</p>
+
+<p><strong>可能的漏洞。</strong>这一环的关键假设是"光滑地界定"——即 4-流形 $W$ 必须是光滑的，且 $Y \# Y$ 是 $W$ 的光滑边界。如果只要求拓扑界定（topologically bounded），则结论可能不成立。Manolescu 的论证完全在光滑范畴内进行，因此他的结论只适用于光滑界定。这与四维三角剖分猜想的开放性直接相关：如果一个流形只是拓扑地（而非光滑地）界定，Manolescu 的方法无法给出信息。</p>
+
+<p>此外，可加性 $\alpha(Y \# Y) = 2\alpha(Y)$ 的证明依赖于 Pin(2)-等变 SWFH 的张量积分解，而这个分解本身是一个非平凡的结果。在通常的 Floer 同调中，连接和下的张量积分解是已知的（如 Heegaard Floer 同调中的结果），但在 Pin(2)-等变设置下，需要验证 Pin(2) 作用在张量积上的对角作用与等变同调的兼容性。</p>
+
+<h4>5.5 第五环：主定理与 Galewski–Stern/Matumoto 归约推出高维不可三角剖分</h4>
+
+<p><strong>前提。</strong>前四环建立了完整的代数-拓扑框架。现在可以将它们组合起来，得到主定理。</p>
+
+<p><strong>计算。</strong>主定理的陈述是：<strong>不存在 Rokhlin 不变量为 1 的同调 3-球面 $Y$，使得 $Y \# Y$ 光滑地界定一个零调 4-流形。</strong></p>
+
+<p>证明是一个简洁的矛盾论证：</p>
+
+<p>假设存在这样的 $Y$。由第三环，$\alpha(Y) \bmod 2 = \mu(Y) = 1$，因此 $\alpha(Y)$ 是奇数。由第四环，如果 $Y \# Y$ 光滑地界定零调 4-流形，则 $\alpha(Y \# Y) = 0$。但由可加性，$\alpha(Y \# Y) = 2\alpha(Y)$。由于 $\alpha(Y)$ 是奇数，$2\alpha(Y)$ 是非零偶数，与 $\alpha(Y \# Y) = 0$ 矛盾。</p>
+
+<p>接下来，利用 Galewski–Stern（1977/1980）与 Matumoto（1978）的归约定理：高维三角剖分猜想（$n \geq 5$）等价于一个关于同调 3-球面的问题。具体地说，Galewski–Stern 证明，如果不存在 Rokhlin 不变量为 1 的同调 3-球面 $Y$ 使得 $Y \# Y$ 光滑地界定零调 4-流形，那么存在不可三角剖分的 5-维流形。Matumoto 独立地得到了类似的归约结果。</p>
+
+<p>因此，主定理 + Galewski–Stern/Matumoto 归约 = 存在不可三角剖分的高维流形（维数 $\geq 5$）。</p>
+
+<p><strong>结论。</strong>高维三角剖分猜想被否定：存在维数 $\geq 5$ 的拓扑流形，它们不容许任何单纯剖分。</p>
+
+<p><strong>可能的漏洞。</strong>这一环的逻辑链条是最清晰的，但有两个值得注意的点：</p>
+
+<p>第一，Galewski–Stern/Matumoto 归约中使用的"光滑界定"条件与 Manolescu 主定理中的"光滑界定"条件必须完全一致。如果 Galewski–Stern 的归约中使用的是拓扑界定而非光滑界定，则 Manolescu 的结论不能直接应用。幸运的是，Galewski–Stern 的归约确实是在光滑范畴内进行的，因此两者完全匹配。</p>
+
+<p>第二，Manolescu 的结论只否定了高维（$n \geq 5$）的三角剖分猜想。四维情形完全不受影响。事实上，四维三角剖分猜想至今仍然是开放的：Freedman 1982 分类了单连通闭拓扑四维流形，Donaldson 1983 证明了正定交截形式必为标准对角形式（因此 $E_8$ 流形不可光滑化），但"不可光滑化"不等于"不可三角剖分"。一个四维流形可能不可光滑化但仍然容许拓扑三角剖分。Manolescu 的方法本质上是三维-四维边界的技巧，无法直接应用于四维流形本身。</p>
+
+<h4>5.6 与前序工作的差异表</h4>
+
+<div class="table-wrap"><table>
+<thead><tr>
+<th>工作</th>
+<th>年份</th>
+<th>核心对象</th>
+<th>主要贡献</th>
+<th>与 Manolescu 的关系</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>Rokhlin</strong></td>
+<td>1952</td>
+<td>Rokhlin 不变量 $\mu(Y, \mathfrak{s}) \in \mathbb{Z}/2$</td>
+<td>定义了同调 3-球面上 spin 结构的 $\mathbb{Z}/2$ 值不变量，通过四维签名定理计算</td>
+<td>Manolescu 证明 $\alpha \bmod 2 = \mu$，将 Rokhlin 不变量提升为整数不变量 $\alpha$ 的模 2 约化</td>
+</tr>
+<tr>
+<td><strong>Galewski–Stern</strong></td>
+<td>1977/1980</td>
+<td>同调 3-球面的连接和与光滑界定</td>
+<td>将 $n \geq 5$ 的三角剖分猜想归约为：是否存在 Rokhlin 不变量为 1 的同调 3-球面 $Y$ 使得 $Y \# Y$ 光滑界定零调 4-流形</td>
+<td>Manolescu 的主定理否定地回答了 Galewski–Stern 的问题，从而推出高维不可三角剖分</td>
+</tr>
+<tr>
+<td><strong>Matumoto</strong></td>
+<td>1978</td>
+<td>同调 3-球面的配边问题</td>
+<td>独立得到与 Galewski–Stern 类似的归约，使用不同的技术路径</td>
+<td>与 Galewski–Stern 共同构成 Manolescu 结论的归约基础</td>
+</tr>
+<tr>
+<td><strong>Kronheimer–Mrowka</strong></td>
+<td>1994–2004</td>
+<td>Seiberg–Witten Floer 同调（SWFH）</td>
+<td>建立了 SWFH 的完整理论，包括有限维近似、不变性定理、与四维规范理论的接口</td>
+<td>Manolescu 的 Pin(2)-等变 SWFH 是 Kronheimer–Mrowka SWFH 的等变加强版</td>
+</tr>
+<tr>
+<td><strong>Frøyshov</strong></td>
+<td>2001–2004</td>
+<td>修正项 $h(Y, \mathfrak{s}) \in \mathbb{Z}$</td>
+<td>对 $b_2^+ = 0$ 的四维流形，定义了同调配边不变量 $h$，建立了 SWFH 与四维规范理论的联系</td>
+<td>$\alpha$ 不变量是 Frøyshov 修正项在 Pin(2)-等变设置下的类比，但具有更强的可加性</td>
+</tr>
+<tr>
+<td><strong>Furuta</strong></td>
+<td>1995</td>
+<td>有限维近似、单调性引理</td>
+<td>证明了四维流形的 10/2 定理，建立了有限维近似方法</td>
+<td>Manolescu 的有限维近似技术直接继承自 Furuta，但需要 Pin(2) 等变版本的验证</td>
+</tr>
+<tr>
+<td><strong>Manolescu</strong></td>
+<td>2013/2016</td>
+<td>Pin(2)-等变 SWFH、$\alpha$ 不变量</td>
+<td>定义 Pin(2)-等变 SWFH，构造 $\alpha$ 不变量，证明主定理，否定高维三角剖分猜想</td>
+<td>综合以上所有工作，在关键点上引入 Pin(2) 等变性，获得更强的可加性</td>
+</tr>
+</tbody>
+</table></div>
+
+<h4>5.7 继承与改写</h4>
+
+<p>Manolescu 的工作建立在一个庞大的技术栈之上。以下逐一分析哪些成分是继承、哪些是改写。</p>
+
+<p><strong>Seiberg–Witten 方程（继承）。</strong>Seiberg–Witten 方程由 Edward Witten 1994 年引入，是四维规范理论中的一组椭圆偏微分方程。它取代了更早的 Yang–Mills 方程，因为它具有更简单的模空间结构（模空间是有限维的，而非无穷维的）。Manolescu 完全继承了 Seiberg–Witten 方程的标准形式，没有对其进行任何修改。他使用的方程是：</p>
+
+<p>$$\begin{cases} D_A \psi = 0 \\ F_A^+ = i \sigma(\psi) \end{cases}$$</p>
+
+<p>其中 $A$ 是 $SU(2)$（或更准确地说，$\mathrm{Spin}^c$）联络，$\psi$ 是自旋场，$F_A^+$ 是曲率的自对偶部分，$\sigma(\psi)$ 是由 $\psi$ 诱导的虚部为纯虚的自对偶 2-形式。这个方程的所有解析性质（紧化、可约解的分析、横截性）都直接继承自 Kronheimer–Mrowka 和 Furuta 的工作。</p>
+
+<p><strong>Floer 同调（继承+改写）。</strong>Floer 同调的基本框架——从 Morse 理论出发，通过有限维近似构造无穷维对象的同调不变量——继承自 Kronheimer–Mrowka。但 Manolescu 的改写在于：他不仅构造了通常的 Floer 同调 $HF_*(Y)$，还构造了一个 Pin(2)-等变谱 $\mathrm{SWF}(Y)$，使得等变上同调 $\widetilde{HF}^*_{\mathrm{Pin}(2)}(\mathrm{SWF}(Y))$ 携带比通常 Floer 同调更丰富的信息。这个等变加强版是 Manolescu 的核心技术贡献。</p>
+
+<p><strong>等变上同调（继承+改写）。</strong>$S^1$-等变上同调（通过 Borel 构造或 Tate 谱序列）在低维拓扑中有广泛应用，如 Heegaard Floer 同调中的 $u$-映射。Manolescu 继承了这个框架，但将群从 $S^1$（或 $U(1)$）替换为 Pin(2)。Pin(2) 与 $S^1$ 的关键区别在于：Pin(2) 有一个非平凡的 $\pi_0 = \mathbb{Z}/2$，因此等变上同调不再是简单的 $\mathbb{F}_2[U]$-模，而需要考虑 $\mathbb{Z}/2$ 作用的交叉结构。Manolescu 通过仔细分析 Pin(2)-谱的 Tate 谱序列来处理这个额外的复杂性。</p>
+
+<p><strong>Rokhlin 不变量（继承）。</strong>Rokhlin 不变量的定义和基本性质（同伦配边不变性、连接和下的可加性 mod 2）完全继承自 Rokhlin 1952 的原始工作。Manolescu 没有修改 Rokhlin 不变量的定义，而是证明了 $\alpha$ 的模 2 约化等于 Rokhlin 不变量，从而将 Rokhlin 不变量的信息编码进了一个整数不变量中。</p>
+
+<p><strong>修正项 $h$（类比+改写）。</strong>Frøyshov 的修正项 $h$ 是同调配边不变量，其定义涉及 SWFH 中 $U$-映射的像的分次。Manolescu 的 $\alpha$ 不变量在概念上是 $h$ 的类比，但在技术上有本质区别：$\alpha$ 的定义中使用了 Pin(2)-等变分次（而非通常的 $\mathbb{Z}$-分次），使得 $\alpha$ 在连接和下具有更强的可加性。具体来说，Frøyshov 的 $h$ 满足 $h(Y_0 \# Y_1) \leq h(Y_0) + h(Y_1)$（不等式），而 Manolescu 的 $\alpha$ 满足 $\alpha(Y \# Y) = 2\alpha(Y)$（等式，对自连接和）。这个差异是 Manolescu 能够推出主定理的关键。</p>
+
+<h4>5.8 证据链闭环与局限</h4>
+
+<p><strong>闭环。</strong>Manolescu 的证据链形成了一个完整的闭环：</p>
+
+<p>第一环（Pin(2)-等变 SWFH 的良定义性）→ 第二环（$\alpha$ 是同伦配边不变量）→ 第三环（$\alpha \bmod 2 = \mu$）→ 第四环（$\alpha(Y \# Y) = 2\alpha(Y)$）→ 第五环（主定理 + Galewski–Stern/Matumoto 归约 = 高维不可三角剖分）。</p>
+
+<p>每一环都建立在前一环的基础上，且每一环的证明都是严格的（在 Manolescu 的论文中给出了完整的论证）。特别地，第三环和第四环的组合产生了矛盾：如果 Rokhlin 不变量为 1 的同调 3-球面 $Y$ 满足 $Y \# Y$ 光滑界定零调 4-流形，则 $\alpha(Y)$ 必须是奇数（由第三环），但 $2\alpha(Y)$ 必须为零（由第四环），这是不可能的。</p>
+
+<p><strong>局限一：四维开放。</strong>Manolescu 的结论只适用于维数 $\geq 5$ 的流形。四维三角剖分猜想至今仍然是开放的。不能将 Manolescu 的结论说成"构造了不可三角剖分的四维流形"。事实上，四维的情形与高维有本质区别：</p>
+
+<p>(a) Freedman 1982 证明了单连通闭拓扑四维流形由交截形式完全分类（在适当的等价关系下）。这意味着四维拓扑流形的分类问题已经被"解决"（尽管"解决"的方式与直觉不同——存在不可光滑化的拓扑流形，如 $E_8$ 流形）。</p>

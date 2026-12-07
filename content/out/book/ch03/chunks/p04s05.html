@@ -1,0 +1,106 @@
+<h3>谱序列与高阶障碍 · 算法与计算</h3>
+
+<p>在前面的讨论中，我们从理论上理解了谱序列如何编码高阶障碍信息。然而，理论上的理解只是第一步——真正让谱序列成为现代数学研究工具的，是它能否被实际计算。谱序列的算法化研究有着悠久的历史，可以追溯到 1950 年代 Jean-Pierre Serre 和 Jean-Louis Koszul 的开创性工作。Serre 在 1951 年发表的论文中系统地引入了谱序列这一工具，并将其应用于同伦论中的同伦群计算。从那时起，如何有效地计算谱序列就成为了一个核心问题，因为它直接决定了这一强大理论工具的实际应用范围。</p>
+
+<p>谱序列计算的核心困难在于：谱序列是一个逐页逼近的过程，每一页 $E_r$ 都是前一页 $E_{r-1}$ 的上同调，而微分 $d_r$ 的结构通常随着 $r$ 的增大而变得越来越复杂。在实际计算中，我们面临三个层次的挑战：<strong>第一</strong>，确定谱序列的起始页（通常是 $E_2$ 页）；<strong>第二</strong>，计算各页之间的微分；<strong>第三</strong>，判断谱序列何时收敛以及收敛到什么。下面我们将逐一讨论这三个方面的算法进展。</p>
+
+<h4>一、起始页的计算：从正合列到 $E_2$ 页</h4>
+
+<p>对于大多数实用的谱序列，起始页的计算相对直接。以层上同调的 Leray 谱序列为例，给定开覆盖 $\mathcal{U} = \{U_i\}$ 和层 $\mathcal{F}$，Leray 谱序列的 $E_2$ 页为：</p>
+
+$$E_2^{p,q} = H^p\left(\mathcal{U}, \mathcal{H}^q(\mathcal{F})\right) \Longrightarrow H^{p+q}(X, \mathcal{F})$$
+
+<p>其中 $H^p(\mathcal{U}, \mathcal{H}^q(\mathcal{F}))$ 是 Čech 上同调群，其计算本质上是一个有限维线性代数的矩阵运算问题。具体而言，给定开覆盖的交集模式（称为 nerve），Čech 复形的每个项都是某个开集上的层上同调群，而 Čech 微分的矩阵表示可以通过组合方式直接写出。</p>
+
+<p>下表总结了常见谱序列起始页的计算复杂度与已知算法：</p>
+
+<table>
+<thead>
+<tr><th>谱序列类型</th><th>$E_2$ 页内容</th><th>计算复杂度</th><th>已知算法</th><th>代表文献</th></tr>
+</thead>
+<tbody>
+<tr><td>Leray 谱序列（层上同调）</td><td>$H^p(\mathcal{U}, \mathcal{H}^q)$</td><td>多项式时间（固定覆盖大小）</td><td>Čech 复形的矩阵上同调</td><td>Serre (1953); Grayson (2005)</td></tr>
+<tr><td>超上同调谱序列</td><td>$\mathrm{Ext}^p(\mathrm{gr}^p M, \mathrm{gr}^q M)$</td><td>依赖过滤结构</td><td>谱序列逐页计算</td><td>Mazur-Meiliac (2007)</td></tr>
+<tr><td>Adams 谱序列</td><td>$\mathrm{Ext}_{A}^{s,t}(H^*(X), \mathbb{F}_p)$</td><td>指数增长（$t-s$ 增大时）</td><td>Adams 微分、May $S_n$ 谱序列</td><td>Boardman-Vogt (1974); Bousfield-Ravenel (1979)</td></tr>
+<tr><td>Lyndon-Hochschild-Serre 谱序列</td><td>$H^p(G/N, H^q(N, M))$</td><td>依赖群 $G$ 的结构</td><td>群上同调算法（Smith 正规形）</td><td>Eilenberg-MacLane (1953); Brown (1982)</td></tr>
+<tr><td>Motivic 谱序列</td><td>$H^p_{\mathrm{Zar}}(X, \pi_q E)$</td><td>一般情形未知</td><td>仅在低维情形部分可算</td><td>Voevodsky (2011); Ayoub (2007)</td></tr>
+</tbody>
+</table>
+
+<p>从上表可以看出，起始页的计算在大多数经典情形下是可控的。Čech 复形的构建是一个纯粹的 combinatorial-linear algebra 过程：给定 $n$ 个开集，我们需要计算所有非空交集 $U_{i_0} \cap \cdots \cap U_{i_p}$ 上的层上同调，然后组装成 Čech 复形。当 $n$ 较大时（例如在代数几何中常用的仿射开覆盖），交集的数量以 $2^n$ 的速度增长，这使得直接计算变得不可行。因此，研究者们发展了各种简化策略，例如使用 Grothendieck 的"好"开覆盖（使得所有有限交集的上同调在正次数上消失），从而将 Leray 谱序列直接坍缩。</p>
+
+<h4>二、微分的计算：最困难的部分</h4>
+
+<p>微分 $d_r: E_r^{p,q} \to E_r^{p+r, q-r+1}$ 的计算是整个谱序列算法中最困难的部分。这是因为微分并不由原始数据直接给出，而是通过一系列"提升"和"投射"操作间接定义的。具体来说，$d_r$ 是从 $d_2, d_3, \ldots, d_{r-1}$ 逐级诱导出来的，每一级微分的非零性都会改变后续页的结构。</p>
+
+<p>在拓扑学中，计算微分的主要技术包括以下几类：</p>
+
+<p><strong>（1）自然性论证</strong>。如果存在映射 $f: X \to Y$ 诱导谱序列之间的态射 $E_r(f): E_r(X) \to E_r(Y)$，那么 $E_r(X)$ 中元素在 $f$ 下的像可以约束 $d_r$ 的形式。例如，如果 $E_r(Y)$ 的某个项为零，则 $E_r(X)$ 中对应元素的微分必须为零。</p>
+
+<p><strong>（2）持久同调与收敛性估计</strong>。当谱序列在某些页之后不再变化（即 $d_r = 0$ 对所有 $r > r_0$），我们称谱序列在页 $r_0$ 处退化（degenerate）。退化条件可以通过比较 Betti 数来验证：如果</p>
+
+$$\sum_{p+q=n} \dim E_2^{p,q} = \sum_{p+q=n} \dim E_\infty^{p,q}$$
+
+<p>对所有 $n$ 成立，则谱序列从 $E_2$ 页开始退化，即所有微分 $d_r$（$r \geq 2$）均为零。这一判据在 Hodge 理论中有重要应用——Deligne 在 1977 年证明的混合 Hodge 结构的退化性正是基于类似的维度论证。</p>
+
+<p><strong>（3） Adams 谱函数（Adams spectral sequence）中的隐乘积</strong>。在稳定同伦论中，Adams 谱序列的微分计算依赖于 Adams 过滤与函数谱之间的深层关系。Boardman (1967) 和 Bousfield (1979) 发展了系统的微分检测技术。下表列出了 Adams 谱序列在 $\mathbb{S}$（球面谱）上一些已知的微分结果：</p>
+
+<table>
+<thead>
+<tr><th>微分</th><th>源</th><th>目标</th><th>证明方法</th><th>年份</th></tr>
+</thead>
+<tbody>
+<tr><td>$d_2(h_1) = 0$</td><td>$\mathrm{Ext}^{1,1}_{A}$</td><td>—</td><td>直接计算（$h_1$ 是可接受的）</td><td>Serre (1951)</td></tr>
+<tr><td>$d_2(h_0 h_1) = h_0^2 g$</td><td>$\mathrm{Ext}^{2,4}_{A}$</td><td>$\mathrm{Ext}^{4,5}_{A}$</td><td>隐乘法</td><td>Liulevicius (1966)</td></tr>
+<tr><td>$d_3(h_1^3) = d_0 h_1^2$</td><td>$\mathrm{Ext}^{3,6}_{A}$</td><td>$\mathrm{Ext}^{6,7}_{A}$</td><td>Metabelian 投影</td><td>Tangora (1966)</td></tr>
+<tr><td>$d_2(c_0) = h_0^2 d_0$</td><td>$\mathrm{Ext}^{1,3}_{A}(\tau)$</td><td>$\mathrm{Ext}^{3,4}_{A}$</td><td>元稳性</td><td>Wang-Xu (2022)</td></tr>
+<tr><td>$d_3(D_3(1)) = h_1 D_2(1)$</td><td>$\mathrm{Ext}$ of cofiber</td><td>$\mathrm{Ext}$ of cofiber</td><td>$C\tau$ 上的计算</td><td>Isaksen (2007)</td></tr>
+</tbody>
+</table>
+
+<p>需要注意的是，上表中的符号遵循 Adams 谱序列的标准记号：$h_i$ 表示 Milnor 原始元 $\xi_i^*$ 对应的 Ext 类，$d_i$ 表示对偶生成元对应的类。这些微分的计算通常需要高度精巧的论证，且即使在同伦论最well-studied的情形下，Adams 谱序列的微分也远未被完全确定。</p>
+
+<h4>三、计算机辅助计算：从 GAP 到 Macaulay2</h4>
+
+<p>随着计算代数软件的发展，谱序列的自动化计算成为了可能。以下是几个重要的计算系统及其在谱序列计算中的应用：</p>
+
+<p><strong>（1）Macaulay2 与 Grobner 基方法</strong>。Daniel Grayson 和 Michael Stillman 开发的 Macaulay2 系统（首次发布于 1993 年）实现了有限生成模的上同调计算。对于层上同调的 Leray 谱序列，Macaulay2 可以通过 Čech 复形的矩阵表示直接计算 $E_2$ 页，并利用 Grobner 基技术处理多项式环上的 Ext 计算。Mazur 和 Meiliac（2007）利用 Macaulay2 计算了若干超曲面的超上同调谱序列，验证了 Hodge 退化的预测。</p>
+
+<p><strong>（2）SageMath 与群上同调</strong>。SageMath 系统（始于 2005 年）集成了 GAP（Groups, Algorithms, and Programming）的计算能力，可以处理有限群的群上同调。对于 Lyndon-Hochschild-Serre 谱序列，SageMath 能够计算 $H^p(G/N, H^q(N, M))$ 的起始页，并在某些简单情形下追踪微分。Brown (1982) 的经典教材《Cohomology of Groups》中的许多例子现在可以通过 SageMath 直接验证。</p>
+
+<p><strong>（3）K-theory 与 Adams 谱序列的计算</strong>。Robert Bruner 开发的计算工具（基于 Java）被广泛用于 Adams 谱序列的 $E_2$ 页计算。Bruner（2011）利用这些工具计算了 $\mathrm{Ext}_{A}$ 在 $(t-s) \leq 80$ 范围内的完整结构，为球面同伦群的稳定部分提供了迄今最精确的近似。这些计算揭示了 Adams $E_2$ 页在大的过滤度下呈现出惊人的复杂性——例如，在 $(t-s) = 62$ 处，$\mathrm{Ext}^{s,t}_{A}$ 的秩达到了数百。</p>
+
+<h4>四、收敛性与实际判据</h4>
+
+<p>谱序列的收敛性是算法中的根本问题。一个谱序列 $\{E_r, d_r\}$ 收敛到目标对象 $H^*$ 需要满足以下条件的某种组合：</p>
+
+<ul>
+<li><strong>强收敛</strong>：过滤是 Hausdorff 且完全的（exhaustive），即 $E_\infty^{p,q}$ 确实给出了 $H^{p+q}$ 的过滤商。</li>
+<li><strong>条件收敛</strong>：在更一般的条件下（如 Boardman 1999 年的条件 CT），谱序列仍然收敛，但收敛的方式更为微妙。</li>
+</ul>
+
+<p>在实际计算中，强收敛性通常通过以下判据来验证：如果谱序列来自一个有界过滤（bounded filtration），即对每个 $n$，只有有限多个 $(p,q)$ 满足 $p+q = n$，则谱序列自动强收敛。这一条件在层上同调的 Leray 谱序列中几乎总是满足的（因为上同调维数的有限性），但在稳定同伦论的 Adams 谱序列中则需要仔细分析。</p>
+
+<p>具体而言，Adams 谱序列的收敛性问题与球面谱的同伦维数（convergence to the stable stems）密切相关。Bousfield（1984）和 Ravenel（1986）证明了 Adams 谱序列在 $p$-局部范畴中强收敛到稳定同伦群 $\pi_* \mathbb{S}$。然而，这一结果依赖于 Adams 过滤的完备性，而完备性的证明本身是一个深刻的同伦论问题，涉及逆极限的导出函子（Mittag-Leffler 条件）。</p>
+
+<h4>五、现代进展：谱序列的机器化验证</h4>
+
+<p>进入 2020 年代，谱序列计算的一个重要新方向是利用定理证明器（如 Coq 和 Lean）对谱序列的退化性结果进行机器化验证。这一方向的先驱工作包括：</p>
+
+<p><strong>（1）Lean 中的形式化上同调</strong>。The Lean Theorem Prover 社区中的数学项目（mathlib）从 2017 年开始逐步形式化同调代数的基本框架。到 2023 年，谱序列的基本定义和部分收敛性定理已经在 Lean 4 中被形式化。虽然完整的 Leray 谱序列形式化仍在进行中，但这一工作标志着谱序列理论从"纸笔计算"向"机器验证"的转变。</p>
+
+<p><strong>（2）AI 辅助的微分猜测</strong>。2021 年，Isaksen 和 Pstragowski 提出了利用机器学习方法猜测 Adams 谱序列中微分模式的实验性框架。虽然这些方法尚未产生严格的定理，但它们能够在已知数据的基础上提出候选微分公式，供人工验证。这一方向仍处于非常早期的阶段，但它代表了谱序列计算的一个有趣趋势。</p>
+
+<p><strong>（3）Motivic 谱序列的计算瓶颈</strong>。正如上一段所提到的，Motivic 谱序列的收敛性仍是一个开放问题。从计算角度看，Motivic 谱序列的 $E_2$ 页涉及 Motivic 上同调群 $H^{p,q}(X, \mathbb{Z})$，这些群的完整计算仅在某些特殊概形（如球面、射影空间、环面）上已知。Voevodsky（2003）证明的 Motivic Alexander 公理和 Lefschetz 公式为某些计算提供了理论基础，但一般概形上的 Motivic 谱序列 $E_2$ 页仍然是一个巨大的计算挑战。</p>
+
+<h4>六、失效条件与局限性</h4>
+
+<p>最后，我们必须清醒地认识到谱序列计算方法在以下情形下的失效或严重受限：</p>
+
+<p><strong>（1）无界过滤</strong>。当谱序列来自无界过滤时（例如在非 Noetherian 环上的导出范畴中），标准的收敛性论证可能失效。此时，$E_\infty$ 页可能不对应于任何有意义的目标对象，或者收敛过程可能不终止。</p>
+
+<p><strong>（2）非交换情形</strong>。经典的谱序列理论建立在导出函子和三角范畴的基础上。在更一般的非交换代数几何（如非交换概形或非交换上同调理论）中，谱序列的构造本身就需要重新定义，标准的 $E_2$ 页计算方法不再适用。</p>
+
+<p><strong>（3）特征 $p$ 中的病理现象</strong>。在特征 $p$ 的域上，Frobenius 映射的存在使得某些谱序列出现非平凡的微分，而这些微分的计算目前缺乏系统的方法。例如，在 de Rham-Witt 复形的谱序列中，微分的结构依赖于 Witt 向量的算术性质，这使得 $E_2$ 页之后的计算异常困难。</p>
+
+<p>综上所述，谱序列的算法化计算是一个连接纯数学理论与计算实践的关键领域。从 Serre（1951）的开创性工作到今天计算机辅助的大规模 Ext 计算，谱序列的可计算性经历了半个多世纪的发展。然而，正如我们所展示的，在 Motivic 同伦论、非交换几何和特征 $p$ 上同调等前沿领域，谱序列的计算仍然面临着根本性的困难。这些困难不仅反映了数学本身的深度，也暗示了计算工具与理论理解之间持续存在的张力。未来的发展很可能需要在算法创新（如量子计算辅助的上同调计算）和理论深化（如 $\infty$-范畴框架下的谱序列收敛性理论）两个方向上同时推进。</p>

@@ -1,0 +1,72 @@
+{
+ "id": "theory-riemann-hilbert",
+ "title": "黎曼-希尔伯特对应",
+ "direction": "ag",
+ "prereq": [
+  "theory-cohomology"
+ ],
+ "plain": "黎曼-希尔伯特对应是代数几何中连接分析理论与代数理论的核心桥梁之一。它建立了光滑复代数簇上平坦联络的局部系统（即局部常层）与正则（代数）D-模范畴之间的等价关系。具体而言，设 $X$ 为光滑复代数簇，则 $X$ 上的局部系统范畴与 $X$ 上的正则（代数）D-模范畴是等价的。这一对应将拓扑层面的局部常数数据与代数层面的微分方程数据统一起来，使得我们可以用代数方法研究分析对象，反之亦然。它是黎曼-希尔伯特对应思想在现代代数几何中的推广，其根源可追溯到黎曼关于线性常微分方程奇点理论的工作。",
+ "definition": "设 $X$ 为光滑复代数簇。$X$ 上的局部系统是指 $X$（在解析拓扑下）的局部常层的有限秩复向量空间束，等价地，是基本群 $\\pi_1(X^{\\mathrm{an}})$ 的有限维复表示。$X$ 上的正则 D-模是指 $\\mathcal{O}_X$-模 $\\mathcal{M}$，配备联络 $\\nabla: \\mathcal{M} \\to \\Omega^1_X \\otimes \\mathcal{M}$，满足莱布尼茨法则，且局部由有限多个生成元生成。正则性要求联络在紧化后的法交叉除子处具有规则奇点。黎曼-希尔伯特对应断言：从局部系统到 D-模的「去平坦化」函子 $\\operatorname{Loc}$ 是一个范畴等价。",
+ "formula": "$$\\operatorname{Loc}_X:\\;\\operatorname{Rep}_{\\mathbb{C}}(\\pi_1(X^{\\mathrm{an}}))\\;\\xrightarrow{\\;\\sim\\;}\\;\\operatorname{Mod}^{\\mathrm{reg}}_{\\mathcal{D}_X}$$",
+ "variables": [
+  {
+   "sym": "X",
+   "meaning": "光滑复代数簇"
+  },
+  {
+   "sym": "X^{an}",
+   "meaning": "X 的解析拓扑空间"
+  },
+  {
+   "sym": "Loc_X",
+   "meaning": "从局部系统到正则 D-模的去平坦化函子"
+  },
+  {
+   "sym": "Rep_C(π₁(X^an))",
+   "meaning": "基本群 π₁(X^an) 的有限维复表示范畴"
+  },
+  {
+   "sym": "Mod^reg_{D_X}",
+   "meaning": "X 上正则（代数）D-模的范畴"
+  },
+  {
+   "sym": "D_X",
+   "meaning": "X 上的代数 D-模层（微分算子层）"
+  },
+  {
+   "sym": "π₁(X^an)",
+   "meaning": "X 解析拓扑下的基本群"
+  },
+  {
+   "sym": "∇",
+   "meaning": "D-模上的平坦联络"
+  },
+  {
+   "sym": "O_X",
+   "meaning": "X 上的正则函数层"
+  }
+ ],
+ "derivation": "黎曼-希尔伯特对应的建立经历了从经典到现代的发展。经典情形由黎曼和希尔伯特处理二阶线性常微分方程，将单值矩阵与方程的奇点数据关联。现代推广的关键步骤如下：首先，给定局部系统 $L$，即 $\\pi_1(X^{\\mathrm{an}})$ 的有限维表示，可以通过与万有覆盖 $\\tilde{X}$ 的等变局部常数层 $\\underline{\\mathbb{C}}^n$ 张量得到解析向量丛 $L \\otimes_{\\mathbb{C}} \\mathcal{O}_{X^{\\mathrm{an}}}$，其上带有由平坦结构诱导的自然平坦联络 $\\nabla$。其次，取该平坦联络的水平截面层，即 $\\ker(\\nabla)$，得到 $\\mathcal{O}_X$-相干层，它自然携带 D-模结构。反方向的构造则从正则 D-模出发，利用正则性条件保证解层 $\\operatorname{Hom}_{\\mathcal{D}_X}(\\mathcal{M}, \\mathcal{O})$ 是局部系统。两个方向的复合给出自然同构，从而建立范畴等价。Kashiwara 和 Mebkhout 在正则 holonomic D-模的理论中给出了完整的证明框架。",
+ "example": "考虑最简单的例子：$X = \\mathbb{A}^1 = \\operatorname{Spec} \\mathbb{C}[t]$，即仿射直线。此时 $\\pi_1(\\mathbb{A}^{1,\\mathrm{an}}) = \\pi_1(\\mathbb{C}) = 0$（平凡群），因此 $\\mathbb{A}^1$ 上唯一的局部系统是平凡秩 1 局部系统 $\\underline{\\mathbb{C}}$。对应的正则 D-模为 $\\mathcal{D}_{\\mathbb{A}^1}/\\mathcal{D}_{\\mathbb{A}^1}\\cdot(\\partial_t)$，即 $\\mathcal{O}_{\\mathbb{A}^1} = \\mathbb{C}[t]$ 上由常微分方程 $\\frac{df}{dt} = 0$ 的解空间所确定的 D-模。更有趣的例子是 punctured 直线 $X = \\mathbb{G}_m = \\operatorname{Spec} \\mathbb{C}[t, t^{-1}]$。此时 $\\pi_1(\\mathbb{C}^*) \\cong \\mathbb{Z}$，其有限维不可约复表示由标量 $\\lambda \\in \\mathbb{C}^*$ 参数化。对应的正则 D-模为 $\\mathcal{D}_{\\mathbb{G}_m}/\\mathcal{D}_{\\mathbb{G}_m}\\cdot(t\\partial_t - \\alpha)$，其中 $\\alpha = \\frac{\\log \\lambda}{2\\pi i}$。例如取 $\\lambda = e^{2\\pi i \\cdot 1/3}$，则 $\\alpha = 1/3$，对应方程 $t f'(t) = \\frac{1}{3} f(t)$，其解析解为 $f(t) = t^{1/3}$，单值为 $e^{2\\pi i/3}$。",
+ "pseudocode": [
+  "输入: 光滑复代数簇 X, 局部系统 L (即 π₁ 的有限维表示 ρ)",
+  "步骤1: 构造万有覆盖 X̃ → X (解析拓扑)",
+  "步骤2: 拉回常层得到等变层 ρ̃ = L ⊗ C̃^n",
+  "步骤3: 取平坦联络 ∇ 下的水平截面",
+  "步骤4: M = (ρ̃ ⊗ O_{X^an})^{∇=0} 得到 O_X-相干层",
+  "步骤5: 验证 M 携带正则 D-模结构",
+  "输出: 正则 D-模 (M, ∇) ∈ Mod^reg_{D_X}",
+  "反向: 给定 (M, ∇), 计算解层 Hom_{D_X}(M, O)",
+  "验证: Loc_X ∘ Sol_X ≅ Id 且 Sol_X ∘ Loc_X ≅ Id"
+ ],
+ "limits": [
+  "该对应要求 X 为光滑簇；对于奇异簇，需要引入混合 Hodge 模或 V-filtration 等更精细的结构，朴素等价不再成立。",
+  "正则性条件至关重要：若允许不规则奇点（irregular singularities），则需要将正则 D-模推广为一般 D-模，并引入 Stokes 结构（由 Kashiwara 和 Malgrange 发展），对应关系更为复杂。",
+  "在特征 p > 0 的代数簇上，经典的黎曼-希尔伯特对应失效，因为平坦联络的 Frobenius 拉回行为与特征 0 截然不同；需要 Berthelot 的算术 D-模理论或 Ogus 的 crystalline 方法替代。",
+  "该对应本质上是解析-代数的桥梁，其证明依赖于 GAGA 原理；在纯代数几何框架（不含 C 上解析结构）中，需要借助代数基本群和 Tannakian 重构来重新表述。"
+ ],
+ "system_note": "黎曼-希尔伯特对应是几何表示论与 D-模理论的核心等价定理，与 Riemann-Hilbert 问题（Poincaré-Kontsevich 版本）密切相关。在模空间理论中，该对应用于构造 Deligne-Mumford 紧化上的周期映射。",
+ "papers": [
+  "paper-pw-gln-2022"
+ ]
+}

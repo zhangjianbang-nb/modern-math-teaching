@@ -1,0 +1,200 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>本节系统梳理 Klainerman–Szeftel 论文中用于证明小角动量 Kerr 稳定性的核心公式体系。整个证明建立在三层方程的耦合之上：Teukolsky 方程控制 Weyl 曲率的极端分量，Bianchi 恒等式递推控制其余分量，Ricci 系数方程控制联络偏差。理解这些公式的推导脉络与失效条件，是把握全文技术骨架的关键。</p>
+
+<h4>3.1 Kerr 几何的基本对象</h4>
+
+<p>Kerr 时空在 Boyer–Lindquist 坐标 $(t, r, \theta, \phi)$ 下由度规</p>
+
+$$g_{\mu\nu}^{\text{Kerr}} = g_{\mu\nu}^{M} + a \cdot g_{\mu\nu}^{(1)} + a^2 \cdot g_{\mu\nu}^{(2)}$$
+
+<p>给出，其中 $g_{\mu\nu}^{M}$ 为 Schwarzschild 度规，$g_{\mu\nu}^{(1)}$ 和 $g_{\mu\nu}^{(2)}$ 分别为角动量的一阶和二阶修正项。径向函数</p>
+
+$$\Delta = r^2 - 2Mr + a^2$$
+
+<p>的零点决定了事件视界 $r_+ = M + \sqrt{M^2 - a^2}$ 和 Cauchy 视界 $r_- = M - \sqrt{M^2 - a^2}$。当 $|a| < M$（亚极端情形）时，$r_+ > r_-$ 严格成立，两个视界将时空分为静态区域（$r > r_+$）、遍历区域（ergoregion，$r_- < r < r_+$ 且特定 $\theta$ 范围）和黑洞内部。论文要求 $|a| \ll M$，这保证了 $r_+$ 接近 Schwarzschild 值 $2M$，从而使旋转引起的几何偏差可以被视为微扰。</p>
+
+<p>Kerr 时空拥有两个 Killing 矢量场：定常 Killing 场 $T = \partial_t$ 和轴对称 Killing 场 $\Phi_{\text{rot}} = \partial_\phi$。它们的组合</p>
+
+$$\mathbf{T}_{\text{Kerr}} = T + \frac{a}{2Mr_+} \Phi_{\text{rot}}$$
+
+<p>在事件视界上成为类零 Killing 场（horizon generator），这是 red-shift 估计成立的几何基础。此外，Kerr 时空拥有一个隐藏的对称性，由 Carter 张量 $Q_{\mu\nu}$ 编码——一个沿测地线运动提供额外守恒量的 Killing 2-形式。Carter 张量的存在使得 Teukolsky 方程可以分离变量，这是建立模式解估计的前提。</p>
+
+<h4>3.2 Teukolsky 方程及其推导</h4>
+
+<p>Teukolsky 方程是本文最核心的线性方程。对于自旋权重 $s$ 的场分量 $\psi_s$（在引力扰动中对应 $s = \pm 2$），其满足</p>
+
+$$\Delta^s \Box_g \psi_s + \frac{2s(r - r_+)}{\Delta} \partial_\Delta(\Delta^s \psi_s) + \text{低阶项} = 0$$
+
+<p>更精确地，论文采用的标准形式为</p>
+
+$$\Box_g \psi_s + \frac{s(2s-1)\mathbf{K}^{(s)}}{\Delta} \psi_s + \text{耦合项}(a) = 0$$
+
+<p>其中 $\Box_g$ 为 Kerr 度规下的 d'Alembert 算子，$\mathbf{K}^{(s)}$ 为由背景几何和自旋 $s$ 完全确定的实值函数。对于 $s = \pm 2$（Weyl 曲率极端分量 $\alpha$ 和 $\underline{\alpha}$），$\mathbf{K}^{(s)}$ 包含以下关键结构：</p>
+
+<p><strong>推导脉络：</strong>Teukolsky 方程的推导始于 Newman–Penrose 形式下的 Bianchi 恒等式。对于自旋 $\pm 2$ 分量，从 Bianchi 方程组</p>
+
+$$\nabla_{\mu} F_{\alpha\beta\gamma\delta} + \nabla_{\nu} F^{*}_{\alpha\beta\gamma\delta} = 0$$
+
+<p>出发，利用 Kerr 背景中零四标架 $\{l, n, m, \bar{m}\}$ 的 NP 方向导数公式，经过系统消元，可以将关于 $\alpha = \psi_4$（或 $\underline{\alpha} = \psi_0$）的方程化简为一个关于标量 $\psi_s$ 的二阶偏微分方程。关键步骤在于：(1) 利用 Teukolsky 关系式将 $\psi_s$ 与 Weyl 标量 $\psi_0, \psi_4$ 联系起来；(2) 利用 Killing 矢量场和 Carter 张量消去角向耦合；(3) 最终得到的方程中，旋转效应通过 $\mathbf{K}^{(s)}$ 中的 $a$-依赖项进入。</p>
+
+<p>当 $a = 0$ 时，方程退化为 Regge–Wheeler 方程（$s = \pm 2$ 时）或 Zerilli 方程的等价形式，此时球对称性允许完全的球谐分解。当 $a \neq 0$ 时，球谐函数不再是 $\Box_g$ 的本征函数，但 Carter 分离仍然可行：解可以写成</p>
+
+$$\psi_s = \int e^{-i\omega t} e^{im\phi} S_{l m \omega}(a\omega; \cos\theta) R_{l m \omega}(r) \, d\omega$$
+
+<p>其中 $S_{lm\omega}$ 为角向 spheroidal 函数，$R_{lm\omega}$ 为径向 ODE 的解。然而，Klainerman–Szeftel 的证明主要采用物理空间方法而非 Fourier 分离，因为非线性迭代中需要逐点估计而非模态分解。</p>
+
+<h4>3.3 变量表与物理意义</h4>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值范围</th>
+<th>在证明中的角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$M$</td>
+<td>Kerr 黑洞质量参数</td>
+<td>$M > 0$，归一化时取 $M = 1$</td>
+<td>决定背景时空的整体尺度</td>
+</tr>
+<tr>
+<td>$a$</td>
+<td>角动量参数</td>
+<td>$|a| < M$（亚极端）；论文要求 $|a| \ll M$</td>
+<td>旋转微扰展开参数</td>
+</tr>
+<tr>
+<td>$\Delta$</td>
+<td>径向函数 $r^2 - 2Mr + a^2$</td>
+<td>在视界外 $\Delta > 0$</td>
+<td>控制 Teukolsky 方程的势垒结构</td>
+</tr>
+<tr>
+<td>$r_+$</td>
+<td>事件视界半径</td>
+<td>$M + \sqrt{M^2 - a^2} \in (M, 2M)$</td>
+<td>red-shift 估计的参考面</td>
+</tr>
+<tr>
+<td>$\psi_s$</td>
+<td>自旋 $s$ Teukolsky 变量</td>
+<td>$s = \pm 2$（引力）</td>
+<td>Weyl 曲率极端分量的控制量</td>
+</tr>
+<tr>
+<td>$\mathbf{K}^{(s)}$</td>
+<td>Teukolsky 势中的几何函数</td>
+<td>由 $M, a, r, \theta$ 决定</td>
+<td>包含旋转耦合的核心项</td>
+</tr>
+<tr>
+<td>$Q_{\mu\nu}$</td>
+<td>Carter 张量</td>
+<td>Kerr 时空特有的对称张量</td>
+<td>提供可分离性与额外守恒量</td>
+</tr>
+<tr>
+<td>$T$</td>
+<td>定常 Killing 场 $\partial_t$</td>
+<td>在遍历区域内非类时</td>
+<td>能量通量的生成矢量场</td>
+</tr>
+<tr>
+<td>$\mathbf{T}_{\text{Kerr}}$</td>
+<td>视界生成 Killing 场</td>
+<td>$T + \frac{a}{2Mr_+}\partial_\phi$</td>
+<td>red-shift 估计的基础</td>
+</tr>
+<tr>
+<td>$\Phi^{(p)}$</td>
+<td>$r^p$-加权能量通量</td>
+<td>$p \in [0, 2)$</td>
+<td>远区衰减估计的工具</td>
+</tr>
+<tr>
+<td>$\Sigma_\tau$</td>
+<td>$t = \tau$ 的类空超曲面</td>
+<td>$\tau \geq 0$</td>
+<td>能量积分的参考面</td>
+</tr>
+<tr>
+<td>$\mathcal{H}^+$</td>
+<td>事件视界</td>
+<td>$r = r_+$</td>
+<td>边界条件施加面</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>3.4 能量估计的层级结构</h4>
+
+<p>证明的技术核心在于建立一套层级化的能量估计体系。整个层级从高到低依次为：</p>
+
+<p><strong>第一层：Teukolsky 方程的能量有界性。</strong>利用 $\mathbf{T}_{\text{Kerr}}$ 作为乘子矢量场，对 Teukolsky 变量 $\psi_s$ 定义能量流</p>
+
+$$J_\mu^{(X)}[\psi] = \text{Re}\left(\nabla_\mu \psi \cdot \overline{X(\psi)} - \frac{1}{2} g_{\mu\nu} X^\nu \partial_t \psi \cdot \bar{\psi}\right)$$
+
+<p>其中 $X$ 为乘子矢量场。通过 Stokes 定理在 Kerr 外区域 $\{r > r_+\}$ 上积分，得到</p>
+
+$$\int_{\Sigma_\tau} J_\mu^{(T)}[\psi] \cdot n^\mu_{\Sigma} \, d\text{Vol} + \int_{\mathcal{D}(\Sigma_0, \Sigma_\tau)} \text{(bulk term)} \leq E_0[\psi]$$
+
+<p>其中 $E_0[\psi]$ 为初始能量。关键困难在于：在遍历区域（ergoregion）内 $T$ 是空间方向的，$J_\mu^{(T)}$ 不正定。解决方法是利用 $\mathbf{T}_{\text{Kerr}}$ 替代 $T$，但代价是需要在视界附近施加额外的边界条件。</p>
+
+<p><strong>第二层：$r^p$-加权衰减估计。</strong>Dafermos–Rodnianski 框架引入 $r^p$-加权乘子 $X = r^p \partial_r$（$p \in [0, 2)$），得到积分估计</p>
+
+$$\int_{\mathcal{D}} r^{p-1} |\partial \psi|^2 \, d\text{Vol}_g \leq C(p) \cdot E_0[\psi]$$
+
+<p>这给出了远区（$r \to \infty$）的时间平均衰减率 $|\partial \psi|^2 \lesssim \tau^{-p}$。论文中 $p$ 的选取上限为 $p < 2$，这保证了在 Duhamel 迭代中时空积分的收敛性。具体地， nonlinear 项的时间积分形如 $\int_0^\tau (1+s)^{-p} ds$，当 $p > 1$ 时收敛，当 $p \leq 1$ 时需要对数修正。</p>
+
+<p><strong>第三层：Bianchi 恒等式递推。</strong>一旦 $\psi_4$（或 $\psi_0$）得到控制，其余 Weyl 分量 $\psi_3, \psi_2, \psi_1$ 可通过 Bianchi 恒等式逐层递推控制。对于自旋 $s$ 的分量，Bianchi 恒等式给出</p>
+
+$$\nabla_3 \psi_s = (p - s)\alpha \psi_s + \text{lower order}$$
+
+<p>其中 $\nabla_3$ 为沿 $n$-方向的 NP 导数，$p$ 为相应的 NP 自旋系数。从 $s = 2$ 递推到 $s = 1, 0, -1$，每一步都损失一些衰减率，但由于初始层（$s = \pm 2$）的估计足够强，递推可以闭合。</p>
+
+<p><strong>第四层：Ricci 系数方程。</strong>联络偏差（Ricci 系数）$\Gamma = g - g_{\text{Kerr}}$ 满足一个波动方程</p>
+
+$$\Box_g \Gamma + \text{曲率项} \cdot \Gamma = \text{源项}(\psi, \Gamma)$$
+
+<p>其中源项包含 Weyl 分量与 Ricci 系数的乘积。利用前三层估计，通过 Gronwall 不等式可以控制 $\Gamma$ 在整体时空中的一致有界性和衰减性。</p>
+
+<h4>3.5 非线性闭合与连续性论证</h4>
+
+<p>将线性估计组合成非线性证明的关键步骤是 Duhamel 原理。将 Einstein 方程写成关于 Kerr 背景的形式：</p>
+
+$$\Box_g \Gamma = \mathcal{N}(\Gamma, \partial\Gamma) + \text{linear terms in } \Gamma$$
+
+<p>其中 $\mathcal{N}$ 包含 $\Gamma$ 的二次及更高阶项。设初始数据满足小性条件</p>
+
+$$\|\Gamma\|_{H^k_{\text{initial}}} \leq \epsilon_0$$
+
+<p>其中 $\epsilon_0$ 为待定的小参数。利用线性估计和 Duhamel 表示，可以证明bootstrap 假设</p>
+
+$$\sup_{\tau \in [0, T^*]} \mathcal{E}[\Gamma](\tau) \leq C \epsilon_0$$
+
+<p>可以被改进为</p>
+
+$$\sup_{\tau \in [0, T^*]} \mathcal{E}[\Gamma](\tau) \leq \frac{C}{2} \epsilon_0$$
+
+<p>只要 $\epsilon_0$ 足够小。连续性论证由此闭合：解可以延拓到任意大的 $T^*$，从而整体存在。</p>
+
+<h4>3.6 失效条件与适用范围</h4>
+
+<p>上述公式体系在以下条件下失效或需要修正：</p>
+
+<p><strong>(1) 极端 Kerr 极限 $|a| \to M$：</strong>当 $\Delta$ 的两个根重合时（$r_+ = r_- = M$），事件视界的表面引力 $\kappa = \frac{r_+ - r_-}{2(r_+^2 + a^2)} \to 0$，red-shift 估计退化。此时 Teukolsky 势中出现简并，能量方法无法给出一致界。论文的技术明确要求 $|a| \ll M$，即 $M^2 - a^2$ 远离零。</p>
+
+<p><strong>(2) 高频区域与低频区域的分离：</strong>$r^p$-加权估计主要控制高频（短波）行为。对于低频（长波、近静止模式），需要额外的物理空间估计或模式稳定性结果。论文通过频率分割技术处理这一问题，但当 $a$ 较大时，超辐射不稳定性（superradiance）使得低频模式可能增长，威胁能量有界性。小角动量条件 $|a| \ll M$ 排除了超辐射（超辐射条件为 $\omega < m\Omega_H$，其中 $\Omega_H = \frac{a}{2Mr_+}$ 为视界角速度；当 $a$ 很小时 $\Omega_H$ 很小，难以满足超辐射条件）。</p>
+
+<p><strong>(3) Duhamel 迭代中的衰减率竞争：</strong>非线性项的时间衰减率必须严格快于线性传播的衰减率，才能保证迭代收敛。具体地，若线性衰减率为 $\tau^{-p}$（$p < 2$），则二次项的衰减率为 $\tau^{-2p}$ 或更慢。当 $p$ 接近 2 时，$2p$ 接近 4，积分 $\int \tau^{-2p} d\tau$ 收敛性良好；但若 $p$ 很小（例如 $p < 1/2$），则非线性项的累积效应可能不可控。论文中 $p$ 的选取需要仔细平衡近区与远区的估计。</p>
+
+<p><strong>(4) 球对称性破缺的技术后果：</strong>当 $a = 0$ 时，球谐函数 $Y_{lm}$ 完全对角化角向算子，每个 $(l, m)$ 模式独立演化。当 $a \neq 0$ 时，spheroidal 函数 $S_{lm\omega}(a\omega; \cos\theta)$ 依赖于频率 $\omega$，不同模式之间通过 $a$-依赖的耦合项混合。这在物理空间方法中表现为：角向导数算子不再与径向算子交换，使得能量估计中出现不可忽略的交叉项。论文通过 Carter 张量提供的"准分离"结构来控制这些交叉项，但当 $|a|$ 增大时，交叉项的系数正比于 $|a|$ 的一阶或更高次幂，微扰展开不再有效。</p>
+
+<p>综合以上分析，Klainerman–Szeftel 的证明体系在 $|a| \ll M$ 的范围内是自洽且闭合的：Teukolsky 方程提供极端分量的能量与衰减，Bianchi 恒等式递推覆盖全部 Weyl 分量，Ricci 系数方程控制几何偏差，$r^p$-加权方法补充远区衰减，red-shift 估计处理视界附近行为，而连续性论证将所有线性估计组装为完整的全局非线性结论。这一多层耦合的估计框架代表了当前 Einstein 方程稳定性理论中最为精密的技术成就之一，其适用范围的小角动量限制既是技术性的（微扰展开的收敛半径），也暗示了快速旋转情形可能需要本质上不同的方法论才能攻克。</p>

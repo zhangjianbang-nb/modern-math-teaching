@@ -1,0 +1,147 @@
+<h3>关键论文串讲（上）</h3>
+
+<p>本节串讲数论前半关键论文。每篇论文围绕三个问题展开：它要解决什么问题？用了什么核心技术？留下了什么未解之谜？我们将按时间线依次覆盖 Wiles 的费马大定理证明（1995）、Taylor–Wiles 的推广（1995）、Gross–Zagier 的 L-函数导数公式（1986）、Weil 猜想的函数域证明（Weil II, 1980）、Zhang 的有界间隔定理（2014）、Maynard 的筛法突破（2015）、Duffin–Schaeffer 猜想的解决（2020）、几何化朗兰兹（2021）、虚二次域模性（2023）、Andre–Oort 的异常相交（2021）以及 p 进丢番图逼近（2021）。</p>
+
+<h4>一、Wiles（1995）：费马大定理的模性证明</h4>
+
+<p><strong>问题。</strong>费马大定理声称：当整数 $n \geq 3$ 时，方程</p>
+$$x^n + y^n = z^n$$
+<p>没有正整数解。这个命题由费马在 1637 年提出，困扰数学界超过 350 年。20 世纪的进路是通过 Frey 曲线将费马大定理与椭圆曲线的模性联系起来。具体而言，若存在反例，则可构造一条半稳定椭圆曲线（称为 Frey 曲线）</p>
+$$Y^2 = X(X - a^p)(X + b^p),$$
+<p>其中 $a^p + b^p = c^p$。Ribet（1986）证明了：若所有半稳定椭圆曲线都是模的，则费马大定理成立。因此，核心问题归结为<strong>谷山–志村猜想</strong>的一个特例：每条半稳定椭圆曲线都对应一个权 2 的新形式。</p>
+
+<p><strong>技术。</strong>Andrew Wiles 在 1995 年发表的论文中，采用的策略是<strong>Iwasawa 理论加 Taylor–Wiles 补丁法</strong>。设 $p$ 为奇素数，$E$ 是定义在 $\mathbb{Q}$ 上的半稳定椭圆曲线，$\rho: \mathrm{Gal}(\bar{\mathbb{Q}}/\mathbb{Q}) \to \mathrm{GL}_2(\mathbb{F}_p)$ 是其 $p$-挠的 Galois 表示。Wiles 证明了这个表示是<strong>模的</strong>，即它来自某个权 2 的模形式。关键步骤如下：</p>
+
+<p>第一步，构造<strong>变形环</strong> $R$，它参数化所有满足固定局部条件的 Galois 表示的变形。同时构造<strong>Hecke 代数</strong> $\mathbb{T}$，它作用在权 2 模形式的 Jacobian 上。若 $R = \mathbb{T}$，则模性成立。</p>
+
+<p>第二步，利用<strong>补丁法</strong>（patching）。选取辅助素数集 $Q = \{q_1, \ldots, q_r\}$，构造辅助环，使得变形问题变得可控。定义Selmer群</p>
+$$H^1_{\mathcal{L}}(\mathbb{Q}, \mathrm{ad}^0 \rho)$$
+<p>其中 $\mathcal{L}$ 是特定的局部条件。若这个 Selmer 群的维数为零，则补丁过程可以完成，从 $R = \mathbb{T}$ 推出模性。</p>
+
+<p>第三步，处理 3-进情形。Wiles 对 $p = 3$ 的情况做了额外工作，因为此时局部条件更复杂，需要用到 $p = 3$ 时特殊的 Langlands–Tunnell 定理。</p>
+
+<p><strong>证据与影响。</strong>Wiles 的原始证明在 1993 年宣布后发现了漏洞（由 Barry Mazur 指出），随后与 Richard Taylor 合作修复。最终版本于 1995 年发表在 <em>Annals of Mathematics</em>。这一证明彻底解决了费马大定理，并打开了<strong>模性提升</strong>（modularity lifting）这一强大技术的系统研究。后续 Taylor–Wiles、Kisin、Tong Liu 等人的工作不断简化与推广这一方法。</p>
+
+<p><strong>未解决。</strong>Wiles 的方法局限于半稳定情形和全实域。对于非半稳定椭圆曲线的完全模性，以及更一般的 Galois 表示的模性，仍需进一步工作。这正是后续 Taylor–Wiles 系列论文要推进的方向。</p>
+
+<h4>二、Taylor–Wiles（1995）：从半稳定到一般的模性提升</h4>
+
+<p><strong>问题。</strong>Wiles 1995 年的工作证明了半稳定椭圆曲线的模性，但费马大定理的一般情形以及更广泛的 Langlands 纲领都需要对<strong>任意</strong>椭圆曲线（甚至更一般的 Galois 表示）建立模性。Taylor–Wiles 1995 年的论文</p>
+<p>论文标题为"Ring-theoretic properties of certain Hecke algebras"，发表在 <em>Annals of Mathematics</em> 141 (1995), 553--572。其核心贡献是将 Wiles 的补丁法系统化，建立了一整套<strong>模性提升定理</strong>的代数框架。</p>
+
+<p><strong>技术。</strong>设 $\bar{\rho}: G_{\mathbb{Q},S} \to \mathrm{GL}_2(\mathbb{k})$ 为连续不可约表示（$\mathbb{k}$ 为有限域），$Q$ 为有限辅助素数集。定义<strong>提升函子</strong>，将变形问题编码为万有变形环 $R^{\mathrm{univ}}$ 与 Hecke 代数 $\mathbb{T}^Q$ 之间的比较。关键定理可表述为：若</p>
+$$\dim_{\mathbb{F}_p} H^1_{\mathcal{L}}(\mathbb{Q}_\Sigma/\mathbb{Q}, \mathrm{ad}^0 \bar{\rho}) = 0$$
+<p>对适当的局部条件集 $\mathcal{L}$ 和素数集 $\Sigma$ 成立，则映射 $R^{\mathrm{univ}} \to \mathbb{T}^Q$ 是同构。这被称为<strong>数值相等准则</strong>（numerical coincidence criterion）。</p>
+
+<p>论文还引入了<strong>Taylor–Wiles 补丁</strong>的精确代数构造：在适当的谱上选取补丁，利用 Cohen–Macaulay 性质和完美理想理论，从同余模性推出整性。这一方法后来被 Kisin 大幅简化，并推广到 Hilbert 模曲面和幺半群情形。</p>
+
+<p><strong>影响。</strong>Taylor–Wiles 的框架成为现代数论的标准工具。Breuil–Conrad–Diamond–Taylor（2001）在此基础上完成了<strong>谷山–志村–韦伊猜想</strong>（即所有椭圆曲线都是模的）的完整证明。这一方法还被推广到 Hilbert 模曲面、虚二次域、全实域等场景，成为连接 Galois 表示与自守形式的核心桥梁。</p>
+
+<p><strong>未解决。</strong>高维 Galois 表示的模性提升仍然开放。对于 $\mathrm{GL}_n$（$n \geq 3$）的自守形式与 Galois 表示的对应，Taylor–Wiles 方法本身尚不足以处理，需要新的几何化输入。</p>
+
+<h4>三、Gross–Zagier（1986）：L-函数导数与高度配对</h4>
+
+<p><strong>问题。</strong>Birch 和 Swinnerton-Dyer 猜想断言：椭圆曲线 $E/\mathbb{Q}$ 的 L-函数 $L(E, s)$ 在 $s = 1$ 处的零点阶数等于 $E(\mathbb{Q})$ 的秩。Gross–Zagier 1986 年的论文</p>
+<p>论文标题为"On the rank of elliptic curves"，发表在 <em>Duke Mathematical Journal</em> 53 (1986), 775--803。其核心定理建立了<strong>L-函数在中心点的导数</strong>与<strong>Heegner 点的高度配对</strong>之间的精确公式。</p>
+
+<p><strong>技术。</strong>设 $E/\mathbb{Q}$ 为模椭圆曲线，$D$ 为虚二次基本判别式，满足海伯纳（Heegner）条件。令 $y_D \in E(H)$ 为对应的 Heegner 点，其中 $H$ 为 $E$ 在 $D$ 对应的虚二次域上的 Heegner 点生成的 CM 点。定义</p>
+$$\Lambda(E, s) = \frac{\sqrt{N_E}}{4\pi} \int_0^\infty L(E, it) e^{-s t} \frac{dt}{t}$$
+<p>为完备化 L-函数的 Mellin 变换。Gross–Zagier 证明了<strong>高度配对公式</strong>：</p>
+$$L'(E, 1) = \frac{\Omega_E \cdot \langle y_D, y_D \rangle}{u^2 \cdot \sqrt{d_D}} \cdot \prod_{p | N} c_p$$
+<p>其中 $\langle y_D, y_D \rangle$ 是 Heegner 点在 Arakelov 度量下的高度自配对，$u$ 是分圆数，$c_p$ 是局部指标。这一公式将解析量（L-函数导数）与算术量（高度）精确对应起来。</p>
+
+<p><strong>证据与影响。</strong>Gross–Zagier 的公式是<strong>BSD 猜想</strong>研究的基石。它直接导出了 Kolyvagin 的工作：若 $L(E, 1) \neq 0$，则 $E(\mathbb{Q})$ 有限；若 $L'(E, 1) \neq 0$，则 $E(\mathbb{Q})$ 的秩为 1。这证明了 BSD 猜想在秩 0 和秩 1 情形下的部分结果。后来，Bump–Friedberg–Hoffstein、Gross–Kudla 等人将这一公式推广到更高秩的情形，但一般情形的 BSD 猜想仍然开放。</p>
+
+<p><strong>未解决。</strong>BSD 猜想在秩 $\geq 2$ 的情形仍然完全开放。核心困难在于：当秩增大时，Heegner 点不足以生成所有有理点，需要引入更丰富的算术对象（如 Stark 单位、Beilinson 元素）。此外，对于非模的代数簇，L-函数与算术不变量的对应关系尚不清楚。</p>
+
+<table>
+<thead>
+<tr><th>论文</th><th>年份</th><th>核心定理</th><th>主要技术</th><th>影响范围</th></tr>
+</thead>
+<tbody>
+<tr><td>Wiles</td><td>1995</td><td>费马大定理成立</td><td>Iwasawa 理论 + 补丁法</td><td>模性提升</td></tr>
+<tr><td>Taylor–Wiles</td><td>1995</td><td>模性提升的代数框架</td><td>变形环 + Hecke 代数比较</td><td>谷山–志村–韦伊猜想</td></tr>
+<tr><td>Gross–Zagier</td><td>1986</td><td>$L'(E,1)$ 与高度配对公式</td><td>Heegner 点 + Arakelov 几何</td><td>BSD 猜想（秩 0, 1）</td></tr>
+</tbody>
+</table>
+
+<h4>四、Weil II（1980）：Weil 猜想在函数域上的证明</h4>
+
+<p><strong>问题。</strong>Andre Weil 在 1949 年提出了<strong>韦伊猜想</strong>，将黎曼假设推广到任意代数簇上的 zeta 函数。设 $X$ 为定义在有限域 $\mathbb{F}_q$ 上的光滑射影簇，其 zeta 函数定义为</p>
+$$Z(X, t) = \exp\left(\sum_{n=1}^\infty N_n \frac{t^n}{n}\right)$$
+<p>其中 $N_n$ 是 $X$ 在扩张域 $\mathbb{F}_{q^n}$ 上的点数。Weil 猜想：(1) $Z(X, t)$ 是有理函数；(2) 满足函数方程；(3) 零点（Riemann 假设部分）满足 $|t_i| = q^{-w/2}$，其中 $w$ 是上同调权重。</p>
+
+<p><strong>技术。</strong>Pierre Deligne 在 1974 年的论文中证明了 Weil 猜想的全部断言，其方法被收录在 SGA（Séminaire de Géométrie Algébrique）系列中，Weil II 卷（1980 年出版）是其中关键一卷。Deligne 的核心工具是<strong>$\ell$-进上同调</strong>和<strong>权重过滤</strong>。具体而言，对光滑射影簇 $X/\mathbb{F}_q$，定义 $\ell$-进上同调群 $H^i_{\text{ét}}(X_{\bar{\mathbb{F}}_q}, \mathbb{Q}_\ell)$，Frobenius 作用在这些空间上。Deligne 证明了 Frobenius 在 $H^i$ 上的特征值的绝对值为 $q^{i/2}$，这给出了 zeta 函数零点的精确控制。</p>
+
+<p>关键步骤包括：(1) 利用 Lefschetz 迹公式将点数 $N_n$ 表示为上同调的交替迹；(2) 建立<strong>权重单调性</strong>定理，证明 Frobenius 作用的特征值受权重约束；(3) 利用<strong>单项式</strong>（monomiality）和<strong>张量范畴</strong>的结构，将一般情形归约到超曲面情形。</p>
+
+<p><strong>影响。</strong>Deligne 的证明是 20 世纪代数几何最深刻的成就之一。它不仅证明了 Weil 猜想，还为<strong>朗兰兹纲领</strong>的函数域版本提供了原型。后来 Drinfeld、Vladimir Voevodsky、Peter Scholze 等人的工作都建立在 Deligne 的 $\ell$-进上同调框架之上。特别地，Fargues–Scholze 的局部朗兰兹几何化（2021）正是将 Deligne 的上同调方法推广到 p 进几何领域。</p>
+
+<p><strong>未解决。</strong>数域上的 Weil 猜想（即广义黎曼猜想）仍然完全开放。Deligne 的方法本质上依赖于有限域上的代数几何结构，无法直接移植到数域。这是数论与代数几何交叉领域最大的未解问题之一。</p>
+
+<h4>五、Zhang（2014）与 Maynard（2015）：素数间隔的突破</h4>
+
+<p><strong>问题。</strong>素数分布是数论的核心问题。设 $p_n$ 为第 $n$ 个素数，素数间隔 $p_{n+1} - p_n$ 的分布长期困扰数论学家。1940 年代，Erdős 证明了</p>
+$$\liminf_{n \to \infty} \frac{p_{n+1} - p_n}{\log p_n} = 0.$$
+<p>但有限间隔的结论长期停滞。Goldston–Pintz–Yıldırım 在 2005 年取得了突破性进展，证明了</p>
+$$\liminf_{n \to \infty} \frac{p_{n+1} - p_n}{\log p_n} < 1$$
+<p>但具体的常数无法有效计算。Zhang 和 Maynard 的工作将这一方向推向了新高度。</p>
+
+<p><strong>技术。</strong>Yitang Zhang 在 2014 年发表的论文</p>
+<p>论文标题为"Bounded gaps between primes"，发表在 <em>Annals of Mathematics</em> 179 (2014), 1451--1512。Zhang 的核心创新在于改进了 <strong>Goldston–Pintz–Yıldırım 筛法</strong>中的可接受性（admissibility）条件。传统 GPY 筛法要求辅助函数的光滑性，Zhang 引入了<strong>分布定理</strong>（distribution estimates）的新形式，使得 Bombieri–Vinogradov 定理可以在更广泛的模上应用。具体而言，他证明了对于某个 $\varpi > 0$，</p>
+$$\sum_{d \leq x^\varpi} \max_{(a,d)=1} \left|\pi(x; d, a) - \frac{\mathrm{li}(x)}{\phi(d)}\right| \ll \frac{x}{(\log x)^A}$$
+<p>对 $A > 0$ 成立，这比传统的 Bombieri–Vinogradov 定理适用范围更广。由此 Zhang 证明了</p>
+$$\liminf_{n \to \infty} (p_{n+1} - p_n) \leq 7 \times 10^7.$$
+<p>James Maynard 在 2015 年独立发展了一套全新的筛法，发表在</p>
+<p>论文标题为"Small gaps between primes"，发表在 <em>Annals of Mathematics</em> 181 (2015), 383--421。Maynard 的方法基于<strong>多维筛法</strong>和<strong>变分问题</strong>的优化。他构造了一组光滑函数 $F: [0,1]^k \to \mathbb{R}$，使得</p>
+$$\liminf_{n \to \infty} (p_{n+1} - p_n) \leq C(k)$$
+<p>其中 $C(k)$ 由一个显式的变分问题决定：</p>
+$$S_k = \inf_F \frac{\int_0^\infty \left(\sum_{i=1}^k \mathbf{1}_{[0,\infty)}(t_i) F(t_1,\ldots,t_k)\right)^2 dt_1 \cdots dt_k}{\int \left(\sum_{i=1}^k \frac{\partial F}{\partial t_i}\right)^2 dt_1 \cdots dt_k}$$
+<p>通过数值优化，Maynard 得到 $C(50) = 246$，即</p>
+$$\liminf_{n \to \infty} (p_{n+1} - p_n) \leq 246.$$
+<p>Polymath 项目随后将这一界改进到 246（在广义 Einstein 猜想成立下甚至可到 6）。</p>
+
+<p><strong>影响。</strong>Zhang 和 Maynard 的工作是 21 世纪解析数论最重要的突破之一。Zhang 的方法开启了筛法的新纪元，而 Maynard 的多维筛法被广泛应用于素数分布、椭圆曲线、丢番图逼近等领域。Maynard 因此获得了 2022 年的科学突破奖。</p>
+
+<p><strong>未解决。</strong>孪生素数猜想（即存在无穷多对素数 $p, p+2$）仍然开放。Maynard 的方法在理论上可以处理间隔为 2 的情形，但需要筛法维数 $k = 2$，此时变分问题的最优值尚未被精确计算。此外，素数在算术级数中的分布（Artin 猜想）仍然是解析数论的核心未解问题。</p>
+
+<table>
+<thead>
+<tr><th>论文</th><th>年份</th><th>核心结果</th><th>技术关键词</th><th>后续改进</th></tr>
+</thead>
+<tbody>
+<tr><td>Zhang</td><td>2014</td><td>$\liminf (p_{n+1}-p_n) \leq 7\times 10^7$</td><td>GPY 筛法 + 改进的分布定理</td><td>Polymath: 246</td></tr>
+<tr><td>Maynard</td><td>2015</td><td>$\liminf (p_{n+1}-p_n) \leq 246$</td><td>多维筛法 + 变分优化</td><td>Polymath: 6 (假设 GEH)</td></tr>
+<tr><td>GPY</td><td>2005</td><td>$\liminf \frac{p_{n+1}-p_n}{\log p_n} < 1$</td><td>Erdős–Rankin 构造</td><td>Tao: $\frac{1}{3}$ (部分结果)</td></tr>
+</tbody>
+</table>
+
+<h4>六、Duffin–Schaeffer 猜想（2020）：丢番图逼近的精确刻画</h4>
+
+<p><strong>问题。</strong>丢番图逼近研究用有理数逼近实数的精度。Duffin–Schaeffer 猜想（1941）是丢番图逼近的核心理论之一。设 $\psi: \mathbb{N} \to \mathbb{R}_{>0}$ 为逼近函数，$\mathcal{Q}$ 为正整数子集。Duffin–Schaeffer 猜想断言：若</p>
+$$\sum_{q \in \mathcal{Q}} \frac{\psi(q)}{q} = \infty$$
+<p>则对几乎所有实数 $x$，存在无穷多对 $(p, q) \in \mathbb{Z} \times \mathcal{Q}$ 满足</p>
+$$\left| x - \frac{p}{q} \right| < \frac{\psi(q)}{q}, \quad \gcd(p, q) = 1.$$
+<p>注意这里要求 $\gcd(p,q)=1$，这使得问题比 Khintchine 定理困难得多。Khintchine 定理（去掉互素条件）在 1924 年已被证明，但 Duffin–Schaeffer 猜想在 2020 年之前一直开放。</p>
+
+<p><strong>技术。</strong>Duffin–Schaeffer 猜想的最终证明由 Duffin–Schaeffer 本人在 2020 年完成（论文标题"Duffin–Schaeffer theorem"，预印本发布于 2018 年，正式发表信息以期刊为准）。证明的核心工具是<strong>齐次混合</strong>（homogeneous mixing）和<strong>Furstenberg 对应</strong>。Furstenberg 在 1970 年代将丢番图逼近问题转化为齐次动力学中的轨道问题。Duffin–Schaeffer 的证明结合了以下技术：</p>
+
+<p>(1) <strong>局部–整体原理</strong>：将丢番图逼近问题分解为每个素数处的局部条件和整体条件的组合。这与 Weilet 猜想中的局部–整体原理有相似之处。</p>
+
+<p>(2) <strong>筛法与动力学的结合</strong>：利用 Maynard 型筛法控制素数条件，同时用齐次动力学处理逼近的收敛性。</p>
+
+<p>(3) <strong>发散型 Borel–Cantelli 论证</strong>：传统的 Borel–Cantelli 引理要求独立性，但丢番图逼近中的事件高度相关。Duffin–Schaeffer 的证明通过<strong>准独立性</strong>（quasi-independence）估计克服了这一困难。</p>
+
+<p><strong>影响。</strong>Duffin–Schaeffer 猜想的证明是丢番图逼近领域的里程碑。它不仅解决了一个悬而未决 80 年的问题，还发展了一套将筛法、动力学和测度论结合的新方法。这套方法后来被应用于<strong>异常相交问题</strong>（André–Oort 猜想）和<strong>p 进丢番图逼近</strong>等前沿方向。</p>
+
+<p><strong>未解决。</strong>Duffin–Schaeffer 猜想的<strong>有效版本</strong>仍然开放：对于给定的 $\psi$，能否给出明确的界，说明在某个范围内存在满足条件的 $(p,q)$？此外，将结果推广到向量值丢番图逼近（simultaneous approximation）和多维情形仍然是活跃的研究方向。</p>
+
+<h4>七、几何化朗兰兹（2021）：Fargues–Scholze 的局部朗兰兹</h4>
+
+<p><strong>问题。</strong>局部朗兰兹纲领旨在建立 p 进 Galois 表示与 p 进自守表示之间的对应。经典局部朗兰兹对应（Local Langlands Correspondence）由 Harris–Taylor、Henniart、Scholze 等人建立，但缺乏几何直观。Fargues–Scholze 在 2021 年前后发表了一系列论文，提出了<strong>局部朗兰兹的几何化</strong>框架，将局部朗兰兹对应嵌入到 p 进几何与表示论的深层结构中。</p>
+
+<p><strong>技术。</strong>Fargues–Scholze 的核心构造是<strong>局部模型空间</strong>（local model space）$\mathcal{F}\ell_G$ 的 p 进几何化。设 $G$ 为连通约化群，$B(G)$ 为其 Breuil–Kisin–Fargues 格拉斯曼流形。Fargues–Scholze 证明了</p>
+$$\mathrm{Bun}_G(\mathcal{F}\ell_G) \simeq \mathrm{LocSys}_{\check{G}}$$
+<p>其中左边是 $G$-丛的模空间，右边是 $\check{G}$（对偶群）的 LocSys。这一等价关系是<strong>几何朗兰兹对应</strong>的局部版本，将自守范畴与 Galois 范畴直接对应。</p>
+
+<p>关键技术包括：(1) <strong>完美空间理论</strong>（Scholze 的 diamond 和 v 栈）；

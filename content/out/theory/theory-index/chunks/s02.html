@@ -1,0 +1,194 @@
+<h3>公式、变量与推导</h3>
+
+<p>在上一节中我们已经从 K-理论的角度理解了指标定理的结构性框架：椭圆算子的符号决定了它在压缩 K-理论中的一个类，而指标定理将这一 K-理论信息转化为可计算的上同调量。本节将聚焦于 Atiyah-Singer 指标定理的精确公式表述，逐一解释公式中每个符号的数学含义，并给出两条经典推导路线的核心步骤，最后通过具体数字例子验证公式的正确性，同时明确公式的失效条件。</p>
+
+<h4>一、直觉：分析量与拓扑量的桥梁</h4>
+
+<p>指标定理的核心精神可以用一句话概括：一个椭圆微分算子的"解空间维数之差"——一个看似完全依赖分析技巧的量——实际上只取决于流形和算子的拓扑数据。这种联系的深刻之处在于，它意味着指标的稳定性：只要流形的拓扑类型或算子的符号类不变，指标就不会改变，即使我们连续地变形算子本身。这就像拓扑学中的不变量一样，指标对"光滑形变"免疫。</p>
+
+<p>从历史角度看，Gauss-Bonnet 定理已经展示了类似的现象：曲面的总曲率（一个纯几何量）等于 Euler 示性数（一个拓扑不变量）。Atiyah-Singer 指标定理将这一现象推广到了任意维度的椭圆算子，提供了一个统一的计算框架。</p>
+
+<h4>二、严格表述：主公式及其逐符号解释</h4>
+
+<p>设 $X$ 是 $n$ 维闭光滑流形（紧致且无边），$E$ 和 $F$ 是 $X$ 上的复向量丛，$D: \Gamma(E) \to \Gamma(F)$ 是椭圆微分算子。算子 $D$ 的<b>解析指标</b>定义为</p>
+
+$$\operatorname{ind}(D) = \dim_\mathbb{C}\ker D - \dim_\mathbb{C}\operatorname{coker} D$$
+
+<p>其中 $\ker D = \{s \in \Gamma(E) : Ds = 0\}$ 是 $D$ 的核空间，$\operatorname{coker} D = \Gamma(F)/\operatorname{im} D$ 是 $D$ 的余核。由椭圆算子的 Fredholm 性质（Schechter, 1971; Shubin, 2013），$\ker D$ 和 $\operatorname{coker} D$ 都是有限维复向量空间，因此 $\operatorname{ind}(D)$ 是一个有限的整数。</p>
+
+<p><b>Atiyah-Singer 指标定理</b>（1963年announce，1968年全文发表）断言：解析指标等于一个纯拓扑表达式的积分。对于复椭圆算子，其公式为</p>
+
+$$\operatorname{ind}(D) = \int_X \operatorname{ch}(\sigma(D)) \cdot \operatorname{Td}(TX \otimes \mathbb{C})$$
+
+<p>下面逐符号解释公式中每个成分的含义和计算方式。</p>
+
+<h4>三、变量表</h4>
+
+<p>以下表格系统地列出公式中出现的所有数学对象、它们的类型、定义和具体作用：</p>
+
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>数学类型</th>
+<th>定义</th>
+<th>在公式中的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$X$</td>
+<td>$n$ 维闭光滑流形</td>
+<td>紧致、无边、光滑的流形</td>
+<td>提供积分的积分域和基本类</td>
+</tr>
+<tr>
+<td>$D$</td>
+<td>椭圆微分算子</td>
+<td>$D: \Gamma(E) \to \Gamma(F)$，主符号可逆</td>
+<td>被计算指标的对象</td>
+</tr>
+<tr>
+<td>$\operatorname{ind}(D)$</td>
+<td>$\mathbb{Z}$</td>
+<td>$\dim\ker D - \dim\operatorname{coker} D$</td>
+<td>定理左侧的解析量</td>
+</tr>
+<tr>
+<td>$\sigma(D)$</td>
+<td>$\pi^*E \cong \pi^*F$（$T^*X$ 上）</td>
+<td>主符号，余切丛上的向量丛同构</td>
+<td>通过 Chern 特征进入公式</td>
+</tr>
+<tr>
+<td>$\operatorname{ch}$</td>
+<td>$K^0(X) \to H^{2*}(X;\mathbb{Q})$</td>
+<td>Chern 特征同态</td>
+<td>将 K-理论符号映射为上同调类</td>
+</tr>
+<tr>
+<td>$\operatorname{Td}(TX)$</td>
+<td>$H^{2*}(X;\mathbb{Q})$</td>
+<td>Todd 类：$\prod_i \frac{x_i}{1-e^{-x_i}}$</td>
+<td>修正 Chern 类的乘法结构</td>
+</tr>
+<tr>
+<td>$c_i(TX)$</td>
+<td>$H^{2i}(X;\mathbb{Z})$</td>
+<td>切丛的第 $i$ 个 Chern 类</td>
+<td>Todd 类的基本输入</td>
+</tr>
+<tr>
+<td>$\int_X$</td>
+<td>$H^{2n}(X) \to \mathbb{Z}$</td>
+<td>取顶维分量后求值</td>
+<td>将上同调类转化为整数</td>
+</tr>
+</tbody>
+</table>
+
+<p>需要特别指出的是，$\operatorname{ch}(\sigma(D))$ 中的 $\sigma(D)$ 严格来说是余切丛 $T^*X$ 上的向量丛之间的同构，因此 $\operatorname{ch}(\sigma(D))$ 住在 $H^{2*}(T^*X;\mathbb{Q})$ 中。在 Atiyah-Singer 的原始表述中，需要通过 Thom 同构或余切丛的上同调推前映射将其拉回到 $X$ 的上同调环上。在复椭圆算子的情形（如 Dolbeault 算子），这一过程可以简化为直接在 $X$ 上计算。</p>
+
+<h4>四、关键成分的展开</h4>
+
+<p><b>Chern 特征</b>。对于向量丛 $V$，其 Chern 特征定义为</p>
+
+$$\operatorname{ch}(V) = \operatorname{rank}(V) + c_1(V) + \frac{1}{2}(c_1(V)^2 - 2c_2(V)) + \cdots$$
+
+<p>更精确地，若 $V$ 的 Chern 根为 $x_1, \ldots, x_r$（即 $V$ 分裂为线丛直和后的第一 Chern 类），则</p>
+
+$$\operatorname{ch}(V) = \sum_{j=1}^{r} e^{x_j}$$
+
+<p>Chern 特征是一个环同态 $K^0(X) \to H^{2*}(X;\mathbb{Q})$，它将向量丛的直和映射为上同调类的加法，将张量积映射为 wedge 积。</p>
+
+<p><b>Todd 类</b>。对于复向量丛 $V$（秩为 $r$），其 Todd 类由 Chern 根 $x_1, \ldots, x_r$ 定义为</p>
+
+$$\operatorname{Td}(V) = \prod_{j=1}^{r} \frac{x_j}{1 - e^{-x_j}}$$
+
+<p>展开到前几项：$\operatorname{Td}(V) = 1 + \frac{c_1}{2} + \frac{c_1^2 + c_2}{12} + \cdots$。Todd 类的出现并非任意——它是 Hirzebruch-Riemann-Roch 定理中为了修正 Chern 特征的乘法性质而引入的"修正因子"，使得 $\chi(X, V) = \int_X \operatorname{ch}(V) \cdot \operatorname{Td}(TX)$ 成立。</p>
+
+<p><b>积分的操作</b>。$\int_X$ 的含义是：取被积上同调类的 $2n$ 维（顶维）分量，然后在基本类 $[X] \in H_{2n}(X;\mathbb{Z})$ 上求值。对于 $X$ 为定向闭流形的情形，这等同于将最高次项的系数提取出来。若被积形式在顶维没有非零分量，则积分自动为零。</p>
+
+<h4>五、推导路线</h4>
+
+<p>Atiyah-Singer 指标定理有两条经典证明路线，各有侧重：</p>
+
+<p><b>路线一：热核方法（Atiyah-Bott-Singer, 1964; Gilkey, 1975）。</b></p>
+
+<p>核心思想是利用热算子 $e^{-tD^*D}$ 的迹来逼近指标。定义超迹（supertrace）</p>
+
+$$\operatorname{Tr}_s(e^{-tD^*D}) = \operatorname{Tr}(e^{-tD^*D})_{\ker D} - \operatorname{Tr}(e^{-tD^*D})_{\ker D^*}$$
+
+<p>由于 $e^{-tD^*D}$ 在 $\operatorname{im}(D)$ 和 $\operatorname{im}(D^*)$ 上的贡献互相抵消（因为 $D^*$ 和 $D$ 的指数衰减配对），超迹不依赖于 $t$，且</p>
+
+$$\operatorname{Tr}_s(e^{-tD^*D}) = \dim\ker D - \dim\ker D^* = \operatorname{ind}(D)$$
+
+<p>另一方面，由 Minakshisundaram-Pleijel 渐近展开，热核 $K_t(x,x)$ 在对角线上有展开</p>
+
+$$\operatorname{Tr}(e^{-tD^*D})(x,x) \sim (4\pi t)^{-n/2} \sum_{k=0}^{\infty} a_k(x) t^k$$
+
+<p>其中 $a_k(x)$ 是局部曲率不变量的多项式（Seeley-DeWitt 系数）。超迹的渐近展开中，只有 $k = n$ 项在 $t \to 0$ 时不消失，因此</p>
+
+$$\operatorname{ind}(D) = \int_X a_n(x) \, d\text{vol}$$
+
+<p>这个局部指标密度 $a_n(x)$ 可以显式地用曲率表示，最终归结为 Chern 特征与 Todd 类的乘积。Gilkey（1975）的系统工作给出了任意阶 Seeley-DeWitt 系数的通用计算公式。</p>
+
+<p><b>路线二：K-理论方法（Atiyah-Singer, 1968）。</b></p>
+
+<p>这条路线更具结构性，分三步完成：</p>
+
+<p>第一步：验证定理对 Dolbeault 算子成立。在复流形 $X$ 上，$\bar{\partial}$-算子的指标为 $\sum_j (-1)^j \dim H^j(X, E)$，而指标定理此时退化为 Hirzebruch-Riemann-Roch 定理（1954），后者已被 Hirzebruch 用示性类方法证明。</p>
+
+<p>第二步：建立符号映射。对于椭圆算子 $D$，其主符号 $\sigma(D)$ 定义了压缩余切丛 $T^*X$ 上的 K-理论类 $[\sigma(D)] \in K_c(T^*X)$。指标定义为群同态</p>
+
+$$\operatorname{ind}: K_c(T^*X) \to \mathbb{Z}$$
+
+<p>第三步：利用正合序列和形变论证。通过 Bott 周期性定理和正合序列的归纳，将一般椭圆算子的指标归约到 Dolbeault 算子的情形。关键在于证明指标在算子的连续形变下不变（这是一个纯分析事实，依赖于椭圆正则性和谱流的连续性）。</p>
+
+<p>两条路线互为补充：热核方法给出显式的局部公式（对物理应用极有价值），而 K-理论方法更具一般性，可以推广到等变情形和流形族的情形（Atiyah-Singer 家族指标定理）。</p>
+
+<h4>六、数字例子：$\mathbb{CP}^1$ 上的 Dolbeault 算子</h4>
+
+<p>取 $X = \mathbb{CP}^1$（复射影直线，微分同胚于 $S^2$），$E = \mathcal{O}(k)$ 为次数 $k$ 的复线丛（$k \geq 0$），$D = \bar{\partial}_{\mathcal{O}(k)}: \Omega^{0,0}(\mathbb{CP}^1, \mathcal{O}(k)) \to \Omega^{0,1}(\mathbb{CP}^1, \mathcal{O}(k))$。</p>
+
+<p><b>Step 1：计算 Chern 特征。</b>$\mathcal{O}(k)$ 的第一 Chern 类为 $c_1(\mathcal{O}(k)) = kH$，其中 $H$ 是超平面类（生成 $H^2(\mathbb{CP}^1;\mathbb{Z}) \cong \mathbb{Z}$）。对于线丛，Chern 特征为</p>
+
+$$\operatorname{ch}(\mathcal{O}(k)) = e^{kH} = 1 + kH$$
+
+<p>（在 $\mathbb{CP}^1$ 上 $H^2 = 0$，所以指数展开只到一阶。）</p>
+
+<p><b>Step 2：计算 Todd 类。</b>$\mathbb{CP}^1$ 的切丛满足 $T\mathbb{CP}^1 \cong \mathcal{O}(2)$，因此 $c_1(T\mathbb{CP}^1) = 2H$。Todd 类展开到顶维为</p>
+
+$$\operatorname{Td}(T\mathbb{CP}^1) = 1 + \frac{c_1}{2} = 1 + \frac{2H}{2} = 1 + H$$
+
+<p><b>Step 3：计算乘积并积分。</b></p>
+
+$$\operatorname{ch}(\mathcal{O}(k)) \cdot \operatorname{Td}(T\mathbb{CP}^1) = (1 + kH)(1 + H) = 1 + (k+1)H + kH^2$$
+
+<p>由于 $H^2 = 0$ 在 $H^4(\mathbb{CP}^1) = 0$ 中，顶维分量（$H^2$ 的系数）为 $k + 1$。因此</p>
+
+$$\operatorname{ind}(\bar{\partial}_{\mathcal{O}(k)}) = \int_{\mathbb{CP}^1} (k+1)H = k + 1$$
+
+<p><b>Step 4：从分析角度验证。</b>$\ker\bar{\partial}_{\mathcal{O}(k)} = H^0(\mathbb{CP}^1, \mathcal{O}(k))$ 是 $\mathbb{CP}^1$ 上 $k$ 次齐次全纯函数的空间（在仿射坐标下即为次数 $\leq k$ 的多项式），其维数为 $k + 1$。当 $k \geq 0$ 时，由 Serre 对偶性或直接计算，$H^1(\mathbb{CP}^1, \mathcal{O}(k)) = 0$，因此 $\operatorname{coker}\bar{\partial} = 0$。解析指标 $= (k+1) - 0 = k+1$，与拓扑指标完全一致。</p>
+
+<p><b>具体数值</b>：当 $k = 0$ 时，指标为 $1$（仅常数截面）；当 $k = 1$ 时，指标为 $2$（一次多项式空间 $\{a + bz\}$）；当 $k = 3$ 时，指标为 $4$（三次多项式空间，基为 $\{1, z, z^2, z^3\}$）。所有数值均与公式吻合。</p>
+
+<h4>七、失效条件与边界情形</h4>
+
+<p>指标定理的适用范围有明确的边界，以下情形需要特别注意：</p>
+
+<p><b>1. 流形必须有边或无边。</b>定理要求 $X$ 是紧致无边的。对于带边流形，Atiyah-Patodi-Singer（1975）证明了修正版本：指标公式中出现一个谱不变量 $\eta(0)$ 的修正项，</p>
+
+$$\operatorname{ind}(D) = \int_X \operatorname{ch}(\sigma(D)) \cdot \operatorname{Td}(TX) - \frac{h + \eta(0)}{2}$$
+
+<p>其中 $h = \dim\ker D_{\partial}$ 是边界上诱导算子的核维数，$\eta(0)$ 是边界 Atiyah-Patodi-Singer $\eta$-不变量。这一修正项的出现反映了边界条件对整体分析性质的影响。</p>
+
+<p><b>2. 算子必须是椭圆的。</b>非椭圆算子（如欠定系统或超定系统）的核和余核可能为无穷维，此时指标无定义。对于椭圆复形（而非单个算子），需要更一般的指标理论，即椭圆复形的交错和指标。</p>
+
+<p><b>3. 维度匹配问题。</b>公式中的积分需要取 $2n$ 维（顶维）分量。若 $\operatorname{ch}(\sigma(D)) \cdot \operatorname{Td}(TX)$ 在顶维恰好没有非零分量，则积分结果为零。但这并不意味着解析指标一定为零——需要确认符号类在正确的上同调群中是非零的。实际计算中，这通常不会成为问题，因为椭圆算子的符号类在 $K_c(T^*X)$ 中非零时，其 Chern 特征的顶维分量一般非零。</p>
+
+<p><b>4. 非交换几何与奇异空间。</b>对于 Connes 的非交换几何框架或 orbifold 等奇异空间，经典指标定理不直接适用。Connes-Moscovici（1995）建立了非交换几何中的局部指标公式，而 orbifold 情形需要用到等变 K-理论和 orbifold Chern 类的特殊定义。</p>
+
+<p><b>5. 实算子的修正。</b>对于实向量丛上的算子（如 Dirac 算子在实情形），指标可能取值在 $\mathbb{Z}/2$ 而非 $\mathbb{Z}$ 中（mod 2 指标定理），或者需要用到 Kronecker 实指标定理（Atiyah-Singer, 1969），此时公式涉及 $KO$-理论和 $RO(X)$ 上的上同调。</p>
+
+<p>总结而言，Atiyah-Singer 指标定理在闭流形上的椭圆算子情形给出了完美而精确的公式。理解其适用边界不仅有助于正确使用公式，也揭示了数学中"局部-整体"原理的深层结构：分析量（核维数之差）之所以能被拓扑量捕获，根本原因在于椭圆正则性保证了有限维性，而形变不变性则将分析信息与拓扑信息锁定在一起。</p>

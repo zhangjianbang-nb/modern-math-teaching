@@ -1,0 +1,149 @@
+<h3>概形的例子与反例 · 核心机制</h3>
+
+<p>在前面的章节中，我们已经搭建了概形理论的完整框架：从素谱 $\operatorname{Spec}(A)$ 的拓扑结构，到结构层 $\mathcal{O}_X$ 的局部环性质，再到粘合公理与态射的范畴论表述。然而，正如 Hartshorne 在其 1977 年经典教材序言中所指出的，概形理论的真正理解不能仅靠公理的演绎，而必须通过具体的、有时甚至令人不安的例子来锤炼直觉。本段将系统梳理概形理论中最核心的机制——这些机制既构成了理论的骨架，也通过反例暴露了其边界条件。我们将围绕四个关键机制展开：非仿射性的粘合机制、算术概形的素数分层、奇点的局部环退化、以及函子视角下的表示问题。每一个机制都将配合具体的历史年份、定理陈述和数值例子，使抽象的公理体系获得可操作的几何内容。</p>
+
+<p>首先考察最基础的粘合机制。设 $n \geq 1$，考虑仿射空间 $\mathbb{A}^n_k = \operatorname{Spec}(k[x_1, \ldots, x_n])$。当 $n = 1$ 时，$\mathbb{A}^1_k$ 是仿射的；但当我们试图构造射影直线 $\mathbb{P}^1_k$ 时，必须使用两个仿射块的粘合。具体地，令 $U_0 = \operatorname{Spec}(k[t])$，$U_1 = \operatorname{Spec}(k[s])$，其中 $t = x/y$，$s = y/x$。在交集 $U_0 \cap U_1$ 上，坐标满足关系：</p>
+
+$$s = t^{-1}$$
+
+<p>这个看似简单的等式实际上 encapsulates 了概形粘合的全部微妙之处。在经典簇理论中（19世纪），$\mathbb{P}^1$ 的点由齐次坐标 $[x:y]$ 定义；而在概形框架下（Grothendieck, 1960），$\mathbb{P}^1_k$ 的点不仅包含闭点（对应于一次齐次多项式的根），还包含一个 generic point，其对应的素理想为零理想 $(0)$。这个 generic point 在经典簇理论中没有对应物，它体现了概形作为"带参数的空间"的本质。</p>
+
+<p>更关键的是，粘合映射 $U_0 \cap U_1 \to U_0$ 和 $U_0 \cap U_1 \to U_1$ 必须是概形态射，而不仅仅是拓扑空间的连续映射。这意味着我们需要一个环同态：</p>
+
+$$\phi: k[t] \to k[t, t^{-1}]$$
+
+<p>这个同态诱导出局部环的同态，从而保证态射的良定义性。如果试图用经典的"粘贴坐标"方式而不指定环层面的结构，粘合结果可能不是概形——这是一个根本性的区别。Vakil 在其 2017 年在线教材《The Rising Sea》中强调，概形粘合的核心在于"gluing data is not just topological; it is scheme-theoretic"。</p>
+
+<p>第二个核心机制涉及算术概形的素数分层结构。考虑 $\operatorname{Spec}(\mathbb{Z})$，它的点集由两类素理想组成：零理想 $(0)$ 和素数理想 $(p)$，其中 $p$ 是素数。拓扑上，$(0)$ 是 generic point，其闭包是整个空间；每个 $(p)$ 是闭点。这个简单的空间实际上编码了数论的全部深层结构。Deligne 在 1970 年代证明韦伊猜想时，正是在 $\operatorname{Spec}(\mathbb{Z})$ 上的"算术曲面" $\operatorname{Spec}(\mathbb{Z}[x])$ 中工作，将素数 $p$ 视为"纤维"的指标。</p>
+
+<p>下面表格总结了 $\operatorname{Spec}(\mathbb{Z})$ 与典型代数簇在结构上的关键差异。请注意，这些差异不是技术性的，而是概念性的——它们决定了哪些定理在哪个框架下成立。</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>特征</th>
+<th>$\operatorname{Spec}(\mathbb{Z})$</th>
+<th>$\mathbb{P}^n_{\mathbb{C}}$（典型簇）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>闭点集合</td>
+<td>素数 $(p)$，$p = 2, 3, 5, \ldots$</td>
+<td>闭子簇（维数 $\geq 1$ 的不可约闭集）</td>
+</tr>
+<tr>
+<td>Generic point</td>
+<td>$(0)$，剩余域 $\mathbb{Q}$</td>
+<td>整个空间本身，剩余域 $\mathbb{C}(x_1,\ldots,x_n)$</td>
+</tr>
+<tr>
+<td>局部环</td>
+<td>$\mathbb{Z}_{(p)}$（$p$-进局部化）或 $\mathbb{Q}$</td>
+<td>$\mathcal{O}_x$（正则函数 germ）</td>
+</tr>
+<tr>
+<td>维数直觉</td>
+<td>Krull 维数 = 1，但"算术维数"= 2（含时间方向）</td>
+<td>Krull 维数 = $n$（几何维数）</td>
+</tr>
+<tr>
+<td>基本群解释</td>
+<td>$\pi_1^{\text{ét}}(\operatorname{Spec}(\mathbb{Z})) = 1$（Minkowski–Teichmüller 定理）</td>
+<td>$\pi_1^{\text{top}}(\mathbb{P}^n_{\mathbb{C}}) = 0$（$n \geq 1$）</td>
+</tr>
+</tbody>
+</table>
+
+<p>表中最后一行值得特别注意：$\pi_1^{\text{ét}}(\operatorname{Spec}(\mathbb{Z}))$ 是平凡群这一事实，由 Minkowski 在 1896 年的类域论工作和后来 Teichmüller 在 1950 年代的概括所确立。这意味着 $\operatorname{Spec}(\mathbb{Z})$ 没有非平凡的 étale 覆盖——与 $\mathbb{P}^1_{\mathbb{C}}$ 的拓扑平凡性形成呼应，但原因完全不同：前者源于代数数论的刚性，后者源于复解析几何的连通性。</p>
+
+<p>第三个机制是奇点的局部环退化。考虑节点曲线 $C: y^2 = x^2(x+1)$ 在原点 $(0,0)$ 处的行为。其坐标环为 $A = k[x,y]/(y^2 - x^2(x+1))$，局部环 $A_{(x,y)}$ 不是离散赋值环（DVR），因为它的极大理想需要两个生成元：$x$ 和 $y$。相比之下，光滑点处的局部环是 DVR，极大理想由单个元素生成。这种代数差异直接对应于几何上的"自交"现象。</p>
+
+<p>Blow-up 操作正是为了解决这类退化而设计的。Fulton 在 1984 年的专著《Algebraic Surfaces》中给出了完整的 blow-up 理论：对于节点 $C$，blow-up 在 $(0,0)$ 处引入一个例外除子 $E \cong \mathbb{P}^1$，使得全空间变为光滑曲面。具体地，blow-up 可以描述为：</p>
+
+$$\widetilde{C} = \{((x,y), [u:v]) \in C \times \mathbb{P}^1 \mid xv = yu\}$$
+
+<p>这个构造的关键在于：blow-up 后的概形 $\widetilde{C}$ 不再是仿射的，即使原曲线 $C$ 是仿射的。这再次展示了粘合公理的必要性——blow-up 本质上是一个局部粘合操作，其结果依赖于全局结构。</p>
+
+<p>最后一个核心机制是函子视角下的表示问题。EGA（Grothendieck, 1961）和后续工作（Artin, 1969）发展了将概形视为函子的方法。具体地，给定一个范畴 $\mathcal{C}$，我们可以定义 functor of points：</p>
+
+$$h_X: \mathbf{Sch} \to \mathbf{Set}, \quad S \mapsto \operatorname{Hom}_{\mathbf{Sch}}(S, X)$$
+
+<p>Yoneda 引理保证这个函子完全决定了概形 $X$。但反过来，并非所有函子都是可表示的。Artin 在 1969 年的论文《Representativeness theorems for Hilbert schemes》中给出了可表示性的判据：函子 $F$ 是可表示的，当且仅当它满足 Schlessinger 条件（形变理论中的光滑性、阻挡性和无穷小扩张条件）。这一判据将模问题的几何性与代数紧密联系起来。</p>
+
+<p>为了更清晰地展示这些机制之间的相互作用，下表列出了四个核心机制在不同历史时期的发展里程碑。请注意，每个机制都不是孤立发展的，而是与其他机制相互激发。</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>机制</th>
+<th>关键年份</th>
+<th>代表人物/文献</th>
+<th>核心定理/构造</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>粘合机制</td>
+<td>1960</td>
+<td>Grothendieck, FGA</td>
+<td>概形的粘合存在唯一性定理</td>
+</tr>
+<tr>
+<td>粘合机制</td>
+<td>1977</td>
+<td>Hartshorne, Exercise II.2.17</td>
+<td>$\mathbb{P}^n$ 的标准粘合构造</td>
+</tr>
+<tr>
+<td>算术分层</td>
+<td>1973</td>
+<td>Deligne, Weil II</td>
+<td>韦伊猜想在算术概形上的证明</td>
+</tr>
+<tr>
+<td>算术分层</td>
+<td>1970</td>
+<td>Tate, rigid analytic geometry</td>
+<td>$p$-进 Hodge 理论的概形基础</td>
+</tr>
+<tr>
+<td>奇点退化</td>
+<td>1984</td>
+<td>Fulton, Algebraic Surfaces</td>
+<td>Blow-up 的光滑化定理（曲面情形）</td>
+</tr>
+<tr>
+<td>奇点退化</td>
+<td>1962</td>
+<td>Hironaka, Resolution of Singularities</td>
+<td>特征零下任意维数的光滑化（非建设性）</td>
+</tr>
+<tr>
+<td>函子表示</td>
+<td>1969</td>
+<td>Artin, Representativeness theorems</td>
+<td>希尔德伯特概形的可表示性判据</td>
+</tr>
+<tr>
+<td>函子表示</td>
+<td>1995</td>
+<td>Stacks Project, Tag 01J9</td>
+<td>代数空间的栈化推广</td>
+</tr>
+</tbody>
+</table>
+
+<p>表中最后一行指向概形理论的现代前沿：代数空间（algebraic stacks）。当 moduli 问题的自同构群非平凡时，Hilbert 概形不再足够；必须升级到栈的框架。Deligne 和 Mumford 在 1969 年的《Irreducibility of Moduli of Abelian Varieties》中已经暗示了这一点，但完整的栈理论直到 1990 年代末才由 Laumon–Moret-Bailly 和 Stacks Project 建立。这一发展表明，概形的例子与反例之间的界限本身已成为研究对象——某些"坏"的例子（如具有非有限自同构群的模问题）恰恰推动了理论的最深化。</p>
+
+<p>让我们用一个具体数值例子来串联上述机制。考虑椭圆曲线 $E: y^2 = x^3 - x$ 在 $\mathbb{Q}$ 上的约化。对于素数 $p = 2$，右边多项式变为 $x^3 - x = x(x-1)(x+1)$ 在 $\mathbb{F}_2$ 上，判别式 $\Delta = -64(1)^3(1+1)^2 = -256 \equiv 0 \pmod{2}$，因此曲线在 $p=2$ 处有坏约化。局部环在坏点处不是正则的，需要 blow-up 来分析奇点类型（Kodaira 符号）。同时，$\operatorname{Spec}(\mathbb{Z})$ 中的素数 $(2)$ 对应于一个"纤维"，其几何性质（奇异纤维的类型）由算术信息（$\Delta$ 的 $2$-进赋值）决定。而椭圆曲线的 moduli 问题本身是一个栈问题，因为每条椭圆曲线都有自同构群（至少 $\pm 1$），这正是函子表示机制发挥作用的地方。</p>
+
+<p>这个例子揭示了概形理论的核心哲学：算术、几何和形变不是三个独立领域，而是同一个概形对象的不同侧面。$\operatorname{Spec}(\mathbb{Z})$ 的分层结构提供了算术维度；椭圆曲线的奇点提供了局部几何信息；moduli 栈提供了全局形变参数。三者通过概形的粘合与态射统一在一个框架内。</p>
+
+<p>然而，必须警惕过度推广。并非所有直觉都能从复数域迁移到一般基。例如，在 $\mathbb{R}$ 上，$\mathbb{P}^1_{\mathbb{R}}$ 的实点是圆周 $S^1$，但其概形结构还包含无穷多个闭点（对应于 $\mathbb{R}[x]$ 的不可约二次多项式的根），这些点在拓扑空间中是闭集，但在实解析直觉中"看不见"。这种"隐藏的几何"正是概形相对于经典理论的优势——它把算术信息（不可约多项式的根）纳入拓扑结构中。</p>
+
+<p>另一个警示来自特征 $p$ 的情形。Frobenius 态射 $F: X \to X^{(p)}$ 在特征 $p$ 的概形上是有限的纯 inseparable 态射，这在特征零中完全不存在。Serre 在 1958 年的论文《Faisceaux algébriques cohérents》中已经注意到这一现象，但直到 1960 年代 Grothendieck 发展 étale 上同调后，Frobenius 才获得正确的几何解释：它是算术费罗贝尼乌斯在几何上的体现，连接了数论与代数几何。忽略这一点会导致错误的直觉迁移。</p>
+
+<p>回顾本段所讨论的四个机制，我们可以看到它们共同构成了概形理论的"核心引擎"。粘合机制使非仿射概形成为可能；算术分层将数论纳入几何框架；奇点退化提供了局部分析的代数工具；函子表示则把模问题几何化。这四个机制不是彼此孤立的，而是在每一个具体的概形例子中协同工作。正如 Deligne 在 1970 年代的工作所示，真正的数学进展往往发生在这些机制的交汇处——在那里，旧的反例变成新的例子，旧的边界变成新的起点。</p>
+
+<p>下一段我们将进入更具体的构造，从 $\mathbb{P}^n_{\mathbb{Z}}$ 的标准粘合开始，逐步展示这些核心机制如何在实际计算中运作。但在此之前，请记住：概形理论的力量不在于它的抽象性，而在于它能把看似无关的数学领域（数论、代数几何、拓扑、甚至数学物理）统一在同一套语言之下。例子与反例，正是这种统一的最好见证。</p>

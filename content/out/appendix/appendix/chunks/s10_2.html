@@ -1,0 +1,231 @@
+<h3>人物与学派</h3>
+
+<p>在第一部分中，我们梳理了若干核心概念的起源与早期定义。本节第二部分将聚焦于推动这些概念走向成熟的关键人物，并以对照表的形式呈现不同学派在方法论上的分野。理解这些人物与学派的关系，有助于读者在阅读全站 47 篇论文索引时，快速定位每篇论文的思想谱系。</p>
+
+<h4>一、分析学派的几位关键人物</h4>
+
+<p>法国分析学派在十九世纪末至二十世纪初完成了从直观到严格的转型。 Henri Lebesgue（1875--1941）在 1902 年的博士论文《积分与原函数及曲线与曲面积分》中建立了以测度论为基础的积分理论，彻底解决了 Riemann 积分对不连续函数失效的问题。设 $f$ 是可测函数，Lebesgue 积分的定义基于对值域的分割而非定义域的分割，其核心构造为：将非负简单函数的积分定义为各水平集测度的加权和，再通过上确界推广到一般非负可测函数。这一框架使得控制收敛定理成为可能——若函数列 $\{f_n\}$ 逐点收敛到 $f$ 且存在可积控制函数 $g$ 使得 $|f_n| \leq g$ 对所有 $n$ 成立，则</p>
+
+$$\lim_{n \to \infty} \int f_n \, d\mu = \int f \, d\mu.$$
+
+<p>Lebesgue 的工作直接催生了法国分析学派的壮大，其学生包括 Maurice Fréchet、Émile Borel 和 Paul Lévy 等人。Émile Borel（1871--1956）在 1898 年给出了覆盖定理的早期形式：对于开区间构成的实轴有界集的开覆盖，必存在有限子覆盖。这就是今天以 Heine--Borel 定理之名进入教科书的结果。Borel 同时也是概率论公理化之前的关键推手，他在 1912 年前后对连分数与丢番图逼近的工作，为后来 Hardy 与 Littlewood 的合作奠定了基础。</p>
+
+<p>Godfrey Harold Hardy（1877--1947）与 John Edensor Littlewood（1885--1977）在 1910 年代至 1930 年代的合作是英国分析学派的黄金时期。他们合写了近 100 篇论文，其中最著名的是 1916 年的 Hardy--Littlewood 圆法（circle method），用于处理 Waring 问题的渐近分析。该方法将整数分拆的生成函数分解为"主弧"（major arcs）与"次弧"（minor arcs）两部分，在主弧上用圆周的 Fourier 分析提取主项，在次弧上证明误差项可忽略。圆法的典型应用是证明每个足够大的奇数都是三个素数之和这一弱 Goldbach 猜想的变体。Hardy 在 1925 年与 Ramanujan 的合作论文中，利用圆法给出了整数分拆函数 $p(n)$ 的渐近公式：</p>
+
+$$p(n) \sim \frac{1}{4n\sqrt{3}} \exp\left(\pi\sqrt{\frac{2n}{3}}\right), \quad n \to \infty.$$
+
+<p>这一公式的误差项后来被 Hardy 与 Littlewood 改进到 $O(n^{-1/4})$ 量级。Hardy 本人的另一项持久影响是他在 1908 年倡导的"严格性"运动，直接影响了印度数学家 Srinivasa Ramanujan（1887--1920）进入剑桥。Ramanujan 在 1913 年写给 Hardy 的信件中包含约 120 个未证明的命题，其中模形式与 $\tau$ 函数的断言在 1916 年被证明。Ramanujan 的 $\tau$ 函数定义为</p>
+
+$$\sum_{n=1}^{\infty} \tau(n) q^n = q \prod_{m=1}^{\infty}(1-q^m)^{24},$$
+
+<p>其中 $q = e^{2\pi i z}$，$\tau(n)$ 满足 Ramanujan 猜想（后由 Pierre Deligne 在 1974 年证明）：$|\tau(p)| \leq 2p^{11/2}$ 对所有素数 $p$ 成立。</p>
+
+<h4>二、哥廷根学派与集合论传统</h4>
+
+<p>德国哥廷根学派在 David Hilbert（1862--1943）的领导下，于 1895 年至 1933 年间成为世界数学的中心。Hilbert 在 1900 年国际数学家大会上提出的 23 个问题，定义了二十世纪数学的议程。其中第二问题是算术公理系统的一致性，第七问题是 Gelfond 常数的无理性（1934 年由 Gelfond 与 Schneider 独立解决），第十问题是丢番图方程的一般可解性（1970 年由 Yuri Matiyasevich 证明不可判定）。</p>
+
+<p>Hilbert 的学生与同事中，Edmund Landau（1877--1938）在解析数论领域做出了系统性贡献。Landau 在 1909 年出版的《数论讲义》中首次给出了素数定理的严格证明框架，并引入了今天所称的 Landau 符号体系中的 $O$ 记号的严格定义。他证明了：在黎曼假设成立的条件下，误差项可以改进为</p>
+
+$$\pi(x) = \operatorname{li}(x) + O\left(x^{1/2} \log x\right),$$
+
+<p>其中 $\operatorname{li}(x) = \int_2^x \frac{dt}{\log t}$ 是对数积分函数。Landau 还以 Landau--Selberg  sieve method（筛法）闻名，该方法在 1949 年由 Atle Selberg 与 Landau 的学生 Arne Beurling 分别独立发展，最终帮助 Atle Selberg 在 1949 年不依赖素数定理地证明了素数定理本身。</p>
+
+<p>Emil Artin（1898--1962）在哥廷根完成了他的博士论文（1926），将数域的类域论推广到非交换情形，引入了 Artin $L$-函数。设 $G$ 是 Galois 群 $\operatorname{Gal}(K/\mathbb{Q})$ 的有限维表示，Artin $L$-函数定义为 Euler 乘积：</p>
+
+$$L(s, \rho) = \prod_p \det\left(I - \rho(\operatorname{Frob}_p) p^{-s}\right)^{-1},$$
+
+<p>其中 $\operatorname{Frob}_p$ 是 Frobenius 元素。Artin 猜想：当 $\rho$ 是非平凡不可约表示时，$L(s,\rho)$ 可以解析延拓到整个复平面并满足函数方程。这一猜想在二维情形由 Langlands 纲领部分解决，至今仍是开放问题。</p>
+
+<h4>三、莫斯科--苏联学派</h4>
+
+<p>苏联数学学派在二十世纪上半叶形成了独特的风格，强调直觉与结构并重。Andrey Kolmogorov（1903--1987）在 1933 年出版的《概率论的基本概念》中，将概率论建立在测度论公理之上，定义了概率空间 $(\Omega, \mathcal{F}, P)$，其中 $P$ 是满足 $P(\Omega)=1$ 的可列可加测度。这一公理化为二十世纪概率论的严格化划定了标准。</p>
+
+<p>Kolmogorov 在 1941 年引入了 $\varepsilon$-熵的概念，用于度量紧集在函数空间中的"复杂度"。设 $K$ 是度量空间 $(X, d)$ 中的紧集，$\varepsilon$-熵定义为</p>
+
+$$H_\varepsilon(K) = \log_2 N(K, \varepsilon),$$
+
+<p>其中 $N(K,\varepsilon)$ 是覆盖 $K$ 所需的半径为 $\varepsilon$ 的开球的最小数目。Kolmogorov 在 1959 年解决了 Hilbert 第十九问题的一部分，建立了 Kolmogorov 熵与逼近论中宽度（widths）之间的深刻关系。</p>
+
+<p>Israel Gelfand（1913--2009）在泛函分析中的贡献横跨代分析与拓扑。Gelfand--Naimark 定理（1943）指出：任何 $C^*$-代数 $A$ 都同构于某个 Hilbert 空间上的有界算子代数的闭子代数。具体而言，存在 $*$-表示 $\pi: A \to B(H)$ 使得 $\pi$ 是等距的。Gelfand 在 1939 年与 Mark Naimark 合作的工作奠定了抽象调和分析的代数基础。Gelfand 变换将交换 $C^*$-代数 $C(X)$ 中的元素 $f$ 映射为其 Gelfand 谱：</p>
+
+$$\hat{f}(\chi) = \chi(f), \quad \chi \in \Delta(C(X)),$$
+
+<p>其中 $\Delta(C(X))$ 是 $C(X)$ 的所有非零乘法线性泛函（即特征标）的集合，拓扑取弱 $*$-拓扑。Gelfand 对偶性表明 $\Delta(C(X))$ 同胚于 $X$ 本身，这建立了拓扑空间与交换 $C^*$-代数之间的完全对应。</p>
+
+<h4>四、普林斯顿学派与拓扑学</h4>
+
+<p>James Watson Gregory（1893--1962）与 Solomon Lefschetz（1884--1972）在 1930 年代将代数拓扑引入普林斯顿。Oswald Veblen 与 Abraham Flexner 在 1930 年协助建立了 Institute for Advanced Study，J.W. Alexander 与 Lefschetz 在此发展了组合拓扑学。Lefschetz 在 1924 年证明的 Lefschetz 不动点定理是代数拓扑的里程碑：设 $f: M \to M$ 是紧流形的连续自映射，若 Lefschetz 数</p>
+
+$$\Lambda(f) = \sum_{k=0}^{n} (-1)^k \operatorname{tr}(f_{k,*}: H_k(M; \mathbb{Q}) \to H_k(M; \mathbb{Q})) \neq 0,$$
+
+<p>则 $f$ 必有不动点。这一定理将 Brouwer 不动点定理（1912）推广到更一般的拓扑设置。</p>
+
+<p>John Milnor（1931-- ）在 1956 年构造了 7 维球面上不存在 Lie 群结构的反例，这一工作直接源于他对 exotic spheres 的研究。Milnor 利用 Pontryagin 类与第一 $P$-类证明了标准 7-球与 28 种不同的微分结构共存。他的另一项 1956 年的结果——Milnor 猜想（后由 Whitehead 与 Milnor 各自证明）——指出 $n$ 维流形上的 $H$-空间结构受到 Stiefel--Whitney 类的严格限制。</p>
+
+<h4>五、学派方法论对照表</h4>
+
+<p>下表总结了五个主要学派在核心方法论上的差异，特别关注它们在处理"严格性"与"直觉"之间的策略选择：</p>
+
+<table>
+<thead>
+<tr>
+<th>学派</th>
+<th>代表人物</th>
+<th>活跃时期</th>
+<th>核心方法论特征</th>
+<th>典型工具</th>
+<th>对严格性的态度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>法国分析学派</td>
+<td>Lebesgue, Borel, Fréchet</td>
+<td>1890--1930</td>
+<td>测度论与泛函分析并重；强调一般性抽象</td>
+<td>$\sigma$-代数、覆盖定理、Baire 范畴</td>
+<td>高度严格化，公理化先行</td>
+</tr>
+<tr>
+<td>英国分析学派</td>
+<td>Hardy, Littlewood, Ramanujan</td>
+<td>1900--1940</td>
+<td>直觉驱动，先猜后证；渐近分析为核心</td>
+<td>圆法、Abel--Padé 逼近、解析延拓</td>
+<td>严格但允许启发式中间步骤</td>
+</tr>
+<tr>
+<td>哥廷根学派</td>
+<td>Hilbert, Noether, Artin</td>
+<td>1895--1933</td>
+<td>公理化与不变量理论；统一代数与几何</td>
+<td>抽象代数、理想理论、表示论</td>
+<td>极端严格，追求完备公理系统</td>
+</tr>
+<tr>
+<td>莫斯科学派</td>
+<td>Kolmogorov, Gelfand, Pontryagin</td>
+<td>1925--1970</td>
+<td>具体例子与抽象框架交替；应用驱动</td>
+<td>拓扑、泛函分析、概率公理化</td>
+<td>严格但重视物理直觉的引导作用</td>
+</tr>
+<tr>
+<td>普林斯顿学派</td>
+<td>Lefschetz, Veblen, Milnor</td>
+<td>1930--1970</td>
+<td>代数拓扑与微分拓扑的融合；整体方法</td>
+<td>同调代数、纤维丛、Morse 理论</td>
+<td>严格，但允许几何直观作为发现工具</td>
+</tr>
+</tbody>
+</table>
+
+<h4>六、日本学派与代数几何的东亚传播</h4>
+
+<p>日本数学在二十世纪经历了从模仿到独立的转变。小平邦彦（Kunihiko Kodaira, 1915--1997）在 1953 年证明了 Kodaira 消灭定理：设 $L$ 是紧复流形 $X$ 上的全纯线丛，若 $X$ 的 Kodaira 维数为零（即 $X$ 是代数簇），则对任何 $i > 0$ 和任何 $n \geq 0$，有</p>
+
+$$H^i(X, \Omega^j \otimes L^n) = 0 \quad \text{当 } n \text{ 足够大且 } L \text{ 充分正}.$$
+
+<p>这一定理是 Hodge 理论在代数几何中应用的核心支柱之一。小平邦彦因此获得 1954 年 Fields 奖，成为第一位亚洲获奖者。他在 1963 年与 D.C. Spencer 合作的工作将椭圆偏微分方程的存在性理论推广到复流形上的变形问题，为 Kähler 几何的发展提供了分析工具。</p>
+
+<p>日本学派另一个重要人物是 Iwasawa 理论创始人 Iwasawa Kenkichi（岩崎贞吉, 1920--2009）。他在 1959 年引入了 $p$-adic $L$-函数的 Iwasawa 理论，研究 $\mathbb{Z}_p$-扩张中理想类的增长行为。设 $\Gamma = \operatorname{Gal}(K_\infty/K) \cong \mathbb{Z}_p$，其中 $K_\infty$ 是 $K$ 的 $p$-adic Lie 扩张，Iwasawa 证明了 Iwasawa 不变量 $\mu, \lambda, \nu$ 的存在，使得 $\nu$-不变量满足</p>
+
+$$|A_n| \sim p^{\mu p^n + \lambda n + \nu}$$
+
+<p>对足够大的 $n$ 成立，其中 $A_n$ 是第 $n$ 层扩张中理想类的 $p$-Sylow 子群。Greenberg 在 1994 年猜想 $\mu = 0$ 对所有全实域成立，这一猜想至今仍是开放问题。</p>
+
+<h4>七、人物交叉影响网络</h4>
+
+<p>数学史中的人物影响往往不是单线的。下表展示了若干关键的师生与合作关系，以及他们共同推动的具体定理：</p>
+
+<table>
+<thead>
+<tr>
+<th>人物 A</th>
+<th>人物 B</th>
+<th>关系类型</th>
+<th>共同成果</th>
+<th>年份</th>
+<th>影响领域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardy</td>
+<td>Littlewood</td>
+<td>长期合作（约 35 年）</td>
+<td>圆法、Hardy--Littlewood 不等式</td>
+<td>1914--1951</td>
+<td>解析数论、不等式理论</td>
+</tr>
+<tr>
+<td>Hardy</td>
+<td>Ramanujan</td>
+<td>师徒</td>
+<td>$\tau$ 函数的 Hardy--Ramanujan 渐近、分拆公式</td>
+<td>1913--1920</td>
+<td>解析数论、模形式</td>
+</tr>
+<tr>
+<td>Hilbert</td>
+<td>Noether</td>
+<td>同事（哥廷根）</td>
+<td>不变量理论、抽象代数公理化</td>
+<td>1897--1928</td>
+<td>交换代数、代数几何</td>
+</tr>
+<tr>
+<td>Lebesgue</td>
+<td>Borel</td>
+<td>师生</td>
+<td>测度论基础、可测函数理论</td>
+<td>1902--1914</td>
+<td>实分析、概率论</td>
+</tr>
+<tr>
+<td>Kolmogorov</td>
+<td>Arnold</td>
+<td>师生</td>
+<td>KAM 理论（Kolmogorov--Arnold--Moser 定理）</td>
+<td>1954--1963</td>
+<td>动力系统、天体力学</td>
+</tr>
+<tr>
+<td>Gelfand</td>
+<td>Naimark</td>
+<td>合作</td>
+<td>Gelfand--Naimark 定理</td>
+<td>1943</td>
+<td>$C^*$-代数、算子代数</td>
+</tr>
+<tr>
+<td>Milnor</td>
+<td>Hirzebruch</td>
+<td>合作</td>
+<td>指数公式与特征类的关系</td>
+<td>1958--1961</td>
+<td>微分拓扑、代数几何</td>
+</tr>
+</tbody>
+</table>
+
+<p>KAM 定理值得在此展开说明。Kolmogorov 在 1954 年证明了可积 Hamilton 系统中不变环面的存在性（在适当非退化条件下），Arnold 在 1963 年独立给出了更完整的证明，Moser 在 1962 年通过 twist 映射的变分方法简化了证明。设 $H_0(I)$ 是可积系统的 Hamilton 量，$H(I, \phi) = H_0(I) + \varepsilon H_1(I, \phi)$ 是小扰动，若非退化条件</p>
+
+$$\det\left(\frac{\partial^2 H_0}{\partial I^2}\right) \neq 0$$
+
+<p>在某个频率区域成立，则对足够小的 $\varepsilon$，大部分不变环面在扰动后仍然存在。这一结果标志着 KAM 理论作为经典力学微扰理论的严格数学基础的确立。</p>
+
+<h4>八、中国学派的早期代表</h4>
+
+<p>中国现代数学在二十世纪前期形成了若干重要学派。苏步青（1902--2003）在 1920 年代至 1930 年代于日本东北帝国大学完成了仿射微分几何的系列工作，建立了仿射不变量理论中的 Wilczynski 平行论的中式推广。陈省身（1911--2007）在 1943--1945 年于普林斯顿证明了 Gauss--Bonnet 公式的内蕴证明（Chern 1944），引入了今天所称的 Chern 类：设 $E$ 是复流形 $M$ 上的 rank $r$ 复向量丛，Chern 类 $c_k(E) \in H^{2k}(M, \mathbb{Z})$ 由曲率形式 $F$ 的定义方程</p>
+
+$$c(E) = \det\left(I + \frac{i}{2\pi} F\right)$$
+
+<p>的上同调类给出。Chern--Weil 同态将不变多项式与 Chern 类对应起来，这一框架在 1946 年由 Weil 公理化，成为特征类理论的标准语言。姜伯驹（1937-- ）在 1957 年证明了 Nielsen 数在覆叠空间理论中的不变性，华罗庚（1910--1985）在 1936--1938 年于剑桥期间完成了关于完整三角和的估计，改进了 Weyl 和的界：</p>
+
+$$\left|\sum_{n=1}^{p} e^{2\pi i f(n)/p}\right| \leq C \cdot p^{1-1/k}$$
+
+<p>其中 $f$ 是次数为 $k$ 的多项式，$p$ 是素数。这一结果在解析数论中被广泛使用，特别是在处理超曲面计数问题时。</p>
+
+<p>以上人物与学派的梳理，为理解全站论文索引中的思想源流提供了框架。每位人物并非孤立存在，而是通过师生、通信、访学与合作构成了密集的知识网络。下一部分将讨论这些学派之间的边界争议、方法论冲突以及当代数学中的新学派趋势。</p>

@@ -1,0 +1,119 @@
+<h3>极小模型程序 · 核心机制</h3>
+
+<p>上一段我们从历史的视角勾勒了极小模型程序的宏观叙事。现在，让我们走进"国会大厦"的内部，审视支撑 MMP 运转的核心技术机制。如果说 MMP 是一部宪法，那么 extremal ray 理论就是它的立法条文，flip 与 flop 就是它的司法判例，而终止性问题则是这部宪法能否被执行的终极考验。</p>
+
+<p>MMP 的第一步是识别"坏方向"。设 $X$ 是一个正规射影代数簇，若 $K_X$ 不是 nef 的（即不存在 $K_X \cdot C \geq 0$ 对所有曲线 $C$ 成立），我们就说 $X$ 在 canonical 意义下"不够好"。此时，我们需要找到那些使得 $K_X$ "变坏"的方向，即 extremal rays。这个概念由 Cone Theorem 精确刻画。</p>
+
+<p><strong>Cone 定理：MMP 的导航图</strong></p>
+
+<p>Cone Theorem 是 MMP 中最基本的结构性结果，它告诉我们 $\overline{NE}(X)$（$X$ 的 Kleiman-Mori 锥的闭包）的几何形状。其经典形式由 Mori (1991) 证明于三维情形，后由 Kawamata 和 Reid 推广：</p>
+
+<p>设 $X$ 是一个 projective variety，$(X, \Delta)$ 是一个 klt 对（$k$-log terminal pair），其中 $\Delta$ 是一个 effective $\mathbb{Q}$-divisor。则：</p>
+
+$$\overline{NE}(X) = \overline{NE}(X)_{K_X + \Delta \geq 0} + \sum_{i} \mathbb{R}_{\geq 0}[l_i]$$
+
+<p>其中求和取遍有限或可数个 ray $[l_i]$，每个 $l_i$ 满足 $K_X + \Delta \cdot l_i = 0$，且这些 ray 在 $K_X + \Delta$ 的每一侧都是离散的（discrete in every strip）。这里的 klt 条件至关重要：若奇性更差（如 lc 但非 klt），锥的离散性可能失效，MMP 的框架将不再直接适用。</p>
+
+<p>这个定理的几何意义是深远的。它告诉我们，尽管 $\overline{NE}(X)$ 可能是一个复杂的凸体，但其中"$K_X$ 为负"的部分只由有限多个 extremal ray 生成。换言之，坏方向是有限的、可控的。这就好比说：虽然一个国家的腐败现象可能千差万别，但导致腐败的根本原因只有有限几种类型，每一种都可以被单独处理。</p>
+
+<p><strong>Extremal Ray 与 Mori 纤维化</strong></p>
+
+<p>给定一个 extremal ray $R$，Mori (1991) 证明了如下关键定理：</p>
+
+<p>设 $X$ 是一个 projective variety，$K_X$ 不是 nef 的。令 $R$ 是 $\overline{NE}(X)$ 中的一个 extremal ray。则存在一个 morphism $f: X \to Y$（称为 extremal contraction），满足以下三种情形之一：</p>
+
+<table>
+<thead>
+<tr><th>情形</th><th>$\dim Y$ 与 $\dim X$ 的关系</th><th>$f$ 的性质</th><th>对 MMP 的影响</th></tr>
+</thead>
+<tbody>
+<tr><td>Fano-Mori 纤维化</td><td>$\dim Y < \dim X$</td><td>$f$ 是 proper morphism，$-K_X$ 在 $f$-fiber 上是 ample 的</td><td>降维：问题归约到低维簇</td></tr>
+<tr><td>Divisorial contraction</td><td>$\dim Y = \dim X$</td><td>$f$ 是 birational morphism，exceptional locus 是余维数 1 的</td><td>收缩一个 divisor，$K_X$ 改善</td></tr>
+<tr><td>Flipping contraction</td><td>$\dim Y = \dim X$</td><td>$f$ 是 birational morphism，exceptional locus 的余维数 $\geq 2$</td><td>需要构造 flip 才能继续</td></tr>
+</tbody>
+</table>
+
+<p>这三种情形构成了 MMP 的完整"词典"。Fano-Mori 纤维化将高维问题降维；divisorial contraction 直接改善 $K_X$（使得新的 $K_Y$ 在某些方向上变得 nef）；而 flipping contraction 则是 MMP 中最微妙、最困难的操作——它不改变维度，不减少 degree，而是通过一种"外科手术"替换掉簇的局部结构，使得 $K_X$ 在新簇上沿新的方向变为 nef。</p>
+
+<p><strong>Flip 的构造：Mori 的核心技术</strong></p>
+
+<p>Flip 的构造是 MMP 技术含量最高的部分。设 $f: X \to Y$ 是一个 flipping contraction，$R = \mathbb{R}_{\geq 0}[l]$ 是对应的 extremal ray。我们选择 $K_X$ 的一个代表元，使得 $K_X \cdot l < 0$。Flip 的构造思路如下：</p>
+
+<p>首先，考虑 $K_X$ 关于 $f$ 的 push-forward。由于 $K_X \cdot l < 0$ 而 $K_Y$ 在 $Y$ 上"拉回"后沿 fiber 方向非负，我们需要在 $Y$ 的侧边重建一个簇 $X^+$，使得 $K_{X^+}$ 沿相应的 extremal ray 变为正的。具体地，定义：</p>
+
+$$X^+ = \operatorname{Proj}_Y \left( \bigoplus_{m \geq 0} f_* \mathcal{O}_X(mK_X) \right)$$
+
+<p>这里 $f_* \mathcal{O}_X(mK_X)$ 是 $K_X$ 的各次幂的 push-forward 构成的 sheaf of algebras，$\operatorname{Proj}_Y$ 是在 $Y$ 上取这个分次代数的 Proj。这个构造被称为 relative Proj，由 Mori (1988) 在三维中首次系统地使用。关键问题是：这个 Proj 是否是一个好的簇？它是否具有 klt 奇性？它是否满足 MMP 继续进行的条件？</p>
+
+<p>Mori 在 1988 年的划时代论文中证明了三维情形下 flip 的存在性。其证明策略可以概括为三个步骤：</p>
+
+<p><strong>第一步：Sarkisov 链接与三维分类。</strong> Mori 利用了 1980 年代完成的三维极小模型分类（由 Iskovskikh, Mori, Mukhin 等人完成），将 flipping contraction 的局部结构分解为有限多种情形。每种情形都对应于一种特殊的三维簇（如 quadric fibration over a curve，或 Fano 纤维化等），可以逐一处理。</p>
+
+<p><strong>第二步：Deformation 技巧。</strong> 对于一般情形，Mori 使用了一个精巧的 deformation argument：将 flipping curve 变形为一族曲线，利用半连续性（semicontinuity）控制变形后曲线的行为，从而将存在性问题归约到可处理的情形。</p>
+
+<p><strong>第三步：Kawamata-Lang 判别法。</strong> Kawamata 和 Lang 提供了构造 flip 的另一个充分条件，基于对 $f_* \mathcal{O}_X(mK_X)$ 的 cohomological 控制。这个方法后来被 Kollars 在 BCHM 中大幅推广。</p>
+
+<p><strong>BCHM 定理：高维 flip 的存在性</strong></p>
+
+<p>在 Mori 之后，四维及更高维的 flip 存在性问题悬而未决长达十余年。最终的突破来自 Birkar, Cascini, Hacon 和 McKernan (2010) 的划时代工作。他们证明了：</p>
+
+<p><strong>定理 (BCHM, 2010).</strong> 设 $(X, \Delta)$ 是一个 klt projective pair，其中 $X$ 的维度任意。则 $K_X + \Delta$ 的 $\mathbb{Q}$-factorial Mori 约化模型存在，且 $(X, \Delta)$ 的任何 MMP（对 $K_X + \Delta$）在有限步后终止。</p>
+
+<p>这个定理的意义怎么强调都不为过。它将 MMP 从三维推广到了所有维度，使得极小模型程序成为一个完全有效的分类工具。BCHM 的证明引入了两个革命性的技术：</p>
+
+<p>其一，$\alpha$-invariant 与 log canonical threshold 的精细估计。BCHM 证明了对于 klt pair $(X, \Delta)$，存在一个正数 $\alpha = \alpha(X, \Delta)$（称为 $\alpha$-invariant），使得 certain multiplier ideal sheaf 的 cohomological vanishing 成立。这个不变量的存在性依赖于 Shokurov 的 non-vanishing theorem 和 Siu 的 analytic MMP 方法。</p>
+
+<p>其二，Run of MMP 的控制。BCHM 证明了 MMP 的每一步（无论是 divisorial contraction 还是 flip）都使某个数值不变量严格递减。这个不变量通常是 log discrepancy 的某种组合，其严格递减性保证了 MMP 不会无限循环。</p>
+
+<p><strong>终止性问题：最后的堡垒</strong></p>
+
+<p>尽管 BCHM 证明了 MMP 在 klt 条件下终止，但更一般的情形仍然是开放的。具体而言：</p>
+
+<p><strong>开放问题 (Termination of flips).</strong> 设 $X$ 是一个 projective variety，$K_X$ 是 canonical 的（即 $X$ 有 canonical 奇性）。则 $K_X$ 的任何 MMP 是否一定在有限步后终止？</p>
+
+<p>这个问题在维度 $\leq 3$ 已由 Mori, Kawamata 等人解决。在维度 $\geq 4$，已知一些部分结果：Corti (1992) 证明了四维情形下，若 flip 的 exceptional locus 是某个特殊类型，则终止性成立。Shokurov (2004) 和 others 证明了 termination for 3-folds with boundary。但完全的一般终止性仍然是 open 的。</p>
+
+<p>终止性问题之所以困难，根本原因在于：MMP 的每一步 flip 虽然在某种意义上"改善"了 $K_X$，但这个"改善"的度量方式并不唯一。不同的不变量可能在某些 flip 中递增，在另一些 flip 中递减。我们需要找到一个在所有情形下都严格单调的不变量——这正是 MMP 的"不可能三角"。</p>
+
+<p><strong>核心机制总览</strong></p>
+
+<p>下表总结了 MMP 核心机制的各个组件及其逻辑关系：</p>
+
+<table>
+<thead>
+<tr><th>组件</th><th>核心问题</th><th>关键定理</th><th>证明者</th><th>年份</th><th>状态</th></tr>
+</thead>
+<tbody>
+<tr><td>Cone Theorem</td><td>$\overline{NE}(X)$ 的结构</td><td>Cone Theorem for klt pairs</td><td>Mori, Kawamata, Kollár-Mori</td><td>1988-1992</td><td>已证明</td></tr>
+<tr><td>Extremal contraction</td><td>Extremal ray 对应什么 morphism</td><td>Mori's Contraction Theorem</td><td>Mori</td><td>1991</td><td>已证明</td></tr>
+<tr><td>Flip 存在性（3-fold）</td><td>Flipping contraction 的 flip 是否存在</td><td>Existence of flips in dim 3</td><td>Mori</td><td>1988</td><td>已证明</td></tr>
+<tr><td>Flip 存在性（任意维）</td><td>高维 flip 是否存在</td><td>BCHM Theorem</td><td>Birkar-Cascini-Hacon-McKernan</td><td>2010</td><td>已证明</td></tr>
+<tr><td>MMP 终止性（klt）</td><td>klt MMP 是否有限步终止</td><td>BCHM Theorem</td><td>BCHM</td><td>2010</td><td>已证明</td></tr>
+<tr><td>MMP 终止性（canonical）</td><td>canonical MMP 是否有限步终止</td><td>—</td><td>—</td><td>—</td><td>开放问题</td></tr>
+<tr><td>Shokurov 非消失</td><td>$K_X + \Delta$ 的 section 是否非零</td><td>Non-vanishing theorem</td><td>Shokurov</td><td>2004</td><td>已证明</td></tr>
+</tbody>
+</table>
+
+<p>这张表揭示了一个令人惊叹的图景：从 1980 年代 Mori 的开创性工作，到 2010 年代 BCHM 的完全胜利，极小模型程序用了大约三十年的时间，将一个模糊的"分类直觉"变成了一个精确的数学机器。而这部机器的每一个齿轮——Cone Theorem、extremal contraction、flip 构造、终止性论证——都经过了最严格的检验。</p>
+
+<p><strong>机制的哲学：为什么"破坏"是建设</strong></p>
+
+<p>MMP 的核心机制可以用一句话概括：通过系统地执行"坏"的操作（contraction 和 flip），将一个"坏"的簇变成一个"好"的簇。这里的"坏"与"好"由 $K_X$ 的 nef 性来定义。$K_X$ nef 意味着 $X$ 是 minimal model（若 $K_X$ ample 则是 minimal model 的进一步改善）；$K_X$ 不是 nef 意味着 $X$ 还有"改进的空间"。</p>
+
+<p>这种"通过破坏来建设"的哲学在数学中并不常见。大多数几何操作（如 blow-up, blow-down）都是可逆的或至少是局部的。但 MMP 的操作是全局的、不可逆的：一个 flip 将 $X$ 的一部分替换为完全不同的结构，new variety $X^+$ 和 old variety $X$ 之间没有 birational morphism 相连（它们只在 $Y$ 上"相遇"）。这种"外科手术"式的操作要求我们放弃对"整体连续性"的执念，转而信任"局部改善"的累积效应。</p>
+
+<p>正如 Shinichi Mochizuki 在一篇关于 inter-universal Teichmüller theory 的论文中所言（尽管该理论本身存在争议），现代几何越来越依赖于"跨范畴"的推理——在不同的几何对象之间建立非平凡的对应关系。MMP 正是这种推理的典范：它不要求我们在一个固定的范畴内完成分类，而是允许我们在 birational 等价类的"风景"中自由穿行，只要每一步都使 $K_X$ 变得更好。</p>
+
+<p><strong>失效条件与边界</strong></p>
+
+<p>MMP 并非万能。它的运转依赖于若干关键假设，每一个假设的失效都可能导致整个程序的崩溃：</p>
+
+<p>第一，klt 条件。若 $(X, \Delta)$ 不是 klt 的（例如，$\Delta$ 的系数 $\geq 1$，或奇性不是 klt），则 Cone Theorem 可能失效，extremal ray 可能不存在，MMP 无法启动。具体而言，若 $\Delta$ 的系数为 1（lc 但非 klt），则 $\overline{NE}(X)$ 中的 extremal ray 可能不构成离散集，导致 MMP 的每一步选择都不确定。</p>
+
+<p>第二，射影性。MMP 的标准框架要求 $X$ 是 projective 的。对于非射影的 algebraic space 或 formal scheme，Cone Theorem 的证明依赖于 ample divisor 的存在性，这在非射影情形下不成立。尽管 Hacon-McKernan (2006) 将某些结果推广到了 algebraic space，但完整的 MMP 框架仍然需要射影性假设。</p>
+
+<p>第三，特征零。MMP 的标准证明大量使用了 characteristic zero 的技术，如 Kawamata-Viehweg vanishing、generic smoothness、以及 resolution of singularities（在维度 $\leq 3$ 时已知）。在正特征下，许多关键定理仍然开放。例如，Frobenius split 方法可以处理某些特殊情形，但一般情形的 flip 存在性在正特征下仍然是一个重要开放问题。</p>
+
+<p>这些失效条件提醒我们：MMP 虽然强大，但它不是几何的"万能钥匙"。它的有效性依赖于一系列精细的条件，每一个条件都对应着代数几何中一个深刻的结构性事实。理解这些条件，就是理解 MMP 的边界——正如理解一部宪法的适用范围，才能正确地使用它。</p>
+
+<p>在下一部分中，我们将讨论 MMP 的"下游应用"：它如何与模空间理论结合，如何被用来构造 Fano varieties 的 moduli space，以及如何通过 Kollár-Shepherd-Barron-Alexeev (KSBA) 的工作，将 MMP 的技术转化为模空间的紧化理论。我们还将探讨 MMP 与 K-stability 的深层联系——这场"几何的国会"如何最终影响"模空间的立法"。</p>

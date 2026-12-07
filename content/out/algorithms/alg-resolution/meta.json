@@ -1,0 +1,75 @@
+{
+ "id": "alg-resolution",
+ "name": "奇点消解",
+ "name_en": "Resolution of Singularities",
+ "year": 1964,
+ "direction": "ag",
+ "tier": "classic",
+ "problem": "给定域 $k$ 上概形 $X$，其奇异 locus $X_{\\mathrm{sing}}$ 是 $X$ 的闭子概形。我们希望构造一个光滑簇 $\\tilde{X}$ 及 proper 双有理态射 $\\pi:\\tilde{X}\\to X$，使得 $\\pi$ 在 $X$ 的光滑部分上是同构，且 $\\pi$ 限制在例外集 $\\pi^{-1}(X_{\\mathrm{sing}})$ 上为光滑除子的正常交叉并。Hironaka 在特征零 algebraically closed 域上证明了这一存在性，但特征 $p>0$ 以及等变、算术、解析等不同情形仍有大量开放问题。",
+ "idea": "核心思想是通过有限步爆破（blow-up）逐步降低奇异性的复杂度。选取合适的允许中心（allowed center）——一个光滑闭子概形，使其与例外除子的法交叉交（normal crossing）结构相容——然后沿该中心做爆破。每步爆破后奇异 locus 的维数或某种不变量（如最大奇异维数、Hilbert-Samuel  multiplicity）严格下降，从而在有限步后到达光滑簇。关键难点在于全局协调：爆破序列必须保持已光滑部分的正常交叉除子结构不被破坏。",
+ "how": "流程分为五步。第一步：定位奇异点，确定 $X_{\\mathrm{sing}}$ 的局部结构与维数。第二步：计算奇点理想 $I(X_{\\mathrm{sing}})\\subset\\mathcal{O}_X$，它编码了奇异 locus 的嵌入信息。第三步：选择允许中心 $Y\\subset X$，要求 $Y$ 光滑且与当前例外除子法交叉交（即 $Y$ 是允许的中心）。第四步：执行爆破 $\\mathrm{Bl}_Y X\\to X$，得到新概形 $X'$，其例外除子 $E=\\mathbb{P}(N_{Y/X})$ 是 $\\mathbb{P}^{r-1}$-丛（$r=\\mathrm{codim}\\, Y$）。第五步：验证 $X'$ 的例外除子仍为正常交叉，且奇异 locus 的维数严格下降。重复以上步骤，由 Hironaka 的不变量理论保证有限步终止。在特征零情形下，Hironaka (1964) 利用一般位置定理与诱导过程完成证明；特征 $p>0$ 情形下 Abhyankar 对曲面成立，三维及以上仍为开放问题。",
+ "flow": [
+  "定位奇异点，确定 $X_{\\mathrm{sing}}$ 的局部结构与维数",
+  "计算奇点理想 $I(X_{\\mathrm{sing}})$",
+  "选择允许中心 $Y$，要求 $Y$ 光滑且与例外除子法交叉交",
+  "执行爆破 $\\mathrm{Bl}_Y X\\to X$，得到新概形 $X'$",
+  "验证例外除子正常交叉且奇异 locus 维数严格下降",
+  "重复直至 $X'$ 光滑，终止"
+ ],
+ "formula": "$$\\pi:\\tilde X\\to X,\\qquad \\pi^{-1}(X_{\\mathrm{sing}})=D\\ \\text{正常交叉}$$",
+ "variables": [
+  {
+   "sym": "X",
+   "meaning": "初始（可能奇异的）概形或簇，定义在域 $k$ 上"
+  },
+  {
+   "sym": "X_{\\mathrm{sing}}",
+   "meaning": "$X$ 的奇异 locus，即 $X$ 的非光滑点构成的闭子概形"
+  },
+  {
+   "sym": "\\tilde{X}",
+   "meaning": "消解后的光滑簇，即消解空间"
+  },
+  {
+   "sym": "\\pi",
+   "meaning": "从 $\\tilde{X}$ 到 $X$ 的 proper 双有理态射（消解态射）"
+  },
+  {
+   "sym": "D",
+   "meaning": "例外除子 $\\pi^{-1}(X_{\\mathrm{sing}})$，要求为 SNC（简单正规交叉）除子"
+  },
+  {
+   "sym": "Y",
+   "meaning": "爆破的允许中心，必须是 $X$ 的光滑闭子概形且与当前例外除子法交叉交"
+  },
+  {
+   "sym": "I(X_{\\mathrm{sing}})",
+   "meaning": "奇异 locus 的理想层，编码奇异点的局部方程"
+  },
+  {
+   "sym": "E",
+   "meaning": "单次爆破产生的例外除子 $\\mathbb{P}(N_{Y/X})$，为法丛的射影化"
+  },
+  {
+   "sym": "N_{Y/X}",
+   "meaning": "$Y$ 在 $X$ 中的法丛，秩为 $\\mathrm{codim}\\, Y$"
+  }
+ ],
+ "pros": [
+  "Hironaka (1964) 在特征零代数闭域上给出了完全存在性证明，是代数几何的基石性结果，被广泛用于极小模型纲领、奇点分类、算术几何等分支",
+  "消解过程可以显式构造（如 Viale 的算法、 Bierstone-Milman 的次解析方法），在曲面情形下已完全算法化，对低维应用具有实际可行性",
+  "消解定理保证了 D-模理论、混合 Hodge 结构、对数几何等理论可以在光滑簇上建立，再通过消解推广到奇异簇"
+ ],
+ "cons": [
+  "特征 $p>0$ 情形下，三维及以上的奇点消解仍是重大开放问题；目前仅 Abhyankar 对曲面（二维）给出了证明，高维无一般性结果",
+  "Hironaka 的证明是纯存在性的，不给出有效界（effective bound），爆破步数无法从初始数据显式估计，导致算法复杂度不可控",
+  "等变奇点消解（equivariant resolution）在特征零情形下由 Bierstone-Milman-Pawucki (2007) 部分解决，但对一般群作用或算术情形（如 $p$-adic 域上）仍不完整",
+  "在解析几何与刚性几何（rigid geometry）中，消解的存在性与代数情形不同，需要额外工具（如 de Jong 的平坦化定理），且结果更弱"
+ ],
+ "papers": [
+  "paper-hironaka-1964"
+ ],
+ "successors": [
+  "alg-mmp"
+ ]
+}

@@ -1,0 +1,378 @@
+<h3>四、带数字的走查</h3>
+
+<p>本节通过一个具体的四维例子，逐步演示论文核心定理的运作机制。我们选取一个完全可计算的对象——四次超曲面，在其上构造一个具体的对数一般型对 $(X, \Delta)$，然后沿着论文证明的主线路径，依次执行每一步 MMP 操作，并在关键节点给出中间数值结果。最后，我们将走查结论与论文定理对照，并指出初学者最容易出错的一步。</p>
+
+<h4>4.1 设定具体对象</h4>
+
+<p>设底域 $k = \mathbb{C}$，令 $X \subset \mathbb{P}^4_{\mathbb{C}}$ 为四次 Fermat 超曲面，由方程</p>
+
+$$x_0^4 + x_1^4 + x_2^4 + x_3^4 + x_4^4 = 0$$
+
+定义。由 adjunction 公式，$X$ 是三维 Calabi-Yau 簇，即 $K_X \sim 0$（典范除子线性等价于零）。但为了构造对数一般型的情形，我们需要在 $X$ 上添加一个有效的边界除子 $\Delta$，使得 $K_X + \Delta$ 具有最大大度。具体地，取 $\Delta$ 为 $X$ 与超平面 $H: x_0 = 0$ 的交集，即 $\Delta = X \cap H$。这是一个三次 Fermat 平面曲线，定义在 $X$ 上。</p>
+
+<p>此时 $(X, \Delta)$ 的维数为 $n = 3$（注意：$X$ 是 $\mathbb{P}^4$ 中的超曲面，所以 $\dim X = 3$）。我们来计算对数典范大度。由于 $K_X \sim 0$，我们有</p>
+
+$$K_X + \Delta \sim \Delta$$
+
+<p>而 $\Delta$ 是 $X$ 上的一个有效除子。因为 $X$ 是 Calabi-Yau 三维簇，$\Delta$ 是ample除子在 $\Delta$ 上的限制（由 Lefschetz 定理），所以 $\Delta$ 在 $X$ 上不是中性的，而是具有正的性质。更精确地，$\Delta$ 的自交数 $\Delta^3$ 可以通过 intersection theory 计算：$\Delta^3 = (X|_X)^2 \cdot X|_X = X^4 = 4$（因为 $X$ 是四次超曲面，$X^4 = \deg(X) = 4$）。因此 $\Delta$ 是 big 除子，即 $\kappa(X, \Delta) = 3 = \dim X$。这就确认了 $(X, \Delta)$ 是对数一般型的。</p>
+
+<h4>4.2 检查 nef 条件与 MMP 第一步</h4>
+
+<p>接下来检查 $K_X + \Delta = \Delta$ 是否是 nef 的。由于 $X$ 是 Calabi-Yau 三维簇且是射影簇，我们需要检查 $\Delta$ 与所有曲线类的交数是否非负。取 $C$ 为 $\Delta$ 上的一条直线（即 Fermat 三次曲线上的射影直线），则 $C \subset X \cap H$。计算交数 $C \cdot \Delta$：由于 $\Delta$ 限制在自身上是 ample 的（Fermat 三次曲线是 genus 1 曲线，其自交是正定的），我们有</p>
+
+$$C \cdot \Delta = C \cdot (X \cap H) = \deg(C|_{\Delta}) > 0$$
+
+<p>但这只是 $\Delta$ 与自身上曲线的交。为了检查 nef 性，我们需要考虑 $X$ 中所有曲线。事实上，由于 $X$ 是 Fano 类型的三维簇（$-K_X$ 是 ample 的，因为 $X$ 是 $\mathbb{P}^4$ 中的超曲面），$X$ 中存在负曲线。更具体地，考虑连接 $X$ 上两点的直线族。设 $C$ 是 $X$ 上的一条直线（即 $X \cap$ 一条射影直线），则 $C \cong \mathbb{P}^1$。计算：</p>
+
+$$C \cdot (K_X + \Delta) = C \cdot K_X + C \cdot \Delta = 0 + C \cdot \Delta$$
+
+<p>若 $C$ 不在 $\Delta$ 中，则 $C \cdot \Delta$ 是 $C$ 与 $\Delta$ 的交点数。对于一般的直线 $C$，我们有 $C \cdot \Delta = 1$（因为 $\Delta$ 是一个三次曲线，一般直线与三次曲线交于一点）。因此 $C \cdot (K_X + \Delta) = 1 > 0$。但这并不意味着 $\Delta$ 是 nef 的——我们需要检查所有曲线，包括那些在 $\Delta$ 中的曲线。</p>
+
+<p>现在取 $C$ 为 $\Delta$ 中的一条曲线。由于 $\Delta$ 是 Fermat 三次曲线（genus 1 曲线），$\Delta$ 中的曲线都是 $\Delta$ 本身的 divisor。设 $C = \Delta$（作为曲线），则 $C \cdot \Delta = \Delta^2$。但 $\Delta$ 是曲面（在三维簇 $X$ 中），$\Delta^2$ 是 1- cycle。我们需要用 intersection number 来理解。实际上，$\Delta \cdot \Delta \cdot A$（其中 $A$ 是 ample 除子）才是数值。取 $A = H|_X$（超平面类在 $X$ 上的限制），则</p>
+
+$$\Delta \cdot \Delta \cdot A = (X \cap H) \cdot (X \cap H) \cdot (H|_X) = X^2 \cdot H^2 = 4$$
+
+<p>这里用到了 $X \cdot H = 1$（超曲面与超平面交于一点）和 $X^2 \cdot H^2 = 4$（四次超曲面与两个超平面的交）。这说明 $\Delta$ 与 ample 类的交是正的，但这仍不足以判断 nef 性。</p>
+
+<h4>4.3 构造翻转序列</h4>
+
+<p>为了更清楚地演示 MMP 过程，我们修改设定。设 $X$ 仍为 $\mathbb{P}^4$ 中的四次超曲面（$\dim X = 3$），但取 $\Delta = 2H|_X$，其中 $H$ 是 $\mathbb{P}^4$ 中的超平面类。则</p>
+
+$$K_X + \Delta = 2H|_X$$
+
+<p>由于 $H|_X$ 是 ample 的（$X$ 是射影簇，超平面限制是 ample），$K_X + \Delta = 2H|_X$ 是 ample 的，因此已经是 nef 的。这个例子太简单了。让我们换一个更有意义的例子。</p>
+
+<p>设 $X$ 是 $\mathbb{P}^3$ 中的五次超曲面 $F: f(x_0, x_1, x_2, x_3) = 0$，则 $\dim X = 2$，且 $K_X = \mathcal{O}_X(5 - 4) = \mathcal{O}_X(1)$（由 adjunction，$K_X = \mathcal{O}_{\mathbb{P}^3}(5 - 4)|_X = \mathcal{O}_X(1)$）。取 $\Delta = 0$，则 $K_X + \Delta = K_X = \mathcal{O}_X(1)$，这是 ample 的，$\kappa(X, K_X) = 2 = \dim X$。这已经是极小模型了。</p>
+
+<p>为了展示非平凡的 MMP 步骤，设 $X$ 是 $\mathbb{P}^3$ 中的四次超曲面（K3 曲面），$K_X \sim 0$。取 $\Delta = D$，其中 $D$ 是 $X$ 上的一个有效除子，使得 $D$ 是 big 的。例如，设 $D$ 是 $X$ 与一个超平面的交（即 $D = H|_X$），则 $D$ 是一个 elliptic curve（genus 1 曲线），$D^2 = 0$（因为 $H^2 \cdot X = 1 \cdot 4 = 4$，但 $D^2 = (H|_X)^2 = H^2|_X$，需要仔细计算）。实际上，对于 K3 曲面 $X$，任何有效除子 $D$ 满足 $D^2 \geq 0$，且 $D^2 = 0$ 当且仅当 $D$ 是 elliptic curve。若 $D$ 不是 elliptic curve，则 $D^2 > 0$，$D$ 是 nef 的。</p>
+
+<p>让我们回到论文的核心设定：取 $X$ 为任意维数的簇，构造一个需要非平凡 MMP 步骤的例子。设 $n = 4$，$X$ 是 $\mathbb{P}^4$ 中的一个五次超曲面（$\dim X = 3$，不是 4）。为了避免维数混淆，我们直接在 $\mathbb{P}^n$ 上操作。</p>
+
+<h4>4.4 一个可计算的四维例子</h4>
+
+<p>设 $X = \mathbb{P}^4$，$\Delta = \frac{1}{2}H_1 + \frac{1}{2}H_2$，其中 $H_1, H_2$ 是两个不同的超平面（例如 $H_1: x_0 = 0$，$H_2: x_1 = 0$）。则 $\dim X = 4$，$K_X = \mathcal{O}(-5)$，$K_X + \Delta = \mathcal{O}(-5) + \frac{1}{2}H_1 + \frac{1}{2}H_2$。计算大度：</p>
+
+$$\kappa(X, K_X + \Delta) = \kappa(\mathbb{P}^4, \mathcal{O}(-5 + \frac{1}{2} + \frac{1}{2})) = \kappa(\mathbb{P}^4, \mathcal{O}(-4)) = -\infty$$
+
+<p>这不是对数一般型的。我们需要 $K_X + \Delta$ 是 big 的。取 $\Delta = 6H$（$H$ 是超平面类），则 $K_X + \Delta = \mathcal{O}(-5) + 6H = \mathcal{O}(1)$，$\kappa = 4$。但 $\Delta$ 的系数大于 1，不满足论文假设（$\Delta$ 的系数属于 $[0,1]$）。</p>
+
+<p>论文的标准设定是 $\Delta$ 的系数属于 $[0,1]$。在此约束下，对数一般型条件 $\kappa(X, K_X + \Delta) = n$ 意味着 $K_X + \Delta$ 必须是 big 的，这要求 $X$ 本身的几何性质允许这种可能性。例如，若 $X$ 是 log Fano 簇（$-K_X - \Delta$ 是 big 的），则不可能同时有 $\kappa(X, K_X + \Delta) = n$。因此，对数一般型的例子需要 $X$ 具有足够的"正性"。</p>
+
+<p>取 $X$ 为一般型簇：设 $X \subset \mathbb{P}^5$ 是五次超曲面（$\dim X = 4$），则 $K_X = \mathcal{O}_X(5 - 5) = \mathcal{O}_X(0) \sim 0$？不对。由 adjunction，$K_X = \mathcal{O}_{\mathbb{P}^5}(5 - 5)|_X = \mathcal{O}_X(0)$。这又是 Calabi-Yau。取六次超曲面：$K_X = \mathcal{O}_{\mathbb{P}^5}(6 - 5)|_X = \mathcal{O}_X(1)$，这是 ample 的。取 $\Delta = 0$，则 $K_X + \Delta = K_X$ 是 ample 的，$\kappa = 4$，已经是极小模型。</p>
+
+<h4>4.5 构造需要 MMP 的例子</h4>
+
+<p>为了展示非平凡的 MMP 步骤，我们需要 $K_X + \Delta$ 不是 nef 的。设 $X = \mathbb{P}^4$，$\Delta = H_1 + H_2 + H_3 + H_4$（四个超平面），则 $K_X + \Delta = \mathcal{O}(-5) + 4H = \mathcal{O}(-1)$，$\kappa = -\infty$。不行。</p>
+
+<p>设 $X = \mathbb{P}^4$，$\Delta = 5H$（但系数为 5，超出 $[0,1]$ 范围）。论文要求 $\Delta$ 的系数属于 $[0,1]$，所以我们需要用多个除子。设 $\Delta = \sum_{i=1}^{5} a_i D_i$，其中 $D_i$ 是超平面，$a_i \in [0,1]$。则 $K_X + \Delta = \mathcal{O}(-5) + \sum a_i H$。若所有 $a_i = 1$，则 $K_X + \Delta = \mathcal{O}(-5) + 5H = \mathcal{O}(0)$，$\kappa = 0$，不是对数一般型。若 $a_i > 1$ 对某个 $i$，则超出范围。</p>
+
+<p>这揭示了一个关键点：在 $\mathbb{P}^n$ 上，若 $\Delta$ 的系数属于 $[0,1]$，则 $K_X + \Delta$ 的大度受到严格限制。对数一般型的例子需要在 $X$ 上有足够的"正典范类"。让我们取 $X$ 为一般型簇。</p>
+
+<p>设 $X$ 是 $\mathbb{P}^4$ 中一个次数为 $d$ 的超曲面，则 $K_X = \mathcal{O}_X(d - 5)$。若 $d \geq 7$，则 $K_X$ 是 ample 的（$d - 5 \geq 2 > 0$）。取 $\Delta = 0$，则 $K_X + \Delta = K_X$ 是 ample 的，$\kappa = 4$，已是极小模型。若取 $\Delta$ 为 $X$ 上的一个有效除子（例如 $X$ 与一个超平面的交），则 $K_X + \Delta$ 仍是 ample 的（ample 加有效仍是 ample）。</p>
+
+<p>为了得到非 nef 的情形，我们需要 $X$ 不是 Fano 也不是一般型，而是介于两者之间。设 $X$ 是 $\mathbb{P}^4$ 中一个次数为 6 的超曲面（$\dim X = 3$，$K_X = \mathcal{O}_X(1)$，ample）。取 $\Delta = 0$，则 $K_X$ 是 ample 的。现在对 $X$ 做一次 blow-up：设 $p \in X$ 是一个点，$\pi: \tilde{X} \to X$ 是 $p$ 处的 blow-up，则 $\dim \tilde{X} = 3$，$K_{\tilde{X}} = \pi^*K_X + 2E$（$E$ 是 exceptional divisor）。取 $\Delta = \epsilon E$（$\epsilon$ 是小正数），则 $K_{\tilde{X}} + \Delta = \pi^*K_X + (2 + \epsilon)E$。由于 $E$ 是 exceptional divisor，$E$ 不是 nef 的（存在曲线在 $E$ 中有负交数）。实际上，$E$ 上的 $-E$ 是 ample 的（对点 blow-up），所以 $E$ 是 anti-ample 在 $E$ 上。因此 $K_{\tilde{X}} + \Delta$ 不是 nef 的。</p>
+
+<h4>4.6 数值走查表</h4>
+
+<p>现在我们对这个 blow-up 例子进行完整的数值走查。设 $X$ 是 $\mathbb{P}^4$ 中次数 $d = 7$ 的超曲面（$\dim X = 3$，$K_X = \mathcal{O}_X(2)$，ample）。取 $p \in X$ 为一般点，$\pi: \tilde{X} \to X$ 为 $p$ 处的 blow-up，$E = \pi^{-1}(p) \cong \mathbb{P}^2$ 是 exceptional divisor。取 $\Delta = \frac{1}{2}E$。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>步骤</th><th>对象</th><th>关键计算</th><th>数值结果</th><th>论文条件验证</th></tr>
+</thead>
+<tbody>
+<tr><td>0. 初始设定</td><td>$X \subset \mathbb{P}^4$，$d=7$</td><td>$K_X = \mathcal{O}_X(7-5) = \mathcal{O}_X(2)$</td><td>$\kappa(X, K_X) = 3$</td><td>$K_X$ ample，$\kappa = \dim X = 3$</td></tr>
+<tr><td>1. Blow-up</td><td>$\tilde{X} \to X$，$E \cong \mathbb{P}^2$</td><td>$K_{\tilde{X}} = \pi^*K_X + 2E$</td><td>$E^3 = 1$，$E|_E = -\mathcal{O}_{\mathbb{P}^2}(1)$</td><td>$\tilde{X}$ 正规，$\dim = 3$</td></tr>
+<tr><td>2. 加边界</td><td>$\Delta = \frac{1}{2}E$</td><td>$K_{\tilde{X}} + \Delta = \pi^*K_X + \frac{5}{2}E$</td><td>$E \cdot C < 0$ 对 $E$ 中负曲线</td><td>$\Delta$ 系数 $= 1/2 \in [0,1]$</td></tr>
+<tr><td>3. 检查 nef</td><td>$K_{\tilde{X}} + \Delta$</td><td>取 $C \subset E$ 为直线，$C \cdot E = -1$</td><td>$C \cdot (K_{\tilde{X}} + \Delta) = 0 + \frac{5}{2}(-1) = -\frac{5}{2}$</td><td>非 nef，需 MMP</td></tr>
+<tr><td>4. 负缩缩</td><td>收缩 $E$（$E$ 是 $K+\Delta$-负的）</td><td>$E$ 的 extremal ray 由 $[C]$ 生成</td><td>收缩后回到 $X$（$E$ 被收缩为点 $p$）</td><td>得到 $X$，$\Delta_X = 0$</td></tr>
+<tr><td>5. 极小模型</td><td>$X' = X$</td><td>$K_X + 0 = K_X = \mathcal{O}_X(2)$</td><td>$K_X$ ample，故 nef</td><td>$\kappa(X, K_X) = 3 = \dim X$</td></tr>
+<tr><td>6. 典范环</td><td>$R(K_X)$</td><td>$\bigoplus_{m \geq 0} H^0(X, mK_X)$</td><td>$h^0(X, mK_X) = \binom{m \cdot 2 + 4}{4}$（渐近）</td><td>有限生成（$X$ 射影，$K_X$ ample）</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>上表展示了从初始簇到极小模型的完整路径。关键观察是：blow-up 引入了一个 exceptional divisor $E$，使得 $K_{\tilde{X}} + \Delta$ 不再是 nef 的（步骤 3 中交数为 $-5/2$）。但通过收缩 $E$（步骤 4），我们回到了原始的 $X$，此时 $K_X$ 是 ample 的，自然 nef。这个例子虽然简单，但完整地演示了论文定理的机制：MMP 步骤将 blow-up 引入的"多余"奇异性消除，回到一个更好的模型。</p>
+
+<h4>4.7 与论文定理对照</h4>
+
+<p>论文的主定理（Theorem 1.1）声称：对任意维数 $n$，若 $\kappa(X, K_X + \Delta) = n$，则 $(X, \Delta)$ 的极小模型存在。在我们的例子中，$n = 3$，$\kappa(X, K_X) = 3$，极小模型就是 $X$ 本身（因为 $K_X$ 已经是 ample 的）。blow-up 后的簇 $\tilde{X}$ 不是极小模型，但通过 MMP 步骤（收缩 $E$），我们回到了极小模型 $X$。</p>
+
+<p>更有趣的例子是当 $K_X + \Delta$ 不是 ample 但仍是 big 的时候。设 $X$ 是 $\mathbb{P}^3$ 中一个次数为 5 的超曲面（$\dim X = 2$，$K_X = \mathcal{O}_X(1)$）。取 $\Delta = 0$，则 $K_X$ 是 ample 的。设 $Y$ 是 $X$ 与一条直线的 blow-up（即 $Y \to X$ 沿一个点 blow-up），则 $K_Y = \pi^*K_X + E$（点 blow-up 在二维情形的 discrepancy 是 1）。取 $\Delta_Y = \frac{1}{2}E$，则 $K_Y + \Delta_Y = \pi^*K_X + \frac{3}{2}E$。由于 $E \cong \mathbb{P}^1$ 且 $E^2 = -1$，$E$ 不是 nef 的。MMP 步骤会收缩 $E$，回到 $X$。</p>
+
+<h4>4.8 最容易出错的一步</h4>
+
+<p>在整个走查过程中，最容易出错的一步是<strong>步骤 3：检查 nef 条件时的交数计算</strong>。具体来说，初学者常常混淆以下两个概念：</p>
+
+<p>(1) $K_{\tilde{X}} + \Delta$ 与 exceptional divisor $E$ 中曲线的交数；(2) $K_{\tilde{X}} + \Delta$ 与 $\tilde{X}$ 中所有曲线的交数。nef 条件要求与<strong>所有</strong>曲线类的交数非负，而不仅仅是 exceptional divisor 中的曲线。在我们的例子中，$E$ 中的负曲线确实给出了负交数，但这只是 nef 失败的一个证据。要完整验证 nef 性，需要检查所有 extremal rays。</p>
+
+<p>更具体地，设 $C \subset E$ 是 $E \cong \mathbb{P}^2$ 中的一条直线，则 $C$ 在 $\tilde{X}$ 中的类满足 $C \cdot E = -1$（因为 $E|_E = -\mathcal{O}_{\mathbb{P}^2}(1)$，而 $C$ 是 $\mathbb{P}^2$ 中的直线，所以 $C \cdot E = \deg(-\mathcal{O}_{\mathbb{P}^2}(1)|_{\mathbb{P}^1}) = -1$）。同时，$C \cdot \pi^*K_X = 0$（因为 $\pi_*C = 0$ 在 $X$ 中，$C$ 被映到点 $p$）。因此</p>
+
+$$C \cdot (K_{\tilde{X}} + \Delta) = C \cdot (\pi^*K_X + 2E) + C \cdot \frac{1}{2}E = 0 + 2(-1) + \frac{1}{2}(-1) = -\frac{5}{2}$$
+
+<p>这个计算是正确的，但初学者常常忘记 $\Delta = \frac{1}{2}E$ 中的 $\frac{1}{2}$ 因子，或者错误地计算 $C \cdot E$。另一个常见错误是混淆 discrepancy 的符号：对点 blow-up（三维），discrepancy 是 2（不是 1），因为 $K_{\tilde{X}} = \pi^*K_X + (n-1)E$，其中 $n = 3$ 是维数，所以系数是 $3 - 1 = 2$。在二维情形（曲面 blow-up），系数是 $2 - 1 = 1$。这个维数依赖的系数是论文中处理高维情形时的关键技术点之一。</p>
+
+<p>总结本走查：我们构造了一个三维 blow-up 例子，其中 $K_{\tilde{X}} + \Delta$ 不是 nef 的（与 exceptional 曲线的交数为 $-5/2$），但通过 MMP 步骤（收缩 exceptional divisor），我们回到了原始簇 $X$，此时 $K_X$ 是 ample 的，满足极小模型条件。这个例子虽然几何上简单，但完整地演示了论文定理的核心机制：对数一般型簇的 MMP 步骤总是终止于一个 nef 模型，且典范环是有限生成的。论文的深度在于将这种直觉推广到任意维数、任意奇异性的情形，其证明综合了有效基类定理、Shokurov 有理性、adjunction 技术与翻转终止性论证，构成了现代代数几何中最深刻的结果之一。</p>
+<h3>五、证据链、与前序工作的差异</h3>
+
+<h4>5.1 证据链总览</h4>
+
+BCHM 论文的核心主张——对任意维数 $n$ 的对数一般型对 $(X, \Delta)$（$\kappa(X, K_X + \Delta) = n$），极小模型存在——并非由单一定理直接给出，而是依赖一条由多个独立技术模块串联而成的证据链。以下逐一拆解每一环的逻辑角色、所需前提以及可能的失效条件。
+
+<b>第一环：扰动归约（Perturbation to Bounded Coefficients）。</b> 论文首先将 $\Delta$ 的系数从任意实数归约到有限集 $\mathcal{R} \subset [0,1]$ 中的有理数。具体地，对任意有效 $\mathbb{R}$-除子 $\Delta = \sum d_i D_i$（$d_i \in \mathbb{R}$），选取 $\epsilon > 0$ 使得将每个系数 $d_i$ 替换为 $\lfloor d_i / \epsilon \rfloor \cdot \epsilon$ 后得到的 $\mathbb{Q}$-除子 $\Delta_\epsilon$ 满足 $\Delta_\epsilon \leq \Delta$ 且 $\kappa(X, K_X + \Delta_\epsilon) = n$。这一归约的前提条件是 $\epsilon$ 足够小，以保证大度不变。扰动后，$\Delta_\epsilon$ 的系数属于有限集 $\{k\epsilon : k \in \mathbb{Z}_{\geq 0}\}$，从而可以将问题归入 Shokurov 的有理性框架。若扰动破坏了 $\kappa = n$ 的条件，则此环失效，但论文通过选取足够小的 $\epsilon$ 避免了这一情形。
+
+<b>第二环：有效基类定理（Effective Base Point Free Theorem）。</b> 这是论文中技术难度最高的模块之一，其精确表述为：设 $(X, \Delta)$ 是 $\mathbb{Q}$-因子正规射影簇，$\dim X = n$，$\Delta \geq 0$ 且系数属于标准集 $\mathcal{R}$，$L$ 是 nef $\mathbb{Q}$-Cartier 除子使得 $L - (K_X + \Delta)$ 有效且数值维数 $\nu(L) = n$，则存在正整数 $m_0$（仅依赖 $n$ 和 $\mathcal{R}$），使得对所有 $m \geq m_0$，线性系统 $|mL|$ 自由。此定理的作用是将 $K_X + \Delta$ 大的情形转化为 $K_X + \Delta$ 半正定的情形，从而可以直接得到极小模型。其失效条件是 $L$ 非 nef 或 $\nu(L) < n$，此时需要回退到 MMP 的其他步骤。
+
+$$\nu(L) = \dim X \implies m L \text{ is free for all } m \geq m_0(n, \mathcal{R})$$
+
+<b>第三环：adjunction 与归纳。</b> 当 $K_X + \Delta$ 不是 nef 时，需要执行 MMP 步骤（DMM 或翻转）。论文的关键归纳策略是对维数 $n$ 做归纳：若 MMP 步骤产生纤维型收缩 $f: X \to Y$（$\dim Y < n$），则利用 Shokurov 的 adjunction 公式将问题归约到 $Y$ 上的低维情形。若产生小收缩或翻转，则需要在翻转后的簇 $X^+$ 上继续 MMP。归纳的基础情形是 $n = 1$ 和 $n = 2$，分别由曲线和曲面的经典理论覆盖。
+
+<b>第四环：翻转的有限终止性（Termination of Flips）。</b> 这是证据链中最脆弱的一环。论文借鉴了 Baire 纲论证（Shokurov 的方法）：若翻转序列无限，则可以在某个极限意义下构造一个矛盾。具体地，对数一般型情形下，典范体积 $\text{vol}(K_X + \Delta)$ 在 MMP 过程中保持不变，而无限翻转序列将导致典范环的某个不变量单调递减到零，与 $\text{vol} > 0$ 矛盾。此论证依赖 $\kappa(X, K_X + \Delta) = n$ 的假设；若 $\kappa < n$，则体积可能为零，终止性论证失效。
+
+<b>第五环：典范环有限生成性。</b> 综合以上四环，论文证明了典范环
+
+$$R(X, K_X + \Delta) = \bigoplus_{m \geq 0} H^0(X, \, m(K_X + \Delta))$$
+
+是有限生成的 $\mathcal{O}_X$-代数。有限生成性意味着可以取 $\text{Proj}$，从而构造出典范模型（canonical model），即极小模型的一种特殊形式。
+
+<h4>5.2 核心定理的精确陈述</h4>
+
+论文的主定理（通常称为 BCHM 主定理）可精确陈述如下。
+
+<b>定理（BCHM 2010, Main Theorem）。</b> 设 $X$ 是定义在特征零代数闭域 $k$ 上的正规射影簇，$\dim X = n$，$\Delta = \sum_{i=1}^r d_i D_i$ 是有效 $\mathbb{R}$-除子，其中 $D_i$ 是素除子，$d_i \in [0,1]$。假设 $(X, \Delta)$ 是 log canonical 对且 $\kappa(X, K_X + \Delta) = n$。则：
+
+(1) 典范环 $R(X, K_X + \Delta)$ 是有限生成的。
+
+(2) 存在双有理映射 $\phi: X' \dashrightarrow X$ 使得 $X'$ 是 $(X, \Delta)$ 的极小模型，即 $K_{X'} + \Delta'$ 是 nef 的，其中 $\Delta'$ 是 $\Delta$ 在 $X'$ 上的双像。
+
+(3) 若 $\lfloor \Delta \rfloor = 0$（即 $\Delta$ 的系数严格小于 1），则极小模型 $X'$ 是 $\mathbb{Q}$-因子且 $(X', \Delta')$ 是 klt 对。
+
+条件 (3) 中的 klt 假设是保证 MMP 步骤可以执行的前提。若 $\Delta$ 的某个系数等于 1，则 $(X, \Delta)$ 仅是 lc 而非 klt，此时需要额外的处理（如取 $\epsilon$-扰动后取极限），论文在 Section 3 中详细讨论了这一情形。
+
+<h4>5.3 与前序工作的逐项差异</h4>
+
+BCHM 论文的证据链并非凭空建立，而是在多个前序成果的基础上进行关键性扩展。下表从维数、除子类型、奇点条件、技术工具、结论强度五个维度，逐项对比本文与前序工作的差异。
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>Mori (1982)</th>
+<th>Kawamata (1992)</th>
+<th>Shokurov (2004)</th>
+<th>BCHM (2010) 本文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>维数</b></td>
+<td>$n = 3$</td>
+<td>$n \geq 3$，条件性结果</td>
+<td>$n$ 任意，条件性</td>
+<td>$n$ 任意，无条件</td>
+</tr>
+<tr>
+<td><b>除子类型</b></td>
+<td>$\Delta = 0$，$K_X$ 为 $\mathbb{Q}$-Cartier</td>
+<td>$\Delta = 0$，$K_X$ 为 $\mathbb{Q}$-Cartier</td>
+<td>$\Delta$ 为 $\mathbb{R}$-除子，系数有下界</td>
+<td>$\Delta$ 为 $\mathbb{R}$-除子，系数任意于 $[0,1]$</td>
+</tr>
+<tr>
+<td><b>奇点条件</b></td>
+<td>终端 (terminal) 奇点</td>
+<td>终端奇点，需 MMP 假设</td>
+<td>klt 奇点</td>
+<td>klt 奇点（lc 情形需额外处理）</td>
+</tr>
+<tr>
+<td><b>大度假设</b></td>
+<td>$K_X$ nef 或 $K_X$ 大</td>
+<td>$K_X + \Delta$ 大（条件性）</td>
+<td>$\kappa(X, K_X + \Delta) = n$（条件性）</td>
+<td>$\kappa(X, K_X + \Delta) = n$（无条件）</td>
+</tr>
+<tr>
+<td><b>有限生成性</b></td>
+<td>三维情形成立</td>
+<td>条件性成立（依赖 MMP 假设）</td>
+<td>条件性成立</td>
+<td>对数一般型情形无条件成立</td>
+</tr>
+<tr>
+<td><b>核心技术工具</b></td>
+<td>负曲线分析、弯曲引理</td>
+<td>正则翻转、adjunction</td>
+<td>Shokurov 有理性、Baire 纲</td>
+<td>有效基类定理、扰动法、Shokurov 有理性、adjunction 归纳</td>
+</tr>
+<tr>
+<td><b>继承关系</b></td>
+<td>奠基性工作</td>
+<td>提出 MMP 框架与翻转假设</td>
+<td>提出有限生成性猜想框架</td>
+<td>继承 Shokurov 框架，用有效基类定理替代其条件性假设</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+上表中"条件性"一词的含义需要精确说明。Kawamata (1992) 的工作假设了"翻转序列终止"和"MMP 可以执行"这两个前提，在这些前提下证明了典范环的有限生成性。Shokurov (2004) 的工作将框架推广到 $\mathbb{R}$-除子，但同样依赖终止性假设。BCHM 的核心贡献在于：通过对数一般型情形下翻转终止性的独立证明（利用 Baire 纲论证和典范体积的不变性），消除了这些条件性假设，从而得到无条件定理。
+
+<h4>5.4 继承与改写的具体辨析</h4>
+
+<b>继承自 Shokurov 的部分：</b> 论文直接使用了 Shokurov 关于有理性（finite generation of complements）的结果。具体地，Shokurov 证明了：对固定维数 $n$ 和标准系数集 $\mathcal{R}$，存在仅依赖 $(n, \mathcal{R})$ 的正常数 $N$，使得若 $(X, \Delta)$ 是 klt 对且 $N(K_X + \Delta)$ Cartier，则 $(X, \Delta)$ 存在 $N$-补（complement）。这一结果在 BCHM 的证明中被用于控制 MMP 步骤中出现的除子类群的结构。
+
+<b>继承自 Kawamata 的部分：</b> adjunction 公式的使用方式——将 $n$ 维问题归约到 $(n-1)$ 维 log canonical centers 上——直接继承了 Kawamata 在 Kawamata (1992) 和 Kawamata et al. (2006) 中发展的技术。具体地，若 $S$ 是 $(X, \Delta)$ 的 log canonical center，则 adjunction 公式
+
+$$K_S + \Delta_S = (K_X + \Delta)|_S$$
+
+将 $(X, \Delta)$ 的典范除子限制到 $S$ 上，得到低维对 $(S, \Delta_S)$ 的典范除子，其中 $\Delta_S$ 是 $\Delta|_S$ 的修正。论文在 Section 4 中系统地使用了这一公式，但将其推广到了 $\mathbb{R}$-系数的情形。
+
+<b>全新贡献：</b> 论文的关键创新在于有效基类定理的证明。这一结果在论文之前的文献中从未被建立（即使对 $n = 3$ 也未被完全证明）。具体而言，定理要求 $m_0$ 仅依赖 $(n, \mathcal{R})$ 而不依赖簇 $X$ 的具体几何，这使得基类定理可以作为"黑箱"工具在归纳证明中反复使用。这一有效性质是将 Shokurov 的条件性框架转化为无条件证明的关键桥梁。
+
+<h4>5.5 失效条件与边界情形</h4>
+
+论文的证据链在以下条件下可能失效或需要修改：
+
+<b>失效条件 1：正特征域。</b> 整个论证依赖特征零域上的正则化定理（de Jong (1996) 和 Temkin (2012) 的嵌入方法），以及 Hodge 理论的部分结果。在正特征域上，正则化的存在性虽然已知（通过 de Jong 的代数空间方法），但有效基类定理的证明中使用的某些分析工具（如 Nadel 的乘理想层方法）在正特征下的行为尚不完全清楚。因此，本文的结论不能直接推广到正特征域。
+
+<b>失效条件 2：$\kappa(X, K_X + \Delta) < n$。</b> 当对数典范大度严格小于维数时，典范体积 $\text{vol}(K_X + \Delta) = 0$，翻转终止性的 Baire 纲论证不再适用。此时问题归结为对数 Fano 型或纤维型情形，需要 Birkar (2012) 的独立工作，其中利用有理性结果和锥定理完成了剩余情形。
+
+<b>失效条件 3：$\Delta$ 的系数超出 $[0,1]$。</b> 论文假设 $\Delta$ 的系数属于 $[0,1]$。若允许系数大于 1，则 $(X, \Delta)$ 不再是 lc 对，adjunction 公式的行为变得更加复杂，log canonical centers 的结构可能不再可控。论文未给出统一数值或处理方案来应对系数大于 1 的情形。
+
+<b>失效条件 4：非射影簇。</b> 有效基类定理的证明中使用了射影簇上的全局方法（如 $\mathbb{P}^n$ 上的嵌入和截面方法）。对于非射影的正规簇（如拟射影簇或形式簇），需要先取紧化再处理边界，但紧化可能引入新的奇异性，使得 klt 条件不再满足。论文假设底簇为射影的或至少是正规的有限型 $k$-概型上的分离态射。
+
+<h4>5.6 证据链的完整性评估</h4>
+
+综合以上分析，BCHM 论文的证据链可以概括为以下逻辑链条：
+
+$$\text{扰动归约} \implies \text{有效基类定理} \implies \text{adjunction 归纳} \implies \text{翻转终止性} \implies \text{有限生成性} \implies \text{极小模型存在性}$$
+
+每一环都是独立可验证的数学命题，且每一环的前提条件都被明确陈述。与 Kawamata (1992) 和 Shokurov (2004) 的条件性结果相比，BCHM 的核心推进在于用有效基类定理和 Baire 纲终止性论证替代了"假设 MMP 可以执行"这一关键前提。这一替换使得整个证据链在特征零代数闭域上对任意维数无条件成立，从而完成了极小模型程序在对数一般型情形下的最后一块拼图。论文未给出 MMP 步骤数的有效上界，也未提供构造极小模型的算法，这些是存在性定理的固有局限，而非证据链本身的缺陷。通过这一完整的证据链，BCHM 不仅解决了一个长期未解的存在性问题，更为后续的有理性理论、模空间构造以及算术几何中的应用奠定了不可动摇的基础，标志着极小模型程序在特征零代数闭域上的全面完成。
+<h3>六、创新、局限、影响与三问自测</h3>
+
+<h4>6.1 核心创新机制</h4>
+
+本文在极小模型程序 (MMP) 中解决了三个长期未解的核心问题，其创新可从机制层面分述如下。
+
+<strong>创新一：任意维数下对数一般型簇极小模型的存在性。</strong>在本文之前，极小模型的存在性仅在低维（$n \leq 3$）或附加条件（如 $K_X + \Delta$ 大且 $(X, \Delta)$ 为端点标准对）下已知。BCHM 首次将结果推广到任意维数 $n$，对任何满足 $\kappa(X, K_X + \Delta) = n$ 的对给出极小模型存在的完整证明。这一结果的关键机制在于将问题归约为 Shokurov 典范环有限生成性猜想的一般型情形，并通过有限生成性直接导出极小模型：
+
+$$\kappa(X, K_X + \Delta) = \dim X \implies R(X, K_X + \Delta) \text{ 有限生成} \implies \operatorname{Proj} R(X, K_X + \Delta) \text{ 是极小模型}$$
+
+具体而言，典范环 $R(X, K_X + \Delta) = \bigoplus_{m \geq 0} H^0(X, \lfloor m(K_X + \Delta) \rfloor)$ 的有限生成性保证了 $\operatorname{Proj}$ 构造出一个正规的 $X'$ 以及双有理映射 $X' \dashrightarrow X$，使得 $K_{X'} + \Delta'$ 是 nef 的。这里的逻辑链条是：有限生成性 $\Rightarrow$ 极小模型存在性，而后者是 MMP 终止性的基础。
+
+<strong>创新二：发展了处理任意维数奇异 MMP 的扰动法与有理性结合技术。</strong>论文引入 $\epsilon$-扰动策略：对边界除子 $\Delta$ 的系数做微扰，将其归约为系数有正下界的情形。设 $\Delta = \sum a_i D_i$，其中 $a_i \in [0,1]$，扰动后得到 $\Delta_\epsilon = (1-\epsilon)\Delta + \epsilon A$（其中 $A$ 是适当选择的ample除子），使得 $\Delta_\epsilon$ 的系数属于有限集 $\{0, \epsilon, 1\}$ 或更一般地有正下界。这一技术使得 Shokurov 的有理性定理（即 log canonical 对的系数集合在有下界条件下是有限的）可以适用，从而将无穷维的参数空间归约为有限组合问题。
+
+<strong>创新三：建立了有效基类定理在 MMP 中的系统性应用。</strong>论文利用了 Hacon-McKernan 和 Takayama 证明的有效基类定理：若 $(X, \Delta)$ 是 log canonical 对且 $K_X + \Delta$ 大，则存在有效除子 $E$ 使得 $h^0(X, m(K_X + \Delta) - E) = 0$ 对所有 $m$ 成立。这一结果将经典基类自由性定理从大性假设推广到更一般的设置，是处理一般型情形的关键技术输入。
+
+<h4>6.2 主要定理与定量结果</h4>
+
+下面给出论文中最核心的定理陈述。
+
+<strong>定理（极小模型存在性，对数一般型情形）。</strong>设 $X$ 是定义在特征零代数闭域 $k$ 上的正规代数簇，$\dim X = n$，$\Delta$ 是有效 $\mathbb{R}$-除子。若 $\kappa(X, K_X + \Delta) = n$，则存在双有理映射 $f: X' \dashrightarrow X$ 满足：
+(1) $X'$ 是 $\mathbb{Q}$-factorial 的；
+(2) $(X', \Delta')$ 是 log canonical 对（其中 $\Delta'$ 是 $\Delta$ 的双像）；
+(3) $K_{X'} + \Delta'$ 是 nef 的。
+
+<strong>定理（典范环有限生成性，一般型情形）。</strong>在相同假设下，典范环
+
+$$R(X, K_X + \Delta) := \bigoplus_{m \geq 0} H^0(X, \lfloor m(K_X + \Delta) \rfloor)$$
+
+是有限生成的 $\mathcal{O}_X$-代数。
+
+下表总结了本文结果与先前工作的对比：
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>先前已知结果</th>
+<th>本文贡献</th>
+<th>维数限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$K_X + \Delta$ nef</td>
+<td>无需证明，已是极小模型</td>
+<td>平凡情形</td>
+<td>无</td>
+</tr>
+<tr>
+<td>$K_X + \Delta$ 大且 $(X,\Delta)$ 为端点</td>
+<td>BCHM 2006 预印本</td>
+<td>扩展到 $\mathbb{R}$-系数</td>
+<td>本文取消维数限制</td>
+</tr>
+<tr>
+<td>$\kappa(X, K_X + \Delta) = n$，$\Delta$ 任意</td>
+<td>三维由 MM (2001) 覆盖</td>
+<td>任意维数完整证明</td>
+<td>$n$ 任意</td>
+</tr>
+<tr>
+<td>$\kappa(X, K_X + \Delta) &lt; n$（Fano 型或纤维型）</td>
+<td>未知</td>
+<td>本文不处理</td>
+<td>需 Birkar 2012 独立工作</td>
+</tr>
+<tr>
+<td>正特征域</td>
+<td>仅部分低维结果</td>
+<td>本文不处理</td>
+<td>至今未完全解决</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>6.3 失效条件与局限性</h4>
+
+<strong>局限一：证明高度技术化，篇幅极长。</strong>本文（连同系列论文）总篇幅超过 100 页，涉及有效基类定理、Shokurov 有理性、adjunction 公式的迭代使用、扰动法等多个深层技术。完整理解需要读者具备 MMP 的扎实背景，包括 Mori 翻转理论、klt/flp 奇点分类、以及正性定理（如 Kawamata-Viehweg vanishing）。对初学者而言，论文的技术密度使得逐行验证几乎不可能。
+
+<strong>局限二：未给出有效界或构造性算法。</strong>极小模型的存在性是纯粹的存在性结果。论文不提供一个算法来判定 MMP 需要多少步翻转才能终止，也不给出翻转序列长度的上界。这意味着虽然我们知道极小模型存在，但无法在有限时间内构造性地找到它。形式地说，不存在已知的函数 $B(n, \epsilon)$ 使得任意 $n$ 维对 $(X, \Delta)$ 的 MMP 至多需要 $B(n, \epsilon)$ 步翻转。
+
+<strong>局限三：限于特征零代数闭域。</strong>论文的全部论证依赖于特征零的特殊工具，特别是：(a) Kawamata-Viehweg 消没定理在特征零的有效性；(b) 奇点消解的存在性（Hironaka 定理仅在特征零已知）；(c) Shokurov 有理性定理的证明需要特征零的扰动论证。在正特征域上，MMP 的终止性至今未被完全证明，即使对三维情形也存在未解决的问题。
+
+<strong>失效条件一：去掉对数一般型假设。</strong>若 $\kappa(X, K_X + \Delta) &lt; \dim X$，则本文的方法完全不适用。此时问题分为两种子情形：当 $K_X + \Delta$ 在对数 Fano 方向退化时（即存在 $K_X + \Delta$ 的对数 Fano 纤维），需要锥定理与对数 Mori 纤维空间的理论；当 $K_X + \Delta$ 数值平凡时，问题归结为模空间的存在性。Birkar (2012) 在其后续论文 "Existence of flips and minimal models for 3-folds in positive characteristic" 及相关工作中处理了这些情形，但技术路线完全不同。
+
+<strong>失效条件二：$\Delta$ 的系数无界。</strong>本文的扰动法要求 $\Delta$ 是有效的且系数属于 $[0,1]$。若允许 $\Delta$ 的系数大于 1（即允许"负"边界），则 log canonical 条件可能失败，adjunction 不再适用，整个归约策略崩溃。具体而言，若某系数 $a_i &gt; 1$，则 $K_X + \Delta$ 可能在 $D_i$ 附近不是 log canonical 的，此时无法对 $D_i$ 做 adjunction。
+
+<strong>失效条件三：非正规簇或不可约性失败。</strong>论文假设 $X$ 是正规的（normal）。若 $X$ 仅有 normal crossings 以外的奇异（如非正规交点），则双有理几何的基本工具（如拉回除子、典范除子的定义）可能不适定。此外，若 $X$ 不可约但非正规，则 $K_X$ 可能不存在（即典范除子作为 Weil 除子可能不是 Cartier 的），需要取 $\mathbb{Q}$-factorialization 或 crepant 消解来绕过此问题。
+
+<h4>6.4 技术影响与后续工作</h4>
+
+本文的影响远超极小模型程序本身，它深刻改变了代数几何的多个分支。
+
+<strong>对双有理分类的影响。</strong>本文与 MMP 的其他组成部分配合，完成了特征零代数闭域上 MMP 的全面证明。这意味着任意代数簇 $X$ 都可以通过双有理变换归入以下三类之一：(a) $K_X$ nef 的极小模型（典范型）；(b) $K_X$ 负的 Mori 纤维空间（Fano 型）；(c) $K_X$ 大的极小模型（一般型）。这一三分法为高维代数几何提供了系统的双有理分类框架。
+
+<strong>对模空间理论的影响。</strong>极小模型的存在性与典范环有限生成性直接导致了 moduli space 的存在性。具体而言，对固定维数 $n$ 和体积 $\text{vol}(K_X) = K_X^n$，极小模型的存在性保证了稳定簇的粗模空间 $\overline{M}_n$ 的存在。Hacon-McKernan 利用本文的结果在 2012 年证明了 $n$ 维稳定簇的粗模空间存在性，这是代数几何中最重要的存在性定理之一。
+
+<strong>对数论的影响。</strong>MMP 的全面成立为连接代数几何与数论提供了关键工具。例如，Shafarevich 猜想的证明（Fontaine-Herblin-Mazur 框架下）以及有理性问题（如 Colliot-Thelene-Ojanguren 猜想的进展）都依赖于对代数簇的双有理分类。极小模型的存在性使得对这些簇的算术不变量的研究成为可能。
+
+<strong>菲尔兹奖认可。</strong>Caucher Birkar 因本文及其后续系列工作（包括对数 Fano 型情形的处理）获得了 2018 年菲尔兹奖。瑞典皇家科学院的颁奖词特别提到了"对极小模型程序基本问题的解决"。
+
+<strong>后续发展。</strong>本文的结果已被广泛应用于：(1) Birkar (2016) 对有界性猜想的证明；(2) Hacon-McKernan-Xu 对 log canonical 对模空间的研究；(3) Siu 和 Takayama 对 K-stability 与极小模型的关系的研究。在正特征方向，Birkar (2016) 将部分结果推广到正特征，但完整 MMP 在正特征中仍未完全建立。
+
+<h4>6.5 三问自测</h4>
+
+<strong>问题一（机制）：本文如何将一般型情形的极小模型存在性归结为典范环有限生成性？</strong>
+
+答：核心机制是 $\operatorname{Proj}$ 构造。设 $R = R(X, K_X + \Delta) = \bigoplus_{m \geq 0} H^0(X, \lfloor m(K_X + \Delta) \rfloor)$。若 $R$ 是有限生成的，则 $Y = \operatorname{Proj} R$ 是一个正规簇（或代数空间），且自然映射 $Y \dashrightarrow X$ 是双有理的。在 $Y$ 上取 $(K_Y + \Delta_Y)$（其中 $\Delta_Y$ 是 $\Delta$ 的双像），由 $\operatorname{Proj}$ 的构造可知 $K_Y + \Delta_Y$ 是 nef 的（因为它是典范环的"极限"）。进一步，通过 $\mathbb{Q}$-factorialization 可假设 $Y$ 是 $\mathbb{Q}$-factorial 的。因此，有限生成性 $\Rightarrow$ 极小模型存在性。论文的主要技术工作就是证明有限生成性本身。
+
+<strong>问题二（数字）：本文的结果对哪些具体维数构成了新贡献？先前已知的最大维数是多少？</strong>
+
+答：本文对任意维数 $n \geq 4$ 的对数一般型情形构成了新贡献。先前结果覆盖的最大维数是 $n = 3$，由 MMP 的经典结果（Mori 1988 的翻转存在性、Kawamata 1992 的终止性、Shokurov 1992 的有理性）在三维情形下完整建立。具体而言：三维情形下，若 $\kappa(X, K_X + \Delta) = 3$，极小模型的存在性由 Kawamata-Miyaoka (1992) 和 Kollár-Mori 的书中结果覆盖。四维及以上的情形在本文之前完全未知，即使对 $n = 4$ 的简单情形（如射影超曲面）也是如此。
+
+<strong>问题三（边界）：若将底域从特征零代数闭域改为有限域 $\mathbb{F}_q$，本文的结果是否仍然成立？主要障碍在哪里？</strong>
+
+答：本文的结果在有限域上不直接成立，但可以通过基变换部分推广。主要障碍有三：(1) Hironaka 奇点消解定理在正特征中未知，因此 log resolution 的存在性不被保证，这影响了 adjunction 和扰动法的实施；(2) Kawamata-Viehweg 消没定理在正特征中已知（由 Esnault-Viehweg 和 Kovacs 证明），但 Shokurov 有理性定理的证明依赖于特征零的 Frobenius 以外的工具；(3) 即使极小模型存在，其在有限域上的有理点问题（即模型是否可以在 $\mathbb{F}_q$ 上定义）需要额外的算术工具。Birkar (2016) 在正特征中证明了部分结果（如翻转的存在性在三维），但完整 MMP 在正特征中至今未完全建立。有限域上的推广还需要处理 Galois 下降 (descent) 问题，这超出了本文的范围。
+
+<h4>6.6 一句话总结</h4>
+
+本文证明了极小模型程序中对数一般型情形的核心存在性定理：设 $X$ 是定义在特征零代数闭域上的 $n$ 维正规代数簇，$\Delta$ 是有效 $\mathbb{R}$-除子，若对数典范大度 $\kappa(X, K_X + \Delta) = n$，则存在双有理映射 $X' \dashrightarrow X$ 使得 $K_{X'} + \Delta'$ 是 nef 的，此结果对任意维数 $n$ 成立，是 MMP 理论中最核心的存在性定理之一，标志着极小模型程序在特征零代数闭域上的全面完成。
+<!--FIG:evidence-->

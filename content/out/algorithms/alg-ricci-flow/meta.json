@@ -1,0 +1,54 @@
+{
+ "id": "alg-ricci-flow",
+ "name": "Ricci 流",
+ "name_en": "Ricci Flow",
+ "year": 1982,
+ "direction": "pa",
+ "tier": "classic",
+ "problem": "Riemann 几何中，每个流形 admitting 多种度量结构，但并非所有度量都具有良好的曲率性质。Poincaré 猜想要求证明单连通三维闭流形同胚于三维球面，等价于在其上找到常曲率度量。Hamilton 提出用 Ricci 曲率驱动的抛物型方程让度量自然演化，若流形趋于常曲率（标准几何），则可从演化行为推断拓扑，从而将拓扑分类问题转化为非线性抛物 PDE 的分析问题。",
+ "idea": "将度量 $g$ 的演化方程设为 $\\partial g/\\partial t = -2\\operatorname{Ric}(g)$，即沿 Ricci 曲率的负方向形变度量：正 Ricci 曲率区域收缩、负 Ricci 曲率区域膨胀。这一几何流使度量趋向曲率均匀化，类似热方程使温度分布均匀化。关键困难在于演化过程中曲率可能爆破产生奇点，需要发展曲率估计与奇点分析技术（如 Perelman 的约化几何与非局部熵）来绕过奇点或实施手术。",
+ "how": "首先取初始 Riemann 度量 $g_0$ 作为演化起点。然后求解 Ricci 流方程 $\\partial g/\\partial t = -2\\operatorname{Ric}(g)$，这是弱双曲但非严格抛物的方程，需通过 DeTurck 技巧规范固定使其严格抛物。在演化过程中，利用 Hamilton 的强极值原理估计曲率张量及其各阶导数的逐点界。当曲率在有限时间爆破时，对三维流形进行 $\\kappa$-非塌陷分析，提取正则邻域结构。Perelman 引入约化距离与 $\\mathcal{W}$ 熵泛函证明梯度估计，再对高曲率区域执行手术（切除颈状奇点并光滑粘合），使流继续演化。经过有限次手术后，流形分解为双曲几何块与球状块，从而完成 Poincaré 猜想与几何化猜想的证明。",
+ "flow": [
+  "取度量 g_0",
+  "演化方程",
+  "估计曲率",
+  "处理奇点",
+  "手术/收敛"
+ ],
+ "formula": "$$\\frac{\\partial g}{\\partial t}=-2\\operatorname{Ric}(g)$$",
+ "variables": [
+  {
+   "sym": "g",
+   "meaning": "流形上的 Riemann 度量，随时间演化"
+  },
+  {
+   "sym": "t",
+   "meaning": "演化参数（时间变量）"
+  },
+  {
+   "sym": "Ric(g)",
+   "meaning": "度量 g 对应的 Ricci 曲率张量"
+  },
+  {
+   "sym": "g_0",
+   "meaning": "初始 Riemann 度量"
+  },
+  {
+   "sym": "Rm",
+   "meaning": "Riemann 曲率张量，控制演化中的曲率估计"
+  }
+ ],
+ "pros": [
+  "将拓扑与几何问题转化为可分析的抛物 PDE 问题，提供了统一的几何分类框架",
+  "Perelman 的熵公式与约化几何为奇点分析提供了强有力的单调量工具，技术可推广到高维情形"
+ ],
+ "cons": [
+  "演化方程非严格抛物，需 DeTurck 规范固定，且曲率爆破后奇点结构复杂，高维手术理论尚不完善",
+  " Ricci 流可能有限时间产生奇点，三维之外的手术存在性（如圆柱定理）仍是开放问题"
+ ],
+ "papers": [
+  "paper-hamilton-1982",
+  "paper-perelman-2002"
+ ],
+ "successors": []
+}

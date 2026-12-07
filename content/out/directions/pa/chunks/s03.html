@@ -1,0 +1,133 @@
+<h3>关键论文串讲（上）</h3>
+
+<p>本节串讲分析/PDE 方向前半段的关键论文，按时间顺序覆盖 Leray(1934)、Hörmander(1971)、Fefferman(1974)、Caffarelli–Kohn–Nirenberg(1982) 四篇代表作。每篇论文围绕三个层次展开：它试图解决什么问题、引入了什么核心技术、留下了什么未解决的挑战。这四篇论文分别代表了 PDE 理论中四条主线——流体力学弱解、线性偏微分算子的局部可解性、调和分析中的振荡现象、以及非线性椭圆/抛物系统的部分正则性——它们共同构成了现代分析/PDE 的骨架。</p>
+
+<h4>一、Leray (1934)：Navier–Stokes 方程弱解的存在性</h4>
+
+<p><strong>问题背景。</strong> 三维不可压缩 Navier–Stokes 方程描述粘性流体的速度场 $\mathbf{u}(x,t)$ 和压力 $p(x,t)$ 的演化：</p>
+
+$$\partial_t \mathbf{u} + (\mathbf{u} \cdot \nabla)\mathbf{u} = \Delta \mathbf{u} - \nabla p, \qquad \nabla \cdot \mathbf{u} = 0.$$
+
+<p>到 1930 年代，数学家已经知道该方程在短时间小数据下存在经典解（由 Hopf 在 1910 年独立建立），但全局存在性和光滑性完全未知。Leray 在 1934 年的里程碑论文 <em>Essai sur le mouvement d'un liquide visqueux emplissant l'espace</em>（Acta Mathematica, 第 63 卷）中首次提出了"弱解"的概念，并用拓扑方法证明了全局弱解的存在性。</p>
+
+<p><strong>核心技术：Galerkin 逼近与能量估计。</strong> Leray 的策略分三步。第一步，在有限维子空间中构造近似解 $\mathbf{u}_N$，利用 Galerkin 方法将 PDE 化为常微分方程组。第二步，建立能量不等式。对速度场取 $L^2$ 内积，利用不可压缩条件 $\nabla \cdot \mathbf{u} = 0$ 消去压力项，得到：</p>
+
+$$\frac{d}{dt} \|\mathbf{u}_N(t)\|_{L^2}^2 + 2\|\nabla \mathbf{u}_N(t)\|_{L^2}^2 = 0.$$
+
+<p>积分后得到 $\|\mathbf{u}_N(t)\|_{L^2}^2 + 2\int_0^t \|\nabla \mathbf{u}_N(s)\|_{L^2}^2 ds = \|\mathbf{u}_0\|_{L^2}^2$，这说明近似解在 $L^\infty_t L^2_x \cap L^2_t \dot{H}^1_x$ 中一致有界。第三步，利用 Banach–Alaoglu 定理（弱紧性）提取收敛子列，取极限得到弱解。</p>
+
+<p><strong>定理（Leray 1934）。</strong> 对任意 $\mathbf{u}_0 \in L^2_\sigma(\mathbb{R}^3)$（无散度的平方可积向量场），存在全局弱解 $\mathbf{u} \in L^\infty([0,\infty); L^2_\sigma) \cap L^2([0,\infty); \dot{H}^1)$，满足能量不等式：</p>
+
+$$\|\mathbf{u}(t)\|_{L^2}^2 + 2\int_0^t \|\nabla \mathbf{u}(s)\|_{L^2}^2 ds \leq \|\mathbf{u}_0\|_{L^2}^2.$$
+
+<p><strong>影响与局限。</strong> Leray 弱解的存在性定理是无穷维动力系统和 PDE 理论中最重要的结果之一。然而，Leray 本人清醒地指出两个核心缺陷：(1) 弱解的唯一性未知；(2) 弱解的正则性未知——解可能在某时刻之后突然失去光滑性。此外，能量不等式中的"="与"$\leq$"之间的差距（能量守恒是否成立）也悬而未决。这些问题在之后九十年中一直是分析/PDE 领域的核心挑战。值得强调的是，Leray 引入的弱解概念和紧致性方法，后来成为整个非线性 PDE 理论的标准工具，其影响远超 Navier–Stokes 本身。</p>
+
+<h4>二、Hörmander (1971)：线性偏微分算子的局部可解性</h4>
+
+<p><strong>问题背景。</strong> 对线性偏微分算子 $P(x, D)$，Hörmander 在 1960 年代提出并证明了关于局部可解性的深刻判据。考虑算子</p>
+
+$$P = \sum_{|\alpha| \leq m} a_\alpha(x) D^\alpha,$$
+
+<p>其中 $D^\alpha = i^{-|\alpha|} \partial^\alpha$。所谓局部可解性，是指对任意原点附近的 $C^\infty$ 函数 $f$，是否存在原点的邻域 $U$ 和分布 $u$ 使得 $Pu = f$ 在 $U$ 中成立。Hörmander 1971 年前后的系列工作（发表于 Acta Mathematica、Arkiv för Matematik 等）建立了主型条件（principal type condition）下算子的局部可解性和次椭圆估计。</p>
+
+<p><strong>核心技术：伪微分算子与 Fourier 积分算子。</strong> Hörmander 发展了符号类 $S^m_{\rho,\delta}$ 上的伪微分算子理论。算子 $P = p(x,D)$ 的符号 $p(x,\xi)$ 满足估计</p>
+
+$$|D_x^\beta D_\xi^\alpha p(x,\xi)| \leq C_{\alpha\beta} (1+|\xi|)^{m - \rho|\alpha| + \delta|\beta|},$$
+
+<p>其中 $0 \leq \delta < \rho \leq 1$。在这一框架下，Hörmander 证明了：若主符号 $p_m(x,\xi)$ 在余切丛的非零元素上不为零（即主型条件），则算子 $P$ 是局部可解的。更精确地，存在 Fourier 积分算子参数化（parametrix）$Q$ 使得</p>
+
+$$QP = I + R,$$
+
+<p>其中 $R$ 是光滑化算子（smooth remainder）。这一结果将算子的可解性与符号的几何性质直接挂钩，是微局部分析（microlocal analysis）的基石。</p>
+
+<p><strong>影响与局限。</strong> Hörmander 的理论彻底改变了对线性 PDE 的理解。它告诉我们：算子的可解性由其在频率空间中的行为决定，而不仅仅是系数函数的光滑性。这一思想直接启发了次椭圆算子的 $\bar{\partial}$-Neumann 问题研究（Kohn–Hörmander 1965 年代），以及后来 Hörmander 本人对和算子（sum of squares）的 hypoellipticity 判据（1967），后者成为几何测度理论和控制论的核心工具。然而，对非主型算子，局部可解性的完整判据仍然未知——Hörmander 本人构造了反例表明某些主型算子可能不可解，这揭示了符号几何的复杂性远超直觉。</p>
+
+<table>
+<thead>
+<tr><th>论文</th><th>年份</th><th>核心问题</th><th>关键技术</th><th>主要定理</th><th>遗留挑战</th></tr>
+</thead>
+<tbody>
+<tr><td>Leray, Acta Math.</td><td>1934</td><td>N–S 全局弱解存在性</td><td>Galerkin 逼近 + 能量估计 + 弱紧性</td><td>$L^2$ 全局弱解存在</td><td>唯一性与正则性</td></tr>
+<tr><td>Hörmander, 系列论文</td><td>1965–1971</td><td>线性 PDE 局部可解性</td><td>伪微分算子 + 参数化构造</td><td>主型条件下局部可解</td><td>非主型算子的完整判据</td></tr>
+<tr><td>Fefferman, Acta Math.</td><td>1974</td><td>球乘子问题的反例</td><td>Kakeya 集合 + 数论构造</td><td>$n \geq 3$ 时球乘子猜想为假</td><td>精确的 $L^p$ 有界性范围</td></tr>
+<tr><td>CKN, Acta Math.</td><td>1982</td><td>N–S 弱解的部分正则性</td><td>局部能量 + $\epsilon$-正则性 +  blow-up 分析</td><td>奇异集至多一维抛物 Hausdorff 维数</td><td>四维及以上的情形</td></tr>
+</tbody>
+</table>
+
+<h4>三、Fefferman (1974)：球乘子猜想的终结</h4>
+
+<p><strong>问题背景。</strong> 设 $d\sigma$ 是单位球面 $S^{n-1} \subset \mathbb{R}^n$ 上的标准面 measure。对应的 Fourier 乘子算子定义为</p>
+
+$$\hat{Tf}(\xi) = (1-|\xi|^2)_+^{(n-1)/4} \hat{f}(\xi),$$
+
+<p>或者更经典地，考虑球面平均算子 $S^{n-1}f(x) = \int_{S^{n-1}} f(x - y\omega) d\omega$。Stein 在 1960 年代猜想：球面乘子 $m(\xi) = (1-|\xi|^2)_+^\lambda$ 在 $L^p(\mathbb{R}^n)$ 上有界的充要条件是</p>
+
+$$\lambda > n\left|\frac{1}{p} - \frac{1}{2}\right| - \frac{n-1}{2}.$$
+
+<p>这个猜想在 $n=1$（由 Hörmander 和 Carleson 独立证明）和 $n=2$（由 Carleson 和 Sjölin 证明）中成立。但对 $n \geq 3$，猜想完全未知。</p>
+
+<p><strong>核心技术：Kakeya 针问题与数论。</strong> Charles Fefferman 在 1971 年的论文 <em>Pinball in $\mathbb{R}^n$</em> 中，通过构造 Kakeya 集合的反例，证明了 $n \geq 3$ 时球乘子猜想是错误的。具体而言，Kakeya 猜想（或 Besicovitch 集合问题）问：包含每个方向单位线段的集合的最小测度是多少？Besicovitch 在 1920 年代证明这类集合可以测度为零，但 Fefferman 的关键洞察是：如果球乘子猜想成立，则 Kakeya 猜想的"极大函数形式"也成立，从而 Kakeya 集合的测度必须有正的下界——这与 Besicovitch 的构造矛盾。</p>
+
+<p>Fefferman 的证明策略是：假设球乘子有界，则通过 Fourier 分析推导出单位 $1/2$-邻域的测度估计</p>
+
+$$|N_{1/2}(S^{n-1})| \gtrsim \frac{1}{\log R},$$
+
+<p>其中 $N_\delta(S^{n-1})$ 是球面的 $\delta$-邻域。然后利用数论构造（基于 Gauss 球问题的格点计数），证明对 $n \geq 4$，Kakeya 集合的测度可以任意小，从而导出矛盾。对 $n=3$，Fefferman 利用 Besicovitch 的经典构造完成了论证。</p>
+
+<p><strong>定理（Fefferman 1971）。</strong> 当 $n \geq 3$ 时，球面乘子 $(1-|\xi|^2)_+^\lambda$ 在 $L^p(\mathbb{R}^n)$ 上有界当且仅当 $p=2$。</p>
+
+<p><strong>影响与局限。</strong> Fefferman 的结果是调和分析史上最重要的负面结果之一。它一举终结了球乘子猜想在 $n \geq 3$ 的情形，同时揭示了 Kakeya 猜想与 Fourier 分析之间的深层联系。此后，Kakeya 猜想成为调和分析的核心问题——三维情形直到 2025 年前后才由王虹–Zahl 利用多项式分割方法取得突破，而高维情形至今仍然开放。Fefferman 的工作也催生了 restriction 猜想（Stein restriction conjecture）的研究，后者由 Fefferman 本人和 Zygmund 分别提出，至今仍是调和分析最重要的未解决问题之一。</p>
+
+<h4>四、Caffarelli–Kohn–Nirenberg (1982)：Navier–Stokes 的部分正则性</h4>
+
+<p><strong>问题背景。</strong> Leray 在 1934 年构造了三维 Navier–Stokes 方程的全局弱解，但解的正则性和唯一性完全未知。到 1980 年代，一个自然的问题是：弱解的"奇异集"——即解不光滑的点集——有多大？Luis Caffarelli、Robert Kohn 和 Louis Nirenberg 在 1982 年发表于 Acta Mathematica 的论文 <em>Partial regularity of suitable weak solutions of the Navier–Stokes equations</em> 中，给出了划时代的答案。</p>
+
+<p><strong>核心技术：局部能量量与 $\epsilon$-正则性准则。</strong> CKN 引入了无量纲的局部能量量：</p>
+
+$$E(r) = \frac{1}{r^2} \int\!\!\!\int_{P_r} |\nabla \mathbf{u}|^2 dx\, dt + \frac{1}{r^4} \int\!\!\!\int_{P_r} |p - \bar{p}|^{3/2} dx\, dt,$$
+
+<p>其中 $P_r = B_r(x_0) \times (t_0 - r^2, t_0)$ 是抛物邻域，$\bar{p}$ 是压力在 $P_r$ 上的平均值。CKN 证明的核心是一个 $\epsilon$-正则性准则：</p>
+
+<p><strong>定理（CKN 1982，$\epsilon$-正则性）。</strong> 存在常数 $\epsilon_0 > 0$，使得若</p>
+
+$$\frac{1}{r^2} \int\!\!\!\int_{P_r} |\nabla \mathbf{u}|^2 dx\, dt \leq \epsilon_0,$$
+
+<p>则原点是正则点（即 $\mathbf{u}$ 在 $P_{r/2}$ 中有界）。</p>
+
+<p>这个准则的意义在于：它将正则性问题转化为一个尺度不变的局部能量小量条件。如果某个点的局部能量不趋于零，那么解在该点附近必然"集中"了太多能量，从而可以通过 blow-up 分析（缩放极限）导出矛盾。CKN 进一步利用这一准则，通过覆盖论证和抛物 Hausdorff 维数的估计，证明了：</p>
+
+<p><strong>主定理（CKN 1982）。</strong> 设 $\mathbf{u}$ 是三维 Navier–Stokes 方程的 suitable 弱解（满足局部能量不等式），则其可能的奇异集</p>
+
+$$\mathcal{S} = \{(x,t) \in \mathbb{R}^3 \times (0,T) : \mathbf{u} \text{ 在 } (x,t) \text{ 处不光滑}\}$$
+
+<p>满足一维抛物 Hausdorff 测度为零，即</p>
+
+$$\mathcal{H}^1_{\text{parabolic}}(\mathcal{S}) = 0.$$
+
+<p>特别地，奇异集在任意时刻 $t$ 的空间截面 $\mathcal{S}_t$ 是至多有限个点的集合。</p>
+
+<p><strong>影响与局限。</strong> CKN 1982 是 Navier–Stokes 正则性理论中最重要的进展，至今仍未被改进。三维 Navier–Stokes 全局正则性问题是 Clay 数学研究所的七个千禧年问题之一，悬赏一百万美元。CKN 定理告诉我们：即使弱解出现奇异行为，奇异集也极其"小"——它不能形成空间曲线，更不能填充体积。但 CKN 的方法本质上依赖于三维的特殊结构（特别是涡度 stretch 的几何），无法推广到四维或更高维。事实上，四维 Navier–Stokes 的全局正则性至今也是开放的，甚至 CKN 的 $\epsilon$-正则性准则在四维中虽然形式上成立，但由此推出的奇异集维数估计（三维抛物 Hausdorff 维数 $\leq 1$）在四维中减弱为 $\leq 2$，远不足以排除奇点。CKN 框架还催生了大量后续工作，包括 Tao 在 2016 年对平均化 Navier–Stokes 方程的 blow-up 构造（paper-tao-2016），以及 Hou 在 2022 年对三维边界 Euler 方程潜在奇点的数值模拟（paper-hou-2022），这些都暗示三维 Navier–Stokes 的奇点可能确实存在，只是尚未被构造出来。</p>
+
+<h4>五、四篇论文的技术谱系与未解决版图</h4>
+
+<p>将上述四篇论文放在统一的技术谱系中，可以看到分析/PDE 领域的三条主线：</p>
+
+<p><strong>主线一：弱解理论与能量方法。</strong> Leray(1934) 开创了弱解概念，CKN(1982) 在此基础上发展了部分正则性理论。这条主线的核心工具是能量估计和紧致性论证，其局限在于能量守恒与唯一性的缺失。2019 年，Buckmaster–Vicol 在 <em>Annals of Mathematics</em> 上证明了非粘性三维 Euler 方程在 $C^{1/3+}$ 正则性下不适定（paper-ns-nonunique-2019 的前身），2025 年前后 Leray–Hopf 弱解的非唯一性也被进一步确认（paper-leray-hopf-nonunique-2025），这使得 Leray 1934 年留下的唯一性问题以更加尖锐的形式重新出现。</p>
+
+<p><strong>主线二：微局部分析与调和分析。</strong> Hörmander(1971) 的伪微分算子理论和 Fefferman(1974) 的球乘子反例，共同揭示了频率空间几何对 PDE 行为的决定性影响。这条主线在 2015 年前后达到高潮：decoupling 不等式（paper-decoupling-2015，由 Guth–Dembo–Hong–Wang 等人发展）和多项式方法在 Kakeya 猜想上的应用（paper-kakeya-2025），都是 Hörmander–Fefferman 传统的直接延续。</p>
+
+<p><strong>主线三：几何与分析的交汇。</strong> Hamilton(1982) 的 Ricci 流和 Perelman(2002) 的 Ricci 流手术，将 PDE 方法引入微分几何。CKN 的部分正则性技术与 Hamilton–Perelman 的 $\kappa$-解分类在方法论上有深刻相似性——都利用了 blow-up 分析和尺度不变量的单调性。</p>
+
+<table>
+<thead>
+<tr><th>技术主线</th><th>起点论文</th><th>核心工具</th><th>关键定理</th><th>2020s 进展</th><th>未解决核心问题</th></tr>
+</thead>
+<tbody>
+<tr><td>弱解与能量方法</td><td>Leray 1934</td><td>Galerkin + 弱紧性 + 能量不等式</td><td>$L^2$ 全局弱解存在</td><td>Leray–Hopf 非唯一性 (2025)</td><td>三维 N–S 全局正则性/唯一性</td></tr>
+<tr><td>微局部分析</td><td>Hörmander 1971</td><td>伪微分算子 + 参数化</td><td>主型条件下局部可解</td><td>Decoupling 不等式 (2015–)</td><td>变系数算子的谱几何</td></tr>
+<tr><td>调和分析/Kakeya</td><td>Fefferman 1974</td><td>Kakeya 集合 + 数论</td><td>$n\geq 3$ 球乘子猜想为假</td><td>三维 Kakeya 猜想证明 (2025)</td><td>高维 Kakeya + Restriction 猜想</td></tr>
+<tr><td>部分正则性</td><td>CKN 1982</td><td>局部能量 + $\epsilon$-正则性 + blow-up</td><td>奇异集抛物维数 $\leq 1$</td><td>Hou 潜在奇点数值证据 (2022)</td><td>四维及以上 N–S 正则性</td></tr>
+</tbody>
+</table>
+
+<p>从上述谱系可以看出，四篇论文虽然跨越半个世纪，但它们在方法论上形成了紧密的传承关系：Leray 的能量方法被 CKN 精细化，Hörmander 的微局部工具为 Fefferman 的反例提供了 Fourier 分析框架，而 Fefferman 的 Kakeya 联系又在 2025 年被王虹–Zahl 在三维情形中彻底解决。未解决的核心问题——三维 Navier–Stokes 全局正则性、高维 Kakeya、Restriction 猜想——仍然是 2020 年代分析/PDE 领域最激动人心的开放问题。</p>

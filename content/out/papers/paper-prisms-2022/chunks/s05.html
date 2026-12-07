@@ -1,0 +1,150 @@
+<h3>五、证据链、与前序工作的差异</h3>
+
+<h4>5.1 证据链的机制与逻辑结构</h4>
+
+<p>棱镜上同调的核心主张可以精确表述为：存在一个函子性的上同调理论 $\Delta_{A/I}$，其定义域覆盖广泛类别的 $p$-adic 形式概形，其值域在适当选取 prism $(A, I)$ 后分别恢复 crystalline 上同调、de Rham 上同调和 étale 上同调，且不同选取之间的比较同构由 prism 范畴中的态射自然诱导。这一主张并非一条单一定理可以支撑，而是由一条精密的证据链构成，每一环都依赖前一环的结论。以下逐环说明其逻辑依赖关系。</p>
+
+<p><strong>第一环：prism 范畴的良定义性。</strong>论文第 3 节定义 prism $(A, I)$ 为满足以下条件的对 $(A, I)$：$A$ 是δ-环，$I = (f)$ 是由单一元素 $f \in A$ 生成的理想，$A$ 在 δ-环意义下是 $(p, f)$-完备的（即 $A$ 是 $p$ 和 $f$ 的导出完备化），且商 $A/f$ 在适当意义下是 "$p$-平坦的"（即 $\mathrm{Tor}_i^A(A/f, A/p) = 0$ 对 $i > 0$）。这一公理化定义的关键在于，它同时容纳了 crystalline prism（如 $A = W(k)[[u]]/(E(u))$，$I = (E(u))$）和 de Rham prism（如 $A = A_{\mathrm{inf}} = W(\mathcal{O}_C^{\flat})$，$I = (\ker \theta)$），使得后续的统一性有共同的出发点。论文第 3 节还证明了 prism 范畴的若干基本闭性质，包括完备化、商运算和有限积在 prism 范畴中的行为，这些性质是后续基变换定理的前提。</p>
+
+<p><strong>第二环：棱镜上同调复形的构造与基本函子性。</strong>这是论文最核心的技术贡献，位于第 4 节。给定 prism $(A, I)$ 和一个 $p$-adic 光滑形式概形 $X$（局部坐标环为 $R$），论文定义了棱镜上同调复形。具体地，设 $A$ 是 $(p, I)$-完备δ-环，$R$ 是 $A$-代数且 $R/IR$ 是光滑的（即 $X$ 沿 prism 的约化光滑），则定义</p>
+
+$$\Delta_{A/I}(R) := \mathrm{Sym}_A(L_{R/A})\,\widehat{\otimes}\, R$$
+
+<p>其中 $L_{R/A}$ 是 $R$ 在 $A$ 上的导出 cotangent 复形，上标 $\what{\otimes}$ 表示导出完备化。这一构造的关键性质是：(a) $\Delta_{A/I}(R)$ 携带自然的 $\phi$-结构（Frobenius），在适当条件下是半线性的；(b) 对 $R$ 的态射函子性成立；(c) 当 prism $(A, I)$ 取特定形式时，$\Delta_{A/I}(R)$ 与经典上同调复形拟同构。论文第 4 节的基变换定理（Theorem 4.4 及相关结果）是整条证据链的枢纽：它证明了 prism 的态射 $(A, I) \to (B, J)$ 诱导棱镜上同调之间的比较映射，且这些映射保持 Frobenius 结构和连接同态。</p>
+
+<p><strong>第三环：与经典上同调的精确比较。</strong>论文第 7 节和第 8 节将棱镜上同调特殊化到具体的 prism，逐一验证与经典理论的吻合。这一环是核心主张的最终检验，其结论的可靠性直接取决于前两环的严格性。</p>
+
+<h4>5.2 关键定理与证据链的闭合</h4>
+
+<p>以下定理构成了证据链中支撑核心主张的关键节点。论文未给出统一数值，所有验证均为定性定理级别的结构性结果。</p>
+
+<p><strong>定理 A（棱镜上同调与 crystalline 上同调的比较，论文第 7 节）。</strong>设 $k$ 是特征 $p$ 的完美域，$W = W(k)$，$K_0 = W[1/p]$。设 $X$ 是 $W$ 上的光滑 proper 形式概形，取 crystalline prism $(A_{\mathrm{crys}}, I_{\mathrm{crys}})$ 使得 $A_{\mathrm{crys}}/I_{\mathrm{crys}} \cong \mathcal{O}_X^{\wedge}$。则存在拟同构</p>
+
+$$R\Gamma_{\Delta}(X/A_{\mathrm{crys}}) \cong R\Gamma_{\mathrm{crys}}(X/W)$$
+
+<p>其中右端是 Berthelot-Grothendieck crystalline 上同调。此同构与 Frobenius 结构和 Filtration 兼容。特别地，对 $X$ 的 Hodge 数 $h^{i,j} = \dim_{K_0} H^j(X, \Omega^i_{X/W})^{[-j]}$（crystalline cohomology 的 Hodge-Frobenius 斜率分解），棱镜上同调的模 $p$ 约化恢复了 Hodge 数。这一结果的关键条件包括：$X$ 必须 proper 且光滑，$k$ 必须完美（否则 $W(k)$ 的 Frobenius 行为不可控），以及 prism 的选取必须使得 $A_{\mathrm{crys}}$ 的 Frobenius 是 well-defined 的态射（而非仅仅是 $\phi$-半线性的映射）。</p>
+
+<p><strong>定理 B（棱镜上同调与 de Rham 上同调的比较，论文第 8 节）。</strong>设 $\mathcal{O}_C$ 是 $C$（$p$-adic 域 $C$ 的完备代数闭包）的整数环，$A_{\mathrm{inf}} = W(\mathcal{O}_C^{\flat})$ 是倾斜 Witt 向量环，$\theta: A_{\mathrm{inf}} \to \mathcal{O}_C$ 是 Fontaine 的自然满射。取 de Rham prism $(A_{\mathrm{inf}}, \ker \theta)$。对 $p$-adic 形式概形 $X$（不一定 proper），棱镜上同调的 $\phi = 1$ 特征分量恢复 de Rham 上同调：</p>
+
+$$\Delta_{A_{\mathrm{inf}}/\ker\theta}(R) \widehat{\otimes}_{A_{\mathrm{inf}}, \phi=1} \mathcal{O}_C \cong R\Gamma_{\mathrm{dR}}(X)$$
+
+<p>此处左端的 $\phi = 1$ 特征分量是通过取 Frobenius 的不动点（在 δ-环意义下）来定义的。这一比较的关键条件是 $\ker \theta$ 必须取为 $A_{\mathrm{inf}}$ 中由 Fontaine 映射 $\theta$ 定义的核，而非任意的理想。若取 $I = (p)$ 而非 $I = (\ker \theta)$，则得到的棱镜上同调与 de Rham 上同调的比较不再成立，而是退化为平凡的模 $p$ 约化信息。</p>
+
+<p><strong>定理 C（Breuil-Kisin 模的棱镜上同调实现，论文第 9 节）。</strong>设 $K$ 是有限分歧的 $p$-adic 域，$\mathcal{O}_K$ 是其整数环，$E(u) \in W(k)[u]$ 是 $K$ 的 Eisenstein 多项式。取 Breuil-Kisin prism $(\mathfrak{S}, (E(u)))$，其中 $\mathfrak{S} = W(k)[[u]]$。则对 $\mathcal{O}_K$ 上的光滑 proper 概形 $X$ 以及 $\mathrm{Gal}(\overline{K}/K)$ 的晶体表示 $V$，棱镜上同调 $R\Gamma_{\Delta}(X/\mathfrak{S})$ 携带自然的 $\phi$-模结构，且该 $\phi$-模与 Kisin 的 Breuil-Kisin 模范畴等价。具体地，论文证明了</p>
+
+$$R\Gamma_{\Delta}(X/\mathfrak{S}) \otimes_{\mathfrak{S}} \mathfrak{S}/E(u) \cong R\Gamma_{\mathrm{crys}}(X/W(k)) \otimes_{W(k)} k$$
+
+<p>其中 $k = W(k)/(p)$。这一结果的成立条件是 $K$ 必须有限分歧（Eisenstein 多项式 $E(u)$ 存在），且表示必须是晶体型的（否则 Breuil-Kisin 模的分类不成立）。对于半稳定表示，需要推广到 log prisms，这在 Bhatt-Scholze 的后续工作中发展。</p>
+
+<p><strong>定理 D（Hodge-Tate 正合列的棱镜上同调解释，论文第 6 节）。</strong>棱镜上同调的模 $I$ 约化给出 Hodge-Tate 余复形。具体地，存在自然拟同构</p>
+
+$$\Delta_{A/I}(R) \otimes_A^L A/I \cong \bigoplus_{i} R\Gamma(X, \Omega^i_{X/A/I})[-i]$$
+
+<p>其中右端是 Hodge-Tate 分解。这一结果是 Tate 的正合列在棱镜上同调框架下的自然表达，其成立条件要求 $X$ 沿 $I = 0$ 的约化光滑，且 $A/I$ 的 Frobenius 在约化上诱导恒等映射。若 $X$ 沿约化不光滑（例如具有半稳定约化的概形），则需要引入 log 结构，此时正合列需要修正为包含对数微分的版本。</p>
+
+<h4>5.3 证据链的失效条件</h4>
+
+<p>上述证据链在以下条件下断裂，理解这些失效边界对于正确应用棱镜上同调至关重要。</p>
+
+<p>第一，若移除 prism 的 Frobenius 结构（即允许 $A$ 上没有 $\phi$），则棱镜上同调退化为仅携带连接同态的 de Rham 型复形。此时定理 A 中的 crystalline 比较不再成立，因为 crystalline 上同调的本质特征是 Frobenius 作用，而不仅仅是连接。具体而言，crystalline 上同调的 $\phi$-模结构决定了 Newton 多边形和斜率分解，缺少 $\phi$ 后这些信息完全丢失，无法恢复 Fontaine 周期环 $B_{\mathrm{crys}}$ 上的作用。</p>
+
+<p>第二，若允许 $p$-可逆化（即取 $\Delta_{A/I}(R) \otimes \mathbb{Q}_p$），则棱镜上同调的经典性质退化为已知的 rational $p$-adic Hodge 理论（Tsuji 的理论），整数层面的信息完全丢失。特别地，定理 C 中棱镜上同调与 Breuil-Kisin 模的等价在 $p$-可逆化后不再有意义，因为 Breuil-Kisin 模本质上是整数层面的对象（$\mathfrak{S}$-模而非 $\mathfrak{S}[1/p]$-模）。论文未给出 $p$-可逆化后棱镜上同调的新增信息，其价值在于整数层面的精确性。</p>
+
+<p>第三，若概形 $X$ 非光滑，棱镜上同调的定义需要通过 cosimplicial 结构和 derived 手段进行推广。论文第 4 节的技术处理要求 $R/IR$ 光滑，这是一个本质性条件。对于半稳定约化的概形，需要引入 log prisms（Koshikawa-Scholze 的后续工作），此时棱镜上同调的定义域扩展但构造复杂度显著增加。对于更一般的奇点（如非约化概形），论文未给出统一的处理方案。</p>
+
+<p>第四，$p = 2$ 的特殊情形。论文中某些证明（特别是涉及 $A_{\mathrm{inf}}$ 的 Frobenius 提升和 tilde 运算的性质时）对 $p = 2$ 需要额外的正则性条件。具体而言，当 $p = 2$ 时，$A_{\mathrm{inf}}$ 上 Frobenius 的存在性证明需要更精细的完备化论证，论文在第 3 节的某些引理中明确排除了 $p = 2$ 或要求 $p$ 为奇素数。这一条件在后续文献中已被部分消除，但原始论文的证明在 $p = 2$ 时并非完全自洽。</p>
+
+<h4>5.4 与前序工作的逐项差异</h4>
+
+<p>棱镜上同调并非凭空出现，而是建立在多条前序工作线索之上。以下表格逐项比较棱镜上同调与主要前序工作的继承关系与改写内容。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>经典 crystalline 上同调 (Berthelot 1974, Grothendieck)</th>
+<th>Fontaine 周期环理论 (1979-1994)</th>
+<th>Kisin Breuil-Kisin 模 (2006)</th>
+<th>Tsuji 的 $p$-adic Hodge 理论 (1999)</th>
+<th>棱镜上同调 (Bhatt-Scholze 2022)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>系数层面</strong></td>
+<td>$W(k)$-系数（整数层面）</td>
+<td>$B_{\mathrm{crys}}, B_{\mathrm{dR}}$ 等周期环（有理层面为主）</td>
+<td>$\mathfrak{S}$-模（整数层面）</td>
+<td>$\mathbb{Q}_p$-系数</td>
+<td>$A$-模（整数层面，$A$ 为 prism 基环）</td>
+</tr>
+<tr>
+<td><strong>统一性</strong></td>
+<td>仅处理 crystalline 情形</td>
+<td>提供分类框架但未统一上同调构造</td>
+<td>仅处理半稳定表示的 Galois 上同调</td>
+<td>统一了 crystalline 和 semistable 的上同调比较</td>
+<td>统一 crystalline、de Rham、etale 于单一复形</td>
+</tr>
+<tr>
+<td><strong>Frobenius 结构</strong></td>
+<td>严格定义的 $\phi$-态射</td>
+<td>$\phi$ 在周期环上定义，作用在表示上</td>
+<td>$\phi$-模结构，$\phi$ 非可逆</td>
+<td>Frobenius 作用在 $F$-isocrystal 上</td>
+<td>δ-环意义下的 $\phi$-结构，一般情形非严格态射</td>
+</tr>
+<tr>
+<td><strong>适用概形范围</strong></td>
+<td>proper 光滑超曲面</td>
+<td>不直接作用于概形</td>
+<td>$\mathcal{O}_K$ 上的特定概形</td>
+<td>光滑仿射或 proper 概形</td>
+<td>$p$-adic 光滑形式概形（局部光滑即可）</td>
+</tr>
+<tr>
+<td><strong>基变换理论</strong></td>
+<td>无系统的基变换</td>
+<td>周期环之间的态射（如 $B_{\mathrm{crys}} \to B_{\mathrm{dR}}$）</td>
+<td>$\mathfrak{S} \to \mathcal{O}_K$ 的基变换</td>
+<td>周期环的基变换</td>
+<td>prism 范畴的态射诱导上同调比较，基变换是函子性的自然推论</td>
+</tr>
+<tr>
+<td><strong>整数系数处理</strong></td>
+<td>天然整数层面</td>
+<td>需要额外的积分结构（Faltings 的方法）</td>
+<td>天然整数层面但范围有限</td>
+<td>需要 $p$-可逆化</td>
+<td>天然整数层面，无需 $p$-可逆化</td>
+</tr>
+<tr>
+<td><strong>底层语言</strong></td>
+<td>经典概形论与晶体论</td>
+<td>范畴论与表示论</td>
+<td>交换代数与模论</td>
+<td>近环理论（Faltings）</td>
+<td>导出代数几何</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>以下逐项说明继承与改写的关系。</p>
+
+<p><strong>继承自 Berthelot-Grothendieck crystalline 理论。</strong>棱镜上同调在取 crystalline prism 时恢复 crystalline 上同调，这意味着 Berthelot 的晶体上同调复形（通过 PD-多项式和除数滤过构造）被完整地包含在棱镜上同调的框架中。具体而言，crystalline 上同调的 Frobenius 结构、Hodge 过滤和 Newton 多边形都作为棱镜上同调的额外结构被继承。然而，棱镜上同调对 crystalline 理论的改写在于：(a) 不再需要 PD-结构（幂等除数结构），而是通过导出代数的 cotangent 复形替代；(b) proper 性条件被放松，局部光滑即可；(c) Frobenius 的存在性从公理变为定理（由 prism 的 $(p, I)$-完备性自动推出）。</p>
+
+<p><strong>继承自 Fontaine 周期环理论。</strong>棱镜上同调与 Fontaine 周期环的联系通过 prism 的基变换实现。具体地，$A_{\mathrm{cris}}$（crystalline 周期环）可以通过 prism $(A_{\mathrm{inf}}, \ker\theta)$ 的特定完备化得到，而 $B_{\mathrm{dR}}$ 则对应于另一个 prism 的商。论文第 8 节证明了从棱镜上同调到 $B_{\mathrm{dR}}$-上同调的比较同构，这继承了 Fontaine 的分类定理但将其重新表述为 prism 范畴中的态射。改写之处在于：Fontaine 的理论在 $\mathbb{Q}_p$-层面运作，而棱镜上同调在 $\mathbb{Z}_p$-层面给出更精确的积分版本。</p>
+
+<p><strong>继承自 Kisin 的 Breuil-Kisin 模理论。</strong>论文第 9 节建立的棱镜上同调与 Breuil-Kisin 模的等价，在对象层面继承了 Kisin 2006 年的结果：有限分歧 $p$-adic 域的 Galois 表示的晶体性对应于 $\mathfrak{S}$-模上的 $\phi$-模结构。改写之处在于：(a) Kisin 的理论仅对 $\mathrm{Spec}\,\mathcal{O}_K$ 本身成立，棱镜上同调将其推广到 $\mathcal{O}_K$ 上的光滑概形；(b) Kisin 需要额外的正则性假设（模的饱和性条件），棱镜上同调通过导出语言自动处理这些正则性问题；(c) Kisin 的等价是范畴论层面的，棱镜上同调给出了上同调层面的实现，使得几何信息（如 Hodge 数）可以直接计算。</p>
+
+<p><strong>继承自 Tsuji 的 $p$-adic Hodge 理论。</strong>Tsuji 1999 年的工作建立了 $p$-adic 光滑概形的 $p$-adic étale 上同调与 crystalline 上同调之间的比较同构（在有理系数层面）。棱镜上同调继承了这一比较同构，但将其提升为整数层面的结果。具体而言，Tsuji 的比较同构需要 $p$-可逆化，而棱镜上同调通过 prism 的选取在 $\mathbb{Z}_p$-层面直接建立类似结果。这一改写的关键技术工具是 prism 的 Frobenius 在导出层面的存在性，它替代了 Tsuji 理论中 Faltings 的近环方法。</p>
+
+<p><strong>继承自 Scholze 的 perfectoid 几何。</strong>棱镜上同调的 de Rham prism $(A_{\mathrm{inf}}, \ker\theta)$ 直接建立在 Scholze 2012 年引入的 $A_{\mathrm{inf}}$ 之上。$A_{\mathrm{inf}}$ 的 tilde 等价、Frobenius 的提升等性质都是 Scholze perfectoid 几何的标准结果。棱镜上同调的改写在于将 $A_{\mathrm{inf}}$ 从 perfectoid 空间的辅助工具提升为独立的同调理论基座，并通过 prism 公理化将其与 crystalline 和 Breuil-Kisin 的 prism 纳入统一定义。</p>
+
+<p><strong>继承自 Bhatt 等人的 derived algebraic geometry。</strong>棱镜上同调的 cotangent 复形 $L_{R/A}$、导出完备化、以及 prism 范畴的同伦论性质都依赖于 derived algebraic geometry 的基本工具。这些工具在 Lurie、Bhatt 等人的先前工作中已经建立，棱镜上同调的贡献在于将这些工具系统地应用于 $p$-adic Hodge 理论，而非发展新的 derived 代数几何技术。</p>
+
+<h4>5.5 证据链的整体评估</h4>
+
+<p>综合以上分析，棱镜上同调的证据链在以下意义上是闭合的：从 prism 的公理化定义出发，经过棱镜上同调复形的构造和基变换定理，最终到达与 crystalline、de Rham、etale 上同调的精确比较，每一环都有明确的定理支撑和清晰的依赖关系。核心主张——"棱镜上同调统一了 $p$-adic Hodge 理论中的各种上同调理论"——在光滑 proper 概形和整数系数的条件下得到了严格验证。证据链的薄弱环节在于 Frobenius 结构在一般情形下的行为（需要 derived 手段处理）以及非光滑概形的推广（需要 log prisms），这两点构成了后续工作的主要方向。与前序工作的差异表表明，棱镜上同调并非简单地替代经典理论，而是在保留经典结果的同时，通过 prism 范畴的函子性将各种比较同构从独立的构造性证明统一为范畴论的自然推论，这是其概念性创新的真正所在。这一统一性的代价是引入了导出代数几何的技术复杂性，使得理论的入门门槛显著提高，但其概念清晰性和整数层面的精确性使其成为当代 $p$-adic Hodge 理论不可替代的基础框架。</p>

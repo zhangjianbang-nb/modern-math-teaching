@@ -1,0 +1,112 @@
+<h3>二、核心思想与架构：把什么换成了什么</h3>
+
+<p>本节的核心问题是：Chenyang Xu 的综述将 K-稳定性的判定从什么对象替换成了什么对象，以及这种替换的机制和边界在哪里。理解这一替换是把握全文逻辑的关键。</p>
+
+<h4>2.1 从无限维到有限维的替换</h4>
+
+<p>在 delta 不变量纲领之前，K-稳定性的定义涉及所有 test configuration。具体而言，给定 Fano 簇 $(X, -K_X)$，一个 test configuration 是一个平坦族 $\pi: \mathcal{X} \to \mathbb{C}$ 配备ample 线丛 $\mathcal{L}$，使得一般纤维同构于 $X$，且 $\mathcal{L}|_{\mathcal{X}_t} \sim -K_{\mathcal{X}_t}$。Donaldson-Futaki 不变量定义为：</p>
+
+$$DF(\mathcal{X}, \mathcal{L}) = \frac{n}{(-K_X)^n} \cdot (\mathcal{L}^{n+1}) - \frac{n+1}{(-K_X)^n} \cdot (\mathcal{L}^n \cdot K_{\mathcal{X}/\mathbb{C}})$$
+
+<p>其中 $n = \dim X$。K-稳定的定义要求对所有非平凡 test configuration，$DF > 0$。这里的困难是 test configuration 的空间是无限维的：它包含了所有可能的一参数子群作用、所有可能的双有理模型上的除子、以及所有可能的退化方式。要验证 $DF$ 的符号，原则上需要检查无穷多个对象。</p>
+
+<p>delta 不变量纲领的核心替换是：将所有 test configuration 的 Donaldson-Futaki 不变量的符号条件，替换为对所有素性除子（prime divisor）计算一个实数值 $\delta(F)$ 并取下确界。素性除子 $F$ 是定义在 $X$ 的某个双有理模型 $Y \to X$ 上的余维数 1 的子簇。对每个这样的 $F$，定义两个关键量：</p>
+
+<ul>
+<li><strong>对数典范邻接（log discrepancy）</strong>：$A_X(F) = \text{ord}_F(K_Y - f^*K_X) + 1$，衡量除子 $F$ 在双有理变换下的奇异性程度。</li>
+<li><strong>方向导数不变量</strong>：$S_X(F) = \frac{1}{(-K_X)^n} \int_0^\infty \text{vol}(-K_X - tF) \, dt$，其中 $\text{vol}$ 是 Big 线丛的体积函数，积分取遍使 $-K_X - tF$ 仍为 big 的 $t$ 值。</li>
+</ul>
+
+<p>然后定义 $\delta(F) = A_X(F) / S_X(F)$，以及全局 delta 不变量 $\delta(X) = \inf_F \delta(F)$。这个替换的意义在于：虽然素性除子的集合仍然是"大"的，但 $\delta(F)$ 的计算是局部化的、可操作的，且与 test configuration 的 Donaldson-Futaki 不变量之间存在精确的对应关系。</p>
+
+<h4>2.2 核心定理：等价性的精确陈述</h4>
+
+<p>本文的核心定理（基于 Chi Li 的工作和 Chen-Donaldson-Sun 的 YTD 定理）建立了如下等价关系：</p>
+
+<p><strong>定理（K-稳定性的 delta 判据）</strong>：设 $X$ 是光滑 Fano 簇，则：</p>
+<ul>
+<li>$X$ 是 K-稳定的（即存在 KE 度量且自同构群离散）当且仅当 $\delta(X) > 1$；</li>
+<li>$X$ 是 K-半稳定的（即存在 KE 度量但可能有连续自同构）当且仅当 $\delta(X) \geq 1$ 且 $\delta$ 在某个素性除子上取到；</li>
+<li>$X$ 是 K-unstable 的（即不存在 KE 度量）当且仅当 $\delta(X) < 1$。</li>
+</ul>
+
+<p>这个定理将无限维的 test configuration 条件替换为有限步可验证的代数条件。虽然 $\delta(X)$ 的定义仍然涉及下确界，但在很多具体情形下，这个下确界是由有限个"最坏"的素性除子达到的，使得判定成为可能。</p>
+
+<h4>2.3 具体例子：从 $\mathbb{P}^2$ 到 Fano 3-folds</h4>
+
+<p>为了说明这个替换的实际效果，考虑几个具体例子。</p>
+
+<p><strong>例 1：射影平面 $\mathbb{P}^2$</strong>。$X = \mathbb{P}^2$，$-K_X = \mathcal{O}(3)$。素性除子是次数为 $d$ 的曲线 $C_d$。对数典范邻接 $A_X(C) = 2$（因为 $C$ 在 $\mathbb{P}^2$ 上的余维数为 1，adjunction 公式给出 $K_X + C \sim (d-3)H$，所以 log discrepancy 为 $2$）。方向导数不变量 $S_X(C)$ 的计算需要用到 $\mathbb{P}^2$ 上曲线类的交集理论。已知结果是 $\delta(\mathbb{P}^2) = 4/3 > 1$，因此 $\mathbb{P}^2$ 是 K-稳定的。这与 $\mathbb{P}^2$ 上存在 Fubini-Study KE 度量的事实一致。</p>
+
+<p><strong>例 2：$\mathbb{P}^1 \times \mathbb{P}^1$</strong>。$X = \mathbb{P}^1 \times \mathbb{P}^1$，$-K_X = \mathcal{O}(2,2)$。素性除子是双次数为 $(a,b)$ 的曲线。已知 $\delta(\mathbb{P}^1 \times \mathbb{P}^1) = 8/5 > 1$，因此也是 K-稳定的。</p>
+
+<p><strong>例 3：Fano 3-folds 的 K-unstable 情形</strong>。考虑某些 Fano 3-folds，如 $\mathbb{P}(1,1,2) \times \mathbb{P}^1$ 的特定变形，或者具有"足够大"的自同构群的 Fano 3-folds。在这些情形下，$\delta(X) < 1$，簇是 K-unstable 的，不存在 KE 度量。这种不稳定性通常源于自同构群过大或者存在特殊的退化方向。</p>
+
+<h4>2.4 替换的机制：为什么这个替换有效</h4>
+
+<p>这个替换之所以有效，其深层机制在于 test configuration 与素性除子之间的对应关系。每个 test configuration 可以看作沿着某个"方向"的退化，而这个方向可以用一个素性除子（或更精确地说，一个 valuations）来编码。Donaldson-Futaki 不变量的符号条件可以分解为沿着这些方向的局部条件，而 $\delta(F)$ 正是这些局部条件的量化。</p>
+
+<p>更技术地说，Chi Li 证明了 $\delta(X)$ 可以通过以下方式计算：考虑 $X$ 上所有 valuations $v$（即赋值环的嵌入），对每个 valuation 定义 $\delta(v) = A_X(v) / S_X(v)$，然后 $\delta(X) = \inf_v \delta(v)$。素性除子只是 valuations 的一个特殊子类（那些余维数为 1 的），但下确界在素性除子上已经可以取到（这是由某种"稠密性"或"极限"论证保证的）。</p>
+
+<h4>2.5 失效条件与局限性</h4>
+
+<p>这个替换虽然强大，但并非万能。其失效条件和局限性包括：</p>
+
+<ul>
+<li><strong>高维情形的计算困难</strong>：当 $\dim X \geq 4$ 时，素性除子的分类变得极其复杂，$\delta(X)$ 的显式计算几乎不可行。综述中缺乏高维的具体例子，这反映了当前方法的局限。</li>
+<li><strong>非 Fano 情形的覆盖有限</strong>：对于 log Fano 对 $(X, \Delta)$ 或者一般型簇，K-稳定性的定义需要修改，delta 不变量的相应理论尚不完善。</li>
+<li><strong>K-unstable 情形的精细结构</strong>：当 $\delta(X) < 1$ 时，簇是 K-unstable 的，但其 K-半稳定退化（即 K-polystable 退化）的构造性理论仍然是一个活跃的研究领域。综述中对此问题的讨论有限。</li>
+</ul>
+
+<h4>2.6 与 Tian alpha 不变量的关系</h4>
+
+<p>delta 不变量与 Tian 的 alpha 不变量之间存在精确的关系。Tian 的 alpha 不变量定义为：</p>
+
+$$\alpha(X) = \sup \left\{ \alpha : \sup_{\mu \in \mathcal{M}} \int_X e^{-\alpha \alpha(\mu)} \omega^n < \infty \right\}$$
+
+<p>其中 $\mathcal{M}$ 是所有有效除子 $D \sim -\lambda K_X$（$\lambda > 0$）的集合，$\alpha(\mu)$ 是 $D$ 的 log canonical threshold。已知 $\alpha(X) \leq \delta(X)$，且对于 Fano 3-folds，Tian 证明了 $\alpha(X) > 2/3$ 蕴含 K-稳定性。但 delta 不变量的优势在于它与 K-稳定性严格等价（而非仅充分条件），且适用于更高维的情形。</p>
+
+<h4>2.7 整体架构总结</h4>
+
+<p>下表总结了从"无限维 test configuration"到"有限维 delta 不变量"的替换框架：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>原始对象</th>
+<th>替换对象</th>
+<th>判定条件</th>
+<th>适用范围</th>
+<th>计算难度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>所有 test configuration 的 DF 不变量符号</td>
+<td>所有素性除子的 $\delta(F)$ 下确界</td>
+<td>$\delta(X) > 1$ (K-稳定)，$\delta(X) \geq 1$ (K-半稳定)</td>
+<td>光滑 Fano 簇</td>
+<td>高维困难，低维可行</td>
+</tr>
+<tr>
+<td>无限维 valuations 空间</td>
+<td>素性除子（余维数 1 子簇）</td>
+<td>$\delta(X) = \inf_F A_X(F)/S_X(F)$</td>
+<td>光滑 Fano 簇</td>
+<td>需要枚举或极限论证</td>
+</tr>
+<tr>
+<td>解析方法（连续性、Moser 迭代）</td>
+<td>代数方法（delta 不变量）</td>
+<td>存在 KE 度量当且仅当 $\delta(X) \geq 1$</td>
+<td>光滑 Fano 簇</td>
+<td>代数可操作</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>这个替换的本质是将解析问题（KE 度量的存在性）转化为代数问题（不变量的符号），再将无限维问题转化为有限维问题（素性除子的下确界）。虽然最后的下确界计算仍然困难，但在很多具体类（如 Fano 3-folds、toric varieties）上是可以操作的。这一纲领将微分几何的存在性问题归约为代数几何的可计算问题，是连接两个领域的重要桥梁。</p>
+
+<p>需要注意的是，这个替换并不总是"更容易"的。在某些情形下，直接构造 test configuration 并计算其 DF 不变量可能比计算所有素性除子的 $\delta(F)$ 更直接。例如，对于具有大自同构群的 Fano 簇，可以通过构造特定的 test configuration 来证明 K-unstable，而不需要计算完整的 $\delta(X)$。因此，delta 不变量方法是一种强有力的工具，但并非唯一的代数方法。综述的价值在于系统阐述了这一方法的完整框架，并展示了其在多个具体类上的应用。</p>

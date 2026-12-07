@@ -1,0 +1,118 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>Hironaka 论文的主定理可以用如下公式精确表述。设 $k$ 是特征为零的域，$X$ 是 $k$ 上的分离概形（或代数簇），则存在一个光滑概形 $X'$ 及一个固有态射（proper morphism）$\pi: X' \to X$，使得 $\pi$ 是同构当且仅当 $X$ 本身已经光滑。更正式地，主公式写作：</p>
+
+<p>$$\exists\, \pi: X' \to X \text{ proper birational}, \quad X' \text{ smooth}, \quad \pi|_{X' \setminus E}: X' \setminus E \xrightarrow{\;\sim\;} X_{\mathrm{sm}}$$</p>
+
+<p>其中 $E = \pi^{-1}(\operatorname{Sing}(X))$ 称为例外除子（exceptional divisor），$X_{\mathrm{sm}}$ 是 $X$ 的光滑 locus。这个公式的每一个符号都承载着精确的几何含义，下面逐一展开。</p>
+
+<h4>1. 变量与符号的完整解释</h4>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值范围与约束</th>
+<th>在证明中的角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$k$</td>
+<td>基域</td>
+<td>代数闭域或非代数闭域，要求 $\operatorname{char}(k) = 0$</td>
+<td>整个框架的基础假设，特征零用于导数运算与一般位置定理</td>
+</tr>
+<tr>
+<td>$X$</td>
+<td>分离概形（代数簇）</td>
+<td>$k$ 上的有限型分离概形，维数为 $d \geq 1$</td>
+<td>被消解的对象，允许含奇点</td>
+</tr>
+<tr>
+<td>$X'$</td>
+<td>消解后的光滑概形</td>
+<td>$k$ 上的光滑分离概形</td>
+<td>通过有限次爆破构造得到</td>
+</tr>
+<tr>
+<td>$\pi$</td>
+<td>消解态射</td>
+<td>$X' \to X$ 的固有双有理态射</td>
+<td>连接光滑模型与原簇的桥梁</td>
+</tr>
+<tr>
+<td>$d$</td>
+<td>簇的维数</td>
+<td>正整数 $d \geq 1$</td>
+<td>归纳参数，证明的主轴</td>
+</tr>
+<tr>
+<td>$E$</td>
+<td>例外除子</td>
+<td>$\pi$ 在 $\operatorname{Sing}(X)$ 上方的原像，纯余维 1</td>
+<td>度量爆破引入的"额外几何"</td>
+</tr>
+<tr>
+<td>$C$</td>
+<td>许可中心（permissible center）</td>
+<td>$X$ 中的闭光滑子簇，满足特定横截性条件</td>
+<td>每次爆破的目标，选择必须保证奇点不退化</td>
+</tr>
+<tr>
+<td>$N$</td>
+<td>爆破次数</td>
+<td>有限正整数，依赖 $X$ 的奇点结构</td>
+<td>终止性的度量，论文未给出统一显式上界</td>
+</tr>
+<tr>
+<td>$\Delta(X)$</td>
+<td>特征多面体</td>
+<td>与奇点局部环的 Newton 多面体相关的组合对象</td>
+<td>归纳论证中的严格下降量</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>上表中，符号 $C$ 的选择是整个证明的技术核心。Hironaka 定义了"许可中心"的概念：一个闭光滑子簇 $C \subset X$，沿 $C$ 进行爆破后，剩余奇点的复杂度（用特征多面体度量）严格降低。这一概念将爆破从盲目尝试变为受控操作。</p>
+
+<h4>2. 主公式的推导脉络</h4>
+
+<p>从主公式到完整证明，Hironaka 的推导分为三个层次，每个层次对应论文的一个部分。</p>
+
+<p><strong>第一层：局部 uniformization 定理。</strong>设 $(R, \mathfrak{m})$ 是特征零域 $k$ 上的完备局部环，对应簇 $X$ 的一个点 $x$。局部 uniformization 断言：存在沿许可中心的有限次爆破序列</p>
+
+<p>$$X = X_0 \xleftarrow{\sigma_0} X_1 \xleftarrow{\sigma_1} X_2 \xleftarrow{\sigma_2} \cdots \xleftarrow{\sigma_{N-1}} X_N$$</p>
+
+<p>使得 $X_N$ 在 $x$ 的原像处光滑。这里每一步 $\sigma_i: X_{i+1} \to X_i$ 是沿闭光滑子簇 $C_i \subset X_i$ 的爆破。关键条件是：每个 $C_i$ 必须是"许可的"——即 $C_i$ 与当前簇的奇异 locus 的交集必须是横截的，且 $C_i$ 本身光滑。这一条件保证了爆破操作不会引入比原有奇点更复杂的奇异行为。</p>
+
+<p><strong>第二层：维数归纳引擎。</strong>证明对维数 $d$ 进行归纳。基础情形 $d = 1$：一维簇的奇点仅为孤立奇点（曲线节点、尖点等），沿这些点直接爆破即可消解，这是经典结果。归纳步骤：假设对所有维数小于 $d$ 的簇，局部 uniformization 成立。对维数为 $d$ 的簇 $X$，取一个一般超截面 $H \subset X$（由 Lefschetz 型论证，$H$ 的奇点继承自 $X$ 但维数降低为 $d-1$）。由归纳假设，$H$ 上的奇点可以消解。然后利用"上包络"（upper envelope）技术，将 $H$ 上的消解结果提升到整个 $X$。上包络的本质是：将 $X$ 的局部环沿超截面方向切片，利用切片的消解信息控制整个环的奇点退化方向。</p>
+
+<p><strong>第三层：全局化。</strong>局部 uniformization 给出的是每个点邻域的消解。要从局部粘合为全局，需要两个关键步骤：(a) 用 Zariski 开覆盖 $\{U_\alpha\}$ 覆盖 $X$，在每个 $U_\alpha$ 上应用局部消解得到 $X'_\alpha \to U_\alpha$；(b) 利用有限性论证（Noetherian 性质与固有态射的有限性）将这些局部消解粘合为全局态射 $\pi: X' \to X$。粘合的困难在于不同开集上的爆破中心可能不一致，Hironaka 通过精细控制许可中心的选择，使得局部消解在交集上相容。</p>
+
+<h4>3. 特征多面体与下降机制</h4>
+
+<p>归纳论证的终止性由特征多面体的严格递减性保证。设 $f \in k[[x_1, \ldots, x_d]]$ 定义了一个孤立超曲面奇点，其 Newton 多面体 $\Gamma_+(f)$ 定义为</p>
+
+<p>$$\Gamma_+(f) = \operatorname{convex\ hull}\left(\bigcup_{\alpha: c_\alpha \neq 0} (\alpha + \mathbb{R}_{\geq 0}^d)\right) \subset \mathbb{R}_{\geq 0}^d$$</p>
+
+<p>其中 $f = \sum c_\alpha x^\alpha$ 是幂级数展开。特征多面体 $\Delta(f)$ 是 $\Gamma_+(f)$ 的一个精化，它编码了奇点的"典型方向"——即哪些坐标方向对奇点的复杂度贡献最大。每次沿许可中心爆破后，剩余奇点的特征多面体在某个良序关系下严格降低。由于特征多面体的可能取值构成一个良序集（well-ordered set），严格下降序列必在有限步内终止。</p>
+
+<p>具体而言，Hironaka 定义了特征多面体上的一个偏序：若 $\Delta_1$ 的每个顶点的坐标都不超过 $\Delta_2$ 的对应顶点，且至少有一个严格小于，则称 $\Delta_1 < \Delta_2$。每次爆破后，新的特征多面体严格小于旧的特征多面体。这个良序性质是终止性的根本保证，也是 Hironaka 证明与 Zariski 早期方法的关键区别——Zariski 的方法在三维以上无法控制下降方向，而 Hironaka 的特征多面体框架提供了系统性的下降度量。</p>
+
+<h4>4. 边界条件与公式失效情形</h4>
+
+<p>主公式 $\exists\, \pi: X' \to X$ 在以下条件下失效或需要修正：</p>
+
+<p><strong>正特征域。</strong>若 $\operatorname{char}(k) = p > 0$，Hironaka 证明中多处依赖特征零的性质——特别是导数运算的一般位置定理（generic smoothness）和特征零域上的 Weierstrass 预备定理的某些推论——在正特征域中不成立。正特征域上的奇点消解问题至今仅在维数 $d \leq 3$ 时由 Abhyankar（1966）及部分后续工作解决。一般维数 $d \geq 4$ 的正特征域情形，截至 Hironaka 论文发表时完全是开放问题。后续 Bierstone 与 Milman 在 2000s 给出了等特征域上的部分结果，但完整证明仍极具挑战。</p>
+
+<p><strong>非分离概形。</strong>主公式要求 $X$ 是分离的（separated）。若 $X$ 不分离（例如两条直线沿原点粘合但不分离的"直线"），则不存在有限次爆破使其光滑——问题出在粘合点处，任何爆破都无法分离两条分支，例外除子将不自交。</p>
+
+<p><strong>爆破次数无上界。</strong>论文未给出消解步数 $N$ 的统一显式上界。对维数 $d = 2$（曲面），Zariski 的经典结果表明 $N$ 可以控制在较小范围内；但对 $d \geq 3$，$N$ 的增长速度没有简单公式。Hironaka 的证明是纯存在性的——它告诉你 $N$ 存在且有限，但不告诉你 $N$ 具体是多少，也不提供多项式时间算法来选择爆破中心。</p>
+
+<p><strong>同构条件。</strong>主公式中 $\pi$ 是同构当且仅当 $X$ 本身已光滑。这意味着若 $X$ 含有任何奇点，$\pi$ 必然在奇点处不是同构——例外除子 $E$ 非空。反过来，若 $X$ 已光滑，则取 $\pi = \operatorname{id}_X$ 即满足条件，无需任何爆破。这一"当且仅当"条件排除了对光滑簇做多余爆破的平凡解。</p>
+
+<p>总结而言，Hironaka 的主公式及其推导构成了一个三层架构：局部 uniformization 提供逐点消解的机制，维数归纳与特征多面体提供终止性保证，全局化技术将局部结果粘合为整体态射。整个框架的核心创新在于特征多面体框架——它将奇点的"复杂度"转化为可比较的组合对象，使得归纳论证中的下降步骤变得可控。这一框架不仅解决了特征零域上的奇点消解问题，也为后续的双有理几何、极小模型计划（Minimal Model Program）以及 motivic integration 奠定了不可或缺的技术基础。Hironaka 因此获得 1966 年 Fields 奖，其工作至今仍是理解高维奇点结构与双有理等价关系的经典参照。</p>

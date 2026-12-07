@@ -1,0 +1,102 @@
+<h3>执行流程与数字走查</h3>
+
+<p>弱解与能量方法的执行流程可以分解为六个紧密衔接的步骤，每一步都有明确的输入、输出以及潜在的失败模式。本节首先逐步说明每个步骤的机制，然后通过一个具体的数字走查实例展示整个流程的运算过程，最后分析该方法的失效条件。</p>
+
+<h4>一、步骤总览与输入输出对照</h4>
+
+<p>下表给出从初始数据到 Leray-Hopf 弱解的完整六步流程，每步标明核心操作、输入、输出与典型失败模式：</p>
+
+<table>
+<thead>
+<tr><th>步骤</th><th>核心操作</th><th>输入</th><th>输出</th><th>典型失败模式</th></tr>
+</thead>
+<tbody>
+<tr><td>1. 定义弱解空间</td><td>确定函数空间 $L^\infty(0,T;L^2)\cap L^2(0,T;H^1)$ 与能量约束</td><td>初始数据 $u_0\in L^2(\mathbb{R}^3)$，粘性系数 $\nu>0$</td><td>弱解类的精确定义</td><td>初始数据能量无穷导致后续所有估计崩溃</td></tr>
+<tr><td>2. 构造近似解</td><td>Galerkin 截断：取 $\{w_j\}$ 为 $L^2$ 正交基，解有限维投影 ODE 系统</td><td>正交基 $\{w_j\}_{j=1}^N$，初始投影 $u_0^N=P_N u_0$</td><td>近似解 $u_N(t)=\sum_{j=1}^N c_j^N(t)w_j(x)$</td><td>有限维 ODE 解可能在有限时间爆破（需能量估计排除）</td></tr>
+<tr><td>3. 先验能量估计</td><td>用 $u_N$ 与方程做内积，推导一致能量界</td><td>近似解 $u_N$，方程右端</td><td>一致界 $\sup_t\|u_N(t)\|_{L^2}^2+2\nu\int_0^T\|\nabla u_N\|_{L^2}^2\,dt\leq\|u_0\|_{L^2}^2$</td><td>非线性项估计失败（高维情形 Sobolev 嵌入不足）</td></tr>
+<tr><td>4. 取弱极限</td><td>利用 Banach-Alaoglu 定理提取弱收敛子列</td><td>一致有界序列 $\{u_N\}$</td><td>弱极限 $u\in L^\infty(0,T;L^2)\cap L^2(0,T;H^1)$</td><td>非线性项 $u_N\otimes u_N$ 的弱收敛不等于极限的张量积</td></tr>
+<tr><td>5. 验证能量不等式</td><td>对近似解的能量等式取下极限，利用弱下半连续性</td><td>弱极限 $u$，近似解能量等式</td><td>Leray-Hopf 能量不等式成立</td><td>弱极限的 $L^2$ 范数可能严格小于 $\liminf\|u_N\|_{L^2}$（能量耗散）</td></tr>
+<tr><td>6. 确认弱解</td><td>验证 $u$ 满足弱形式的 Navier-Stokes 方程</td><td>弱极限 $u$，测试函数 $\varphi$</td><td>$u$ 为 Leray-Hopf 弱解</td><td>时间导数项的极限传递需要额外的强收敛</td></tr>
+</tbody>
+</table>
+
+<h4>二、各步骤机制详解</h4>
+
+<p><strong>步骤 1：定义弱解空间。</strong>设 $\Omega=\mathbb{R}^3$，Navier-Stokes 方程为</p>
+$$\partial_t u - \nu\Delta u + (u\cdot\nabla)u + \nabla p = 0, \quad \nabla\cdot u = 0$$
+<p>其中 $u(x,t)$ 为速度场，$p(x,t)$ 为压力，$\nu>0$ 为运动粘性系数。Leray-Hopf 弱解要求 $u\in L^\infty(0,T;L^2(\mathbb{R}^3))\cap L^2(0,T;\dot{H}^1(\mathbb{R}^3))$，即</p>
+$$\sup_{0\leq t\leq T}\int_{\mathbb{R}^3}|u(x,t)|^2\,dx < \infty, \quad \int_0^T\int_{\mathbb{R}^3}|\nabla u(x,t)|^2\,dx\,dt < \infty$$
+<p>输入为初始数据 $u_0\in L^2(\mathbb{R}^3)$ 且 $\nabla\cdot u_0=0$。输出为弱解类的精确函数空间定义。失败模式：若 $\|u_0\|_{L^2}=\infty$，则能量约束无法建立，整个框架失效。</p>
+
+<p><strong>步骤 2：Galerkin 截断构造。</strong>取 $\{w_j\}_{j=1}^\infty$ 为 Stokes 算子的特征函数构成的 $L^2_\sigma$ 正交基（即无散度条件自动满足），令 $P_N$ 为到 $\text{span}\{w_1,\ldots,w_N\}$ 的正交投影。近似解 $u_N=\sum_{j=1}^N c_j(t)w_j$ 满足投影方程组：</p>
+$$\frac{d}{dt}(u_N, w_j) + \nu(\nabla u_N, \nabla w_j) + ((u_N\cdot\nabla)u_N, w_j) = 0, \quad j=1,\ldots,N$$
+<p>这是一个关于 $c_1(t),\ldots,c_N(t)$ 的常微分方程组。由 ODE 理论，局部解存在且唯一。失败模式：解可能在有限时间 $T_N<T$ 爆破，但下一步的能量估计将排除此可能。</p>
+
+<p><strong>步骤 3：先验能量估计。</strong>将投影方程与 $u_N$ 做内积。利用正交性 $(u_N,w_j)$ 的分量结构和无散度条件，非线性项消失：$((u_N\cdot\nabla)u_N, u_N)=0$。得到能量等式：</p>
+$$\frac{1}{2}\frac{d}{dt}\|u_N(t)\|_{L^2}^2 + \nu\|\nabla u_N(t)\|_{L^2}^2 = 0$$
+<p>对时间从 $0$ 到 $t$ 积分：</p>
+$$\frac{1}{2}\|u_N(t)\|_{L^2}^2 + \nu\int_0^t\|\nabla u_N(s)\|_{L^2}^2\,ds = \frac{1}{2}\|u_N(0)\|_{L^2}^2 \leq \frac{1}{2}\|u_0\|_{L^2}^2$$
+<p>这给出一致界：$u_N$ 在 $L^\infty(0,T;L^2)$ 和 $L^2(0,T;H^1)$ 中有界，且界仅依赖于 $\|u_0\|_{L^2}$ 和 $\nu$，与 $N$ 无关。失败模式：在高维情形或带强迫项时，非线性项的内积可能不为零，需要额外的估计手段。</p>
+
+<p><strong>步骤 4：取弱极限。</strong>由步骤 3 的一致界，$\{u_N\}$ 在 $L^2(0,T;H^1)$ 中有界。由 Banach-Alaoglu 定理（或 Aubin-Lions 紧性定理获得更强的强收敛），存在子列 $u_{N_k}$ 使得 $u_{N_k}\rightharpoonup u$ 弱收敛于 $L^2(0,T;H^1)$，且 $u_{N_k}\to u$ 在 $L^2(0,T;L^2_{loc})$ 中强收敛。强收敛保证了非线性项的极限传递：$u_{N_k}\otimes u_{N_k}\to u\otimes u$ 在分布意义下成立。失败模式：若紧性不足（如缺乏 Aubin-Lions 引理的时间导数估计），非线性项的极限传递将无法完成。</p>
+
+<p><strong>步骤 5：验证能量不等式。</strong>对近似解的能量等式取 $N\to\infty$。右端 $\frac{1}{2}\|u_N(0)\|_{L^2}^2\to\frac{1}{2}\|u_0\|_{L^2}^2$。左端耗散项 $\nu\int_0^t\|\nabla u_N\|_{L^2}^2\,ds$ 由弱下半连续性给出 $\liminf_{N\to\infty}\nu\int_0^t\|\nabla u_N\|_{L^2}^2\,ds\geq\nu\int_0^t\|\nabla u\|_{L^2}^2\,ds$。因此得到能量不等式：</p>
+$$\frac{1}{2}\|u(t)\|_{L^2}^2 + \nu\int_0^t\|\nabla u(s)\|_{L^2}^2\,ds \leq \frac{1}{2}\|u_0\|_{L^2}^2$$
+<p>注意这里得到的是不等式而非等式，等号可能不成立——这正是 Leray-Hopf 弱解可能存在的"异常能量耗散"。失败模式：若弱极限的 $L^2$ 范数在 $t=0$ 处不连续（即 $\|u(0^+)\|_{L^2}<\|u_0\|_{L^2}$），则能量不等式在初始时刻可能失效。</p>
+
+<p><strong>步骤 6：确认弱解。</strong>对任意光滑紧支无散度测试函数 $\varphi\in C_c^\infty([0,T)\times\mathbb{R}^3)$，弱形式为：</p>
+$$-\int_0^T\int_{\mathbb{R}^3}u\cdot\partial_t\varphi\,dx\,dt + \nu\int_0^T\int_{\mathbb{R}^3}\nabla u:\nabla\varphi\,dx\,dt + \int_0^T\int_{\mathbb{R}^3}(u\otimes u):\nabla\varphi\,dx\,dt = \int_{\mathbb{R}^3}u_0(x)\cdot\varphi(x,0)\,dx$$
+<p>这由步骤 4 的极限传递保证。至此确认 $u$ 为 Navier-Stokes 方程的 Leray-Hopf 弱解。</p>
+
+<h4>三、数字走查：二维 Couette 流的衰减</h4>
+
+<p>为了具体展示能量方法的运算，我们考虑一个可精确计算的简化情形。设二维环域 $\Omega=[0,2\pi]\times[0,2\pi]$（周期性边界），初始条件为单一 Fourier 模：</p>
+$$u_0(x,y) = (\sin x,\ 0)$$
+<p>此时 $\|u_0\|_{L^2(\Omega)}^2 = \int_0^{2\pi}\int_0^{2\pi}\sin^2 x\,dx\,dy = 2\pi\cdot\pi = 2\pi^2$。取粘性系数 $\nu=1$。</p>
+
+<p><strong>第一步：计算初始能量。</strong>$E(0)=\frac{1}{2}\|u_0\|_{L^2}^2 = \frac{1}{2}\cdot 2\pi^2 = \pi^2 \approx 9.8696$。</p>
+
+<p><strong>第二步：验证非线性项消失。</strong>对 $u=(\sin x, 0)$，非线性对流项为 $(u\cdot\nabla)u = (\sin x\cdot\partial_x(\sin x),\ 0) = (\sin x\cos x,\ 0) = (\frac{1}{2}\sin 2x,\ 0)$。与 $u$ 的内积为 $\int_\Omega(\frac{1}{2}\sin 2x)(\sin x)\,dx\,dy$。由于 $\sin 2x$ 和 $\sin x$ 在 $[0,2\pi]$ 上正交（$\int_0^{2\pi}\sin 2x\sin x\,dx=0$），非线性项对能量的贡献为零。这保证了线性衰减的精确性。</p>
+
+<p><strong>第三步：精确解与能量衰减。</strong>由于非线性项不耦合此模态，解为线性 Stokes 问题的精确解：</p>
+$$u(x,y,t) = (e^{-t}\sin x,\ 0)$$
+<p>验证：$\partial_t u = (-e^{-t}\sin x, 0)$，$\nu\Delta u = -e^{-t}\sin x\cdot(1,0)=( -e^{-t}\sin x, 0)$，两者相等（$\nu=1$），非线性项为零。能量为：</p>
+$$E(t) = \frac{1}{2}\|u(t)\|_{L^2}^2 = \frac{1}{2}e^{-2t}\cdot 2\pi^2 = \pi^2 e^{-2t}$$
+<p>耗散率为 $\frac{dE}{dt}=-2\pi^2 e^{-2t}$，而粘性耗散项 $\nu\|\nabla u\|_{L^2}^2 = e^{-2t}\int_0^{2\pi}\int_0^{2\pi}\cos^2 x\,dx\,dy = e^{-2t}\cdot 2\pi^2$。能量等式 $\frac{dE}{dt}=-\nu\|\nabla u\|_{L^2}^2$ 精确成立。</p>
+
+<p><strong>第四步：数值走查表。</strong>取 $\nu=1$，列出不同时刻的能量值：</p>
+
+<table>
+<thead>
+<tr><th>时刻 $t$</th><th>$e^{-2t}$</th><th>能量 $E(t)=\pi^2 e^{-2t}$</th><th>耗散率 $|dE/dt|$</th><th>$\|\nabla u\|_{L^2}^2$</th></tr>
+</thead>
+<tbody>
+<tr><td>0</td><td>1.0000</td><td>9.8696</td><td>19.7392</td><td>19.7392</td></tr>
+<tr><td>0.5</td><td>0.3679</td><td>3.6308</td><td>7.2616</td><td>7.2616</td></tr>
+<tr><td>1.0</td><td>0.1353</td><td>1.3356</td><td>2.6713</td><td>2.6713</td></tr>
+<tr><td>2.0</td><td>0.0183</td><td>0.1807</td><td>0.3614</td><td>0.3614</td></tr>
+<tr><td>5.0</td><td>0.00045</td><td>0.0045</td><td>0.0089</td><td>0.0089</td></tr>
+</tbody>
+</table>
+
+<p>每行验证：能量 $E(t)$ 等于耗散率的一半（即 $E=|\frac{dE}{dt}|/2$），且 $\nu\|\nabla u\|_{L^2}^2$ 精确等于耗散率，能量等式逐点成立。</p>
+
+<p><strong>第五步：Galerkin 近似验证。</strong>若用 $N=1$ 的 Galerkin 截断，取 $w_1=(\sin x,0)/\|\sin x\|_{L^2}$，则近似解为 $u_1(t)=c_1(t)w_1$，其中 $c_1(t)=c_1(0)e^{-\nu\lambda_1 t}$，$\lambda_1=1$（Stokes 算子在此模态的特征值）。这与精确解完全一致，因为此初始数据仅激发一个模态。若取 $N=2$，增加模态 $w_2=(0,\sin y)/\|\sin y\|_{L^2}$，由于初始数据在 $w_2$ 方向分量为零，$c_2(0)=0$，解不变。这展示了 Galerkin 方法对"谱间隙"结构的精确捕捉能力。</p>
+
+<h4>四、失效条件与局限性</h4>
+
+<p>弱解与能量方法在以下条件下可能失效或遇到根本困难：</p>
+
+<p><strong>失效条件 1：三维全局正则性。</strong>上述二维例子中能量等式精确成立，解全局光滑。但在三维情形下，非线性项 $((u\cdot\nabla)u, u)$ 不再自动为零。能量方法仅给出 $L^2_t H^1_x$ 控制，而三维 Navier-Stokes 方程的正则性理论需要 $L^\infty_t L^\infty_x$ 或 $L^\infty_t \dot{H}^{1/2}$ 控制，这超出了能量方法的直接能力范围。具体而言，能量级联（energy cascade）可能将能量从大尺度向小尺度传递，导致涡量在有限时间内集中。Leray 本人证明了若弱解在 $(t_0,T)$ 上满足 $\int_{t_0}^T\|\nabla u\|_{L^\infty}\,dt<\infty$，则解正则——但能量方法无法给出此条件。</p>
+
+<p><strong>失效条件 2：唯一性。</strong>二维情形下弱解唯一且正则（Ladyzhenskaya-Lions 理论），关键估计依赖于</p>
+$$\frac{d}{dt}\|u\|_{L^2}^2 + \nu\|\nabla u\|_{L^2}^2 \leq C\|u\|_{L^2}^2\|\nabla u\|_{L^2}^2$$
+<p>其中常数 $C$ 在二维有限（由 Ladyzhenskaya 不等式 $\|u\|_{L^4}^2\leq C\|u\|_{L^2}\|\nabla u\|_{L^2}$）。但在三维中，相应的不等式涉及 $\|u\|_{L^4}^2\leq C\|u\|_{L^2}^{1/2}\|\nabla u\|_{L^2}^{3/2}$，代入后 Grönwall 型论证无法关闭。这意味着能量方法在三维中无法区分不同的弱解。</p>
+
+<p><strong>失效条件 3：异常能量耗散。</strong>能量不等式中的等号可能不成立，即存在 $t>0$ 使得</p>
+$$\frac{1}{2}\|u(t)\|_{L^2}^2 + \nu\int_0^t\|\nabla u(s)\|_{L^2}^2\,ds < \frac{1}{2}\|u_0\|_{L^2}^2$$
+<p>这被称为"能量不守恒"或"异常耗散"。Tao (2016) 构造了一类平均化 Navier-Stokes 方程的有限时间爆破解，其能量在爆破时刻突然消失，暗示原始 Navier-Stokes 方程也可能存在类似现象。若异常耗散确实发生，则 Leray-Hopf 弱解作为物理模型的预测工具将存在根本性缺陷。</p>
+
+<p><strong>失效条件 4：临界空间中的尺度不变性。</strong>Navier-Stokes 方程具有尺度不变性：若 $u(x,t)$ 是解，则 $u_\lambda(x,t)=\lambda u(\lambda x,\lambda^2 t)$ 也是解。能量 $\|u(t)\|_{L^2}^2$ 在尺度变换下变为 $\lambda^{-1}\|u(\lambda^2 t)\|_{L^2}^2$，不是尺度不变的。临界空间（如 $\dot{H}^{1/2}(\mathbb{R}^3)$ 或 $BMO^{-1}$）中的范数才具有正确的尺度行为。能量方法给出的 $L^2$ 控制是超临界的（supercritical），这意味着对小尺度行为的控制不足，这是三维正则性问题的本质困难所在。</p>
+
+<p>总结而言，弱解与能量方法提供了一个强大而通用的存在性框架，其核心机制——将导数转移到测试函数、用能量不等式换取紧性——在广泛的 PDE 问题中反复奏效。但在三维 Navier-Stokes 方程的正则性与唯一性问题上，能量方法遇到了来自尺度分析和非线性级联的根本性障碍，这正是 Clay 数学研究所列千禧年问题的核心困难。</p>

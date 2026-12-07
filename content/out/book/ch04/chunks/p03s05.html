@@ -1,0 +1,91 @@
+<h3>极小模型程序 · 算法与计算</h3>
+
+<p>如果说 MMP 的存在性定理（BCHM, 2010）宣告了"几何的国会"已经拥有完整的宪法，那么算法与计算的问题便是：这部宪法能否被一台机器执行？换言之，给定一个代数簇 $X$ 和一个 $\mathbb{Q}$-除子 $D$，能否通过有限步操作，判定 MMP 是否终止，并输出极小模型？这个问题从理论到实现之间，横亘着巨大的鸿沟。本节将追溯 MMP 算法化的历史，介绍核心计算机制，并讨论当前仍悬而未决的争议。</p>
+
+<h4>一、从存在性到构造性：算法化的动机</h4>
+
+<p>Mori 在 1988 年证明翻转存在性时，使用的是变形论与正性引理的抽象论证，并未给出构造性算法。事实上，即使在今天，对于一般类型的代数簇，我们仍然缺乏一个完全有效的算法来执行 MMP 的全部步骤。然而，在若干特殊而重要的情形下，算法化的 MMP 已经成为可能，并且催生了实际的计算系统。</p>
+
+<p>最早的动机来自曲面理论。Castelnuovo 的有理曲面判定与 Zariski 的分解定理，本质上都涉及曲线收缩的操作——这正是 MMP 在二维的特例。Cox 与 Katz 在 2005 年出版的著作《Toric Varieties》中，系统地将 MMP 转化为凸多面体的操作：对于环面簇（toric variety），MMP 的每一步都对应于法锥（normal fan）的一次"切割与重组"，完全可以用凸几何的算法来实现。这标志着 MMP 算法化的第一个突破口。</p>
+
+<p>更一般地，Cascini、Corti、Lazić 与 Thompson 在 2013 年前后发展了"3 重 MMP 的构造性理论"（MMP with scaling），为三维情形的算法化奠定了关键基础。这一理论的核心思想如下。</p>
+
+<h4>二、带缩放的 MMP（MMP with Scaling）</h4>
+
+<p>设 $X$ 是一个 $\mathbb{Q}$-因子代数簇（$\mathbb{Q}$-factorial variety），$D$ 是一个 $\mathbb{R}$- Cartier 除子，$A$ 是一个有效的 $\mathbb{R}$- Cartier ample 除子。考虑单参数族：</p>
+
+$$D_t = D + tA, \quad t \geq 0$$
+
+<p>当 $t$ 从 $0$ 增大时，$D_t$ 的"正性"逐步增强。对于每一个 $t$，如果 $D_t$ 不是 nef（numerically effective），则存在一条 $D_t$-负曲线，可以执行一次 Mori 收缩或翻转。关键观察是：</p>
+
+<p><strong>定理（Corti, 1995; Cascini, 2008）.</strong> 设 $f: X \to Y$ 是 $D$-负 extremal 收缩，$g: X \dashrightarrow X^+$ 是对应的翻转。若 $A$ 是 ample 的，则 $D_t$ 的 MMP 与 $D + tA$ 的 MMP 在 $t$ 充分小时行为一致。更重要的是，通过追踪 $D_t$ 从 nef 到非 nef 的临界值，可以将无限多步的 MMP 归约为有限多步。</p>
+
+<p>这一"缩放"技术的精妙之处在于：它引入了一个辅助的 ample 类，将复杂的 birational 操作参数化。具体而言，定义：</p>
+
+$$\lambda = \inf\{t \geq 0 \mid D + tA \text{ is nef}\}$$
+
+<p>每一次翻转后，$\lambda$ 严格递减。当 $\lambda = 0$ 时，MMP 终止于一个 nef 模型（即极小模型）。在三维情形下，$\lambda$ 的递减速率可以被显式控制，从而保证有限步终止。</p>
+
+<h4>三、三维 MMP 的算法实现</h4>
+
+<p>将上述理论转化为计算机程序，是一项系统工程。目前最成熟的实现包括以下几个层面：</p>
+
+<table>
+<thead>
+<tr><th>计算系统</th><th>主要开发者</th><th>年份</th><th>功能范围</th><th>核心方法</th></tr>
+</thead>
+<tbody>
+<tr><td>Singular + Mori 库</td><td>Greuel, Pfister 等</td><td>2006--2012</td><td>三维环面簇 MMP</td><td>凸多面体操作</td></tr>
+<tr><td>Macaulay2 (MMP 包)</td><td>Grayson, Stillman; 后续扩展</td><td>2010--2018</td><td>环面簇与一般三维簇的部分操作</td><td>Gröbner 基与多面体几何</td></tr>
+<tr><td>Sagemath (Toric 框架)</td><td>William Stein 等</td><td>2008--</td><td>环面簇上的 flop 与翻转</td><td>法锥分解</td></tr>
+<tr><td>OSCAR</td><td>Barthel 等 (Linux 内核计算代数)</td><td>2019--</td><td>环面簇 MMP、Fano 分类辅助</td><td>组合与代数几何混合</td></tr>
+</tbody>
+</table>
+
+<p>在这些系统中，环面簇上的 MMP 是最"友好"的情形。原因在于：环面簇的 birational 几何完全由其 associated fan 的 combinatorics 决定。一次 Mori 收缩对应于将某个 cone 从 fan 中移除并替换为新的 cone；一次翻转对应于在星形细分（stellar subdivision）的操作下重新组装 fan。这些操作都可以用整数矩阵与凸集算法精确实现。</p>
+
+<p>然而，对于一般的（非环面）三维簇，算法化的难度急剧上升。核心困难在于：我们需要在簇上找到"负曲线"——即满足 $D \cdot C < 0$ 的有理曲线 $C$。这涉及到有理曲线计数（rational curve counting）的深层问题，而后者至今仍是代数几何中最困难的问题之一。Gromov-Witten 不变量与 Donaldson-Thomas 不变量的计算，虽然在物理学的推动下取得了巨大进展（如 Iaguechio-Mariño-Klemm 等人 2000 年前后的局部镜像对称预测），但从"计数曲线"到"执行翻转"之间仍有本质差距。</p>
+
+<h4>四、Fano 簇的 MMP 与有界性算法</h4>
+
+<p>2016 年至 2019 年间，Birkar、Bruno、Brown、Zhang 等人发展了 Fano varieties 的有界性理论，这为 MMP 的算法化提供了另一条路径。核心思想是：如果所有 log Fano 簇构成一个有界族（bounded family），那么 MMP 的步骤数就可以被一个统一的上界控制，从而使得穷举搜索成为可能的算法。</p>
+
+<p><strong>定理（Birkar, 2016; Birkar 2021）.</strong> 设 $n$ 为正整数，$I \subset [0,1]$ 是满足 DCC（descending chain condition）的集合。则所有 $n$ 维 log Fano 对 $(X, \Delta)$，其中 $\Delta \in I$，$-(K_X + \Delta)$ 是 ample 且 $K_X + \Delta$ 是 log canonical 的，构成一个有界族。</p>
+
+<p>这一定理的意义在于：它为 MMP 的"有限性"提供了全局保证。具体而言，对于固定的维数 $n$ 和固定的系数集合 $I$，从任意 log Fano 簇出发执行 MMP，所需的翻转步数存在一个只依赖于 $(n, I)$ 的上界 $N(n, I)$。虽然这个上界目前是无效的（ineffective）——即我们知道它存在，但无法显式计算——但它的存在本身就将问题从"无限过程"转化为"有限搜索"。</p>
+
+<p>在实际计算中，Prokhorov 与 Shokurov（2018--2020）发展了"连接原理"（connection principle）与"指数有界性"（index boundedness）的显式版本。这些结果使得对低维 Fano 簇的 MMP 进行显式计算成为可能。例如，三维 Fano 簇的 MMP 已经完全被分类（Morozov, Prokhorov 等人 2019--2022 的系统工作），而四维 Fano 簇的分类仍在进行中。</p>
+
+<h4>五、奇点与 MMP 的计算复杂性</h4>
+
+<p>MMP 的执行过程中，簇的奇点类型会发生复杂的变化。从 smooth 出发，经过一系列翻转，可能到达 terminal（终端）奇点，也可能停留在 canonical（典型）奇点。不同类型的奇点，其计算性质截然不同。</p>
+
+<table>
+<thead>
+<tr><th>奇点类型</th><th>定义条件</th><th>计算难度</th><th>典型例子</th><th>MMP 中的角色</th></tr>
+</thead>
+<tbody>
+<tr><td>Terminal（终端）</td><td>discrepancy $> 0$ 对所有 exceptional divisors</td><td>中等</td><td>$cA_1$ 点, $cA_2/n$ 点</td><td>极小模型的终点</td></tr>
+<tr><td>Canonical（典型）</td><td>discrepancy $\geq 0$</td><td>较高</td><td>conical singularity, 一般超曲面奇点</td><td>中间步骤</td></tr>
+<tr><td>Log terminal（对数终端）</td><td>$a(E_i, X, \Delta) > -1$</td><td>高</td><td>带标记除子的奇异簇</td><td>带标记 MMP 的终点</td></tr>
+<tr><td>Kawamata log terminal (klt)</td><td>$a(E_i, X, \Delta) > -1$ 且 $\Delta$ 系数 $< 1$</td><td>最高</td><td>一般对数 Fano 对</td><td>MMP 的起始条件</td></tr>
+</tbody>
+</table>
+
+<p>一个关键的计算问题是：给定一个 klt 奇点，如何判定它是否为 terminal？这需要计算所有 exceptional divisors 的 discrepancy——而 exceptional divisors 的数量可能是无限的（即使我们只考虑"足够高"的奇点）。Mori 在 1988 年证明三维 terminal 奇点满足 ASCC（Accumulation of Small Subgroups Conjecture 的一个推论），即 terminal 奇点的"指数"有界。Shokurov（1992）进一步证明了三维 terminal flips 的存在性，但同样未给出算法。</p>
+
+<p>值得强调的是，奇点的"积累"现象（accumulation）是 MMP 计算中的一个深层障碍。例如，在三维中，$cA_n$ 型奇点 $\frac{1}{n}(1,-1,0)$ 当 $n \to \infty$ 时会积累到一个非孤立奇点。这意味着 MMP 的某些步骤可能涉及"无限逼近"一个极限奇点，从而使得有限步终止的证明变得微妙。三维 MMP 的终止性（由 Birkar 等人 2012--2016 的工作最终确立）依赖于对这类积累现象的精细控制。</p>
+
+<h4>六、开放问题与当前争议</h4>
+
+<p>尽管低维 MMP 的算法化取得了显著进展，但以下核心问题仍然开放：</p>
+
+<p><strong>问题 1（一般维数的终止性）.</strong> 对于 $n \geq 4$，MMP 是否一定终止？BCHM（2010）证明了在 certain 条件下 MMP 终止（例如当 $K_X + D$ 是 log canonical 时），但对于一般的 klt 起始簇，终止性仍然是一个开放问题。这一问题的困难在于：高维中可能出现"无限 cascade of flips"——即翻转序列无限延长而不稳定。</p>
+
+<p><strong>问题 2（有效 Birkar 定理）.</strong> Birkar 的有界性定理是无效的（ineffective）。能否给出显式的上界 $N(n, I)$，使得任何 $n$ 维 log Fano 簇的 MMP 在至多 $N$ 步内终止？Hacdorn（2021）与 Liu（2022）在特殊情形下给出了部分显式界，但一般情形仍然未知。</p>
+
+<p><strong>问题 3（非环面簇的翻转构造）.</strong> 对于一般的三维 Fano 簇（非环面），如何显式构造每一步翻转？目前的方法主要依赖于局部分析（如 Reid 的"玩具模型"与 Baker 等人 2020 年的工作），缺乏统一的算法框架。</p>
+
+<p>这些开放问题揭示了 MMP 算法化的根本困难：代数几何中的 birational 操作，本质上涉及"全局信息"与"局部信息"的交互。一个翻转可能需要知道整个簇的几何结构才能被确定——这与 Gröbner 基或特征类多项式的局部计算有本质不同。正如 Corti 在一次演讲中所说："MMP 是代数几何中最接近'可计算'的理论，但它同时也是最让我们意识到计算边界的理论。"</p>
+
+<p>从历史的角度看，MMP 的算法化进程完美地映射了计算代数几何（computational algebraic geometry）的整体发展。20 世纪 80 年代，Mori 的理论是纯手工的；2000 年代，环面簇的组合方法使得计算机辅助成为可能；2010 年代，有界性理论提供了有限性的保证；而今天，我们正站在一个临界点上——AI 辅助的猜想发现与自动化证明（如 2023 年以来的一些初步尝试）可能最终为解决上述开放问题提供新的工具。"几何的国会"不仅要制定法律，还要学会如何让自己的法律被机器执行——这或许是 MMP 留给未来数学的最深远启示。</p>

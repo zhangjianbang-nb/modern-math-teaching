@@ -1,0 +1,132 @@
+<h3>五、证据链、与前序工作的差异</h3>
+
+<p>Wiles 1995 年论文的证据链是一条从费马方程出发、经过椭圆曲线、伽罗瓦表示、变形环与 Hecke 代数、再回到费马方程的闭环。要理解这条链为何成立，需要逐环检查每个定理的精确假设与结论，并标出哪些环节是 Wiles 本人的贡献、哪些是继承自前人的已有结果。下面先给出完整的证据链条，再用表格逐项比较与前序工作的差异，最后说明失效条件。</p>
+
+<h4>5.1 证据链的五环结构</h4>
+
+<p><strong>第一环：Frey 构造（1985，继承）。</strong>假设费马方程 $a^p + b^p = c^p$ 有互素的正整数解，$p$ 为奇素数，$a$ 为奇数且 $a \equiv -1 \pmod{4}$，$b$ 为偶数。Frey 构造椭圆曲线</p>
+
+$$E:\; y^2 = x(x - a^p)(x + b^p)$$
+
+<p>其极小判别式为</p>
+
+$$\Delta_E = \frac{(abc)^{2p}}{16}$$
+
+<p>对任意奇素数 $q$ 整除 $abc$，赋值 $v_q(\Delta_E) = 2p$，当 $p \geq 5$ 时 $2p$ 不被 $p$ 整除但 $v_q(\Delta_E)$ 是偶数且模 $p$ 表示非分歧，故 $E$ 在 $q$ 处为乘法约化。在 $2$ 处导子指数为 $1$。因此 $E$ 是半稳定的，其导子 $\operatorname{rad}(abc)$ 的奇素因子部分即为 $N$ 的主要成分。此环完全继承自 Frey 1985 年的工作，Wiles 未修改。</p>
+
+<p><strong>第二环：Serre 的 $\epsilon$-猜想与水平降低（1987–1990，继承）。</strong>Serre 1987 年提出模性猜想，预测模 $p$ 伽罗瓦表示 $\bar\rho_{E,p}$ 的 Serre 权 $k$ 与 Serre 水平 $N(\bar\rho)$ 可由表示的局部行为完全确定。对 Frey 曲线，$p$ 挠子群的行列式是 $p-1$ 次幂的分圆特征，因此 Serre 权 $k = 2$。Ribet 1990 年的水平降低定理（Theorem 0.6 在 Ribet 原文中）证明：若 $\bar\rho_{E,p}$ 模，则可降到导子为 $\operatorname{rad}(abc)$ 的模形式空间。结合 Serre 权预测，对 $p \geq 17$（Frey 原设条件），Frey 曲线的模表示应来自 $S_2(\Gamma_0(2))$，而</p>
+
+$$\dim S_2(\Gamma_0(2)) = 0$$
+
+<p>因为 $X_0(2)$ 亏格为 $0$，没有权 $2$ 的尖点模形式。矛盾立现。但 $p = 5, 7, 11, 13$ 的情形需要额外处理：$p = 7, 11, 13$ 由 Mazur 等人已完成（利用模曲线 $X_0(N)$ 的亏格与有理点计算），$p = 3$ 由 Langlands-Tunnell 定理覆盖，$p = 5$ 则由 Wiles 论文第四章的 3-5 切换处理。此环继承自 Serre 与 Ribet，Wiles 的贡献在于将 $p = 5$ 的情形纳入统一框架。</p>
+
+<p><strong>第三环：变形环与 Selmer 群（Wiles 第一章，原创框架）。</strong>Wiles 引入形变理论语言：固定剩余表示 $\bar\rho_0 = \bar\rho_{E,p}$ 与一组局部条件 $\mathcal{D}$（半稳定性、行列式、在 $p$ 处的局部行为），构造通用变形环 $R^{\mathrm{univ}}$，它参数化所有满足 $\mathcal{D}$ 的提升。同时构造 Hecke 代数 $T$，它由权 $2$、水平 $N$ 的 Hecke 算子在 $S_2(\Gamma_0(N))$ 上的作用生成，并取极大理想 $\mathfrak{m}$ 使得 $T_{\mathfrak{m}}/\mathfrak{m}$ 与 $\bar\rho_0$ 对应。Wiles 定义 Selmer 群</p>
+
+$$H^1_{\mathcal{L}}(\mathbf{Q}, \operatorname{ad}^0 \bar\rho_0)$$
+
+<p>作为变形问题的切空间，其维数 $h^0 = \dim H^0(\mathbf{Q}, \operatorname{ad}^0 \bar\rho_0)$ 与 $h^1_{\mathcal{L}} = \dim H^1_{\mathcal{L}}(\mathbf{Q}, \operatorname{ad}^0 \bar\rho_0)$ 给出变形环的「期望维数」判据。若 $h^1_{\mathcal{L}}$ 等于 $R^{\mathrm{univ}}$ 的 Krull 维数（在最小情形下为 $3$），则 $R^{\mathrm{univ}}$ 是正则局部环，$T_{\mathfrak{m}}$ 也是正则局部环（Gorenstein 性），且自然同态 $R^{\mathrm{univ}} \to T_{\mathfrak{m}}$ 若为满射则必为同构。这是整个证明的数值核心：把环同构问题化为有限维线性代数的维数比较。</p>
+
+<p><strong>第四环：Taylor-Wiles 系统与 $R = T$（Wiles 第二、三章，原创）。</strong>直接计算 $h^1_{\mathcal{L}}$ 在一般情形下困难，因为 Selmer 群可能非平凡地大于切空间的期望维数。Wiles 引入 Taylor-Wiles 系统：选取一组辅助素数集合 $Q_n$，$|Q_n| = g_n$，$g_n$ 逐步增大，使得每个 $q \in Q_n$ 处 $\bar\rho_0$ 的不变子空间 $(\operatorname{ad}^0 \bar\rho_0)^{G_{\mathbf{Q}_q}}$ 的维数为 $1$。对每个 $Q_n$ 构造提升环 $R_{Q_n}$ 与 Hecke 代数 $T_{Q_n}$，利用 patching 论证（Mazur 的 Gorenstein 局部化）证明 $R_{Q_n} \cong T_{Q_n}$。当 $n \to \infty$ 时，辅助条件被「摊平」，极限给出</p>
+
+$$R^{\mathrm{univ}} \xrightarrow{\;\cong\;} T_{\mathfrak{m}}$$
+
+<p>此同构在最小情形（$\bar\rho_0$ 不可约且限制到惯性群 $I_p$ 时非分歧）下成立。Wiles 利用 Gorenstein 性质（$T_{\mathfrak{m}}$ 是 Gorenstein 局部环，由 Hecke 代数的 Poincaré 对偶得到）与数值相等（$R^{\mathrm{univ}}$ 与 $T_{\mathfrak{m}}$ 的长度有限且相等）完成同构证明。</p>
+
+<p><strong>第五环：3-5 切换与费马闭环（Wiles 第四章，原创归约）。</strong>若 $\bar\rho_{E,5}$ 不可约且限制到 $I_5$ 非分歧，则 Wiles 定理直接给出 $E$ 模。若 $\bar\rho_{E,5}$ 可约，Wiles 利用 Langlands-Tunnell 定理（可解像的二维表示来自模形式）与 3-5 切换：先证明 $E$ 的模 $3$ 表示 $\bar\rho_{E,3}$ 模（通过 Langlands-Tunnell 或已知的模性结果），再利用 3-5 切换（一种模形式空间的同余关系）把模 $3$ 的模性提升到模 $5$ 的模性。这一切换依赖于 $p = 3$ 与 $p = 5$ 处的特殊结构：$X_0(3)$ 亏格 $0$、$X_0(5)$ 亏格 $1$，以及 Hecke 代数在小水平下的具体计算。最终，半稳定椭圆曲线 $E$ 模，与第二环中 $S_2(\Gamma_0(2))$ 维数为零矛盾，费马方程无解。</p>
+
+<h4>5.2 与前序工作的逐项差异</h4>
+
+<p>下表列出证据链中每个关键构件的来源、Wiles 的改进以及失效条件。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>构件</th>
+<th>原始来源</th>
+<th>原始结论</th>
+<th>Wiles 的改进</th>
+<th>失效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frey 曲线构造</td>
+<td>Frey 1985</td>
+<td>费马解给出半稳定椭圆曲线，导子整除 $\operatorname{rad}(abc)$</td>
+<td>未修改，直接采用</td>
+<td>费马解不存在时构造为空；$p = 2$ 需单独处理</td>
+</tr>
+<tr>
+<td>Serre $\epsilon$-猜想</td>
+<td>Serre 1987</td>
+<td>模 $p$ 表示的权与水平由局部行为决定</td>
+<td>Wiles 在 Frey 曲线情形下验证了 Serre 预测的权 $k = 2$</td>
+<td>Serre 猜想本身在 Wiles 时代未完全证明（仅部分情形），但 Frey 曲线情形足够</td>
+</tr>
+<tr>
+<td>水平降低定理</td>
+<td>Ribet 1990</td>
+<td>模表示可降到导子整除 $N$ 的模形式</td>
+<td>未修改，直接采用</td>
+<td>依赖 $\bar\rho_{E,p}$ 不可约且模；若表示不可约性失败需单独论证</td>
+</tr>
+<tr>
+<td>Langlands-Tunnell 定理</td>
+<td>Langlands 1970s, Tunnell 1981</td>
+<td>二维可解像的奇表示来自权 $1$ 模形式</td>
+<td>Wiles 将其用于 $p = 3$ 情形的起步，而非独立使用</td>
+<td>要求 $\bar\rho_0$ 的像为可解群；若像包含 $\operatorname{PSL}_2(\mathbf{F}_p)$（$p \geq 7$）则不适用</td>
+</tr>
+<tr>
+<td>变形环 $R^{\mathrm{univ}}$</td>
+<td>Mazur 1980s 变形理论</td>
+<td>通用变形环存在，参数化满足局部条件的提升</td>
+<td>Wiles 引入半稳定局部条件 $\mathcal{D}$，使 $R^{\mathrm{univ}}$ 在最小情形下为正则环</td>
+<td>非半稳定曲线在 $p$ 处可能出现非最小的局部变形问题，$R^{\mathrm{univ}}$ 可能非正则</td>
+</tr>
+<tr>
+<td>Hecke 代数 $T$ 的 Gorenstein 性</td>
+<td>Wiles 1990（Iwasawa 理论）, 本文第二章</td>
+<td>$T_{\mathfrak{m}}$ 是 Gorenstein 局部环</td>
+<td>Wiles 原创：利用 Hecke 代数的 Poincaré 对偶与 Hida 理论证明 Gorenstein 性</td>
+<td>需要对 Hecke 代数的有限平坦性有控制；若 $T$ 不是 Gorenstein 则 $R = T$ 论证失效</td>
+</tr>
+<tr>
+<td>Taylor-Wiles 系统</td>
+<td>Wiles 1995 原创</td>
+<td>辅助素数集合 $Q_n$ 使 $R_{Q_n} \cong T_{Q_n}$</td>
+<td>完全原创：引入 patching 与辅助素数，把局部条件摊平</td>
+<td>需要辅助素数存在（由 Chebotarev 密度定理保证），但 patching 的收敛性依赖 Gorenstein 性</td>
+</tr>
+<tr>
+<td>3-5 切换</td>
+<td>Wiles 1995 原创（部分思想来自 Mazur）</td>
+<td>模 $3$ 的模性可提升到模 $5$</td>
+<td>Wiles 原创：利用 $X_0(3)$ 与 $X_0(5)$ 的 Hecke 代数结构构造切换映射</td>
+<td>依赖 $p = 3$ 与 $p = 5$ 的小水平特殊结构，不能推广到任意素数对</td>
+</tr>
+<tr>
+<td>Selmer 群维数计数</td>
+<td>Bloch-Kato 猜想与 K-theory（背景）</td>
+<td>$h^1_{\mathcal{L}}$ 给出变形环的期望维数</td>
+<td>Wiles 原创：将 Selmer 群维数与 $R = T$ 的数值判据直接挂钩</td>
+<td>Selmer 群可能大于切空间期望维数（obstruction 非零），此时 $R^{\mathrm{univ}}$ 非正则</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>5.3 继承与改写的区分</h4>
+
+<p>证据链中明确属于继承的部分有四项。第一，Frey 曲线的构造是 1985 年的完整结果，Wiles 未做任何修改。第二，Ribet 的水平降低定理是 1990 年已发表的定理，Wiles 直接引用。第三，Langlands-Tunnell 定理是 1970-1980 年代的已有结果，覆盖可解像表示的模性。第四，Mazur 的变形理论框架（通用变形环的存在性、形变问题的范畴语言）是 1980 年代发展起来的标准工具。</p>
+
+<p>明确属于 Wiles 原创改写的部分有五项。第一，将半稳定性条件纳入变形问题，定义局部条件 $\mathcal{D}$ 使得 $R^{\mathrm{univ}}$ 在最小情形下可控。第二，Hecke 代数 $T_{\mathfrak{m}}$ 的 Gorenstein 性证明，这是 $R = T$ 论证的关键技术支柱。第三，Taylor-Wiles 系统的构造与 patching 论证，这是全文最具原创性的技术贡献。第四，Selmer 群维数与环同构的数值判据，把抽象的环比较化为可计算的线性代数。第五，3-5 切换，将 $p = 5$ 的模性问题归约到 $p = 3$ 的已知结果。</p>
+
+<p>值得特别指出的是，Wiles 1990 年的第一篇论文（因缺陷于 1993 年被发现）已经包含了变形环与 Hecke 代数比较的框架，以及 Gorenstein 性的证明。1995 年的修正版加入了 Taylor-Wiles 系统来填补原始证明中 Taylor 发现的 Euler 特征系统缺口。因此，1995 年论文的完整证据链实际上是 1990 年框架与 1993-1994 年修正的结合。</p>
+
+<h4>5.4 失效条件与覆盖范围</h4>
+
+<p>证据链的薄弱环节集中在三处。第一，半稳定性假设是硬限制。Frey 曲线恰好是半稳定的（所有坏约化均为乘法约化），因此费马闭环不受影响。但 Wiles 定理本身只覆盖半稳定曲线，非半稳定曲线在 1995 年未被处理。Taylor-Wiles 系统在非最小局部变形处可能遇到额外的 obstruction，这一缺口直到 2001 年 Breuil-Conrad-Diamond-Taylor 的「模性提升」工作才被补上。第二，3-5 切换依赖 $p = 3$ 与 $p = 5$ 的特殊结构。$X_0(3)$ 亏格 $0$、$X_0(5)$ 亏格 $1$，Hecke 代数在这些小水平下可以完全计算。若费马指数 $p$ 不是 $3$ 或 $5$ 而是更大的素数，则不能用同样的切换，而需要用其他方法（如 $p$-adic 形变的整体论证）。第三，Langlands-Tunnell 定理要求剩余表示的像为可解群。对 $p \geq 7$，$\operatorname{PSL}_2(\mathbf{F}_p)$ 不是可解群，因此 Langlands-Tunnell 不适用。Wiles 论文中 $p \geq 17$ 的情形由 Ribet 水平降低与维数零直接处理，$p = 7, 11, 13$ 由 Mazur 等人的早期工作覆盖，$p = 3$ 由 Langlands-Tunnell 覆盖，$p = 5$ 由 3-5 切换覆盖。每个素数都有对应的处理路径，但这些路径之间并不统一，而是拼合而成的。</p>
+
+<p>综合来看，Wiles 1995 年论文的证据链在费马大定理的应用中是完整的：从费马解到 Frey 曲线（Frey 1985），从 Frey 曲线到水平 $2$ 权 $2$ 的模表示（Serre 1987 + Ribet 1990），从模表示的存在性到维数零的矛盾（$S_2(\Gamma_0(2))$ 维数为零），再从模表示的不存在性回到 Wiles 定理的矛盾（半稳定曲线模）。这条链的每一环都有明确的定理支撑，没有逻辑跳跃。Wiles 的贡献不在于链条的每一环，而在于第三环到第四环之间那座桥：他证明了半稳定椭圆曲线的模性，使得整条链的矛盾不再是假设而是定理。这条桥的建造——变形环、Selmer 群、Taylor-Wiles 系统、Gorenstein 性、3-5 切换——构成了论文的全部技术内容，也是此后三十年算术几何发展的起点。证据链的完整性依赖于每个环节的前提条件被精确满足，而半稳定性、素数 $p$ 的分情形处理、以及 Langlands-Tunnell 的可解性要求，是这个完整链条中三个必须被仔细检查的接缝。

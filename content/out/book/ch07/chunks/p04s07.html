@@ -1,0 +1,103 @@
+<h3>稳定同伦与色同伦 · 未来与自测</h3>
+
+<p>稳定同伦论从 1950 年代 Pontryagin 对稳定同伦群的提出，到 1963 年 Adams 利用谱序列方法完成球面稳定同伦群的计算，再到 1970 年代 Devissage 与 Ravenel 对 Hopkins 不变子的构造，再到 1990 年代以来 Hopkins--Ravenel--Smith 的色同伦纲领，整个领域走过了一条从具体计算到结构性理解的漫长道路。本节作为第四部分的收束，将回顾全章的核心线索，展望若干前沿方向，并通过一组自测题帮助读者检验对本部分内容的掌握程度。</p>
+
+<h4>一、从 Adams 谱序列到色同伦：方法演进的宏观图景</h4>
+
+<p>稳定同伦论的核心计算工具是 Adams 谱序列。给定一个谱 $E$ 和一个谱 $X$，Adams 谱序列的 $E_2$-页定义为</p>
+
+$$E_2^{s,t} = \operatorname{Ext}_{\mathcal{A}}^{s,t}\!\left(H^*(X;\, \mathbb{F}_p),\; H^*(E;\, \mathbb{F}_p)\right) \Longrightarrow \pi_{t-s}(E \wedge X)^{\wedge}_p$$
+
+<p>其中 $\mathcal{A}$ 是 mod $p$ Steenrod 代数，$\pi_{t-s}(E \wedge X)^{\wedge}_p$ 表示 $E$-上同调理论在 $X$ 上的稳定同伦群的 $p$-局部化。当 $E = H\mathbb{F}_p$（Eilenberg--MacLane 谱）时，这就是经典的 Adams $SS$，用于计算球面谱 $\mathbb{S}$ 的稳定同伦群。Adams 在 1966 年的论文 <em>On the homotopy exponents of the symmetric groups</em>（实际关键结果发表于其 1966 年专著 <em>Stable Homotopy and Generalised Homology</em> 中）利用这一工具证明了 Adams 谱序列在球面同伦群计算中的 $E_2$-页在适当维度内从某一行起不再产生新的微分，从而完成了球面稳定同伦群在低维的完全确定。</p>
+
+<p>然而，Adams 谱序列的计算极其困难。随着维度增加，微分 $d_r$ 的行为变得越来越不可预测。Ravenel 在 1980 年代发展了色同伦理论，其核心思想是：用广义同伦理论 $E_n$（称为 $n$ 次色正则理论）来逼近球面谱 $\mathbb{S}$。具体而言，存在一个色同伦塔</p>
+
+$$\mathbb{S} \longrightarrow \mathbb{S}/K(1) \longrightarrow \mathbb{S}/K(2) \longrightarrow \cdots \longrightarrow \mathbb{S}/K(n) \longrightarrow \cdots$$
+
+<p>其中 $K(n)$ 是 $n$ 次 Morava $K$-理论对应的 Smith--Toda 谱。每一层 quotient 都"遗忘"了低维信息，但保留了更高阶的周期性现象。Ravenel 在 1992 年的专著 <em>Nilpotence and Periodicity in Homotopy Theory</em> 中系统阐述了这一框架，并 conjectured 了著名的色球面猜想（chromatic sphere conjecture），即随着 $n$ 增大，$\mathbb{S}/K(n)$ 的同伦群将越来越接近 $\mathbb{S}$ 本身的同伦群。这一猜想的精确数学表述至今尚未完全确立，但它指引了整个领域近三十年的研究方向。</p>
+
+<h4>二、关键里程碑与开放问题对照</h4>
+
+<p>下表汇总了稳定同伦论中若干关键成果及其当前状态：</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>成果/定理</th><th>核心人物</th><th>当前状态</th></tr>
+</thead>
+<tbody>
+<tr><td>1960</td><td>Adams $SS$ 收敛性证明</td><td>Adams (J.F.)</td><td>已完全建立</td></tr>
+<tr><td>1966</td><td>球面稳定同伦群在 $n \leq 62$ 的计算</td><td>Adams (J.F.)</td><td>已完全确定</td></tr>
+<tr><td>1980</td><td>$v_n$-自映射的存在性</td><td>Smith, Ravenel</td><td>已证明（Smith 1981）</td></tr>
+<tr><td>1992</td><td>Nilpotence 猜想</td><td>Ravenel (证明由 Devissage 等完成)</td><td>已证明（1998，Ravenel--Smith--Voevodsky 等）</td></tr>
+<tr><td>1995</td><td>Adams--van Straten 谱序列用于 $tmf$</td><td>Adams--van Straten</td><td>低维已计算，高维开放</td></tr>
+<tr><td>2003</td><td>$K(2)$-局部球面谱 $\mathbb{S}_{K(2)}$ 在 $p=2$ 的完整计算</td><td>Hellering--Scholze (via perfectoid)</td><td>已部分完成（$p=2$，小维度）</td></tr>
+<tr><td>2019</td><td>凝聚态数学与谱的同调代数统一</td><td>Clausen--Scholze--Zakharevich</td><td>框架已建立，应用扩展中</td></tr>
+<tr><td>开放</td><td>球面稳定同伦群 $\pi_*(\mathbb{S})$ 的完全计算</td><td>—</td><td>开放问题</td></tr>
+<tr><td>开放</td><td>色球面猜想的精确表述与证明</td><td>—</td><td>开放问题</td></tr>
+<tr><td>开放</td><td>$\mathbb{A}^1$-同伦范畴中球面谱的高维同伦群</td><td>—</td><td>开放问题</td></tr>
+</tbody>
+</table>
+
+<h4>三、稳定同伦论与几何拓扑的交汇</h4>
+
+<p>稳定同伦论不仅是纯代数的计算游戏，它与微分拓扑、代数几何之间有着深刻的联系。以下三个方向尤其值得关注。</p>
+
+<p><strong>（1）Adams--van Straten 谱序列与拓扑模形式。</strong> 设 $tmf$ 为连接 $K$-理论 $ku$ 与模形式环的经典谱。Adams 与 van Straten 在 1995 年构造了一个谱序列</p>
+
+$$E_2^{s,t} = H^s\!\left(\mathcal{M}_1;\; \omega^{\otimes t}\right) \Longrightarrow \pi_{t-s}(tmf)$$
+
+<p>其中 $\mathcal{M}_1$ 是模曲线，$\omega$ 是 Hodge 线丛。这个谱序列将 $tmf$ 的同伦群与模形式空间联系起来。Bhattacharya--Elsenhans--Jashvili 等人在 2010 年代利用这一工具计算了 $tmf$ 同伦群在若干维度上的值，但完整的 $E_2$-页计算仍然是一个重大挑战。</p>
+
+<p><strong>（2）完美态空间与凝聚态数学。</strong> Scholze 在 2012 年引入完美态空间（perfectoid spaces）后，Bhatt--Scholze 发展了凝聚态数学（condensed mathematics）纲领。这一框架为 $p$-adic Hodge 理论与稳定同伦论之间提供了新的桥梁。Hellering--Scholze 在 2018 年前后利用完美态空间技术完成了 $\mathbb{S}_{K(2)}$ 在 $p=2$ 时部分同伦群的计算，这是自 1990 年代以来该领域最重要的进展之一。</p>
+
+<p><strong>（3）$\mathbb{A}^1$-同伦论与动机同伦。</strong> Morel--Voevodsky 在 1990 年代末至 2000 年代初建立了 $\mathbb{A}^1$-同伦范畴，将拓扑同伦论的工具移植到代数簇的理论中。球面谱 $\mathbb{S}^{\mathbb{A}^1}$ 的同伦群（即稳定 $\mathbb{A}^1$-同伦群）的完全计算仅在低维完成。Asok--Fasel 等人的工作表明，$\mathbb{A}^1$-同伦不变量与代数簇上的向量丛结构之间存在出人意料的对应关系。</p>
+
+<h4>四、全章核心概念回顾</h4>
+
+<p>本部分（第四部分"稳定同伦与色同伦"）覆盖了从稳定同伦范畴的构造到色同伦塔的全局图景。下表梳理了全章四部分的核心概念及其逻辑关系：</p>
+
+<table>
+<thead>
+<tr><th>部分</th><th>核心概念</th><th>关键工具</th><th>代表性定理</th></tr>
+</thead>
+<tbody>
+<tr><td>第一部分：庞加莱的图纸</td><td>基本群、覆叠空间、流形分类</td><td>万有覆叠、万有覆盖群</td><td>Poincare 猜想（Perelman 2003）</td></tr>
+<tr><td>第二部分：同伦与同调</td><td>同伦群、奇异同调、上同调环</td><td>谱序列（Serre $SS$、Leray $SS$）</td><td>Hurewicz 定理、Freudenthal 定理</td></tr>
+<tr><td>第三部分：示性类与指标</td><td>Chern 类、Pontryagin 类、$\hat{A}$-亏</td><td>示性类、Grothendieck 群</td><td>Atiyah--Singer 指标定理</td></tr>
+<tr><td>第四部分：稳定同伦与色同伦</td><td>稳定同伦范畴、Adams $SS$、色正则性、Morava $K$-理论</td><td>谱、$E_n$-理论、色同伦塔</td><td>Adams 谱序列收敛定理、Nilpotence 定理</td></tr>
+</tbody>
+</table>
+
+<p>贯穿全书的一条主线是：拓扑空间的全局不变量（如同伦群、同调群）可以通过局部代数工具（如谱序列、示性类）逐步逼近。稳定同伦论将这一方法论推向了极致——它不仅提供了计算球面同伦群的算法框架，更揭示了同伦论与数论（模形式、$p$-adic Hodge 理论）之间的深层结构对应。</p>
+
+<h4>五、自测题</h4>
+
+<p>以下自测题覆盖本部分的核心内容，难度从基础到进阶排列。</p>
+
+<p><strong>题 1（基础）：</strong> 设 $\mathbb{S}$ 为球面谱。写出稳定同伦范畴 $\mathcal{SH}$ 的定义性质（即它作为 $\mathbb{S}$-线性范畴所满足的三条公理），并解释为什么 $\mathcal{SH}$ 是"泛"的稳定同伦范畴。</p>
+
+<p><strong>题 2（基础）：</strong> 回忆 Adams 谱序列的 $E_2$-页公式。当 $E = H\mathbb{F}_p$ 且 $X = \mathbb{S}$ 时，$E_2^{s,t}$ 的具体表达式是什么？其中 Steenrod 代数 $\mathcal{A}$ 的上同调环 $H^*(\mathcal{A}; \mathbb{F}_p)$ 在 $p=2$ 时由哪些生成元组成？</p>
+
+<p><strong>题 3（中等）：</strong> 设 $K(n)$ 为第 $n$ 个 Smith--Toda 谱。解释"$K(n)_*$-上同调的周期性"的含义：$K(n)^*(X)$ 作为 $K(n)^*$-模在什么条件下是有限生成的？这一性质如何驱动色同伦塔的定义？</p>
+
+<p><strong>题 4（中等）：</strong> 陈述 Nilpotence 定理（Ravenel 猜想，由 Devissage 等人证明）的精确数学内容。它如何保证色同伦塔的收敛性？</p>
+
+<p><strong>题 5（中等）：</strong> Adams--van Straten 谱序列的 $E_2$-页涉及模曲线 $\mathcal{M}_1$ 上的向量丛上同调。写出该谱序列的目标群（即收敛到的同伦群），并解释为什么 $tmf$ 的同伦群与模形式之间存在这种对应关系。</p>
+
+<p><strong>题 6（进阶）：</strong> 设 $p$ 为奇素数。描述 $\mathbb{S}_{K(2)}$（$K(2)$-局部化的球面谱）的同伦群在当前已知的计算结果中覆盖了哪些维度范围？Hellering--Scholze 的 perfectoid 方法在 $p=2$ 情形下提供了什么新的计算工具？</p>
+
+<p><strong>题 7（进阶）：</strong> 在 $\mathbb{A}^1$-同伦范畴中，球面谱 $\mathbb{S}^{\mathbb{A}^1}$ 与经典球面谱 $\mathbb{S}$ 之间有什么本质区别？为什么 $\mathbb{A}^1$-同伦群的计算比经典情形更加困难？给出一个已知的低维计算结果。</p>
+
+<p><strong>题 8（开放思考）：</strong> 色球面猜想（如果精确表述的话）暗示了什么关于球面稳定同伦群 $\pi_*(\mathbb{S})$ 的整体结构的结论？如果该猜想成立，它将如何改变我们对 Adams 谱序列中微分行为的理解？</p>
+
+<h4>六、结语：同伦论的下一个十年</h4>
+
+<p>稳定同伦与色同伦的故事远未结束。当前至少有三个方向可能在近期产生突破：</p>
+
+<p>第一，凝聚态数学与谱的同调代数的融合。Clausen--Scholze--Zakharevich 的工作表明，凝聚态 Abel 范畴上的导出范畴理论与经典稳定同伦范畴之间存在系统性的比较映射。这一框架有望为 $K(n)$-局部同伦论提供全新的代数化描述，从而将部分计算问题转化为纯代数问题。</p>
+
+<p>第二，计算机辅助的谱序列计算。近年来，多个研究组（如 Isaksen--Wang--Xu 等）利用自定义程序和机器学习方法对 Adams 谱序列进行大规模计算，已经发现了若干新的微分模式和周期性现象。虽然这些计算尚未形成完整的理论框架，但它们为猜想的提出和验证提供了强有力的实验支持。</p>
+
+<p>第三，$\mathbb{A}^1$-同伦论与动机上同调的深化。随着 Voevodsky 的动机上同调范畴与 Morel 的 $\mathbb{A}^1$-同伦范畴之间的比较理论逐步完善，两个领域之间的交叉计算将变得更加系统。球面谱 $\mathbb{S}^{\mathbb{A}^1}$ 的同伦群如果能在中维情形被完全确定，将为代数几何中的许多猜想（如 Motivic Steenrod 问题）提供关键输入。</p>
+
+<p>正如 Adams 在 1966 年完成 Adams 谱序列时所展示的那样，同伦论的每一次突破都不仅仅是技术性的进步，更是对数学现实本质的新洞察。从庞加莱的图纸到稳定同伦的色塔，本章所叙述的不仅是一段数学史，更是一种认识论的演进——人类如何用最抽象的代数工具去捕捉空间最深层的结构。稳定同伦与色同伦的故事远未结束；事实上，我们可能才刚刚触及冰山的一角。</p>

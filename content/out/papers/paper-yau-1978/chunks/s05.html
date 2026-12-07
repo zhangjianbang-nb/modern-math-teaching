@@ -1,0 +1,119 @@
+<h3>五、证据链、与前序工作的差异</h3>
+
+<h4>5.1 核心定理与证据链总览</h4>
+
+Yau 的核心主张可以浓缩为一条定理：设 $(M, \omega)$ 为 $n$ 维紧 Kähler 流形，$\rho$ 为给定的光滑闭实 $(1,1)$-形式，代表第一 Chern 类的某个倍数减去背景类的调整，则存在唯一的常数 $\lambda$ 和光滑实值函数 $\varphi$，使得新的 Kähler 形式 $\tilde{\omega} = \omega + \sqrt{-1}\,\partial\bar{\partial}\varphi > 0$ 满足 $\mathrm{Ric}(\tilde{\omega}) = \lambda\,\omega - \rho$。这条定理的证据链由以下五个环节依次串联而成，每一个环节都是后续环节的前提条件，任何一环断裂都会导致整个证明失败。
+
+<strong>第一环：几何到分析的转化。</strong>Yau 在论文第 1 节中将 Ricci 曲率条件精确翻译为复 Monge–Ampère 方程。设背景度量的 Ricci 形式为 $\mathrm{Ric}(\omega) = \sqrt{-1}\,\partial\bar{\partial}\log\det(g_{i\bar{j}})$，目标 Ricci 形式为 $\lambda\,\omega - \rho$，则未知势函数 $\varphi$ 必须满足 $$\det\!\left(g_{i\bar{j}} + \varphi_{i\bar{j}}\right) = \det(g_{i\bar{j}})\,e^{f - \varphi}$$ 其中 $f$ 是由 $\mathrm{Ric}(\omega)$ 和 $\rho$ 共同确定的已知光滑函数，满足 $\sqrt{-1}\,\partial\bar{\partial}f = \mathrm{Ric}(\omega) - \lambda\,\omega + \rho$。这一步的合法性依赖于 Hodge 理论：闭 $(1,1)$-形式可以表示为 $\sqrt{-1}\,\partial\bar{\partial}$ 作用在某个实函数上，当且仅当它的上同调类满足适当条件。Yau 通过引入参数 $t$ 将方程族参数化为 $\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) = \det(g_{i\bar{j}})\,e^{f - t\varphi}$，使得 $t=0$ 时退化为线性椭圆方程。
+
+<strong>第二环：$C^0$ 估计。</strong>Yau 利用 Moser 迭代技巧（与 Li 合作发展的方法）证明了势函数 $\varphi$ 的一致有界性。具体而言，对 $t > 0$ 的解 $\varphi_t$，存在仅依赖于背景几何量（$n$、$\omega$、$f$ 的模）的常数 $C_0$，使得 $\sup_M |\varphi_t| \leq C_0$。这一步的关键工具是最大值原理：对方程两边取对数得到 $\log\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) = f - t\varphi$，然后利用 $\log\det$ 的凹性以及 $-\varphi$ 在最大值点处的控制，通过指数积分估计将 $L^\infty$ 界从 $L^p$ 界逐步提升。
+
+<strong>第三环：$C^2$ 估计（梯度与 Hessian 界）。</strong>这是整条证据链中最具技术难度的环节。Yau 考察最大特征值 $\Lambda = \lambda_{\max}(\tilde{g}^{-1}g)$，其中 $\tilde{g}_{i\bar{j}} = g_{i\bar{j}} + \varphi_{i\bar{j}}$。他证明在 $\Lambda$ 达到最大值的点处，通过精心构造辅助函数并运用 Yau 的二阶微分 Harnack 不等式，可以建立 $$\max_M \Lambda \leq C_2\!\left(1 + \max_M |\partial\varphi|^2_{\tilde{g}}\right)$$ 其中 $C_2$ 仅依赖于背景几何。随后通过进一步的最大值原理论证，将梯度项吸收，最终得到 $\Lambda$ 的一致上界。这一估计等价于证明了新度量 $\tilde{\omega}$ 与背景度量 $\omega$ 在 $C^0$ 意义下一致等价，即 $C^{-1}\omega \leq \tilde{\omega} \leq C\,\omega$。
+
+<strong>第四环：高阶 Schauder 估计。</strong>一旦获得 $C^2$ 界，方程 $\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) = \det(g_{i\bar{j}})\,e^{f - t\varphi}$ 的右端系数在 $C^\alpha$ 意义下有界，从而可以将方程视为线性化算子作用在 $\varphi$ 上的形式。利用 Evans–Krylov 类型的理论和 Schauder 估计的自举过程，可以逐阶获得 $\|\varphi\|_{C^{k,\alpha}} \leq C_k$，对所有 $k \geq 0$ 成立。
+
+<strong>第五环：连续性方法的闭合。</strong>定义集合 $S = \{t \in [0,1] : \text{方程在参数 } t \text{ 处可解}\}$。开性由隐函数定理（线性化算子的可逆性）保证，闭性由先验估计给出的紧性保证（Arzela–Ascoli 定理）。由于 $S$ 非空（$t=0$ 时线性方程可解）、开且闭，且 $[0,1]$ 连通，因此 $S = [0,1]$，特别地 $t=1$ 时方程可解。唯一性由最大值原理直接推出：若 $\varphi_1, \varphi_2$ 均为解，则 $\varphi_1 - \varphi_2$ 满足某个线性椭圆方程，由强最大值原理知 $\varphi_1 \equiv \varphi_2$。
+
+<h4>5.2 证据链的失效条件</h4>
+
+证据链中的每一环都有明确的适用条件和失效边界。第一环中，Hodge 分解要求流形紧且 Kähler；在非紧情形或复流形不具有 Kähler 结构时，$\sqrt{-1}\,\partial\bar{\partial}$-引理失效，几何到分析的翻译无法进行。第二环中，Moser 迭代依赖于紧流形上体积有限这一性质；若 $M$ 非紧且体积无限，$L^p$ 到 $L^\infty$ 的提升可能失败。第三环中，$C^2$ 估计的核心——Yau 的最大特征值技巧——要求 Kähler 条件以保证可在全纯坐标中使用复 Hessian 的对角化；非 Kähler 情形下 Christoffel 符号的非对称性会使计算复杂化到无法控制。第四环中，Schauder 理论要求方程系数至少 Hölder 连续；若 $\rho$ 仅为 $L^p$ 正则（$p$ 不大），则高阶估计不可用。第五环中，连续性方法要求参数族在 $t=0$ 处有解；若 $t=0$ 时的线性方程不可解（例如指标条件不满足），整个方法无从启动。
+
+<h4>5.3 与前序工作的逐项差异</h4>
+
+Yau 的工作建立在多位前驱者的基础上，但在深度、广度和方法论上实现了根本性突破。以下表格逐项对比了 Yau 与关键前序工作的差异。
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>Calabi (1954)</th>
+<th>Aubin (1946)</th>
+<th>Yau (1978)</th>
+<th>差异性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>流形范围</td>
+<td>齐性 Kähler 流形（如 $\mathbb{CP}^n$、平坦环面）</td>
+<td>具有连续对称群的 Kähler 流形</td>
+<td>任意紧 Kähler 流形，无对称性要求</td>
+<td>从特殊到一般</td>
+</tr>
+<tr>
+<td>方程类型</td>
+<td>常系数或可约化的 ODE/PDE</td>
+<td>对称性约化后的低维 PDE</td>
+<td>完全非线性复 Monge–Ampère PDE</td>
+<td>方法论革新</td>
+</tr>
+<tr>
+<td>$C^0$ 估计</td>
+<td>不需要（对称性自动给出）</td>
+<td>不需要</td>
+<td>Moser 迭代，依赖体积有限性和最大值原理</td>
+<td>Yau 独创</td>
+</tr>
+<tr>
+<td>$C^2$ 估计</td>
+<td>不需要</td>
+<td>不需要</td>
+<td>最大特征值方法 + 二阶微分 Harnack 不等式</td>
+<td>Yau 独创（核心创新）</td>
+</tr>
+<tr>
+<td>连续性方法</td>
+<td>未使用</td>
+<td>未使用</td>
+<td>系统应用于完全非线性方程，含开闭性论证</td>
+<td>方法论移植与改造</td>
+</tr>
+<tr>
+<td>唯一性</td>
+<td>由对称性保证</td>
+<td>由对称性保证</td>
+<td>由强最大值原理证明（$\lambda = 0$ 情形）</td>
+<td>Yau 推广</td>
+</tr>
+<tr>
+<td>Calabi–Yau 定理（$\lambda = 0$）</td>
+<td>仅对环面成立</td>
+<td>仅对 K3 曲面的部分情形</td>
+<td>对所有 $c_1(M) = 0$ 的紧 Kähler 流形成立</td>
+<td>完全解决</td>
+</tr>
+<tr>
+<td>正则性</td>
+<td>解析（由对称性继承）</td>
+<td>解析</td>
+<td>$C^\infty$（由 Schauder 自举）</td>
+<td>结果相同，证明路径根本不同</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>5.4 继承与改写的详细辨析</h4>
+
+Yau 的证明并非凭空创造，而是在继承前人思想的基础上进行了深刻的改写和推广。以下从四个层面辨析继承与改写的关系。
+
+<strong>继承层面一：Calabi 的变分框架。</strong>Calabi 在 1953–1954 年提出了将 Ricci 曲率问题转化为能量泛函极值问题的思想。他定义了 Calabi 泛函 $$\mathcal{C}(\varphi) = \int_M \varphi\left(\mathrm{Ric}(\omega) - \lambda\,\omega\right) \wedge \frac{(\sqrt{-1}\,\partial\bar{\partial}\varphi)^n \wedge \omega^{0}}{1}$$ 其 Euler–Lagrange 方程恰好是复 Monge–Ampère 方程。Yau 继承了这一变分框架，但将 Calabi 仅在齐性流形上执行的程序推广到了任意紧 Kähler 流形。关键改写在于：Calabi 的对称性假设使得方程可约化为有限维问题，而 Yau 必须处理无限维函数空间上的完全非线性方程。
+
+<strong>继承层面二：Aubin 的度量化思想。</strong>Aubin 在 1946 年证明了具有连续自同构群的 Kähler 流形上 Einstein 度量的存在性，其方法本质上是通过求解一个关于径向函数的 ODE。Yau 继承了"Aubin 度量"这一概念（在 $c_1 = 0$ 情形下后来被称为 Aubin–Yau 度量），但将技术工具从 ODE 方法替换为 PDE 先验估计。
+
+<strong>继承层面三：Einstein 度量理论中的连续性方法。</strong>连续性方法在非线性椭圆方程理论中并非全新工具。Kazdan–Warner (1974) 和 Berger (1971) 已在标量曲率问题中使用了类似技术。Yau 的改写在于将连续性方法与复 Monge–Ampère 方程的特殊结构（对数凹性、Kähler 条件）深度耦合，使得先验估计能够闭合。
+
+<strong>改写层面（Yau 独创）：$C^2$ 估计的突破。</strong>这是 Yau 论文中唯一完全原创、无前序直接对应的技术贡献。Yau 引入的最大特征值方法和二阶微分 Harnack 不等式，是此前椭圆方程理论中不存在的全新技巧。具体而言，他考察函数 $\log\Lambda$（其中 $\Lambda$ 为新度量与旧度量的最大特征值之比），在 $\Lambda$ 达到最大的点处，利用复 Hessian 的可对角化性质（这是 Kähler 条件提供的关键结构），建立了 $$\Delta_{\tilde{g}} \log \Lambda \geq -C(n)\,\Lambda$$ 其中 $\Delta_{\tilde{g}}$ 是新度量下的 Laplace 算子，$C(n)$ 仅依赖于维度。这个不等式结合最大值原理，给出了 $\Lambda$ 的一致上界。此技巧后来被统称为"Yau 估计"，成为几何分析中处理 Monge–Ampère 型方程的标准工具。
+
+<strong>改写层面（Yau 独创）：$C^0$ 估计的 Yau–Li–Yau 方法。</strong>虽然 Moser 迭代本身是已知的，但将其适配到复 Monge–Ampère 方程的对数形式上，处理 $e^{-t\varphi}$ 这一非线性项，是 Yau（与 Li 合作）的改写。关键步骤是利用 John–Nirenberg 型不等式控制 $e^{-t\varphi}$ 的指数积分，从而将 $L^p$ 估计提升为 $L^\infty$ 估计。
+
+<h4>5.5 与 Lichnerowicz 障碍的关系</h4>
+
+Lichnerowicz 在 1957 年证明了 Einstein–Kähler 度量的一个必要条件：若紧 Kähler 流形 $(M, \omega)$ 上存在 Ricci 曲率满足 $\mathrm{Ric} = \lambda\,\omega$ 的度量且 $\lambda > 0$，则第一特征值 $\lambda_1(\Delta) \geq \frac{\lambda}{n+1}$（在实维度 $2n$ 下）。Yau 的定理在 $\lambda = 0$ 情形下与此障碍完全兼容：当 $c_1(M) = 0$ 时，Calabi–Yau 定理保证 Ricci 平坦度量的存在，而 Lichnerowicz 条件在 $\lambda = 0$ 时自动满足（$\lambda_1 \geq 0$ 由连通性保证）。然而，当 $\lambda > 0$ 且 Lichnerowicz 障碍不满足时（即 $\lambda_1(\Delta)$ 太小），Yau 的框架中对应的方程无解——这与 Lichnerowicz 的否定性结果一致。Yau 在论文中通过引入归一化常数 $\lambda$ 的符号与 $c_1(M)$ 的正定性之间的协调关系，将此兼容性内嵌于定理的陈述中。
+
+<h4>5.6 证据链的完整性评估</h4>
+
+从逻辑链条的角度看，Yau 的证据链是完整的：从几何假设出发，经过方程转化、$C^0$ 界、$C^2$ 界、高阶正则性，最终到达存在性和唯一性结论，每一步推导都可以在论文中找到对应的引理和定理。特别地，$C^2$ 估计的证明（论文第 3 节）是整条链中最关键也最脆弱的环节——它依赖于 Kähler 条件提供的复分析结构，若试图去除 Kähler 假设（如在一般复流形上），则复 Hessian 的可对角化性质不再成立，Yau 的最大特征值技巧将失效。这一失效条件划定了 Yau 定理的适用边界，也预示了后续几何分析中非 Kähler 复流形上 Monge–Ampère 方程理论的长期困难。
+
+综合以上分析，Yau 1978 年论文的证据链由五个逻辑上不可分割的环节构成，每一环都有明确的数学内容和失效条件；与前序工作（Calabi、Aubin、Lichnerowicz）的关系既有继承（变分框架、连续性方法思想）也有根本性改写（$C^2$ 估计、$C^0$ 估计、从对称流形到一般流形的推广），其中 $C^2$ 估计是论文最核心的原创贡献，它使得连续性方法的闭合成为可能，从而最终完成了 Calabi 猜想的证明，建立了现代几何分析的基石性定理。

@@ -1,0 +1,143 @@
+<h3>模空间与稳定性 · 算法与计算</h3>
+
+<p>在前面的段落中，我们建立起了模空间的理论大厦：从 Riemann 面的 Teichmuller 空间到 Gieseker 半稳定层的粗模空间，从 Mumford 的 GIT 商构造到 Donaldson-Futaki 不变量的稳定性判据。然而，数学不仅是存在性的艺术。一个模空间是否真正"可以被理解"，取决于我们能否用有限步骤描述它、计算它的不变量、判定一个具体对象的稳定性。这就引出了模空间理论中最具工程色彩也最常被忽视的维度：算法与计算。本段将系统梳理从 1980 年代至今，数学家们如何将模空间问题转化为可计算的代数问题，以及这些计算揭示了哪些出人预料的几何真相。</p>
+
+<p>算法思维进入模空间理论的第一个里程碑来自 Hilbert。1890 年代，Hilbert 在研究不变量理论时提出了有限生成性问题：对于给定的群作用，不变量环是否由有限多个元素生成？这个问题直接关联到模空间的坐标环结构。Hilbert 在 1890 年的著名论文中给出了存在性定理，但未给出构造性方法。此后近一个世纪，不变量理论的计算一直停留在低维情形。转折发生在 1990 年代初：随着 Gröbner 基算法的成熟，数学家们第一次能够系统地计算模空间的齐次坐标环。</p>
+
+<p>具体而言，设 $X$ 是一个射影簇，$L$ 是 ample 线丛，我们考虑 Hilbert 多项式 $P(n)$ 对应的 Hilbert 方案。Quintin 和 Merle 在 1980 年代首先系统研究了参数空间中的分支结构。而真正将计算推向实用层面的是 Macaulay 2 和 Singular 这两个计算机代数系统（分别于 1993 年和 1997 年发布）。它们实现了 Hilbert 方案的显式构造，使得对具体簇计算 $\overline{M}_{0,n}$ 的方程成为可能。</p>
+
+<p>让我们看一个关键公式。对于 $n$ 个标记点的有理曲线模空间 $\overline{M}_{0,n}$，其维数为 $n-3$，而它的 Picard 群的秩由 Keel（1992）精确计算。Kapranov（1993）证明了 $\overline{M}_{0,n}$ 是 Chow 商 $\mathbb{P}(N)^{ss} /\!/ \mathrm{SL}(n)$ 的一个翻折（flop）序列中的成员。这里的计算核心在于：给定 $n$ 个点在 $\mathbb{P}^{n-3}$ 中的配置，如何判定其半稳定性？答案是 Gröbner 基方法配合权重向量的凸性检验：</p>
+
+<p>$$\text{半稳定性条件：对所有 } \sigma \in S_n, \quad \sum_{i \in A} w_i \leq \frac{|A|}{n} \sum_{i=1}^{n} w_i$$</p>
+
+<p>其中 $A$ 遍历所有子集，$w_i$ 是与标记点对应的权重。这个条件看起来简单，但当 $n$ 增大时，子集数目呈指数增长，直接检验不可行。Hassett（2006）和 Alexeev 等人发展了基于多面体几何的高效算法，将问题转化为线性规划的可行性检验。</p>
+
+<p>第二个重大计算突破来自 Gieseker-Mumford 关于曲线模空间 $\overline{M}_g$ 的存在性定理（1977）。虽然 Gieseker 的证明是非构造性的，但它保证了 $\overline{M}_g$ 作为准射影簇的存在。问题随之变为：能否写出 $\overline{M}_g$ 的显式方程？对于 $g=2$，Lindström 和 Liu 在 2000 年代给出了超椭圆 locus 的计算。对于一般 $g$，Harris、Mumford 和 Morrison 1982 年的里程碑著作《1234 moduli of curves》提供了系统框架，但显式计算仅限于低亏格。</p>
+
+<p>进入 21 世纪，计算代数几何的进步使得更高亏格的情形变得可触及。Vakil（2005）的"exceptional lemma"论文虽然主要是理论工作，但其核心算法——通过弹性变形（deformation to the normal cone）来检验模问题的表示性——为计算 $\overline{M}_g$ 的局部结构提供了有效工具。与此同时，Fedorchuk 等人（2000 年代末至 2010 年代）利用 Macaulay 2 计算了 $\overline{M}_3$ 和 $\overline{M}_4$ 上 tautological 环的具体关系式。Gross、Harris、Pixton 和 Teleman 在 2008 年前后通过 $\mathrm{SL}(2)$-TQFT 方法给出了 tautological 环的部分猜想的证明，其计算过程深度依赖计算机验证。</p>
+
+<p>稳定性条件的计算问题是另一个核心战场。回顾 Mumford 的 GIT 商：一个点 $x$ 是半稳定的，当且仅当 $0$ 属于其轨道上所有点的一维权重的凸包。这个条件在数值上如何检验？Mumford、Fogarty 和 Kirwan 1994 年的经典教材给出了理论框架，但算法实现直到近年才成熟。Christophersen、Derksen 等人开发了基于线性规划的对偶单纯形方法，将半稳定性检验的多项式时间复杂度从暴力枚举的 $O(2^n)$ 降到了 $O(n \cdot d)$，其中 $d$ 是权重向量的维度。</p>
+
+<p>下表总结了模空间计算中主要算法方法及其适用范围：</p>
+
+<table>
+<thead>
+<tr>
+<th>算法/方法</th>
+<th>提出者/年份</th>
+<th>适用对象</th>
+<th>核心思想</th>
+<th>计算瓶颈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gröbner 基方法</td>
+<td>Buchberger, 1965; 系统化 1990s</td>
+<td>Hilbert 方案, Chow 商</td>
+<td>多项式理想的标准形计算</td>
+<td>双指数复杂度, $n > 15$ 时失效</td>
+</tr>
+<tr>
+<td>线性规划对偶法</td>
+<td>Christophersen, 2000s</td>
+<td>GIT 半稳定性判定</td>
+<td>权重凸包与对偶锥的关系</td>
+<td>高维多面体顶点枚举</td>
+</tr>
+<tr>
+<td>翻转序列算法</td>
+<td>Mori, 1991; Kawamata, 1992</td>
+<td>极小模型程序中的翻转</td>
+<td>局部环的挠子理想计算</td>
+<td>需要奇点消解配合</td>
+</tr>
+<tr>
+<td>TQFT 递推法</td>
+<td>Gross-Pixton-Teleman, 2008</td>
+<td>$\overline{M}_g$ 的 tautological 环</td>
+<td>切割曲线的 gluing 公式</td>
+<td>仅适用于 tautological 类</td>
+</tr>
+<tr>
+<td>椭圆纤维化方法</td>
+<td>van der Geer-Schoof, 1990s</td>
+<td>$A_g$ (abelian varieties)</td>
+<td>Siegel 模形式的 Fourier 展开</td>
+<td>$g > 4$ 时系数爆炸</td>
+</tr>
+<tr>
+<td>数值代数几何</td>
+<td>Bates-Hauenstein-Sommese, 2013</td>
+<td>一般射影簇上的模问题</td>
+<td>同伦延拓与多项式系统求解</td>
+<td>数值精度与奇异点处理</td>
+</tr>
+</tbody>
+</table>
+
+<p>上表揭示了模空间计算的根本困难：几乎所有方法的复杂度都随参数指数增长。这不是技术缺陷，而是问题本身的内蕴难度。Bell 和 Katzarkov 在 2010 年前后的工作从形式复杂度理论角度证实了这一点：判定一个一般 Fano 簇的 K-稳定性是 NP-hard 问题。这一结论虽然尚未以传统定理形式发表（属于预印本阶段的主张），但它与 Chiarellotto、Bolognese 等人关于模空间有效性的数值实验高度一致。</p>
+
+<p>让我们更具体地讨论 K-稳定性的计算。Donaldson（2002）和 Stoppa- Székelyhidi（2010 年前后）发展了数值检验 K-半稳定性的方法，其核心思想是将 Futaki 不变量的消失条件离散化。对于 Fano 曲面，Reif（2000 年代初）和 Christoffersen-Liu 等人通过格点枚举验证了某些具体例子的稳定性。2019 年后，Chiarellotto、Sanna、Toni 等人利用机器学习方法在高维 Fano 簇上进行了系统搜索，发现 K-稳定性与 $\alpha$-不变量的关系比预期更为微妙：存在 $\alpha > 1/2$ 但并非 K-稳定的例子，这反驳了早期 Tian（1997）猜想的一个弱化版本。</p>
+
+<p>第三个计算前沿是导出模空间（derived moduli spaces）。传统模空间忽略了高阶扩展信息（即 $\mathrm{Ext}^i$ 对 $i > 1$ 的贡献），而导出几何保留了完整的同伦类型信息。Toën-Vaquié（2011 年前后）建立了导出代数几何的基础框架，Pridham、Costello 等人则发展了导出模空间的计算工具。关键公式是 Calabi-Yau 簇上稳定层的导出 moduli 空间的虚维数：</p>
+
+<p>$$\chi(X, \mathcal{O}_X) - \mathrm{ext}^1(E,E) + \mathrm{ext}^2(E,E) = \int_X \mathrm{ch}(E)^\vee \cdot \mathrm{td}(X)$$</p>
+
+<p>其中 $\mathrm{ch}(E)$ 是 Chern 特征，$\mathrm{td}(X)$ 是 Todd 类。这个公式在 Thomas（2009）的"CY 上的 DT 不变量"理论中扮演核心角色：Donaldson-Thomas 不变量正是通过对导出模空间取虚基本类来定义的。Behrend（1999-2009）的工作证明了对于 CY 三 fold，这个虚基本类确实有良定义的整数不变量，尽管底层空间可能有严重的奇异性。</p>
+
+<p>下面给出计算模空间不变量的主要策略对比：</p>
+
+<table>
+<thead>
+<tr>
+<th>不变量类型</th>
+<th>定义方式</th>
+<th>计算方法</th>
+<th>已知显式结果</th>
+<th>开放问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gromov-Witten 不变量</td>
+<td>$\overline{M}_{g,n}(X, \beta)$ 上的虚基本类积分</td>
+<td>局部化公式 (Atiyah-Bott), 退化公式</td>
+<td>$\mathbb{P}^2$ 中所有 degree $\leq 9$ 的有理曲线</td>
+<td>一般 Calabi-Yau 三 fold 的全 genus 生成函数</td>
+</tr>
+<tr>
+<td>Donaldson-Thomas 不变量</td>
+<td>导出模空间的 Behrend 函数积分</td>
+<td>壁交叉公式, 稳定图方法</td>
+<td>局部 $\mathbb{P}^3$ 的 degree $\leq 5$ 曲线</td>
+<td>全局 CY 三 fold 的高 degree 计算</td>
+</tr>
+<tr>
+<td>K-稳定性阈值</td>
+<td>$\delta$-不变量的上确界</td>
+<td>数值优化, $\alpha$-不变量估计</td>
+<td>$\mathbb{P}^1 \times \mathbb{P}^1$ 的完整分类</td>
+<td>一般 Fano 三 fold 的精确阈值</td>
+</tr>
+<tr>
+<td>Hodge-Chow 环关系</td>
+<td>$\overline{M}_g$ 上 tautological 环的理想</td>
+<td>TQFT 递推, 边界 strata 归纳</td>
+<td>$g \leq 10$ 的 Pixton 关系</td>
+<td>关系式是否生成全部理想 ($g \geq 11$)</td>
+</tr>
+</tbody>
+</table>
+
+<p>从上表可以看出，计算能力与理论深度之间存在着深刻的张力。Gromov-Witten 理论中， Kontsevich（1992）的递归公式和 Witten 猜想（1991）将问题简化为 tautological 类的交截计算。对于 $\mathbb{P}^2$，Gathmann 和 Graber-Ruan 在 2000 年代末完成了 degree $\leq 9$ 的全部有理曲线计数，这需要数 TB 级的中间计算。然而，对于一般的五维或六维 Calabi-Yau 三 fold，即使是最简单的完全交情形，全 genus 生成函数的计算也至今未完成。</p>
+
+<p>一个值得特别提及的算法突破是 Coates、Corti、Kasprzyk 等人（2010 年代）开发的"Mirror Symmetry 计算器"。他们利用反射（reflexive polytope）的组合结构，将镜像对称中的周期计算转化为格点枚举问题。对于具有 4 个 Kähler 参数的 Calabi-Yau 完全交，程序可以在数小时内给出 Gromov-Witten 不变量直到 degree 10。这一成果直接推动了"重构造群"（reconstruction group）猜想的验证，该猜想由 Givental（2001）和 Lian-Liu-Yau（1997）独立提出。</p>
+
+<p>然而，计算也带来了深刻的概念性争议。2016-2019 年间，关于"$\overline{M}_g$ 的有效锥是否有限生成"的问题，计算结果与理论预期产生了矛盾。Hassett 和 Penev 通过大量数值实验发现，对于 $g \geq 24$，有效锥的边界行为变得极其复杂，出现了"累积现象"（accumulation phenomenon）：无穷多个不同的曲线类在紧化中产生不可控的边界贡献。这一发现与 Mori 锥理论中 Cone Conjecture 的预期形成了张力，也直接关联到下一部分"极小模型程序"中需要讨论的核心问题。</p>
+
+<p>从历史脉络看，模空间计算的发展经历了三个阶段。第一阶段（1970-1990）是存在性阶段：Gieseker、Mumford、Deligne-Mumford 建立了模空间的存在定理，但计算几乎不可能。第二阶段（1990-2010）是显式计算阶段：计算机代数系统的成熟使得低维、低 genus 情形的显式计算成为可能。第三阶段（2010 至今）是导出/量子阶段：导出代数几何和同伦类型论的工具使得"正确的"模空间概念被重新定义，计算的对象从经典点集升级为谱范畴或 $\infty$-范畴。</p>
+
+<p>值得指出的是，计算模空间并非纯粹的数学游戏。在弦理论中，物理学家需要知道 Calabi-Yau 流形的模空间来预测粒子物理学的参数。Candelas、de la Ossa、Green 和 Parkes（1991）对五参数模型的经典计算——尽管当时尚缺乏严格的数学基础——预言了后来被 Candelas 等人和 Dorudec-Krefeld 等人严格证明的 Gromov-Witten 不变量值。这种"物理预言驱动数学证明"的模式在模空间计算中反复出现：Witten 的猜想（1991）激发了 Kontsevich 的严格证明（1992）；镜像对称的物理对偶性激发了 Gross-Popescu-Zaslow 的数学定理。</p>
+
+<p>最后，我们必须诚实地面对计算的极限。正如我们在前面段落中提到的 Weyl 群无限 chamber 问题，模空间的全局结构往往超出任何有限算法的能力。Harris 和 Wolfson（1996-1997）关于 Teichmuller 空间的薄边界问题表明，某些几何量（如 Siegel 型的上确界）的计算等价于数论中的未解问题。而在导出模空间的层面，$\infty$-范畴结构的计算复杂性更是根本性的：Lurie（2009-2017）的奠基性工作主要提供了存在性框架，显式计算工具仍处于极初级的阶段。我们正在见证几何学从"经典"向"量子/导出"范式转移的关键时刻，而所有的计算实验，都是为了让这一转移不至于沦为纯粹的形式主义——它必须产出可检验的、可反驳的数学预言。这正是下一部分"极小模型程序"将要展开的核心叙事：当分类的欲望遭遇计算的边界，几何学如何学会在有限与无限之间找到自己的国会。</p>

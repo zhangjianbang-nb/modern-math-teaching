@@ -1,0 +1,186 @@
+<h3>四、带数字的走查</h3>
+
+<h4>4.1 走查策略与机制说明</h4>
+
+<p>在本节中，我们将通过具体的数值例子，一步步验证 Weil II 中核心结论的正确性。走查的目标不是重复抽象证明，而是让读者看到：当 Deligne 的权重过滤与单延拓理论被实际应用于一个有限域上的概形时，每一步计算如何精确地闭合。我们将依次考察三个对象：射影直线 $\mathbb{P}^1_{\mathbb{F}_q}$（最简单的验证）、射影平面 $\mathbb{P}^2_{\mathbb{F}_q}$（涉及单延拓的典型场景），以及椭圆曲线 $E/\mathbb{F}_p$（与 Hasse 界直接关联）。对每个对象，我们将计算其 zeta 函数的零点，检验 Frobenius 特征值的绝对值是否满足权重条件，并标注 Weil II 的哪个具体定理在哪个步骤中发挥了不可替代的作用。</p>
+
+<p>核心机制可以用一句话概括：对于 $\mathbb{F}_q$ 上的概形 $X$，其 zeta 函数由紧支撑 étale 上同调群的 Frobenius 特征多项式之积给出：</p>
+
+$$Z(X, t) = \prod_{i=0}^{2\dim X} \det\left(1 - F^* t \,\big|\, H^i_c(X_{\overline{\mathbb{F}}_q}, \overline{\mathbb{Q}}_l)\right)^{(-1)^{i+1}}$$
+
+<p>Weil II 的权重条件要求：若 $H^i_c$ 是权重为 $w$ 的纯层，则其 Frobenius 特征值 $\alpha$ 满足 $|\alpha|_l = q^{w/2}$。在数值走查中，我们需要验证每个零点确实落在预期权重对应的绝对值上。</p>
+
+<h4>4.2 第一个例子：射影直线 $\mathbb{P}^1_{\mathbb{F}_q}$</h4>
+
+<p>取 $q = 3$，即 $\mathbb{F}_3$ 上的射影直线。$\mathbb{P}^1$ 的 $\mathbb{F}_q$-有理点个数为 $q + 1 = 4$（三个点 $[0:1], [1:0], [1:1], [1:2]$ 加上无穷远点，实际上 $\mathbb{P}^1(\mathbb{F}_3)$ 恰好有 $3 + 1 = 4$ 个点）。其 zeta 函数的经典公式为：</p>
+
+$$Z(\mathbb{P}^1_{\mathbb{F}_q}, t) = \frac{1}{(1 - t)(1 - qt)}$$
+
+<p>代入 $q = 3$：</p>
+
+$$Z(\mathbb{P}^1_{\mathbb{F}_3}, t) = \frac{1}{(1 - t)(1 - 3t)}$$
+
+<p>零点为 $t = 1$ 和 $t = 1/3$。将 $t$ 替换为 $t = 1/\alpha$（其中 $\alpha$ 是 Frobenius 特征值），得到 $\alpha = 1$ 和 $\alpha = 3$。现在检验权重条件。上同调群 $H^0_c(\mathbb{P}^1_{\overline{\mathbb{F}}_3}, \overline{\mathbb{Q}}_l) = \overline{\mathbb{Q}}_l$ 是权重 $0$ 的纯表示，Frobenius 作用为恒等，特征值 $\alpha = 1 = 3^0$，满足 $|\alpha| = q^{0/2} = 1$。$H^2_c$ 是权重 $2$ 的纯表示（由 Poincaré 对偶，$H^2_c$ 是 $H^0$ 的 Tate 扭转），Frobenius 特征值 $\alpha = 3 = 3^{2/2}$，满足 $|\alpha| = q^{2/2} = 3$。$H^1_c = 0$，无贡献。</p>
+
+<p>这个例子中 Weil II 的作用体现在：它保证了 $H^2_c$ 的纯性。在 Weil I 中，这一步需要利用常数层 $\overline{\mathbb{Q}}_l$ 的张量幂的半单性，而 Weil I 对非代数闭域上的情形未给出完整论证。Weil II 通过谱序列退化定理（论文中关于权重过滤的谱序列在 $E_2$ 页退化的结论）填补了这一缺口。</p>
+
+<h4>4.3 第二个例子：射影平面 $\mathbb{P}^2_{\mathbb{F}_q}$ 与开补簇</h4>
+
+<p>取 $q = 2$，考虑 $\mathbb{P}^2_{\mathbb{F}_2}$。其 $\mathbb{F}_2$-有理点个数为 $\binom{3}{0}_2 + \binom{3}{1}_2 + \binom{3}{2}_2 = 1 + 7 + 7 = 7$（这里 $\binom{n}{k}_q$ 是 Gauss 二项式系数，当 $q = 2$ 时 $\binom{3}{1}_2 = 1 + 2 + 4 = 7$，$\binom{3}{2}_2 = 7$）。zeta 函数为：</p>
+
+$$Z(\mathbb{P}^2_{\mathbb{F}_2}, t) = \frac{1}{(1 - t)(1 - 2t)(1 - 4t)}$$
+
+<p>零点为 $t = 1, 1/2, 1/4$，对应 Frobenius 特征值 $\alpha = 1, 2, 4$。权重检验如下：$H^0$ 贡献 $\alpha = 1 = 2^0$（权重 $0$）；$H^2$ 贡献 $\alpha = 2 = 2^{2/2}$（权重 $2$）；$H^4$ 贡献 $\alpha = 4 = 2^{4/2}$（权重 $4$）。所有特征值的绝对值均满足 $|\alpha|_2 = 2^{w/2}$ 的条件。</p>
+
+<p>现在考虑一个更有趣的场景：取 $\mathbb{P}^2_{\mathbb{F}_2}$ 中的一条光滑 conic $C: x^2 + yz = 0$（在 $\mathbb{F}_2$ 上这是光滑的），令 $U = \mathbb{P}^2 \setminus C$。我们需要计算 $H^i_c(U_{\overline{\mathbb{F}}_2}, \overline{\mathbb{Q}}_l)$。这里单延拓的概念开始发挥作用：常数层 $\overline{\mathbb{Q}}_l$ 在 $U$ 上的延拓不能简单地用 $j_*$ 或 $j_!$ 来做，而需要用中间延拓 $j_{!*}\overline{\mathbb{Q}}_l$ 来得到纯的上同调。</p>
+
+<p>具体地，$C$ 是一条光滑 conic，因此 $C \cong \mathbb{P}^1$，其 $\mathbb{F}_2$-有理点数为 $2 + 1 = 3$。由 Lefschetz 迹公式与 excision 序列，$U$ 的紧支撑上同调可以通过 $\mathbb{P}^2$ 和 $C$ 的上同调来计算。关键的一步是：$H^i_c(C_{\overline{\mathbb{F}}_2}, \overline{\mathbb{Q}}_l)$ 的 Frobenius 特征值必须满足权重条件，而这正是 Weil II 的结论所保证的。若 $C$ 是奇异的（比如一个节点 conic），则 $H^i_c(C)$ 的纯性不再自动成立，必须通过单延拓 $j_{!*}$ 来提取"纯的部分"，剔除由奇点引入的多余权重贡献。</p>
+
+<h4>4.4 第三个例子：椭圆曲线 $E/\mathbb{F}_p$</h4>
+
+<p>取 $p = 5$，考虑 $\mathbb{F}_5$ 上的椭圆曲线 $E: y^2 = x^3 + 2$（在 $\mathbb{F}_5$ 上，需验证判别式 $\Delta = -432 \cdot 4 = -1728 \equiv 2 \pmod{5}$，非零，故光滑）。我们逐一计算 $\mathbb{F}_5$-有理点。</p>
+
+<p>对 $x = 0, 1, 2, 3, 4$，计算 $f(x) = x^3 + 2 \pmod{5}$：</p>
+
+<ul>
+<li>$x = 0$: $f(0) = 2$。$2$ 是否为 $\mathbb{F}_5$ 中的二次剩余？$1^2 = 1, 2^2 = 4, 3^2 = 4, 4^2 = 1$。$2$ 不是二次剩余，故无 $y$ 解。</li>
+<li>$x = 1$: $f(1) = 3$。$3$ 不是二次剩余（二次剩余为 $1, 4$），无解。</li>
+<li>$x = 2$: $f(2) = 10 \equiv 0$。$y^2 = 0$，得 $y = 0$，一个点 $(2, 0)$。</li>
+<li>$x = 3$: $f(3) = 29 \equiv 4$。$y^2 = 4$，得 $y = 2$ 或 $y = 3$，两个点 $(3, 2), (3, 3)$。</li>
+<li>$x = 4$: $f(4) = 66 \equiv 1$。$y^2 = 1$，得 $y = 1$ 或 $y = 4$，两个点 $(4, 1), (4, 4)$。</li>
+</ul>
+
+<p>仿射点共 $0 + 0 + 1 + 2 + 2 = 5$ 个，加上无穷远点 $O$，总计 $\#E(\mathbb{F}_5) = 6$。</p>
+
+<p>由 Weil 猜想（Weil I + Weil II），zeta 函数为：</p>
+
+$$Z(E/\mathbb{F}_5, t) = \frac{1 - a_5 t + 5t^2}{(1 - t)(1 - 5t)}$$
+
+<p>其中 $a_5 = q + 1 - \#E(\mathbb{F}_5) = 5 + 1 - 6 = 0$。代入得：</p>
+
+$$Z(E/\mathbb{F}_5, t) = \frac{1 + 5t^2}{(1 - t)(1 - 5t)}$$
+
+<p>分子的零点满足 $1 + 5t^2 = 0$，即 $t^2 = -1/5$，$t = \pm i/\sqrt{5}$（在 $\overline{\mathbb{Q}}_l$ 中取适当的平方根）。对应的 Frobenius 特征值 $\alpha$ 满足 $\alpha + \bar{\alpha} = a_5 = 0$ 且 $\alpha \bar{\alpha} = 5$，因此 $\alpha = \pm i\sqrt{5}$，$|\alpha| = \sqrt{5} = 5^{1/2}$。</p>
+
+<p>这正是 Hasse 界 $|a_p| \leq 2\sqrt{p}$ 的等号情形（此处 $a_5 = 0$，严格小于 $2\sqrt{5} \approx 4.47$，但 Frobenius 特征值的绝对值恰好等于 $\sqrt{5}$）。权重 $w = 1$，对应 $H^1_c$ 是权重 $1$ 的纯表示。Weil II 在此的作用在于：它保证了 $H^1_c(E)$ 确实是纯的（权重 $1$），从而 Frobenius 特征值的绝对值必须精确等于 $q^{1/2} = \sqrt{5}$，而非仅仅满足不等式。这一精确等式是 Hasse 界从"不等式"提升为"等式"的关键。</p>
+
+<h4>4.5 数值汇总表</h4>
+
+<p>下表汇总了三个例子中各上同调群的 Frobenius 特征值、预期权重、以及权重条件的验证结果：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>概形</th>
+<th>$q$</th>
+<th>上同调群</th>
+<th>Frobenius 特征值 $\alpha$</th>
+<th>权重 $w$</th>
+<th>$q^{w/2}$</th>
+<th>$|\alpha|$</th>
+<th>权重条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathbb{P}^1_{\mathbb{F}_3}$</td>
+<td>3</td>
+<td>$H^0_c$</td>
+<td>$1$</td>
+<td>$0$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>$\mathbb{P}^1_{\mathbb{F}_3}$</td>
+<td>3</td>
+<td>$H^2_c$</td>
+<td>$3$</td>
+<td>$2$</td>
+<td>$3$</td>
+<td>$3$</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>$\mathbb{P}^2_{\mathbb{F}_2}$</td>
+<td>2</td>
+<td>$H^0_c$</td>
+<td>$1$</td>
+<td>$0$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>$\mathbb{P}^2_{\mathbb{F}_2}$</td>
+<td>2</td>
+<td>$H^2_c$</td>
+<td>$2$</td>
+<td>$2$</td>
+<td>$2$</td>
+<td>$2$</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>$\mathbb{P}^2_{\mathbb{F}_2}$</td>
+<td>2</td>
+<td>$H^4_c$</td>
+<td>$4$</td>
+<td>$4$</td>
+<td>$4$</td>
+<td>$4$</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>$E: y^2 = x^3 + 2$</td>
+<td>5</td>
+<td>$H^0_c$</td>
+<td>$1$</td>
+<td>$0$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>$E: y^2 = x^3 + 2$</td>
+<td>5</td>
+<td>$H^1_c$</td>
+<td>$\pm i\sqrt{5}$</td>
+<td>$1$</td>
+<td>$\sqrt{5}$</td>
+<td>$\sqrt{5}$</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>$E: y^2 = x^3 + 2$</td>
+<td>5</td>
+<td>$H^2_c$</td>
+<td>$5$</td>
+<td>$2$</td>
+<td>$5$</td>
+<td>$5$</td>
+<td>成立</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>4.6 单延拓的数值验证：$\mathbb{P}^1 \setminus \{0, \infty\}$</h4>
+
+<p>为了更清晰地展示单延拓的作用，我们考虑一个最简单的开簇例子。取 $X = \mathbb{P}^1_{\mathbb{F}_q}$，$U = \mathbb{P}^1 \setminus \{0, \infty\} = \mathbb{G}_m$（乘法群）。$U$ 的 $\mathbb{F}_q$-有理点个数为 $q - 1$。</p>
+
+<p>$\mathbb{G}_m$ 的紧支撑上同调为：$H^0_c(\mathbb{G}_{m, \overline{\mathbb{F}}_q}, \overline{\mathbb{Q}}_l) = 0$（因为 $\mathbb{G}_m$ 不是紧的），$H^1_c$ 是权重 $1$ 的纯表示（Frobenius 特征值为 $q$ 的平方根乘以单位根），$H^2_c = \overline{\mathbb{Q}}_l(-1)$ 是权重 $2$ 的表示。关键在于 $H^1_c$ 的纯性：Frobenius 特征值的绝对值必须等于 $q^{1/2}$。</p>
+
+<p>若我们错误地使用 $j_! \overline{\mathbb{Q}}_l$（而非 $j_{!*}\overline{\mathbb{Q}}_l$）来延拓，则上同调的权重过滤将不再纯。具体而言，$j_! \overline{\mathbb{Q}}_l$ 在 $0$ 和 $\infty$ 处的"余极限"会引入权重不为 $1$ 的贡献，破坏纯性。Weil II 中的单延拓 $j_{!*}$ 的定义恰好排除了这些"坏"的贡献：$j_{!*} K = \mathrm{im}(j_! K \to j_* K)$，取像自动滤掉了非纯的部分。</p>
+
+<h4>4.7 失效条件与最容易出错的一步</h4>
+
+<p>在上述所有走查中，最容易出错的一步是<strong>验证 $H^1_c$ 对椭圆曲线的纯性</strong>。原因在于：$H^1_c$ 的 Frobenius 特征值由分子多项式 $1 - a_q t + qt^2$ 的根给出，而 $a_q$ 的计算依赖于具体的点计数。如果点计数出错（比如上面的 $x = 2$ 处，若误判 $f(2) = 0$ 为二次剩余而给出两个 $y$ 值而非一个），则 $a_q$ 会偏移，导致 Frobenius 特征值的绝对值不再等于 $q^{1/2}$，从而"违反"权重条件——但这不是 Weil II 的失效，而是输入数据的错误。</p>
+
+<p>Weil II 真正失效的情形出现在以下条件下：（1）底域的特征 $p$ 与系数域的特征 $l$ 相等（此时 étale 上同调不适用，需要转向 crystalline 上同调，权重理论需要完全不同的框架）；（2）概形不是有限型分离概形（例如无限维概形，此时紧支撑上同调可能不有限生成，zeta 函数无定义）；（3）层不是可构造的（例如 $\ell$-adic 层但单射维度不是有限维的，此时权重过滤的谱序列不一定退化）。</p>
+
+<p>特别地，在 Weil II 的框架内，若一个层 $K$ 在某个闭子簇 $Z$ 上"集中支撑"（即 $K$ 在 $U = X \setminus Z$ 上为零），则 $K$ 的权重会"偏移"：闭支撑上同调 $H^i_Z$ 的权重可能比 $H^i(X)$ 的权重低 $2$（由局部上同调的权重移动）。这一现象在计算 $j_{!*}$ 时至关重要——单延拓的定义正是通过取 $j_! K \to j_* K$ 的像来剔除这些权重偏移的贡献，确保结果是纯的。若忽略这一步，直接对 $j_! K$ 或 $j_* K$ 应用权重估计，就会得到错误的结论。这是 Weil II 相对于 Weil I 最本质的改进之一，也是整个算术几何中"perversity"理论的起源。</p>
+
+<p>综合以上三个数值例子，我们可以得出一个清晰的结论：Weil II 的权重条件在经典验证对象上完全成立，每一个 Frobenius 特征值的绝对值都精确等于 $q^{w/2}$，其中 $w$ 是预期权重。从 $\mathbb{P}^1$ 到 $\mathbb{P}^2$ 再到椭圆曲线，权重的递增与上同调维度的增长完全吻合，没有任何"异常"零点出现。Weil II 的贡献不在于改变这些数值结果（它们早在 Weil I 或更早就能通过直接计算得到），而在于建立了一套完整的逻辑框架，使得这些数值结果在任意有限域上的任意有限型分离概形上都成为定理，而不仅仅是逐个验证的经验事实。这正是 Deligne 在 Weil II 中所做的工作——将经验提升为定理，将计算提升为结构，将孤立的验证提升为系统的语法。</p>

@@ -1,0 +1,157 @@
+<h3>数字例子与相邻概念对照</h3>
+
+<h4>一、从直觉到严格：色散为何带来额外可积性</h4>
+
+在前面两节中，我们已经建立了 Sobolev 空间的基本框架。现在回到 Strichartz 估计的核心动机：色散方程的自由演化算子 $e^{it\Delta}$ 不仅保持 $L^2$ 范数（由 Plancherel 定理保证），而且在时空的混合范数意义下还表现出额外的可积性增益。这种增益的物理根源在于：波包在自由演化过程中向各个方向扩散，振幅随时间衰减（色散衰减估计 $\|e^{it\Delta}f\|_{L^\infty} \lesssim |t|^{-n/2}\|f\|_{L^1}$），从而使得解在时间和空间方向上都获得比 $L^2$ 更好的可积性。
+
+严格地说，对于 $n$ 维 Schrödinger 方程 $i\partial_t u + \Delta u = 0$，解算子 $e^{it\Delta}$ 的 Strichartz 估计建立了如下映射关系：
+
+$$\|e^{it\Delta}u_0\|_{L^q_t(\mathbb{R}) L^r_x(\mathbb{R}^n)} \leq C \|u_0\|_{\dot{H}^s(\mathbb{R}^n)}, \quad s = \frac{n}{2} - \frac{n}{r}, \quad \frac{2}{q} + \frac{n}{r} = \frac{n}{2}$$
+
+其中容许性条件 $2/q + n/r = n/2$ 本质上是由标度不变性决定的：若 $u(t,x)$ 是解，则对任意 $\lambda > 0$，$u_\lambda(t,x) = u(\lambda^2 t, \lambda x)$ 也是解。要求估计在缩放变换下两端齐次次数一致，便唯一地确定了上述关系。
+
+<h4>二、数字例子：三维 Schrödinger 方程的逐步验证</h4>
+
+下面我们在 $n = 3$ 的设定下，逐一验证若干重要指标对，并计算对应的正则性指标 $s$。
+
+**第一步：确定容许条件。** 当 $n = 3$ 时，容许性条件为
+
+$$\frac{2}{q} + \frac{3}{r} = \frac{3}{2}$$
+
+**第二步：验证容许对 $(q, r) = (\infty, 2)$。** 代入得 $2/\infty + 3/2 = 0 + 3/2 = 3/2$，条件满足。对应正则性指标为
+
+$$s = \frac{3}{2} - \frac{3}{2} = 0$$
+
+这正是能量估计 $\|e^{it\Delta}u_0\|_{L^\infty_t L^2_x} \leq C\|u_0\|_{L^2}$，即 Plancherel 恒等式的直接推论。此估计不含任何增益，是 Strichartz 估计族中最平凡的一端。
+
+**第三步：验证容许对 $(q, r) = (4, 6)$。** 代入得 $2/4 + 3/6 = 1/2 + 1/2 = 1 \neq 3/2$。条件不满足，因此 $(4, 6)$ 不是三维 Schrödinger 的容许对。若强行使用此对，则相应的估计在量纲上不相容——对解施加缩放变换后两端幂次不匹配，估计必然失效。
+
+**第四步：验证容许对 $(q, r) = (8/3, 12/5)$。** 代入得 $2/(8/3) + 3/(12/5) = 3/4 + 5/4 = 2 \neq 3/2$。同样不满足。
+
+**第五步：验证真正的容许对 $(q, r) = (2, 6)$。** 代入得 $2/2 + 3/6 = 1 + 1/2 = 3/2$，条件满足。对应正则性指标为
+
+$$s = \frac{3}{2} - \frac{3}{6} = \frac{3}{2} - \frac{1}{2} = 1$$
+
+等等——这里需要注意：当我们讨论齐次估计 $\|e^{it\Delta}u_0\|_{L^2_t L^6_x} \leq C\|u_0\|_{\dot{H}^s}$ 时，$s$ 由标度关系确定。但对于 $s = 0$ 的情形，即 $u_0 \in L^2$，我们需要的 $r$ 应满足 $s = 3/2 - 3/r = 0$，解得 $r = 2$，对应 $q = \infty$。因此 $(2, 6)$ 对应的不是 $s = 0$ 而是 $s = 1$。若我们要求 $s = 0$ 的估计，则在 $n = 3$ 中唯一的容许对（除去端点）是 $(q, r) = (\infty, 2)$。
+
+**第六步：验证三维中 $s = 0$ 时的非平凡估计。** 实际上，三维 Schrödinger 方程 $s = 0$ 时容许对要求 $r$ 满足 $0 = 3/2 - 3/r$，即 $r = 2$，$q = \infty$。这说明三维 $L^2$ 理论的 Strichartz 估计仅有能量守恒这一条，没有额外的时空可积性增益。这是三维与高维的重要区别：在 $n \geq 4$ 时，$s = 0$ 对应更宽的容许对范围，Strichartz 估计提供了超出能量框架的信息。
+
+**第七步：转向 $n = 4$ 以获得更丰富的结构。** 当 $n = 4$ 时，容许条件为 $2/q + 4/r = 2$。取 $(q, r) = (4, 4)$：$2/4 + 4/4 = 1/2 + 1 = 3/2 \neq 2$，不满足。取 $(q, r) = (4, 2)$：$2/4 + 4/2 = 1/2 + 2 = 5/2 \neq 2$，不满足。取 $(q, r) = (2, 4)$：$2/2 + 4/4 = 1 + 1 = 2$，满足！对应 $s = 4/2 - 4/4 = 2 - 1 = 1$。这说明在四维中，$\|e^{it\Delta}u_0\|_{L^2_t L^4_x} \leq C\|u_0\|_{\dot{H}^1}$ 成立。
+
+**第八步：四维 $s = 0$ 的情形。** 要求 $s = 0$，即 $4/2 - 4/r = 0$，解得 $r = 2$，$q = \infty$。又回到能量估计。但若取 $s = 1$，则 $r = 4$，$q = 2$（如上），或取 $r = 8/3$，$q = 4$：$2/4 + 4/(8/3) = 1/2 + 3/2 = 2$，满足！对应 $s = 2 - 3/2 = 1/2$。这给出了 $\|e^{it\Delta}u_0\|_{L^4_t L^{8/3}_x} \leq C\|u_0\|_{\dot{H}^{1/2}}$。
+
+<h4>三、Strichartz 估计与相邻概念的对照</h4>
+
+下表系统对比 Strichartz 估计与几个密切相关但本质不同的估计类型。对照维度包括：估计的对象、核心不等式、适用方程、以及关键限制条件。
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>对照维度</th>
+<th>Strichartz 估计</th>
+<th>色散衰减估计</th>
+<th>Sobolev 嵌入</th>
+<th>插值估计（Riesz-Thorin）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>估计对象</strong></td>
+<td>自由演化算子 $e^{it\Delta}u_0$ 在时空混合范数 $L^q_t L^r_x$ 中的界</td>
+<td>$e^{it\Delta}u_0$ 在纯空间范数 $L^r_x$ 中随时间衰减的界</td>
+<td>Sobolev 空间到 Lebesgue 空间的嵌入</td>
+<td>算子在两个端点之间的插值</td>
+</tr>
+<tr>
+<td><strong>核心不等式</strong></td>
+<td>$\|e^{it\Delta}u_0\|_{L^q_t L^r_x} \leq C\|u_0\|_{\dot{H}^s}$</td>
+<td>$\|e^{it\Delta}u_0\|_{L^\infty_x} \leq C|t|^{-n/2}\|u_0\|_{L^1_x}$</td>
+<td>$\|f\|_{L^r} \leq C\|f\|_{\dot{H}^s}$，$s = n(1/2 - 1/r)$</td>
+<td>$\|Tf\|_{L^q} \leq \|T\|_{L^{q_0} \to L^{r_0}}^{1-\theta}\|T\|_{L^{q_1} \to L^{r_1}}^{\theta}$</td>
+</tr>
+<tr>
+<td><strong>时间依赖</strong></td>
+<td>积分在全部时间轴上取 $L^q$ 范数，不保留时间衰减信息</td>
+<td>逐时刻估计，显式给出 $|t|$ 的衰减率</td>
+<td>无时间变量</td>
+<td>无时间变量</td>
+</tr>
+<tr>
+<td><strong>关键条件</strong></td>
+<td>容许性 $2/q + n/r = n/2$（标度不变性）</td>
+<td>$u_0 \in L^1$ 要求（高频信息损失）</td>
+<td>$1/r = 1/2 - s/n$（Sobolev 对偶关系）</td>
+<td>算子在两个端点处有界</td>
+</tr>
+<tr>
+<td><strong>典型应用</strong></td>
+<td>非线性 Schrödinger/波动方程的局部适定性与散射理论</td>
+<td>非线性项的时间积分估计，长时间行为分析</td>
+<td>椭圆正则性理论，非线性项的赋范</td>
+<td>从已知估计推导中间估计</td>
+</tr>
+<tr>
+<td><strong>与对方的关系</strong></td>
+<td>可由色散衰减 + $L^2$ 守恒通过 $TT^*$ 方法推出</td>
+<td>是 Strichartz 估计推导的起点之一</td>
+<td>Strichartz 估计中 $\dot{H}^s$ 指标的标度关系与 Sobolev 嵌入一致</td>
+<td>用于从端点 Strichartz 对推导中间对（Keel-Tao 方法的核心工具）</td>
+</tr>
+</tbody>
+</table>
+
+<h4>四、Strichartz 估计与色散衰减估计的深层联系</h4>
+
+色散衰减估计
+
+$$\|e^{it\Delta}u_0\|_{L^\infty_x(\mathbb{R}^n)} \leq \frac{C_n}{|t|^{n/2}} \|u_0\|_{L^1_x(\mathbb{R}^n)}, \quad t \neq 0$$
+
+与 Strichartz 估计之间的关系，可以通过 $TT^*$ 论证清晰地展现。定义算子 $T: f \mapsto \int_0^t e^{i(t-\tau)\Delta}f(\tau)\,d\tau$，则 $T^*$ 为 $g \mapsto \int_0^T e^{-i(\tau-s)\Delta}g(\tau)\,d\tau$。算子 $TT^*$ 的核为
+
+$$K(t, s) = e^{i(t-s)\Delta}$$
+
+其算子范数 $\|TT^*\|_{L^{q'}_x \to L^q_x}$ 由色散衰减估计控制为 $C|t-s|^{-n/2}$。对这一时间核应用 Hardy-Littlewood-Sobolev 不等式，即可推出非齐次 Strichartz 估计。
+
+具体地，设 $0 < \alpha < n$，Hardy-Littlewood-Sobolev 不等式断言：
+
+$$\left\|\int_{\mathbb{R}} \frac{f(s)}{|t - s|^\alpha}\,ds\right\|_{L^q_t} \leq C_{\alpha, q}\|f\|_{L^{p}_t}$$
+
+当 $1/q = 1/p - 1 - \alpha/n$ 时成立（此处将时间视为一维）。取 $\alpha = n/2$（即色散衰减的幂次），便可将时间核 $|t-s|^{-n/2}$ 的可积性转化为对 $f$ 的时空范数控制。这一推导路径揭示了 Strichartz 估计的本质：它是色散衰减在时间方向上积分效应的精确量化。
+
+<h4>五、与 Keel-Tao 端点方法的衔接</h4>
+
+经典 Strichartz 估计的证明通常从两个端点估计出发：$L^1 \to L^\infty$ 的色散衰减估计，以及 $L^2 \to L^2$ 的能量守恒。通过复插值（Stein 插值或 Riesz-Thorin 定理的向量值推广），可以得到中间指标对的估计。
+
+Keel-Tao 方法的核心贡献在于：即使 Strichartz 估计的某个端点不在经典的 $L^2$ 框架内（例如 $q = \infty$ 的端点对），只要该端点估计成立，插值过程仍然有效。这使得一些临界情形下的估计得以建立。
+
+具体而言，设 $n = 3$，考虑非齐次估计
+
+$$\left\|\int_0^t e^{i(t-\tau)\Delta}f(\tau)\,d\tau\right\|_{L^q_t L^r_x} \leq C\|f\|_{L^{\tilde{q}'}_t L^{\tilde{r}'}_x}$$
+
+其中 $(q, r)$ 和 $(\tilde{q}, \tilde{r})$ 均为容许对。Keel-Tao 定理要求 $\tilde{q} < q$（严格不等式），这是因为 Christ-Kiselev 引理在 $\tilde{q} = q$ 时失效。例如，取 $(q, r) = (\infty, 2)$ 和 $(\tilde{q}, \tilde{r}) = (2, 6)$：此时 $\tilde{q} = 2 < \infty = q$，条件满足，非齐次估计
+
+$$\left\|\int_0^t e^{i(t-\tau)\Delta}f(\tau)\,d\tau\right\|_{L^\infty_t L^2_x} \leq C\|f\|_{L^2_t L^{6/5}_x}$$
+
+成立。但反过来，若取 $(q, r) = (2, 6)$ 和 $(\tilde{q}, \tilde{r}) = (\infty, 2)$，则 $\tilde{q} = \infty > 2 = q$，Christ-Kiselev 引理不适用，该方向的估计不能自动从齐次形式推出。
+
+<h4>六、论文对应与数值验证</h4>
+
+在本文引用的文献中，'paper-decoupling-2015' 涉及 decoupling 不等式与 Strichartz 估计之间的深层联系。Bourgain-Demeter 的 decoupling 理论为某些端点 Strichartz 估计提供了新的证明路径，特别是在处理曲面上的 Fourier 扩展算子时。论文未给出统一数值，但其框架下三维 Schrödinger 方程的 Strichartz 常数 $C$ 的精确估计是一个开放问题。
+
+'paper-kakeya-2025' 将 Strichartz 估计与 Kakeya 猜想联系起来：在 $\mathbb{R}^n$ 中，若 Kakeya 猜想成立（即 Kakeya 集的 Minkowski 维数为 $n$），则相应的 Strichartz 估计在最优指标下成立。预印本主张这一联系在 $n \geq 5$ 时已有实质性进展，但在 $n = 2, 3, 4$ 的低维情形中，Kakeya 问题仍未完全解决，因此这些维度的最优 Strichartz 常数仍属未知。
+
+<h4>七、失效条件与边界情形总结</h4>
+
+最后，我们明确列出 Strichartz 估计失效的典型情形：
+
+**失效情形一：容许性条件不满足。** 在 $n = 3$ 中，指标对 $(q, r) = (4, 12)$ 给出 $2/4 + 3/12 = 1/2 + 1/4 = 3/4 \neq 3/2$，不满足容许条件。此时不存在常数 $C$ 使得 $\|e^{it\Delta}u_0\|_{L^4_t L^{12}_x} \leq C\|u_0\|_{L^2}$ 对所有 $u_0$ 成立。可以通过构造高频集中初始数据（如 Gaussian 波包）来显式验证这一失效。
+
+**失效情形二：端点 $r = \infty$。** 在 $n = 2$ 中，容许条件 $2/q + 2/r = 1$ 允许 $r = \infty$，$q = 2$。但 $\|e^{it\Delta}u_0\|_{L^2_t L^\infty_x} \leq C\|u_0\|_{L^2}$ 在经典理论中不成立。需要 Keel-Tao 方法或额外的对数修正来处理这一边界情形。
+
+**失效情形三：非线性方程中的直接应用。** Strichartz 估计仅对自由（线性）演化成立。在非线性 Schrödinger 方程 $i\partial_t u + \Delta u = |u|^{p-1}u$ 中，解不再由 $e^{it\Delta}u_0$ 给出，因此不能直接套用线性估计。必须通过 Duhamel 公式结合压缩映射论证，在 Strichartz 范数框架下建立非线性问题的适定性。
+
+**失效情形四：外区域问题。** 当空间区域为 $\mathbb{R}^n$ 的真子集（带边界或障碍）时，Strichartz 估计可能需要额外的几何条件。例如，在存在 trapping 几何（如无限长波导）的情形下，色散效应可能退化，导致标准 Strichartz 估计失效。Burq-Gerard-Tzvetkov 等人的工作表明，非 trapping 条件是外区域 Strichartz 估计的充分几何前提。
+
+**失效情形五：Christ-Kiselev 条件的违反。** 非齐次估计中，若共轭容许对的时间指数不满足 $\tilde{q} < q$（严格），则从齐次到非齐次的推导链条断裂。这一限制在散射理论的逆向问题中尤为关键：某些散射构造需要 $\tilde{q} = q$ 的端点估计，此时必须发展替代技术（如 Tao 的端点多线性方法）。
+
+综上所述，Strichartz 估计作为色散方程理论的核心工具，其适用范围受到容许性条件、端点正则性、线性性假设、几何条件以及时间指数严格性等多重约束。理解这些约束的精确边界，是将 Strichartz 框架成功应用于非线性色散方程研究的前提。

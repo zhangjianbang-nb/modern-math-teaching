@@ -1,0 +1,138 @@
+<h3>二、核心思想与架构：把什么换成了什么</h3>
+
+<h4>从伪微分算子到傅里叶积分算子：一次关键的替换</h4>
+
+<p>在 Hörmander (1971) 之前，处理线性偏微分算子局部性质的主力工具是伪微分算子类 $\Psi^m_{1,0}$。伪微分算子的算子表示为</p>
+
+$$Pu(x) = (2\pi)^{-n}\int_{\mathbb{R}^n} e^{i\langle x,\xi\rangle} p(x,\xi)\hat{u}(\xi)\,d\xi$$
+
+<p>其中相函数严格限于 $\phi(x,\xi) = \langle x,\xi\rangle$，即 Fourier 变换核中的标准相位。这一限制意味着：伪微分算子的奇性传播是各向同性的——若 $u$ 在某点 $x_0$ 处有奇性，则 $Pu$ 在同一位置 $x_0$ 处保留奇性，奇性不会沿任何特定方向迁移。用现代术语来说，伪微分算子的正则锥上的辛变换是恒等映射：它不改变底流形上的点，也不改变余切方向。这对于椭圆正则性理论已经足够，但对于波动方程 $\Box u = f$，初始奇性沿特征锥面（即光锥）传播，其几何轨迹由零 Hamilton 流的积分曲线决定，绝非恒等映射所能刻画。</p>
+
+<p>Hörmander 的核心替换可以概括为一句话：<strong>将相函数从固定的线性函数 $\langle x,\xi\rangle$ 替换为满足非退化条件的任意实值光滑函数 $\phi(x,\eta)$</strong>。具体而言，新的算子表示为</p>
+
+$$Au(x) = (2\pi)^{-n}\int_{\mathbb{R}^n}\int_{\mathbb{R}^n} e^{i(\phi(x,\eta) - \langle y,\eta\rangle)} a(x,\eta) u(y)\,d\eta\,dy$$
+
+<p>这里相函数 $\phi(x,\eta)$ 取代了伪微分算子中的 $\langle x,\xi\rangle - \langle y,\xi\rangle$。振幅 $a(x,\eta)$ 属于符号类 $S^m_{1,0}$，满足估计</p>
+
+$$|\partial_\eta^\alpha \partial_x^\beta a(x,\eta)| \leq C_{\alpha\beta}(1+|\eta|)^{m-|\alpha|}$$
+
+<p>对所有多重指标 $\alpha,\beta$ 成立。这一替换看似简单，实则打开了通往辛几何的大门：相函数 $\phi$ 的临界点集 $\{(x,\eta) : \nabla_\eta\phi(x,\eta) = y\}$ 定义了从正则锥流形到自身的 Lagrange 子流形，而该 Lagrange 子流形在辛结构中恰好是一个辛关系（canonical relation）。换言之，<strong>每一个 FIO 在正则锥流形上诱导一个辛锥变换</strong>，而伪微分算子仅对应于该辛变换群中的恒等元素。</p>
+
+<h4>相函数的精确条件</h4>
+
+<p>并非任意实值函数都可以充当相函数。Hörmander 对 $\phi(x,\eta)$ 施加了三个关键条件：</p>
+
+<p><strong>条件一：实值光滑性。</strong> $\phi(x,\eta)$ 是 $\mathbb{R}^n \times (\mathbb{R}^n \setminus\{0\})$ 上的实值光滑函数，且关于 $\eta$ 正齐次（通常取 $\phi(x,\lambda\eta) = \lambda\phi(x,\eta)$，$\lambda > 0$）。正齐次性保证了振荡积分在频率尺度上的适当行为。</p>
+
+<p><strong>条件二：非退化性（clean phase 条件）。</strong> 映射 $\eta \mapsto \nabla_x\phi(x,\eta)$ 的微分在临界点处非退化，即矩阵 $(\partial^2\phi/\partial x_i\partial x_j)$ 在 $\nabla_\eta\phi(x,\eta) = 0$ 的点处满秩。这一条件等价于要求相函数的 Hessian 关于 $x$ 非奇异，从而保证驻相法（stationary phase method）的渐近展开有效。</p>
+
+<p><strong>条件三：与符号类的相容性。</strong> 相函数的一阶导数 $\nabla_x\phi$ 和 $\nabla_\eta\phi$ 的增长阶数必须与振幅类的阶数兼容，以保证振荡积分的收敛性和算子的映射性质。具体地，Hörmander 要求 $\phi$ 满足</p>
+
+$$|\partial_\eta^\alpha \partial_x^\beta \phi(x,\eta)| \leq C_{\alpha\beta}(1+|\eta|)^{1-|\alpha|}$$
+
+<p>对所有 $\alpha,\beta$（$|\alpha|+|\beta| \geq 1$）成立。这恰好是 $|\langle x,\xi\rangle|$ 型相位所满足的估计的推广。</p>
+
+<h4>整体架构与模块划分</h4>
+
+<p>Hörmander 的论文构建了一个层次分明的理论架构，从符号演算的代数基础出发，逐步叠加泛函分析的估计，最终抵达微局部几何的应用。以下表格概括了各模块的核心内容与输入输出关系：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>核心对象</th>
+<th>输入</th>
+<th>输出/结论</th>
+<th>关键条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>符号类 $S^m_{\rho,\delta}$</td>
+<td>$a(x,\xi)$ 的渐近展开</td>
+<td>阶数 $m$，参数 $\rho,\delta$</td>
+<td>符号的渐近级数与余项估计</td>
+<td>$0 \leq \delta < \rho \leq 1$</td>
+</tr>
+<tr>
+<td>相函数条件</td>
+<td>$\phi(x,\eta)$ 的正齐次实值函数</td>
+<td>非退化 Hessian、导数增长估计</td>
+<td>保证驻相展开有效</td>
+<td>$\det(\partial^2\phi/\partial x_i\partial x_j) \neq 0$</td>
+</tr>
+<tr>
+<td>FIO 定义与基本性质</td>
+<td>振荡积分 $Au$</td>
+<td>相函数 $\phi$、振幅 $a \in S^m_{1,0}$</td>
+<td>$A: C_0^\infty \to C^\infty$ 连续</td>
+<td>振幅紧支或速降</td>
+</tr>
+<tr>
+<td>复合公式</td>
+<td>$A_1 \circ A_2$ 的相位合成</td>
+<td>两个 FIO 的相函数与振幅</td>
+<td>复合仍为 FIO，新振幅由渐近展开给出</td>
+<td>相位合成中的临界点为非退化</td>
+</tr>
+<tr>
+<td>伴随算子</td>
+<td>$A^*$ 的相位与振幅</td>
+<td>$A$ 的相函数 $\phi(x,\eta)$</td>
+<td>$A^*$ 的相函数为 $-\phi$（或等价地 $\bar{\phi}$）</td>
+<td>无需额外条件，自动成立</td>
+</tr>
+<tr>
+<td>$L^2$ 有界性</td>
+<td>$\|Au\|_{L^2}$ 的估计</td>
+<td>阶数 $m$、维数 $n$</td>
+<td>$m < -n/2$ 时由 Schur 引理保证有界</td>
+<td>核函数的 Schur 测试</td>
+</tr>
+<tr>
+<td>辛几何对应</td>
+<td>正则锥上的 Lagrange 流形</td>
+<td>相函数 $\phi$ 定义的临界映射</td>
+<td>FIO 诱导辛关系 $\Lambda \subset T^*(X) \times T^*(Y)$</td>
+<td>非退化条件保证 $\Lambda$ 为 Lagrange</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>复合公式：FIO 类的代数封闭性</h4>
+
+<p>复合公式是 FIO 理论中最具技术深度的结果之一。设 $A_1$ 和 $A_2$ 分别是阶数为 $m_1$ 和 $m_2$ 的 FIO，相函数分别为 $\phi_1(x,\eta)$ 和 $\phi_2(y,\xi)$。则复合算子 $A_1 \circ A_2$ 的形式核为</p>
+
+$$K(x,z) = \int\int e^{i(\phi_1(x,\eta) - \phi_2(z,\xi) + \langle y,\eta - \xi\rangle)} a_1(x,\eta) a_2(z,\xi)\,d\eta\,d\xi\,dz$$
+
+<p>对 $z$ 积分后，相位变为 $\Phi(x,z,\eta,\xi) = \phi_1(x,\eta) - \phi_2(z,\xi)$。要使驻相法适用，需要临界点集 $\nabla_\eta\phi_1 = 0$，$\nabla_\xi\phi_2 = 0$ 处的 Hessian 非退化。Hörmander 证明了，在上述条件下，$A_1 \circ A_2$ 仍是 FIO，其相函数由 $\phi_1$ 和 $\phi_2$ 的辛合成给出，新振幅属于 $S^{m_1+m_2}_{1,0}$，且主符号由两个主符号的乘积在辛流形上的拉回给出。</p>
+
+<p>这一封闭性的几何意义是深刻的：FIO 类在复合下封闭，对应于辛关系（canonical relations）的复合仍是辛关系。伪微分算子类 $\Psi^m_{1,0}$ 的封闭性是这一结果的平凡推论——恒等辛关系的复合当然是恒等辛关系。</p>
+
+<h4>伴随算子：对称结构的自动保持</h4>
+
+<p>设 $A$ 是相函数为 $\phi(x,\eta)$、振幅为 $a(x,\eta)$ 的 FIO。其形式伴随 $A^*$ 的核为 $\overline{K(y,x)}$，其中 $K(x,y)$ 是 $A$ 的核。直接计算可得</p>
+
+$$A^*u(y) = (2\pi)^{-n}\int\int e^{i(\phi(y,\eta) - \langle x,\eta\rangle)} \overline{a(y,\eta)} u(x)\,d\eta\,dx$$
+
+<p>注意相函数从 $\phi(x,\eta) - \langle y,\eta\rangle$ 变为 $\phi(y,\eta) - \langle x,\eta\rangle$，即变量 $x$ 和 $y$ 的角色互换。这在几何上对应于辛关系的转置（逆关系）。振幅 $\bar{a}(y,\eta)$ 的符号阶数不变，仍属于 $S^m_{1,0}$，因此 $A^*$ 也是同阶 FIO。这一结果的成立不需要任何额外条件——它是 FIO 定义的直接推论。</p>
+
+<h4>具体走查：从标准 Fourier 变换到径向传播</h4>
+
+<p>为了更直观地理解相函数替换的效果，考虑两个具体例子。第一个例子取 $n=2$，相函数 $\phi(x,\eta) = x_1\eta_1 + x_2\eta_2 = \langle x,\eta\rangle$，振幅 $a(x,\eta) = (1+|\eta|^2)^{m/2}$。此时算子 $A$ 退化为 Bessel 位势算子 $(I - \Delta)^{m/2}$，其相函数就是标准的线性相位。非退化条件要求 $\det(\partial^2\phi/\partial x_i\partial x_j) = \det(I_2) = 1 \neq 0$，显然满足。对应的 Hamilton 流沿坐标轴方向平移，奇性传播是平凡的——这正是伪微分算子所描述的情形。</p>
+
+<p>第二个例子取相函数 $\phi(x,\eta) = |x||\eta|$（径向情形，$n \geq 2$）。此时 $\nabla_x\phi = \frac{x}{|x>}|\eta|$，$\nabla_\eta\phi = \frac{x}{|x>}|x|$。非退化条件在 $x \neq 0$ 且 $\eta \neq 0$ 时成立。关键的几何特征是：Hamilton 流 $\dot{x} = \nabla_\eta\phi$ 沿径向方向传播，即奇性沿从原点出发的射线向外传播。这正是 $n$ 维波动方程 $\partial_t^2 u - \Delta u = 0$ 的解算子所具有的性质——初始奇性沿光锥传播，而光锥的截面恰好是球面，奇性沿径向射线向外扩展。相函数 $|x||\eta|$ 正是这一几何结构的解析体现。</p>
+
+<h4>失效条件与局限</h4>
+
+<p>FIO 理论的适用范围存在明确的边界。以下三种情况下标准框架失效：</p>
+
+<p><strong>第一，非退化条件失效。</strong> 若相函数 $\phi$ 的 Hessian $\det(\partial^2\phi/\partial x_i\partial x_j)$ 在某个正则锥流形的点上为零（即出现焦散点 caustics），则驻相法的渐近展开不再成立，$L^2$ 有界性的标准证明失效。例如，相函数 $\phi(x,\eta) = x_1^2\eta_1 + x_2\eta_2$ 在 $x_1 = 0$ 处 Hessian 退化，此时 FIO 的标准符号演算不适用，需要引入 Maslov 修正或 Fourier 积分算子沿子流形的推广。</p>
+
+<p><strong>第二，振幅类放宽后的余项控制。</strong> 若将振幅从 $S^m_{1,0}$ 放宽到 $S^m_{\rho,\delta}$ 且 $\delta > 0$，复合公式中的余项估计需要更精细的分析。具体地，当 $\delta > 0$ 时，符号的 $x$-导数增长阶数增加，导致驻相展开的余项阶数升高，复合后的振幅可能超出预期的符号类。Hörmander 在其框架中限制 $\rho = 1$，$\delta = 0$，正是为了保证符号演算的干净性。</p>
+
+<p><strong>第三，整体流形上的拓扑障碍。</strong> 在紧流形上，全局定义的相函数通常不存在（因为正则锥流形不是全局辛同构于余切丛的乘积）。FIO 的整体化需要引入 Lagrange Grassmann 流形的几何以及 Maslov 指标等上同调不变量。Hörmander 1971 年的论文主要处理局部（$\mathbb{R}^n$ 上）情形，整体流形上的 FIO 理论在后续工作中（如 Duistermaat–Hörmander 1972, 1975 系列）才逐步完善。</p>
+
+<p>总结而言，Hörmander 将相函数从固定的 $\langle x,\xi\rangle$ 替换为满足非退化条件的任意实值正齐次函数 $\phi(x,\eta)$，这一替换将算子类从各向同性的伪微分算子推广到能刻画方向性奇性传播的傅里叶积分算子。新的算子类在复合、伴随运算下封闭，在正则锥流形上诱导辛关系，其主符号具有明确的辛几何意义。相函数的非退化条件是整个理论成立的基石——失去它，驻相展开、$L^2$ 有界性、符号演算都将随之失效，理论需要根本性的扩展才能继续运作。这一核心思想的精确性与普适性，使其成为此后半个世纪微局部分析发展的引擎。</p>

@@ -1,0 +1,106 @@
+<h3>局部朗兰兹的几何化 · 核心机制</h3>
+
+<p>在前文叙述了历史脉络与主要人物之后，本节将深入局部朗兰兹几何化的核心机制，试图回答一个根本性的问题：为什么表示论的局部理论需要几何化？几何化提供了什么样的新工具，使得原先无法触及的问题变得可以处理？我们将从仿结构层（affine Springer fiber）的几何出发，经过几代数学家的接力推进，最终到达 Fargues--Scholze 几何化纲领这一当代最宏大的综合框架。</p>
+
+<h4>仿结构层与 Springer 对应</h4>
+
+<p>局部朗兰兹几何化的起点可以追溯到 1987 年 Ginzburg 的一篇开创性论文。Ginzburg 引入了仿结构层（affine Springer fiber）的概念，其定义如下。设 $G$ 是一个连通约化群，$T$ 是其极大环面，$X_*(T)$ 是共环格。给定一个共轭类 $\mathcal{O}$ 在仿李代数 $\check{\mathfrak{g}}$ 中（这里 $\check{G}$ 是对偶群），仿结构层定义为仿 Grassmann 簇中满足特定条件的所有格的交集：</p>
+
+$$\mathcal{F}\ell_{\mathcal{O}} = \{ \mathcal{F} \in \mathrm{Gr}_G \mid \mathcal{F} \text{ 满足与 } \mathcal{O} \text{ 相关的约束条件} \}$$
+
+<p>其中 $\mathrm{Gr}_G$ 是仿 Grassmann 簇，即陪集空间 $G(\mathcal{O})/G(\mathcal{O}^{\circ})$ 的无限维推广。仿结构层的几何惊人地编码了表示论信息。具体而言，Springer 对应建立了仿结构层的上同调与 Whittaker 表示之间的深层联系。设 $b$ 是仿 Grassmann 簇中的一个 $\sigma$-共轭类（$\sigma$ 为 Frobenius 自同构），则相应的 Deligne--Lusztig 层 $S_b$ 的上同调 $H^*_c(\mathcal{F}\ell_b, S_b)$ 携带了仿 Hecke 代数的作用。这一观察在 1995 年被 Kato 正式提出为局部朗兰兹的几何化纲领。</p>
+
+<h4>局部模型猜想与 Haines--Nguyen</h4>
+
+<p>几何化的一个关键步骤是将 Whittaker 条件几何化。传统的 Whittaker 泛函定义为 Hom 空间：</p>
+
+$$\mathrm{Wh}(\pi) = \mathrm{Hom}_{N}(\pi, \psi)$$
+
+<p>其中 $N$ 是上三角幺阵子群，$\psi$ 是一个非退化特征标。在几何化的语境中，Whittaker 条件转化为仿 Grassmann 簇上的一个特定层论条件。Haines 和 Nguyen 在 2020 年前后完成了对仿结构层上稳定交集上同调的计算，建立了一个关键的局部模型定理。该定理断言：对于超基本（superbasic）椭圆元素 $b$，仿结构层的上同调在适当归一化后给出了内形式（inner form）的局部朗兰兹对应。</p>
+
+<p>具体而言，设 $\mathbf{G}$ 是一个连通约化群，$b \in G(L)$ 是一个超基本元素，$E$ 是由 $b$ 定义的等参域扩张。Haines--Nguyen 的定理表明，仿结构层 $\mathcal{F}\ell_b$ 的 $\ell$-adic 上同调分解为：</p>
+
+$$H^*_c(\mathcal{F}\ell_b, \overline{\mathbb{Q}}_\ell) \cong \bigoplus_{\pi} m(\pi) \cdot \pi$$
+
+<p>其中求和遍历 $G(L)$ 的某些离散系列表示，$m(\pi)$ 是有限重数。这一结果在超基本情形下与局部朗兰兹对应完全吻合，从而为 Fargues--Scholze 纲领中的局部朗兰兹对应提供了关键的几何证据。然而，在非超基本情形下，仿结构层的几何变得更加复杂，交集上同调的计算仍然是一个活跃的研究前沿。</p>
+
+<h4>Fargues--Scholze 几何化纲领</h4>
+
+<p>2020 年前后，Fargues 和 Scholze 提出了一个雄心勃勃的纲领，旨在将局部朗兰兹对应完全几何化。该纲领的核心对象是 Fargues--Fontaine 曲线（也称几何稳态曲线），它是 $\mathbb{Q}_p$ 上的一个"万能"刚性空间，同时编码了所有素数表示的信息。</p>
+
+<p>更精确地说，设 $E$ 是一个等参域（perfectoid field），$\breve{E}$ 是其完备化代数闭包。Fargues--Fontaine 曲线 $\mathrm{Bun}_G$ 是 $G$ 的向量丛堆叠（stack）在曲线 $\mathrm{Spec}\, \breve{E}$ 上的模空间。这个堆叠的关键性质是：它的 $\ell$-adic 上同调分解为所有不可约光滑表示的直接和：</p>
+
+$$H^*_c(\mathrm{Bun}_G, \overline{\mathbb{Q}}_\ell) \cong \bigoplus_{\pi \in B(G)} H^*(K, \overline{\mathbb{Q}}_\ell)_{\pi}$$
+
+<p>其中 $B(G)$ 是 Kottwitz 集，参数化了 $G$ 的 $\sigma$-共轭类；$K$ 是与 $\pi$ 关联的适当组的紧开子群。这一分解的几何实现是纲领的核心机制：上同调的每个"块"对应一个 $L$-参数，而 Hecke 算子在这些块之间的作用精确地实现了 Langlands 对应。</p>
+
+<p>Fargues--Scholze 纲领的几何化策略可以概括为三个层次。第一层是"谱侧"：构造一个几何对象——称为 Bass 仿结构层的谱——它参数化了所有 $L$-参数的 Frobenius 半简单共轭类。第二层是"自守侧"：在 $\mathrm{Bun}_G$ 上构造一个层范畴，使得它的整体结构反映了 $G$ 的所有 $p$-adic 表示。第三层是"对应"：在这两侧之间建立一个范畴等价，即局部朗兰兹对应的几何化版本。</p>
+
+<h4>谱侧的几何：Bhatt--Scholze 与 prism 上同调</h4>
+
+<p>纲领的谱侧依赖于一系列深层的代数几何工具。Bhatt 和 Scholze 在 2022 年前后发展的 prism 上同调理论为此提供了关键基础。prism 上同调是 $\mathbb{A}_{\mathrm{inf}}$ 上同调的推广，它统一了 $p$-adic Hodge 理论中的多种上同调理论（包括 crystalline 上同调、de Rham 上同调以及它们之间的过渡上同调）。</p>
+
+<p>在 Fargues--Scholze 纲领的语境中，prism 上同调的作用体现在：它允许我们在一个统一的框架下处理 Frobenius 作用与 Galois 表示的变形问题。具体而言，设 $A_{\mathrm{inf}}$ 是 $\mathcal{O}_{\breve{E}}^{\flat}$ 的 Witt 向量环，prism $(A, \{f\})$ 提供了 $A_{\mathrm{inf}}$ 上的一类理想结构。Bhatt--Scholze 定理表明，prism 上同调满足一个基态公式（base change formula），这使得我们可以将局部朗兰兹对应中的 $\ell$-adic 实现与 de Rham 实现系统地联系起来。</p>
+
+<h4>局部朗兰兹对应的精确陈述</h4>
+
+<p>在 Fargues--Scholze 框架下，局部朗兰兹对应可以精确陈述如下。设 $G$ 是 $\mathbb{Q}_p$ 上的连通约化群，$\check{G}$ 是其 Langlands 对偶群。局部朗兰兹对应是一个从 $G(\mathbb{Q}_p)$ 的不可约光滑表示到 $\check{G}(\mathbb{C})$ 的 $L$-参数的单射映射：</p>
+
+$$\mathrm{LL}: \mathrm{Irr}(G(\mathbb{Q}_p)) \hookrightarrow \Phi(G) / \check{G}(\mathbb{C})$$
+
+<p>其中 $\Phi(G)$ 是 $L$-参数的集合，商掉了 $\check{G}(\mathbb{C})$ 的共轭作用。在几何化的版本中，这个对应被提升为一个范畴等价：</p>
+
+$$\mathrm{Sph}: \mathrm{Rep}(G(\mathbb{Q}_p)) \xrightarrow{\sim} \mathrm{QCoh}(\mathrm{LocSys}_{\check{G}})$$
+
+<p>这里左边是 $G(\mathbb{Q}_p)$ 表示的范畴，右边是 $\check{G}$ 的 Local System 堆叠上的拟凝聚层范畴。这个范畴等价的构造是 Fargues--Scholze 纲领的核心目标，目前已在某些特殊情形下得到证明。</p>
+
+<h4>Hecke 算子与几何 Satake</h4>
+
+<p>连接谱侧与自守侧的桥梁是 Hecke 算子。在经典理论中，Satake 变换将不可约表示的特征标映射到对偶群的共轭类。在几何化的版本中，这一对应通过仿 Hecke 范畴的卷积结构来实现。设 $\mathrm{Sph}_G$ 是球面 Hecke 范畴（即 $G(\mathcal{O})$-双不变层的范畴），则几何 Satake 对应建立了：</p>
+
+$$\mathrm{Satake}: \mathrm{Sph}_G \xrightarrow{\sim} \mathrm{Coh}(\mathrm{LocSys}_{\check{G}}^{\mathrm{reg}})$$
+
+<p>其中右边是对偶群 Local System 堆叠的正则部分上的凝聚层范畴。这一等价由 Gaitsgory 和 Raskin 在 2018--2021 年间完成，是 Fargues--Scholze 纲领的一块关键基石。它的关键创新在于使用了 derived algebraic geometry 的语言，将经典的 Satake 同构提升为范畴层面的等价。</p>
+
+<p>具体而言，Gaitsgory--Raskin 的定理可以表述为：球面 Hecke 范畴 $\mathrm{Sph}_G$ 与 $\check{G}$ 的 Local System 堆叠上的凝聚层范畴之间存在自然的范畴等价。这个等价与经典 Satake 同构的兼容性问题——即所谓的"经典化"（classicality）——由 Zhu 在 2001 年对 $GL_n$ 的情况首先证明，后由 Gaitsgory 和 Raskin 推广到一般的约化群。经典化的证明依赖于仿 Hecke 范畴的 Tannakian 性质以及 $p$-adic Hodge 理论的深层结果。</p>
+
+<h4>基本等变与椭圆层</h4>
+
+<p>在 Fargues--Scholze 的框架中，$\mathrm{Bun}_G$ 上的层范畴可以分解为若干"基本块"（basic locus），每个块对应 $B(G)$ 中的一个元素。对于超基本块，相应的层范畴与仿结构层的上同调密切相关。Fargues--Scholze 证明了如下基本等变定理：$\mathrm{Bun}_G$ 上的椭圆层范畴（elliptic sheaf category）与仿 Hecke 范畴的某个子范畴之间存在范畴等价。</p>
+
+<p>这一结果的意义在于：它将表示论中最难以处理的部分——超基本表示（superbasic representations）——转化为一个纯几何问题。超基本表示是局部朗兰兹对应中最微妙的对象，它们的 $L$-参数是离散系列的，而且它们的特征标公式涉及非常规的轨道积分。通过几何化，这些问题被转化为仿结构层上同调的计算，从而可以使用代数几何的工具来处理。</p>
+
+<h4>与全局 Langlands 的联系</h4>
+
+<p>局部朗兰兹的几何化不仅是一个独立的局部理论，它与全局 Langlands 纲领之间也存在着深刻的联系。在 Fargues--Scholze 的框架中，$\mathrm{Bun}_G$ 的几何与全局 Langlands 中的自守层的几何之间存在自然的类比。具体而言，$\mathrm{Bun}_G$ 上的 Hecke 特征层（Hecke eigensheaf）与全局 Langlands 中的自守形式之间存在精确的对应关系。</p>
+
+<p>V. Lafforgue 在 2002 年证明的全局 Langlands 对应（对于函数域情形）使用了类似的几何策略：他在模堆叠上构造了 Hecke 特征层，并通过遍历所有素数的 Frobenius 作用来建立全局朗兰兹对应。Fargues--Scholze 纲领可以被视为这一策略的局部化版本：它不再需要遍历所有素数，而是专注于单个素数 $p$ 处的几何结构。</p>
+
+<p>然而，局部与全局之间的精确关系仍然是一个未解的问题。一个核心的困难是：局部朗兰兹对应中的表示空间（即 $G(\mathbb{Q}_p)$ 的光滑表示范畴）与全局自守形式之间的"局部化映射"并不完全清楚。在函数域情形下，这一映射由全局到局部的 restriction map 给出，但在数域情形下，这一映射的几何描述仍然是一个开放问题。</p>
+
+<h4>当前状态与开放问题</h4>
+
+<p>截至 2024 年，Fargues--Scholze 纲领已经取得了若干重要进展，但仍有几个关键问题尚未解决：</p>
+
+<table border="1" style="border-collapse:collapse; width:100%;">
+<thead>
+<tr><th>问题</th><th>当前状态</th><th>关键困难</th></tr>
+</thead>
+<tbody>
+<tr><td>一般约化群的局部朗兰兹对应的完整几何化</td><td>部分完成（超基本情形）</td><td>非超基本块的几何描述不完整</td></tr>
+<tr><td>几何 Satake 等价的经典化</td><td>$GL_n$ 已完成（Zhu, Gaitsgory--Raskin）</td><td>例外群的情况更复杂</td></tr>
+<tr><td>模 $p$ 局部朗兰兹的几何化</td><td>初步阶段</td><td>完美空间几何尚不成熟</td></tr>
+<tr><td>与 $p$-adic Hodge 理论的精确接口</td><td>部分建立</td><td>prism 上同调的计算困难</td></tr>
+<tr><td>局部--全局兼容性</td><td>函数域情形部分已知</td><td>数域情形的几何化缺失</td></tr>
+</tbody>
+</table>
+
+<p>特别值得强调的是模 $p$ 局部朗兰兹对应的问题。经典的局部朗兰兹对应是在特征零的系数域上工作的，但在 $p$-adic 情形下，模 $p$ 表示的理论更加丰富也更加困难。Emerton 在 2010 年代发展了模 $p$ 表示的旁链理论（patching），Vieira da Silva 和 Hellmann 等人将其推广到更一般的设定。然而，模 $p$ 局部朗兰兹对应的几何化仍然是一个全新的、尚未成形的大纲。Scholze 在 2022 年的 ICM 报告中指出，完美空间几何（perfectoid geometry）可能为这一方向提供必要的技术基础，但完整的理论框架尚待建立。</p>
+
+<h4>争议与不同路线</h4>
+
+<p>并非所有数学家都认同 Fargues--Scholze 纲领是解决局部朗兰兹猜想的正确路线。一些学者（如 Haines）更倾向于通过仿结构层的显式计算来逐步逼近局部朗兰兹对应，而非追求一个统一的几何化框架。另一些学者（如 Gan）则更关注通过 $\theta$-对应和 seesaw 对偶来建立特殊情形下的朗兰兹对应，这些方法虽然不如几何化纲领那样宏大，但在某些具体情形下更为有效。</p>
+
+<p>此外，关于几何 Satake 等价的适用范围也存在争议。Gaitsgory--Raskin 的定理要求在 derived algebraic geometry 的框架下工作，这引入了无穷范畴（$\infty$-category）的技术工具。一些经典表示论学家对这些工具的必要性持保留态度，认为在传统的 1-范畴框架内也可以建立类似的结果。这一争论反映了当代数学中"derived 化"趋势的深层张力。</p>
+
+<p>从更宏观的视角来看，局部朗兰兹的几何化代表了 21 世纪算术几何的一个核心方向。它将表示论、代数几何、$p$-adic Hodge 理论和拓扑量子场论的思想熔于一炉，试图为朗兰兹纲领提供一个统一的几何基础。无论最终结果如何，这一方向已经深刻地改变了数学家思考局部朗兰兹问题的方式，并将继续影响下一代的研究。正如 Fargues 本人在 2021 年 IAS 的一次演讲中所说："几何化不仅仅是换一种语言来陈述同一个猜想——它改变了对猜想内容的理解本身。"</p>

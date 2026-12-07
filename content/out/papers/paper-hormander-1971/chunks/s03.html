@@ -1,0 +1,180 @@
+<h3>三、主公式、变量与推导</h3>
+
+<h4>3.1 振荡积分的定义与核心结构</h4>
+
+Hörmander 在本文中将傅里叶积分算子的核心表示建立在一个振荡积分之上。设 $\Omega \subset \mathbb{R}^n$ 和 $\Omega' \subset \mathbb{R}^n$ 为开集，算子 $A: C_0^\infty(\Omega) \to \mathcal{D}'(\Omega')$ 由如下公式定义：
+
+$$Au(x) = (2\pi)^{-n}\int_{\mathbb{R}^n_\eta} \int_{\mathbb{R}^n_y} e^{i(\phi(x,\eta) - \langle y,\eta\rangle)} a(x,\eta) u(y)\,d\eta\,dy$$
+
+此公式等价于
+
+$$Au(x) = (2\pi)^{-n}\int_{\mathbb{R}^n_\eta} e^{i\phi(x,\eta)} a(x,\eta) \hat{u}(\eta)\,d\eta$$
+
+其中 $\hat{u}(\eta) = \int e^{-i\langle y,\eta\rangle} u(y)\,dy$ 是 $u$ 的 Fourier 变换。两式通过 Fourier 反演公式互相转化，前者强调算子的积分核结构，后者强调算子在频率空间的乘子作用。
+
+这个公式的机制可以类比矩阵乘法来理解。在经典 Fourier 分析中，常系数微分算子 $P(D)$ 作用于 $u$ 的效果是对频率做乘法：$\widehat{Pu}(\xi) = P(\xi)\hat{u}(\xi)$。伪微分算子将乘子 $P(\xi)$ 推广为符号 $p(x,\xi)$，但频率变量 $\xi$ 与空间变量 $x$ 之间的对应关系被固定为恒等映射 $x \mapsto x$。傅里叶积分算子则将这一对应关系推广为一个一般的正则映射（canonical relation），而相函数 $\phi(x,\eta)$ 正是编码这一推广的几何对象。
+
+<h4>3.2 变量的精确含义与取值范围</h4>
+
+下面给出主公式中每个变量的精确数学含义：
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值范围</th>
+<th>维度/类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$x$</td>
+<td>输出空间变量</td>
+<td>$x \in \Omega \subset \mathbb{R}^n$</td>
+<td>$n$ 维实向量</td>
+</tr>
+<tr>
+<td>$y$</td>
+<td>输入空间变量（积分变量）</td>
+<td>$y \in \Omega' \subset \mathbb{R}^n$</td>
+<td>$n$ 维实向量</td>
+</tr>
+<tr>
+<td>$\eta$</td>
+<td>频率变量（余切方向）</td>
+<td>$\eta \in \mathbb{R}^n \setminus \{0\}$</td>
+<td>$n$ 维实向量</td>
+</tr>
+<tr>
+<td>$\phi(x,\eta)$</td>
+<td>相函数</td>
+<td>实值光滑函数</td>
+<td>$C^\infty(\Omega \times (\mathbb{R}^n \setminus 0))$</td>
+</tr>
+<tr>
+<td>$a(x,\eta)$</td>
+<td>振幅</td>
+<td>属于符号类 $S^m_{1,0}$</td>
+<td>$C^\infty(\Omega \times (\mathbb{R}^n \setminus 0))$</td>
+</tr>
+<tr>
+<td>$u$</td>
+<td>输入函数</td>
+<td>$u \in C_0^\infty(\Omega')$</td>
+<td>紧支光滑函数</td>
+</tr>
+<tr>
+<td>$\hat{u}$</td>
+<td>$u$ 的 Fourier 变换</td>
+<td>$\hat{u}(\eta) = \int e^{-i\langle y,\eta\rangle}u(y)\,dy$</td>
+<td>速降函数（Schwartz 类）</td>
+</tr>
+<tr>
+<td>$n$</td>
+<td>空间维数</td>
+<td>$n \geq 1$</td>
+<td>正整数</td>
+</tr>
+<tr>
+<td>$m$</td>
+<td>算子的阶数</td>
+<td>$m \in \mathbb{R}$</td>
+<td>实数</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>3.3 相函数的精确条件</h4>
+
+相函数 $\phi(x,\eta)$ 不是任意实值函数，它必须满足一组精心设计的条件，这些条件保证了振荡积分的收敛性、算子的有界性以及符号演算的封闭性。
+
+**条件一：实值性与光滑性。** $\phi(x,\eta)$ 在 $\Omega \times (\mathbb{R}^n \setminus 0)$ 上取实值，且 $C^\infty$ 光滑。实值性保证了 $|e^{i\phi}| = 1$，从而振荡积分的收敛性完全由振幅的衰减控制。
+
+**条件二：梯度非零条件。** 对每个固定的 $\eta \neq 0$，映射 $x \mapsto \phi(x,\eta)$ 的梯度 $\nabla_x \phi(x,\eta) \neq 0$，除非 $\eta = 0$。更精确地，Hörmander 要求：若 $\nabla_x \phi(x,\eta) = 0$，则 $d_\eta \phi(x,\eta) \neq 0$。这一非退化条件保证了临界点集是非退化的，从而驻相法（stationary phase method）可以应用。
+
+**条件三：齐次性。** 通常要求 $\phi(x,\eta)$ 关于 $\eta$ 正齐次，即 $\phi(x,\lambda\eta) = \lambda\phi(x,\eta)$ 对所有 $\lambda > 0$ 成立。这保证了算子的尺度不变性，使得符号演算中的阶数计算保持一致。
+
+**条件四：非退化 Hessian 条件（在某些表述中）。** 在伪微分算子的特例中，$\phi(x,\eta) = \langle x,\eta\rangle$，此时 $\det(\partial^2\phi/\partial x_i \partial x_j) = 0$（因为 $\phi$ 对 $x$ 是线性的）。Hörmander 的一般理论允许这种退化，但要求临界流形 $\{(x,\eta): \nabla_x \phi(x,\eta) = 0\}$ 是一个光滑的锥流形。
+
+与伪微分算子的关键区别在于：伪微分算子对应 $\phi(x,\eta) = \langle x,\eta\rangle$，此时临界点集为空（$\nabla_x \phi = \eta \neq 0$），算子的"频率对应"是平凡的恒等映射。而一般 FIO 的相函数可以是非线性的，例如 $\phi(x,\eta) = x_1\eta_1 + x_2\eta_2 + x_1^2\eta_1$，此时临界流形非平凡，算子将频率 $\eta$ 处的奇性映射到空间中的非平凡流形上。
+
+<h4>3.4 振幅的符号类与渐近展开</h4>
+
+振幅 $a(x,\eta)$ 属于 Hörmander 符号类 $S^m_{1,0}$，其定义为：对所有多重指标 $\alpha, \beta$，存在常数 $C_{\alpha\beta}$ 使得
+
+$$|\partial_\eta^\alpha \partial_x^\beta a(x,\eta)| \leq C_{\alpha\beta}(1+|\eta|)^{m-|\alpha|}$$
+
+对所有 $(x,\eta) \in K \times (\mathbb{R}^n \setminus 0)$ 成立，其中 $K$ 是 $\Omega$ 的任意紧子集。
+
+更一般地，Hörmander 在论文第一节中引入了符号类 $S^m_{\rho,\delta}$，其定义为
+
+$$|\partial_\eta^\alpha \partial_x^\beta a(x,\eta)| \leq C_{\alpha\beta}(1+|\eta|)^{m - \rho|\alpha| + \delta|\beta|}$$
+
+其中参数满足 $0 \leq \rho \leq 1$，$0 \leq \delta < 1$（在某些运算中需要 $\delta \leq \rho$ 或 $\rho + \delta > 1$ 等约束）。本文的核心工作主要在 $\rho = 1, \delta = 0$ 的情形下展开，但符号类 $S^m_{\rho,\delta}$ 的一般框架为后续推广提供了灵活性。
+
+振幅的渐近展开是 FIO 理论中一个关键技术工具。若 $a \sim a_m + a_{m-1} + a_{m-2} + \cdots$，其中 $a_{m-j} \in S^{m-j}_{1,0}$，则对应的算子 $A$ 在模 $C^\infty$ 意义下由主符号 $a_m$ 决定。具体而言，若 $a \in S^m_{1,0}$ 且 $a \sim 0$（即所有半范数为零阶以下），则 $A$ 映射 $C_0^\infty$ 到 $C^\infty$，即 $A$ 是光滑化算子。
+
+<h4>3.5 推导脉络：从伪微分算子到 FIO</h4>
+
+推导的第一个环节是回顾伪微分算子的定义。伪微分算子 $P \in \Psi^m$ 作用于 $u$ 的公式为
+
+$$Pu(x) = (2\pi)^{-n}\int e^{i\langle x,\xi\rangle} p(x,\xi)\hat{u}(\xi)\,d\xi$$
+
+这里相函数 $\phi(x,\xi) = \langle x,\xi\rangle = \sum_{j=1}^n x_j \xi_j$ 是线性的，振幅 $p(x,\xi) \in S^m_{1,0}$。此时 $\nabla_x \phi = \xi$，所以临界点集为空集（当 $\xi \neq 0$ 时梯度不为零），非退化条件自动满足。
+
+第二个环节是观察伪微分算子的局限性。考虑波动方程 $\Box u = (\partial_t^2 - \Delta_x)u = f$ 在 $\mathbb{R}^{1+n}$ 中的情形。其基本解的 Fourier 表示涉及相函数 $\phi(t,x,\xi) = t|\xi| \pm \langle x,\xi\rangle$ 类型的组合，奇性沿特征锥面 $t^2 = |x|^2$ 传播。伪微分算子的框架无法捕捉这种方向依赖的传播——它只能处理各向同性的奇性衰减。
+
+第三个环节是引入一般相函数。Hörmander 的关键观察是：若相函数 $\phi(x,\eta)$ 满足非退化条件（即 $\phi$ 在临界流形上的 Hessian 关于横向变量非退化），则驻相法仍然适用，振荡积分仍然具有良好的渐近行为。这使得算子的映射性质（如 $L^2$ 有界性）可以通过振幅的符号类来控制。
+
+具体推导如下。设 $\phi$ 满足非退化条件，考虑 $A$ 的 $L^2$ 范数。由 Plancherel 定理，
+
+$$\|Au\|_{L^2}^2 = (2\pi)^{-n}\int |Au(x)|^2\,dx$$
+
+将 $Au(x)$ 的表达式代入，交换积分次序，得到
+
+$$\|Au\|_{L^2}^2 = (2\pi)^{-n}\int\int K(x,y)\overline{K(x,z)}u(y)\overline{u(z)}\,dy\,dz\,dx$$
+
+其中积分核
+
+$$K(x,y) = (2\pi)^{-n}\int e^{i(\phi(x,\eta) - \langle y,\eta\rangle)} a(x,\eta)\,d\eta$$
+
+Schur 引理给出了 $L^2$ 有界性的一个充分条件：若存在常数 $C$ 使得
+
+$$\sup_x \int |K(x,y)|\,dy \leq C \quad \text{且} \quad \sup_y \int |K(x,y)|\,dx \leq C$$
+
+则 $\|Au\|_{L^2} \leq C\|u\|_{L^2}$。当 $m < -n/2$ 时，由 $|a(x,\eta)| \leq C(1+|\eta|)^m$ 的衰减性和非退化 Hessian 条件给出的驻相估计 $|K(x,y)| \leq C(1+|x-y|)^{-n/2}$，Schur 引理的条件得到满足。更精细的结果（如 Cotlar 引理或仿 Atiyah–Singer 方法）可以将条件放宽到 $m < 0$，但这需要更深入的振荡积分分析。
+
+<h4>3.6 走查：具体算子的验证</h4>
+
+**走查一：Bessel 位势算子。** 设 $n = 2$，取相函数 $\phi(x,\eta) = \langle x,\eta\rangle = x_1\eta_1 + x_2\eta_2$，振幅 $a(x,\eta) = (1+|\eta|^2)^{m/2}$。此时
+
+$$Au(x) = (2\pi)^{-2}\int e^{i\langle x,\eta\rangle}(1+|\eta|^2)^{m/2}\hat{u}(\eta)\,d\eta$$
+
+这正是 Bessel 位势算子 $\Lambda^m = (I - \Delta)^{m/2}$ 的定义。振幅 $a \in S^m_{1,0}$，因为 $|\partial_\eta^\alpha (1+|\eta|^2)^{m/2}| \leq C_\alpha(1+|\eta|)^{m-|\alpha|}$。相函数 $\phi = \langle x,\eta\rangle$ 满足 $\nabla_x \phi = \eta \neq 0$（当 $\eta \neq 0$），非退化条件自动满足。此算子提升 Sobolev 正则性 $m$ 阶：$\Lambda^m: H^s \to H^{s-m}$ 有界。
+
+**走查二：径向相函数。** 设 $n = 2$，取 $\phi(x,\eta) = |x||\eta|$（$x \neq 0$，$\eta \neq 0$）。这是齐次的：$\phi(x,\lambda\eta) = |x| \cdot |\lambda\eta| = |\lambda||x||\eta| = |\lambda|\phi(x,\eta)$（对 $\lambda > 0$）。梯度 $\nabla_x \phi = \frac{x}{|x|}|\eta|$，当 $\eta \neq 0$ 且 $x \neq 0$ 时不为零。对应的 Hamilton 流沿径向传播，这正是波动方程奇性沿射线传播的几何图像。
+
+**走查三：波动方程解算子。** 在 $\mathbb{R}^{1+n}$ 中，波动算子 $\Box = \partial_t^2 - \Delta_x$ 的主符号为 $p(\tau,\xi) = \tau^2 - |\xi|^2$。其 retarded 基本解的 Fourier 积分表示涉及相函数 $\phi(t,x,\xi) = t\sqrt{|\xi|^2 + \text{低阶项}} + \langle x,\xi\rangle$ 类型的结构。解算子 $E_+$ 是一个阶数为 $-1$ 的 FIO（在 $n+1$ 维时空中），其波前集满足
+
+$$WF(E_+ f) \setminus WF(f) \subset \Lambda_+$$
+
+其中 $\Lambda_+$ 是由 Hamilton 流 $\dot{x} = \nabla_\xi p$, $\dot{\xi} = -\nabla_x p$（即 $p = \tau^2 - |\xi|^2$ 给出 $\dot{t} = 2\tau$, $\dot{x} = -2\xi$, $\dot{\tau} = 0$, $\dot{\xi} = 0$）生成的 Lagrange 流形，对应于向前的光锥。
+
+<h4>3.7 边界条件与公式失效的情形</h4>
+
+主公式在以下条件下失效或需要修正：
+
+**失效一：相函数退化。** 若 $\phi$ 的临界流形 $\{(x,\eta): \nabla_x \phi(x,\eta) = 0, \eta \neq 0\}$ 非空且 Hessian $\phi''_{\eta\eta}$ 在该流形上退化（即 $\det(\partial^2\phi/\partial\eta_i\partial\eta_j) = 0$），则驻相法的标准估计失效，积分核 $K(x,y)$ 可能不再具有 $(1+|x-y|)^{-n/2}$ 型的衰减。此时 $L^2$ 有界性可能不成立。典型例子：$\phi(x,\eta) = x_1^2\eta_1$ 在 $x_1 = 0$ 处 Hessian 退化。
+
+**失效二：振幅衰减不足。** 若振幅 $a$ 不属于任何 $S^m_{1,0}$ 类（例如 $a$ 关于 $\eta$ 不衰减甚至增长），则积分可能不收敛。具体地，若 $m \geq 0$ 且相函数为线性（伪微分算子情形），算子一般不是 $L^2$ 有界的——它映射 $H^s$ 到 $H^{s-m}$，但不是 $L^2$ 到 $L^2$ 的有界映射。
+
+**失效三：相函数不满足齐次性。** 若 $\phi$ 不关于 $\eta$ 齐次，则算子的阶数概念变得模糊，符号演算中的复合公式需要修正。Hörmander 在论文中通过引入"锥上的 FIO"概念部分解决了这一问题，但整体流形上的推广需要额外的几何结构。
+
+**失效四：焦散点（caustics）。** 当 Hamilton 流的积分曲线汇聚时（如折射焦散点），Lagrange 流形可能不再是光滑子流形，标准 FIO 框架不再适用。此时需要引入 Maslov 修正或更一般的 Fourier 积分算子理论（如 Melin–Sjostrand 的 $g$ 度量框架下的推广）。
+
+**失效五：$\rho$-$\delta$ 参数约束。** 当振幅属于 $S^m_{\rho,\delta}$ 且 $\delta > 0$ 时，复合公式中的余项估计需要 $2\rho + \delta > 1$ 或类似的约束条件。若 $\rho = 0$（即振幅关于 $\eta$ 的导数不获得衰减），则标准符号演算失效。Hörmander 在论文中详细讨论了这些参数约束，确保了代数运算（复合、伴随）在符号类内的封闭性。
+
+总结而言，Hörmander 的主公式 $Au(x) = (2\pi)^{-n}\int e^{i\phi(x,\eta)}a(x,\eta)\hat{u}(\eta)\,d\eta$ 通过将相函数从线性形式 $\langle x,\eta\rangle$ 推广到一般实值非退化函数，将伪微分算子类 $\Psi^m_{1,0}$ 严格包含为一个特例，同时获得了描述奇性沿非平凡流形传播的能力。相函数的非退化条件、振幅的符号类约束、以及齐次性要求三者共同保证了振荡积分的收敛性、$L^2$ 有界性和符号演算的封闭性。当这些条件中的任何一个被违反时，标准理论框架需要被修正或扩展，这正是后续半个世纪中 Maslov 理论、scattering FIO、参数族 FIO 等推广方向的动力所在。

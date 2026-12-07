@@ -1,0 +1,109 @@
+<h3>弱解的诞生 · 算法与计算</h3>
+
+<p>在弱解理论的纯数学叙事之外，一条平行且不断壮大的研究脉络是将计算与数值模拟作为探索非线性偏微分方程解行为的实验工具。这一脉络的历史比 Leray 的弱解存在性定理（1934 年）更为古老：事实上，Galerkin 在 1930 年代提出的逼近方法本身就是弱解理论的基石，而现代数值分析则将这种"有限维逼近"思想发展为系统化的算法体系。本节将梳理从有限元方法到谱方法，再到机器学习辅助探索弱解的算法发展史，并讨论计算数学与纯数学之间既合作又紧张的复杂关系。</p>
+
+<p><strong>有限元方法与弱解的数值实现。</strong> 有限元方法（Finite Element Method, FEM）的核心思想与 Leray 的弱解构造高度平行：将无穷维的函数空间用有限维子空间逼近，在子空间上求解变分问题，然后证明逼近序列收敛到原问题的解。这一对应关系并非偶然。1960 年代，法国数学家 Lions 和意大利工程师 Strang 在各自独立的工作中建立了有限元方法与变分问题之间的严格收敛性理论。对于 Navier-Stokes 方程，有限元离散通常采用如下形式：选取速度空间 $V_h \subset H_0^1(\Omega)^d$ 和压力空间 $Q_h \subset L_0^2(\Omega)$，求解离散问题——求 $(\mathbf{u}_h, p_h) \in V_h \times Q_h$ 使得对所有测试函数满足相应的弱形式。然而，速度与压力的离散空间必须满足 inf-sup 条件（LBB 条件），否则离散格式将不稳定。这一约束条件——$$\inf_{q_h \in Q_h} \sup_{\mathbf{v}_h \in V_h} \frac{\int_\Omega q_h \, \mathrm{div}\,\mathbf{v}_h \, dx}{\|q_h\|_{L^2} \|\nabla \mathbf{v}_h\|_{L^2}} \geq \beta > 0$$——是有限元分析中最重要的稳定性条件之一，由 Brezzi（1974 年）和 Babuska（1971 年）系统阐述。</p>
+
+<p><strong>湍流模拟：从 DNS 到 LES。</strong> 在计算流体力学中，直接数值模拟（Direct Numerical Simulation, DNS）要求网格分辨率足以捕捉 Kolmogorov 尺度 $\eta = (\nu^3/\varepsilon)^{1/4}$，其中 $\varepsilon$ 是能量耗散率。对于三维湍流，所需网格点数约为 $Re^{9/4}$，其中 $Re$ 是 Reynolds 数。这意味着即使对于中等 Reynolds 数的流动，DNS 的计算量也已经超出当前超级计算机的能力。因此，大涡模拟（Large Eddy Simulation, LES）成为工程实践中的主流方法：它直接解析大尺度涡结构，而对亚格子尺度效应建模。LES 的数学基础尚不严格——亚格子模型的选择缺乏从第一性原理的推导——但它产生的数值结果与实验数据的一致性令人信服。这一"有效但非严格"的计算实践，与 Leray 弱解理论中"存在但正则性未知"的困境形成了有趣的呼应：两者都承认人类知识的边界，并在边界处寻求实用的替代方案。</p>
+
+<p><strong>谱方法与全局正则性的数值探索。</strong> 谱方法利用全局光滑基函数（Fourier 级数、Chebyshev 多项式等）展开解，对于周期性边界条件下的 Navier-Stokes 方程特别有效。1970 年代，Orszag 在 Princeton 和 NCAR 的工作开创了大气环流模型的高精度谱模拟。在 Navier-Stokes 正则性研究中，谱方法被用作一种"数值实验"工具：如果在某个有限截断的 Fourier 系统中，解在所有时间都保持光滑，那么至少在这个截断模型中不存在有限时间奇性。这种论证显然不是数学证明——截断模型与原始方程之间的误差无法严格控制——但它提供了有价值的启发式信息。</p>
+
+<p><strong>Hou 的有限时间奇性主张与计算验证。</strong> 2022 年，加州理工学院 Hou 团队宣布通过高分辨率数值模拟找到了三维轴对称 Navier-Stokes 方程（无涡量）的有限时间奇性证据。他们使用了自适应网格细化技术，将空间分辨率推进到 $2^{25}$ 量级（约三千万个网格点），并在边界附近实现了极高的拉伸比。其核心发现是：在特定初值条件下，涡量沿管状区域以自拉伸机制增长，数值解表现出 $|\omega| \sim (T^* - t)^{-\alpha}$ 的爆破行为，其中 $T^*$ 是推测的爆破时间，$\alpha$ 约为 1。这一结果引发了数学界的激烈辩论。批评者指出：（1）数值爆破可能是"近奇异"（near-singularity）而非真正的有限时间奇性，即解可能以指数慢的速度继续光滑演化而不真正爆破；（2）自适应网格的细化策略可能人为放大了奇性信号；（3）从数值证据到严格数学证明之间存在不可逾越的鸿沟。</p>
+
+<p><strong>算法与证明的认识论鸿沟。</strong> Hou 的工作暴露了一个深层的认识论问题：在非线性偏微分方程研究中，数值模拟究竟能扮演什么角色？它能否作为一种"数值实验"来指导解析证明的方向？历史上，Lorenz（1963 年）在大气对流模型中发现的混沌行为就是数值实验引领数学发现的经典案例——尽管那里的对象是常微分方程系统而非偏微分方程。对于 Navier-Stokes 方程，数值模拟的价值目前主要体现在三个方面：第一，帮助猜测解的定性行为（如爆破的速率和空间结构）；第二，为解析证明提供"试错"的靶标；第三，发现新的物理现象以激发新的数学问题。</p>
+
+<p><strong>计算方法在弱解理论中的其他应用。</strong> 除了直接模拟，计算方法还被用于验证解析不等式的最优常数、探索函数空间嵌入的尖锐形式、以及发现反例。例如，通过数值优化方法寻找使某个 Sobolev 不等式取等号的极值函数，可以帮助判断不等式是否可达、极值函数是否具有特殊结构。在凸积分理论（convex integration）的研究中，数值方法被用于可视化 Buckmaster 和 De Lellis 等人构造的"病态解"的行为模式，帮助直觉理解这些反直觉的数学对象。</p>
+
+<p>下面总结弱解计算研究中的主要方法及其数学地位：</p>
+
+<table style="width:100%; border-collapse:collapse; margin:1em 0;">
+<thead>
+<tr style="background-color:#f0f0f0;">
+<th style="border:1px solid #ccc; padding:8px; text-align:left;">方法</th>
+<th style="border:1px solid #ccc; padding:8px; text-align:left;">核心思想</th>
+<th style="border:1px solid #ccc; padding:8px; text-align:left;">数学严格性</th>
+<th style="border:1px solid #ccc; padding:8px; text-align:left;">代表性成果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #ccc; padding:8px;">有限元方法</td>
+<td style="border:1px solid #ccc; padding:8px;">分片多项式逼近弱形式</td>
+<td style="border:1px solid #ccc; padding:8px;">收敛性可严格证明</td>
+<td style="border:1px solid #ccc; padding:8px;">Ciarlet（1978）系统理论</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc; padding:8px;">谱方法</td>
+<td style="border:1px solid #ccc; padding:8px;">全局基函数展开</td>
+<td style="border:1px solid #ccc; padding:8px;">截断误差可控但截断本身非原始方程</td>
+<td style="border:1px solid #ccc; padding:8px;">Orszag（1970s）大气建模</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc; padding:8px;">大涡模拟（LES）</td>
+<td style="border:1px solid #ccc; padding:8px;">解析大尺度、建模小尺度</td>
+<td style="border:1px solid #ccc; padding:8px;">亚格子模型缺乏第一性原理推导</td>
+<td style="border:1px solid #ccc; padding:8px;">Smagorinsky（1963）模型</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc; padding:8px;">自适应网格细化（AMR）</td>
+<td style="border:1px solid #ccc; padding:8px;">在奇性区域局部加密网格</td>
+<td style="border:1px solid #ccc; padding:8px;">细化策略可能引入人为偏差</td>
+<td style="border:1px solid #ccc; padding:8px;">Hou（2022）奇性搜索</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc; padding:8px;">机器学习辅助</td>
+<td style="border:1px solid #ccc; padding:8px;">神经网络拟合解或发现方程结构</td>
+<td style="border:1px solid #ccc; padding:8px;">黑箱性质，可解释性有限</td>
+<td style="border:1px solid #ccc; padding:8px;">Raissi（2019）PINN</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>机器学习与弱解探索的新前沿。</strong> 2019 年以来，物理信息神经网络（Physics-Informed Neural Networks, PINN）由 Raissi、Perdikaris 和 Karniadakis 提出，将偏微分方程的约束嵌入神经网络的损失函数中。对于 Navier-Stokes 方程，PINN 方法可以近似求解低 Reynolds 数下的流动问题，但在高 Reynolds 数或接近奇性的区域，其表现尚不令人满意。一个根本性的困难在于：当解具有多尺度结构或接近奇性时，神经网络的表达能力和训练稳定性都面临严峻挑战。2021 年，Berner、Gross 和 Teufel 等人从理论上分析了 PINN 的逼近能力，指出对于具有有限时间奇性的解，标准 PINN 框架可能无法有效逼近——因为损失函数的景观在高梯度区域变得极为崎岖。</p>
+
+<p><strong>计算复杂性与弱解的理论限制。</strong> 一个常被忽视的问题是：即使我们有了无限强大的计算机，数值模拟能否"解决"Navier-Stokes 正则性问题？答案很可能是否定的，原因有三。第一，Navier-Stokes 方程的解算子是非线性且非压缩的，长时间积分的误差累积无法通过简单的收敛阶估计来控制。第二，有限时间奇性的判定本质上是一个关于无穷维函数空间的命题，而任何数值方法都只能处理有限维信息。第三，即使数值方法在有限时间内给出了一致有界的证据，这也只能排除"在计算时间窗口内发生奇性"的可能性，而不能排除在更长时间尺度上奇性悄然形成。这种认识论限制意味着：计算方法是探索弱解的宝贵工具，但永远不能替代严格的数学证明。</p>
+
+<p><strong>从计算到解析：一个历史案例。</strong> 值得指出的是，计算与解析之间存在建设性的反馈回路。1970 年代，Manneville 和 Pomeau 通过数值模拟发现了对流不稳定性中的间歇性现象，这一发现直接启发了数学物理学家研究间歇性对湍流统计性质的修正。在 Navier-Stokes 领域，Hou 的数值工作（2022 年）虽然未构成数学证明，但它精确地刻画了涡管自拉伸的几何机制，为后续解析研究提供了明确的目标：如果能证明在轴对称无涡量条件下涡量满足某个特定的微分不等式，就可以严格证明爆破。这种"数值发现机制、解析证明不等式"的模式，可能是未来攻克 Navier-Stokes 正则性问题的最现实路径。</p>
+
+<p><strong>开源计算平台与可重复性危机。</strong> 2020 年代以来，计算数学领域经历了"可重复性危机"的冲击。在 Navier-Stokes 数值研究方面，不同团队使用的代码往往是不公开的，网格细化策略和边界条件处理方式缺乏标准化描述，使得独立验证变得困难。Hou 的 2022 年工作之所以引发巨大关注，部分原因正是团队公开了其代码和模拟数据，允许其他研究者独立检验其结果。2023 年，多个独立团队尝试复现 Hou 的爆破场景，结果呈现出有趣的分歧：部分团队确认了涡量的快速增长，但在更高分辨率下，增长率似乎趋于饱和而非发散到无穷。这一争论至今未有定论，但它凸显了计算数学中可重复性和标准化协议的重要性。</p>
+
+<p>下面给出几个关键的 Reynolds 数阈值及其对应的计算挑战：</p>
+
+<table style="width:100%; border-collapse:collapse; margin:1em 0;">
+<thead>
+<tr style="background-color:#f0f0f0;">
+<th style="border:1px solid #ccc; padding:8px; text-align:left;">Reynolds 数范围</th>
+<th style="border:1px solid #ccc; padding:8px; text-align:left;">流动状态</th>
+<th style="border:1px solid #ccc; padding:8px; text-align:left;">DNS 所需网格量级</th>
+<th style="border:1px solid #ccc; padding:8px; text-align:left;">数学理论覆盖程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #ccc; padding:8px;">$Re < 2300$（管流）</td>
+<td style="border:1px solid #ccc; padding:8px;">层流</td>
+<td style="border:1px solid #ccc; padding:8px;">$10^6$ 以下</td>
+<td style="border:1px solid #ccc; padding:8px;">线性稳定性理论完整</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc; padding:8px;">$2300 < Re < 10^4$</td>
+<td style="border:1px solid #ccc; padding:8px;">转捩至弱湍流</td>
+<td style="border:1px solid #ccc; padding:8px;">$10^8 - 10^{10}$</td>
+<td style="border:1px solid #ccc; padding:8px;">弱解存在，正则性未知</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc; padding:8px;">$10^4 < Re < 10^6$</td>
+<td style="border:1px solid #ccc; padding:8px;">充分发展湍流</td>
+<td style="border:1px solid #ccc; padding:8px;">$10^{12}$ 以上（超出当前能力）</td>
+<td style="border:1px solid #ccc; padding:8px;">仅有 Leray 弱解，无唯一性保证</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc; padding:8px;">$Re > 10^6$</td>
+<td style="border:1px solid #ccc; padding:8px;">高 Reynolds 湍流</td>
+<td style="border:1px solid #ccc; padding:8px;">不可计算</td>
+<td style="border:1px solid #ccc; padding:8px;">Kolmogorov 理论为物理猜想</td>
+</tr>
+</tbody>
+</table>
+
+<p>综合来看，算法与计算方法在弱解理论中的角色可以概括为三个层次：第一层是"工程工具"——为流体动力学应用提供实用的数值解；第二层是"数学实验台"——帮助研究者理解解的定性行为和可能出现的病态现象；第三层是"证明辅助"——通过计算验证某些解析估计的尖锐性或发现反例。目前，Navier-Stokes 正则性问题主要处于第二层和第三层之间：数值模拟已经能够强烈暗示有限时间奇性的存在，但从"强烈暗示"到"严格证明"的跨越仍然需要根本性的新概念和新方法。这一跨越的实现，可能既需要更强大的计算能力，更需要更深刻的数学洞察——而后者，目前仍是人类独有的成就。</p>

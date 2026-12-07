@@ -1,0 +1,96 @@
+<h3>光滑结构的裂缝 · 算法与计算</h3>
+
+<p>Donaldson 理论在 1983 年宣告了一个改变几何拓扑格局的事实：闭单连通四维流形上的光滑结构可以被规范场论精确探测。然而，从存在性定理到可操作的计算工具，中间横亘着漫长的技术鸿沟。本段聚焦于这一鸿沟的另一侧——算法、计算与数值验证——梳理从理论到实践的关键节点，并指出当前计算能力与理论深度之间的不对称性。</p>
+
+<h4>一、Donaldson 不变量的计算复杂性</h4>
+
+<p>Donaldson 不变量的定义本身就是一个有限维近似过程。设 $X$ 是闭单连通光滑四维流形，$b_2^+(X) > 1$，$R \subset H^2(X;\mathbb{Z})$ 是一个选取了正定向的二维子空间。对于度量 $g$ 和扰动项 $\eta$，考虑反自对偶（ASD）模空间 $M(k,g,\eta)$ 的紧化，取其零维部分（即可约解的模空间），通过有向计数得到不变量：</p>
+
+$$q_R(X,g,\eta) = \sum_{[A] \in M_0} (-1^{idx(A)})$$
+
+<p>其中 $idx(A)$ 是反自对偶变形算子的指标。关键困难在于：这个计数依赖于度量 $g$ 和扰动 $\eta$ 的选取，必须证明在 $b_2^+ > 1$ 的条件下不存在壁-crossing 现象，不变量才真正良定义。Taubes 在 1996 年的突破性工作表明，当 $b_2^+ = 1$ 时，Donaldson 不变量会发生跳跃，跳跃量由一个显式的修正项给出。这使得 $b_2^+ = 1$ 的流形成为一个本质上不同的、更难处理的范畴。</p>
+
+<p>从计算角度看，Donaldson 不变量的原始定义几乎不可直接数值实现。ASD 方程是一个非线性椭圆偏微分方程组，其解空间是无穷维的；模空间的紧化涉及奇点分析与泛圈（bubbling）现象的几何描述。没有任何已知的算法能够在有限步骤内完成从选取度量到输出整数不变量的全过程。这促使数学家转向寻找可计算的等价物。</p>
+
+<h4>二、Fintushel-Stern 的结替换与手术计算</h4>
+
+<p>1994 年至 2000 年间，Fintushel 与 Stern 发展了一套系统的手术工具，使得大量四维流形的 Donaldson 不变量可以通过代数拓扑的已知量来计算。其核心思想是结替换（knot surgery）：给定嵌入在四维流形中的环面 $T^2$，可以用一个沿 $T^2$ 的纤维结手术来替换它，得到新的光滑流形。</p>
+
+<table border="1" style="border-collapse: collapse; margin: 1em 0;">
+<thead>
+<tr><th>手术类型</th><th>操作描述</th><th>对不变量的效果</th><th>代表年份</th></tr>
+</thead>
+<tbody>
+<tr><td>环面结手术</td><td>沿嵌入的 $T^2$ 做纤维结 $K$ 替换</td><td>Donaldson 不变量乘以结的 Alexander 多项式在特定点的值</td><td>1996</td></tr>
+<tr><td>对数变换</td><td>沿 $T^2$ 做 $-1/n$ 的 Dehn 填充替换</td><td>产生无穷多个同胚但不同光滑的结构</td><td>1996</td></tr>
+<tr><td>链环替换</td><td>将 $T^2$ 替换为高亏格曲面</td><td>与 Heegaard Floer 同调联系</td><td>2004</td></tr>
+<tr><td>r-变换</td><td>沿 Lefschetz 纤维做逆手术</td><td>构造简单的纤维流形</td><td>1997</td></tr>
+</tbody>
+</table>
+
+<p>这些手术操作的力量在于：它们将分析性的 Donaldson 不变量问题转化为低维拓扑中的结不变量计算。例如，若 $X$ 是一个 K3 曲面，沿正则环面做 $K$-结手术得到 $X_K$，则 $X_K$ 与 $X$ 同胚（作为拓扑流形），但光滑不变量 $q(X_K)$ 与 $q(X)$ 的关系由结的信息编码。这种"同胚不同光滑"的显式构造，是 Freedman 分类定理与 Donaldson 定理交汇的具体体现。</p>
+
+<h4>三、Seiberg-Witten 理论的计算优势</h4>
+
+<p>1994 年 Witten 的物理论文引发了数学界的革命性转向。Seiberg-Witten 方程组比 ASD 方程简单得多——它涉及一个 Spin$^c$ 结构下的旋量场和联络场的耦合系统：</p>
+
+$$\begin{cases} D_A \psi = 0 \\ F_A^+ = q(\psi) \end{cases}$$
+
+<p>其中 $D_A$ 是 Dirac 算子，$F_A^+$ 是曲率的自对偶部分，$q(\psi)$ 是旋量的二次型。这个方程组的关键优势在于：解空间总是紧致且维数有限（由指标定理给出），不存在 ASD 模空间中令人头疼的泛圈问题。因此，Seiberg-Witten 不变量在理论上更容易定义，在计算上也更可行。</p>
+
+<p>具体而言，Seiberg-Witten 不变量 $SW(X,\mathfrak{s})$ 定义为零维 moduli space 的有向计数。对于许多具体的四维流形——如复曲面、超曲面、Lefschetz 纤维化——可以通过代数几何的方法精确计算。Morgan-Szabo-Taubes-Witten（1998）的系统计算表明，对于亏格 $g$ 的光滑代数曲面，其 Seiberg-Witten 不变量完全由规范类的自交数决定。</p>
+
+<h4>四、Heegaard Floer 同调：可计算的不变量</h4>
+
+<p>2000 年代初，Ozsvath 与 Szabo 建立的 Heegaard Floer 同调 $HF$ 代表了四维拓扑计算能力的质的飞跃。与 Donaldson 不变量不同，$HF$ 的定义完全基于三维流形上的 Heegaard 分解，其生成元是某个 Lagrangian 相交点的集合，微分通过计数伪全纯曲线（但在二维模空间中，这使得计算可以组合化）。</p>
+
+<p>$HF$ 的可计算性来自其组合描述。对于三维流形 $Y$ 的 Heegaard 分解 $(\Sigma, \boldsymbol{\alpha}, \boldsymbol{\beta})$，链复形的微分可以写成：</p>
+
+$$\partial \mathbf{x} = \sum_{\mathbf{y} \in \mathbb{T}_\alpha \cap \mathbb{T}_\beta} \sum_{\phi \in \pi_2(\mathbf{x},\mathbf{y})} \# \widehat{\mathcal{M}}(\phi) \cdot \mathbf{y}$$
+
+<p>其中 $\widehat{\mathcal{M}}(\phi)$ 是 Maslov 指标为 1 的模空间。关键在于，当 Maslov 指标小于等于 1 时，这些计数可以通过网格上的组合算法完成，无需解析地处理偏微分方程。Duncan-Haynes-Thorngren-Vela-Vick-Verify（2014）等作者开发了高效的计算机实现，使得亏格 2 以上三维流形的 $HF$ 计算成为可能。</p>
+
+<table border="1" style="border-collapse: collapse; margin: 1em 0;">
+<thead>
+<tr><th>不变量类型</th><th>定义维度</th><th>可计算性</th><th>探测能力</th><th>主要困难</th></tr>
+</thead>
+<tbody>
+<tr><td>Donaldson 不变量</td><td>4</td><td>极低</td><td>光滑结构</td><td>ASD moduli 的紧化与正则性</td></tr>
+<tr><td>Seiberg-Witten 不变量</td><td>4</td><td>中等</td><td>光滑结构</td><td>Spin$^c$ 结构的枚举</td></tr>
+<tr><td>Heegaard Floer 同调</td><td>3</td><td>较高（组合化）</td><td>三维拓扑</td><td>Heegaard 分解的亏格</td></tr>
+<tr><td>瞬子 Floer 同调</td><td>3</td><td>极低</td><td>三维拓扑（与四维联系）</td><td>可约解的处理</td></tr>
+<tr><td>$s$-不变量</td><td>3</td><td>中等</td><td>三维拓扑</td><td>需要 $HF$ 或 Khovanov 同调</td></tr>
+</tbody>
+</table>
+
+<p>这张表格揭示了一个重要的层级结构：三维不变量的可计算性通常高于四维不变量，但三维不变量可以通过多种方式"提升"到四维信息。最经典的联系是 Ozsvath-Szabo 的工作（2005）：四维流形的 $d$-不变量（Heegaard Floer 同调的绝对 $Gr$-分次中的数值）可以给出其光滑结构的约束，这些约束在某些情况下与 Seiberg-Witten 不变量等价。</p>
+
+<h4>五、Khovanov 同调与 $s$-不变量的组合计算</h4>
+
+<p>2019 年前后，$s$-不变量的计算经历了一次范式转换。Ozsvath-Szabo 最初定义的 $s$-不变量通过 Heegaard Floer 同调计算，而 Khovanov 同调的组合性质使其在扭结与链环的计算中具有优势。Hom-Lipshitz-Sarkar（2017）将 Khovanov 同调提升为同伦型不变量（稳定同伦型），使得 $s$-不变量的计算可以部分通过 Khovanov 同调的谱序列来完成。</p>
+
+<p>对于交错的扭结，$s$-不变量可以通过 Khovanov 同调的 bigraded Euler characteristic 的边界直接读出。具体地，对于交错扭结 $K$：</p>
+
+$$s(K) = 2 \cdot a_{max} - 2 \cdot n$$
+
+<p>其中 $a_{max}$ 是 Khovanov 同调的最高 $q$-分次的最大 $j$-分次，$n$ 是交叉点数。这使得大量扭结的 $s$-不变量可以在普通计算机上用 Mathematica 或 Sage 计算。结合 Dunfield-Gabai-Thurston 的表示论方法，数千个双曲三维流形的 $s$-不变量已经被计算并编入数据库。</p>
+
+<h4>六、四维流形的数值实验与猜想验证</h4>
+
+<p>尽管四维光滑结构的完整分类被证明是不可判定的（计算不可达），但针对具体流形的不变量计算仍然可以验证重要猜想。一个显著的例子是"光滑 Poincare 猜想"的数值证据：数学家们通过计算验证，对于所有已知的候选反例（如 E8 流形、$\mathbb{CP}^2$ 的伪自由对合商等），Donaldson 理论或 Seiberg-Witten 理论确实能区分其光滑结构。</p>
+
+<p>E8 流形是一个特别有启发性的例子。它是 $E_8$ 格对应的拓扑四维流形，唯一 admitting 一个拓扑结构但没有光滑结构。这个事实本身无法通过直接计算验证——它依赖于 Donaldson 定理的间接论证：若 E8 流形有光滑结构，则其签名为 8，由 Rokhlin 定理应为偶的，但 intersection form 的解析指标条件被违反。这里的"计算"是理论推演而非数值模拟。</p>
+
+<p>更近期的数值工作集中在四维流形的 Morse 理论不变量上。Kronheimer-Mrowka（2020）证明了每个闭单连通四维流形（满足 $b_2^+ > 1$）的 Donaldson 形式可以被其瞬子 Floer 同调完全决定。这一结果暗示了一种可能的计算路径：如果能有效计算瞬子 Floer 同调，就能间接获得 Donaldson 不变量的信息。然而，瞬子 Floer 同调的实际计算至今仍是开放问题——Mrowka-Ozsvath-Szabo（2021--2023 预印本）在这一方向上取得了重要进展，但完整算法尚未实现。</p>
+
+<h4>七、当前计算瓶颈与未来方向</h4>
+
+<p>总结当前状态，四维规范场理论的计算面临以下瓶颈：</p>
+
+<p><strong>第一，无穷维分析的离散化。</strong> ASD 方程和 Seiberg-Witten 方程的解空间是无穷维的，任何数值离散化都必须处理网格收敛与规范固定的双重问题。虽然 Yang（2019）和 Gong-Jia-Han（2022）等作者尝试用有限元方法近似四维流形上的规范场，但这些方法主要用于理论物理中的格点规范理论，尚未与 Donaldson 不变量的数学定义建立严格联系。</p>
+
+<p><strong>第二，模空间几何的组合化。</strong> Heegaard Floer 同调的成功表明，当模空间的维数足够低时，解析计数可以被组合算法替代。对于四维规范场的 moduli space，目前尚不存在类似的组合化方案。一个可能的出路是通过 Donaldson 不变量的"族版本"——将其视为参数空间的层——来降低单个计算的维数。</p>
+
+<p><strong>第三，三维到四维的信息传递。</strong> 当前最有效的计算策略是"降维"：通过计算三维不变量（如 $HF$、$s$-不变量）来获取四维信息。Ozsvath-Stipsicz-Szabo 的 $s$-不变量四维版（$\overline{s}$-不变量）在 2021 年前后已经被用于证明一些具体的光滑结构存在性结果。但这条路径的局限性在于：它只能探测部分光滑结构信息，无法完全替代四维不变量。</p>
+
+<p>从更宏观的视角看，四维流形的算法理论代表了一种深层的张力：理论上，光滑结构的分类是不可判定的（Donaldson 不变量的计算编码了不可判定问题的信息）；实践中，大量具体案例仍然可以被处理。这种"理论不可判定但实践可计算"的格局，与群论中的字问题、拓扑学中的流形识别问题形成了有趣的平行。裂缝中的计算之光，既照亮了可以到达的地方，也标示出永远无法逾越的边界。</p>

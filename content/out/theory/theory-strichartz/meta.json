@@ -1,0 +1,56 @@
+{
+ "id": "theory-strichartz",
+ "title": "Strichartz 估计与色散",
+ "direction": "pa",
+ "prereq": [
+  "theory-sobolev"
+ ],
+ "plain": "Strichartz 估计是色散方程（如 Schrödinger 方程和波动方程）解的一种时空可积性估计。其核心思想是：由于色散效应，自由演化算子 $e^{it\\Delta}$ 作用在初始数据上后，解在时间和空间方向上会获得额外的可积性，超出能量守恒所给出的 $L^2_x$ 控制。具体而言，对于 $n$ 维空间中的 Schrödinger 方程，解算子 $e^{it\\Delta}$ 将初始数据从 Sobolev 空间 $\\dot{H}^s$ 映射到混合时空范数 $L^q_t L^r_x$ 中。Strichartz 对 $(q,r)$ 需满足维数相容条件 $2/q + n/r = n/2$。这类估计是非线性色散方程局部适定性理论和散射理论的基本工具，在临界正则性理论中尤为关键。",
+ "definition": "设 $n \\geq 1$，Schrödinger 群 $e^{it\\Delta}$ 作用于 $\\mathbb{R}^n$ 上的函数。称一组指标对 $(q, r)$ 和 $(a, b)$ 为 Schrödinger-admissible（容许的），若满足 $2/q + n/r = n/2$ 且 $2/a + n/b = n/2$，其中 $q, r, a, b \\in [2, \\infty]$。Strichartz 估计断言：对满足上述容许条件的指标对，存在常数 $C > 0$ 使得齐次估计 $$\\|e^{it\\Delta}u_0\\|_{L^q_t L^r_x} \\leq C\\|u_0\\|_{L^2}$$ 成立，且更一般的非齐次形式 $$\\left\\|\\int_0^t e^{i(t-\\tau)\\Delta}f(\\tau)\\,d\\tau\\right\\|_{L^q_t L^r_x} \\leq C\\|f\\|_{L^{\\tilde{q}'}_t L^{\\tilde{r}'}_x}$$ 也对共轭容许对 $({\\tilde{q}}, {\\tilde{r}})$ 成立。当初始数据属于 $\\dot{H}^s$ 时，$s$ 由标度关系 $s = n/2 - n/r$ 确定。",
+ "formula": "$$\\|e^{it\\Delta}u_0\\|_{L^q_t(\\mathbb{R})L^r_x(\\mathbb{R}^n)} \\leq C\\|u_0\\|_{\\dot{H}^s(\\mathbb{R}^n)}, \\quad s = \\frac{n}{2} - \\frac{n}{r}, \\quad \\frac{2}{q} + \\frac{n}{r} = \\frac{n}{2}$$",
+ "variables": [
+  {
+   "sym": "n",
+   "meaning": "空间维数，$n \\geq 1$"
+  },
+  {
+   "sym": "q, r",
+   "meaning": "时空 Lebesgue 指数，满足容许性条件 $2/q + n/r = n/2$"
+  },
+  {
+   "sym": "s",
+   "meaning": "Sobolev 正则性指标，由标度关系 $s = n/2 - n/r$ 给出"
+  },
+  {
+   "sym": "e^{it\\Delta}",
+   "meaning": "自由 Schrödinger 演化算子（色散群）"
+  },
+  {
+   "sym": "u_0",
+   "meaning": "初始数据，属于 $\\dot{H}^s(\\mathbb{R}^n)$"
+  },
+  {
+   "sym": "L^q_t L^r_x",
+   "meaning": "混合时空范数：先取 $x$ 方向 $L^r$ 范数，再取 $t$ 方向 $L^q$ 范数"
+  },
+  {
+   "sym": "C",
+   "meaning": "仅依赖于 $n, q, r$ 的隐含常数"
+  }
+ ],
+ "derivation": "Strichartz 估计的推导基于两大支柱：频域局部化与插值。首先，由色散关系 $|\\xi|^2$ 可得频域局部化估计（Tao-Tarula 或标准频域分解法）：将频率空间分解为频率为 $2^k$ 的 Littlewood-Paley 块 $\\Delta_k$，则对每个块有离散 Strichartz 估计 $$\\|e^{it\\Delta}\\Delta_k u_0\\|_{L^q_t L^r_x} \\lesssim 2^{k\\sigma(q,r)}\\|\\Delta_k u_0\\|_{L^2}$$ 其中 $\\sigma(q,r) = n/2 - n/r$。对块指标应用 $\\ell^2$ 求和（Cotlar 引理或向量值 Plancherel），即得齐次估计。对于端点情形 $r = 2n/(n-2)$（当 $n \\geq 3$），需要 Kenig-Ponce-Vega 或 Kenig-Merle 的精细分析。非齐次估计通过对时间方向应用 Christ-Kiselev 引理（或 Tao 的端点方法）从齐次形式推出。最后，$\\dot{H}^s$ 版本通过算子 $|\\nabla|^s$ 的交换性得到。",
+ "example": "考虑 $n = 3$ 维 Schrödinger 方程 $i\\partial_t u + \\Delta u = 0$。取容许对 $(q, r) = (\\infty, 2)$，此时 $2/q + 3/r = 0 + 3/2 = 3/2$ 满足条件，对应 $s = 0$，即能量估计 $\\|u\\|_{L^\\infty_t L^2_x} \\lesssim \\|u_0\\|_{L^2}$。另一个重要容许对为 $(q, r) = (2, 6)$：$2/2 + 3/6 = 1 + 1/2 = 3/2$，对应 $s = 0$，给出 $\\|u\\|_{L^2_t L^6_x} \\lesssim \\|u_0\\|_{L^2}$。对于非线性项 $|u|^2 u$（三维立方 NLS），临界正则性对应 $\\dot{H}^{s_c}$ 其中 $s_c = 3/2 - 3/2 = 0$，因此这是能量临界问题。取 $(q,r) = (4, 12)$：$2/4 + 3/12 = 1/2 + 1/4 = 3/4 \\neq 3/2$，不满足容许条件，故该对不可用。",
+ "pseudocode": "# Strichartz 容许对验证与正则性计算\nimport numpy as np\n\ndef check_admissible(q, r, n):\n    \"\"\"检查 Schrödinger 容许条件\"\"\"\n    condition = 2/q + n/r\n    target = n / 2\n    return np.isclose(condition, target)\n\ndef sobolev_exponent(n, r):\n    \"\"\"计算标度正则性 s = n/2 - n/r\"\"\"\n    return n/2 - n/r\n\n# 3维验证\nn = 3\npairs = [(2, 6), (np.inf, 2), (4, 12)]\nfor q, r in pairs:\n    adm = check_admissible(q, r, n)\n    s = sobolev_exponent(n, r)\n    print(f\"(q,r)=({q},{r}): admissible={adm}, s={s}\")",
+ "limits": [
+  "容许性条件 $2/q + n/r = n/2$ 是必要条件，不满足此条件的指标对无法获得 Strichartz 估计",
+  "端点情形（如 $n=2$ 时 $r = \\infty$）在经典理论中不成立，需要额外对数修正（Keel-Tao 方法可处理部分端点）",
+  "估计仅在自由（线性）演化下成立，非线性方程中需通过压缩映射或端点 Strichartz 框架进行微扰处理",
+  "Christ-Kiselev 引理要求 $\\tilde{q} < q$（严格），因此非齐次估计在端点 $\\tilde{q} = q$ 处不自动成立",
+  "外区域或曲面上的 Strichartz 估计可能需要额外的几何条件（如非 trapping 条件）"
+ ],
+ "system_note": "本估计可推广至波动方程（需 $s$ 损失 $1/2$ 导数）及更高阶色散方程 $e^{it|\\nabla|^\\alpha}$，容许条件相应变为 $\\alpha/q + n/r = n/2$。",
+ "papers": [
+  "paper-decoupling-2015",
+  "paper-kakeya-2025"
+ ]
+}

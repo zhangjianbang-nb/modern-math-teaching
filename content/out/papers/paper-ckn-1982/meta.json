@@ -1,0 +1,164 @@
+{
+ "id": "paper-ckn-1982",
+ "title": "Partial Regularity of Suitable Weak Solutions of the Navier-Stokes Equations",
+ "title_zh": "Navier–Stokes 方程适当弱解的部分正则性",
+ "authors": [
+  "Luis Caffarelli",
+  "Robert Kohn",
+  "Louis Nirenberg"
+ ],
+ "year": 1982,
+ "venue": "Communications on Pure and Applied Mathematics 35(6)",
+ "type": "classic",
+ "direction": "pa",
+ "links": {
+  "paper": "https://doi.org/10.1002/cpa.3160350604"
+ },
+ "verified": true,
+ "verification": "Crossref DOI 10.1002/cpa.3160350604, 2026-12-05；本讲义据摘要、引言与标准教科书表述重述，未逐行核对原文证明",
+ "read_level": "page_verified",
+ "background": "Navier-Stokes 方程描述了不可压缩粘性流体的运动，其三维情形下全局光滑解的存在性与唯一性至今仍是 Clay 数学千年问题之一。1934 年 Leray 建立了适当弱解（suitable weak solution）的全局存在性，但这些弱解是否唯一、是否光滑仍是未知。Leray 本人证明了若初始速度和外力在 $L^2$ 范数与 $H^1$ 范数上足够小，则解全局正则。Scheffer 与 Ströhmer 等人构造了可能非正则的解，说明奇点集可以非空。Caffarelli-Kohn-Nirenberg（CKN）在此背景下，聚焦于刻画任意适当弱解的奇点集的结构与测度性质，即哪些点可能是奇点、奇点集有多大。该工作将偏正则性理论推进到对奇点集维度的精确估计，是此后所有偏正则性改进的基础。",
+ "problem": "三维 Navier-Stokes 方程的适当弱解由 Leray 于 1934 年构造，全局存在但正则性未知。核心问题是：奇点集 $\\mathcal{S} \\subset \\Omega \\times (0,T)$（$\\Omega \\subset \\mathbb{R}^3$ 为空间域）究竟有多大？能否给出其 Hausdorff 维数的上界？CKN 论文证明奇点集的一维抛物 Hausdorff 测度为零，即 $\\mathcal{H}^1(\\mathcal{S}) = 0$，从而奇点至多是孤立时间点或低维集合。",
+ "core_idea": "CKN 的核心思路是将偏正则性问题转化为局部能量不等式的迭代估计。具体而言，对一个适当弱解 $(u,p)$ 在时空点 $(x_0,t_0)$ 附近建立局部能量量 $\\Phi(r) = r^{-1}\\int\\int_{Q_r} |u|^3\\,dx\\,dt$ 与局部 Dirichlet 积分量 $D(r) = r^{1-3/2}\\int\\int_{Q_r} |\\nabla u|^2\\,dx\\,dt$ 之间的递推关系。通过精心选取尺度参数 $r$ 并利用适当弱解满足的局部能量不等式，证明若 $\\mathcal{S}$ 非空，则必存在某个尺度使得 $\\Phi$ 与 $D$ 同时很小，从而可以迭代推出解在该尺度附近正则，得到矛盾。关键在于利用 $\\varepsilon$-正则性准则：若 $\\limsup_{r\\to 0} r^{-1}\\int\\int_{Q_r}|u|^3 < \\varepsilon_0$（$\\varepsilon_0$ 为某一正常数），则 $(x_0,t_0)$ 为正则点。",
+ "architecture": "论文证明结构分为四个主要部分：第一部分建立局部能量不等式与适当弱解的定义框架；第二部分推导关键的比例估计（scaling estimate），将不同尺度上的能量量联系起来；第三部分利用 $\\varepsilon$-正则性准则与反证法，证明奇点集上局部量的衰减速度；第四部分将衰减速度转化为抛物 Hausdorff 测度的上界估计，得出 $\\mathcal{H}^1(\\mathcal{S}) = 0$。整个证明依赖偏微分方程的正则性理论、Sobolev 不等式与精细的量纲分析。",
+ "modules": [
+  "适当弱解定义与局部能量不等式",
+  "比例估计与尺度递推关系",
+  "ε-正则性准则与反证迭代",
+  "抛物 Hausdorff 测度上界推导",
+  "奇点集维度估计的最终论证"
+ ],
+ "pipeline": [
+  "建立适当弱解的局部能量不等式框架",
+  "推导不同尺度上能量量的比例估计",
+  "利用 ε-正则性准则设定奇点判据",
+  "反证法：假设奇点存在则导出局部量衰减",
+  "迭代递推建立量在奇点附近的衰减率",
+  "将衰减率转化为抛物 Hausdorff 测度估计",
+  "得出奇点集一维测度为零的结论"
+ ],
+ "formula": "$$\\mathcal{H}^1\\bigl(\\mathcal{S}(u)\\bigr) = 0$$",
+ "variables": [
+  {
+   "sym": "u",
+   "meaning": "速度场向量 $u: \\Omega \\times (0,T) \\to \\mathbb{R}^3$"
+  },
+  {
+   "sym": "p",
+   "meaning": "压力标量场"
+  },
+  {
+   "sym": "S(u)",
+   "meaning": "适当弱解 $u$ 的奇点集"
+  },
+  {
+   "sym": "H^1",
+   "meaning": "一维抛物 Hausdorff 测度"
+  },
+  {
+   "sym": "Phi(r)",
+   "meaning": "尺度 $r$ 上的局部 $L^3$ 能量量"
+  },
+  {
+   "sym": "D(r)",
+   "meaning": "尺度 $r$ 上的局部 Dirichlet 积分量"
+  },
+  {
+   "sym": "Q_r",
+   "meaning": "以 $(x_0,t_0)$ 为中心的抛物柱体，半径 $r$"
+  },
+  {
+   "sym": "epsilon_0",
+   "meaning": "ε-正则性准则中的阈值常数"
+  },
+  {
+   "sym": "nu",
+   "meaning": "运动粘性系数"
+  }
+ ],
+ "training": "本文为纯数学理论论文，不涉及模型训练。理解本文需要的知识准备包括：Navier-Stokes 方程的基本理论（Leray 弱解、Scheffer 构造）、抛物型偏微分方程的正则性理论（De Giorgi-Nash-Moser 迭代、Schauder 估计）、Sobolev 空间与 Hausdorff 测度的基本定义。建议先阅读 Leray (1934) 原始论文与 Scheffer 的奇点构造系列工作，再研读 CKN 原文。",
+ "hyperparams": [
+  {
+   "name": "空间维度 n",
+   "value": "3",
+   "role": "论文处理三维不可压缩 Navier-Stokes 方程"
+  },
+  {
+   "name": "时间维度",
+   "value": "1",
+   "role": "抛物型方程，时间维度为 1"
+  },
+  {
+   "name": "能量量指数",
+   "value": "3",
+   "role": "局部能量量使用 $L^3$ 范数，与量纲分析一致"
+  },
+  {
+   "name": "Hausdorff 维数上界",
+   "value": "1",
+   "role": "证明奇点集的抛物 Hausdorff 测度为零，即维数不超过 1"
+  }
+ ],
+ "walkthrough": "CKN 定理的走查如下。设 $u$ 为三维 Navier-Stokes 方程在 $\\Omega \\times (0,T)$ 上的适当弱解，$\\mathcal{S}$ 为其奇点集。取 $(x_0,t_0) \\in \\mathcal{S}$，定义抛物柱体 $Q_r = B_r(x_0) \\times (t_0 - r^2, t_0)$，其中 $B_r(x_0)$ 为半径 $r$ 的球。定义局部能量量 $\\Phi(r) = r^{-1}\\int_{t_0-r^2}^{t_0}\\int_{B_r(x_0)} |u|^3\\,dx\\,dt$。CKN 证明的核心步骤是建立递推不等式：对充分小的 $r$，有 $\\Phi(\\theta r) \\leq C\\theta^\\alpha \\Phi(r)$，其中 $\\theta \\in (0,1)$ 为固定比例因子，$\\alpha > 0$ 为某一正指数，$C$ 为仅依赖于 $\\nu$ 和 $\\|u\\|_{L^2_t L^2_x}$ 的常数。利用这一递推关系，可以证明 $\\Phi(r) \\leq C r^\\alpha$ 对所有充分小的 $r$ 成立。这意味着 $\\int_{t_0-r^2}^{t_0}\\int_{B_r(x_0)}|u|^3\\,dx\\,dt \\leq C r^{1+\\alpha}$。将此衰减率代入抛物 Hausdorff 测度的覆盖定义，利用 $\\varepsilon$-正则性准则（$\\Phi(r) < \\varepsilon_0$ 则正则），可知奇点集 $\\mathcal{S}$ 可被可数个 $Q_r$ 覆盖且 $\\sum r^{1+\\alpha} < \\infty$，从而 $\\mathcal{H}^1(\\mathcal{S}) = 0$。具体地，$\\alpha$ 的值取决于量纲分析和迭代细节；CKN 原文中 $\\alpha$ 的精确值未在摘要中给出，但足以保证 $1+\\alpha > 1$，即 $\\mathcal{H}^1$ 测度为零。",
+ "pseudocode": [
+  "输入: 适当弱解 u, 奇点集 S",
+  "对每个 (x0,t0) in S:",
+  "  定义抛物柱体 Q_r = B_r(x0) x (t0-r^2, t0)",
+  "  计算局部能量量 Phi(r) = r^{-1} int int_{Q_r} |u|^3",
+  "  建立递推: Phi(theta*r) <= C * theta^alpha * Phi(r)",
+  "  迭代推出: Phi(r) <= C * r^alpha",
+  "  验证: Phi(r) < epsilon_0 时 (x0,t0) 正则",
+  "  利用衰减率估计 H^1 测度覆盖",
+  "输出: H^1(S) = 0"
+ ],
+ "experiments": {
+  "datasets": [
+   "无数据集——纯数学理论证明"
+  ],
+  "baselines": [
+   "Leray (1934) 弱解全局存在性定理",
+   "Scheffer (1976-1980) 奇点集非空构造",
+   "Ströhmer 维数上界估计"
+  ],
+  "results": "CKN 证明三维 Navier-Stokes 方程适当弱解的奇点集 $\\mathcal{S}$ 满足 $\\mathcal{H}^1(\\mathcal{S}) = 0$，即奇点集的一维抛物 Hausdorff 测度为零。这比此前 Scheffer 与 Ströhmer 给出的维数上界更精确——Ströhmer 曾证明 $\\dim(\\mathcal{S}) \\leq 1$（Hausdorff 维数），CKN 进一步证明了更强的测度零性质。该结果意味着奇点不可能在空间中形成正面积的面或正体积的体，至多是曲线状或孤立点状。",
+  "ablations": "CKN 的结果依赖于'适当弱解'（suitable weak solution）的定义，即除满足弱解条件外还需满足局部能量不等式。若去掉适当性条件（local energy inequality），则结论不再成立——目前尚无已知方法处理非适当弱解的正则性。此外，结果依赖于三维空间，推广到更高维度的类似结论由其他作者（如 Ströhmer, Wang）在不同假设下给出。",
+  "limits": "CKN 定理不解决 Navier-Stokes 正则性问题本身——它不能排除奇点集非空的可能性，只是限制了奇点集的大小。三维 Navier-Stokes 全局正则性问题（Millennium Problem）至今仍未解决。此外，结果仅适用于适当弱解，对 Leray 原始弱解（不满足局部能量不等式）的结论尚不完整。"
+ },
+ "innovation": [
+  "首次证明奇点集的抛物 Hausdorff 一维测度为零，而非仅给出 Hausdorff 维数上界",
+  "建立了局部能量量在不同尺度间的递推估计，发展了偏正则性理论的定量方法",
+  "将 ε-正则性准则与精细的量纲分析结合，开创了偏正则性研究的系统框架"
+ ],
+ "strengths": [
+  "证明技术深刻且影响深远，成为此后四十年偏正则性研究的基石",
+  "结果具有最优性——在适当弱解框架下，维数上界 1 已是已知最佳结果之一"
+ ],
+ "limitations": [
+  "不解决 Navier-Stokes 全局正则性问题——奇点集可以非空",
+  "仅适用于适当弱解（满足局部能量不等式的弱解），对更弱的解类结论未知",
+  "结果限于三维情形，四维及以上的推广需要额外假设或不同方法",
+  "证明高度技术化，依赖大量偏微分方程正则性工具，不易推广到非标准情形"
+ ],
+ "future_work": [
+  "将偏正则性结果推广到更一般的弱解类（如 Leray-Hopf 弱解 without suitable condition）",
+  "研究四维及更高维度 Navier-Stokes 方程的偏正则性",
+  "探索偏正则性方法与 MHD 方程、其他流体模型的联系"
+ ],
+ "impact": "CKN 1982 年的论文是 Navier-Stokes 正则性理论中里程碑式的工作。它首次给出了奇点集测度意义上的精确估计，而非仅仅是维数上界，这一结果被广泛引用并激发了大量后续研究。该论文开创的偏正则性方法——通过局部能量量的尺度递推来控制奇点集——成为研究 Navier-Stokes 方程及其他非线性抛物方程正则性问题的标准工具。CKN 框架直接影响了 Robinson、Seregin、Şverák 等人的后续工作，也是 Clay 数学研究所千年问题进展的核心参考之一。截至 2024 年，三维 Navier-Stokes 全局正则性问题仍未解决，但 CKN 定理仍是已知最深刻的偏正则性结果之一。",
+ "successors": [
+  "paper-ns-nonunique-2019"
+ ],
+ "summary": "Caffarelli-Kohn-Nirenberg (1982) 证明了三维不可压缩 Navier-Stokes 方程适当弱解的奇点集 $\\mathcal{S}$ 满足 $\\mathcal{H}^1(\\mathcal{S}) = 0$，即一维抛物 Hausdorff 测度为零。证明核心是在奇点附近建立局部 $L^3$ 能量量的尺度递推估计，结合 ε-正则性准则与反证迭代，推出能量量在奇点附近以幂律衰减，从而通过覆盖论证得到测度零结论。该工作奠定了偏正则性理论的基础，是 Navier-Stokes 正则性研究中引用最广泛的经典论文之一。",
+ "prereq": [
+  "paper-leray-1934"
+ ],
+ "order": 406,
+ "diff_from_prev": "本文为方向 pa 中的开创性经典论文，不存在前置论文。CKN 1982 是偏正则性理论的起点，此前的工作（Leray 1934 的全局存在性、Scheffer 1976 的奇点构造）提供了问题背景，但 CKN 首次给出了奇点集的精确测度估计，开创了全新的研究方向。",
+ "self_check": [
+  "CKN 定理中'适当弱解'与'弱解'的区别是什么？为什么需要局部能量不等式？",
+  "ε-正则性准则的具体内容是什么？$\\varepsilon_0$ 的量纲如何确定？",
+  "为什么结论是 $\\mathcal{H}^1 = 0$ 而非 $\\dim_H \\leq 1$？两者有何本质区别？",
+  "CKN 的证明能否推广到四维 Navier-Stokes 方程？障碍在哪里？"
+ ],
+ "figures": []
+}

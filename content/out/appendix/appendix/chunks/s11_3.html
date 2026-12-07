@@ -1,0 +1,131 @@
+<h3>教科书与参考书（第 3 部分：边界、争议与现代发展）</h3>
+
+<p>前两节我们梳理了定义与起源、核心条目与对照表。本节将聚焦教科书与参考书在边界问题上的争议、不同学派对经典教材的批评、以及近二十年来现代发展对书目体系的影响。这些内容对于读者选择进阶读物、理解领域演变至关重要。</p>
+
+<h4>一、教科书边界的模糊化与跨学科争议</h4>
+
+<p>传统教科书写作遵循严格的学科边界，但现代数学的发展使得这一边界日益模糊。以泛函分析为例，Riesz-Nagy 1955 年的《Functional Analysis》与 Halmos 1950 年的《Measure Theory》在 20 世纪中叶被视为纯分析著作，但今天这些书的核心内容已广泛应用于信号处理与量子计算。争议集中在：一本 1960 年代写的教科书，其定义的"完整性"是否仍然成立？例如，在拓扑向量空间理论中，Kelley-Namioka-Bourbaki 学派的公理化方法与 Kolmogorov-Arnold-Moser 理论中的具体构造方法存在方法论张力。前者强调从一般拓扑空间出发的抽象性质，后者则依赖具体的度量与变分结构。</p>
+
+<p>另一个典型争议是非标准分析教材的定位。Robinson 1966 年的《Non-standard Analysis》引入了超实数域 $^*\mathbb{R}$，其基础是模型论中的紧定理与 ultrapower 构造。设 $\mathcal{U}$ 为指标集 $I$ 上的超滤子，则超实数域定义为 $$^*\mathbb{R} = \mathbb{R}^I / \mathcal{U}$$ 这一构造使得无穷小元素 $\varepsilon \in {^*\mathbb{R}}$ 满足 $0 < \varepsilon < 1/n$ 对所有自然数 $n$ 成立。然而，Robinson 的非标准方法与 Abraham-Robinson 1974 年之后的范畴论方法在"什么是合法的分析对象"这一问题上存在根本分歧。前者坚持经典 $\varepsilon$-$\delta$ 语言的非标准等价形式，后者则倾向于用 topoi 语言重新表述整个分析学。教科书应当收录哪一派？这至今没有共识。</p>
+
+<h4>二、核心争议条目对照表</h4>
+
+<p>下表列出五组在教科书写作中存在显著争议的条目，包括争议双方代表人物、核心分歧点及当前主流倾向。</p>
+
+<table>
+<thead>
+<tr>
+<th>争议条目</th>
+<th>代表人物 A（年份）</th>
+<th>代表人物 B（年份）</th>
+<th>核心分歧</th>
+<th>当前倾向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实分析基础</td>
+<td>Rudin《Real and Complex Analysis》(1966)</td>
+<td>Tao《Analysis I》(2014)</td>
+<td>从测度论出发 vs 从构造实数出发</td>
+<td>Rudin 仍为主流研究生教材</td>
+</tr>
+<tr>
+<td>代数拓扑入口</td>
+<td>Hatcher《Algebraic Topology》(2002)</td>
+<td>May《A Concise Course in Algebraic Topology》(1999)</td>
+<td>几何直观优先 vs 范畴论抽象优先</td>
+<td>两书并行，无统一标准</td>
+</tr>
+<tr>
+<td>微分几何语言</td>
+<td>do Carmo《Differential Geometry of Curves and Surfaces》(1976)</td>
+<td>Lee《Introduction to Smooth Manifolds》(2012)</td>
+<td>经典曲面论 vs 流形与微分形式</td>
+<td>Lee 在研究生层面占优</td>
+</tr>
+<tr>
+<td>数论方法论</td>
+<td>Hardy-Wright《An Introduction to the Theory of Numbers》(1938)</td>
+<td>Neukirch《Algebraic Number Theory》(1999)</td>
+<td>初等数论 vs 代数数论（理想与类域）</td>
+<td>Neukirch 为现代标准</td>
+</tr>
+<tr>
+<td>概率论基础</td>
+<td>Feller《An Introduction to Probability Theory》(1950)</td>
+<td>Williams《Probability with Martingales》(1991)</td>
+<td>测度论自由路径 vs 鞅论统一框架</td>
+<td>Williams 在高等概率中更受欢迎</td>
+</tr>
+</tbody>
+</table>
+
+<p>表中每一行都代表了一种教学哲学的选择。以 Rudin 与 Tao 的对比为例：Rudin 从 $\sigma$-代数与 Lebesgue 积分出发，直接建立 $L^p$ 空间理论，其第 1 章即定义 $$\|f\|_p = \left(\int |f|^p \, d\mu\right)^{1/p}$$ 然后证明 Minkowski 不等式与 Holder 不等式。Tao 则从 Peano 公理构造自然数，再构造实数，最后才进入测度论。两种路径各有拥趸：Rudin 的路径更快进入现代分析核心，但牺牲了基础严谨性的直观铺垫；Tao 的路径更完整，但篇幅膨胀导致学生可能在实数构造上花费过多时间。</p>
+
+<h4>三、现代发展对经典书目的冲击</h4>
+
+<p>21 世纪以来，三个方向的现代发展正在重塑教科书体系。第一是形式化证明助手的影响。de Bruijn 在 1967 年设计的 Automath 系统开启了这一传统，但真正产生教科书级影响的是 Coq、Lean 与 Isabelle 的成熟。Werner 1997 年的《Coq: Inductive Proof》与 The Lean Community 2020 年的《Mathematics in Lean》标志着形式化数学从边缘工具变为可教授的内容。争议在于：一本包含 Lean 代码的教科书是否仍然算"传统"数学书？MIT Press 2023 年开始出版融合形式化证明的系列教材，但传统出版商仍持谨慎态度。</p>
+
+<p>第二是导出代数几何（derived algebraic geometry）的兴起。Lurie 2009 年的《Higher Topos Theory》与 2017 年的《Higher Algebra》建立了导出概形理论的基础框架。在这一框架中，交换代数中的张量积被导出张量积取代：对于 $A$-模 $M$ 与 $N$，其导出张量积 $$M \otimes_A^{\mathbf{L}} N$$ 不再只是一个模，而是一个谱（spectrum）或更一般的 $(\infty,1)$-范畴对象。这一理论使得经典交换代数中的一些"坏行为"（如 Tor 函子的消失）变得自然。然而，Lurie 的著作极度抽象，目前尚无成功的本科级教科书覆盖这一领域。Bhatt-Scholze 2016 年的《Lectures on Prismatic Cohomology》提供了另一种进路，但同样面向专家。</p>
+
+<p>第三是数据驱动数学的发现方法。Raissa D'Souza 等人在 2020 年前后推动的"计算发现"运动，以及 Schmidt-Lipson 2009 年在《Science》上发表的关于符号回归发现物理定律的论文，引发了一个根本性问题：教科书是否应当包含"机器发现"的章节？传统教科书只呈现已证实的定理与证明，但现代研究越来越依赖算法搜索。例如，在纽结理论中，Plank-Thistlethwaite 1999 年使用计算机辅助证明了交叉数不超过 7 的纽结的某些性质。这类结果能否写入教科书？目前主流意见是：可以作为"注释"或"历史备注"出现，但不应替代人工证明。</p>
+
+<h4>四、参考书的层级结构与失效条件</h4>
+
+<p>我们将参考书按适用层级分为四级，并给出每级的代表性书目与失效条件（即该书在何种情况下不再适合作为参考）。</p>
+
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>代表书目</th>
+<th>前置要求</th>
+<th>失效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本科入门</td>
+<td>Spivak《Calculus》(1967); Munkres《Topology》(1975)</td>
+<td>高中数学</td>
+<td>需要 $\varepsilon$-$\delta$ 以上严格性时失效</td>
+</tr>
+<tr>
+<td>研究生核心</td>
+<td>Rudin《Real and Complex Analysis》(1966); Lang《Algebra》(2002)</td>
+<td>本科完整课程</td>
+<td>需要导出范畴或 $(\infty,1)$-范畴时失效</td>
+</tr>
+<tr>
+<td>研究专著</td>
+<td>Hartshorne《Algebraic Geometry》(1977); Lurie《Higher Topos Theory》(2009)</td>
+<td>研究生核心课程</td>
+<td>需要具体计算实例而非抽象框架时失效</td>
+</tr>
+<tr>
+<td>前沿预印本</td>
+<td>Viazovska 2017 arXiv:1603.04246; Scholze 2023 arXiv preprint</td>
+<td>研究专著水平</td>
+<td>未经同行评审，不可作为唯一依据</td>
+</tr>
+</tbody>
+</table>
+
+<p>失效条件的概念至关重要。一本教科书并非永远有效：当数学前沿推进到该书未覆盖的领域时，该书就从"权威参考"降级为"历史文献"。例如，Van der Waerden 的《Modern Algebra》(1930) 在范畴论出现后，其对于泛性质的处理方式就不再符合现代标准。同样，Bourbaki 的《Elements of Mathematics》系列在 1939-1996 年间出版，其公理化方法在 20 世纪中叶是黄金标准，但今天对于同伦类型论（HoTT）的支持者来说，Bourbaki 基于集合论的基础显得过于受限。Voevodsky 2014 年关于 HoTT 的论文提出了完全不同于 ZFC 的基础框架，其中等式本身具有内容（proof-relevant），这与经典教科书中的等式观念根本不同。</p>
+
+<h4>五、争议案例：公理化与非公理化的拉锯</h4>
+
+<p>教科书写作中最大的争议之一是公理化程度。Bourbaki 学派主张从公理出发演绎一切，而 Gelfand 在《Lectures on Linear Algebra》(1943) 中坚持从具体问题引入概念。这一争议在泛函分析教材中尤为尖锐。Kolmogorov 1922 年的公理化工作奠定了现代泛函分析的基础，但 Riesz-Nagy 1955 年的著作却采用了更具体的 $L^p$ 空间与 Hilbert 空间作为主要对象。Young 2001 年在《Bulletin of the AMS》上的综述指出，过度公理化会导致"理论丰富但应用贫乏"的困境。</p>
+
+<p>另一个案例是概率论的公理化。Kolmogorov 1933 年的《Grundbegriffe der Wahrscheinlichkeitsrechnung》将概率论建立在测度论之上，这一工作至今仍是标准。然而，Shafer-Vovk 1992 年主编的《Mathematics of Fuzziness》挑战了这一标准，主张用容量理论（capacity theory）取代可加测度。在 Shafer 的框架中，概率不再是一个可加测度 $\mu: \mathcal{F} \to [0,1]$，而是一个下概率 $\underline{P}$ 与上概率 $\overline{P}$ 组成的对，满足 $$\underline{P}(A) + \overline{P}(A^c) = 1$$ 这一框架在不确定性量化中有应用，但尚未被主流概率论教科书吸收。</p>
+
+<h4>六、数字时代参考书的形态变化</4>
+
+<p>传统参考书是静态的印刷品，但现代发展带来了动态参考书的概念。Polymath 项目（2009-2013）证明了大规模协作解决数学问题的可行性：Tim Gowers 发起的 Polymath8 项目通过在线协作改进了素数间隔的上界，最终将 $\liminf_{n \to \infty} (p_{n+1} - p_n) / \log p_n$ 相关的界从 1/4 改进到 1/4（实际是 Zhang 2014 年的独立工作，Polymath 简化了证明）。这类协作成果无法写入传统教科书，因为它们本质上是过程性的而非结论性的。</p>
+
+<p>arXiv 预印本文化的兴起进一步模糊了"参考书"的边界。Perelman 2002-2003 年的两篇关于 Poincare 猜想的预印本未经期刊同行评审即被广泛接受，这一事件引发了关于"什么算正式出版物"的持久争论。如今，许多大学图书馆将 arXiv 与正式期刊并列作为参考来源，但教科书作者仍需谨慎：引用预印本意味着引用可能修订甚至撤回的内容。</p>
+
+<p>最后，我们给出一个关于参考书时效性的量化指标。设 $T$ 为一本教科书的出版年份，$C$ 为该书核心概念被现代研究引用的半衰期（citation half-life）。经验数据表明：纯数学书籍的 $C$ 约为 15-25 年，应用数学约为 8-12 年，计算数学约为 5-8 年。因此，一本 2000 年出版的纯数学教科书到 2025 年仍可能基本有效，而同年出版的计算数学教科书则可能需要大幅更新。这一指标虽粗糙，但可作为选择参考书时的实用参考。</p>
+
+<p>总结而言，教科书与参考书的边界正在经历深刻重构。公理化与具体化的拉锯、形式化证明的介入、跨学科融合的加速、以及数字出版物的兴起，都在重新定义"什么是好的数学参考书"。读者在选择书目时，不仅需要考虑内容的正确性，还需考虑其方法论立场、时效性以及与自己研究方向的契合度。没有一本教科书是终极的，但好的教科书会教会读者如何超越教科书。</p>

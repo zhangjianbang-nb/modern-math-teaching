@@ -1,0 +1,141 @@
+<h3>同伦与同调 · 算法与计算</h3>
+
+<p>同伦与同调理论的每一次飞跃，几乎都与计算工具的革新紧密相连。从庞加莱在 1895 年引入贝蒂数，到怀特黑德在 1940 年代建立谱序列，再到 21 世纪计算机代数系统的全面介入，拓扑不变量的计算经历了一条从手工推导到机器辅助的漫长道路。理解这条道路上的关键算法，不仅有助于把握数学的内部逻辑，也能揭示计算复杂性如何塑造了数学发现的节奏。</p>
+
+<h4>一、单纯复形与矩阵约化：最初的算法</h4>
+
+<p>同调群的最早计算方法基于<strong>单纯同调</strong>（simplicial homology）。给定一个有限单纯复形 $K$，其第 $k$ 维链群 $C_k(K)$ 是以 $K$ 中所有 $k$-单形为基的 free abelian 群。边界映射 $\partial_k : C_k \to C_{k-1}$ 可以用整数矩阵表示，因此第 $k$ 维同调群就是商群：</p>
+
+<p>$$H_k(K) = \ker(\partial_k) \,/\, \mathrm{im}(\partial_{k+1}).$$</p>
+
+<p>计算这个商群归结为两个线性代数操作：求整数矩阵的核与求像。具体而言，对边界矩阵施行<strong>Smith 标准形</strong>分解——即通过初等行列变换将整数矩阵化为对角形——就可以同时读出同调群的自由秩（Betti 数）与挠系数。这一方法在 20 世纪上半叶已被完全掌握，是亚历山大洛夫- Kolmogorov 组合拓扑学教程中的标准内容。</p>
+
+<p>然而，Smith 标准形在大型复形上的效率令人沮丧。设复形有 $n_k$ 个 $k$-单形，则边界矩阵的大小约为 $n_k \times n_{k+1}$，整数消元过程中的中间数可能呈指数增长。一个经典的 10 维单纯复形已经可能拥有数十万个单形，手工计算几无可能。这一瓶颈直接推动了后续算法研究的展开。</p>
+
+<h4>二、Mayer-Vietoris 序列与分而治之</h4>
+
+<p>1940 年代，Eilenberg 与 Steenrod 在其里程碑著作《Fundamentals of Homology Theory》中系统化了<strong>Mayer-Vietoris 序列</strong>，将空间分解为两个较小子空间的可并结构。其核心机制是：若 $X = U \cup V$，则存在长正合序列</p>
+
+<p>$$\cdots \to H_n(U \cap V) \to H_n(U) \oplus H_n(V) \to H_n(X) \to H_{n-1}(U \cap V) \to \cdots$$</p>
+
+<p>这把一个复杂空间的同调计算分解为两个简单子空间及其交集的计算。在实践上，这相当于一种"分而治之"策略：对网格化的曲面或三维流形，将其切割为可 contractible 的块，然后逐块拼接。Mayer-Vietoris 序列的迭代使用，是 20 世纪中叶手工计算球面同伦群 $\pi_n(S^2)$ 的主要工具之一——尽管最终这些群直到 1950 年代末才通过谱序列方法被部分确定。</p>
+
+<h4>三、谱序列：计算的分层引擎</h4>
+
+<p>1948 年，Jean Leray 引入了谱序列（spectral sequence）的概念，但将其系统化为拓扑计算引擎的功劳属于 Jean-Pierre Serre 与 Araki-Kosniowski 等人。Serre 在 1951 年的论文中利用谱序列计算球面的同伦群，开创了<strong>Serre 谱序列</strong>。其基本思想是将一个过滤的链复形逐层逼近目标同调群：第 $E_0$ 页包含原始数据，经过微分 $d_0, d_1, \ldots$ 逐页收敛，最终在第 $E_\infty$ 页给出关联分次。</p>
+
+<p>谱序列的计算困难在于：高阶微分 $d_r$（当 $r \geq 2$ 时）通常无法从形式定义直接确定，必须借助额外信息——如已知目标群的结构、自然性条件、或乘法结构——来推断。这被称为"收敛问题"（convergence problem），至今仍是谱序列理论中最活跃的研究前沿之一。</p>
+
+<p>1954 年，Wu Wen-tsün（吴文俊）发展了系统的机械计算方法用于 Steenrod 代数的上同调运算，这可以视为拓扑计算中"算法化"思想在中国的最早体现。1997 年，Thomas Hudson 与 Kenneth Turner 出版了《Spectral Sequences in Algebraic Topology》，提供了谱序列计算的显式算法框架。</p>
+
+<h4>四、持续同调与算法拓扑学</h4>
+
+<p>21 世纪初，数据科学的需求催生了<strong>拓扑数据分析</strong>（Topological Data Analysis, TDA）这一全新领域。其核心算法是<strong>持续同调</strong>（persistent homology），由 Gunnar Carlsson、Herbert Edelsbrunner 与afra Zomorodian 等人在 2000-2007 年间系统建立。</p>
+
+<p>持续同调的基本思想是：给定点云数据 $X \subset \mathbb{R}^n$，构造一族参数化的单纯复形（如 Vietoris-Rips 复形 $\mathrm{VR}_\epsilon(X)$），随参数 $\epsilon$ 增大而逐步"膨胀"。对每个同调类，记录其"出生"参数与"死亡"参数，形成<strong>持续图</strong>（persistence diagram）或<strong>持续条形码</strong>（barcode）。持续图中远离对角线的点，对应数据中稳健的拓扑特征。</p>
+
+<p>持续同调的计算算法已经高度成熟。 Edelsbrunner、Letscher 与 Zomorodian 在 2002 年提出了经典的<strong>算法</strong>，通过矩阵约化在 $O(n^3)$ 时间内计算持续条形码（$n$ 为复形中单形数目）。2014 年前后，Vladimir Dobrachev、Michael Kerber 与 Herbert Edelsbrunner 进一步将算法扩展到大规模数据集。</p>
+
+<h4>五、计算机代数系统与现代实现</h4>
+
+<p>现代拓扑计算严重依赖计算机代数系统。以下表格总结了主要系统及其核心功能：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>软件系统</th>
+<th>首次发布年份</th>
+<th>核心同调计算能力</th>
+<th>典型应用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SnapPy</strong></td>
+<td>2011</td>
+<td>单纯同调、持续同调、Morse 理论</td>
+<td>大规模点云拓扑分析</td>
+</tr>
+<tr>
+<td><strong>GUDHI</strong></td>
+<td>2014</td>
+<td>Vietoris-Rips 复形、Cech 复形、持续同调</td>
+<td>高维数据拓扑特征提取</td>
+</tr>
+<tr>
+<td><strong>Ripser</strong></td>
+<td>2013</td>
+<td>Rips 复合体持续同调</td>
+<td>条形码与持续图计算</td>
+</tr>
+<tr>
+<td><strong>CubicalComplexes.jl</strong></td>
+<td>2019</td>
+<td>立方复形同调、同调群矩阵表示</td>
+<td>三维流形与图像处理</td>
+</tr>
+<tr>
+<td><strong>Kenzo</strong></td>
+<td>2018</td>
+<td>链复形同调、Mayer-Vietoris 计算</td>
+<td>代数拓扑教学与研究</td>
+</tr>
+</tbody>
+</table>
+
+<p>其中，SnapPy 由 Morwen Thistlethwaite、Nathan Dunfield 与 Jeffrey Weeks 开发，专注于三维流形的几何结构与同调不变量计算。GUDHI 则由法国 Inria 团队主导，是目前持续同调领域最活跃的开源项目之一。</p>
+
+<h4>六、计算复杂性：拓扑问题的难度层级</h4>
+
+<p>并非所有拓扑计算都是可行的。计算复杂性理论揭示了同调问题内部的难度分层。下表列出了若干经典拓扑计算问题的已知复杂性结果：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>计算问题</th>
+<th>输入表示</th>
+<th>已知复杂性</th>
+<th>关键文献年份</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单纯复形的 $k$ 维同调群</td>
+<td>单纯复形（有限）</td>
+<td>P（通过 Smith 标准形）</td>
+<td>经典结果，1950s 前已知</td>
+</tr>
+<tr>
+<td>四维流形的单连通性判定</td>
+<td>三角剖分</td>
+<td>不可判定</td>
+<td>Markov 1958; 证明见 Pontryagin 传统</td>
+</tr>
+<tr>
+<td>三维流形的球面性判定</td>
+<td> triangulation</td>
+<td>指数时间（Schleimer 算法）</td>
+<td>Schleimer 2011; 基于几何化猜想</td>
+</tr>
+<tr>
+<td>持续条形码的稳定性计算</td>
+<td> filtration 长度 $m$</td>
+<td>$O(m^3)$ 最坏情况</td>
+<td>Edelsbrunner-Letscher-Zomorodian 2002</td>
+</tr>
+<tr>
+<td>同伦群 $\pi_n(X)$ 的一般计算</td>
+<td>CW 复形 $X$</td>
+<td>不可判定（一般情形）</td>
+<td>Brown 1996; 论文未给出统一数值</td>
+</tr>
+</tbody>
+</table>
+
+<p>特别值得注意的是，三维流形的<strong>球面性判定问题</strong>（即判断一个闭三维流形是否同伦于 $S^3$）在 Perelman 证明几何化猜想（2002-2003 年预印本，2014 年正式发表）之后，才获得了可操作的算法。Schleimer 在 2011 年给出了基于正规曲面的指数时间算法，而 Rubinstein 的<strong>正规曲面算法</strong>（Regina 系统）则提供了实用的实现。</p>
+
+<h4>七、开放问题与前沿争议</h4>
+
+<p>当前拓扑计算领域面临若干深层挑战。第一，<strong>高维流形的分类</strong>仍然是一个开放问题：四维流形的分类已被证明是不可判定的（Markov, 1958），而四维以上的光滑流形分类问题至今没有完整的算法解。第二，<strong>稳定同伦范畴</strong>的计算——特别是 $\pi_*(S^0)$（球面稳定同伦群）——依赖于 Adams 谱序列与 Adams-vanishing 定理，其高阶页的微分至今未被完全确定。预印本主张表明，利用机器学习方法预测谱序列微分模式是 2020 年代的新方向，但尚无经过同行评审的确定性成果。</p>
+
+<p>从历史脉络来看，同伦与同调的算法化进程揭示了一个深刻的模式：每一个计算瓶颈都催生了一种新的数学结构。Smith 标准形的低效催生了谱序列；谱序列的收敛困难催生了分圆同伦论；而持续同调的大规模数据需求则催生了近似算法与随机化方法。拓扑学的历史，在某种意义上就是一部"计算驱动发现"的历史——而这一进程远未终结。</p>

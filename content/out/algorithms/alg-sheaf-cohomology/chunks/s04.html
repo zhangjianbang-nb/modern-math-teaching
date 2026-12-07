@@ -1,0 +1,213 @@
+<h3>复杂度、正确性与相邻算法对照</h3>
+
+<h4>一、机制概述：为什么层上同调的复杂度讨论不同于有限维线性代数</h4>
+
+层上同调算法的核心操作是：给定拓扑空间 $X$ 上的层 $\mathcal{F}$，构造内射消解 $0 \to \mathcal{F} \to I^0 \to I^1 \to \cdots$，然后对全局截面函子 $\Gamma(X, -)$ 施加这个复形，取第 $i$ 阶上同调群。与有限维矩阵计算不同，这里的"输入"是一个抽象的层范畴对象，"输出"是抽象的 Abel 群。因此，复杂度不能直接用比特数或浮点运算次数衡量，而需要从三个层面分别讨论：范畴论层面的结构复杂度、具体实现层面的计算复杂度、以及理论层面的有限性保证。
+
+在范畴论层面，层范畴 $\text{Sh}(X)$ 通常不是有限类型的——它没有有限的生成集，内射对象的结构可以极其复杂。这意味着"构造内射消解"这一步在一般情况下没有有限的算法描述。然而，Grothendieck 在 Tohoku 论文（1957）中建立的有限性定理告诉我们：当 $X$ 是 Noetherian 分离概形且 $\mathcal{F}$ 是相干层时，上同调群 $H^i(X, \mathcal{F})$ 是有限生成的 Abel 群，且当 $i > \dim X$ 时 $H^i(X, \mathcal{F}) = 0$。这个有限性保证是后续一切算法化讨论的基础。
+
+<h4>二、正确性论证</h4>
+
+层上同调算法的正确性依赖于以下定理链：
+
+**定理 1（导出函子的良定义性）**：设 $\mathcal{A}$ 和 $\mathcal{B}$ 是 Abel 范畴，$F: \mathcal{A} \to \mathcal{B}$ 是左正函子。若 $\mathcal{A}$ 有足够多的内射对象，则右导出函子 $R^iF$ 对 $\mathcal{A}$ 中任意对象良定义，且与内射消解的选取无关（在典范同构意义下）。
+
+**定理 2（长正合列）**：对层短正合列 $0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$，存在典范长正合列：
+$$\cdots \to H^i(X, \mathcal{F}') \to H^i(X, \mathcal{F}) \to H^i(X, \mathcal{F}'') \to H^{i+1}(X, \mathcal{F}') \to \cdots$$
+
+**定理 3（有限性，Grothendieck 1957/1961）**：设 $X$ 是 $d$ 维 Noetherian 分离概形，$\mathcal{F}$ 是相干 $O_X$-层，则对任意 $i \geq 0$，$H^i(X, \mathcal{F})$ 是有限生成 $A$-模（$A$ 为底环），且当 $i > d$ 时 $H^i(X, \mathcal{F}) = 0$。
+
+正确性论证的逻辑结构如下：首先，定理 1 保证 $H^i(X, \mathcal{F}) = R^i\Gamma(X, \mathcal{F})$ 的定义不依赖于内射消解的具体选取。其次，定理 2 给出函子性——短正合列诱导长正合列，这使得我们可以用正合列追踪来验证计算结果的一致性。最后，定理 3 保证在高维情形下计算必然终止，且输出是有限的代数对象。
+
+验证正确性的具体判据：(1) 若 $\mathcal{F}$ 是 FLI 层（滤过内射层），则 $H^i(X, \mathcal{F}) = 0$ 对所有 $i > 0$ 成立；(2) 若 $X$ 是仿射概形 $\text{Spec}(A)$，则 $H^i(X, \mathcal{F}) = 0$ 对所有 $i > 0$ 和任意相干层 $\mathcal{F}$ 成立（Serre 消没定理的概形版本）；(3) Euler 示性数 $\chi(X, \mathcal{F}) = \sum_{i=0}^{d} (-1)^i \text{rank}\, H^i(X, \mathcal{F})$ 可由局部信息（Hirzebruch-Riemann-Roch 公式）独立计算，作为交叉验证。
+
+<h4>三、复杂度分析</h4>
+
+**3.1 空间复杂度**
+
+内射消解的空间复杂度是层上同调算法的根本瓶颈。对一般 Noetherian 概形 $X = \text{Proj}(k[x_0, \ldots, x_n])$，$d = \dim X$，计算 $H^i(X, \mathcal{F})$ 需要存储：
+
+- 内射消解的前 $i+1$ 项 $I^0, I^1, \ldots, I^i$，每项是层范畴中的对象；
+- 微分映射 $d^0, d^1, \ldots, d^{i-1}$ 的矩阵表示（在适当的基础上）。
+
+对于 $X = \mathbb{P}^n_k$ 上的扭转层 $\mathcal{F} = \mathcal{O}(m)$，Grothendieck-Cousin 复形或 Čech 复形给出有限维替代。具体地，标准覆盖 $\mathfrak{U} = \{U_0, \ldots, U_n\}$（$U_i = \{x_i \neq 0\}$）产生 Čech 复形：
+$$C^p = \bigoplus_{i_0 < i_1 < \cdots < i_p} \mathcal{F}(U_{i_0, \ldots, i_p})$$
+
+对 $\mathcal{F} = \mathcal{O}(m)$ 在 $\mathbb{P}^n$ 上，$C^p$ 的维数为 $\binom{n+1}{p+1}$（因为每个开集上的截面是 Laurent 多项式，维数由 $m$ 决定）。总空间复杂度为：
+$$\text{Space} = O\left(\sum_{p=0}^{n} \binom{n+1}{p+1} \cdot \dim_k k[x_0, \ldots, x_n]_m\right) = O\left(2^{n+1} \cdot \binom{n+m}{n}\right)$$
+
+其中 $\binom{n+m}{n}$ 是 $m$ 次齐次多项式的维数。当 $n$ 和 $m$ 同时增长时，这是指数级的。
+
+**3.2 时间复杂度**
+
+主要计算步骤的时间分解：
+
+| 步骤 | 操作 | 时间复杂度 | 备注 |
+|------|------|-----------|------|
+| 1 | 构造内射消解 $I^*$ | 不可计算（一般情形） | 无有限算法 |
+| 2 | 应用 $\Gamma(X, -)$ | $O(\dim I^k)$ | 取全局截面 |
+| 3 | 取上同调（求商） | $O((\dim C^k)^3)$ | 矩阵秩计算 |
+| 4 | 拼接长正合列 | $O(d \cdot \max_k (\dim H^k)^2)$ | 连接映射 |
+
+用 Čech 复形替代内射消解时，步骤 3 的复杂度变为对 Čech 微分映射的矩阵求核与求商。对 $\mathbb{P}^n$ 上的 $\mathcal{O}(m)$，Čech 复形有 $n+1$ 项，每项是有限维 $k$-向量空间，微分映射的矩阵大小为 $\binom{n+1}{p} \times \binom{n+1}{p+1}$ 乘以截面维数。总时间为：
+$$T = O\left(\sum_{p=0}^{n} \binom{n+1}{p}^2 \cdot \binom{n+1}{p+1} \cdot \binom{n+m}{n}^3\right)$$
+
+这是 $O(n^2 \cdot m^{3n})$ 量级，对固定 $n$ 是 $m$ 的多项式，但对增长 $n$ 是超多项式的。
+
+**3.3 数值误差**
+
+在精确算术（有理数或有限域上的代数计算）中，层上同调的计算没有数值误差——矩阵求秩、求核、求商都是精确操作。但在浮点实现中（如数值代数几何中的近似上同调），误差来源包括：(1) 矩阵秩判定的阈值选择；(2) 长正合列中连接映射的精度传递。若使用条件数为 $\kappa$ 的矩阵，浮点误差放大因子约为 $\kappa \cdot \epsilon_{\text{mach}}$，其中 $\epsilon_{\text{mach}}$ 是机器精度。
+
+<h4>四、数字走查：$\mathbb{P}^1$ 上 $\mathcal{O}(-2)$ 的上同调</h4>
+
+取 $X = \mathbb{P}^1_k$，$\mathcal{F} = \mathcal{O}(-2)$，$d = 1$。
+
+**步骤 1**：取层 $\mathcal{F} = \mathcal{O}(-2)$。
+
+**步骤 2**：选标准覆盖 $\mathfrak{U} = \{U_0, U_1\}$，其中 $U_0 = \{x_0 \neq 0\}$，$U_1 = \{x_1 \neq 0\}$，交集 $U_{01} = U_0 \cap U_1 = \{x_0 x_1 \neq 0\}$。
+
+**步骤 3**：构造 Čech 复形：
+- $C^0 = \mathcal{F}(U_0) \oplus \mathcal{F}(U_1) = k[x_0^{-1}]_{\leq 0} \oplus k[x_1^{-1}]_{\leq 0}$
+
+具体地，$\mathcal{O}(-2)(U_0)$ 的全局截面对应于 $x_0^{-2} \cdot k[x_0]$ 中次数 $\leq 0$ 的部分，即 $\text{span}\{x_0^{-2}\}$，维数为 1。同理 $\mathcal{F}(U_1)$ 维数为 1。交集 $U_{01}$ 上 $\mathcal{F}(U_{01}) = k[x_0^{-1}, x_1^{-1}]$ 中次数 $-2$ 的部分，即 $\text{span}\{x_0^{-2}, x_0^{-1}x_1^{-1}, x_1^{-2}\}$，维数为 3。
+
+**步骤 4**：Čech 复形为 $0 \to C^0 \xrightarrow{\delta} C^1 \to 0$，其中 $C^0$ 维数为 2，$C^1$ 维数为 3。微分 $\delta(s_0, s_1) = s_1|_{U_{01}} - s_0|_{U_{01}}$。
+
+**步骤 5**：计算上同调：
+- $H^0(\mathfrak{U}, \mathcal{O}(-2)) = \ker \delta$：需要 $s_0|_{U_{01}} = s_1|_{U_{01}}$。$s_0 = a \cdot x_0^{-2}$，$s_1 = b \cdot x_1^{-2}$，在 $U_{01}$ 上分别为 $a \cdot x_0^{-2}$ 和 $b \cdot x_1^{-2}$，它们相等要求 $a = b = 0$（因为 $x_0^{-2}$ 和 $x_1^{-2}$ 在 $k[x_0^{-1}, x_1^{-1}]$ 中线性无关）。故 $\ker \delta = 0$。
+- $H^1(\mathfrak{U}, \mathcal{O}(-2)) = C^1 / \text{im}\, \delta = k^3 / \text{im}\, \delta$。$\text{im}\, \delta$ 由 $\delta(x_0^{-2}, 0) = -x_0^{-2}|_{U_{01}}$ 和 $\delta(0, x_1^{-2}) = x_1^{-2}|_{U_{01}}$ 张成，维数为 2。故 $H^1 = k^3 / k^2 \cong k$，维数为 1。
+
+**验证**：由 Serre 对偶，$H^1(\mathbb{P}^1, \mathcal{O}(-2)) \cong H^0(\mathbb{P}^1, \mathcal{O}(0))^* = k^*$，维数 1。与计算一致。
+
+<h4>五、失效条件</h4>
+
+层上同调算法在以下条件下失效或退化：
+
+1. **非 Noetherian 空间**：若 $X$ 不是 Noetherian 拓扑空间，定理 3 的有限性不成立，$H^i(X, \mathcal{F})$ 可能不是有限生成群，算法无法在有限步骤内输出结果。
+
+2. **非相干层**：对一般层（非相干），内射消解不存在有限表示。例如，常层 $\underline{\mathbb{Z}}$ 在流形上的层上同调虽然有限维（由 de Rham 定理保证），但内射消解的构造本身不可计算。
+
+3. **Čech 上同调与导出函子的不一致**：当覆盖 $\mathfrak{U}$ 不是 Leray 覆盖时（即所有有限交 $U_{i_0 \ldots i_p}$ 上的高上同调不为零），Čech 上同调 $H^p(\mathfrak{U}, \mathcal{F})$ 不等于层上同调 $H^p(X, \mathcal{F})$。此时需要精化覆盖或改用其他消解。具体失效判据：存在某个 $p$ 使得 $H^q(U_{i_0 \ldots i_p}, \mathcal{F}) \neq 0$ 对某个 $q > 0$。
+
+4. **高维情形的组合爆炸**：当 $\dim X = n$ 增长时，Čech 复形的项数按 $2^n$ 增长，内射消解的长度按 $n$ 线性增长但每项的复杂度按超多项式增长。对 $n \geq 10$ 的一般概形，直接计算在实践上不可行。
+
+<h4>六、与相邻算法的对照表</h4>
+
+<table>
+<thead>
+<tr>
+<th>特征</th>
+<th>层上同调（Sheaf Cohomology）</th>
+<th>代数消解（Algorithmic Resolution）</th>
+<th>De Rham 上同调</th>
+<th>Tate 谱序列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入</td>
+<td>拓扑空间 $X$，层 $\mathcal{F}$</td>
+<td>多项式环上的模 $M$</td>
+<td>光滑流形 $M$，微分形式</td>
+<td>$G$-模 $M$，Galois 群 $G$</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>Abel 群 $H^i(X, \mathcal{F})$</td>
+<td>$\text{Ext}^i_A(M, N)$ 或 $\text{Tor}_i^A(M, N)$</td>
+<td>de Rham 上同调群 $H^i_{dR}(M)$</td>
+<td>$\hat{H}^i(G, M)$</td>
+</tr>
+<tr>
+<td>核心工具</td>
+<td>内射消解，导出函子</td>
+<td>自由消解（Syzygy 计算）</td>
+<td>外微分算子 $d$</td>
+<td>完全分辨率的 Tate 构造</td>
+</tr>
+<tr>
+<td>时间复杂度</td>
+<td>不可计算（一般）；Čech 替代：$O(2^n \cdot m^{3n})$</td>
+<td>$O(n^3 \cdot d)$（Gröbner 基，$n$ 变量次数 $d$）</td>
+<td>$O(\dim \Omega^k)$ 的线性代数</td>
+<td>$O(|G|^2 \cdot |M|)$（有限群）</td>
+</tr>
+<tr>
+<td>空间复杂度</td>
+<td>内射消解：不可控；Čech：$O(2^n \cdot \binom{n+m}{n})$</td>
+<td>$O(n^2)$（Betti 数有界时）</td>
+<td>$O(\binom{n}{k})$（$n$ 维流形 $k$-形式）</td>
+<td>$O(|G| \cdot |M|)$</td>
+</tr>
+<tr>
+<td>有限性保证</td>
+<td>Noetherian + 相干层 $\Rightarrow$ 有限生成</td>
+<td>Noetherian 环 + 有限生成模 $\Rightarrow$ 有限生成</td>
+<td>紧流形 $\Rightarrow$ 有限维</td>
+<td>有限群 + 有限模 $\Rightarrow$ 有限群</td>
+</tr>
+<tr>
+<td>正确性判据</td>
+<td>长正合列一致性；Euler 示性数交叉验证</td>
+<td>Hilbert-Burch 定理；自由消解的精确性</td>
+<td>Hodge 定理（紧 Kähler）</td>
+<td>Tate 定理（周期定理）</td>
+</tr>
+<tr>
+<td>主要失效模式</td>
+<td>非 Noetherian；非 Leray 覆盖</td>
+<td>非 Noetherian 环；次数爆炸</td>
+<td>非光滑；非紧流形需修正</td>
+<td>无限群；无限模</td>
+</tr>
+<tr>
+<td>典型应用</td>
+<td>代数簇的嵌入定理；Serre 对偶</td>
+<td>交换代数的维数理论</td>
+<td>示性类；Hodge 理论</td>
+<td>Galois 上同调；类域论</td>
+</tr>
+</tbody>
+</table>
+
+<h4>七、复杂度对照的定量说明</h4>
+
+为更清楚地展示层上同调与代数消解之间的复杂度差距，考虑具体例子：计算 $X = \mathbb{P}^3$ 上 $\mathcal{O}(5)$ 的 $H^1$。
+
+- **层上同调（Čech 方法）**：标准覆盖有 4 个开集，Čech 复形有 4 项。$C^p$ 的维数为 $\binom{4}{p+1} \cdot \dim(\text{截面空间})$。截面空间维数为 $\binom{5+3}{3} = 56$。总空间：$C^0$ 维数 $4 \times 56 = 224$，$C^1$ 维数 $6 \times 56^3$（交集上的 Laurent 多项式），$C^2$ 维数 $4 \times 56^6$，$C^3$ 维数 $56^9$。矩阵运算主导项为 $O(56^{18})$，约 $10^{31}$ 次运算。
+
+- **代数消解方法**：将 $\mathbb{P}^3$ 的齐次坐标环 $S = k[x_0, x_1, x_2, x_3]$ 视为分次环，$H^1(\mathbb{P}^3, \mathcal{O}(5))$ 可由局部上同调 $H^1_{\mathfrak{m}}(S)_5$ 计算（Serre 层化与局部上同调的关系）。Gröbner 基方法在此情形下：$S$ 的 Koszul 消解有 4 步，每步的矩阵大小为 $\binom{4}{i} \times \binom{4}{i+1}$，总时间 $O(4^3 \cdot 56) = O(3584)$，约 $10^3$ 次运算。
+
+两者相差约 28 个数量级。这说明：在概情形下，代数消解（通过分次局部上同调）远比直接 Čech 计算高效。层上同调的内射消解方法的价值不在于计算效率，而在于理论结构——长正合列、谱序列、对偶定理等提供了代数消解无法直接给出的几何洞察。
+
+<h4>八、稳定性与鲁棒性</h4>
+
+层上同调算法的稳定性体现在以下方面：
+
+1. **消解无关性**：由定理 1，任意两个内射消解给出典范同构的上同调群。这意味着算法的输出不依赖于消解的具体构造（只要消解存在）。
+
+2. **覆盖无关性**（对 Leray 覆盖）：若 $\mathfrak{U}$ 是 Leray 覆盖，则细化覆盖不改变 Čech 上同调的计算结果。这提供了数值验证的手段：用不同细化覆盖计算，结果应一致。
+
+3. **形变稳定性**：在平坦族 $\mathcal{X} \to S$ 中，若 $\mathcal{F}$ 在纤维上相干且 $S$ 连通，则 $\dim H^i(X_s, \mathcal{F}_s)$ 在 $s$ 变化时下半连续。半连续定理保证了"generic 纤维"的上同调维数不超过特殊纤维，这在数值计算中可用于设定上界。
+
+失效的稳定性条件：当层的支撑不是闭集（或不是紧支集）时，上同调群可能不是有限维的，长正合列中的连接映射可能不收敛（在极限意义下）。此时算法需要截断，引入近似误差。
+
+<h4>九、输入/输出/失败模式总结</h4>
+
+**输入**：
+- 拓扑空间（或概形）$X$，维数 $d = \dim X$；
+- 层 $\mathcal{F}$（相干层、拟凝聚层或其他）；
+- 可选：初始覆盖 $\mathfrak{U}$（用于 Čech 计算）或自由消解（用于代数方法）。
+
+**输出**：
+- 上同调群 $H^i(X, \mathcal{F})$，$i = 0, 1, \ldots, d$；
+- 长正合列中的连接映射（若给定短正合列）；
+- Euler 示性数 $\chi(X, \mathcal{F}) = \sum_{i=0}^d (-1)^i \dim H^i(X, \mathcal{F})$。
+
+**失败模式**：
+- 空间非 Noetherian：有限性失效，输出可能无限生成；
+- 覆盖非 Leray：Čech 上同调不等于层上同调，结果错误；
+- 维数过高（$d > 10$）：组合爆炸，计算不可行；
+- 层非相干：内射消解无有限表示，算法无法启动。
+
+综上，层上同调算法的理论完备性由其范畴论基础保证，但其实际计算能力受限于组合复杂度和有限性条件的满足。在概形几何的实践中，它通常与代数消解方法配合使用：前者提供结构定理，后者提供可执行的计算路径。

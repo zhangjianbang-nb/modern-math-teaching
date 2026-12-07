@@ -1,0 +1,87 @@
+<h3>一、问题史与上一代方法的瓶颈</h3>
+
+<p>Hitchin 系统起源于 Nigel Hitchin 于 1987 年的开创性工作。设 $X$ 为亏格 $g \geq 2$ 的光滑射影连通曲线，$\mathcal{M}_H$ 为半稳定 Higgs 丛 $(E, \phi)$ 的模空间，其中 $E$ 是 $G$-主丛，$\phi$ 是取值于 $\mathrm{ad}(E) \otimes K_X$ 的 Higgs 场。Hitchin 映射定义为</p>
+
+$$h: \mathcal{M}_H \to \mathcal{B} = H^0(X, K_X) \oplus H^0(X, K_X)^{\mathrm{rank}\, G \setminus \mathrm{rank}\, G},$$
+
+其中 $\mathcal{B}$ 称为 Hitchin 基，其维数为 $d = \dim G \cdot (g-1)$。对 $G = GL_n$，基的维数为 $d = n^2(g-1) + 1$，模空间维数为 $\dim \mathcal{M}_H = n^2(2g-2) + 1$。这一映射是一个完全可积系统：一般纤维是 Abel 簇（Jacobians 的某纤维），而奇异纤维的几何则编码了群 $G$ 的深层表示论信息。Hitchin fibering 之所以成为几何表示论与非交换 Hodge 理论的核心对象，根本原因在于它将模空间的整体拓扑结构与 Langlands 对偶下自守形式的谱分解联系了起来。</p>
+
+<p>然而，真正使 Hitchin 系统上升为一个纲领性问题的，是 de Cataldo、Hausel 与 Migliorini 于 2016 年在其里程碑论文中提出的 P=W 猜想。这一猜想的动机来自两个方向的交汇。第一个方向是非交换 Hodge 理论： Hausel 与 Rodriguez-Villegas 在 2003 年通过数值计算发现，对于 $SL_n$ 的 Hitchin 模空间，其交上同调的 E-polynomial 具有出人意料的简洁乘积结构，这一结构无法从通常的 Hodge 理论框架中得到解释。第二个方向是 S-duality（电磁对偶）：Hausel 与 Rodriguez-Villegas 指出，镜像 Langlands 对偶群 $^L G$ 与 $^L G / {}^L T$ 的 Hitchin 模空间之间应当存在某种深层的拓扑对偶关系，而 P=W 猜想正是这一对偶在余切层面上的精确数学表述。</p>
+
+<p>具体而言，设 $h: \mathcal{M}_H \to \mathcal{B}$ 为 Hitchin 映射，由分解定理（decomposition theorem），推前复形 $h_* IC(\mathcal{M}_H)$ 在导出范畴中分裂为平移单叶层（perverse sheaves）的直和：</p>
+
+$$h_* IC(\mathcal{M}_H) \cong \bigoplus_{k} {}^p\mathcal{H}^k(h_* IC(\mathcal{M}_H))[-k],$$
+
+其中 $IC(\mathcal{M}_H)$ 是 $\mathcal{M}_H$ 上的交上同调复形。分解定理的每个上同调层 ${}^p\mathcal{H}^k$ 携带两种自然的滤过：一是 perverse 滤过 $P_\bullet$，来自 perverse 层的截断结构；二是权重滤过 $W_\bullet$，来自混合 Hodge 模（mixed Hodge modules）理论中的权重结构。P=W 猜想断言：在适当移位之后，这两种滤过对每个 $k$ 一致，即</p>
+
+$$P_k \, h_* IC(\mathcal{M}_H) \cong W_{k + \dim \mathcal{M}_H} \, h_* IC(\mathcal{M}_H).$$
+
+<p>这一猜想的深刻之处在于：perverse 滤过是纯拓扑/代数量（由纤维的连通性与不可约分量决定），而权重滤过是纯算术/Hodge 理论量（由混合 Hodge 结构的权重决定）。两者的吻合暗示了拓扑与算术之间存在着某种尚未被完全理解的深层对偶。</p>
+
+<p>在 Maulik 与 Shen 的 2022 年工作之前，P=W 猜想的已知情形极为有限。下表总结了此前的证明进展：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>群 $G$</th>
+<th>证明者</th>
+<th>年份</th>
+<th>方法</th>
+<th>主要限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$GL_1$（即 $X$ 的 Jacobian）</td>
+<td>de Cataldo–Hausel–Migliorini</td>
+<td>2016</td>
+<td>直接计算：纤维为 Abel 簇，上同调环已知</td>
+<td>仅 rank 1，无法推广</td>
+</tr>
+<tr>
+<td>$SL_2$</td>
+<td>Maulik–Yun（结合 Hausel–Yun–Zhang 的输入）</td>
+<td>2019</td>
+<td>p-adic 方法 + 基本引理的几何化</td>
+<td>依赖 $SL_2$ 的特殊表示论</td>
+</tr>
+<tr>
+<td>$GL_n$，一般 $n$</td>
+<td>未解决</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>$Sp_{2n}$、$SO_n$</td>
+<td>未解决</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>从 $GL_1$ 到 $SL_2$ 的跨越看似巨大，实则暴露了方法上的根本瓶颈。$GL_1$ 情形的证明之所以可行，完全依赖于 Abel 簇的上同调环的显式已知性：纤维是半 Abel 簇，其 Betti 数与权重结构可以直接通过 Poincaré 多项式计算。但一旦群的秩超过 1，纤维的几何复杂度便急剧增加。以 $SL_2$ 为例，一般纤维是 Jacobian 簇 $J^{d}(X)$ 的某个覆盖，但奇异纤维的结构变得极其复杂——它们可以分解为多个不可约分量的并，各分量之间的交叠模式由根系的组合数据控制。de Cataldo–Hausel–Migliorini 的原始方法（直接比较两侧滤过的秩）在 $SL_2$ 上已经面临组合爆炸的困难。</p>
+
+<p>Maulik 与 Yun 在 2019 年对 $SL_2$ 的证明引入了一套全新的工具：p-adic 方法与基本引理的几何版本。其核心思想是：$SL_2$ 的 Hitchin 模空间的 perverse 滤过数据可以通过 Langlands 对偶群 $SL_2$ 的共轭类代数来编码，而这一代数与 p-adic 侧的轨道积分之间存在精确的对应关系。具体地，作者建立了如下关键对应：对 Hitchin 基 $\mathcal{B}$ 中的每个点 $\phi$（对应一个谱曲线），分解定理中 $IC(\mathcal{B}_\phi)$ 的 perverse 滤过可以通过 Langlands 对偶侧的稳定迹公式来计算。这一策略的成功依赖于 $SL_2$ 的以下特殊性质：</p>
+
+<p><strong>第一</strong>，$SL_2$ 的 Langlands 对偶群仍是 $SL_2$（自对偶），这使得对偶侧的计算与原始侧保持了对称性。<strong>第二</strong>，$SL_2$ 的不可约表示的维数与权重结构简单（由最高权唯一决定），使得共轭类代数的组合描述可控。<strong>第三</strong>，$SL_2$ 的基本引理（fundamental lemma）在 p-adic 情形下已被 Langlands 与 Ngo 的工作部分建立，这为几何版本的类比提供了参照。</p>
+
+<p>然而，这些特殊性质在推广到一般 $GL_n$ 时全部失效。首先，$GL_n$ 的 Langlands 对偶群虽然仍是 $GL_n$（自对偶），但 $GL_n$ 不是半单群——它有非平凡的中心环面 $GL_1$，这导致了 Hitchin 模空间出现额外的 Abel 簇纤维方向，使得分解定理的成分结构复杂化。更根本地，$GL_n$ 的共轭类代数（即 Hecke 代数或仿射 Springer 对应）的组合结构远比 $SL_2$ 复杂：对于 $n \geq 3$，共轭类的分类涉及分拆组合（partitions），而轨道积分的计算需要考虑 Jordan 型与特征值的交互。Maulik–Yun 的 $SL_2$ 证明中，基本引理的几何版本只涉及两种轨道（单位元与非正则轨道），但对 $GL_n$，轨道的数量随 $n$ 指数增长，使得逐一验证的策略完全不可行。</p>
+
+<p>具体地，上一代方法在 $GL_n$ 上遭遇的瓶颈可以精确描述如下。设 $h: \mathcal{M}_H(GL_n) \to \mathcal{B}$ 为 $GL_n$ 的 Hitchin 映射。分解定理告诉我们</p>
+
+$$h_* IC(\mathcal{M}_H) = \bigoplus_{(\phi)} IC(\mathcal{B}_\phi) \otimes V_\phi,$$
+
+其中求和遍历 $\mathcal{B}$ 的某些局部闭 strata $\mathcal{B}_\phi$，$V_\phi$ 是相应的局部系统。要证明 P=W，需要对每个 stratum $\mathcal{B}_\phi$ 验证 $IC(\mathcal{B}_\phi)$ 的 perverse 滤过与权重滤过一致。在 $SL_2$ 情形下，strata 的分类由谱曲线的奇异类型决定，仅有有限种类型（光滑、一个节点、两个节点等）。但对 $GL_n$，strata 的分类需要考虑 Higgs 场的特征值碰撞模式，其组合复杂度为 $p(n)$（$n$ 的分拆数）。例如，当 $n = 3$ 时，$p(3) = 3$；当 $n = 5$ 时，$p(5) = 7$；当 $n = 10$ 时，$p(10) = 42$。对每个 stratum 逐一计算 perverse 滤过的秩并与权重滤过比较，在 $n \geq 4$ 时已经超出了直接计算的能力范围。</p>
+
+<p>更深层的困难在于：即使我们能够在单个 stratum 上验证 P=W，如何将这些局部结果组装为整体结论仍是一个非平凡的数学问题。分解定理中的直和分解并不与滤过交换——perverse 滤过与权重滤过在不同 stratum 上的行为可能不同，需要额外的粘合条件。在 $SL_2$ 情形下，Maulik–Yun 通过 p-adic 方法绕过了这一困难：他们不直接处理复代数几何侧的滤过，而是将问题转移到 p-adic 侧，在那里基本引理提供了更强的控制。但对一般 $GL_n$，p-adic 侧的基本引理本身尚未完全建立（特别是对于非椭圆轨道的贡献），这使得 Maulik–Yun 的策略无法直接移植。</p>
+
+<p>正因如此，Maulik 与 Shen 在 2022 年的论文中采取了一条全新的路径。他们的核心创新在于：不再试图对单个纤维或单个 stratum 逐一验证 P=W，而是转而在整体层面利用 Langlands 对偶的稳定迹公式。具体而言，他们建立了 $GL_n$ 情形下如下关键对应：Hitchin 模空间 $h_* IC(\mathcal{M}_H)$ 的 E-polynomial（或更精确地，perverse 数的生成函数）等于 Langlands 对偶侧 $GL_n$ 的共轭类代数的轨道积分。这一对应使得 P=W 猜想从一个关于无穷维复几何对象的陈述，转化为一个关于有限维代数组合对象的陈述，从而可以被系统性地处理。</p>
+
+<p>这一策略的可行性依赖于 $GL_n$ 的一个特殊优势：$GL_n$ 的表示论与共轭类代数之间有 Langlands 对应下的精确字典。对 $GL_n$，不可约表示由 Young 图（或等价地，分拆）参数化，而共轭类由相同的分拆参数化。这一对应使得 perverse 滤过的组合数据（由分拆的组合决定）与权重滤过的算术数据（由 Hodge 结构的权重决定）之间可以建立起显式的匹配。对一般半单群，这种对应不存在——例如 $Sp_{2n}$ 的不可约表示虽然也由分拆参数化，但共轭类代数的结构与 $Sp_{2n}$ 的分拆组合之间的对应远比 $GL_n$ 复杂，涉及偶数/奇数分拆的区分等问题。</p>
+
+<p>总结而言，在 Maulik–Shen 之前，P=W 猜想的证明面临三重瓶颈：(1) 直接计算方法的组合爆炸——strata 数量随 $n$ 增长；(2) p-adic 方法的适用性限制——基本引理对一般 $GL_n$ 尚未完全建立；(3) 局部到整体的组装困难——不同 stratum 上的滤过行为需要粘合。Maulik 与 Shen 通过转向 Langlands 对偶侧的轨道积分，同时绕过了这三个瓶颈，实现了对所有 $GL_n$ 的完整证明。这一方法论上的转变——从逐纤维分析到整体谱分解——不仅是技术上的进步，更是看待 P=W 猜想这一问题的视角的根本转换，为后续一般半单群的证明指明了几何 Langlands 纲领下的可行方向。</p>

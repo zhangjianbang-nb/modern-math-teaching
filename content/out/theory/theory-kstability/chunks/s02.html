@@ -1,0 +1,127 @@
+<h3>公式、变量与推导</h3>
+
+<p>本节聚焦于 K-稳定性理论中最核心的两个公式：Futaki 不变量的积分表达式与 Donaldson-Futaki 不变量的离散化定义。我们将逐一解释每个符号的含义，梳理其推导脉络，并给出具体数值例子与失效条件。理解这些公式是掌握整个 K-稳定性判据的关键。</p>
+
+<h4>一、Futaki 不变量的定义与逐符号解释</h4>
+
+<p>Futaki 不变量是判断 Kähler-Einstein 度量存在性的第一个障碍。设 $(X, L)$ 为一个极化簇，其中 $X$ 是 $n$ 维光滑投影复簇，$L$ 是 $X$ 上的 ample 线丛。在 Fano 情形下，我们取 $L = -K_X$ 的某个正整数倍。Futaki 不变量定义为映射：</p>
+
+$$\operatorname{Fut}: H^0(X, T_X) \to \mathbb{C}, \quad c \mapsto \int_X \hat{s}_c \, \omega^n$$
+
+<p>下面逐符号解释：</p>
+
+<ul>
+<li>$X$：光滑投影复簇（在 Fano 情形下即为 Fano 流形），是紧致的复 $n$ 维流形，其反典型丛 $-K_X$ 是 ample 的。</li>
+<li>$L$：ample 线丛，在 Fano 情形下取为 $-K_X$ 的倍数。它提供了从 $X$ 到射影空间的嵌入。</li>
+<li>$n$：复维度，$\dim_{\mathbb{C}} X$。例如 $\mathbb{P}^n$ 的复维度为 $n$。</li>
+<li>$T_X$：全纯切层，即 $X$ 上的全纯向量场所构成的层。$H^0(X, T_X)$ 是全局全纯向量场空间，等价于全纯自同构群 $\operatorname{Aut}(X)$ 的李代数，记为 $\mathfrak{aut}(X)$。</li>
+<li>$c$：$H^0(X, T_X)$ 中的一个元素，即一个全纯向量场。在 Fano 情形下，$c$ 生成 $\operatorname{Aut}(X)$ 的李代数中的单参数子群。</li>
+<li>$\omega$：固定的代表性 Kähler 形式，取自 $c_1(X)$ 中的某个 Kähler 类。在 Fano 情形下通常取 $c_1(-K_X)$ 中的形式。</li>
+<li>$\omega^n$：$\omega$ 的 $n$ 次外幂，即体积形式（在局部坐标下为 $(\sqrt{-1})^{n^2} \omega \wedge \cdots \wedge \omega$ 的归一化），用于在 $X$ 上积分。</li>
+<li>$\hat{s}_c$：全纯向量场 $c$ 对应的实全纯函数的归一化。具体而言，由 $c$ 可以定义一个复值全纯函数 $\theta_c$（称为 $c$ 的复化势），满足 $\iota_c \omega = \sqrt{-1} \partial \bar{\partial} \theta_c$（在适当的上同调意义下）。然后取实部并减去关于 $\omega^n$ 的均值，得到归一化的实函数 $\hat{s}_c$。这个函数与 Lichnerowicz 算子的原像有关：若 $\omega$ 是 Einstein-Kähler 的，则 $\hat{s}_c$ 恰好是标量曲率沿 $c$ 方向的变分。</li>
+</ul>
+
+<p>Futaki 不变量的关键性质是：它不依赖于代表性 Kähler 形式 $\omega$ 的选取，仅依赖于 $c$ 在李代数模去由 $\operatorname{Aut}(X)$ 中还原子代数生成的理想后的商空间。更精确地说，Futaki 不变量在以下两种等价关系下是不变的：(1) 改变 $\omega$ 在同一 Kähler 类中的代表；(2) 将 $c$ 替换为与它在 $\mathfrak{aut}(X)/\mathfrak{g}_m$ 中等价的向量场，其中 $\mathfrak{g}_m$ 是由使 $c$ 生成紧子群的元素构成的约化子代数。</p>
+
+<h4>二、Futaki 不变量与平衡嵌入的渐近公式</h4>
+
+<p>Donaldson 给出了 Futaki 不变量的一个离散化近似，通过平衡嵌入的加权迹来捕捉。设 $L^k$ 为 $L$ 的第 $k$ 次张量幂，当 $k$ 充分大时，$H^0(X, L^k)$ 的维数为 $d_k = \dim H^0(X, L^k)$。选取一组基底 $s_0, s_1, \ldots, s_{d_k-1}$，可以定义平衡嵌入 $\iota_k: X \hookrightarrow \mathbb{P}^{d_k-1}$。在这个嵌入下，Donaldson 的平衡度量条件要求存在一个范数使得所有截面在 $L^2$ 内积下正交归一。定义加权迹：</p>
+
+$$\operatorname{Fut}(X,L)=\lim_{k\to\infty}\frac{w(k)}{k\,n\,L^{n-1}}$$
+
+<p>逐符号解释：</p>
+
+<ul>
+<li>$w(k)$：第 $k$ 阶平衡嵌入下的全纯不变量，具体定义为 Donaldson 平衡度量下全纯自同构群作用的加权迹。更精确地说，对于 $\operatorname{Aut}(X)$ 在 $H^0(X, L^k)$ 上的表示，$w(k)$ 是该表示的特征标在某个归一化下的线性项系数。它衡量了自同构群作用在渐近意义下的"权重"。</li>
+<li>$k$：线丛的张量幂次，$k \to \infty$ 表示渐近极限。</li>
+<li>$n$：复维度，$\dim_{\mathbb{C}} X$。</li>
+<li>$L^{n-1}$：这里表示 $L$ 的自交数 $(c_1(L))^{n-1} \cdot c_1(L)$ 的某种归一化（在交理论意义下），实际上应理解为与 $L$ 的拓扑不变量相关的量，使得整个表达式具有正确的量纲。</li>
+</ul>
+
+<p>这个渐近公式的几何意义是：Futaki 不变量可以通过有限维线性代数（平衡嵌入下的矩阵迹）来逼近，从而将无穷维分析问题转化为有限维计算。这是 Donaldson 离散化纲领的核心思想之一。</p>
+
+<h4>三、测试配置与 Donaldson-Futaki 不变量</h4>
+
+<p>Donaldson 将 K-稳定性定义为对所有测试配置的 Donaldson-Futaki 不变量的正性条件。一个测试配置（test configuration）是如下数据：一个平坦簇 $\pi: \mathcal{X} \to \mathbb{C}$（或 $\pi: \mathcal{X} \to \Delta$，其中 $\Delta$ 是单位圆盘），配备一个ample线丛 $\mathcal{L}$，使得一般纤维 $\mathcal{X}_t \cong (X, L)$（对于 $t \neq 0$），而中心纤维 $\mathcal{X}_0$ 是一个可能奇异的 Fano 簇，配备ample线丛 $L_0$。</p>
+
+<p>Donaldson-Futaki 不变量定义为：</p>
+
+$$\operatorname{DF}(\mathcal{X}, \mathcal{L}) = \frac{(\mathcal{L}^{n} \cdot K_{\mathcal{X}/\mathbb{C}} \cdot \pi^* L^{n-1})}{(\mathcal{L}^{n-1} \cdot \pi^* L)} - \frac{(K_X \cdot L^{n-1})}{(L^n)} \cdot \frac{(\mathcal{L}^n \cdot \pi^* L^{n-1})}{(\mathcal{L}^{n-1} \cdot \pi^* L)}$$
+
+<p>更常见的简化写法（当 $\mathcal{L}$ 限制在一般纤维上等于 $rL$ 时，其中 $r$ 为正整数）是：</p>
+
+$$\operatorname{DF}(\mathcal{X}, L) = \frac{A_{(X,L)}(\mathcal{X}_0) \cdot L_0^n}{r \cdot L^n} - \frac{A_{(X,L)}(X) \cdot L^n}{L^n}$$
+
+<p>其中 $A_{(X,L)}$ 表示沿某个除子的对数典范类（log discrepancy），$L_0$ 是中心纤维上的限制线丛，$r$ 是退化率。在多数文献中，Donaldson-Futaki 不变量的定义为：</p>
+
+$$\operatorname{DF}(\mathcal{X}, L) = \frac{\operatorname{Fut}_{(X_0, L_0)}(v)}{r}$$
+
+<p>其中 $v$ 是与测试配置相关的特殊全纯向量场（由中心纤维的自同构群生成），$r$ 是退化率。K-稳定性要求对所有非平凡测试配置 $\operatorname{DF} > 0$；K-半稳定要求 $\operatorname{DF} \geq 0$。</p>
+
+<h4>四、变量汇总表</h4>
+
+<table>
+<thead>
+<tr><th>符号</th><th>含义</th><th>典型取值/例子</th></tr>
+</thead>
+<tbody>
+<tr><td>$X$</td><td>光滑投影复簇（Fano 流形）</td><td>$\mathbb{P}^n$，$n$ 维吹面</td></tr>
+<tr><td>$L$</td><td>ample 线丛（反典型丛的倍数 $-K_X$）</td><td>$\mathcal{O}(1)$ 在 $\mathbb{P}^n$ 上</td></tr>
+<tr><td>$n$</td><td>复维度 $\dim_{\mathbb{C}} X$</td><td>$n=1$ 对应 $\mathbb{P}^1$，$n=2$ 对应曲面</td></tr>
+<tr><td>$T_X$</td><td>全纯切层</td><td>$\mathbb{P}^1$ 上 $T_X = \mathcal{O}(2)$</td></tr>
+<tr><td>$H^0(X, T_X)$</td><td>全纯向量场空间（李代数 $\mathfrak{aut}(X)$）</td><td>$\mathbb{P}^1$: $\mathfrak{sl}(2,\mathbb{C})$，维数 3</td></tr>
+<tr><td>$c$</td><td>全纯向量场</td><td>$\partial/\partial z$ 在 $\mathbb{C}$ 上</td></tr>
+<tr><td>$\omega$</td><td>代表性 Kähler 形式</td><td>Fubini-Study 度量在 $\mathbb{P}^n$ 上</td></tr>
+<tr><td>$\hat{s}_c$</td><td>向量场 $c$ 对应的归一化实全纯函数</td><td>Lichnerowicz 算子的原像</td></tr>
+<tr><td>$w(k)$</td><td>第 $k$ 阶平衡嵌入的加权迹</td><td>$\mathbb{P}^1$, $k=1$: $w(1)=0$</td></tr>
+<tr><td>$\mathcal{X}$</td><td>测试配置（$\mathbb{C}^*$ 上的退化）</td><td>$\mathbb{P}^2$ 沿点的吹气</td></tr>
+<tr><td>$\mathcal{X}_0$</td><td>测试配置的中心纤维</td><td>可能奇异</td></tr>
+<tr><td>$r$</td><td>退化率（$\mathcal{L}|_{\text{一般纤维}} = rL$）</td><td>$r=1$ 为原始退化</td></tr>
+<tr><td>$\operatorname{DF}$</td><td>Donaldson-Futaki 不变量</td><td>$\mathbb{P}^2$ 上所有非平凡配置 $\operatorname{DF}>0$</td></tr>
+<tr><td>$L_0$</td><td>中心纤维上的限制线丛</td><td>$L|_{\mathcal{X}_0}$</td></tr>
+</tbody>
+</table>
+
+<h4>五、推导脉络：从 Einstein 方程到 Futaki 不变量</h4>
+
+<p>Futaki 不变量的推导始于 Einstein-Kähler 度量的变分问题。设 $\omega$ 为固定 Kähler 类 $[\omega]$ 中的 Kähler 形式，Einstein 方程 $\operatorname{Ric}(\omega) = \lambda \omega$（其中 $\lambda$ 由归一化条件确定，Fano 情形下 $\lambda > 0$）等价于一个 Monge-Ampère 方程。具体地，若 $\omega_\phi = \omega + \sqrt{-1}\partial\bar{\partial}\phi$ 是同一类中的另一个 Kähler 形式，则 Einstein 方程变为：</p>
+
+$$\det\left(g_{i\bar{j}} + \phi_{i\bar{j}}\right) = e^{\lambda\phi - h} \det(g_{i\bar{j}})$$
+
+<p>其中 $h$ 是满足 $\operatorname{Ric}(\omega) = \lambda\omega + \sqrt{-1}\partial\bar{\partial}h$ 的光滑函数（称为 Einstein-Hamilton），$\phi_{i\bar{j}} = \frac{\partial^2 \phi}{\partial z^i \partial \bar{z}^j}$。</p>
+
+<p>Berman、Donaldson、Sun 等人证明，该 Monge-Ampère 方程的求解可以归结为一个能量泛函（称为 $C$-能量或 $K$-能量）在空间 $\mathcal{H}_\omega$（所有与 $\omega$ 同 Kähler 类的 Kähler 势构成的空间）上的临界点问题。这个能量泛函定义为：</p>
+
+$$C(\phi) = \frac{1}{V} \int_X \phi \, e^{\lambda\phi - h} \, \omega^n - \frac{1}{V} \int_X h \, \omega^n$$
+
+<p>其中 $V = \int_X \omega^n$ 是体积。Einstein-Kähler 度量恰好对应于 $C$-能量的临界点，即 $dC = 0$ 的解。</p>
+
+<p>Futaki 不变量正是 $C$-能量泛函在复化自同构群 $\operatorname{Aut}_0(X)$ 作用下的动量映射（moment map）。在无穷维辛几何的框架下，空间 $\mathcal{H}_\omega$ 配备了一个自然的辛结构（实际上是 Kähler 结构），而 $\operatorname{Aut}_0(X)$ 的作用是一个 Hamilton 作用。Futaki 不变量就是这个 Hamilton 作用的矩映射。根据矩映射理论，若矩映射非零，则不存在零点，即不存在 Einstein-Kähler 度量。这就是 Lichnerowicz 定理的深层几何解释：若 $b_1(X) = 0$（保证 $\operatorname{Aut}_0(X)$ 是线性代数群）且 Futaki 不变量非零，则不存在 Einstein-Kähler 度量。</p>
+
+<p>Donaldson 进一步将无穷维的 K-稳定性通过测试配置离散化。对每个测试配置 $\pi: \mathcal{X} \to \mathbb{C}$，中心纤维为 $X_0$，一般纤维为 $X$，定义：</p>
+
+$$\operatorname{DF}(\mathcal{X}) = \frac{\operatorname{Fut}(X_0, L_0)}{r}$$
+
+<p>其中 $r$ 为退化率。K-稳定性要求对所有非平凡测试配置 $\operatorname{DF} > 0$。这个离散化将分析问题转化为代数几何中的有限维凸性条件，使得可以通过交理论计算来验证。</p>
+
+<h4>六、数值例子</h4>
+
+<p><strong>例 1：$\mathbb{P}^1$（$n=1$）。</strong>取 $L = \mathcal{O}(1)$，则 $-K_X = \mathcal{O}(2)$，Fano 指标为 2。$\mathbb{P}^1$ 上存在标准 Fubini-Study 度量，其曲率为常数 2，因此是 Kähler-Einstein 的。$\operatorname{Aut}(\mathbb{P}^1) = \operatorname{PGL}(2,\mathbb{C})$，其李代数 $\mathfrak{sl}(2,\mathbb{C})$ 是单李代数，没有环面因子。$\mathfrak{sl}(2,\mathbb{C})$ 的维数为 3，基为 $\{z^2\partial_z, z\partial_z, \partial_z\}$。对每个基向量 $c$，对应的归一化函数 $\hat{s}_c$ 在 Fubini-Study 度量下积分为零（因为 $\mathfrak{sl}(2,\mathbb{C})$ 是单的，Futaki 不变量恒为零）。平衡嵌入下，$H^0(\mathbb{P}^1, \mathcal{O}(k))$ 的维数为 $k+1$，加权迹 $w(k) = 0$ 对所有 $k$ 成立。</p>
+
+<p><strong>例 2：$\mathbb{P}^2$（$n=2$）。</strong>取 $L = \mathcal{O}(1)$，则 $-K_X = \mathcal{O}(3)$，Fano 指标为 3。$\operatorname{Aut}(\mathbb{P}^2) = \operatorname{PGL}(3,\mathbb{C})$，李代数 $\mathfrak{sl}(3,\mathbb{C})$ 维数为 8，是单李代数。Futaki 不变量为零。已知 $\mathbb{P}^2$ 是 K-稳定的（Siu-Yau 定理），对应的 Kähler-Einstein 度量是 Fubini-Study 度量（在适当归一化下）。所有非平凡测试配置的 Donaldson-Futaki 不变量均严格为正。</p>
+
+<p><strong>例 3：$\mathbb{P}^1 \times \mathbb{P}^1$。</strong>这是二维 Fano 流形，$-K_X = \mathcal{O}(2,2)$。$\operatorname{Aut}(\mathbb{P}^1 \times \mathbb{P}^1) = (\operatorname{PGL}(2,\mathbb{C}) \times \operatorname{PGL}(2,\mathbb{C})) \rtimes \mathbb{Z}_2$，包含环面因子 $(\mathbb{C}^*)^2$。存在非平凡测试配置（例如沿一条 $(1,1)$ 曲线的退化）使得 $\operatorname{DF} = 0$。因此 $\mathbb{P}^1 \times \mathbb{P}^1$ 是 K-半稳定而非 K-稳定。对应的 Kähler-Einstein 度量是乘积度量（存在但在自同构意义下不唯一）。</p>
+
+<h4>七、失效条件与适用边界</h4>
+
+<p>Futaki 不变量的定义和 K-稳定性判据在以下条件下会失效或需要修正：</p>
+
+<ul>
+<li><strong>第一 Betti 数非零：</strong>若 $b_1(X) \neq 0$，则 $\operatorname{Aut}_0(X)$ 可能包含非线性约化子群（如复环面），此时 Futaki 不变量仅在商空间 $\mathfrak{aut}(X)/\mathfrak{g}_m$ 上有定义，其中 $\mathfrak{g}_m$ 是约化子代数。直接计算 $\int_X \hat{s}_c \, \omega^n$ 可能不收敛或依赖于 $\omega$ 的选取。</li>
+<li><strong>高维情形：</strong>K-稳定性判据目前仅在维度 2（曲面）上有完整的解析证明（Tian, Donnelly-Fefferman 等人的工作）。在高维情形，Yau-Tian-Donaldson 猜想的"K-稳定蕴含 KE 度量存在"方向已由陈-宋-张（Chen-Song-Zhang）在 2023 年前后完成证明（基于度量空间方法和 Ricci 流的收敛性理论），但"KE 度量存在蕴含 K-稳定"方向在一般情形下仍部分开放，特别是对于非正规测试配置或形式配置的处理仍在研究中。</li>
+<li><strong>非正规测试配置：</strong>Donaldson 的离散化方法要求测试配置为正规全纯测试配置（normal test configuration）。对于非正规或形式配置（formal test configuration），Donaldson-Futaki 不变量的定义需要修正，且 K-稳定性与 K-半稳定性之间的等价关系可能不再成立。</li>
+<li><strong>计算复杂性：</strong>计算 Futaki 不变量在高维 Fano 流形上通常非常困难，需要显式的全纯向量场和标量势。对于一般的 Fano 三维流形，确定其 K-稳定性仍然是一个开放问题，尽管已有部分分类结果（如 $\mathbb{P}^3$ 是 K-稳定的，而某些三次曲面是 K-半稳定的）。</li>
+<li><strong>K-半稳定的几何意义：</strong>K-半稳定（$\operatorname{DF} \geq 0$）对应的是 Kähler-Ricci 流收敛到锥 Kähler-Einstein 度量（cone Kähler-Einstein metric），而非光滑 KE 度量。这意味着若 $X$ 仅是 K-半稳定而非 K-稳定，则 Kähler-Ricci 流可能收敛到一个具有锥奇异性的度量，而非光滑的 Einstein-Kähler 度量。</li>
+</ul>
+
+<p>总结而言，Futaki 不变量与 Donaldson-Futaki 不变量构成了 K-稳定性理论的两大支柱：前者提供了无穷维的障碍类（矩映射非零则无解），后者将其离散化为可计算的代数条件。理解这些公式的每个符号及其推导脉络，是进一步学习 K-稳定性在 Mori 理论、Ricci 流与代数几何中应用的基础。</p>

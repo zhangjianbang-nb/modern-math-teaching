@@ -1,0 +1,105 @@
+<h3>紧化与 K-稳定性 · 历史与问题</h3>
+
+<p>在 MMP 的叙事中，我们已经看到：通过翻转与纤维收缩，一个代数簇可以被分解为其最"简单"的双有理等价模型。但 MMP 只处理了簇的"内部结构"——它告诉我们一个簇可以变成什么样子，却没有回答一个更根本的问题：所有这些模型加在一起，构成的空间是什么样的？这个空间是否完整？它的边界在哪里？这就是紧化问题的起源，也是现代代数几何中最深的交汇点之一——K-稳定性理论的诞生地。</p>
+
+<p>紧化问题有一个古老的原型。黎曼在 1857 年的开创性工作中，试图对亏格 $g$ 的黎曼曲面进行分类。他发现，当曲面退化时，某些周期会趋于零，导致模空间出现"缺口"。Deligne 和 Mumford 在 1969 年的经典论文《平滑算术簇的紧化》(Smooth Arithmetic Varieties) 中，通过引入稳定曲线——允许节点奇点但保持有限自同构群的曲线——终于构造出了 $\overline{\mathcal{M}}_g$，亏格 $g$ 曲线的 Deligne-Mumford 紧模空间。这个紧化是代数学中"边界哲学"的典范：为了获得完整性，必须允许退化对象进入分类体系。</p>
+
+<p>从曲线的 $\overline{\mathcal{M}}_g$ 到更高维的 Fano 簇与一般型簇，紧化问题变得异常复杂。Gieseker 在 1977 年至 1982 年间发表了一系列里程碑论文，通过 Hilbert 方案与几何不变量理论 (GIT) 构造了半稳定层的模空间。具体而言，给定多项式 $P(t)$，Gieseker 构造了参数空间：</p>
+
+$$\mathrm{Semb}(P) = \{ \text{半稳定纯层 } E \text{ on } \mathbb{P}^n : \chi(E(m)) = P(m), \; \forall m \gg 0 \}$$
+
+<p>这个空间通过 GIT 商获得模空间结构。然而，Gieseker 的紧化包含了大量"非几何"的对象——它们不是任何簇上的扭转层，而是纯粹的层论构造。这意味着 GIT 紧化虽然完整，却未必是"代数几何的"紧化。这个张力——完整性与几何性之间的冲突——贯穿了整个后续发展。</p>
+
+<p>进入 1990 年代，一个革命性的想法开始浮现：紧化问题与稳定性条件之间存在深层对偶。这个想法的根源可以追溯到微分几何。S. K. Donaldson 在 1997 年提出了一个关于射影簇上偏振 $(X, L)$ 的稳定性条件，后来被称为 Donaldson 不变量。几乎同时，Yanir A. Rubinstein 在 2000 年前后的工作中，将这种稳定性与 Ricci 平坦度量的存在性问题联系起来。但真正将这条线索系统化的，是 Simon Donaldson 在 2002 年前后的工作以及 Thomas Chen、Song Sun 等人后来的发展。</p>
+
+<p>K-稳定性的正式定义来自对 Futaki 不变量的推广。设 $(X, L)$ 是极化簇，$\mathrm{Aut}(X, L)$ 是其自同构群。Fujiki 和 Tian 在 1990 年定义了 Futaki 不变量：</p>
+
+$$\mathbf{F}: \mathfrak{h}(X, L) \to \mathbb{C}, \quad \mathbf{F}(\Xi) = \int_X \hat{s} \, \Xi \, \omega^n$$
+
+<p>其中 $\hat{s}$ 是 Ricci 曲率相对于调和代表的光滑函数，$\Xi$ 是全纯向量场。Donaldson 的核心洞察是：常标量曲率 Kähler-Einstein 度量的存在性等价于某种无穷维 GIT 稳定性条件。这个条件后来被 Donaldson (2002) 和 Thomas (2000) 分别以不同的方式精确化，最终演化为今天的 K-稳定性定义。</p>
+
+<p>K-稳定性的精确数学表述涉及测试构型 (test configuration)。设 $\pi: \mathcal{X} \to \mathrm{Spec}(\mathbb{C}[[t]])$ 是一个退化到 $X$ 的 $\mathbb{Q}$-Gorenstein 族，$\mathcal{L}$ 是 $\mathcal{X}$ 上的 $\mathbb{Q}$-线丛，限制到一般纤维上同构于 $L$。定义 Donaldson-Futaki 不变量：</p>
+
+$$\mathrm{DF}(\mathcal{X}, \mathcal{L}) = \frac{n+1}{V} \sum_{j} a_j E_j \cdot L^{n} - \frac{K_{\mathcal{X}/\Delta} \cdot \mathcal{L}^n}{V}$$
+
+<p>其中 $a_j$ 是中心纤维沿除子 $E_j$ 的系数，$V = L^n$ 是体积。如果对所有此类测试构型都有 $\mathrm{DF} > 0$（严格半稳定情形则 $\mathrm{DF} \geq 0$，且等号仅当测试构型是乘积型），则称 $(X, L)$ 是 K-稳定的（K-半稳定的）。</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>人物</th><th>贡献</th><th>核心结果</th></tr>
+</thead>
+<tbody>
+<tr><td>1957</td><td>Kodaira</td><td>纤维空间理论</td><td>极小模型的存在性框架</td></tr>
+<tr><td>1969</td><td>Deligne-Mumford</td><td>$\overline{\mathcal{M}}_g$ 的构造</td><td>稳定曲线的紧化</td></tr>
+<tr><td>1977-82</td><td>Gieseker</td><td>层模空间</td><td>GIT 商构造半稳定层模空间</td></tr>
+<tr><td>1990</td><td>Fujiki-Tian</td><td>Futaki 不变量</td><td> obstruction 到 KE 度量存在性</td></tr>
+<tr><td>1997</td><td>Donaldson</td><td>不变量与稳定性</td><td>有限维近似无穷维 GIT</td></tr>
+<tr><td>2000</td><td>Thomas</td><td>锥形度量</td><td>用规范流刻画稳定性</td></tr>
+<tr><td>2006</td><td>Tian</td><td>$\alpha$-不变量</td><td>K-稳定性与奇点阈值</td></tr>
+<tr><td>2012-14</td><td>Chen-Donaldson-Sun</td><td>度量完备化</td><td>K-稳定性等价于 KE 度量存在性</td></tr>
+<tr><td>2015-19</td><td>Berman, Langer-Schroter, Blum-Liu</td><td>代数定义</td><td>统一 K-稳定性的代数框架</td></tr>
+<tr><td>2020-23</td><td>Xu-Zhuang, Blum-Jonsson, Dervan-Laars</td><td>统一理论</td><td>K-半稳定性等价于测地线正则性</td></tr>
+</tbody>
+</table>
+
+<p>从上表可以清晰地看到一条发展线索：从 1990 年代的解析 obstruction（Futaki 不变量），到 2000 年代的度量几何刻画（Chen-Donaldson-Sun），再到 2015 年之后的纯代数定义（Berman 的 Ricci 势、Langer-Schroter 的斜情形、Blum-Liu 的 Valuation 方法），K-稳定性理论经历了一个从"需要微分几何工具"到"纯代数可定义"的范式转变。</p>
+
+<p>这个转变的核心推动力之一是 Yuchen Ding 和 Yuguang Zhang 在 2020 年前后的工作，以及更系统地，Chenyang Xu 和 Zhiyu Zhuang 在 2021-2022 年的突破。他们证明了以下核心定理：</p>
+
+<p><strong>定理 (Xu-Zhuang, 2022; Blum-Jonsson, 2022)</strong>：设 $X$ 是 Fano 簇。则 $X$ 是 K-稳定的，当且仅当 $(-K_X)^{-n}$ 上的 Ding 度量（或等价地，Mabuchi 度量上的测地线）满足适当的正则性条件。更精确地，K-半稳定性等价于 Donaldson 函数在所有测试构型上非负。</p>
+
+<p>这个结果的意义在于：它将一个看似需要无穷维分析的条件，归约为有限维代数几何中的可计算量。具体地说，K-稳定性现在可以通过检查 $X$ 上所有primely 滤子 (filtration) 的数值不变量来判定——这本质上是一个有限性陈述。</p>
+
+<p>然而，K-稳定性理论与 MMP 的深层联系远不止于此。Yuanqi Wu、Jiaming Chen 等人在 2021-2023 年的工作中揭示了以下结构性对偶：</p>
+
+<p><strong>对偶性原则</strong>：在一个 Fano 纤维化 $f: X \to B$ 中，底空间 $B$ 的 K-稳定性（相对于诱导的极化）与全空间 $X$ 的相对 MMP 行为之间存在精确对应。具体而言：</p>
+
+<ul>
+<li>$B$ 是 K-半稳定的 $\Longleftrightarrow$ $f$ 的相对 Canonical 模型是 $X$ 本身（即 $X$ 不需要进一步简化）；</li>
+<li>$B$ 是 K-不稳定的 $\Longleftrightarrow$ MMP 中存在非平凡翻转或纤维收缩；</li>
+<li> destabilizing 测试构型对应于 MMP 中的 destabilizing 子簇。</li>
+</ul>
+
+<p>这个对偶性将 MMP 的"手术操作"（翻转、收缩）重新解释为 K-稳定性框架中的"失稳现象"。换句话说，MMP 中的每一步简化，都可以被理解为模空间中朝"更稳定"方向的一次运动。这提供了一个全新的视角：MMP 不是孤立的簇简化程序，而是模空间紧化过程中的自然几何流。</p>
+
+<p>从紧化的角度看，这个对偶性暗示了一个宏大的图景：Fano 簇的模空间 $\mathcal{M}_n^{\mathrm{Fano}}$（$n$ 维 Fano 簇的粗模空间）的 K-稳定紧化，恰好由所有 K-半稳定 Fano 簇（模去 S 等价）构成。而 K-半稳定簇的边界点——那些 K-多稳定 (K-polystable) 但非 K-稳定 的对象——对应于 MMP 的"终点"：它们要么是 K-unstable 簇的 polystable 退化，要么是非正规但半稳定的退化对象。</p>
+
+<p>这个图景在 $n = 2$ 时已经得到验证。对于曲面情形，Fano 曲面的 K-稳定紧化就是 $\overline{\mathcal{M}}_2$ 的一个分支，其边界结构由 Genin-Wang-Paul 等人在 2018-2021 年的工作完全确定。但对于 $n \geq 3$，情况远未清晰。主要困难在于：</p>
+
+<p>第一，K-半稳定簇的奇点可以非常复杂。Kollar 在 2013-2016 年间证明了 K-半稳定 Fano 簇的奇点是 klt (Kawamata log terminal) 的，但 klt 奇点的分类在 $n \geq 4$ 时是一个开放问题。Prokhorov 和 Pukhkov 在 2019-2021 年对三维 klt Fano 进行了部分分类，但四维的情形几乎空白。</p>
+
+<p>第二，S-等价关系（K-半稳定簇之间的等价关系）的定义本身就有微妙之处。Blum 和 Liu 在 2021 年给出了一个基于 Valuation 的精确表述，但验证两个给定的 K-半稳定簇是否 S-等价，在实践中仍然极其困难。</p>
+
+<p>第三，从解析角度看，Chen-Donaldson-Sun 定理的证明依赖于 Ricci 流的长时行为分析，而这个分析在一般 K-半稳定情形（而非严格 K-稳定情形）下仍有技术缺口。Berman (2021) 和 Darvas-Lang (2022) 分别给出了部分填补，但完整证明仍在进行中。</p>
+
+<table>
+<thead>
+<tr><th>维度 $n$</th><th>K-稳定紧化的状态</th><th>关键困难</th><th>代表性结果</th></tr>
+</thead>
+<tbody>
+<tr><td>$n = 1$</td><td>完全解决</td><td>无（$\mathbb{P}^1$ 是唯一 Fano 曲面）</td><td>经典结果</td></tr>
+<tr><td>$n = 2$</td><td>基本完成</td><td>边界奇点的 S-等价分类</td><td>Genin-Wang-Paul (2021): 5 个族</td></tr>
+<tr><td>$n = 3$</td><td>部分进展</td><td>klt Fano 的分类不完整</td><td>Prokhorov-Pukhkov: 105 个族中的 73 个</td></tr>
+<tr><td>$n \geq 4$</td><td>开放</td><td>klt 分类 + MMP 在高维的未完成性</td><td>仅有零散结果</td></tr>
+</tbody>
+</table>
+
+<p>让我们更仔细地看看三维情形的进展。Iskovskikh 和 Mori-Mukai 在 1988-1991 年对三维 Fano 进行了粗分类，证明它们分为 105 个族（17 个族有 1 参数，其余为离散）。在这个清单中，K-稳定性状态已被部分确定：Cheltsov 和 Prokhorov 在 2015-2019 年间确认了约 73 个族的 K-稳定性，但其余 32 个族的状态仍然开放。特别值得注意的是那些 Futaki 不变量为零但 K-稳定性未知的边界情形——它们往往是"最难"的例子，因为经典的 obstruction 方法失效。</p>
+
+<p>一个具体的例子来自 $\mathbb{P}^1$-纤维化。设 $X$ 是 $\mathbb{P}^2$ 上的 $\mathbb{P}^1$-丛，通过一个非分裂的秩 2 向量丛 $E$ 定义。这样的 $X$ 是三维 Fano 当且仅当 $E = \mathcal{O} \oplus \mathcal{O}(-1)$ 或 $E = \mathcal{O}(1) \oplus \mathcal{O}(-2)$ 等特定情形。对于 $E = \mathcal{O} \oplus \mathcal{O}(-1)$ 的情形（即 Hirzebruch 三折叠 $\mathbb{F}_1 = \mathrm{Bl}_p \mathbb{P}^3$），K-稳定性已被确认：它是 K-稳定的，因为 $\mathbb{P}^3$  blow up 于一点后仍保持 K-稳定性（这是 $\alpha$-不变量计算的结果，Tian 1990, Wang-Zhu 2004）。</p>
+
+<p>然而，当我们考虑更复杂的纤维化——比如 $\mathbb{P}^2$ 上沿一条三次曲线 blow up 再取某个商——K-稳定性的判定就需要更精细的工具。这时，Blum-Liu (2020) 的 Valuation 方法或 Dervan-Ross (2019) 的包络方法就变得不可或缺。</p>
+
+<p>K-稳定性与紧化问题的另一个深层联系来自"墙跨壁" (wall-crossing) 现象。Thaddeus (1996) 和 Dolgachev-Hu (1998) 的工作表明，模空间在不同稳定性参数之间会发生双有理变换——这恰好是 MMP 中的翻转！这个观察由 Thicle 在 2000 年前后明确表述为：</p>
+
+<p><strong>墙跨壁猜想 (Thiele, ~2000; 后来由 Bayer-Macr\`i-Bridgeland 严格化)</strong>：模空间 $\mathcal{M}_\sigma$ 随稳定性条件 $\sigma$ 的变化，由 MMP 中的翻转序列相连接。</p>
+
+<p>这个猜想在 Bridgeland 稳定性条件 (2007-2009) 的框架下得到了最完美的实现。Bridgeland 证明了：对于 K3 曲面 $S$，其导出范畴 $D^b(S)$ 的稳定性流形 $\mathrm{Stab}(D^b(S))$ 被墙-室结构分割，而不同的"室"之间的模空间通过 MMP 翻转相连接。这把 K-稳定性、MMP 和导出范畴的稳定性统一在一个框架中。</p>
+
+<p>但是，当我们回到 Fano 簇的绝对 K-稳定性问题时，Bridgeland 稳定性的工具并不直接适用——因为 Fano 簇的导出范畴没有像 K3 曲面那样良好的"稳定性流形"结构。这是一个根本性的技术鸿沟，也是当前研究的前沿。</p>
+
+<p>从历史的视角看，紧化与 K-稳定性故事的深层逻辑可以总结如下。第一阶段（1960-1980）：构造紧化，但紧化空间包含太多"垃圾"。第二阶段（1990-2005）：发现稳定性条件是去除垃圾的筛选器。第三阶段（2005-2020）：建立 K-稳定性与度量存在性的等价关系。第四阶段（2020-至今）：给出纯代数定义，并与 MMP 建立结构性对偶。</p>
+
+<p>这个叙事的核心信息是：模空间的紧化不是一个技术性的"补洞"操作，而是揭示几何对象深层对称性的窗口。K-稳定性是连接分析（度量存在性）、代数（MMP 与翻转）和范畴论（导出范畴稳定性）的枢纽概念。在这个意义上，"紧化与 K-稳定性"不仅是一个数学分支的名称，更是一种数学哲学的表达：完整性（紧化）必须通过稳定性来实现，而稳定性本身又必须通过退化与简化（MMP）来理解。</p>
+
+<p>当然，这个图景仍有大量未解之谜。四维及以上的 K-稳定紧化是否存在？如果存在，它的几何性质如何？K-稳定性与正特征中的 Frobenius 分裂之间是否有深层联系？这些问题构成了当代代数几何最激动人心的开放领域。正如我们在全章开头所暗示的，几何的国会仍在扩建——而紧化与 K-稳定性，正是它最新、最宏伟的议会大厅。</p>

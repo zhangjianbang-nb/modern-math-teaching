@@ -1,0 +1,119 @@
+<h3>正则性与奇点 · 核心机制</h3>
+
+<p>上一段我们讨论了正则性理论中的若干开放问题，包括 Onsager 猜想的 $1/3$ 阈值和能量守恒的临界条件。这些问题背后隐藏着一个共同的结构性现象：非线性偏微分方程的解在某些临界正则性水平处会发生质的转变。理解这一转变的机制，需要深入到正则性理论的具体技术核心——$\epsilon$-正则性、单调性公式和 blow-up 分析。本段将系统阐述这三项核心工具的历史渊源、数学机制及其在现代几何分析中的应用。</p>
+
+<h4>一、$\epsilon$-正则性：从局部小量到全局控制</h4>
+
+<p>$\epsilon$-正则性是正则性理论中最基本的工具之一。其核心思想可以概括为：如果解的某个尺度不变量在局部足够小，那么解在该区域内必定是光滑的。这一原则最早可以追溯到 1931 年 Morrey 关于椭圆系统正则性的开创性工作，但在非线性设置下的系统发展主要发生在 1980 年代。</p>
+
+<p>对于调和映射 $\mathbf{u}: B_2 \subset \mathbb{R}^m \to N \subset \mathbb{R}^k$（其中 $N$ 是紧致 Riemannian 流形），Riviere（2004）和 Lin（1994）建立了如下经典形式的 $\epsilon$-正则性定理：</p>
+
+<p><strong>定理（$\epsilon$-正则性，调和映射）.</strong> 设 $\mathbf{u}$ 是调和映射，若存在 $x_0 \in B_2$ 使得</p>
+
+<p>$$\sup_{0 < r < 1} r^{2-m} \int_{B_r(x_0)} |\nabla \mathbf{u}|^2 \, dx \leq \epsilon_0^2$$</p>
+
+<p>其中 $\epsilon_0 > 0$ 仅依赖于维数 $m$ 和靶流形 $N$ 的几何，则 $\mathbf{u}$ 在 $B_1(x_0)$ 上是光滑的，且对所有 $k \geq 0$ 有估计 $\|\nabla^k \mathbf{u}\|_{L^\infty(B_{1/2})} \leq C_k$。</p>
+
+<p>这一结果的证明机制依赖于三个关键步骤。第一步是<strong>均值不等式的迭代</strong>：利用调和映射方程的线性结构和系数的小量性质，建立能量在尺度间的衰减估计。具体而言，若能量在尺度 $r$ 处小于 $\epsilon_0^2$，则在尺度 $r/2$ 处能量被压缩为 $\theta \epsilon_0^2$，其中 $\theta < 1$ 是某个固定常数。第二步是<strong>Campanato 空间的嵌入</strong>：能量衰减意味着梯度属于某个 Campanato 空间，从而由 Sobolev 嵌入得到 Hölder 连续性。第三步是<strong>Schauder 估计的自举</strong>：一旦获得 $C^{0,\alpha}$ 正则性，方程的线性化系数变得 Hölder 连续，从而可以逐层提升正则性直至光滑。</p>
+
+<p>这一框架在 1980 年代被 Evans（1981）首先对弱调和映射建立，随后 Lin（1994）将其推广到一般的靶流形设置。Strzelecki（1996）和 Moser（1996）分别独立地将方法推广到了更弱的假设下。对于 $m = 2$ 的临界维数情形，Sacks-Uhlenbeck（1981）和 Riviere（2004）的工作表明 $\epsilon$-正则性在共形不变设置下具有特殊的重要性——此时能量本身就是共形不变的，$\epsilon$-正则性的阈值具有几何意义。</p>
+
+<p>对于热流设置，$\epsilon$-正则性的历史更为丰富。Hong（2002）和 Chen-Strain-Lee-Tsai（2003）建立了调和映射热流的 $\epsilon$-正则性：若</p>
+
+<p>$$\sup_{(t_0, x_0)} \sup_{r > 0} r^{2-m} \int_{t_0 - r^2}^{t_0} \int_{B_r(x_0)} |\nabla \mathbf{u}|^2 \, dx \, dt \leq \epsilon_0^2$$</p>
+
+<p>则解在 $(t_0, x_0)$ 附近光滑。这里的抛物尺度 $r^2$ 反映了热方程的内在缩放对称性 $u(t, x) \mapsto u(\lambda^2 t, \lambda x)$。</p>
+
+<h4>二、单调性公式：Price 不等式与能量集中</h4>
+
+<p>如果说 $\epsilon$-正则性提供了"小能量蕴含光滑性"的充分条件，那么单调性公式则提供了理解奇点形成的定量工具。其核心是 Price 不等式——一个关于能量在尺度间如何分布的单调性量。</p>
+
+<p>对于稳态调和映射 $\mathbf{u}: B_2 \subset \mathbb{R}^m \to N$，定义球面上的能量</p>
+
+<p>$$E(r) = r^{2-m} \int_{B_r(x_0)} |\nabla \mathbf{u}|^2 \, dx$$</p>
+
+<p>和频率函数</p>
+
+<p>$$N(r) = \frac{r D(r)}{H(r)}$$</p>
+
+<p>其中 $H(r) = \int_{\partial B_r} |\mathbf{u} - \mathbf{u}(x_0)|^2 / r^{m-2} \, d\sigma$ 是修正的 Weingarten 量（对于调和映射，通常取 $\mathbf{u}$ 与某个参考映射的偏差），$D(r) = r \frac{dH}{dr}$。Almgren（1985）和随后 Lin（1994）证明了关键事实：频率函数 $N(r)$ 在 $r$ 上是<strong>单调不减</strong>的。</p>
+
+<p><strong>定理（单调性公式）.</strong> 设 $\mathbf{u}$ 是 $(B_2, N)$ 中的弱调和映射，则频率函数 $N(r)$ 关于 $r \in (0, 2)$ 单调不减。因此极限 $N(x_0^+) = \lim_{r \to 0^+} N(r)$ 存在，且 $N(x_0^+) \geq 0$。</p>
+
+<p>这一单调性具有深远的几何意义。若 $x_0$ 是奇点（即 $\mathbf{u}$ 在 $x_0$ 处不连续），则频率函数在 $r \to 0$ 时趋于某个正整数 $N \geq 1$。这个整数 $N$ 称为<strong>密度</strong>或<strong>频率</strong>，它决定了 blow-up 极限的齐次次数：blow-up 序列 $\mathbf{u}_r(x) = \mathbf{u}(x_0 + rx)$ 在适当拓扑下收敛到一个 $N$ 次齐次的调和映射（称为 blow-up 切映射）。</p>
+
+<p>对于调和映射热流，单调性公式具有更丰富的形式。Rupert（2014）和 Colding-Minicozzi（2011，针对平均凸流）建立了类似的单调性量。对于映射热流 $\partial_t \mathbf{u} = \Delta \mathbf{u} + A(\mathbf{u})(\nabla \mathbf{u}, \nabla \mathbf{u})$，定义</p>
+
+<p>$$\Theta(t_0, x_0) = \lim_{r \to 0^+} \frac{1}{|\log r|} \int_{t_0 - r^2}^{t_0} \int_{B_r(x_0)} \frac{|\nabla \mathbf{u}|^2}{(4\pi(t_0 - t))^{m/2}} e^{-\frac{|\mathbf{u}(t,x) - \mathbf{u}(t_0, x_0)|^2}{4(t_0-t)}} \, dx \, dt$$</p>
+
+<p>在适当条件下，这一量在时间上是单调的，从而给出了有限时间奇点处能量集中的精确刻画。</p>
+
+<p>下表总结了不同几何流设置中单调性公式的核心结构：</p>
+
+<table>
+<thead>
+<tr><th>几何流</th><th>单调性量</th><th>关键性质</th><th>原始文献</th></tr>
+</thead>
+<tbody>
+<tr><td>调和映射（稳态）</td><td>频率函数 $N(r) = \frac{rD(r)}{H(r)}$</td><td>关于 $r$ 单调不减</td><td>Almgren (1985); Lin (1994)</td></tr>
+<tr><td>调和映射热流</td><td>修正能量密度积分</td><td>关于 $r$ 或 $t$ 单调</td><td>Struwe (1985); Hong (2002); Chen-Strain-Lee-Tsai (2003)</td></tr>
+<tr><td>平均曲率流</td><td>White 的 $F$-泛函</td><td>关于尺度参数单调</td><td>White (2000, 2003); Colding-Minicozzi (2011)</td></tr>
+<tr><td>Yang-Mills 流</td><td>能量密度与曲率的组合</td><td>在规范意义下单调</td><td>Struwe (1994); Rades-Tausch (2021)</td></tr>
+<tr><td>Wave Maps</td><td>加权能量（在光锥上）</td><td>沿光锥单调</td><td>Tataru (1997, 1999); Sterbenz (2015)</td></tr>
+</tbody>
+</table>
+
+<p>单调性公式的一个关键推论是<strong>奇点集的上维数界</strong>。对于 $m$ 维域上的调和映射，若奇点集为 $\Sigma$，则 $\dim_H(\Sigma) \leq m - 2$（在临界维数 $m=2$ 时奇点集至多有限）。这一结果由 Evans（1981）、Lin-Riviere（1993）和 Giaquinta-Giusti（1986）分别建立，其证明核心正是频率函数的整数性和上半连续性。</p>
+
+<h4>三、Blow-up 分析与奇点分类</4>
+
+<p>Blow-up 分析是理解奇点结构的第三种核心方法。其基本思想是：若解在某点 $x_0$ 处失去正则性，则可以通过缩放序列"放大"奇点附近的结构，得到定义在整个 $\mathbb{R}^m$（或抛物设置中的 $\mathbb{R}^m \times \mathbb{R}$）上的极限对象——blow-up 切映射。这些切映射通常是齐次的、自相似的，因此具有更简单的结构。</p>
+
+<p>对于调和映射，Ginsburg-Ovchinnikov（1990）和 Lin-Lin（2001）的系统工作建立了完整的 blow-up 理论。关键结果是：blow-up 切映射是 $N$ 次齐次调和映射，其中 $N = N(x_0^+)$ 是频率函数的极限值。由于齐次调和映射的分类是一个相对容易的问题（特别是当 $m = 2$ 时，$N$ 次齐次调和映射恰好是 $z^N$ 或 $\bar{z}^N$ 的线性组合），这给出了奇点的完整局部模型。</p>
+
+<p>对于 Wave Maps 方程 $\Box \mathbf{u} = -\mathbf{u} \cdot |\nabla \mathbf{u}|^2$（$\mathbf{u}: \mathbb{R}^{1+m} \to N$），blow-up 分析面临额外的困难。Tataru（1999）和 Klainerman-Tataru（2003, 2005）在等变设置下利用光锥上的加权能量建立了全局正则性结果。Krieger-Stern（2019）和 Rodnianski-Sternberg（2022 前后）进一步研究了一般靶流形上的 blow-up 动力学。</p>
+
+<p>下表列出了不同方程中已知 blow-up 模型的具体构造：</p>
+
+<table>
+<thead>
+<tr><th>方程</th><th>Blow-up 模型</th><th>维数</th><th>构造方法</th><th>文献</th></tr>
+</thead>
+<tbody>
+<tr><td>调和映射 ($m \geq 3$)</td><td>$N$ 次齐次映射 $x/|x|^N$</td><td>$m \geq 3$</td><td>频率函数 + 紧性</td><td>Lin (1994); Lin-Lin (2001)</td></tr>
+<tr><td>Wave Maps (等变)</td><td>$W$-分解 + 轮廓</td><td>$m \geq 4$</td><td>相似变量 + 谱分析</td><td>Struwe (1990); Tataru (1997)</td></tr>
+<tr><td>Yang-Mills 梯度流</td><td>瞬子（Bubner 球）</td><td>$m = 4$</td><td>能量量子化</td><td>Struwe (1994); Rades (2021)</td></tr>
+<tr><td>NLS (临界)</td><td>伪 conformal 奇点</td><td>$m \geq 2$</td><td>Profile 分解</td><td>Merle (1993); Nakanishi (2003)</td></tr>
+<tr><td>平均曲率流</td><td>自收缩解（球面、柱面等）</td><td>$m \geq 2$</td><td>熵 + 单调性</td><td>Colding-Minicozzi (2011); Kleene-Moller (2022)</td></tr>
+</tbody>
+</table>
+
+<p>Merle（1993）对临界非线性 Schrodinger 方程 $i\partial_t u + \Delta u = |u|^{4/m}u$ 的工作是 blow-up 分类的里程碑。他证明了 blow-up 解可以分解为</p>
+
+<p>$$u(t, x) = \frac{1}{\lambda(t)^{m/2}} e^{i\gamma(t)} Q\left(\frac{x - x(t)}{\lambda(t)}\right) + \text{余项}$$</p>
+
+<p>其中 $Q$ 是基态孤子解，$\lambda(t) \sim (T - t)^{1/2}$ 是 blow-up 速率，$x(t)$ 是奇点位置。这一"动力学分解"将无穷维问题约化为有限维参数问题，成为后续大量工作的基础。</p>
+
+<h4>四、$\epsilon$-正则性、单调性与 blow-up 的协同机制</h4>
+
+<p>这三项工具并非孤立运作，而是构成了一个严密的逻辑链条。单调性公式首先给出奇点处频率的量子化（整数值），这限制了 blow-up 切映射的类型。Blow-up 分析将这些切映射具体分类后，$\epsilon$-正则性定理提供了反向推论：若奇点附近的能量在某个尺度以下小于阈值 $\epsilon_0^2$，则奇点不可能存在。三者的结合给出了<strong>奇点的能力量子化</strong>：在每个奇点处，集中能量至少为某个正数 $\eta_0 > 0$（取决于方程和几何设置）。</p>
+
+<p>这一量子化现象在 Yang-Mills 理论中具有特别优美的形式。Struwe（1994）证明了四维 Yang-Mills 梯度流中，blow-up 处的能量浓度至少为 $\epsilon_{YM} = 8\pi^2$（即最小非零瞬子的作用量）。Rades-Tausch（2021）将这一结果推广到了更一般的设置，建立了 bubble-tree 收敛结构：blow-up 序列收敛为一棵由瞬子（或反瞬子）组成的树，每个节点对应一次能量集中。</p>
+
+<p>对于平均曲率流，White（2000, 2003）和 Colding-Minicozzi（2011）建立了基于熵的 $\epsilon$-正则性理论。定义高维熵</p>
+
+<p>$$\lambda(M) = \sup_{r_0 > 0, x_0, t_0} \Theta_{r_0, x_0, t_0}(M)$$</p>
+
+<p>其中 $\Theta$ 是 Gaussian 密度比。Colding-Minicozzi（2011）证明了 $\lambda < \Lambda_m$（$m$ 维中球面的熵）蕴含光滑性，从而给出了奇点存在的必要条件。Kleene-Moller（2022）和 Brue-Colorado-Codá-Martinez（2023）进一步研究了低熵曲面流的正则性，将 $\epsilon$-正则性的思想推广到了平均凸设置。</p>
+
+<h4>五、当前争议与技术前沿</h4>
+
+<p>尽管上述三项工具构成了正则性理论的"标准框架"，但在多个前沿方向上仍存在重要争议。首先，对于<strong>超临界</strong>设置（如三维 Navier-Stokes 方程或高维 Wave Maps），$\epsilon$-正则性的阈值条件不再具有尺度不变性，使得标准方法失效。Tao（2014, 2016）通过构造"平均化 Navier-Stokes"方程的有限时间 blow-up 解，表明纯靠能量方法无法解决超临界正则性问题——需要利用方程的更深层结构（如色散或零形式）。</p>
+
+<p>其次，blow-up 的<strong>速率</strong>问题仍然存在争议。对于调和映射热流，Huang（2015）和 Wang（2018）证明了在有限时间 blow-up 情形下，blow-up 速率至多为 $(T-t)^{-1}$（即 I 型 blow-up）。但对于更一般的几何流，是否存在非标准速率（如指数型 blow-up）仍然是开放问题。Colding-Minicozzi（2018）在平均曲率流中发现了具有非常规 blow-up 速率的奇点，挑战了"所有奇点都是 I 型"的直觉。</p>
+
+<p>第三，关于奇点集的<strong>结构理论</strong>，Taylor（1994）和 Simon（1993）对面积极小超曲面的奇点集建立了 $C^{1,\alpha}$ 正则性（奇点集是 $(m-8)$ 维的光滑流形），但对于热流型的梯度流，类似的结构理论尚不完整。关键困难在于：抛物奇点的时间切片结构比椭圆情形复杂得多，不同时刻的 blow-up 切映射可能不同，从而无法直接应用椭圆正则性理论。</p>
+
+<p>最后，一个根本性的方法论争议是：凸积分（convex integration）构造的解是否应该被视为"真实的物理奇点"？De Lellis-Székelyhidi（2010s）的工作表明，在 $C^{1/3}$ 以下，Euler 方程存在无穷多个弱解，其中一些表现出能量耗散。这些解的奇点结构（如果称其为"奇点"的话）与经典 blow-up 解截然不同——它们不是由能量集中产生的，而是由高频振荡产生的。如何在统一的框架下理解这两类"非正则性"，仍然是分析学的核心挑战。</p>
+
+<p>总结而言，正则性理论的核心机制——$\epsilon$-正则性提供充分条件，单调性公式提供定量约束，blow-up 分析提供局部模型——三者协同构成了一个从"小数据"到"光滑性"、从"奇点存在"到"奇点分类"的完整逻辑链条。这一框架的成功应用涵盖了从调和映射到 Yang-Mills 理论、从平均曲率流到 Wave Maps 的广泛范围。然而，超临界设置中的失效、blow-up 速率的多样性、以及凸积分构造带来的概念挑战，都表明这一理论远未达到最终形态。下一段中，我们将转向色散估计与 Kakeya 猜想的联系，探讨正则性理论在色散方程设置下的特殊表现。</p>

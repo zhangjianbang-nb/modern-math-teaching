@@ -1,0 +1,176 @@
+<h3>公式、变量与推导</h3>
+
+<p>在经典分析中，我们研究函数的可微性时，总是要求函数在每一点都有定义良好的导数。然而，偏微分方程的解往往不具备这种经典意义下的光滑性。Leray 在 1934 年的开创性工作中，首次系统性地将"可微性"的概念弱化到积分意义下，从而为椭圆型与抛物型偏微分方程建立了广义解（弱解）的理论框架。本节的核心任务是：精确地定义 Sobolev 空间 $W^{k,p}(\Omega)$，逐一解释主公式中每个符号的含义，并通过构造性推导揭示这一空间如何自然地从经典可微性概念中演化而来。</p>
+
+<h4>一、从经典导数到弱导数的直觉</h4>
+
+<p>设 $\Omega$ 是 $\mathbb{R}^n$ 中的开集，$u: \Omega \to \mathbb{R}$ 是经典可微函数。经典导数 $D^\alpha u$ 描述的是 $u$ 在每一点的局部变化率。但如果 $u$ 只是局部可积的（即 $u \in L^1_{\text{loc}}(\Omega)$），逐点导数可能根本不存在。Leray-Sobolev 思想的关键一步是：利用分部积分公式，把导数从 $u$ 身上"转移"到一个光滑的检验函数 $\varphi$ 身上。具体而言，对任意紧支光滑检验函数 $\varphi \in C_c^\infty(\Omega)$，经典分部积分给出：</p>
+
+$$\int_\Omega (D^\alpha u)(x)\,\varphi(x)\,dx = (-1)^{|\alpha|} \int_\Omega u(x)\,(D^\alpha \varphi)(x)\,dx$$
+
+<p>这个等式的左边要求 $D^\alpha u$ 存在且可积，右边只要求 $u$ 本身可积。但如果右边的积分有意义，我们就可以反过来<em>定义</em>左边中的 $D^\alpha u$——不再把它当作逐点极限，而是当作一个由积分等式确定的分布。这就是弱导数概念的诞生。</p>
+
+<h4>二、主公式的逐符号解释</h4>
+
+<p>Sobolev 空间的范数由以下主公式给出：</p>
+
+$$\|u\|_{W^{k,p}}^p=\sum_{|\alpha|\le k}\|D^\alpha u\|_p^p$$
+
+<p>下面我们逐一拆解公式中的每一个符号。</p>
+
+<p><strong>$u$</strong>：这是定义在开集 $\Omega \subset \mathbb{R}^n$ 上的函数。在弱解理论中，$u$ 通常不是经典可微的，它只需要属于某个 $L^p$ 空间。换言之，$u$ 是一个等价类——几乎处处相等的函数归为同一类。</p>
+
+<p><strong>$\Omega$</strong>：定义域，是 $\mathbb{R}^n$ 中的一个开集。对 Sobolev 空间理论而言，$\Omega$ 的正则性很重要。当 $\Omega$ 具有 Lipschitz 边界（即边界局部可以用 Lipschitz 函数的图像表示）时，许多基本定理（如延拓定理、紧嵌入定理）成立。如果 $\Omega$ 是极其不规则的区域（例如带有外尖点的区域），则某些结论可能失效。</p>
+
+<p><strong>$\alpha = (\alpha_1, \alpha_2, \ldots, \alpha_n)$</strong>：这是一个 $n$ 维多重指标（multi-index），每个分量 $\alpha_i$ 是非负整数。它用来紧凑地表示混合偏导数的阶数。</p>
+
+<p><strong>$|\alpha| = \alpha_1 + \alpha_2 + \cdots + \alpha_n$</strong>：多重指标 $\alpha$ 的"长度"，即偏导数的总阶数。例如在 $\mathbb{R}^3$ 中，$\alpha = (2, 1, 0)$ 对应 $|\alpha| = 3$，表示偏导数 $\frac{\partial^3}{\partial x_1^2\,\partial x_2\,\partial x_3^0} = \frac{\partial^3}{\partial x_1^2\,\partial x_2}$。</p>
+
+<p><strong>$D^\alpha u$</strong>：这是 $u$ 的 $\alpha$ 阶弱导数。严格定义如下：如果存在一个局部可积函数 $v \in L^1_{\text{loc}}(\Omega)$，使得对所有 $\varphi \in C_c^\infty(\Omega)$ 都成立</p>
+
+$$\int_\Omega v\,\varphi\,dx = (-1)^{|\alpha|}\int_\Omega u\,D^\alpha\varphi\,dx,$$
+
+<p>则称 $v$ 为 $u$ 的 $|\alpha|$ 阶弱导数，记作 $D^\alpha u = v$。注意，这样的 $v$ 如果存在，则在几乎处处相等的意义下是唯一的。</p>
+
+<p><strong>$k$</strong>：非负整数，表示我们要求 $u$ 的弱导数直到 $k$ 阶都存在且在 $L^p$ 意义下可积。$k = 0$ 时退化为普通的 $L^p$ 空间。</p>
+
+<p><strong>$p$</strong>：满足 $1 \le p \le \infty$ 的实数，决定了我们使用哪种 $L^p$ 范数来度量函数及其弱导数的大小。$p = 2$ 时对应 Hilbert 空间结构（能量范数），$p \ne 2$ 时对应 Banach 空间结构。</p>
+
+<p><strong>$\|D^\alpha u\|_p$</strong>：这是 $D^\alpha u$ 的 $L^p$ 范数。当 $1 \le p < \infty$ 时，定义为 $\|f\|_p = \left(\int_\Omega |f(x)|^p\,dx\right)^{1/p}$；当 $p = \infty$ 时，$\|f\|_\infty$ 是 $|f|$ 在 $\Omega$ 上的本质上确界。当 $p = \infty$ 时，主公式中的 $p$ 次幂求和需要相应地替换为取最大值。</p>
+
+<p><strong>$\sum_{|\alpha|\le k}$</strong>：对所有满足 $|\alpha| \le k$ 的多重指标求和。在 $\mathbb{R}^n$ 中，满足 $|\alpha| \le k$ 的多重指标个数为 $\binom{n+k}{k}$。例如 $n = 2, k = 1$ 时，满足条件的 $\alpha$ 有 $(0,0), (1,0), (0,1)$ 共 3 个。</p>
+
+<h4>三、变量总表</h4>
+
+<p>下表系统列出本节涉及的所有变量、其含义与取值范围。</p>
+
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值范围</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\Omega$</td>
+<td>定义域</td>
+<td>$\mathbb{R}^n$ 中的开集</td>
+<td>Lipschitz 边界时理论最完善</td>
+</tr>
+<tr>
+<td>$n$</td>
+<td>空间维数</td>
+<td>正整数</td>
+<td>影响临界指数 $p^* = np/(n - kp)$</td>
+</tr>
+<tr>
+<td>$u$</td>
+<td>函数（等价类）</td>
+<td>$\Omega \to \mathbb{R}$</td>
+<td>几乎处处相等视为同一元素</td>
+</tr>
+<tr>
+<td>$\alpha$</td>
+<td>多重指标</td>
+<td>$(\alpha_1, \ldots, \alpha_n)$，$\alpha_i \in \mathbb{Z}_{\ge 0}$</td>
+<td>标记偏导数阶数</td>
+</tr>
+<tr>
+<td>$|\alpha|$</td>
+<td>导数总阶数</td>
+<td>非负整数</td>
+<td>$|\alpha| = \sum_i \alpha_i$</td>
+</tr>
+<tr>
+<td>$k$</td>
+<td>Sobolev 空间的光滑度参数</td>
+<td>非负整数</td>
+<td>$k = 0$ 退化为 $L^p$</td>
+</tr>
+<tr>
+<td>$p$</td>
+<td>可积性指数</td>
+<td>$[1, \infty]$</td>
+<td>$p = 2$ 对应能量范数</td>
+</tr>
+<tr>
+<td>$D^\alpha u$</td>
+<td>弱导数</td>
+<td>$L^1_{\text{loc}}(\Omega)$ 中的函数</td>
+<td>由分布意义下唯一定义</td>
+</tr>
+<tr>
+<td>$\varphi$</td>
+<td>检验函数</td>
+<td>$C_c^\infty(\Omega)$</td>
+<td>紧支、无穷次可微</td>
+</tr>
+<tr>
+<td>$\|u\|_{W^{k,p}}$</td>
+<td>Sobolev 范数</td>
+<td>$[0, \infty)$</td>
+<td>控制函数及其所有 $\le k$ 阶弱导数</td>
+</tr>
+</tbody>
+</table>
+
+<h4>四、构造性推导脉络</h4>
+
+<p>Sobolev 空间的定义并非凭空构造，而是从偏微分方程的实际需求中自然涌现的。下面梳理其推导逻辑。</p>
+
+<p><strong>第一步：从经典解到能量估计。</strong>考虑一个二阶椭圆偏微分方程，例如 Poisson 方程 $-\Delta u = f$，边界条件为 $u = 0$ 于 $\partial\Omega$。用 $u$ 本身乘以方程两边并在 $\Omega$ 上积分，利用分部积分得到能量等式：</p>
+
+$$\int_\Omega |\nabla u|^2\,dx = \int_\Omega f\,u\,dx.$$
+
+<p>由 Cauchy-Schwarz 不等式，右边被 $\|f\|_2 \cdot \|u\|_2$ 控制。再结合 Poincare 不等式（当 $\Omega$ 有界时，$\|u\|_2 \le C\|\nabla u\|_2$），我们得到 $\|\nabla u\|_2 \le C\|f\|_2$。这个估计表明：解的"能量"（梯度的 $L^2$ 范数）由源项控制。这启发我们：与其要求解经典可微，不如只要求解的梯度平方可积。</p>
+
+<p><strong>第二步：弱化可微性要求。</strong>如果 $u$ 不经典可微，但 $|\nabla u|^2$ 的积分仍然有意义（作为 $u$ 和检验函数的分部积分），则我们可以用弱导数替代经典导数。具体地，定义 $u$ 的弱梯度为向量 $(D_1 u, D_2 u, \ldots, D_n u)$，其中每个分量 $D_i u$ 由弱导数定义确定。若所有弱导数 $D^\alpha u$（$|\alpha| \le k$）都属于 $L^p(\Omega)$，则称 $u \in W^{k,p}(\Omega)$。</p>
+
+<p><strong>第三步：完备化。</strong>经典光滑函数空间 $C^k(\bar\Omega) \cap L^p(\Omega)$ 在 Sobolev 范数下通常不完备。我们取其完备化（即所有 Cauchy 列的极限），得到的完备空间就是 $W^{k,p}(\Omega)$ 的标准定义。等价地，也可以直接用弱导数的存在性来定义，两种定义在 $\Omega$ 正则时等价。</p>
+
+<p><strong>第四步：范数的等价形式。</strong>当 $1 \le p < \infty$ 时，Sobolev 范数可以写为</p>
+
+$$\|u\|_{W^{k,p}} = \left(\sum_{j=0}^{k}\sum_{|\alpha|=j}\int_\Omega |D^\alpha u(x)|^p\,dx\right)^{1/p}.$$
+
+<p>有时也使用等价的非齐次范数的简化形式 $\|u\|_{W^{k,p}}' = \|u\|_p + \sum_{|\alpha|=k}\|D^\alpha u\|_p$，即只保留最高阶导数和函数本身的 $L^p$ 范数。在 $\Omega$ 满足锥条件时，这两种范数拓扑等价。</p>
+
+<h4>五、具体数字例子</h4>
+
+<p>为了将抽象定义落到实处，我们给出一个具体的计算例子。</p>
+
+<p><strong>例：</strong>取 $\Omega = (0, 1) \subset \mathbb{R}^1$，$k = 1$，$p = 2$。考虑函数 $u(x) = x^2$。其经典导数为 $u'(x) = 2x$，这也是 $u$ 的弱导数（可以验证对任意 $\varphi \in C_c^\infty(0,1)$，分部积分成立）。计算 Sobolev 范数：</p>
+
+$$\|u\|_{W^{1,2}}^2 = \|u\|_2^2 + \|u'\|_2^2 = \int_0^1 x^4\,dx + \int_0^1 4x^2\,dx = \frac{1}{5} + \frac{4}{3} = \frac{23}{15}.$$
+
+<p>因此 $\|u\|_{W^{1,2}} = \sqrt{23/15} \approx 1.2387$。</p>
+
+<p>再考虑一个更有趣的例子：函数 $u(x) = x^{0.4}$ 在 $(0,1)$ 上。其经典导数 $u'(x) = 0.4\,x^{-0.6}$ 在 $x = 0$ 附近无界。但检查其是否属于 $L^2$：$\int_0^1 |0.4\,x^{-0.6}|^2\,dx = 0.16\int_0^1 x^{-1.2}\,dx$。由于 $-1.2 < -1$，这个积分发散。因此 $u' \notin L^2(0,1)$，$u \notin W^{1,2}(0,1)$。但如果取 $u(x) = x^{0.7}$，则 $u'(x) = 0.7\,x^{-0.3}$，$\int_0^1 x^{-0.6}\,dx = 1/(0.4) = 2.5 < \infty$，所以 $u' \in L^2(0,1)$，从而 $u \in W^{1,2}(0,1)$。这个例子清晰地展示了弱导数如何捕捉"奇异性强度"的信息：指数 $0.7$ 的幂函数虽然导数在零点发散，但发散速度不够快，仍然在 $L^2$ 意义下可控。</p>
+
+<h4>六、关键引理：Sobolev 嵌入定理</h4>
+
+<p>Sobolev 空间理论中最核心的结果是嵌入定理，它建立了 $W^{k,p}$ 范数与更强正则性之间的联系。设 $1 \le p < n$，定义临界 Sobolev 共轭指数</p>
+
+$$p^* = \frac{np}{n - kp},$$
+
+<p>其中要求 $kp < n$。Sobolev 嵌入定理断言：若 $\Omega$ 是有界 Lipschitz 区域，则 $W^{k,p}(\Omega)$ 连续嵌入 $L^{p^*}(\Omega)$，即存在常数 $C > 0$ 使得对所有 $u \in W^{k,p}(\Omega)$ 成立</p>
+
+$$\|u\|_{L^{p^*}(\Omega)} \le C\|u\|_{W^{k,p}(\Omega)}.$$
+
+<p>这个不等式的美妙之处在于：仅仅知道函数及其 $k$ 阶弱导数在 $L^p$ 意义下有限，就能推出函数本身在更高可积指数 $p^*$ 下有限。维数 $n$ 越大，$p^*$ 越接近 $p$（提升越少）；维数越小，提升越大。当 $kp = n$ 时，$p^* = \infty$ 的嵌入不成立，但可以嵌入到所有 $L^q$（$q < \infty$）以及某些 Orlicz 空间。当 $kp > n$ 时，$W^{k,p}(\Omega)$ 嵌入到 Holder 空间 $C^{0,\gamma}(\bar\Omega)$，其中 $\gamma = 1 - n/p$（Morseley 嵌入或 Morrey 不等式）。</p>
+
+<h4>七、公式的适用条件与失效边界</h4>
+
+<p>Sobolev 空间理论虽然在广泛条件下成立，但仍有明确的失效边界。</p>
+
+<p><strong>条件一：$p$ 的范围。</strong>当 $p = 1$ 时，Sobolev 嵌入 $W^{1,1}(\Omega) \subset L^{n/(n-1)}(\Omega)$ 仍然成立（对 $n \ge 2$），但嵌入不再是紧的。$p = 1$ 时的 Gagliardo-Nirenberg-Sobolev 不等式需要额外论证，不能简单从 $p > 1$ 的情形取极限。当 $p < 1$ 时，$L^p$ 空间不是局部凸的，Sobolev 空间的基本理论（Hahn-Banach 定理、对偶性等）不再适用。</p>
+
+<p><strong>条件二：区域的正则性。</strong>延拓定理（即将 $W^{k,p}(\Omega)$ 中的函数延拓为 $\mathbb{R}^n$ 上的 $W^{k,p}(\mathbb{R}^n)$ 函数，同时控制范数）要求 $\Omega$ 具有 Lipschitz 边界。对于极其不规则的区域，例如 $\Omega = \{(x,y) \in \mathbb{R}^2 : |y| < x^3, 0 < x < 1\}$（带有高阶切触的尖点区域），延拓定理可能失效，从而嵌入定理的常数可能不可控。</p>
+
+<p><strong>条件三：临界情形 $kp = n$。</strong>此时 $p^* = \infty$，嵌入 $W^{k,p} \subset L^\infty$ 不成立。经典反例：在 $\mathbb{R}^n$（$n \ge 2$）中，$u(x) = \log(\log(1/|x|))$ 在 $|x|$ 充分小时属于 $W^{1,n}$ 但无界。然而，$W^{1,n}$ 函数仍然具有有界平均振荡（BMO 正则性），这是临界情形的精细替代结果。</p>
+
+<p><strong>条件四：无穷维推广。</strong>Sobolev 空间的标准理论建立在有限维空间之上。在无穷维（如 Banach 空间或流形上的无限维切空间）中，$W^{k,p}$ 的定义需要重新审视，许多有限维结果（如 Rellich-Kondrachov 紧嵌入定理）不再成立，因为有限维的"有界闭集紧"这一性质在无穷维中丧失。</p>
+
+<p>总结本节：Sobolev 空间 $W^{k,p}(\Omega)$ 通过将经典可微性弱化为积分意义下的弱导数存在性，将偏微分方程的解纳入一个完备的赋范线性空间中。主公式 $\|u\|_{W^{k,p}}^p=\sum_{|\alpha|\le k}\|D^\alpha u\|_p^p$ 的每一项都对应一个特定阶数的弱导数的 $L^p$ 大小，整个范数从能量角度控制了函数的正则性水平。后续章节将在此基础上建立弱解的存在唯一性理论，而 Leray 1934 年的工作正是这一宏大叙事的起点。</p>

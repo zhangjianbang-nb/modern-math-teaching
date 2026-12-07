@@ -1,0 +1,138 @@
+<h3>五、证据链、与前序工作的差异</h3>
+
+<h4>5.1 证据链总览</h4>
+
+BCHM 论文的核心主张——对任意维数 $n$ 的对数一般型对 $(X, \Delta)$（$\kappa(X, K_X + \Delta) = n$），极小模型存在——并非由单一定理直接给出，而是依赖一条由多个独立技术模块串联而成的证据链。以下逐一拆解每一环的逻辑角色、所需前提以及可能的失效条件。
+
+<b>第一环：扰动归约（Perturbation to Bounded Coefficients）。</b> 论文首先将 $\Delta$ 的系数从任意实数归约到有限集 $\mathcal{R} \subset [0,1]$ 中的有理数。具体地，对任意有效 $\mathbb{R}$-除子 $\Delta = \sum d_i D_i$（$d_i \in \mathbb{R}$），选取 $\epsilon > 0$ 使得将每个系数 $d_i$ 替换为 $\lfloor d_i / \epsilon \rfloor \cdot \epsilon$ 后得到的 $\mathbb{Q}$-除子 $\Delta_\epsilon$ 满足 $\Delta_\epsilon \leq \Delta$ 且 $\kappa(X, K_X + \Delta_\epsilon) = n$。这一归约的前提条件是 $\epsilon$ 足够小，以保证大度不变。扰动后，$\Delta_\epsilon$ 的系数属于有限集 $\{k\epsilon : k \in \mathbb{Z}_{\geq 0}\}$，从而可以将问题归入 Shokurov 的有理性框架。若扰动破坏了 $\kappa = n$ 的条件，则此环失效，但论文通过选取足够小的 $\epsilon$ 避免了这一情形。
+
+<b>第二环：有效基类定理（Effective Base Point Free Theorem）。</b> 这是论文中技术难度最高的模块之一，其精确表述为：设 $(X, \Delta)$ 是 $\mathbb{Q}$-因子正规射影簇，$\dim X = n$，$\Delta \geq 0$ 且系数属于标准集 $\mathcal{R}$，$L$ 是 nef $\mathbb{Q}$-Cartier 除子使得 $L - (K_X + \Delta)$ 有效且数值维数 $\nu(L) = n$，则存在正整数 $m_0$（仅依赖 $n$ 和 $\mathcal{R}$），使得对所有 $m \geq m_0$，线性系统 $|mL|$ 自由。此定理的作用是将 $K_X + \Delta$ 大的情形转化为 $K_X + \Delta$ 半正定的情形，从而可以直接得到极小模型。其失效条件是 $L$ 非 nef 或 $\nu(L) < n$，此时需要回退到 MMP 的其他步骤。
+
+$$\nu(L) = \dim X \implies m L \text{ is free for all } m \geq m_0(n, \mathcal{R})$$
+
+<b>第三环：adjunction 与归纳。</b> 当 $K_X + \Delta$ 不是 nef 时，需要执行 MMP 步骤（DMM 或翻转）。论文的关键归纳策略是对维数 $n$ 做归纳：若 MMP 步骤产生纤维型收缩 $f: X \to Y$（$\dim Y < n$），则利用 Shokurov 的 adjunction 公式将问题归约到 $Y$ 上的低维情形。若产生小收缩或翻转，则需要在翻转后的簇 $X^+$ 上继续 MMP。归纳的基础情形是 $n = 1$ 和 $n = 2$，分别由曲线和曲面的经典理论覆盖。
+
+<b>第四环：翻转的有限终止性（Termination of Flips）。</b> 这是证据链中最脆弱的一环。论文借鉴了 Baire 纲论证（Shokurov 的方法）：若翻转序列无限，则可以在某个极限意义下构造一个矛盾。具体地，对数一般型情形下，典范体积 $\text{vol}(K_X + \Delta)$ 在 MMP 过程中保持不变，而无限翻转序列将导致典范环的某个不变量单调递减到零，与 $\text{vol} > 0$ 矛盾。此论证依赖 $\kappa(X, K_X + \Delta) = n$ 的假设；若 $\kappa < n$，则体积可能为零，终止性论证失效。
+
+<b>第五环：典范环有限生成性。</b> 综合以上四环，论文证明了典范环
+
+$$R(X, K_X + \Delta) = \bigoplus_{m \geq 0} H^0(X, \, m(K_X + \Delta))$$
+
+是有限生成的 $\mathcal{O}_X$-代数。有限生成性意味着可以取 $\text{Proj}$，从而构造出典范模型（canonical model），即极小模型的一种特殊形式。
+
+<h4>5.2 核心定理的精确陈述</h4>
+
+论文的主定理（通常称为 BCHM 主定理）可精确陈述如下。
+
+<b>定理（BCHM 2010, Main Theorem）。</b> 设 $X$ 是定义在特征零代数闭域 $k$ 上的正规射影簇，$\dim X = n$，$\Delta = \sum_{i=1}^r d_i D_i$ 是有效 $\mathbb{R}$-除子，其中 $D_i$ 是素除子，$d_i \in [0,1]$。假设 $(X, \Delta)$ 是 log canonical 对且 $\kappa(X, K_X + \Delta) = n$。则：
+
+(1) 典范环 $R(X, K_X + \Delta)$ 是有限生成的。
+
+(2) 存在双有理映射 $\phi: X' \dashrightarrow X$ 使得 $X'$ 是 $(X, \Delta)$ 的极小模型，即 $K_{X'} + \Delta'$ 是 nef 的，其中 $\Delta'$ 是 $\Delta$ 在 $X'$ 上的双像。
+
+(3) 若 $\lfloor \Delta \rfloor = 0$（即 $\Delta$ 的系数严格小于 1），则极小模型 $X'$ 是 $\mathbb{Q}$-因子且 $(X', \Delta')$ 是 klt 对。
+
+条件 (3) 中的 klt 假设是保证 MMP 步骤可以执行的前提。若 $\Delta$ 的某个系数等于 1，则 $(X, \Delta)$ 仅是 lc 而非 klt，此时需要额外的处理（如取 $\epsilon$-扰动后取极限），论文在 Section 3 中详细讨论了这一情形。
+
+<h4>5.3 与前序工作的逐项差异</h4>
+
+BCHM 论文的证据链并非凭空建立，而是在多个前序成果的基础上进行关键性扩展。下表从维数、除子类型、奇点条件、技术工具、结论强度五个维度，逐项对比本文与前序工作的差异。
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>Mori (1982)</th>
+<th>Kawamata (1992)</th>
+<th>Shokurov (2004)</th>
+<th>BCHM (2010) 本文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>维数</b></td>
+<td>$n = 3$</td>
+<td>$n \geq 3$，条件性结果</td>
+<td>$n$ 任意，条件性</td>
+<td>$n$ 任意，无条件</td>
+</tr>
+<tr>
+<td><b>除子类型</b></td>
+<td>$\Delta = 0$，$K_X$ 为 $\mathbb{Q}$-Cartier</td>
+<td>$\Delta = 0$，$K_X$ 为 $\mathbb{Q}$-Cartier</td>
+<td>$\Delta$ 为 $\mathbb{R}$-除子，系数有下界</td>
+<td>$\Delta$ 为 $\mathbb{R}$-除子，系数任意于 $[0,1]$</td>
+</tr>
+<tr>
+<td><b>奇点条件</b></td>
+<td>终端 (terminal) 奇点</td>
+<td>终端奇点，需 MMP 假设</td>
+<td>klt 奇点</td>
+<td>klt 奇点（lc 情形需额外处理）</td>
+</tr>
+<tr>
+<td><b>大度假设</b></td>
+<td>$K_X$ nef 或 $K_X$ 大</td>
+<td>$K_X + \Delta$ 大（条件性）</td>
+<td>$\kappa(X, K_X + \Delta) = n$（条件性）</td>
+<td>$\kappa(X, K_X + \Delta) = n$（无条件）</td>
+</tr>
+<tr>
+<td><b>有限生成性</b></td>
+<td>三维情形成立</td>
+<td>条件性成立（依赖 MMP 假设）</td>
+<td>条件性成立</td>
+<td>对数一般型情形无条件成立</td>
+</tr>
+<tr>
+<td><b>核心技术工具</b></td>
+<td>负曲线分析、弯曲引理</td>
+<td>正则翻转、adjunction</td>
+<td>Shokurov 有理性、Baire 纲</td>
+<td>有效基类定理、扰动法、Shokurov 有理性、adjunction 归纳</td>
+</tr>
+<tr>
+<td><b>继承关系</b></td>
+<td>奠基性工作</td>
+<td>提出 MMP 框架与翻转假设</td>
+<td>提出有限生成性猜想框架</td>
+<td>继承 Shokurov 框架，用有效基类定理替代其条件性假设</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+上表中"条件性"一词的含义需要精确说明。Kawamata (1992) 的工作假设了"翻转序列终止"和"MMP 可以执行"这两个前提，在这些前提下证明了典范环的有限生成性。Shokurov (2004) 的工作将框架推广到 $\mathbb{R}$-除子，但同样依赖终止性假设。BCHM 的核心贡献在于：通过对数一般型情形下翻转终止性的独立证明（利用 Baire 纲论证和典范体积的不变性），消除了这些条件性假设，从而得到无条件定理。
+
+<h4>5.4 继承与改写的具体辨析</h4>
+
+<b>继承自 Shokurov 的部分：</b> 论文直接使用了 Shokurov 关于有理性（finite generation of complements）的结果。具体地，Shokurov 证明了：对固定维数 $n$ 和标准系数集 $\mathcal{R}$，存在仅依赖 $(n, \mathcal{R})$ 的正常数 $N$，使得若 $(X, \Delta)$ 是 klt 对且 $N(K_X + \Delta)$ Cartier，则 $(X, \Delta)$ 存在 $N$-补（complement）。这一结果在 BCHM 的证明中被用于控制 MMP 步骤中出现的除子类群的结构。
+
+<b>继承自 Kawamata 的部分：</b> adjunction 公式的使用方式——将 $n$ 维问题归约到 $(n-1)$ 维 log canonical centers 上——直接继承了 Kawamata 在 Kawamata (1992) 和 Kawamata et al. (2006) 中发展的技术。具体地，若 $S$ 是 $(X, \Delta)$ 的 log canonical center，则 adjunction 公式
+
+$$K_S + \Delta_S = (K_X + \Delta)|_S$$
+
+将 $(X, \Delta)$ 的典范除子限制到 $S$ 上，得到低维对 $(S, \Delta_S)$ 的典范除子，其中 $\Delta_S$ 是 $\Delta|_S$ 的修正。论文在 Section 4 中系统地使用了这一公式，但将其推广到了 $\mathbb{R}$-系数的情形。
+
+<b>全新贡献：</b> 论文的关键创新在于有效基类定理的证明。这一结果在论文之前的文献中从未被建立（即使对 $n = 3$ 也未被完全证明）。具体而言，定理要求 $m_0$ 仅依赖 $(n, \mathcal{R})$ 而不依赖簇 $X$ 的具体几何，这使得基类定理可以作为"黑箱"工具在归纳证明中反复使用。这一有效性质是将 Shokurov 的条件性框架转化为无条件证明的关键桥梁。
+
+<h4>5.5 失效条件与边界情形</h4>
+
+论文的证据链在以下条件下可能失效或需要修改：
+
+<b>失效条件 1：正特征域。</b> 整个论证依赖特征零域上的正则化定理（de Jong (1996) 和 Temkin (2012) 的嵌入方法），以及 Hodge 理论的部分结果。在正特征域上，正则化的存在性虽然已知（通过 de Jong 的代数空间方法），但有效基类定理的证明中使用的某些分析工具（如 Nadel 的乘理想层方法）在正特征下的行为尚不完全清楚。因此，本文的结论不能直接推广到正特征域。
+
+<b>失效条件 2：$\kappa(X, K_X + \Delta) < n$。</b> 当对数典范大度严格小于维数时，典范体积 $\text{vol}(K_X + \Delta) = 0$，翻转终止性的 Baire 纲论证不再适用。此时问题归结为对数 Fano 型或纤维型情形，需要 Birkar (2012) 的独立工作，其中利用有理性结果和锥定理完成了剩余情形。
+
+<b>失效条件 3：$\Delta$ 的系数超出 $[0,1]$。</b> 论文假设 $\Delta$ 的系数属于 $[0,1]$。若允许系数大于 1，则 $(X, \Delta)$ 不再是 lc 对，adjunction 公式的行为变得更加复杂，log canonical centers 的结构可能不再可控。论文未给出统一数值或处理方案来应对系数大于 1 的情形。
+
+<b>失效条件 4：非射影簇。</b> 有效基类定理的证明中使用了射影簇上的全局方法（如 $\mathbb{P}^n$ 上的嵌入和截面方法）。对于非射影的正规簇（如拟射影簇或形式簇），需要先取紧化再处理边界，但紧化可能引入新的奇异性，使得 klt 条件不再满足。论文假设底簇为射影的或至少是正规的有限型 $k$-概型上的分离态射。
+
+<h4>5.6 证据链的完整性评估</h4>
+
+综合以上分析，BCHM 论文的证据链可以概括为以下逻辑链条：
+
+$$\text{扰动归约} \implies \text{有效基类定理} \implies \text{adjunction 归纳} \implies \text{翻转终止性} \implies \text{有限生成性} \implies \text{极小模型存在性}$$
+
+每一环都是独立可验证的数学命题，且每一环的前提条件都被明确陈述。与 Kawamata (1992) 和 Shokurov (2004) 的条件性结果相比，BCHM 的核心推进在于用有效基类定理和 Baire 纲终止性论证替代了"假设 MMP 可以执行"这一关键前提。这一替换使得整个证据链在特征零代数闭域上对任意维数无条件成立，从而完成了极小模型程序在对数一般型情形下的最后一块拼图。论文未给出 MMP 步骤数的有效上界，也未提供构造极小模型的算法，这些是存在性定理的固有局限，而非证据链本身的缺陷。通过这一完整的证据链，BCHM 不仅解决了一个长期未解的存在性问题，更为后续的有理性理论、模空间构造以及算术几何中的应用奠定了不可动摇的基础，标志着极小模型程序在特征零代数闭域上的全面完成。

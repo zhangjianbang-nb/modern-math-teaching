@@ -1,0 +1,69 @@
+<h3>问题与边界</h3>
+
+<p>极小模型程序（Minimal Model Program，简称 MMP）所要解决的核心问题可以精确陈述如下：给定域 $k$ 上代数簇 $X$，寻找一个与 $X$ 双有理等价的正规代数簇 $X^{\min}$，使得典范除子 $K_{X^{\min}}$ 满足特定的正性条件。具体地，若 $X$ 的一般型（general type）指标满足 $\kappa(X) \geq 0$，则期望 $K_{X^{\min}}$ 是 nef 的（numerically effective，即与曲面上所有 irreducible curve 交非负）；若 $\kappa(X) = -\infty$（典型情形如 Fano 簇），则期望 $-K_{X^{\min}}$ 是 ample 的，或存在一个纤维结构使得典型纤维也是 Fano 簇。这一问题的动机来自双有理分类：在双有理几何中，两个簇若存在双有理映射则视为等价，因此分类问题自然化为在每个双有理等价类中寻找"最简单的代表元"。MMP 正是实现这一目标的系统性算法框架。</p>
+
+<p>为了精确界定 MMP 的输入与输出，我们需要引入若干关键代数几何概念。设 $X$ 是域 $k$ 上的射影正规簇，典范除子 $K_X$ 是由 $X$ 的光滑结构决定的 $\mathbb{Q}$-Weil 除子（或 $\mathbb{Q}$-Cartier 除子）。典范除子的数值性质决定了 $X$ 的双有理类型：</p>
+
+<p>$$K_X \text{ nef} \Longleftrightarrow K_X \cdot C \geq 0 \text{ 对所有 irreducible curve } C \subset X.$$</p>
+
+<p>若 $K_X$ 不是 nef，则存在一条有理曲线 $C$ 使得 $K_X \cdot C < 0$，称为负性曲线（negative curve）。Mori 在 1988 年的奠基性工作中证明了这样的负性曲线一定生成 Mori 锥中的一条极小射线（extremal ray），且该射线对应一个唯一的收缩态射 $f: X \to Y$。这就是 MMP 的基本操作单元：沿负性曲线进行收缩或翻转。</p>
+
+<h4>输入与输出</h4>
+
+<p>MMP 的输入是一个正规代数簇 $X$（通常假设 $X$ 是射影的或至少是 proper 的），以及 $X$ 上的一个 $\mathbb{Q}$-Cartier 除子（在纯 MMP 中取 $K_X$ 本身，在带边界除子的对数 MMP 中取 $K_X + \Delta$，其中 $\Delta$ 是有效 $\mathbb{Q}$-除子）。输出有两种可能情形：（1）极小模型（minimal model）$X^{\min}$，满足 $K_{X^{\min}}$ 是 nef 的；（2）Mori 纤维化（Mori fiber space）$X^{\min} \to Z$，其中 $Z$ 是低维正规簇，$-K_{X^{\min}}$ 沿纤维是 ample 的。这两种输出恰好对应了代数簇双有理分类中的两种基本类型。</p>
+
+<p>下表总结了 MMP 的输入、输出、适用条件与关键假设：</p>
+
+<table>
+<thead>
+<tr><th>要素</th><th>内容</th><th>条件与限制</th></tr>
+</thead>
+<tbody>
+<tr><td>输入</td><td>正规代数簇 $X$，典范除子 $K_X$（$\mathbb{Q}$-Cartier）</td><td>$X$ 需为正规簇；$K_X$ 需为 $\mathbb{Q}$-Cartier 以保证翻转操作良定义</td></tr>
+<tr><td>输出（情形 1）</td><td>极小模型 $X^{\min}$，$K_{X^{\min}}$ nef</td><td>当 $\kappa(X) \geq 0$ 时预期可达</td></tr>
+<tr><td>输出（情形 2）</td><td>Mori 纤维化 $X^{\min} \to Z$</td><td>当 $\kappa(X) = -\infty$ 时出现，典型纤维为 Fano 簇</td></tr>
+<tr><td>中间操作</td><td>极小射线收缩 $f: X \to Y$；翻转 $X \dashrightarrow X^+$</td><td>收缩需满足 Cone Theorem 条件；翻转存在性需 klt 奇点条件</td></tr>
+<tr><td>终止性</td><td>程序在有限步内终止</td><td>BCHM (2012) 证明特征零、klt 条件下终止性成立</td></tr>
+<tr><td>特征限制</td><td>仅对特征零代数闭域完全建立</td><td>正特征中翻转存在性与终止性仍为开放问题</td></tr>
+</tbody>
+</table>
+
+<h4>适用边界与失效条件</h4>
+
+<p>MMP 并非对所有代数簇都能顺利运行。其适用边界由以下几个关键条件决定，每一个条件的失效都可能导致程序无法执行或输出不确定。</p>
+
+<p><strong>条件一：$\mathbb{Q}$-Cartier 条件。</strong>典范除子 $K_X$ 必须是 $\mathbb{Q}$-Cartier 的，即存在正整数 $n$ 使得 $nK_X$ 是 Cartier 除子。若 $K_X$ 不是 $\mathbb{Q}$-Cartier，则收缩定理无法直接应用，因为收缩的像 $Y$ 上的典范除子 $K_Y$ 未必是 $\mathbb{Q}$-Cartier 的。在 MMP 的执行过程中，收缩和翻转操作会产生奇点，这些奇点需要满足 klt（Kawamata log terminal）或更弱的 plt（purely log terminal）条件，以保证后续操作仍可进行。若奇点类型超出 klt 范围（如 lc 但非 klt），则翻转的存在性不再自动成立。</p>
+
+<p><strong>条件二：特征零限制。</strong>MMP 的完整建立在很大程度上依赖于特征零域上的特殊工具，特别是多重截面定理（multiple section theorem）和正性引理（positivity lemma）。在正特征 $p > 0$ 中，翻转的存在性至今未被完全证明。具体而言，已知在三维正特征情形下，若 $X$ 是射影簇且 $K_X$ 是 $\mathbb{Q}$-Cartier 的，则 $K_X$-负性极小射线的收缩存在（这是 Mori 收缩定理在正特征中的推广），但翻转的存在性仅在有限情形下得到证明。终止性问题在正特征中更是完全开放的。因此，MMP 目前仅在特征零域中被视为完全建立的算法。</p>
+
+<p><strong>条件三：终止性的维度与奇点依赖。</strong>即使所有操作都存在，程序是否终止仍是一个微妙的问题。在三维情形下，MMP 的终止性在特征零、klt 条件下已被证明。这一结果依赖于 Shokurov 的无穷小方法以及后续 Birkar-Cascini-Hacon-McKernan（2012）的系统性工作。然而，在高维情形（$\dim X \geq 4$）中，终止性的证明要困难得多。BCHM 在 2010 年的划论文中证明了：对于 klt 对 $(X, \Delta)$，若 $K_X + \Delta$ 是有效的（即 $K_X + \Delta$ 是 pseudo-effective 的），则 $K_X + \Delta$ 的 good minimal model 存在。这一结果蕴含了高维 MMP 的终止性，但其证明极为复杂，依赖于 $\alpha$-不变量的有限性、扰动技术和渐近线性系统的性质。</p>
+
+<p><strong>条件四：有效性与伪有效性的区分。</strong>MMP 的行为取决于典范除子的数值类型。设 $D = K_X + \Delta$，则存在三种基本情形：</p>
+
+<p>$$D \text{ big} \Longrightarrow X \text{ 有 good minimal model（BCHM）}; \quad D \text{ nef} \Longrightarrow X \text{ 已是极小模型}; \quad D \text{ pseudo-effective but not big} \Longrightarrow \text{Mori 纤维化或极小模型}.$$</p>
+
+<p>当 $D$ 既非 big 也非 pseudo-effective 时，MMP 产生一条 Mori 纤维化，其典型纤维是 Fano 类型的。这一纤维化结构本身也是双有理分类的重要输出，因为它将高维簇的分类问题归约为低维纤维的分类问题。然而，确定 $D$ 究竟属于哪种类型本身就是一个困难的问题，尤其在高维情形下，判定伪有效性的算法至今不存在。</p>
+
+<h4>数字走查：三维 MMP 的具体执行</h4>
+
+<p>为了具体说明 MMP 的操作过程，我们给出一个三维 MMP 的典型走查。设 $X$ 是射影三维簇，$K_X$ 不是 nef 的。第一步，寻找 $K_X$-负性曲线。由 Mori 锥理论，$K_X$-负性曲线生成 Mori 锥 $\overline{NE}(X)$ 中的一条极小射线 $R$。设 $f: X \to Y$ 是对应于 $R$ 的极小射线收缩。</p>
+
+<p>此时出现两种子情形。若 $f$ 是纤维型的（fiber type），即 $\dim f^{-1}(y) \geq 2$ 对一般点 $y \in Y$ 成立，则 $Y$ 的维数严格小于 $X$ 的维数，且 $Y$ 上诱导的 MMP 在更低维数上进行。这是一个递归过程：在三维中遇到的纤维型收缩将问题归约为二维 MMP，而二维 MMP 的终止性是已知的（由 Enriques-Kodaira 分类保证）。</p>
+
+<p>若 $f$ 是小的（small contraction），即例外集 $E = \mathrm{Exc}(f)$ 的余维数至少为 2（在三维情形下，$E$ 是孤立点或曲线），则 $Y$ 上的典范除子 $K_Y$ 沿 $E$ 的像在数值上是"负"的。此时需要执行翻转（flip）：考虑 $Y$ 上 $K_Y$ 的某个 $\mathbb{Q}$-Cartier 表示，沿例外轨迹做基变换。具体地，在 $X$ 上取 $K_X$ 的一个 $\mathbb{Q}$-Weil 除子的某个倍数使之 Cartier，然后在 $Y$ 上做翻折操作。翻转的结果是一个新的三维簇 $X^+$，带有态射 $g: X^+ \to Y$，使得 $K_{X^+}$ 沿翻转轨迹是 ample 的。关键数值条件是：</p>
+
+<p>$$K_X \cdot C < 0 \quad \text{且} \quad K_{X^+} \cdot C^+ > 0,$$</p>
+
+<p>其中 $C$ 是 $X$ 上的负性曲线，$C^+$ 是 $X^+$ 上对应的翻转曲线。这一正性的翻转保证了 MMP 的"单调性"：每次翻转后，典范除子的"负向程度"严格降低。在三维情形下，可以证明翻转后所有翻转曲线的长度（在某种度量意义下）严格减小，从而保证终止性。Shokurov 利用这一思想证明了三维 MMP 的终止性，其证明依赖于无穷小不变量和正则函数序列的构造。</p>
+
+<h4>与相邻问题的分界</h4>
+
+<p>MMP 与代数几何中若干相邻问题有密切联系，但又有明确的分界。</p>
+
+<p><strong>与模空间理论的分界：</strong>MMP 关注单个代数簇的双有理标准化，而模空间理论（如 Deligne-Mumford 模空间 $\overline{M}_g$）关注的是参数化一族代数簇的几何。然而，两者在 Fano 簇的模空间构造中交汇：Kollar-Shepherd-Barron-Alexeevar 的 K-stability 理论利用 MMP 来判定 Fano 簇是否对应 K-polystable 的点。具体而言，K-stability 的判定需要检验 Fano 簇在所有测试构型（test configuration）下的 Donaldson-Futaki 不变量的符号，而这些不变量的计算本身就依赖于 MMP 的操作。</p>
+
+<p><strong>与曲面分类的分界：</strong>在二维情形下，Enriques-Kodaira 分类已经完成了曲面的双有理分类，MMP 退化为经典的极小模型存在性定理。具体地，任何光滑射影曲面 $S$ 都双有理等价于一个极小曲面（$K_S$ nef）或一个有理纤维化（$S$ 是 ruled surface 或 del Pezzo 纤维化）。MMP 在三维及更高维中推广了这一分类，但由于高维簇的双有理等价类远比曲面丰富，MMP 的输出（极小模型或 Mori 纤维化）通常不再是唯一的，而是形成一个有限集合。</p>
+
+<p><strong>与最小模型纲领的技术分界：</strong>MMP 的执行依赖于一组深层定理，包括 Mori 收缩定理（1988）、锥定理（Cone Theorem，1988）、基 rational 定理（Base Point Free Theorem，1988）、翻转存在性（Kawamata，1991 等在三维中）和终止性（BCHM，2012）。这些定理本身构成了 MMP 的"技术基础设施"，每一个定理的证明都是独立的深层工作。MMP 作为算法框架，其核心贡献在于将这些定理组织为一个可执行的程序流程，而非提供具体的计算算法。在实际计算中，MMP 的执行极为困难，目前尚无通用的计算机代数系统能够自动执行高维 MMP。</p>
+
+<p>总结而言，MMP 的适用边界可以概括为：在特征零代数闭域上，对于 $\mathbb{Q}$-Cartier 典范除子的 klt 对 $(X, \Delta)$，MMP 是完全建立的，程序在有限步内终止并输出极小模型或 Mori 纤维化。在正特征中，程序的部分步骤（收缩的存在性）已知，但翻转的存在性和终止性仍是开放问题。在 $K_X$ 非 $\mathbb{Q}$-Cartier 或奇点类型超出 klt 范围时，MMP 的基本操作可能无法执行，程序在此处失效。这些边界条件定义了 MMP 作为代数几何核心工具的确切适用范围。</p>

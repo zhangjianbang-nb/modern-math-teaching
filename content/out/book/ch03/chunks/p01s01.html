@@ -1,0 +1,175 @@
+<h3>为什么局部拼不成整体 · 历史与问题</h3>
+
+<p>数学中有一类古老而顽固的困难：你手里握着一堆局部信息，每一块看起来都完好无损，但你发现它们就是拼不回一个完整的整体。这不是技术上的笨拙，而是结构性的缺陷——空间本身存在某种"洞"，使得局部数据在粘合的时候必然产生无法消除的矛盾。本章的核心目标，就是用代数的语言把这些洞精确地数出来，而上同调正是那把尺子。</p>
+
+<p>在进入技术细节之前，让我们先从一个最朴素的几何场景出发，感受这种"拼不回去"的困难究竟长什么样，然后回溯历史，看看数学家们花了多长时间才把这个问题变成一套完整的理论。</p>
+
+<h4>一、一个具体的失败</h4>
+
+<p>设 $X$ 是二维球面 $S^2$，用北极 $N$ 和南极 $S$ 两张图（chart）来覆盖它。记 $U = S^2 \setminus \{S\}$，$V = S^2 \setminus \{N\}$，于是 $U \cup V = S^2$，而交集 $U \cap V$ 同伦于一个圆环（equator 附近的带状区域）。</p>
+
+<p>现在考虑一个具体的问题：能否在 $U$ 上取一个函数 $f_U$，在 $V$ 上取一个函数 $f_V$，使得 $f_U - f_V$ 在 $U \cap V$ 上等于某个给定的"过渡函数" $g$？如果 $g$ 是某个整体函数的"差"，那这个方程有解；但如果 $g$ 携带了拓扑信息——比如它绕赤道转了一圈——那就不存在整体解。</p>
+
+<p>更精确地说，考虑指数层（sheaf of exponential functions）。在复几何中，我们有指数正合列（exponential exact sequence）：</p>
+
+$$0 \to \mathbb{Z} \to \mathcal{O} \xrightarrow{\exp(2\pi i \cdot)} \mathcal{O}^* \to 0$$
+
+<p>这里 $\mathcal{O}$ 是全纯函数层，$\mathcal{O}^*$ 是非零全纯函数层。这个正合列告诉我们：一个非零全纯函数 $f$ 如果存在全纯对数 $\log f$，那它就是某个全纯函数的指数。问题在于，并非所有非零全纯函数都有全纯对数。</p>
+
+<p>最经典的例子：在去心复平面 $\mathbb{C}^* = \mathbb{C} \setminus \{0\}$ 上，恒等函数 $f(z) = z$ 是非零全纯函数，但 $\log z$ 无法在 $\mathbb{C}^*$ 上定义为单值全纯函数——绕原点一圈后，$\log z$ 的值增加了 $2\pi i$。这个 $2\pi i$ 的跳跃，正是第一上同调群 $H^1(\mathbb{C}^*, \mathbb{Z}) \cong \mathbb{Z}$ 中的一个非零元素在"说话"。</p>
+
+<p>这就是"局部拼不成整体"的最早面貌：局部上你总能取到对数（因为在单连通邻域上 $\log z$ 有定义），但整体上这些局部对数无法一致地粘合，粘合时的误差恰好编码了空间的拓扑。</p>
+
+<h4>二、历史线索：从 Betti 数到导出函子</h4>
+
+<p>上同调理论的诞生，源于一个纯粹的组合拓扑问题：如何给一个空间"数洞"？</p>
+
+<p><strong>1895 年</strong>，Poincaré 在 <em>Analysis Situs</em> 中引入了 Betti 数 $b_k$，定义为第 $k$ 维同调群的秩。Betti 数的想法简洁而有力：$b_0$ 数连通分支的个数，$b_1$ 数"独立的环路"的个数，$b_2$ 数"独立的空腔"的个数。对于 $S^2$，我们有 $b_0 = 1$，$b_1 = 0$，$b_2 = 1$。</p>
+
+<p>但 Betti 数有一个根本性弱点：它只对良态空间（如单纯复形）定义良好，而且对连续映射的行为不够稳定。1920 年代，Noether、Artin 以及 Lefschetz 等人开始尝试用代数不变量来替代 Betti 数，使之适用于更广泛的场合。Lefschetz 在 1930 年出版的 <em>American Journal of Mathematics</em> 系列论文中，引入了"挠率"（torsion）的概念，使得 Betti 数之外还出现了有限群的信息。</p>
+
+<p><strong>关键转折发生在 1942 年</strong>。Eilenberg 和 Steenrod 出版了里程碑式的教材 <em>Foundations of Algebraic Topology</em>，系统建立了奇奇怪怪的同调与上同调理论。但他们的工作仍然局限于单纯复形的组合框架。真正让上同调脱离组合拓扑、进入更广阔天地的，是另一个完全不同的数学分支的需求。</p>
+
+<p><strong>1945 年</strong>，Hodge 出版了 <em>The Theory of Harmonic Integrals</em>，将调和分析与拓扑不变量联系起来。Hodge 理论告诉我们，在紧 Kähler 流形上，$k$ 次上同调群（用 de Rham 上同调定义）与调和 $k$-形式空间同构。这给了上同调群一个分析模型，但仍然是针对微分流形的。</p>
+
+<p>层（sheaf）的概念是 Grothendieck 在 <strong>1957 年</strong>的论文 <em>Sur quelques points d'algèbre homologique</em>（俗称 <em>Tôh</em>，即"托欧"论文）中系统引入的。同年，Leray 在 <strong>1950 年</strong>的 <em>Cahiers de l'Institut Science</em> 系列论文中，已经对层上同调做了开创性的工作——他证明了著名的 Leray 定理：如果 $\pi: X \to Y$ 是仿射态射（affine morphism），则层的直像的高阶上同调消失：</p>
+
+$$R^q \pi_* \mathcal{F} = 0 \quad \text{对所有 } q > 0$$
+
+<p>这个定理后来成为代数几何中各种上同调有限性定理的基石。但 Leray 的理论仍然需要 Grothendieck 的同调代数框架才能完全展开。</p>
+
+<p>Grothendieck 的核心贡献是：把上同调定义为导出函子（derived functor）。具体来说，给定一个 Abel 范畴 $\mathcal{A}$ 和一个左正合函子 $F: \mathcal{A} \to \mathcal{B}$，$F$ 的右导出函子 $R^q F$ 通过取内射消解（injective resolution）来计算：</p>
+
+$$R^q F(A) = H^q(F(I^\bullet))$$
+
+<p>其中 $A \to I^\bullet$ 是 $A$ 的内射消解。这个定义的美妙之处在于：它完全不依赖于空间、不依赖于拓扑，只依赖于函子的正合性。上同调从此不再只是"数洞的工具"，而变成了"度量函子偏离正合性的工具"。</p>
+
+<h4>三、为什么需要"洞"的代数度量</h4>
+
+<p>让我们更仔细地审视开头那个指数层的例子，看看"拼不回去"到底意味着什么。</p>
+
+<p>设 $X$ 是一个拓扑空间，$\mathcal{F}$ 是 $X$ 上的一个层。全局截面函子 $\Gamma(X, -)$ 把层 $\mathcal{F}$ 映到其全局截面的 Abel 群。这个函子是左正合的：如果</p>
+
+$$0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$$
+
+<p>是层的短正合列，那么</p>
+
+$$0 \to \Gamma(X, \mathcal{F}') \to \Gamma(X, \mathcal{F}) \to \Gamma(X, \mathcal{F}'')$$
+
+<p>是正合的。但最后一步满射——即 $\mathcal{F}''$ 的截面能否提升到 $\mathcal{F}$ 的截面——通常不成立。这个"提升失败"的程度，就是 $R^1 \Gamma(X, \mathcal{F}')$ 所度量的东西。</p>
+
+<p>回到指数正合列。取 $X = \mathbb{C}^*$，$\mathcal{F}' = \mathbb{Z}$（常层），$\mathcal{F} = \mathcal{O}$，$\mathcal{F}'' = \mathcal{O}^*$。全局截面的正合列为：</p>
+
+$$0 \to \mathbb{Z} \to \mathcal{O}(\mathbb{C}^*) \to \mathcal{O}^*(\mathbb{C}^*) \to H^1(\mathbb{C}^*, \mathbb{Z}) \to H^1(\mathbb{C}^*, \mathcal{O})$$
+
+<p>这里 $\mathcal{O}(\mathbb{C}^*)$ 是 $\mathbb{C}^*$ 上的全纯函数环，$\mathcal{O}^*(\mathbb{C}^*)$ 是可逆全纯函数群。恒等映射 $z \mapsto z$ 是 $\mathcal{O}^*(\mathbb{C}^*)$ 中的一个元素，它不在 $\mathcal{O}(\mathbb{C}^*)$ 的像中（因为 $\exp$ 的像是 $\mathcal{O}^*$ 中没有"绕原点"的函数），所以正合列在 $\mathcal{O}^*(\mathbb{C}^*)$ 处截断，产生了一个非平凡的 $H^1$ 类。</p>
+
+<p>事实上，由全纯函数的 Weierstrass 理论，$H^1(\mathbb{C}^*, \mathcal{O}) = 0$（因为 $\mathbb{C}^*$ 上的全纯函数可以用 Laurent 级数展开，而 $H^1$ 的消失来自 Cousin 问题在 $\mathbb{C}^*$ 上的可解性）。因此从上面的长正合列可以推出：</p>
+
+$$H^1(\mathbb{C}^*, \mathbb{Z}) \cong \mathcal{O}^*(\mathbb{C}^*) / \exp(\mathcal{O}(\mathbb{C}^*)) \cong \mathbb{Z}$$
+
+<p>这个 $\mathbb{Z}$ 恰好就是"绕原点的圈数"。上同调群在这里精确地数出了 $\mathbb{C}^*$ 的第一个 Betti 数。</p>
+
+<h4>四、从局部到整体的三种障碍</h4>
+
+<p>"局部拼不成整体"的困难可以分解为三个层次，每个层次对应不同的数学结构：</p>
+
+<table>
+<thead>
+<tr>
+<th>障碍层次</th>
+<th>具体表现</th>
+<th>对应的数学对象</th>
+<th>典型例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>集合论障碍</td>
+<td>局部截面存在，但在交集上不一致</td>
+<td>Cech 上同调 $H^1_{\text{Cech}}(X, \mathcal{F})$</td>
+<td>$\log z$ 在 $\mathbb{C}^*$ 上的多值性</td>
+</tr>
+<tr>
+<td>函子正合性障碍</td>
+<td>全局截面函子不保持满射</td>
+<td>导出函子 $R^q\Gamma(X, \mathcal{F})$</td>
+<td>层上同调的非消失</td>
+</tr>
+<tr>
+<td>几何障碍</td>
+<td>局部满足的条件无法代数化</td>
+<td>Grothendieck 拓扑上的上同调</td>
+<td>étale 上同调与 $\ell$-adic 上同调</td>
+</tr>
+</tbody>
+</table>
+
+<p>第一层障碍是最直观的：你在每个开集上都有截面，但这些截面在重叠区域上不匹配。这正是 Cech 上同调所处理的问题。给定一个开覆盖 $\mathfrak{U} = \{U_i\}$，Cech 上同调通过考虑交集 $U_{i_0 i_1 \cdots i_q}$ 上的 $q$-上链（cochain）来构造，其微分由交替限制映射给出。如果开覆盖足够细（fine enough），则 $H^q_{\text{Cech}}(X, \mathcal{F}) = 0$ 对所有 $q > 0$ 成立——这正是细层（fine sheaf）的上同调消失定理。</p>
+
+<p>第二层障碍是函子论的：全局截面函子 $\Gamma$ 不是正合的。$R^1\Gamma$ 度量的正是"局部截面无法粘合"的障碍。这是本章后续部分的核心主题——导出函子的机器。</p>
+
+<p>第三层障碍最为深刻：在某些几何场合，即使局部数据在拓扑层面可以粘合，也可能在代数层面遇到障碍。例如，在算术几何中，étale 上同调（étale cohomology）就是为了处理有限域上代数簇的算术性质而发明的。Grothendieck 在 <strong>1961 年</strong>的 <em>Séminaire de Géométrie Algébrique du Bois Marie</em>（SGA 4）中建立了 étale 上同调理论，使得 Weiles 猜想中的部分结论（特别是关于有限域上代数簇 zeta 函数的有理性和函数方程）可以被证明。</p>
+
+<h4>五、上同调与同调的对偶</h4>
+
+<p>初学者常问：上同调（cohomology）和同调（homology）到底有什么区别？为什么我们要用"上"同调来"数洞"？</p>
+
+<p>区别在于函子的协变性与逆变性。同调 $H_k(X)$ 是协变函子：连续映射 $f: X \to Y$ 诱导 $f_*: H_k(X) \to H_k(Y)$。上同调 $H^k(X)$ 是逆变函子：$f$ 诱导 $f^*: H^k(Y) \to H^k(X)$。这个方向上的差异看似微小，却导致了根本性的不同。</p>
+
+<p>具体来说，上同调环（cohomology ring）$H^*(X, \mathbb{Z}) = \bigoplus_k H^k(X, \mathbb{Z})$ 带有自然的杯积（cup product）结构，这是一个分次环。而同调只有 Pontryagin 积，其结构远不如杯积丰富。杯积携带了额外的几何信息：例如，对于 $S^2$，$H^*(S^2, \mathbb{Z}) \cong \mathbb{Z}[x]/(x^2)$，其中 $x$ 是 $H^2$ 的生成元，$x^2 = 0$ 反映了 $S^2$ 没有三维"洞"。</p>
+
+<p>更深层的对偶是 Poincaré 对偶：对于紧oriented $n$-流形 $M$，有自然同构</p>
+
+$$H^k(M; \mathbb{Z}) \cong H_{n-k}(M; \mathbb{Z})$$
+
+<p>这个对偶把上同调和同调联系起来，但方向是"翻转"的：$k$ 维上同调对应 $(n-k)$ 维同调。它告诉我们，上同调和同调在流形上携带的信息本质上是等价的，但上同调的环结构提供了额外的乘性信息。</p>
+
+<h4>六、本章的路线图</h4>
+
+<p>理解了"为什么局部拼不成整体"之后，本章将沿着以下路线展开：</p>
+
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>主题</th>
+<th>核心内容</th>
+<th>关键概念</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一部分</td>
+<td>为什么局部拼不成整体</td>
+<td>层、全局截面、Cech 上同调、历史动机</td>
+<td>层公理、正合列截断、Betti 数与洞</td>
+</tr>
+<tr>
+<td>第二部分</td>
+<td>导出函子的机器</td>
+<td>内射消解、右导出函子的定义与计算</td>
+<td>Abel 范畴、内射对象、$R^qF$ 的良定义性</td>
+</tr>
+<tr>
+<td>第三部分</td>
+<td>层上同调的例子</td>
+<td>具体层（常层、扭转层、de Rham 层）的上同调计算</td>
+<td>细层消解、Cech-de Rham 比较、Hodge 理论</td>
+</tr>
+<tr>
+<td>第四部分</td>
+<td>谱序列与高阶障碍</td>
+<td>过滤谱序列、Leray 谱序列、高阶障碍类</td>
+<td>收敛性、边缘映射、微分 $d_r$</td>
+</tr>
+</tbody>
+</table>
+
+<p>本部分（第一部分）余下的内容，将聚焦于层的基本定义、全局截面函子的非正合性，以及 Cech 上同调作为"拼合障碍"的具体度量。我们会看到，导出函子的语言如何把"拼不回去"这个模糊的几何直觉，转化为可以精确计算的代数对象。</p>
+
+<p>在进入下一节之前，让我们记住一个核心图像：<strong>上同调群是函子偏离正合性的度量</strong>。当一个正合列在应用某个函子后"断了"，断裂处的"缺口大小"就是上同调群。这个观点将在第二部分的导出函子理论中得到严格的实现。</p>
+
+<p>历史告诉我们，上同调理论的每一次重大扩展——从 Betti 数到同调代数，从同调代数到层论，从层论到导出范畴——都是被具体的数学问题驱动的。Poincaré 猜想（低维情形）、Hodge 猜想（调和积分与拓扑的关系）、Weil 猜想（有限域上代数簇的 zeta 函数），这些具体的问题不断逼迫数学家发明更强大的工具。上同调不是凭空构造的抽象游戏，而是对"局部与整体之间的鸿沟"的持久回应。</p>
+
+<p>下一节，我们将正式定义层，并展示全局截面函子如何在最短的正合列上"断掉"——这个断裂点，就是我们整个理论的起点。</p>

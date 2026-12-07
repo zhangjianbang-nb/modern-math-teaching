@@ -1,0 +1,73 @@
+{
+ "id": "theory-scheme",
+ "title": "概形与结构层",
+ "direction": "ag",
+ "prereq": [],
+ "plain": "概形是现代代数几何最基本的研究对象。传统的几何空间——比如曲线、曲面——在经典意义下由点和坐标描述，但代数几何需要处理奇点、算术情形以及参数化在有限域上的问题。Grothendieck 的核心想法是：不再把几何空间当作原始对象，而是把它编码为一个拓扑空间加上一个称为结构层的层。这个拓扑空间是某个交换环的素理想集合，称为该环的谱（Spec）。结构层则把每个开集映射到一组环，使得在每一点处的茎是一个局部环，恰好就是该点对应的局部环。这样一来，几何问题就完全转化为交换代数问题，使得我们可以用环论的工具研究几何对象。概形的范畴包含仿射概形作为最基本的构件，任意概形都可以被仿射概形覆盖，局部性质可以在仿射概形上验证。",
+ "definition": "一个概形是一个二元组 $(X, \\mathcal{O}_X)$，其中 $X$ 是一个拓扑空间，$\\mathcal{O}_X$ 是 $X$ 上的层（取值在交换环范畴中），且满足如下局部条件：对每个点 $x \\in X$，存在一个仿射开集 $U = \\operatorname{Spec} A$ 包含 $x$，使得 $\\mathcal{O}_X|_U$ 同构于 $U$ 上的结构层 $\\mathcal{O}_{\\operatorname{Spec} A}$。这里 $\\operatorname{Spec} A$ 表示环 $A$ 的所有素理想按 Zariski 拓扑构成的空间，其上的结构层由局部化 $\\mathcal{O}_{\\operatorname{Spec} A}(D(f)) = A_f$ 给出。等价地，每一点的茎 $\\mathcal{O}_{X,x}$ 是一个局部环，其极大理想对应于该点处的闭包关系。概形的态射是底空间连续映射与结构层态射的相容对。",
+ "formula": "$$(X,\\mathcal{O}_X),\\qquad X=\\operatorname{Spec} R,\\qquad \\mathcal{O}_{\\operatorname{Spec} R}(D(f))=R_f,\\qquad \\mathcal{O}_{X,x}=R_{\\mathfrak{p}}$$",
+ "variables": [
+  {
+   "sym": "X",
+   "meaning": "概形的底拓扑空间，通常取为某交换环的素理想谱"
+  },
+  {
+   "sym": "\\mathcal{O}_X",
+   "meaning": "概形上的结构层，将开集映射到交换环"
+  },
+  {
+   "sym": "R",
+   "meaning": "基交换环，含单位元，通常取为 Noether 环"
+  },
+  {
+   "sym": "\\operatorname{Spec} R",
+   "meaning": "环 R 的全部素理想按 Zariski 拓扑构成的拓扑空间"
+  },
+  {
+   "sym": "D(f)",
+   "meaning": "基本开集，即 R 中元素 f 的不在零位集的素理想集合"
+  },
+  {
+   "sym": "R_f",
+   "meaning": "环 R 关于乘幂封闭集 \\{1, f, f^2, \\ldots\\} 的局部化"
+  },
+  {
+   "sym": "\\mathfrak{p}",
+   "meaning": "R 的一个素理想，对应 Spec R 中的一个点"
+  },
+  {
+   "sym": "R_{\\mathfrak{p}}",
+   "meaning": "R 关于素理想 \\mathfrak{p} 的局部化，是一个局部环"
+  },
+  {
+   "sym": "\\mathcal{O}_{X,x}",
+   "meaning": "结构层在点 x 处的茎，是一个局部环"
+  }
+ ],
+ "derivation": "概形的构造从仿射概形开始。给定交换环 $R$，定义其谱 $\\operatorname{Spec} R$ 为所有素理想的集合，拓扑由基本开集 $D(f) = \\{\\mathfrak{p} \\mid f \\notin \\mathfrak{p}\\}$ 生成。在 $\\operatorname{Spec} R$ 上定义预层 $U \\mapsto \\mathcal{O}(U)$，使得 $D(f)$ 上的截面环为局部化 $R_f$。可以验证这确实定义了一个层：对任意开集覆盖 $U = \\bigcup_i D(f_i)$，层条件（局部截面的粘合与唯一性）由局部化的粘合性质保证。关键的一步是 Sheafification 的验证：若 $f_1, \\ldots, f_n$ 生成单位理想，则 $R_{f_1} \\times_R \\cdots$ 的 Mayer-Vietoris 序列成立。接下来，任意概形被定义为局部同构于仿射概形的带层空间。这一局部化过程要求存在仿射开覆盖，使得在每个仿射开集上结构层与仿射概形的标准结构层一致。由此，概形的范畴是仿射概形的粘合范畴，函子 $\\operatorname{Spec}$ 从交换环范畴反变到仿射概形范畴，且是等价的（对仿射概形而言）。",
+ "example": "取 $R = \\mathbb{Z}$，则 $\\operatorname{Spec} \\mathbb{Z}$ 的点为 $(0)$ 和所有素数 $p$ 生成的素理想 $(p)$。拓扑中，基本开集 $D(n) = \\{(p) \\mid p \\nmid n\\} \\cup \\{(0)\\}$（当 $n \\neq 0$ 时）。例如 $D(6)$ 包含所有不等于 2 和 3 的素理想以及零理想。结构层给出 $\\mathcal{O}(D(n)) = \\mathbb{Z}[1/n]$，即把 $n$ 取为可逆元的局部化环。每个点 $p$ 处的茎为 $\\mathcal{O}_{X,(p)} = \\mathbb{Z}_{(p)}$，即分母不被 $p$ 整除的有理数构成的局部环，极大理想为 $p\\mathbb{Z}_{(p)}$。再取 $R = k[x]$（$k$ 为域，如 $k = \\mathbb{Q}$），则 $\\operatorname{Spec} k[x]$ 的点为极小理想 $(0)$ 和所有不可约多项式生成的极大理想 $(f(x))$。例如在 $\\mathbb{Q}[x]$ 中，$(x^2 - 2)$ 是一个极大理想，对应闭点。开集 $D(x)$ 由所有不含 $x$ 的素理想组成，结构层给出 $\\mathcal{O}(D(x)) = \\mathbb{Q}[x, x^{-1}]$。",
+ "pseudocode": [
+  "function Spec_ring(R):",
+  "    points = all_prime_ideals(R)  # 枚举 R 的素理想",
+  "    topology = Zariski_topology(points)  # 由 D(f) 生成",
+  "    structure_sheaf = lambda U: localize(R, U)  # 截面环",
+  "    return Scheme(points, topology, structure_sheaf)",
+  "",
+  "function structure_sheaf_value(Spec R, D(f)):",
+  "    return R_localized_at_powers_of_f  # 即 R_f",
+  "",
+  "function stalk_at_point(Spec R, p):",
+  "    return R_localized_at_complement_of_p  # 即 R_p"
+ ],
+ "limits": [
+  "概形的定义要求结构层局部同构于仿射概形的结构层，但并非所有带层空间都是概形；存在局部环化的层空间不是概形的反例（如有非交换茎的情形）。",
+  "Spec 函子只建立了交换环范畴到仿射概形范畴的等价，一般概形（非仿射的）不能由单个环的谱完全描述，必须通过粘合多个仿射概形来构造。",
+  "当基环 R 不是 Noether 环时，有限表现、凝聚层等常用概念的行为可能退化，许多代数几何定理（如 Serre 的交叉定理）需要 Noether 性假设。",
+  "Zariski 拓扑非常粗糙：闭集是代数集，开集极其稀少。这导致概形的底空间通常远小于解析空间或拓扑流形的点集，某些分析直觉（如紧性、连通性的经典含义）在概形上需要重新解释。",
+  "结构层的层条件在无限交并情形下不一定自动满足，需要验证粘合公理；对于非仿射概形，存在性障碍（如上同调障碍）可能阻止概形的整体构造。"
+ ],
+ "system_note": "概形理论是 Grothendieck 在《代数几何原本》(EGA) 和《代数几何讨论班》(SGA) 中系统建立的。Hartshorne 的教材《Algebraic Geometry》提供了概形理论的完整入门处理，是标准参考书。",
+ "papers": [
+  "paper-fac-1955"
+ ]
+}

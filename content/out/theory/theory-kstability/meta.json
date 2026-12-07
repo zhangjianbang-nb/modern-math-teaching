@@ -1,0 +1,64 @@
+{
+ "id": "theory-kstability",
+ "title": "K-稳定性",
+ "direction": "ag",
+ "prereq": [
+  "theory-cohomology"
+ ],
+ "plain": "K-稳定性是判断复流形上是否存在Kähler-Einstein度量的代数判据。其核心思想源于1997年Donaldson与Tian-Donnelly-Thomas的纲领性猜想：一个Fano流形 admitting Kähler-Einstein 度量当且仅当它是K-稳定的。Futaki不变量是这一理论的基本障碍类，它是定义在极化流形全纯向量场上的实值函数，在自动化下不变。若Futaki不变量非零，则Kähler-Einstein度量不可能存在。Donaldson进一步将K-稳定性推广到有限维测试配置框架下，通过计算测试配置的Ding不变量来判断K-稳定性，将分析问题转化为代数几何中的有限维凸性条件。",
+ "definition": "设 $(X, L)$ 为极化流形，其中 $X$ 为光滑投影簇，$L$ 为ample线丛。Futaki 不变量定义为 $\\operatorname{Fut}_c: H^0(X, T_X) \\to \\mathbb{C}$，对任意全纯向量场 $c$ 取 $\\operatorname{Fut}(c) = \\int_X \\hat{s}_c \\, \\omega^n$，其中 $\\hat{s}_c$ 是全纯向量场 $c$ 对应的实全纯函数的归一化（减去均值）。该值仅依赖于 $c$ 所在的李代数模去约化子代数的商空间。K-稳定性则通过测试配置来定义：对 $X$ 的每个测试配置 $\\mathcal{X}$（即 $\\mathbb{C}^*$ 上的退化），计算 Donaldson-Futaki 不变量 $\\operatorname{DF}(\\mathcal{X}, L)$，若对所有非平凡测试配置 $\\operatorname{DF} > 0$（或 $\\geq 0$ 对应半稳定），则称 $(X, L)$ 是K-稳定（或K-半稳定）。",
+ "formula": "$$\\operatorname{Fut}(X,L)=\\lim_{k\\to\\infty}\\frac{w(k)}{k\\,n\\,L^{n-1}}$$",
+ "variables": [
+  {
+   "sym": "X",
+   "meaning": "光滑投影复簇（Fano流形）"
+  },
+  {
+   "sym": "L",
+   "meaning": "ample线丛（反典型丛的倍数 $-K_X$）"
+  },
+  {
+   "sym": "n",
+   "meaning": "复维度 $\\dim_{\\mathbb{C}} X$"
+  },
+  {
+   "sym": "w(k)",
+   "meaning": "第 $k$ 阶平衡嵌入的全纯不变量（Donaldson 平衡度量下的加权迹）"
+  },
+  {
+   "sym": "T_X",
+   "meaning": "全纯切层"
+  },
+  {
+   "sym": "H^0(X, T_X)",
+   "meaning": "全纯向量场空间（即全纯向量场的李代数）"
+  },
+  {
+   "sym": "DF",
+   "meaning": "Donaldson-Futaki不变量，衡量测试配置的稳定性"
+  },
+  {
+   "sym": "omega",
+   "meaning": "代表性Kähler形式"
+  },
+  {
+   "sym": "hat{s}_c",
+   "meaning": "向量场 $c$ 对应的实全纯函数的归一化（标量曲率的Lichnerowicz算子原像）"
+  }
+ ],
+ "derivation": "Futaki不变量的推导始于Einstein-Kähler度量的变分问题。设 $\\omega$ 为固定Kähler类中的Kähler形式，Einstein方程 $\\operatorname{Ric}(\\omega) = \\lambda\\omega$ 等价于Monge-Ampère方程 $\\det(g_{i\\bar{j}} + \\phi_{i\\bar{j}}) = e^{\\lambda\\phi - h}\\det(g_{i\\bar{j}})$。Berman等人证明该方程的求解可归结为C-energy泛函在空间 $\\mathcal{H}_\\omega$ 上的临界点问题。Futaki不变量正是该泛函在复化自同构群作用下的动量映射（moment map），由Lichnerowicz定理知，若 $b_1(X)=0$ 且Futaki不变量非零，则不存在Einstein-Kähler度量。Donaldson将无穷维的K-稳定性通过测试配置离散化：对每个测试配置 $\\pi: \\mathcal{X} \\to \\mathbb{C}$，中心纤维为 $X_0$，一般纤维为 $X$，定义 $\\operatorname{DF}(\\mathcal{X}) = \\frac{\\operatorname{Fut}(X_0, L_0)}{r}$，其中 $r$ 为退化率。K-稳定性要求对所有非平凡测试配置 $\\operatorname{DF} > 0$。",
+ "example": "以 $\\mathbb{P}^1$（$n=1$）为例，$L = \\mathcal{O}(1)$，$-K_X = \\mathcal{O}(2)$。Fano指标为2。$\\mathbb{P}^1$ 上存在标准Fubini-Study度量，其曲率为常数2，因此是Kähler-Einstein的。$\\operatorname{Aut}(\\mathbb{P}^1) = \\operatorname{PGL}(2,\\mathbb{C})$，其李代数 $\\mathfrak{sl}(2,\\mathbb{C})$ 是单李代数，没有环面因子，Futaki不变量恒为零。对于 $\\mathbb{P}^2$（$n=2$），$L = \\mathcal{O}(1)$，同样 $\\operatorname{Aut} = \\operatorname{PGL}(3,\\mathbb{C})$ 是线性的，Futaki不变量为零，且已知 $\\mathbb{P}^2$ 是K-稳定的（Siu-Yau定理）。相反，对于 $\\mathbb{P}^1 \\times \\mathbb{P}^1$，虽然也是Fano流形，但其自同构群包含环面，且存在非平凡测试配置使得DF不变量为零，因此它只是K-半稳定而非K-稳定，对应的Kähler-Einstein度量是乘积度量（存在但非唯一在自同构意义下）。",
+ "pseudocode": "def check_k_stability(X, L, test_configs):\n    # X: Fano manifold, L: ample line bundle\n    for config in test_configs:\n        # Compute central fiber X_0 and degeneration rate r\n        X0, r = config.central_fiber(), config.degeneration_rate()\n        # Compute Futaki invariant on X_0\n        fut_val = futaki_invariant(X0, L0, r)\n        # Donaldson-Futaki invariant\n        df = fut_val / r\n        if df <= 0:\n            return (\"not K-stable\", config)\n    # Also check Futaki character on Aut(X)\n    fut_char = futaki_character(X, L)\n    if fut_char != 0:\n        return (\"no KE metric exists\", \"Futaki obstruction\")\n    return (\"K-stable\", \"KE metric exists\")",
+ "limits": [
+  "Futaki不变量仅在 $b_1(X)=0$ 时是 well-defined 的（否则需选取约化子代数）",
+  "K-稳定性判据目前仅在维度2（曲面）上有完整的解析证明（Tian, Donnelly-Fefferman等），高维情形仍部分开放",
+  " Donaldson 的离散化方法要求测试配置为正规全纯测试配置，对非正规或形式配置的处理仍在研究中",
+  "计算Futaki不变量在高维Fano流形上通常非常困难，需要显式的全纯向量场和标量势",
+  "K-半稳定（$\\operatorname{DF} \\geq 0$）对应的是Kähler-Ricci流收敛到锥Kähler-Einstein度量，而非光滑KE度量"
+ ],
+ "system_note": "K-稳定性纲领在2014年后因Chen-Donaldson-Sun和Berman的突破性工作而基本完成：Fano流形K-稳定等价于Kähler-Einstein度量存在。",
+ "papers": [
+  "paper-kstab-2021",
+  "paper-pw-gln-2022"
+ ]
+}

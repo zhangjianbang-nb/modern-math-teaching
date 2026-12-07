@@ -1,0 +1,87 @@
+<h3>四、关键公式与变量：逐个符号解释、给出维度与取值</h3>
+
+<p>这篇论文的公式可以分成五组：Frey 曲线的算术公式、模性与 Hecke 特征的公式、变形环与 Selmer 群的公式、数值判据与 patching 的公式、以及费马闭环的公式。每一组公式都对应数据流的一层，组与组之间通过具体的对象连接。本节逐组写出公式，解释每个符号的含义、维度或取值范围，并给出在走查中会用到的具体数值。公式全部用 display math 写出，符号表放在本节末尾。</p>
+
+<p>第一组是 Frey 曲线。设 $p$ 是奇素数，$a,b,c$ 是满足 $a^p+b^p=c^p$ 的两两互素正整数，且 $a$ 为奇数、$b$ 为偶数（若 $a$ 为偶数可交换 $a,b$；若两者都奇，则 $c$ 为偶数，可用 $a+b=c$ 的变体）。Frey 曲线定义为</p>
+
+$$E:\ y^2=x(x-a^p)(x+b^p),\qquad \Delta_E=2^{-8}(abc)^{2p},\qquad N_E=2\prod_{q\mid abc}q.$$
+
+<p>这里 $E$ 是一条定义在 $\mathbb{Q}$ 上的椭圆曲线，判别式 $\Delta_E$ 是一个负的或正的整数（符号取决于 $a,b$ 的奇偶性与 $p$ 的同余类），导子 $N_E$ 是一个无平方因子的偶数。对每个奇素数 $q\mid abc$，判别式的指数是 $2p\,v_q(abc)$，是 $p$ 的倍数；$j$ 不变量的分母含有 $(abc)^{2p}$，故 $v_q(j)<0$，约化是乘性的。对 $q=2$，根据 $a,b$ 的奇偶性，曲线在 2 处的约化是乘性的或好约化；总之 $E$ 是半稳定的。导子的指数在奇素数处是 1，在 2 处是 1 或 2，故 $N_E$ 是 $2$ 乘上 $abc$ 的根号。这三个公式把费马解的全部算术压缩成两个整数 $\Delta_E$、$N_E$ 与一条曲线 $E$；后续的论证只需要 $E$ 的半稳定性与 $N_E$ 的素因子集合，不需要 $a,b,c$ 的具体值。</p>
+
+<p>第二组是模性与 Hecke 特征。模性断言存在权 2、水平 $N_E$ 的 Hecke 特征形式</p>
+
+$$f=\sum_{n\ge 1}a_n q^n\in S_2(\Gamma_0(N_E))^{\mathrm{new}},\qquad \rho_{E,p}\cong\rho_{f,p}.$$
+
+<p>这里 $q=e^{2\pi i z}$，$S_2(\Gamma_0(N_E))^{\mathrm{new}}$ 是水平 $N_E$、权 2 的新形式空间；$a_n$ 是 Hecke 特征值，满足 $a_{mn}=a_m a_n$（当 $\gcd(m,n)=1$）与 $a_{q^{r+1}}=a_q a_{q^r}-q\,a_{q^{r-1}}$（权 2 的递推）。$\rho_{E,p}$ 是 $E$ 的 $p$ 进 Tate 模表示，取值在 $\mathrm{GL}_2(\mathbb{Z}_p)$；$\rho_{f,p}$ 是模形式 $f$ 对应的伽罗瓦表示，取值也在 $\mathrm{GL}_2(\mathbb{Z}_p)$。同构 $\rho_{E,p}\cong\rho_{f,p}$ 等价于：对几乎所有素数 $q$，$\rho_{E,p}(\mathrm{Frob}_q)$ 与 $\rho_{f,p}(\mathrm{Frob}_q)$ 的特征多项式相同，即 $x^2-a_q(E)x+q=x^2-a_q(f)x+q$。于是模性可以逐素数检验：只要 Hecke 特征值与椭圆曲线的点数差一致，表示就同构（在绝对不可约的情形下，Chebotarev 密度定理保证迹决定表示）。</p>
+
+<p>对 Frey 曲线，模性的后果是 $\bar\rho_{E,p}$ 模，而且 Serre 的权与水平公式给出 $k(\bar\rho_{E,p})=2$、$N(\bar\rho_{E,p})=2$。Ribet 的水平降低定理说：若 $\bar\rho$ 模且满足互素条件，则 $\bar\rho$ 可以来自水平 $N(\bar\rho)$、权 $k(\bar\rho)$ 的模形式。对 Frey 曲线，这意味着存在</p>
+
+$$g\in S_2(\Gamma_0(2)),\qquad \rho_{g,p}\cong\bar\rho_{E,p}.$$
+
+<p>但 $S_2(\Gamma_0(2))$ 的维数是 0：$\Gamma_0(2)$ 的指标是 3，$X_0(2)$ 是亏格 0 的曲线，没有权 2 尖形式。于是 $g$ 不存在，矛盾。这个矛盾的强度来自“维数为 0”这个可计算的数，而不是来自“$a,b,c$ 太大”这种模糊的估计。</p>
+
+<p>第三组是变形环与 Selmer 群。固定绝对不可约的剩余表示 $\bar\rho:G_{\mathbb{Q}}\to\mathrm{GL}_2(\mathbb{F}_p)$，考虑所有满足局部条件的提升 $\rho:G_{\mathbb{Q}}\to\mathrm{GL}_2(A)$。通用变形环 $R^{\mathrm{univ}}$ 表示这个函子，它的切空间由 Selmer 群控制：</p>
+
+$$\dim_{\mathbb{F}_p}R^{\mathrm{univ}}/(p,\mathfrak{m}^2)=\dim_{\mathbb{F}_p}H^1_{\mathrm{Sel}}(\mathbb{Q},\operatorname{ad}\bar\rho).$$
+
+<p>这里 $\mathfrak{m}$ 是 $R^{\mathrm{univ}}$ 的极大理想，$\operatorname{ad}\bar\rho$ 是 $\bar\rho$ 的伴随表示（即 $\mathrm{End}(\bar\rho)$ 中迹为零的部分，维数为 3），$H^1_{\mathrm{Sel}}$ 是由局部条件定义的 Selmer 群。局部条件有三类：在 $q\nmid Np$ 处要求不分歧，对应的局部上同调是 $H^1_{\mathrm{un}}(G_{\mathbb{Q}_q},\operatorname{ad}\bar\rho)$；在 $q\mid N$ 处要求 Steinberg 型，对应的局部条件是 $H^1_{\mathrm{st}}$；在 $p$ 处要求 crystalline 型，对应的局部条件是 $H^1_f$。整体 Selmer 群是这些局部条件的交，它的维数等于切空间维数，也等于变形问题的“自由度”。对最小情形，Selmer 群的维数通常等于 Hecke 代数切空间的维数；对非最小情形，局部条件会多出一些维度，需要 patching 摊平。</p>
+
+<p>Hecke 代数一侧，$T$ 是由 $T_q$（$q\nmid N$）与 $U_q$（$q\mid N$）在 $S_2(\Gamma_0(N))$ 上生成的 $\mathbb{Z}_p$ 代数，$\mathfrak{m}$ 是对应 $\bar\rho$ 的极大理想。模形式给出的提升给出满射</p>
+
+$$R^{\mathrm{univ}}\longrightarrow T_{\mathfrak{m}}.$$
+
+<p>这个满射的核就是“非模的提升”。$R=T$ 等价于核为零，即所有提升都模。$T_{\mathfrak{m}}$ 是有限平坦的 $\mathbb{Z}_p$ 代数，其秩等于 $S_2(\Gamma_0(N))_{\mathfrak{m}}$ 的维数；对水平 11、权 2，秩是 1；对水平 2、权 2，秩是 0。$R^{\mathrm{univ}}$ 是完备受 Noether 局部 $\mathbb{Z}_p$ 代数，其 Krull 维数至少为 1；在 $R=T$ 的情形，维数等于 $T$ 的维数。</p>
+
+<p>第四组是数值判据。Wiles 的判据说：若 $R$ 是 Gorenstein 环，$T$ 是有限平坦的 $\mathbb{Z}_p$ 代数，$R\to T$ 是满射，且</p>
+
+$$\ell(R/(p))=\ell(T/(p)),$$
+
+<p>则 $R\to T$ 是同构。这里 $\ell$ 是有限长度模的长度，$R/(p)$ 与 $T/(p)$ 都是有限长度的 $\mathbb{F}_p$ 向量空间；长度相等等价于维数相等。由于满射给出 $\ell(R/(p))\ge\ell(T/(p))$，判据实际上要求“没有多余的核”。Gorenstein 性保证 $R$ 的自对偶性，使得长度相等足以推出同构，而不是仅仅推出“维数相等”。有限平坦性保证 $T/(p)$ 的长度可以用 Hecke 模的秩计算。判据的证明用交换代数：Gorenstein 环上的满射若在 mod $p$ 后长度不降，则核为零；否则核会在对偶化后产生额外的长度。</p>
+
+<p>在实际应用中，长度相等通过切空间维数比较来验证：$R/(p,\mathfrak{m}_R^2)$ 的维数等于 Selmer 群维数，$T/(p,\mathfrak{m}_T^2)$ 的维数等于 Hecke 切空间维数；两个维数相等，长度就相等。这一步把环同构化为有限维线性代数，是整篇论文最“可计算”的地方。对水平 11、$p=3$ 的例子，$R\cong\mathbb{Z}_3$、$T\cong\mathbb{Z}_3$，两者 mod 3 的长度都是 1，判据成立。对 Frey 曲线的水平 2 情形，$T$ 的秩是 0，$R$ 的长度也是 0，判据给出 $R=T=0$，即不存在非零的模提升，这与 $S_2(\Gamma_0(2))=0$ 一致。</p>
+
+<p>第五组是 Taylor-Wiles patching。取辅助素数集合 $Q=\{q_1,\dots,q_r\}$，每个 $q_i\equiv 1\pmod p$，$q_i\nmid Np$，且 $\bar\rho(\mathrm{Frob}_{q_i})$ 的特征值相等。对每个 $Q$，在 $q_i$ 处加不分歧条件，得到 $R_Q$ 与 $T_Q$；取逆向极限，得到</p>
+
+$$R_\infty\cong\mathbb{Z}_p[[x_1,\dots,x_g]],\qquad T_\infty\cong R_\infty,\qquad g=r.$$
+
+<p>这里 $g$ 是辅助素数的个数，也是 patching 环的维数。$R_\infty$ 是幂级数环，因而正则、Gorenstein；$T_\infty$ 是同样维数的有限平坦代数。数值判据在极限上成立，于是 $R_\infty\cong T_\infty$。最后“unpatch”：把辅助素数的变量取掉，得到 $R^{\mathrm{univ}}\cong T_{\mathfrak{m}}$。patching 的关键是 $g$ 足够大，使得 $R_\infty$ 的维数恰好等于 $T_\infty$ 的维数；Chebotarev 密度定理保证满足条件的 $q_i$ 有无穷多个，因此可以取任意大的 $Q$。</p>
+
+<p>第六组是费马闭环。费马方程是</p>
+
+$$x^n+y^n=z^n,\qquad n>2,\qquad xyz\ne 0.$$
+
+<p>只需处理 $n=p$ 为奇素数的情形（$n=4$ 由费马解决，合数指数可归约到素因子）。假设存在解，Frey 曲线给出水平 2、权 2 的模表示，而 $S_2(\Gamma_0(2))=0$，矛盾。这个闭环的公式链是：</p>
+
+$$\text{费马解}\ \Longrightarrow\ E\ \text{半稳定}\ \Longrightarrow\ E\ \text{模}\ \Longrightarrow\ \bar\rho_{E,p}\ \text{模}\ \Longrightarrow\ N(\bar\rho_{E,p})=2,\ k=2\ \Longrightarrow\ S_2(\Gamma_0(2))=0.$$
+
+<p>这条链的每一步都有独立的公式支撑：Frey 曲线的判别式给出半稳定性；模性定理给出 $E$ 模；Serre 公式给出水平与权；Ribet 定理给出水平降低；$X_0(2)$ 的亏格给出维数为零。链条的末端是一个具体的数 0，而不是一个抽象的猜想。</p>
+
+<div class="table-wrap">
+<table class="mini">
+<thead>
+<tr><th>符号</th><th>含义</th><th>维度或取值</th><th>在证明中的角色</th></tr>
+</thead>
+<tbody>
+<tr><td>$E$</td><td>半稳定椭圆曲线</td><td>一条 $\mathbb{Q}$ 上的曲线；Frey 曲线是特例</td><td>把费马方程变成几何对象</td></tr>
+<tr><td>$p$</td><td>素数</td><td>奇素数；重点 $p=3$ 与 $p=5$</td><td>模表示的剩余特征；费马指数</td></tr>
+<tr><td>$\Delta_E$</td><td>极小判别式</td><td>整数；Frey 曲线为 $2^{-8}(abc)^{2p}$</td><td>判定约化类型与半稳定性</td></tr>
+<tr><td>$N_E$</td><td>导子</td><td>正整数；Frey 曲线为 $2\prod_{q\mid abc}q$</td><td>模形式的水平；Ribet 降低的目标</td></tr>
+<tr><td>$\bar\rho_{E,p}$</td><td>模 $p$ 伽罗瓦表示</td><td>二维 $\mathbb{F}_p$ 表示，像在 $\mathrm{GL}_2(\mathbb{F}_p)$</td><td>变形问题的起点；Serre 权与水平的输入</td></tr>
+<tr><td>$R^{\mathrm{univ}}$</td><td>通用变形环</td><td>完备受 Noether 局部 $\mathbb{Z}_p$ 代数，Krull 维数至少 1</td><td>参数化所有提升</td></tr>
+<tr><td>$T$</td><td>Hecke 代数</td><td>有限平坦 $\mathbb{Z}_p$ 代数，秩等于 $S_2(\Gamma_0(N))_{\mathfrak{m}}$ 的维数</td><td>参数化所有模的提升</td></tr>
+<tr><td>$\mathfrak{m}$</td><td>Hecke 极大理想</td><td>对应 $\bar\rho$ 的极大理想</td><td>局部化的位置</td></tr>
+<tr><td>$S_2(\Gamma_0(N))$</td><td>权 2 尖点模形式空间</td><td>有限维；$N=2$ 时维数为 0，$N=11$ 时维数为 1</td><td>Hecke 代数的底空间；矛盾的最后落点</td></tr>
+<tr><td>$H^1_{\mathrm{Sel}}$</td><td>Selmer 群</td><td>有限维 $\mathbb{F}_p$ 向量空间</td><td>切空间的对偶；维数计数</td></tr>
+<tr><td>$\ell$</td><td>模的长度</td><td>非负整数</td><td>数值判据的比较量</td></tr>
+<tr><td>$g$</td><td>辅助素数个数</td><td>非负整数；patching 环的维数</td><td>Taylor-Wiles 系统的摊平参数</td></tr>
+<tr><td>$k(\bar\rho)$</td><td>Serre 权</td><td>正整数；Frey 曲线为 2</td><td>Ribet 降低的目标权</td></tr>
+<tr><td>$N(\bar\rho)$</td><td>Serre 水平</td><td>正整数；Frey 曲线为 2</td><td>Ribet 降低的目标水平</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>这张表把论文里最常用的符号集中在一起。需要强调的是：$R^{\mathrm{univ}}$ 与 $T$ 的“维数”不是同一个维数。$R^{\mathrm{univ}}$ 的 Krull 维数是环论维数，通常等于 1（因为它是 $\mathbb{Z}_p$ 上的局部环）；$T$ 的“秩”是作为 $\mathbb{Z}_p$ 模的秩，等于模形式空间的维数。数值判据比较的是 $R/(p)$ 与 $T/(p)$ 的长度，这两个长度都是有限整数，而不是环的 Krull 维数。切空间 $R/(p,\mathfrak{m}^2)$ 的维数是 $\mathbb{F}_p$ 向量空间维数，它与 Selmer 群维数相等；Hecke 切空间 $T/(p,\mathfrak{m}_T^2)$ 的维数则与 Hecke 模的生成元个数有关。把这两种维数分清，是读懂论文公式的第一步。</p>
+
+<p>另一个容易混淆的地方是 $\bar\rho$ 与 $\rho_{E,p}$ 的关系。$\bar\rho$ 是模 $p$ 的二维表示，取值在 $\mathrm{GL}_2(\mathbb{F}_p)$；$\rho_{E,p}$ 是 $p$ 进的二维表示，取值在 $\mathrm{GL}_2(\mathbb{Z}_p)$。变形理论研究的是 $\rho_{E,p}$ 这样的提升，而不是 $\bar\rho$ 本身。$R^{\mathrm{univ}}$ 的参数化对象是所有提升，$T$ 的参数化对象是所有模的提升；$R=T$ 说的是这两类提升重合。$\bar\rho$ 只是这个变形问题的“边界条件”，它决定了局部条件与 Hecke 极大理想，但不决定提升的具体形式。</p>
+
+<p>最后说明公式的取值边界。$p=2$ 时，$\mathrm{GL}_2(\mathbb{F}_2)$ 可解，但 crystalline 条件退化，论文不处理；$p=3$ 时，$\mathrm{GL}_2(\mathbb{F}_3)$ 可解，Langlands-Tunnell 可用；$p=5$ 时，$\mathrm{GL}_2(\mathbb{F}_5)$ 不可解，但 3-5 切换可以把 $p=5$ 的情形转到 $p=3$。半稳定假设保证局部条件是 Steinberg 型或 crystalline 型，若去掉半稳定，局部条件会出现非最小化，公式中的 $H^1_{\mathrm{st}}$ 需要换成更复杂的局部条件。公式本身在一般情形仍然成立，但数值判据的 Gorenstein 性可能失效，这正是后续 Breuil-Conrad-Diamond-Taylor 要补的部分。</p>

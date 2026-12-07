@@ -1,0 +1,118 @@
+<h3>题目、标准答案与背景</h3>
+
+<h4>一、完整题干</h4>
+
+<p>设 $X$ 是一个适当分离的概形，$\mathcal{F}$ 是 $X$ 上的一个凝聚层。一个"小层"角色从环城（仿射开覆盖 $\{U_i\}$）出发，穿过概形大教堂、上同调海关、模空间集市、棱镜塔，最后抵达朗兰兹电台，寻找自己缺失的整体截面。请根据以下六幕剧情，回答各幕所对应的核心数学问题，并写出标准答案。</p>
+
+<p><strong>第 1 幕（环城）：</strong>小层 $\mathcal{F}$ 在仿射开覆盖 $\{U_i\}_{i \in I}$ 上被限制为局部片段 $\mathcal{F}|_{U_i}$。请写出层公理中关于截面粘合的条件，并说明为什么在环城（仿射概形）上整体截面总是存在的。</p>
+
+<p><strong>第 2 幕（概形大教堂）：</strong>大教堂的粘合匠人试图将各局部截面 $s_i \in \mathcal{F}(U_i)$ 粘成整体截面。请写出层公理中的分离性与粘合性条件，并用 Čech 复形的语言说明粘合同调 $H^0$ 的含义。</p>
+
+<p><strong>第 3 幕（上同调海关）：</strong>海关官员发现，尽管局部截面两两相容（即在交叠 $U_{ij}$ 上一致），却不一定能粘成整体截面。请写出第一上同调群 $H^1(X, \mathcal{F})$ 的 Čech 描述，并给出一个具体例子说明 $H^1$ 可以非零。</p>
+
+<p><strong>第 4 幕（模空间集市）：</strong>小层在集市上寻找自己的"稳定位置"，即寻找一个模空间来参数化它的所有形变。请说明 Hilbert 概形或 Quot 概形如何为凝聚层提供这样的参数化空间，并写出 Grothendieck 的可表示性定理的核心陈述。</p>
+
+<p><strong>第 5 幕（棱镜塔）：</strong>棱镜塔将上同调障碍翻译成 $p$-进语言。请说明棱柱上同调（prismatic cohomology）如何统一 de Rham 上同调与 $p$-进 étale 上同调，并写出 Bhatt--Scholze 棱柱上同调的基本框架。</p>
+
+<p><strong>第 6 幕（朗兰兹电台）：</strong>电台收到来自表示论的信号。请说明几何朗兰兹对应中，$\mathrm{Bun}_G$ 上的层与自守形式之间的字典关系，并给出经典情形（$\mathrm{GL}_1$ 在曲线上的 Langlands 对应）的具体表述。</p>
+
+<h4>二、背景说明</h4>
+
+<p>本题将层论与上同调理论嵌入一个叙事框架中，目的是考察学生对以下核心概念的结构性理解：层的定义与公理、Čech 上同调、凝聚层的整体截面问题、模空间的可表示性、棱柱上同调的统一视角、以及几何朗兰兹对应的基本字典。故事中的六个地点分别对应代数几何中六个层层递进的数学结构：仿射开覆盖、粘合层、上同调障碍、模问题、$p$-进 Hodge 理论、表示论。学生需要准确识别每一幕的数学内容，给出精确的定义与定理，而非泛泛叙述。</p>
+
+<p>本故事的设计灵感来源于现代代数几何中"局部到整体"这一核心范式的反复出现。从 Serre 的凝聚层上同调理论到 Grothendieck 的拓扑斯方法，从 Tate 的 $p$-进 Hodge 理论到 Bhatt--Scholze 的棱柱上同调，再到 Fargues--Scholze 的几何朗兰兹纲领，每一步都在处理"局部数据何时以及如何拼合成整体对象"这一根本问题。上同调群正是量化这种拼合障碍的标准工具。</p>
+
+<h4>三、标准答案</h4>
+
+<p><strong>第 1 幕标准答案：</strong></p>
+
+<p>层公理要求：对任意开覆盖 $\{U_i\}$，若截面 $s_i \in \mathcal{F}(U_i)$ 满足相容条件 $s_i|_{U_i \cap U_j} = s_j|_{U_i \cap U_j}$，则存在唯一的 $s \in \mathcal{F}(X)$ 使得 $s|_{U_i} = s_i$。这是粘合性公理。</p>
+
+<p>在仿射概形 $\mathrm{Spec}\, A$ 上，Serre 判据（或等价地，仿射概形的上同调消没定理）保证凝聚层的整体截面完全决定该层：对任何凝聚层 $\mathcal{F}$ 于仿射概形上，$H^i(\mathrm{Spec}\, A, \mathcal{F}) = 0$ 对所有 $i > 0$ 成立。因此粘合条件中的存在性自动满足，整体截面总是存在的。这就是为什么小层在环城（仿射区域）不会遇到障碍。</p>
+
+<p><strong>第 2 幕标准答案：</strong></p>
+
+<p>层的分离性公理：若 $s, t \in \mathcal{F}(X)$ 满足 $s|_{U_i} = t|_{U_i}$ 对所有 $i$ 成立，则 $s = t$。粘合性公理如上所述。</p>
+
+<p>Čech 复形的构造如下：定义</p>
+
+$$\check{C}^p(\{U_i\}, \mathcal{F}) = \prod_{i_0 < i_1 < \cdots < i_p} \mathcal{F}(U_{i_0 i_1 \cdots i_p})$$
+
+<p>其中 $U_{i_0 \cdots i_p} = U_{i_0} \cap U_{i_1} \cap \cdots \cap U_{i_p}$，配上交错和边界映射 $\delta$。则零维 Čech 上同调</p>
+
+$$\check{H}^0(\{U_i\}, \mathcal{F}) = \ker(\delta: \check{C}^0 \to \check{C}^1)$$
+
+<p>恰好就是满足相容条件的截面组，即整体截面 $\mathcal{F}(X)$。层公理保证自然映射 $\mathcal{F}(X) \to \check{H}^0$ 是同构。</p>
+
+<p><strong>第 3 幕标准答案：</strong></p>
+
+<p>第一 Čech 上同调群定义为</p>
+
+$$\check{H}^1(\{U_i\}, \mathcal{F}) = \frac{\ker(\delta: \check{C}^1 \to \check{C}^2)}{\mathrm{im}(\delta: \check{C}^0 \to \check{C}^1)}$$
+
+<p>一个 1-上链 $(s_{ij}) \in \check{C}^1$ 是闭链当且仅当上循环条件 $s_{ij} + s_{jk} = s_{ik}$ 在三重交叠上成立（即相容性），而它为上循环当且仅当存在 $s_i \in \mathcal{F}(U_i)$ 使得 $s_{ij} = s_j - s_i$。因此 $H^1$ 非零恰好意味着存在相容的局部截面族但无法粘成整体截面。</p>
+
+<p>具体例子：取 $X = \mathbb{P}^1_{\mathbb{C}}$，用标准覆盖 $U_0 = \{x \neq 0\}$，$U_1 = \{x \neq \infty\}$，则</p>
+
+$$H^1(\mathbb{P}^1, \mathcal{O}_{\mathbb{P}^1}) \cong \mathbb{C}$$
+
+<p>这个非零类由 $1/x$ 在 $U_0 \cap U_1 = \mathbb{C}^*$ 上的 Laurent 展开中的负幂部分给出。几何上，$\mathbb{P}^1$ 上没有全局正则函数（除常数外），但 $H^0(\mathbb{P}^1, \mathcal{O}) = \mathbb{C}$ 非零，所以小层在 $\mathbb{P}^1$ 上确实遇到了"部分缺失"的障碍。</p>
+
+<p><strong>第 4 幕标准答案：</strong></p>
+
+<p>Grothendieck 的可表示性定理（对 Hilbert 概形）：设 $X$ 是射概形上的平坦族，则 Hilbert 概形 $\mathrm{Hilb}_X$ 是概形，其 $S$-值点一一对应于 $X \times S$ 中平坦、射、具有固定 Hilbert 多项式的闭子概形族。</p>
+
+<p>更一般地，Quot 概形 $\mathrm{Quot}_{\mathcal{F}/X/S}$ 参数化商层 $\mathcal{F}_S \to \mathcal{Q}$，其中 $\mathcal{Q}$ 是平坦的、具有固定 Hilbert 多项式的凝聚层。Grothendieck 证明：对任意相干层 $\mathcal{F}$ 于射概形 $X \to S$ 上，$\mathrm{Quot}$ 函子是可表示的，表示对象是 $S$ 上的射射概形。这为小层找到了"稳定位置"——模空间中的闭点。</p>
+
+<p><strong>第 5 幕标准答案：</strong></p>
+
+<p>Bhatt--Scholze 棱柱上同调框架：设 $(A, I)$ 是一个棱柱（prism），即一个满足特定条件的 $\delta$-环，其中 $I = (d)$ 是主理想，$A$ 是导出 $p$-完备的。对光滑 $p$-进形式概形 $X$  over $\mathcal{O}_C$（$C$ 为完备代数闭域，剩余整数环为 $\mathcal{O}_C$），棱柱上同调 $R\Gamma_{\Delta}(X/A)$ 是一个 $\delta$-环上的复形，满足：</p>
+
+<p>（i）取 $A = A_{\mathrm{inf}} = W(\mathcal{O}_C^\flat)$ 时，棱柱上同调经由 Hodge 滤化与 de Rham 上同调相联系；</p>
+
+<p>（ii）取 $A = A_{\mathrm{crys}}$（崩溃棱柱）时，棱柱上同调给出 crystalline 上同调；</p>
+
+<p>（iii）棱柱上同调的 base change 到 $\mathbb{Z}_p$ 与 $p$-进 étale 上同调（经由 Tate 正合序列）相联系。</p>
+
+<p>因此棱柱塔是统一 $p$-进 Hodge 理论各分支的"棱镜"。</p>
+
+<p><strong>第 6 幕标准答案：</strong></p>
+
+<p>几何朗兰兹对应的基本字典（以 $\mathrm{GL}_1$ 为例）：设 $X$ 是光滑射射曲线 over $\mathbb{F}_q$，$G = \mathrm{GL}_1$。则 $\mathrm{Bun}_G(X) = \mathrm{Pic}(X)$ 是线丛的模空间。几何 Langlands 对应建立等价：</p>
+
+$$D^b(\mathrm{Bun}_G(X), \overline{\mathbb{Q}}_\ell) \longleftrightarrow D^b(\mathrm{Loc}_1(X))$$
+
+<p>其中左边是 $\mathrm{Bun}_G$ 上的导出范畴（几何自守形式），右边是秩 1 局部系统的范畴（Langlands 参数）。经典情形下，Abel--Jacobi 映射与 Picard 簇的理论提供了这一对应的具体实现：$\mathrm{Pic}(X)$ 的层论信息（经由 Fourier--Mukai 变换）编码了 $\pi_1(X)^{\mathrm{ab}}$ 的表示。</p>
+
+<h4>四、核心定义与定理汇总表</h4>
+
+<table>
+<thead>
+<tr><th>幕次</th><th>核心概念</th><th>关键定理/公式</th><th>出处</th></tr>
+</thead>
+<tbody>
+<tr><td>第 1 幕</td><td>层的粘合公理；仿射上同调消没</td><td>$H^i(\mathrm{Spec}\, A, \mathcal{F}) = 0$，$i > 0$，$\mathcal{F}$ 凝聚</td><td>Serre 判据；Grothendieck</td></tr>
+<tr><td>第 2 幕</td><td>Čech 复形；$H^0$ 与整体截面</td><td>$\check{H}^0 = \ker(\delta: \check{C}^0 \to \check{C}^1) \cong \mathcal{F}(X)$</td><td>Cech；Hartshorne Ch.3</td></tr>
+<tr><td>第 3 幕</td><td>第一上同调；非零障碍</td><td>$H^1(\mathbb{P}^1, \mathcal{O}) \cong \mathbb{C}$</td><td>Serre--Grothendieck 对偶</td></tr>
+<tr><td>第 4 幕</td><td>Hilbert/Quot 概形；可表示性</td><td>$\mathrm{Quot}$ 函子可表示，表示对象为射射概形</td><td>Grothendieck (EGA III)</td></tr>
+<tr><td>第 5 幕</td><td>棱柱上同调；统一框架</td><td>$R\Gamma_\Delta$ 特殊化给出 de Rham、crystalline、etale</td><td>Bhatt--Scholze (2019)</td></tr>
+<tr><td>第 6 幕</td><td>几何朗兰兹对应；$\mathrm{Bun}_G$</td><td>$D^b(\mathrm{Bun}_G) \simeq D^b(\mathrm{Loc}_G)$（$\mathrm{GL}_1$ 情形）</td><td>Fargues--Scholze；Langlands</td></tr>
+</tbody>
+</table>
+
+<h4>五、评分标准</h4>
+
+<table>
+<thead>
+<tr><th>评分维度</th><th>满分</th><th>评分要点</th></tr>
+</thead>
+<tbody>
+<tr><td>第 1--2 幕：层公理与 Čech 复形</td><td>20 分</td><td>粘合条件表述准确（10 分）；Čech 复形构造与 $H^0$ 解释正确（10 分）</td></tr>
+<tr><td>第 3 幕：上同调障碍</td><td>25 分</td><td>$H^1$ 的 Čech 商描述正确（10 分）；给出 $\mathbb{P}^1$ 上的具体非零例子并计算（15 分）</td></tr>
+<tr><td>第 4 幕：模空间</td><td>20 分</td><td>Quot/Hilbert 概形的参数化意义（10 分）；可表示性定理陈述（10 分）</td></tr>
+<tr><td>第 5 幕：棱柱上同调</td><td>20 分</td><td>棱柱定义要点（5 分）；统一 de Rham 与 crystalline 的机制（10 分）；与 etale 的联系（5 分）</td></tr>
+<tr><td>第 6 幕：几何朗兰兹</td><td>15 分</td><td>$\mathrm{GL}_1$ 情形的对应表述（10 分）；一般情形的方向性说明（5 分）</td></tr>
+</tbody>
+</table>
+
+<p>总分 100 分。各幕答案中，公式书写准确、定理归属正确、例子计算无误为得分关键。仅叙述概念而无公式者，每幕至多得一半分数。混淆不同上同调理论（如将 de Rham 与 crystalline 混为一谈）者酌情扣分。</p>

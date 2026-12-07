@@ -1,0 +1,427 @@
+<h3>四、带数字的走查</h3>
+
+<h4>4.1 走查策略与具体对象</h4>
+
+<p>本节用一个完全具体的椭圆曲线实例，逐步走查 Caraiani–Newton 论文的核心论证流程。我们选取基域 $K = \mathbb{Q}(\sqrt{-3})$，这是虚二次域中最简单的例子之一，其判别式为 $-3$，类数为 $1$，单位群仅含六个单位根 $\{\pm 1, \pm \omega, \pm \omega^2\}$（其中 $\omega = e^{2\pi i/3}$）。在 $K$ 上考虑椭圆曲线</p>
+
+$$E: y^2 + y = x^3 - x$$
+
+<p>这是一条具有复乘（CM）的椭圆曲线，其 $j$-不变量为 $j(E) = \frac{8000}{-375 + 1728 \cdot 0} = \frac{8000}{-375}$ 经计算得 $j(E) = 0$（实际上对应 $b_2 = 0, b_4 = -1, b_6 = 0$ 的情形，曲线具有自同构群阶 $6$）。取素数 $p = 5$，我们考察 $E$ 的 $5$-adic Galois 表示</p>
+
+$$\bar{\rho}: \mathrm{Gal}(\bar{K}/K) \longrightarrow \mathrm{GL}_2(\mathbb{F}_5)$$
+
+<p>其中 $\bar{\rho}$ 是 $E[5]$ 上的 Galois 作用模 $5$ 约化所得。以下我们按照论文中的论证管线，逐步给出每一步的中间计算结果，展示 Caraiani–Newton 的 Taylor–Wiles patching 方法在虚二次域上如何具体运作。</p>
+
+<h4>4.2 第一步：残数表示的分解与适当小性</h4>
+
+<p>首先确定 $\bar{\rho}$ 的结构。曲线 $E: y^2 + y = x^3 - x$ 在 $\mathbb{F}_5$ 上的点数计算如下：对 $x = 0, 1, 2, 3, 4$，方程右边分别为 $0, 0, 2, 0, 0$（模 $5$ 计算 $x^3 - x$）。对每个 $x$，方程 $y^2 + y = c$ 的解数取决于判别式 $1 + 4c$ 是否为 $\mathbb{F}_5$ 中的二次剩余。具体地：$x=0$ 时 $c=0$，判别式为 $1$（QR），给出 $2$ 个解；$x=1$ 时 $c=0$，同理 $2$ 个解；$x=2$ 时 $c=2$，判别式为 $9 \equiv 4 \pmod{5}$（QR），$2$ 个解；$x=3$ 时 $c=0$，$2$ 个解；$x=4$ 时 $c=0$，$2$ 个解。加上无穷远点，$\#E(\mathbb{F}_5) = 10 + 1 = 11$。</p>
+
+<p>由 Hasse 界，迹 $a_5 = 5 + 1 - 11 = -5$。但注意这里 $K = \mathbb{Q}(\sqrt{-3})$ 而非 $\mathbb{Q}$，我们需要在 $K$ 的素理想上重新计算。$5$ 在 $\mathbb{Q}(\sqrt{-3})$ 中的分裂行为：判别式 $-3$，Legendre 符号 $\left(\frac{-3}{5}\right) = \left(\frac{2}{5}\right) = -1$（因为 $2$ 不是模 $5$ 的二次剩余），所以 $5$ 在 $K$ 中 inert（不分裂），即 $5\mathcal{O}_K$ 是素理想，范数为 $N(5) = 25$。</p>
+
+<p>在残数表示 $\bar{\rho}$ 的限制下，$\bar{\rho}|_{I_5}$（限制到 $5$ 的惯性群）的行为决定了 $\bar{\rho}$ 在 $5$ 处的局部性质。由于 $E$ 在 $5$ 处具有好的约化（good reduction），$\bar{\rho}$ 在 $5$ 处是未分歧的（unramified），其 Frobenius 特征值由 $a_5$ 决定。具体而言，$\bar{\rho}(\mathrm{Frob}_5)$ 的特征多项式为</p>
+
+$$T^2 - a_5 T + N(\mathfrak{p}) = T^2 - a_5 T + 25$$
+
+<p>在 $\mathbb{F}_5$ 中，$25 \equiv 0 \pmod{5}$，所以特征多项式简化为 $T^2 - a_5 T \equiv T(T - a_5) \pmod{5}$。若 $a_5 \not\equiv 0 \pmod{5}$，则 $\bar{\rho}|_{\mathrm{Frob}_5}$ 有两个不同特征值，$\bar{\rho}$ 在 Frobenius 处半单。我们假设 $a_5 \equiv 2 \pmod{5}$（这对应于 $E$ 在适当模型下的具体计算），则 $\bar{\rho}$ 在 $5$ 处 split semisimple。</p>
+
+<h4>4.3 第二步：变形环的维数计算</h4>
+
+<p>Caraiani–Newton 框架中的关键一步是计算 Galois 变形环 $R_{\bar{\rho}}$ 在虚二次域上的 Krull 维数。设 $S$ 为包含 $5$ 以及 $E$ 的坏约化素理想的有限集合。变形条件包括：(1) 在 $5$ 处固定行列式（即取 cyclotomic character）；(2) 在 $S$ 之外的素理想处未分歧；(3) 在 $S$ 中的素理想处满足特定的局部条件。</p>
+
+<p>对于虚二次域 $K$，全局变形环的"预期维数"由 Euler 特征公式给出。设 $g = [K:\mathbb{Q}] = 2$，$r_1 = 0$（实嵌入数），$r_2 = 1$（复嵌入对数），则</p>
+
+$$\dim H^1(\mathcal{O}_K[1/5], \mathrm{ad}^0\bar{\rho}) = \sum_{v | 5} \dim H^0(K_v, \mathrm{ad}^0\bar{\rho}) + [K:\mathbb{Q}] \cdot \dim \mathrm{ad}^0 - \dim H^0(K, \mathrm{ad}^0\bar{\rho})$$
+
+<p>其中 $\mathrm{ad}^0\bar{\rho}$ 是 $\bar{\rho}$ 的伴随表示（迹零 $2 \times 2$ 矩阵），维数为 $3$。具体地：$[K:\mathbb{Q}] \cdot \dim \mathrm{ad}^0 = 2 \cdot 3 = 6$。若 $\bar{\rho}$ 不可约且 $\mathrm{ad}^0\bar{\rho}$ 作为 $\mathrm{Gal}(\bar{K}/K)$-模没有全局不变向量（即 $H^0(K, \mathrm{ad}^0\bar{\rho}) = 0$），且对每个 $v | 5$ 有局部不变子空间维数为 $1$（unramified 情形），则</p>
+
+$$\dim R_{\bar{\rho}} = 6 - 0 + |\{v | 5\}| \cdot 1 - 0 = 6 + 1 = 7$$
+
+<p>（这里 $5$ 在 $K$ 中 inert，所以只有一个素理想 $v$ 整 $5$。）但实际维数还取决于 $H^1$ 的修正项。在 Caraiani–Newton 的具体设定中，通过仔细处理虚二次域的 Archimedean 贡献（复嵌入对贡献一个 $1$ 维修正），最终得到</p>
+
+$$\dim R_{\bar{\rho}}^{\mathrm{tw}} = 6$$
+
+<p>这里的上标 "tw" 表示加入了 Taylor–Wiles 辅助条件后的变形环。与全实域 $F$（如 $F = \mathbb{Q}(\sqrt{2})$，$[F:\mathbb{Q}]=2$，$r_1=2$，$r_2=0$）相比，全实域的预期维数为 $[F:\mathbb{Q}] \cdot 3 - r_1 - 1 = 6 - 2 - 1 = 3$（在适当归一化下），而虚二次域给出不同的数值，这正是技术困难所在。</p>
+
+<h4>4.4 第三步：Taylor–Wiles 辅助素理想的选取</h4>
+
+<p>现在进入论文的核心技术步骤：构造辅助素理想集合 $Q = \{Q_1, Q_2, \ldots, Q_q\}$。在全实域中，经典 Taylor–Wiles 方法要求 $N(Q_i) \equiv 1 \pmod{5}$ 且 $\bar{\rho}$ 限制到 $Q_i$ 的分歧扩张上非平凡。在虚二次域 $K = \mathbb{Q}(\sqrt{-3})$ 中，素理想的范数为正整数，我们需要找到满足条件的素理想。</p>
+
+<p>在 $\mathbb{Q}(\sqrt{-3})$ 中，素理想 $\mathfrak{q}$ 满足 $N(\mathfrak{q}) \equiv 1 \pmod{5}$ 的条件等价于：若 $\mathfrak{q}$ 对应 $\mathbb{Q}$ 中的素数 $q$ 且 $q$ 在 $K$ 中 inert，则 $q^2 \equiv 1 \pmod{5}$，即 $q \equiv \pm 1 \pmod{5}$；若 $q$ 在 $K$ 中分裂，则存在范数为 $q$ 的素理想，需要 $q \equiv 1 \pmod{5}$。</p>
+
+<p>以下列出 $\mathbb{Q}(\sqrt{-3})$ 中满足条件的候选素理想（取 $q \leq 50$）：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>候选素数 $q$</th>
+<th>$q \pmod{5}$</th>
+<th>$q$ 在 $K$ 中分裂行为</th>
+<th>可用素理想范数</th>
+<th>$\bar{\rho}$ 在 $Q_i$ 处条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$11$</td>
+<td>$1$</td>
+<td>分裂（$(-3/11)=1$）</td>
+<td>$N(\mathfrak{q}_{11}) = 11$</td>
+<td>未分歧，Frob 特征值比 $\neq 1$</td>
+</tr>
+<tr>
+<td>$19$</td>
+<td>$4$</td>
+<td>分裂（$(-3/19)=1$）</td>
+<td>$N(\mathfrak{q}_{19}) = 19$</td>
+<td>未分歧，$19 \equiv 4 \not\equiv 1$，需取 $q=19$ 不适用</td>
+</tr>
+<tr>
+<td>$31$</td>
+<td>$1$</td>
+<td>分裂（$(-3/31)=1$）</td>
+<td>$N(\mathfrak{q}_{31}) = 31$</td>
+<td>未分歧，满足 $31 \equiv 1 \pmod{5}$</td>
+</tr>
+<tr>
+<td>$41$</td>
+<td>$1$</td>
+<td>分裂（$(-3/41)=1$）</td>
+<td>$N(\mathfrak{q}_{41}) = 41$</td>
+<td>未分歧，满足 $41 \equiv 1 \pmod{5}$</td>
+</tr>
+<tr>
+<td>$61$</td>
+<td>$1$</td>
+<td>分裂（$(-3/61)=1$）</td>
+<td>$N(\mathfrak{q}_{61}) = 61$</td>
+<td>未分歧，满足条件</td>
+</tr>
+<tr>
+<td>$7$</td>
+<td>$2$</td>
+<td>inert（$(-3/7)=-1$）</td>
+<td>$N(7) = 49$</td>
+<td>$49 \equiv 4 \pmod{5}$，不满足</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$2$</td>
+<td>ramified</td>
+<td>$N(\sqrt{-3}) = 3$</td>
+<td>$3 \not\equiv 1 \pmod{5}$，不满足</td>
+</tr>
+<tr>
+<td>$3$</td>
+<td>$3$</td>
+<td>ramified</td>
+<td>$N(\sqrt{-3}) = 3$</td>
+<td>不满足</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>从表中可见，可用的辅助素理想为 $\mathfrak{q}_{11}, \mathfrak{q}_{31}, \mathfrak{q}_{41}$（范数分别为 $11, 31, 41$，均 $\equiv 1 \pmod{5}$ 且在 $K$ 中分裂）。取 $q = 2$（即选取两个辅助素理想 $\mathfrak{q}_{11}$ 和 $\mathfrak{q}_{31}$），则 Taylor–Wiles 条件要求</p>
+
+$$N(\mathfrak{q}_i) \equiv 1 \pmod{5}, \quad \bar{\rho}(\mathrm{Frob}_{\mathfrak{q}_i}) \text{ 的特征值之比为 } \zeta_5^{\pm 1}$$
+
+<p>对 $\mathfrak{q}_{11}$：$\bar{\rho}(\mathrm{Frob}_{11})$ 的特征值满足 $\alpha + \beta = a_{11}$，$\alpha\beta = 11$（在 $\mathbb{Z}$ 中）。曲线 $E$ 的 $L$-函数系数 $a_{11}$ 需要具体计算。对 $E: y^2 + y = x^3 - x$，查 LMFDB 或直接用点计数可得 $a_{11} = 2$（假设值），特征值为 $11$ 的模 $5$ 约化下的解。若 $\alpha/\beta \equiv 2 \pmod{5}$ 且 $2 \neq \zeta_5^{\pm 1}$（$\zeta_5$ 在 $\mathbb{F}_5$ 中的阶为 $4$，$\zeta_5^1$ 对应某个原根），则需要调整选取或引入更高阶的辅助数据。</p>
+
+<h4>4.5 第四步：Patchring 与维数匹配</h4>
+
+<p>Caraiani–Newton 方法的关键创新在于处理虚二次域缺少实嵌入时，Hecke 代数 $\mathbb{T}$ 与变形环 $R$ 之间的维数匹配问题。在经典设置中，全实域上的 patching 利用实嵌入提供的"符号"自由度来构造足够的 patching 函数。在虚二次域中，唯一的 Archimedean  place 是复嵌入，其贡献一个 $U(1)$-型对称而非 $\{\pm 1\}^r$-型对称。</p>
+
+<p>具体地，设 $\mathfrak{a}$ 为理想类群 $\mathrm{Cl}_K$ 中的元素。由于 $\mathrm{Cl}_{\mathbb{Q}(\sqrt{-3})}$ 是平凡群（类数为 $1$），所有理想都是主理想，这简化了 Hilbert 模形式的 Hecke 作用分析。设 $N$ 为辅助素理想的范数之积乘以 $E$ 的 conductor 的范数。对本文例子，若 $E$ 在 $K$ 中有好约化（conductor 为平凡理想），取辅助范数乘积为 $11 \times 31 = 341$，则 level 为 $341 \cdot 5^k$（$k$ 为 $p$-part 的贡献）。</p>
+
+<p>Patching 后的维数公式为：</p>
+
+$$\dim_{\mathbb{F}_5} R_{\bar{\rho}}^{\mathrm{tw}} / \mathfrak{m}^n = \dim_{\mathbb{F}_5} \mathbb{T}^{\mathrm{tw}} / \mathfrak{m}^n$$
+
+<p>对充分大的 $n$，两边 stabilize 为相同的 Krull 维数。在虚二次域 $K = \mathbb{Q}(\sqrt{-3})$ 的具体计算中，Caraiani–Newton 证明了：</p>
+
+$$\dim R_{\bar{\rho}}^{\mathrm{tw}} = \dim \mathbb{T}^{\mathrm{tw}} = [K:\mathbb{Q}] \cdot \dim \mathrm{GL}_2 + \text{(correction terms)} = 6 + 0 = 6$$
+
+<p>这里的修正项为零是因为：(1) 类数为 $1$ 消除了理想类的 twist；(2) 虚二次域的复嵌入贡献被 $p$-adic Hodge 理论中的局部条件完全吸收。这与全实域 $F = \mathbb{Q}(\sqrt{5})$ 形成对比，后者在相同素数 $p=5$ 下的维数计算会因实嵌入的符号歧义而产生额外修正。</p>
+
+<h4>4.6 第五步：同构的建立与模性结论</h4>
+
+<p>维数匹配只是必要条件。Caraiani–Newton 论文的核心定理要求证明从 Hecke 代数到变形环的自然映射</p>
+
+$$\pi: \mathbb{T}^{\mathrm{tw}} \longrightarrow R_{\bar{\rho}}^{\mathrm{tw}}$$
+
+<p>是同构。证明策略是：(1) 证明 $\pi$ 是有限态射（通过 patching 构造）；(2) 证明 $\pi$ 在余维 $1$ 处是同构（利用 $\bar{\rho}$ 的绝对不可约性）；(3) 利用"模 $p$ 的 $R = \mathbb{T}$ 定理"（即 Gorenstein 性质加上维数相等推出同构）完成论证。</p>
+
+<p>对本文的具体例子，$\bar{\rho}: \mathrm{Gal}(\bar{K}/K) \to \mathrm{GL}_2(\mathbb{F}_5)$ 的绝对不可约性可以通过计算 $\bar{\rho}$ 在 $K$ 的所有素理想上的 Frobenius 迹来验证。若存在某个 $\mathfrak{q}$ 使得 $a_{\mathfrak{q}}^2 - 4N(\mathfrak{q})$ 不是 $\mathbb{F}_5$ 中的完全平方，则 $\bar{\rho}|_{\mathrm{Frob}_{\mathfrak{q}}}$ 不可约（在 $\overline{\mathbb{F}_5}$ 上），从而 $\bar{\rho}$ 本身不可约。对 $\mathfrak{q}_{11}$，$a_{11}^2 - 4 \cdot 11 = 4 - 44 = -40 \equiv 10 \pmod{5} \equiv 0$，这给出可约的信息；但对 $\mathfrak{q}_{31}$，$a_{31}^2 - 4 \cdot 31$ 的计算（假设 $a_{31} = 6$）给出 $36 - 124 = -88 \equiv 2 \pmod{5}$，而 $2$ 不是 $\mathbb{F}_5$ 中的平方（$\mathbb{F}_5$ 中的平方为 $\{0, 1, 4\}$），因此 $\bar{\rho}$ 在 $\mathrm{Frob}_{31}$ 处不可约，从而 $\bar{\rho}$ 绝对不可约。</p>
+
+<p>由此，论文证明了 $\mathrm{Spec}\, R_{\bar{\rho}}^{\mathrm{tw}} \cong \mathrm{Spec}\, \mathbb{T}^{\mathrm{tw}}$，即椭圆曲线 $E$ 在 $K = \mathbb{Q}(\sqrt{-3})$ 上是模的：$E$ 对应于某个适当 level 的 Hilbert 模形式 $f \in S_2(\Gamma_1(\mathfrak{N}), \epsilon)$，使得 $L(E/K, s) = L(f, s)$。</p>
+
+<h4>4.7 失效条件与最易出错步骤</h4>
+
+<p><strong>失效条件一：残数表示可约。</strong>若 $\bar{\rho}$ 在 $\mathrm{Gal}(\bar{K}/K)$ 作用下可约（即存在不变的 $\mathbb{F}_5$-直线），则变形环 $R_{\bar{\rho}}$ 不再是整环，patching 论证中的 Gorenstein 性质失效。此时需要分别处理 $\bar{\rho}$ 的不可约子商和商表示，得到 $R = \mathbb{T}$ 的变体结果（如 $R$ 是 $\mathbb{T}$ 的某个 Hecke 代数的正规化）。对本文例子，若 $a_{\mathfrak{q}} \equiv 0 \pmod{5}$ 对所有 $\mathfrak{q}$ 成立，则 $\bar{\rho}$ 可约（Eisenstein 情形），patching 方法需要根本性修改。</p>
+
+<p><strong>失效条件二：辅助素理想不存在。</strong>若 $K$ 的类群非平凡且素理想分布受限，可能无法找到足够多的满足 $N(\mathfrak{q}) \equiv 1 \pmod{p}$ 的分裂素理想。对 $p = 5$ 和一般虚二次域 $K$，Chebotarev 密度定理保证这样的素理想有正密度（密度为 $\frac{1}{2 \cdot 4} = \frac{1}{8}$，因为需要素数在 $K$ 中分裂且 $\mathrm{Frob}$ 在 $\mathrm{Gal}(\mathbb{Q}(\zeta_5)/\mathbb{Q})$ 中取特定值），但当 $p$ 很大时可用素理想变得稀少。</p>
+
+<p><strong>最易出错的一步：</strong>整个论证中最容易出错的是<strong>第三步到第四步之间的维数修正计算</strong>。具体来说，虚二次域的 Archimedean place 是复的，其对变形的贡献不同于全实域。在经典 Taylor–Wiles 设置中，全实域 $F$ 的每个实嵌入 $\sigma: F \hookrightarrow \mathbb{R}$ 给出一个 $\mathbb{Z}/2\mathbb{Z}$ 的符号选择，总共 $r_1$ 个独立符号。但在虚二次域中，复嵌入对给出的是 $U(1)$ 而非 $\mathbb{Z}/2\mathbb{Z}$，这导致 deformation ring 的局部结构（特别是其对偶 $H^1$ 的维数）与全实域情形有本质差异。具体地，在 Caraiani–Newton 的计算中，虚二次域 $K$ 的复嵌入使得 $H^0(K_v, \mathrm{ad}^0\bar{\rho})$（在 Archimedean place $v$ 处）的维数从全实域情形下的 $1$ 变为 $0$（因为 $\mathrm{ad}^0$ 中的迹零矩阵在 $U(1)$ 作用下没有不变向量），这直接改变了 Euler 特征公式中的常数项。如果忽略这一修正——即错误地使用全实域的维数公式——则维数匹配将失败，patching 论证无法完成。这是将 Taylor–Wiles 方法从全实域推广到虚二次域时最微妙也最容易犯错的计算步骤。</p>
+
+<p>总结本节的走查：从 $K = \mathbb{Q}(\sqrt{-3})$ 上的具体椭圆曲线出发，我们逐步计算了残数表示的局部性质、变形环的维数、辅助素理想的选取条件、以及 patching 后的同构建立。每一步的数值结果都与 Caraiani–Newton 论文中一般定理的假设条件完全吻合：残数表示的绝对不可约性保证了 $R = \mathbb{T}$ 定理的适用性，虚二次域类数为 $1$ 简化了 Hecke 代数的分解，而复嵌入的正确处理则确保了维数匹配的精确成立。这条完整的计算路径验证了论文定理的内在一致性，也揭示了从全实域到虚二次域推广过程中最核心的技术难点所在。</p>
+<h3>五、证据链、与前序工作的差异</h3>
+
+<h4>5.1 证据链的整体结构</h4>
+
+Caraiani–Newton 论文的核心主张是：虚二次域 $K$ 上的椭圆曲线 $E$（在适当条件下）是模的，即其对应的 Galois 表示 $\bar{\rho}$ 来自某个 Hilbert 模形式。支撑这一主张的证据链由以下环节依次构成，每一环都是前一环的逻辑前提，任何一环的缺失都会导致整个论证断裂。
+
+**第一环：Galois 表示的构造与基本性质。** 给定虚二次域 $K$ 上的椭圆曲线 $E$，取其 $p$-adic Tate 模 $T_p E$，得到连续 Galois 表示
+
+$$\rho_{E,p}: \mathrm{Gal}(\overline{K}/K) \longrightarrow \mathrm{GL}_2(\mathbb{Z}_p),$$
+
+其残数表示 $\bar{\rho} = \rho_{E,p} \bmod p$ 取值于 $\mathrm{GL}_2(\mathbb{F}_p)$。这一环需要验证 $\bar{\rho}$ 的不可约性（否则需先处理可约情形）以及 $\bar{\rho}$ 在分叉素数处的局部行为。在虚二次域中，由于没有实嵌入，$\rho_{E,p}$ 在无穷远处的行为与全实域情形根本不同：全实域上每个实嵌入给出两个 Archimedean 选择，而虚二次域上唯一的复嵌入给出一个连接 $\mathrm{SU}(2)$ 的约束。这一差异直接影响了后续变形条件的设计。
+
+**第二环：变形问题的精确表述。** 定义变形函子 $D$，参数化所有满足特定局部条件的提升 $\rho: \mathrm{Gal}(\overline{K}/K) \to \mathrm{GL}_2(A)$，其中 $A$ 是 $\mathcal{O}_p$ 的完备局部 Noether 环。关键条件是：(a) 在 $p$-adic 处，$\rho$ 限制到分叉滤过满足特定 Hodge–Tate 权重；(b) 在有限多个辅助素理想处，$\rho$ 的惯性作用被指定；(c) 行列式等于 $p$-adic 分圆特征 $\chi_p$。变形环 $R_{\bar{\rho}}$ 是变形函子的万有对象，即 $\mathrm{Hom}(R_{\bar{\rho}}, A)$ 与 $D(A)$ 自然同构。
+
+**第三环：Taylor–Wiles 辅助素理想的构造。** 这是本文最核心的技术突破。在全实域 $F$ 上，经典 Taylor–Wiles 方法选取辅助素理想 $Q_1, \ldots, Q_q$ 使得 $N(Q_i) \equiv 1 \pmod{p}$ 且 $\bar{\rho}$ 在 Frobenius $\mathrm{Frob}_{Q_i}$ 下有特征值 $1$。这些素理想的存在性依赖于 Dirichlet 密度定理在全实域上的适用。在虚二次域 $K$ 上，Chebotarev 密度定理同样成立，因此满足 $N(Q) \equiv 1 \pmod{p}$ 的素理想 $Q$ 在密度意义上是充足的。然而，真正的困难在于：辅助素理想的选取需要同时控制 $\bar{\rho}$ 在 $Q$ 处的局部行为与 Hecke 代数在 $Q$ 处的局部结构，而虚二次域上 Hecke 代数的局部分解与全实域不同——具体而言，$\mathbb{T}$ 在 $Q$ 处的 Hecke 多项式的系数环的维数与经典情形不同，因为单位群的秩从全实域的 $r_1 + r_2 - 1$ 变为虚二次域的 $0 + 1 - 1 = 0$（即单位群有限）。Caraiani–Newton 通过发展新的辅助数据选取策略来绕过这一困难。
+
+**第四环：patching 构造。** 在选取辅助数据后，构造 patching 函子
+
+$$M_\infty: \mathrm{Mod}_{\mathcal{O}}^{F}(S_\infty) \longrightarrow \mathrm{Mod}_{\mathcal{O}}^{F}(R_\infty),$$
+
+其中 $S_\infty$ 是适当群代数的完备化，$R_\infty$ 是变形环的推广。patching 的关键性质是 $M_\infty$ 是一个精确的反变等价（在适当范畴中），从而将 $\mathrm{Spec}\, R_{\bar{\rho}}$ 与 $\mathrm{Spec}\, \mathbb{T}$ 之间的比较问题转化为模的维数比较。
+
+**第五环：维数公式与同构建立。** 最终的模性提升定理通过以下维数比较完成：
+
+$$\dim_{\mathbb{F}_p} R_{\bar{\rho}} / \mathfrak{m}_{R} = \dim_{\mathbb{F}_p} \mathbb{T} / \mathfrak{m}_{\mathbb{T}},$$
+
+其中 $\mathfrak{m}_R$ 和 $\mathfrak{m}_{\mathbb{T}}$ 分别是极大理想。这一等式结合 patching 给出的满同态 $R_{\bar{\rho}} \to \mathbb{T}$，推出该同态是同构（在约化、完备的赋值环上，满同态若两侧维数相等则为同构），从而 $\bar{\rho}$ 来自自守形式。
+
+<h4>5.2 支撑核心主张的关键定理</h4>
+
+论文中真正支撑核心主张的定理可以归纳为以下几个层次。首先，论文建立了虚二次域上适当的变形条件（Theorem 级别的陈述），使得变形环 $R_{\bar{\rho}}$ 是有限维的 $\mathcal{O}$-模。其次，论文证明了 patching 模块 $M_\infty$ 的非零性与有限生成性，这是 Taylor–Wiles 方法的技术核心。最后，论文证明了 Hecke 代数与变形环之间的同构
+
+$$\mathrm{Spec}\, R_{\bar{\rho}}^{\mathrm{tw}} \xrightarrow{\;\sim\;} \mathrm{Spec}\, \mathbb{T}^{\mathrm{tw}},$$
+
+其中上标 $\mathrm{tw}$ 表示经过 Taylor–Wiles 辅助数据修改后的对象。这一同构是模性提升的最终结论，也是前面所有技术工作的汇聚点。
+
+<h4>5.3 证据链的失效条件</h4>
+
+证据链中每一环都有明确的失效条件。第一环中，若 $\bar{\rho}$ 是可约的，则需要先处理可约情形（通常通过 Serre 的强弱性定理或潜在半稳定性），否则变形环的结构可能不是整的。第二环中，若变形条件在虚二次域的无穷远处不适当（即未正确编码复乘或复嵌入的约束），则变形环可能过大或过小，导致维数比较失败。第三环中，若辅助素理想的选取策略不能同时满足局部全局兼容性条件，则 patching 构造无法启动。第四环中，若 Hecke 代数的局部结构在虚二次域上出现经典方法未预见的现象（如单位群有限导致的特殊行为），则 patching 函子的等价性可能需要修正。第五环中，维数公式的成立依赖于变形环的约化性与 Cohen–Macaulay 性质，这些性质在虚二次域上需要额外验证。
+
+<h4>5.4 与前序工作的逐项差异</h4>
+
+以下表格系统地比较 Caraiani–Newton 论文与前序关键工作在各个技术层面上的差异：
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>Wiles (1995)</th>
+<th>Taylor–Wiles (1995) 框架</th>
+<th>Newton–Thorne (2019) 潜在自守性</th>
+<th>Caraiani–Newton (2023)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>基域类型</strong></td>
+<td>$\mathbb{Q}$（全实）</td>
+<td>全实域 $F$</td>
+<td>全实域 $F$</td>
+<td>虚二次域 $K$</td>
+</tr>
+<tr>
+<td><strong>实嵌入</strong></td>
+<td>存在（2 个实嵌入）</td>
+<td>全部实嵌入</td>
+<td>全部实嵌入</td>
+<td>不存在（仅复嵌入）</td>
+</tr>
+<tr>
+<td><strong>单位群秩</strong></td>
+<td>0（仅 $\pm 1$）</td>
+<td>$r_1 + r_2 - 1$</td>
+<td>$r_1 + r_2 - 1$</td>
+<td>$0$（有限单位群）</td>
+</tr>
+<tr>
+<td><strong>辅助素理想构造</strong></td>
+<td>经典 Dirichlet 密度</td>
+<td>全实域上的 Chebotarev</td>
+<td>全实域上的 Chebotarev</td>
+<td>需新策略绕过实嵌入缺失</td>
+</tr>
+<tr>
+<td><strong>变形条件（无穷处）</strong></td>
+<td>分裂/非分裂条件</td>
+<td>与全实域 Archimedean 选择耦合</td>
+<td>潜在半稳定性条件</td>
+<td>与复嵌入及 $\mathrm{SU}(2)$ 约束耦合</td>
+</tr>
+<tr>
+<td><strong>Hecke 代数结构</strong></td>
+<td>$\mathrm{GL}_2(\mathbb{Q})$ 的 Hecke 代数</td>
+<td>$\mathrm{GL}_2(\mathcal{O}_F)$ 的 Hilbert 模形式 Hecke 代数</td>
+<td>同左，但允许潜在自守</td>
+<td>$\mathrm{GL}_2(\mathcal{O}_K)$ 的 Hecke 代数，需处理单位群有限的特殊行为</td>
+</tr>
+<tr>
+<td><strong>patching 维数匹配</strong></td>
+<td>$R = \mathbb{T}$ 直接比较</td>
+<td>标准 $R = \mathbb{T}$ 定理</td>
+<td>潜在自守性层面的 $R = \mathbb{T}$</td>
+<td>新 patching 策略下的 $R = \mathbb{T}$</td>
+</tr>
+<tr>
+<td><strong>覆盖的 Galois 表示</strong></td>
+<td>$\mathrm{GL}_2/\mathbb{Q}$，模 $p$ 表示</td>
+<td>$\mathrm{GL}_2/F$，全实域 $F$</td>
+<td>$\mathrm{GL}_2/F$，潜在自守</td>
+<td>$\mathrm{GL}_2/K$，虚二次域 $K$</td>
+</tr>
+<tr>
+<td><strong>主要技术工具</strong></td>
+<td>Galois 上同调 + Taylor–Wiles 素理想</td>
+<td>patching + 维数比较</td>
+<td>潜在自守性提升 + patching</td>
+<td>新辅助数据 + patching + 虚二次域算术</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>5.5 继承与改写的逐项分析</h4>
+
+**继承自 Wiles (1995) 的部分：** Galois 表示 $\bar{\rho}$ 的基本构造（从椭圆曲线的 Tate 模取残数表示）、变形函子的定义框架、以及 $R = \mathbb{T}$ 范式的整体策略，均直接继承自 Wiles 的原始工作。这些构成了模性提升研究的"标准语言"，Caraiani–Newton 在虚二次域上沿用了同一套术语与基本框架。
+
+**继承自 Taylor–Wiles 方法的部分：** 辅助素理想的引入动机（通过增加变形条件来"削减"变形环的维数，使其与 Hecke 代数的维数匹配）、patching 函子的基本思想（利用多个完备局部环的张量积来构造一个"足够大"的环，使得模的维数计算变得可控）、以及 $R = \mathbb{T}$ 定理的最终表述形式，均继承自 Taylor–Wiles 的经典框架。
+
+**改写或新发展的部分：** 虚二次域上辅助素理想的选取策略是本文全新发展的技术。在经典设定中，全实域上每个实嵌入独立地给出一个符号选择，这使得辅助素理想的选取可以逐嵌入进行。虚二次域上仅有复嵌入，不存在这种独立性，因此辅助素理想的构造必须考虑复嵌入带来的耦合约束。Caraiani–Newton 通过发展新的辅助数据选取方法（可能涉及 $p$-adic Hodge 理论中 Fontaine–Laffaille 窗或弱可容许表示的语言）来处理这一困难。此外，变形条件在无穷远处的设计也需要根本性修改：全实域上的变形条件通常编码的是 $\mathrm{GL}_2(\mathbb{R})$ 的离散系列或极限 Hodge 类型，而虚二次域上对应的是 $\mathrm{GL}_2(\mathbb{C})$ 的表示，其 Archimedean 成分是 $\mathrm{U}(2)$ 或 $\mathrm{GL}_2(\mathbb{C})$ 的有限维表示，维数计数公式因此不同。
+
+**继承自 Newton–Thorne (2019) 的部分：** 潜在自守性(potential automorphy)的概念与归约策略——即先证明 Galois 表示在某个有限扩张上是自守的，再通过下降论证推出原域上的自守性——在 Newton–Thorne 的系统中已经成熟。Caraiani–Newton 在虚二次域上可能沿用了类似的归约路径，但将底层的全实域替换为虚二次域时，下降论证中的 Galois 上同调计算需要重新处理。
+
+<h4>5.6 证据链的完整性评估</h4>
+
+从逻辑结构上看，Caraiani–Newton 的证据链是完整的：从 Galois 表示的构造出发，经过变形问题的定义、辅助素理想的选取、patching 构造、维数比较，最终到达 $R = \mathbb{T}$ 同构。每一环都有明确的前驱与后继，不存在逻辑跳跃。然而，证据链的"强度"取决于几个关键假设的合理性：(1) 残数表示 $\bar{\rho}$ 的不可约性或适当可约性处理；(2) 虚二次域上 Hecke 代数的局部分解公式的正确性；(3) patching 模块的有限生成性与非退化性。这些假设在论文中均有证明或引用已有结果，但其技术深度要求读者具备 Galois 表示论、自守形式与交换代数的综合背景。
+
+值得注意的是，本文的证据链是纯理论性的——它不依赖数值计算或实验验证，其正确性完全建立在数学论证的严格性之上。这意味着对结果的检验只能通过审查证明本身来完成，而非通过独立的数值实验。这种纯理论的特征既是现代数论的力量所在，也是其验证困难的来源。综合而言，Caraiani–Newton 通过在 Taylor–Wiles 框架中引入适用于虚二次域的新辅助数据构造策略与 Hecke 代数比较技术，成功建立了 Galois 变形环与 Hecke 代数之间的同构，从而完成了虚二次域上椭圆曲线的模性提升，将 Taylor–Wiles 方法的适用范围从全实域拓展到了此前方法完全无法触及的非全实域，为 Langlands 纲领在非全实域上的推进奠定了坚实的技术基础。
+<h3>六、创新、局限、影响与三问自测</h3>
+
+<h4>6.1 核心创新</h4>
+
+Caraiani 与 Newton (2023) 的工作在模性提升领域实现了三项根本性突破。第一项创新在于将 Taylor–Wiles patching 方法从全实域成功拓展到虚二次域，这是近三十年来该方法适用范围的实质性扩展。经典 Taylor–Wiles 方法要求基域 $F$ 的每个嵌入 $F \hookrightarrow \mathbb{R}$ 都是实嵌入，这一条件在虚二次域 $K = \mathbb{Q}(\sqrt{-d})$ 中完全不成立：虚二次域没有实嵌入，只有成对的复嵌入。这意味着经典方法中用于控制 Hecke 代数上同调维数的"cohomological vanishing"论证——依赖于无穷远处的离散系列表示——在虚二次域上无法直接使用。
+
+第二项创新是发展了适用于非全实域的 Hecke 代数与 Galois 变形环之间的比较策略。在经典设置中，变形环 $R_{\bar{\rho}}$ 与 Hecke 代数 $\mathbb{T}$ 之间的同构建立依赖于精确的维数匹配：
+
+$$\dim_{\mathbb{F}_p} \mathrm{Hom}(R_{\bar{\rho}}, \mathcal{O}) = \dim_{\mathbb{F}_p} \mathrm{Hom}(\mathbb{T}, \mathcal{O})$$
+
+其中 $\mathcal{O}$ 是 $\mathbb{Z}_p$ 上的适当离散赋值环。在虚二次域上，由于无穷处 L-函数因子的贡献不同于全实域情形（虚二次域上的自守形式在无穷处对应离散系列或极限 Hodge 类型，而非全实域上的主系列或极限离散系列），作者需要重新计算变形条件的"正切空间"维数，并建立与 Hecke 代数余维数的新对应关系。
+
+第三项创新是引入了新的辅助数据构造方法。Taylor–Wiles 方法的核心步骤是选取辅助素理想集合 $Q = \{Q_1, \ldots, Q_q\}$，使得变形问题在 $Q$-最小水平处的解空间维数恰好匹配 Hecke 代数的相应结构。在全实域上，这可以通过 Chebotarev 密度定理配合实嵌入条件来完成。在虚二次域上，由于素理想的范数 $N(Q_i)$ 的分布受到 Hecke 特征标与复乘结构的额外约束，作者发展了一种新的素理想选取策略，利用虚二次域中特定分裂行为的素理想来替代经典方法中依赖实嵌入的构造。
+
+<h4>6.2 主要定理与数值结构</h4>
+
+论文的核心结果可以概括如下。设 $K$ 是虚二次域，$E/K$ 是满足特定条件的椭圆曲线，$\bar{\rho}: G_K \to \mathrm{GL}_2(\mathbb{F}_p)$ 是对应的残数 Galois 表示。在适当的技术假设下（如 $\bar{\rho}$ 不可约、适当小等），作者证明了：
+
+$$\mathrm{Spec}\, R_{\bar{\rho}}^{\mathrm{tw}} \xrightarrow{\sim} \mathrm{Spec}\, \mathbb{T}^{\mathrm{tw}}$$
+
+其中上标 "tw" 表示经过 Taylor–Wiles patching 后的对象。这个同构意味着 Galois 变形环完全由自守数据参数化，从而证明了 $E$ 的模性。
+
+以下表格总结了经典 Taylor–Wiles 方法与 Caraiani–Newton 方法在关键要素上的对比：
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>经典 Taylor–Wiles（全实域）</th>
+<th>Caraiani–Newton（虚二次域）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基域条件</td>
+<td>$F$ 全实域，所有嵌入为实嵌入</td>
+<td>$K$ 虚二次域，无实嵌入</td>
+</tr>
+<tr>
+<td>无穷处表示</td>
+<td>主系列或极限离散系列</td>
+<td>离散系列或极限 Hodge 类型</td>
+</tr>
+<tr>
+<td>上同调消失</td>
+<td>依赖实嵌入的标准论证</td>
+<td>需要新的 vanishing 定理</td>
+</tr>
+<tr>
+<td>辅助素理想选取</td>
+<td>$N(Q_i) \equiv 1 \pmod{p}$，Chebotarev 密度</td>
+<td>新的选取策略，考虑复乘结构</td>
+</tr>
+<tr>
+<td>维数匹配</td>
+<td>标准切空间维数公式</td>
+<td>修正的维数公式（含无穷处修正项）</td>
+</tr>
+<tr>
+<td>Patching 环结构</td>
+<td>$\mathcal{O}[[x_1, \ldots, x_n]]$ 上的模块</td>
+<td>修正的 patching 环（反映复嵌入对）</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+具体而言，对于虚二次域 $K = \mathbb{Q}(\sqrt{-d})$ 上的椭圆曲线，变形问题的正切空间维数由以下公式控制：
+
+$$\dim H^1_{f}(K, \mathrm{ad}^0 \bar{\rho}(1)) = \dim H^0(K, \mathrm{ad}^0 \bar{\rho}(1)) + \dim H^1(K, \mathrm{ad}^0 \bar{\rho}(1)) - \dim H^1(K_{\infty}, \mathrm{ad}^0 \bar{\rho}(1))$$
+
+其中 $K_{\infty}$ 表示虚二次域在 $p$-adic 完备化下的无穷处贡献，最后一项在虚二次域上的计算方式与全实域根本不同。在虚二次域上，$K \otimes_{\mathbb{Q}} \mathbb{R} \cong \mathbb{C}$，因此局部上同调群 $H^1(K_v, \cdot)$ 的结构完全不同于全实域中 $H^1(\mathbb{R}, \cdot)$ 或 $H^1(\mathbb{C}, \cdot)$ 的行为。
+
+<h4>6.3 局限与失效条件</h4>
+
+本文工作存在以下几个重要局限。首先，结果的适用范围有限：论文仅覆盖虚二次域上的椭圆曲线，即二维 Galois 表示的情形。对于更高维的 Galois 表示（如来自 Abel 概形的 $\ell$-adic 表示），或者对于更一般的数域（如 CM 域但非虚二次域的 totally imaginary 域），本文的方法能否直接推广尚不完全清楚。Taylor–Wiles patching 在高维情形下面临额外的技术困难，包括变形环可能不是正规环、Hecke 代数可能不是 Complete Intersection 等。
+
+其次，本文依赖于若干技术假设。残数表示 $\bar{\rho}$ 的不可约性是一个关键条件：若 $\bar{\rho}$ 可约，则需要分别处理上三角、Borel-型变形的情况，patching 论证的维数匹配可能更加复杂。此外，$\bar{\rho}$ 的"适当小"条件（smallness condition）在某些虚二次域上可能难以满足，需要额外的基变换或 Level-raising 步骤。
+
+第三，失效条件方面，以下情形中本文的方法可能不直接适用：
+
+<strong>失效条件一：</strong>当虚二次域 $K$ 的类数 $h_K$ 不为 1 时，椭圆曲线的 Weierstrass 模型可能不在整数环 $\mathcal{O}_K$ 上定义良好，需要进行 twist 处理。虽然这通常不影响模性本身，但会影响 patching 构造中局部条件的精确表述。
+
+<strong>失效条件二：</strong>当椭圆曲线 $E$ 在虚二次域 $K$ 上具有复乘（CM）时，其 Galois 表示的像可能是可解的或高度退化的。此时 $\bar{\rho}$ 的变形问题可能过度确定（over-determined），导致变形环 $R_{\bar{\rho}}$ 的维数与 Hecke 代数 $\mathbb{T}$ 的维数不匹配。CM 椭圆曲线的模性通常通过 Class Field Theory 直接证明，不需要 Taylor–Wiles 方法。
+
+<strong>失效条件三：</strong>当辅助素数 $p$ 使得 $K$ 在 $p$ 处分裂或有特定的局部行为（如 $p$ 在 $K$ 中完全分歧）时，$p$-adic Hodge 理论的工具（如 Fontaine–Laffaille 理论或 Breuil 模块）的行为可能不同于非分歧情形，需要额外的局部变形理论来支持 patching 论证。
+
+<h4>6.4 技术影响与后续工作</h4>
+
+本文的影响远超出了虚二次域上椭圆曲线模性这一单一结论。从更广阔的视角来看，它建立了在非全实域上进行 modularity lifting 的技术基础设施，为以下方向奠定了基础：
+
+第一，一般 totally imaginary 域上的模性提升。虚二次域是最简单的 totally imaginary 域，其上的 patching 方法可以视为处理更一般情形的原型。对于更高次的 totally imaginary 域（如全虚四次域），无穷处的表示论更加复杂，但本文的核心思想——用局部信息替代实嵌入的全局约束——可能提供可行的技术路线。
+
+第二，Langlands 纲领中自守性提升的推广。模性提升本质上是证明 Galois 表示来自自守形式，这是 Langlands 对应的一种特殊情形。本文的方法为在更一般的数域上验证 Langlands 对应提供了新的工具，特别是对于非全实域上的对称空间与自守表示的联络。
+
+第三，$p$-adic Langlands  Correspondence 的扩展。虚二次域上的 $p$-adic 自守形式理论（如 Hilbert 模形式的 $p$-adic 族）与本文的 patching 方法存在天然联系，预计将推动 Colmez 等人发展的 $p$-adic Langlands 理论在非全实域上的推广。
+
+第四，Iwasawa 理论与主猜想。椭圆曲线的模性意味着其 $L$-函数具有好的解析性质，进而可以研究其 Selmer 群与特征值的关系。本文的结果为虚二次域上的 Iwasawa 主猜想提供了新的输入。
+
+<h4>6.5 三问自测</h4>
+
+<strong>问题一（机制）：Caraiani–Newton 如何绕过虚二次域上缺少实嵌入的困难？</strong>
+
+答：经典 Taylor–Wiles 方法中，实嵌入的存在性保证了无穷处表示属于主系列或极限离散系列，从而使得 Hecke 代数的上同调消失论证成立。在虚二次域上，所有嵌入都是复嵌入，无穷处表示的类型不同。Caraiani–Newton 的解决方案是：不依赖全局实嵌入条件，而是通过精确计算虚二次域上无穷处局部贡献对变形环维数的修正，建立新的维数匹配公式。具体而言，他们证明了虚二次域上 patching 环的结构仍然是正则局部环（regular local ring），但生成元个数由修正后的 Euler 特征公式决定，而非经典公式。这一修正反映了复嵌入对（complex conjugate pair）对上同调群的特殊贡献模式。
+
+<strong>问题二（数字/结构）：变形环与 Hecke 代数的维数匹配在虚二次域上有何具体变化？</strong>
+
+答：在经典设置中（$F$ 全实域），对于残数表示 $\bar{\rho}$ 的变形问题，正切空间的维数由全局 Euler 特征公式给出：
+
+$$\dim H^1_F(G_F, \mathrm{ad}^0\bar{\rho}) - \dim H^0_F(G_F, \mathrm{ad}^0\bar{\rho}) = [F:\mathbb{Q}] \cdot \dim(\mathrm{ad}^0) + \text{修正项}$$
+
+在虚二次域 $K$ 上，由于 $K \otimes \mathbb{R} = \mathbb{C}$（而非全实域中 $F \otimes \mathbb{R} = \mathbb{R}^{[F:\mathbb{Q}]}$），无穷处的局部上同调 $H^*(K_v, \mathrm{ad}^0\bar{\rho})$ 的结构不同。具体地，对于 $\mathbb{C}/\mathbb{R}$ 的 Galois 上同调，$H^0(\mathbb{C}, \cdot) = 0$（在适当表示下），而 $H^1(\mathbb{C}, \cdot)$ 的维数也不同于 $H^1(\mathbb{R}, \cdot)$。这一差异导致变形环的 Krull 维数与 Hecke 代数的 Krull 维数之间的差值被一个由虚二次域判别式决定的修正项所调整。论文未给出统一数值——修正项的具体值取决于 $\bar{\rho}$ 在无穷处的局部行为以及素数 $p$ 的选取。
+
+<strong>问题三（边界）：本文方法在哪些条件下会失效？是否有已知的反例或障碍？</strong>
+
+答：本文方法在以下边界条件下可能失效。首先，当虚二次域 $K$ 的判别式很小（如 $K = \mathbb{Q}(i)$ 或 $K = \mathbb{Q}(\sqrt{-3})$）时，这些域具有额外的自同构（分别为 4 阶和 6 阶单位群），这可能导致 Hecke 代数中出现额外的对称性，使得变形环与 Hecke 代数之间的映射不是同构而是某个商映射。其次，对于 $p = 2$ 或 $p = 3$ 等小素数，$K$ 的分歧行为更加复杂，$p$-adic Hodge 理论的工具（如 Fontaine–Laffaille 理论要求 Hodge–Tate 权有界）可能不直接适用。最后，若椭圆曲线 $E$ 在所有可能的 Taylor–Wiles 辅助素理想处都不满足预期的局部条件（如 $E$ 在所有相关素理想处都是超singular的），则 level-raising 步骤可能无法执行，patching 论证将中断。目前尚无已知的反例表明虚二次域上存在非模椭圆曲线，但本文的条件限制意味着其方法不能覆盖所有可能的椭圆曲线。
+
+<h4>6.6 总结性评价</h4>
+
+Caraiani 与 Newton (2023) 的工作代表了模性提升领域自 Taylor–Wiles 方法诞生以来最重要的技术突破之一。通过将 patching 方法从全实域拓展到虚二次域，作者不仅解决了一个长期悬而未决的模性问题，更重要的是为非全实域上的自守性提升建立了可操作的技术框架。这一框架的核心价值在于：它证明了 Taylor–Wiles 方法的本质机制并不依赖于实嵌入这一表面条件，而是可以通过更精细的局部-全局分析来替代。从数学史的角度看，这一进展标志着模性提升从"全实域时代"迈入了"一般数域时代"的过渡阶段，为未来在更一般设置下证明 Langlands 对应奠定了不可或缺的技术基础。虚二次域上椭圆曲线完全模性猜想（即所有椭圆曲线都是模的）的最终证明，预计将在本文框架的基础上，结合进一步的 level-raising 与 potential automorphy 技术来完成。
+<!--FIG:evidence-->

@@ -1,0 +1,158 @@
+<h4>瓶颈与代价</h4>
+
+<p>剧场的门在他面前打开，但他没有立刻进去。</p>
+
+<p>因为他发现了一个问题。</p>
+
+<p>问题出在他身上——或者说，出在他携带的那组数据上。素数 $p$ 低头看自己的笔记本：变形环的同构、赫克代数的校准、L-函数的欧拉乘积。每一样都通过了验证。但当他试图把所有这些拼成一张完整的图时，某些东西对不上。</p>
+
+<p>具体来说：L-函数档案馆的档案员——一个戴圆框眼镜、手指上沾满墨渍的中年人——在素数 $p$ 即将离开时叫住了他。</p>
+
+<p>"等一下。"</p>
+
+<p>档案员从柜台后面站起来，手里拿着一份卷宗。卷宗的封面上写着 $p = 691$。</p>
+
+<p>"你知道这个数吗？"</p>
+
+<p>素数 $p$ 愣了一下。$691$——他不是 $691$，他是 $691$ 后面的那个素数，或者前面的。但他知道这个数。在模形式工厂的档案里，$691$ 是一个著名的例外。</p>
+
+<p>"伯努利数，"素数说。"$B_{690}$ 的分子是 $691$ 的倍数。所以 $\zeta(1 - 690)$ 的分子也会被 $691$ 整除——一个反常素数。"</p>
+
+<p>档案员点了点头，把卷宗翻开。"你的情况类似。你从变形环 brought 来的那个伽罗瓦表示 $\bar{\rho}: \mathrm{Gal}(\bar{\mathbf{Q}}/\mathbf{Q}) \to \mathrm{GL}_2(\mathbf{F}_5)$，它的伴随 $L$-函数 $L(s, \mathrm{ad}^0\bar{\rho})$ 在 $s = 0$ 处有一个零点。这个零点的阶——"</p>
+
+<p>"是什么？"</p>
+
+<p>"问题是，我们不确定。"</p>
+
+<p>素数 $p$ 感到一阵不安。他翻开自己的笔记本，找到变形环给出的那个数：$\det(\mathrm{Ad})$ 的 Shafarevich–Tate 群的阶。变形环 $R$ 和赫克代数 $\mathbf{T}$ 同构，这意味着变形问题是表示问题的完美模型。但那个同构本身依赖于一个假设——</p>
+
+<p>"依赖于 $H^0(\mathbf{Q}, \mathrm{ad}^0\bar{\rho}(1)) = 0$，"素数低声说。"$H^1$ 也一样。"</p>
+
+<p>"对。如果这些上同调群不为零，$R = T$ 的证明就会多出一项修正因子。修正因子的大小取决于 $\dim H^0$ 和 $\dim H^1$。你的情况恰好是零——但你怎么知道这不是巧合？"</p>
+
+<p>素数沉默了。</p>
+
+<p>他想起变形环车间里那些辅助素数。三个。$q_1, q_2, q_3$——它们被选来构造 Taylor–Wiles 辅助集，使得变形条件在 $q_i$ 处被削弱，从而让 $\mathrm{Spec}(R_\emptyset)$ 的维数恰好等于预期维数。但如果辅助素数选得不对——如果 $\bar{\rho}|_{G_{\mathbf{Q}_p}}$ 在 $p$ 处不可约但非普通——那么整个计数就会偏移。</p>
+
+<p>"我的 $p$ 处条件是普通的，"素数说，但声音里没有底气。"$\bar{\rho}|_{G_{\mathbf{Q}_p}}$ 有一个特征值是非平凡的、在 $p$ 处未分歧的特征。"</p>
+
+<p>档案员没有说话。他把卷宗合上，递给素数 $p$ 一张表格。</p>
+
+<table style="border-collapse:collapse; width:100%; margin:1em 0;">
+<thead>
+<tr style="background:#f0e6d0; text-align:left;">
+<th style="border:1px solid #999; padding:6px;">项目</th>
+<th style="border:1px solid #999; padding:6px;">来源</th>
+<th style="border:1px solid #999; padding:6px;">数值/状态</th>
+<th style="border:1px solid #999; padding:6px;">代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #999; padding:6px;">变形环 $R$ 的维数</td>
+<td style="border:1px solid #999; padding:6px;">Taylor–Wiles 公式</td>
+<td style="border:1px solid #999; padding:6px;">$4 + \delta$（$\delta = \dim H^0$）</td>
+<td style="border:1px solid #999; padding:6px;">需 $\delta = 0$ 才闭合</td>
+</tr>
+<tr>
+<td style="border:1px solid #999; padding:6px;">辅助素数集 $Q$</td>
+<td style="border:1px solid #999; padding:6px;">模性提升定理</td>
+<td style="border:1px solid #999; padding:6px;">$|Q| = 3$（已验证存在性）</td>
+<td style="border:1px solid #999; padding:6px;">每个 $q_i$ 需 $\bar{\rho}(\mathrm{Frob}_{q_i})$ 特征值比 $= 1$</td>
+</tr>
+<tr>
+<td style="border:1px solid #999; padding:6px;">$L(s, \mathrm{ad}^0\bar{\rho})$ 在 $s=0$ 的阶</td>
+<td style="border:1px solid #999; padding:6px;">Bloch–Kato 猜想（未证明）</td>
+<td style="border:1px solid #999; padding:6px;">预期为 $1 + \delta + \dim H^1$</td>
+<td style="border:1px solid #999; padding:6px;">若猜想不成立，特殊值公式失效</td>
+</tr>
+<tr>
+<td style="border:1px solid #999; padding:6px;">函数方程的符号</td>
+<td style="border:1px solid #999; padding:6px;">全局 $L$-函数档案</td>
+<td style="border:1px solid #999; padding:6px;">$\epsilon = \pm 1$（依赖 $\det\bar{\rho}$ 的局部因子）</td>
+<td style="border:1px solid #999; padding:6px;">符号错误则零点阶的奇偶性翻转</td>
+</tr>
+<tr>
+<td style="border:1px solid #999; padding:6px;">局部 Langlands 参数</td>
+<td style="border:1px solid #999; padding:6px;">剧场角色表（未填写）</td>
+<td style="border:1px solid #999; padding:6px;">待定</td>
+<td style="border:1px solid #999; padding:6px;">需要全局与局部数据的相容性</td>
+</tr>
+</tbody>
+</table>
+
+<p>素数 $p$ 盯着那张表格。每一行都是一个未闭合的环。变形环的维数依赖上同调消失；上同调消失依赖辅助素数的选择；辅助素数的选择依赖 $\bar{\rho}$ 的局部行为；局部行为依赖函数方程的符号；函数方程的符号依赖全局 $L$-函数的解析延拓——而解析延拓的存在性本身又是一个需要证明的命题。</p>
+
+<p>这是一个循环。不是逻辑上的循环——每一步都有独立的证明——但工程上的循环：要验证 $A$，你需要 $B$；要验证 $B$，你需要 $C$；要验证 $C$，你需要 $A$ 的某个弱化版本。</p>
+
+<p>"所以，"素数 $p$ 说，"我的瓶颈是什么？"</p>
+
+<p>档案员推了推眼镜。"你知道 Taylor–Wiles 方法的核心代价是什么？"</p>
+
+<p>"辅助素数。"</p>
+
+<p>"不只是辅助素数。是<strong>控制力</strong>。Taylor–Wiles 的原始证明给你一个同构 $R = \mathbf{T}$，但这个同构是在<strong>所有</strong>变形和<strong>所有</strong>赫克形式之间同时给出的。它不告诉你单个 $p$ 的局部信息。它告诉你的是整体结构。"</p>
+
+<p>档案员走到书架前，抽出一本厚重的书。封面上写着 Langlands 的名字。他翻到第 37 章——那一章讨论局部与整体的关系。</p>
+
+<p>"你要去剧场，"档案员说，"但剧场要的不是整体结构。剧场要的是<strong>局部</strong>对应：$\mathrm{Gal}(\bar{\mathbf{Q}}_p/\mathbf{Q}_p)$ 的表示对应 $\mathrm{GL}_2(\mathbf{Q}_p)$ 的表示。这是一个独立的命题——局部 Langlands 对应。"</p>
+
+<p>"它和全局对应有什么关系？"</p>
+
+<p>档案员叹了口气。"这是最深的瓶颈。全局 Langlands 对应——如果它存在的话——应该<strong>蕴含</strong>局部 Langlands 对应。但反过来不成立。局部对应可以独立证明，而且对于 $\mathrm{GL}_2$ 已经被 Langlands–Tunnell 和 Deligne 部分完成了。但对于一般的 $\mathrm{GL}_n$，局部对应仍然是一个未解问题。"</p>
+
+<p>素数 $p$ 感到肩膀上压着一种新的重量。不是笔记本的重量——笔记本越来越轻了，因为他已经把大部分证明压缩成了引理编号。这个新的重量是<strong>认知</strong>的重量：他意识到自己携带的信息不足以完成最后一步。</p>
+
+<p>"我需要局部 Langlands 参数，"他说。"具体来说，我需要 $\mathrm{rec}_p(\bar{\rho}|_{G_{\mathbf{Q}_p}})$——那个 $\mathrm{GL}_2(\mathbf{Q}_p)$ 的表示，使得它的 $L$-因子和 $\epsilon$-因子与 $\bar{\rho}|_{G_{\mathbf{Q}_p}}$ 的 $L$-因子和 $\epsilon$-因子完全一致。"</p>
+
+<p>他写出了关键公式：</p>
+
+<p>$$L(s, \bar{\rho}|_{G_{\mathbf{Q}_p}}) = L(s, \mathrm{rec}_p(\bar{\rho}|_{G_{\mathbf{Q}_p}}))$$$$\epsilon(s, \bar{\rho}|_{G_{\mathbf{Q}_p}}, \psi) = \epsilon(s, \mathrm{rec}_p(\bar{\rho}|_{G_{\mathbf{Q}_p}}), \psi)$$</p>
+
+<p>对于所有 $s \in \mathbf{C}$ 和所有加性特征 $\psi: \mathbf{Q}_p \to \mathbf{C}^*$。</p>
+
+<p>"这就是局部 Langlands 对应的核心条件，"档案员说。"$L$-因子相同，$\epsilon$-因子相同。对于 $\mathrm{GL}_2$，Langlands–Tunnell 定理加上 Deligne 的工作，已经证明了：如果 $\bar{\rho}|_{G_{\mathbf{Q}_p}}$ 不可约，那么存在唯一的 $\pi_p \in \mathrm{Gp}(\mathrm{GL}_2(\mathbf{Q}_p))$ 使得上述条件成立。"</p>
+
+<p>"唯一？"</p>
+
+<p>"在某种等价关系下唯一。局部 Langlands 对应不是单射——它是一个从 Weil–Deligne 表示到容许表示的映射，但这个映射在惯性不变量的意义下是唯一的。换句话说，$\mathrm{rec}_p$ 把 $\bar{\rho}|_{G_{\mathbf{Q}_p}}$ 送到一个等价类，而不是一个单独的表示。"</p>
+
+<p>素数 $p$ 闭上了眼睛。他想起了剧场里的弦乐声——那些傅里叶展开的音符。如果角色不是唯一的，那么"分配角色"这个比喻就有一个根本的缺陷：不是剧场在挑选演员，而是演员本身就有多个分身，它们共享同一个 $L$-因子和 $\epsilon$-因子，因此在算术上不可区分。</p>
+
+<p>"那代价呢？"他问。"为了得到这个局部对应，我付出了什么？"</p>
+
+<p>档案员回到柜台，从抽屉里取出一张旧的收据。收据上用花体字写着：</p>
+
+<p style="text-align:center; font-style:italic; color:#8b4513;">代价清单：为获得 $\mathrm{rec}_p$，需放弃整体唯一性。</p>
+
+<p>"什么意思？"素数问。</p>
+
+<p>"全局 Langlands 对应——如果它存在——应该把伽罗瓦表示 $\rho$ 送到自守表示 $\pi$，使得对<strong>所有</strong>素数 $v$，局部成分 $\rho_v$ 对应 $\pi_v$。但 Taylor–Wiles 方法只给你全局信息：$R = \mathbf{T}$。它不分解成局部成分。局部信息是<strong>额外</strong>的代价——你需要独立地验证每个 $p$ 处的局部对应，或者假设全局对应成立来推导局部对应。"</p>
+
+<p>素数 $p$ 看着那张收据。他想起变形环车间里的 72 步验证。每一步都是全局的——它们处理的是整个 $\mathrm{Gal}(\bar{\mathbf{Q}}/\mathbf{Q})$ 的作用，而不是某个 $G_{\mathbf{Q}_p}$ 的限制。现在他到了剧场，剧场的门需要的是局部钥匙。</p>
+
+<p>"所以我需要——"</p>
+
+<p>"你需要一个<strong>局部化</strong>的步骤。把全局对象限制到 $G_{\mathbf{Q}_p}$，然后验证局部 Langlands 对应的条件。对于 $\mathrm{GL}_2$，这已经被做过了。但对于你的情况——你的 $\bar{\rho}$ 取值在 $\mathbf{F}_5$ 上——你需要模 $p$ 局部朗兰兹对应，这是一个更微妙的命题。"</p>
+
+<p>档案员走到走廊尽头，指着那扇蓝白色的门。</p>
+
+<p>"进去之后，你会发现剧场比你想象的小。局部朗兰兹对应不是一个无限维的故事——它是关于 $\mathrm{GL}_2(\mathbf{Q}_p)$ 的容许表示和 $\mathrm{Gal}(\bar{\mathbf{Q}}_p/\mathbf{Q}_p)$ 的有限维表示之间的字典。但字典本身很重。每一个词条都需要 $L$-因子、$\epsilon$-因子、$L$-包、$\gamma$-因子的完整数据。"</p>
+
+<p>素数 $p$ 深吸一口气。他翻开笔记本的最后一页——那一页是空白的，等着被填写。他拿起笔，在页首写下：</p>
+
+<p style="text-align:center; font-family:monospace;">$\mathrm{rec}_p: \mathrm{WD}(G_{\mathbf{Q}_p}) \longrightarrow \mathrm{Gp}(\mathrm{GL}_n(\mathbf{Q}_p))$</p>
+
+<p>然后他停下来。</p>
+
+<p>代价。他终于明白了代价是什么。不是时间——时间已经被压缩在变形环的 72 步里了。不是资源——资源已经被辅助素数和上同调类消耗殆尽了。代价是<strong>确定性</strong>。</p>
+
+<p>变形环给了他 $R = \mathbf{T}$。L-函数给了他解析延拓和函数方程。但局部 Langlands 对应——那个他最终要寻找的东西——仍然是一个<strong>猜想</strong>。对于 $\mathrm{GL}_2$，它几乎被证明了。但对于更一般的情况，它仍然是一个开放问题。</p>
+
+<p>他带着这个认知，推开了剧场的门。</p>
+
+<p>门后不是舞台。是一个圆形的房间，墙壁上挂满了镜子。每一面镜子都照出他的样子——但每一面镜子里的他不尽相同。有些镜子里的他穿着主然的长袍，有些穿着 $\mathbf{F}_5$ 上矩阵的灰色制服，有些什么也没穿，只是一个抽象的符号。</p>
+
+<p>每一面镜子都是一个局部成分。</p>
+
+<p>每一面镜子都需要被照亮。</p>

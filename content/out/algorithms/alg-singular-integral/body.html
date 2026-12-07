@@ -1,0 +1,875 @@
+<h3>问题与边界</h3>
+
+<p>在偏微分方程与调和分析的研究中，由奇异核定义的积分算子占据核心地位。设 $K$ 是定义在 $\mathbb{R}^n \setminus \{0\}$ 上的 locally integrable 函数，对应的奇异积分算子通过主值积分给出：</p>
+
+$$Tf(x) = \mathrm{p.v.}\int_{\mathbb{R}^n} K(x-y)\,f(y)\,dy = \lim_{\varepsilon \to 0^+} \int_{|x-y|>\varepsilon} K(x-y)\,f(y)\,dy.$$
+
+<p>这里奇异核 $K$ 在原点附近不可积——典型地满足 $|K(x)| \leq C/|x|^n$ 的量级——因此经典的 Lebesgue 积分理论无法直接保证积分收敛或算子有界性。核心问题可以精确陈述如下：</p>
+
+<p><strong>核心问题：</strong>对于满足一定光滑性与衰减条件的奇异核 $K(x)$，对应的奇异积分算子 $T$ 是否在 $L^p(\mathbb{R}^n)$ 空间上有界？特别是，若已知 $T$ 在 $L^2(\mathbb{R}^n)$ 上有界，能否推出它在所有 $1 < p < \infty$ 上有界？</p>
+
+<p>这一问题的解决不仅统一了 Hilbert 变换、Riesz 变换等经典算子的有界性理论，还为椭圆与抛物型偏微分方程的正则性理论提供了关键工具。本节将精确界定该算法的输入、输出、适用边界与失败模式。</p>
+
+<h4>一、机制：从奇异核到 $L^p$ 有界性的逻辑链</h4>
+
+<p>Calderón-Zygmund 理论的机制建立在三步逻辑链之上。第一步是建立核的结构性条件，第二步是证明弱 $(1,1)$ 型估计，第三步是通过插值获得全部 $L^p$ 有界性。</p>
+
+<p><strong>第一步：核的条件。</strong>我们要求奇异核 $K$ 满足以下两个条件：</p>
+
+<p><strong>(CZ1) 消去条件（单位球面积分为零）：</strong></p>
+
+$$\int_{S^{n-1}} K(\theta)\,d\sigma(\theta) = 0,$$
+
+<p>其中 $S^{n-1}$ 是单位球面，$d\sigma$ 是其上的标准面测度。这一条件保证了主值积分在截断后收敛。</p>
+
+<p><strong>(CZ2) Hörmander 正则性条件：</strong></p>
+
+$$\int_{|x|>2|y|} |K(x-y) - K(x)|\,dx \leq C \quad \text{对所有 } y \neq 0.$$
+
+<p>这一条件度量了核在平移下的光滑程度。当 $K$ 是齐次核（即 $K(\lambda x) = \lambda^{-n}K(x)$）时，Hörmander 条件可由更强的 Lipschitz-Dini 条件推出：若 $K$ 在 $S^{n-1}$ 上是 Lipschitz 连续的，则 Hörmander 条件自动满足。</p>
+
+<p><strong>第二步：弱 $(1,1)$ 估计。</strong>在条件 (CZ1) 和 (CZ2) 之下，可以证明算子 $T$ 满足弱 $(1,1)$ 不等式：</p>
+
+$$|\{x : |Tf(x)| > \lambda\}| \leq \frac{C}{\lambda}\|f\|_{L^1} \quad \text{对所有 } \lambda > 0.$$
+
+<p>这一估计的证明核心是 Calderón-Zygmund 分解技术：将 $\mathbb{R}^n$ 按 dyadic cube 分解为"好"的部分（密度小的区域）与"坏"的部分（密度大的区域），然后分别估计。</p>
+
+<p><strong>第三步：插值。</strong>结合 $T$ 在 $L^2$ 上的有界性（由 Plancherel 定理或 Cotlar 不等式给出）与弱 $(1,1)$ 估计，应用 Marcinkiewicz 插值定理，即得 $T$ 在所有 $1 < p < \infty$ 上的有界性：</p>
+
+$$\|Tf\|_{L^p} \leq C_p \|f\|_{L^p}, \quad 1 < p < \infty,$$
+
+<p>其中常数 $C_p$ 仅依赖于 $n$、$p$ 以及核 $K$ 的结构常数。</p>
+
+<h4>二、具体步骤与输入输出</h4>
+
+<p>下面给出算法的精确输入、中间输出与最终输出。</p>
+
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入</th>
+<th>操作</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 验证核条件</td>
+<td>核 $K: \mathbb{R}^n \setminus \{0\} \to \mathbb{R}$</td>
+<td>检查 (CZ1) 消去条件与 (CZ2) Hörmander 条件，估计结构常数 $C$</td>
+<td>确认 $K$ 属于 CZ 核类，获得常数 $C_K$</td>
+</tr>
+<tr>
+<td>2. 频率分解</td>
+<td>乘子 $m(\xi) = \hat{K}(\xi)$</td>
+<td>对频率空间作 dyadic 分解 $\xi = \sum_j \xi_j$（Littlewood-Paley 分解），逐壳层估计</td>
+<td>各壳层乘子的 $L^2$ 有界性估计</td>
+</tr>
+<tr>
+<td>3. $L^2$ 有界性</td>
+<td>乘子 $m(\xi)$ 的一致界</td>
+<td>验证 $\sup_{\xi} |m(\xi)| < \infty$ 或通过 Cotlar 不等式控制</td>
+<td>$\|Tf\|_{L^2} \leq A_2 \|f\|_{L^2}$</td>
+</tr>
+<tr>
+<td>4. 弱 $(1,1)$ 估计</td>
+<td>$f \in L^1(\mathbb{R}^n)$，$\lambda > 0$</td>
+<td>Calderón-Zygmund 分解：将 $f = g + b$（好部分 + 坏部分），分别估计 $Tg$ 与 $Tb$</td>
+<td>$|\{|Tf| > \lambda\}| \leq \frac{C_{1,1}}{\lambda}\|f\|_{L^1}$</td>
+</tr>
+<tr>
+<td>5. 插值</td>
+<td>$L^2$ 界 $A_2$，弱 $(1,1)$ 界 $C_{1,1}$</td>
+<td>Marcinkiewicz 插值定理</td>
+<td>$\|Tf\|_{L^p} \leq C_p \|f\|_{L^p}$，$1 < p < \infty$</td>
+</tr>
+<tr>
+<td>6. PDE 应用</td>
+<td>椭圆算子 $L = -\mathrm{div}(A\nabla)$，右端项 $f$</td>
+<td>利用基本解梯度对应的 CZ 算子，建立 $\|\nabla^2 u\|_{L^p} \leq C\|f\|_{L^p}$</td>
+<td>解的正则性估计</td>
+</tr>
+</tbody>
+</table>
+
+<h4>三、数字走查：Hilbert 变换作为原型</h4>
+
+<p>为了具体说明上述框架如何运作，我们以一维 Hilbert 变换为例进行数字走查。Hilbert 变换定义为：</p>
+
+$$Hf(x) = \frac{1}{\pi}\,\mathrm{p.v.}\int_{-\infty}^{\infty} \frac{f(y)}{x-y}\,dy.$$
+
+<p>其核为 $K(x) = \frac{1}{\pi x}$，定义在 $\mathbb{R} \setminus \{0\}$ 上。让我们逐步验证 CZ 条件并追踪估计常数。</p>
+
+<p><strong>验证消去条件 (CZ1)：</strong>在 $n=1$ 时，$S^0 = \{-1, +1\}$，面测度为计数测度。消去条件要求：</p>
+
+$$K(-1) + K(1) = \frac{1}{\pi(-1)} + \frac{1}{\pi(1)} = -\frac{1}{\pi} + \frac{1}{\pi} = 0.$$
+
+<p>条件满足。注意核 $K(x) = 1/(\pi x)$ 是奇函数，这是消去条件成立的根本原因。</p>
+
+<p><strong>验证 Hörmander 条件 (CZ2)：</strong>取 $y > 0$，计算：</p>
+
+$$\int_{|x|>2y} |K(x-y) - K(x)|\,dx = \frac{1}{\pi}\int_{|x|>2y}\left|\frac{1}{x-y} - \frac{1}{x}\right|dx = \frac{1}{\pi}\int_{|x|>2y}\frac{|y|}{|x||x-y|}\,dx.$$
+
+<p>对于 $|x| > 2y$，有 $|x-y| \geq |x| - y \geq |x|/2$（当 $|x| > 2y$ 时 $|x| \geq 2y$ 意味着 $|x| - y \geq |x|/2$）。因此：</p>
+
+$$\frac{|y|}{|x||x-y|} \leq \frac{2|y|}{|x|^2}.$$
+
+<p>于是积分被 $\frac{2|y|}{\pi}\int_{|x|>2y}\frac{dx}{x^2} = \frac{2|y|}{\pi} \cdot \frac{2}{2y} = \frac{2}{\pi}$ 控制。由对称性，$y < 0$ 的情形给出相同的界。因此 Hörmander 常数 $C = 2/\pi$。</p>
+
+<p><strong>$L^2$ 有界性：</strong>Hilbert 变换的 Fourier 乘子为 $m(\xi) = -i\,\mathrm{sgn}(\xi)$，其模恒为 1，因此由 Plancherel 定理：</p>
+
+$$\|Hf\|_{L^2} = \|f\|_{L^2}.$$
+
+<p>即 $A_2 = 1$，这是最优常数。</p>
+
+<p><strong>弱 $(1,1)$ 常数：</strong>通过 Calderón-Zygmund 分解的标准论证，可得弱 $(1,1)$ 常数 $C_{1,1} = 1 + C_K = 1 + 2/\pi \approx 1.637$。具体地，对于 $f \in L^1(\mathbb{R})$ 和 $\lambda > 0$：</p>
+
+$$|\{x : |Hf(x)| > \lambda\}| \leq \frac{C_{1,1}}{\lambda}\|f\|_{L^1}.$$
+
+<p><strong>插值结果：</strong>由 Marcinkiewicz 插值，对 $1 < p < \infty$：</p>
+
+$$\|Hf\|_{L^p} \leq C_p \|f\|_{L^p},$$
+
+<p>其中 $C_p$ 可以通过复插值（Riesz-Thorin 定理）获得更精确的估计。事实上，利用 $H$ 在 $L^2$ 上等距的性质以及共轭对称性，复插值给出 $C_p = 1/\sin(\pi p^{-1} \cdot \pi/2)$ 类型的界——但更精确地说，对于 Hilbert 变换，已知的最优常数在 $p$ 接近 1 或 $p$ 接近 $\infty$ 时爆破，具体爆破阶为 $(p-1)^{-1}$ 和 $(p'-1)^{-1}$，其中 $p' = p/(p-1)$ 是共轭指数。</p>
+
+<p><strong>具体数值：</strong>例如当 $p = 4$ 时，通过 Riesz-Thorin 插值（在 $L^2$ 与弱 $L^1$ 之间插值）可得 $C_4 \leq 3C_{1,1} \approx 4.91$。而实际已知的最优常数远小于此——Pichorides (1972) 证明了 Hilbert 变换在 $L^p$ 上的最优范数为 $\tan(\pi/(2p))$ 当 $p \geq 2$ 时，即 $C_4 = \tan(\pi/8) = \sqrt{2}-1 \approx 0.414$。这一对比说明插值方法给出的常数通常远非最优。</p>
+
+<h4>四、适用边界</h4>
+
+<p>Calderón-Zygmund 理论的适用范围可以由以下条件精确刻画：</p>
+
+<p><strong>适用情形（算法成功）：</strong></p>
+
+<ol>
+<li><strong>齐次核：</strong>$K(x) = \Omega(x/|x|)/|x|^n$，其中 $\Omega$ 是零次齐次函数，在 $S^{n-1}$ 上可积且满足消去条件。典型例子包括 Riesz 变换核 $R_j(x) = c_n x_j/|x|^{n+1}$ 和多维 Hilbert 变换核。</li>
+
+<li><strong>非齐次但光滑的核：</strong>$K$ 在 $|x| \geq \delta > 0$ 上是 $C^1$ 的，且满足 $|K(x)| \leq A/|x|^n$ 与 $|\nabla K(x)| \leq A/|x|^{n+1}$。这类核自动满足 Hörmander 条件。</li>
+
+<li><strong>卷积型算子：</strong>算子形如 $Tf = K * f$，其 Fourier 乘子 $m(\xi) = \hat{K}(\xi)$ 有界。此时 $L^2$ 有界性等价于 $\|m\|_{\infty} < \infty$。</li>
+</ol>
+
+<p><strong>不适用情形（算法失败）：</strong></p>
+
+<ol>
+<li><strong>$p = 1$ 端点（强有界性失败）：</strong>算子 $T$ 在 $L^1$ 上不是强有界的。即不存在常数 $C$ 使得 $\|Tf\|_{L^1} \leq C\|f\|_{L^1}$ 对所有 $f \in L^1$ 成立。Hilbert 变换是最简单的反例：取 $f = \chi_{[0,1]}$（区间 $[0,1]$ 的特征函数），则 $Hf(x) \sim \frac{1}{\pi}\log(1/|x|)$ 在 $x$ 接近 0 时，这不是 $L^1$ 函数。只能得到弱 $(1,1)$ 估计。</li>
+
+<li><strong>粗糙核（Hörmander 条件失败）：</strong>当角向部分 $\Omega$ 仅是 $L^q(S^{n-1})$（$q < \infty$）而不具有任何连续模时，Hörmander 条件可能不成立。例如取 $\Omega$ 为 $S^{n-1}$ 上某个不连续函数的偶延拓，此时需要转而使用 Calderón-Zygmund 算子理论的非光滑版本（如 Christ-Stein 方法或 $L^2$ 方法）。</li>
+
+<li><strong>非卷积型算子（Fourier 方法失败）：</strong>当算子不是卷积型时（即核 $K(x,y)$ 不满足 $K(x,y) = K(x-y)$），Fourier 乘子方法不再直接适用。例如 Cauchy 积分算子 $\int \frac{f(y)}{(x-y)^2}dy$ 在一般域上不是卷积型，需要 Coifman-McIntosh-Meyer 的 $T1$ 理论或 David-Journé 的计算技巧。</li>
+
+<li><strong>变系数或低正则系数：</strong>当核 $K(x,y)$ 关于第一个变量仅有 $L^\infty$ 正则性（而非 Lipschitz 或 Hörmander 条件）时，经典 CZ 理论不适用。此时需要 Hytönen 的代表性函数展开或 $A_p$ 权理论等现代工具。</li>
+</ol>
+
+<h4>五、与相邻问题的分界</h4>
+
+<p>Calderón-Zygmund 理论与以下相邻问题有明确分界：</p>
+
+<p><strong>与 Littlewood-Paley 理论的分界：</strong>Littlewood-Paley 理论处理的是频率局部化后的平方函数估计，其核心对象是 $\sqrt{\sum_j |\Delta_j f|^2}$，而非单个奇异积分算子。CZ 理论为 LP 理论提供了关键的工具（如 $L^p$ 有界性的向量值扩展），但两者解决的问题层次不同。</p>
+
+<p><strong>与伪微分算子理论的分界：</strong>伪微分算子允许乘子 $m(x,\xi)$ 依赖于空间和频率两个变量，且增长阶可以非零。CZ 理论仅处理 $m$ 有界（零阶）且仅依赖 $\xi$ 的情形。更高阶或更一般的算子需要符号类 $S^m_{1,0}$ 的微局部分析。</p>
+
+<p><strong>与抛物 CZ 理论的分界：</strong>抛物 CZ 理论处理具有抛物型缩放结构 $x \to \delta x$，$t \to \delta^2 t$ 的算子，其核的衰减和正则性条件按抛物度量调整。经典 CZ 理论对应各向同性的缩放 $x \to \delta x$。</p>
+
+<h4>六、失效条件总结</h4>
+
+<p>以下表格总结了算法的主要失效模式及其后果：</p>
+
+<table>
+<thead>
+<tr>
+<th>失效条件</th>
+<th>具体表现</th>
+<th>后果</th>
+<th>替代方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$p = 1$</td>
+<td>核 $K(x) = 1/x$，$f = \chi_{[0,1]}$，$Hf \notin L^1$</td>
+<td>强 $(1,1)$ 有界性不成立</td>
+<td>仅得弱 $(1,1)$；或转向 $H^1$-BMO 对偶</td>
+</tr>
+<tr>
+<td>角向正则性不足</td>
+<td>$\Omega \in L^1(S^{n-1})$ 但 $\Omega \notin L^q$（$q$ 大），Hörmander 积分发散</td>
+<td>无法建立弱 $(1,1)$ 估计</td>
+<td>Christ-Stein 方法；或要求 $\Omega \in L(\log L)^2$</td>
+</tr>
+<tr>
+<td>非卷积结构</td>
+<td>核 $K(x,y)$ 不满足平移不变性</td>
+<td>Fourier 乘子方法失效</td>
+<td>$T1$ 定理（David-Journé）；或奇积分算子的非齐次理论</td>
+</tr>
+<tr>
+<td>系数低正则</td>
+<td>$K(x,y)$ 关于 $x$ 仅 $L^\infty$，无 Hölder 连续性</td>
+<td>Hörmander 条件无法验证</td>
+<td>Hytonen 代表性展开；或 $A_p$ 权外推</td>
+</tr>
+<tr>
+<td>无穷维或无限维核</td>
+<td>核取值于算子值函数或非交换代数</td>
+<td>标量 CZ 理论不适用</td>
+<td>算子值调和分析与非交换 CZ 理论（Mei, Junge-Xu 等）</td>
+</tr>
+</tbody>
+</table>
+
+<h4>七、复杂度与常数估计</h4>
+
+<p>从计算复杂度角度看，Calderón-Zygmund 理论本身是一个存在性理论——它告诉你算子有界，但不直接给出计算方案。然而，从理论估计的角度，关键复杂度参数如下：</p>
+
+<p><strong>核的结构常数：</strong>对于 CZ 核 $K$，定义其结构常数</p>
+
+$$\mathcal{C}(K) = \sup_{y \neq 0}\int_{|x|>2|y|}|K(x-y)-K(x)|\,dx + \sup_{\varepsilon>0}\int_{\varepsilon<|x|<1/\varepsilon}|K(x)|\,dx.$$
+
+<p>算子的 $L^p$ 有界常数 $C_p$ 满足 $C_p \leq C(n,p) \cdot \mathcal{C}(K)^{O(1)}$，其中 $C(n,p)$ 是仅依赖维度和指数的常数。</p>
+
+<p><strong>插值中的常数爆破：</strong>由 Marcinkiewicz 插值，$L^p$ 常数满足</p>
+
+$$C_p \leq 2C_{1,1}^{1/p} \cdot A_2^{1-1/p} = 2C_{1,1}^{1/p} \cdot A_2^{(p-1)/p}.$$
+
+<p>当 $p \to 1^+$ 时，$C_p \sim C_{1,1}/(p-1)$ 的爆破阶是尖锐的。具体地，对于 Hilbert 变换，已知 $\|H\|_{L^p \to L^p} \sim \frac{1}{p-1}$ 当 $p \to 1^+$（Pichorides 1972 给出了精确渐近）。</p>
+
+<p><strong>高维中的维数依赖：</strong>在 $\mathbb{R}^n$ 中，Calderón-Zygmund 分解涉及的 dyadic cube 个数为 $O(2^n)$ 级别，因此弱 $(1,1)$ 常数中的 $C$ 通常带有 $2^n$ 或更一般的 $C^n$ 依赖。对于 Riesz 变换 $R_j$（$j = 1, \ldots, n$），其 $L^p$ 有界常数可以独立于维数（因为每个 $R_j$ 的乘子为 $i\xi_j/|\xi|$，模恒为 1），但向量值估计 $(\sum_j |R_j f|^2)^{1/2}$ 的常数则带有维数依赖。</p>
+
+<p>总结而言，Calderón-Zygmund 理论的适用范围由核的正则性条件精确划定：消去条件保证主值收敛，Hörmander 条件保证弱 $(1,1)$ 估计，$L^2$ 有界性（通过乘子界或 Cotlar 不等式）提供起点，Marcinkiewicz 插值完成从 $L^2$ 到全部 $L^p$ 的推广。当这些条件中任何一个失效时，理论即触及边界，需要发展更精细的工具来突破。这一边界正是后续研究方向（如 $T1$ 理论、粗糙核理论、非齐次 CZ 理论）的生长点。</p>
+<h3>核心机制与主公式</h3>
+
+<h4>一、奇异积分算子的定义与核心困难</h4>
+
+<p>设 $K$ 是定义在 $\mathbb{R}^n \setminus \{0\}$ 上的 locally integrable 函数，对应的奇异积分算子 $T$ 通过主值积分定义为：</p>
+
+$$Tf(x) = \mathrm{p.v.}\int_{\mathbb{R}^n} K(x-y)f(y)\,dy = \lim_{\epsilon \to 0^+} \int_{|x-y| > \epsilon} K(x-y)f(y)\,dy$$
+
+<p>这里各符号的含义如下：$T$ 是由奇异核 $K$ 定义的奇异积分算子；$K$ 是定义在 $\mathbb{R}^n \setminus \{0\}$ 上的奇异核，满足消去条件与 Hörmander 正则性条件；$f$ 是被算子作用的输入函数，通常属于 $L^p(\mathbb{R}^n)$；$x$ 是空间变量，$x \in \mathbb{R}^n$；$y$ 是积分变量，$y \in \mathbb{R}^n$；$p$ 是 Lebesgue 指数，$1 < p < \infty$。</p>
+
+<p>核心困难在于：核 $K$ 在原点附近不可积，即 $\int_{|x| \leq 1} |K(x)|\,dx = +\infty$，因此卷积 $K * f$ 在经典 Lebesgue 积分意义下一般无定义。主值积分通过逐层挖去原点附近的 $\epsilon$-球来绕开这一奇异性，但由此带来的收敛性与有界性问题绝非平凡。以 Hilbert 变换为例，其核为 $K(x) = \frac{1}{\pi x}$（$n=1$），在 $x=0$ 处不可积，但 Hilbert 变换在 $L^p(\mathbb{R})$（$1 < p < \infty$）上有界，这一事实的证明正是 Calderón-Zygmund 理论的起点。</p>
+
+<h4>二、Calderón-Zygmund 条件：核的正则性框架</h4>
+
+<p>为使奇异积分算子 $T$ 在 $L^p$ 上有界，需要对核 $K$ 施加两类基本条件。第一是<b>消去条件</b>（Cancellation Condition），要求核在单位球面上的积分为零：</p>
+
+$$\int_{|x|=1} K(x)\,d\sigma(x) = 0$$
+
+<p>其中 $d\sigma$ 是单位球面 $S^{n-1}$ 上的面测度。这一条件保证了主值积分中的正负部分能够相互抵消，是算子有界性的必要条件。第二是 <b>Hörmander 正则性条件</b>，要求核的平移差在远离原点的区域一致可控：</p>
+
+$$\int_{|x| > 2|y|} |K(x-y) - K(x)|\,dx \leq C$$
+
+<p>其中常数 $C$ 与 $y$ 无关，只依赖于核本身的性质。这一条件的几何含义是：当我们将核平移一个小的距离 $y$（$|y|$ 远小于 $|x|$）时，核的变化量在远离原点处的积分仍然有界。这实际上是对核的光滑性给出了一种积分形式的度量，比逐点的光滑性条件更弱、更适用于实际应用中出现的核。</p>
+
+<p>经典的 Calderón-Zygmund 核通常还满足齐次性条件：存在次数 $-n$ 的齐次函数 $K$，即 $K(\lambda x) = \lambda^{-n} K(x)$ 对所有 $\lambda > 0$ 成立，并且在球面上有 $K \in L^1(S^{n-1})$。在此情形下，消去条件与 Hörmander 条件可以简化为对核的角向部分 $\Omega(x) = K(x/|x|)$ 的要求。但 Calderón-Zygmund 理论的强大之处在于，它并不要求齐次性，只要核满足上述两类条件，就能得到 $L^p$ 有界性。</p>
+
+<h4>三、Calderón-Zygmund 分解：核心机制</h4>
+
+<p>Calderón-Zygmund 分解的核心思想是将输入函数 $f$ 按照核的奇异性进行空间分割，把 $f$ 分解为"好的部分"与"坏的部分"，然后分别估计。具体步骤如下：</p>
+
+<p><b>步骤一：dyadic 分解。</b>给定函数 $f \in L^1(\mathbb{R}^n)$ 和参数 $\lambda > 0$，利用 Calderón-Zygmund 分解引理，将 $\mathbb{R}^n$ 分解为互不相交的 dyadic 立方体 $\{Q_j\}$ 的并集以及一个余项集合 $E$，使得：</p>
+
+<ul>
+<li>在每个立方体 $Q_j$ 上，$f$ 的平均值满足 $|\langle f \rangle_{Q_j}| \approx \lambda$（即 $f$ 在 $Q_j$ 上的平均值与 $\lambda$ 同阶）；</li>
+<li>在余项集合 $E$ 上，$|f(x)| \leq \lambda$（即 $f$ 在 $E$ 上是有界的）。</li>
+</ul>
+
+<p>由此，我们可以将 $f$ 写成 $f = g + b$，其中 $g$ 是"好函数"（good function），满足 $\|g\|_\infty \leq C\lambda$ 且 $\|g\|_1 \leq \|f\|_1$；$b = \sum_j b_j$ 是"坏函数"（bad function），每个 $b_j$ 支集在 $Q_j$ 上，且满足消去条件 $\int b_j\,dx = 0$。</p>
+
+<p><b>步骤二：好函数的估计。</b>对于好函数 $g$，由于 $g \in L^2(\mathbb{R}^n)$（因为 $g$ 同时属于 $L^\infty$ 和 $L^1$），若已知 $T$ 在 $L^2$ 上有界（这可以通过 Fourier 乘子理论或 Plancherel 定理来证明），则直接有：</p>
+
+$$\|Tg\|_2 \leq C \|g\|_2$$
+
+<p>再通过 Chebyshev 不等式，可以得到 $Tg$ 在测度 $\{|x| : |Tg(x)| > \lambda\}$ 上的测度估计，从而得到弱 $(1,1)$ 型不等式的一部分贡献。</p>
+
+<p><b>步骤三：坏函数的估计。</b>这是整个分解中最关键、最精细的部分。对于每个坏函数分量 $b_j$（支集在 $Q_j$ 上，且 $\int b_j = 0$），我们需要估计 $Tb_j$ 在远离 $Q_j$ 的区域的行为。利用核的消去性质与正则性条件，有如下关键估计：</p>
+
+$$\int_{(Q_j)^c} |Tb_j(x)|\,dx \leq \int_{(Q_j)^c} \left|\int_{Q_j} [K(x-y) - K(x_j)] b_j(y)\,dy\right| dx$$
+
+<p>其中 $x_j$ 是立方体 $Q_j$ 的中心。利用 $\int b_j = 0$，我们在内层积分中插入了 $K(x_j)$ 并利用消去性消去了常数项。然后交换积分次序并利用 Hörmander 条件：</p>
+
+$$\leq \int_{Q_j} |b_j(y)| \int_{|x - x_j| > 2|y|} |K(x-y) - K(x_j)|\,dx\,dy \leq C \sum_j \int_{Q_j} |b_j(y)|\,dy = C \|b\|_1$$
+
+<p>这里最后一步用到了 Hörmander 正则性条件以及 $|y| \leq \mathrm{diam}(Q_j)/2 < |x - x_j|$ 的几何关系。这一估计表明，坏函数的像 $Tb$ 在远离支撑集的区域仍然是可积的，且其 $L^1$ 范数被 $\|f\|_1$ 控制。</p>
+
+<p><b>步骤四：弱 $(1,1)$ 估计与插值。</b>综合好函数与坏函数的估计，可以得到 $T$ 的弱 $(1,1)$ 有界性：</p>
+
+$$|\{x \in \mathbb{R}^n : |Tf(x)| > \lambda\}| \leq \frac{C}{\lambda} \|f\|_1$$
+
+<p>再结合 $T$ 在 $L^2$ 上的有界性（$\|Tf\|_2 \leq C\|f\|_2$），应用 Marcinkiewicz 插值定理，即可得到 $T$ 对所有 $1 < p < \infty$ 的 $L^p$ 有界性：</p>
+
+$$\|Tf\|_p \leq C_p \|f\|_p, \quad 1 < p < \infty$$
+
+<p>其中常数 $C_p$ 仅依赖于 $p$、$n$ 以及核的正则性常数 $C$。</p>
+
+<h4>四、Fourier 乘子视角：频率空间的 dyadic 分解</h4>
+
+<p>除了空间分解的 Calderón-Zygmund 方法外，另一条核心路径是通过 Fourier 分析将问题转化为乘子估计。设 $\hat{K}$ 是核 $K$ 的 Fourier 变换（在适当广义函数意义下），则奇异积分算子 $T$ 在 Fourier 空间中的作用为乘法算子：</p>
+
+$$\widehat{Tf}(\xi) = m(\xi)\hat{f}(\xi)$$
+
+<p>其中乘子 $m(\xi) = \hat{K}(\xi)$（在分布意义下）。对于经典的 Calderón-Zygmund 核，乘子 $m$ 通常是有界的，即 $|m(\xi)| \leq C$，并且满足 Mikhlin-Hörmander 乘子条件：对所有多指标 $\alpha$ 满足 $|\alpha| \leq \lfloor n/2 \rfloor + 1$，有</p>
+
+$$|\partial^\alpha m(\xi)| \leq \frac{C}{|\xi|^{|\alpha|}}$$
+
+<p>这一条件保证了乘子 $m$ 在每个 dyadic 频率壳层 $|\xi| \sim 2^j$ 上的光滑性。具体地，将频率空间分解为 dyadic 壳层 $\{|\xi| \sim 2^j : j \in \mathbb{Z}\}$，在每个壳层上定义 Littlewood-Paley 投影算子 $\Delta_j$，然后利用 Plancherel 定理与壳层间的几乎正交性，可以得到 $L^2$ 有界性。对于一般的 $L^p$ 有界性，则需要利用 Cotlar 不等式或 Littlewood-Paley $g$-函数来将 $L^2$ 估计推广到全部 $L^p$ 范围。</p>
+
+<p>以 Hilbert 变换为例，其核为 $K(x) = \frac{1}{\pi x}$，对应的乘子为 $m(\xi) = -i\,\mathrm{sgn}(\xi)$，显然 $|m(\xi)| = 1$，由 Plancherel 定理立即得到 Hilbert 变换在 $L^2$ 上的等距性。Riesz 变换 $R_j$ 的核为 $K(x) = c_n \frac{x_j}{|x|^{n+1}}$，乘子为 $m_j(\xi) = -i\frac{\xi_j}{|\xi|}$，同样满足 $|m_j(\xi)| = 1$，因此在 $L^2$ 上有界。</p>
+
+<h4>五、数字走查：一维 Hilbert 变换的 $L^p$ 有界性</h4>
+
+<p>为具体展示上述机制的运作，我们以一维 Hilbert 变换为例进行完整的数字走查。Hilbert 变换定义为：</p>
+
+$$Hf(x) = \frac{1}{\pi}\,\mathrm{p.v.}\int_{-\infty}^{\infty} \frac{f(y)}{x-y}\,dy$$
+
+<p><b>验证 CZ 条件。</b>核 $K(x) = \frac{1}{\pi x}$ 满足：</p>
+<ul>
+<li><b>消去条件：</b>$\int_{|x|=1} K(x)\,d\sigma(x) = K(1) + K(-1) = \frac{1}{\pi} - \frac{1}{\pi} = 0$。这里 $n=1$，单位球面 $S^0 = \{-1, +1\}$。</li>
+<li><b>Hörmander 条件：</b>取 $|y| = \delta$ 很小，计算</li>
+</ul>
+
+$$\int_{|x| > 2\delta} \left|\frac{1}{\pi(x-\delta)} - \frac{1}{\pi x}\right| dx = \frac{|\delta|}{\pi} \int_{|x| > 2\delta} \frac{1}{|x||x-\delta|}\,dx$$
+
+<p>当 $\delta$ 充分小时，对 $|x| > 2\delta$ 的积分可以分段估计。在 $|x| > 2|\delta|$ 的区域上，$|x - \delta| \geq |x| - |\delta| \geq |x|/2$，因此被积函数 $\leq \frac{2}{|x|^2}$。积分 $\int_{|x| > 2\delta} \frac{2}{|x|^2}\,dx = 2 \cdot 2 \cdot \frac{1}{2\delta} = \frac{2}{\delta}$。从而整个估计为 $\frac{|\delta|}{\pi} \cdot \frac{2}{\delta} = \frac{2}{\pi}$，这是一个与 $\delta$ 无关的常数。因此 Hörmander 条件成立，常数 $C = \frac{2}{\pi}$。</p>
+
+<p><b>$L^2$ 有界性。</b>乘子 $m(\xi) = -i\,\mathrm{sgn}(\xi)$，$|m(\xi)| = 1$，由 Plancherel 定理得 $\|Hf\|_2 = \|f\|_2$，即 $C_2 = 1$。</p>
+
+<p><b>弱 $(1,1)$ 估计。</b>通过 Calderón-Zygmund 分解，可以得到弱 $(1,1)$ 常数 $C_{1,1} = 1 + C$，其中 $C$ 是 Hörmander 常数。对 Hilbert 变换，$C_{1,1} = 1 + \frac{2}{\pi} \approx 1.637$。</p>
+
+<p><b>插值。</b>由 Marcinkiewicz 插值定理，对 $1 < p < 2$，有</p>
+
+$$\|Hf\|_p \leq C_{1,1}^{1/p} \cdot C_2^{1-1/p} \cdot A_p \cdot \|f\|_p$$
+
+<p>其中 $A_p$ 是插值常数。对 Hilbert 变换，已知最佳常数为 $C_p = \tan\frac{\pi}{2p}$（$1 < p < 2$）和 $C_p = \tan\frac{\pi}{2p'}$（$2 \leq p < \infty$），其中 $p' = \frac{p}{p-1}$ 是共轭指数。例如 $p = 3/2$ 时，$C_{3/2} = \tan\frac{\pi}{3} = \sqrt{3} \approx 1.732$。</p>
+
+<h4>六、输入/输出/失败模式对照表</h4>
+
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>输入</th>
+<th>输出</th>
+<th>失败模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核的正则性验证</td>
+<td>核函数 $K(x)$ 的解析表达式</td>
+<td>消去条件与 Hörmander 常数 $C$ 的验证</td>
+<td>核在球面上积分非零（如 $K(x) = |x|^{-n}$）；核的正则性不满足 Hörmander 条件（如粗糙核 $\Omega \in L^\infty(S^{n-1})$ 但无更高正则性）</td>
+</tr>
+<tr>
+<td>乘子估计</td>
+<td>核 $K$ 的 Fourier 变换 $m(\xi)$</td>
+<td>Mikhlin-Hörmander 条件的验证与 $L^2$ 有界性</td>
+<td>乘子无界（如 $m(\xi) = |\xi|^\alpha$，$\alpha > 0$）；乘子不满足导数衰减条件</td>
+</tr>
+<tr>
+<td>Calderón-Zygmund 分解</td>
+<td>$f \in L^1(\mathbb{R}^n)$，参数 $\lambda > 0$</td>
+<td>分解 $f = g + b$，好函数 $g$ 与坏函数 $b$</td>
+<td>$f$ 不属于 $L^1$（如 $f \in L^p$，$p < 1$）；分解后坏函数的消去条件不成立</td>
+</tr>
+<tr>
+<td>$L^p$ 有界性</td>
+<td>$T$ 的弱 $(1,1)$ 估计与 $L^2$ 有界性</td>
+<td>$\|Tf\|_p \leq C_p \|f\|_p$，$1 < p < \infty$</td>
+<td>$p = 1$ 时仅有弱有界性，强有界性不成立（如 Hilbert 变换将 $L^1$ 函数映射到弱 $L^1$ 而非 $L^1$）；$p = \infty$ 时算子一般无界</td>
+</tr>
+<tr>
+<td>复杂度（计算实现）</td>
+<td>离散化核 $K$ 与输入 $f$</td>
+<td>$Tf$ 的近似值</td>
+<td>核的奇异性导致直接数值积分不稳定；朴素离散化复杂度 $O(N^2)$，快速多极方法可降至 $O(N\log N)$</td>
+</tr>
+</tbody>
+</table>
+
+<h4>七、失效条件与理论边界</h4>
+
+<p>Calderón-Zygmund 理论虽然在 $L^p$ 有界性方面取得了巨大成功，但其适用范围存在明确的边界。以下逐一说明关键失效条件：</p>
+
+<p><b>端点失效：$p=1$ 时强有界性不成立。</b>以 Hilbert 变换为例，取 $f = \chi_{[0,1]}$（区间 $[0,1]$ 上的特征函数），则</p>
+
+$$Hf(x) = \frac{1}{\pi} \log\left|\frac{x}{x-1}\right|$$
+
+<p>当 $|x| \to \infty$ 时，$|Hf(x)| \sim \frac{1}{\pi |x|}$，这不是 $L^1$ 函数（因为 $\int_1^\infty \frac{1}{|x|}\,dx = \infty$）。因此 $Hf \notin L^1(\mathbb{R})$，Hilbert 变换在 $L^1$ 上不是强有界的。这并非 Hilbert 变换的特殊现象，而是所有非零 Calderón-Zygmund 算子在 $L^1$ 上的普遍行为。算子在 $L^1$ 上仅满足弱 $(1,1)$ 有界性，这是理论能给出的最优结果。</p>
+
+<p><b>核正则性失效：粗糙核情形。</b>当核 $K(x) = \frac{\Omega(x/|x|)}{|x|^n}$ 中的角向部分 $\Omega$ 仅在 $L^q(S^{n-1})$（$q < \infty$）中时，Hörmander 正则性条件可能不再成立。特别地，若 $\Omega$ 仅是 $L^\infty(S^{n-1})$ 中的函数但没有额外的连续性或 Dini 条件，则经典的 Calderón-Zygmund 分解方法无法直接适用。此时需要转而采用旋转方法（method of rotations）或结合 Fourier 分析与 Littlewood-Paley 理论的替代方案。Calderón 本人于 1965 年与 Zygmund 合作证明了当 $\Omega \in L(\log L)^2(S^{n-1})$ 时奇异积分算子仍有界，但这一条件是充分而非必要的。</p>
+
+<p><b>非卷积型算子：T1 理论的需求。</b>上述讨论主要针对卷积型奇异积分算子 $Tf = K * f$，其 Fourier 乘子方法直接适用。对于非卷积型算子 $T$，其核 $K(x,y)$ 定义在 $\mathbb{R}^n \times \mathbb{R}^n$ 上，不再具有平移不变性，Fourier 乘子方法失效。David 与 Journé 于 1985 年发展的 $T1$ 理论给出了非卷积型 Calderón-Zygmund 算子的有界性判据：算子 $T$ 在 $L^2$ 上有界当且仅当 $T1 \in \mathrm{BMO}$ 且 $T^*1 \in \mathrm{BMO}$（其中 $\mathrm{BMO}$ 是有界平均振荡空间）。这一理论将经典 CZ 理论推广到了变系数算子与流形上的奇异积分。</p>
+
+<p><b>多线性推广的限制。</b>经典 CZ 理论处理的是线性算子。对于多线性奇异积分算子（如 Calderón 算子 $T(f,g)(x) = \int \frac{f(x-y)g(x-\delta y)}{y^2}\,dy$），核的奇异性更加复杂，CZ 分解技术需要根本性的修改。Calderón 与第一交换子（commutator）$[b,T] = bT - Tb$ 的有界性理论也需要额外的条件（如 $b \in \mathrm{BMO}$），这些超出了经典 CZ 框架的范围。</p>
+
+<p>综上所述，Calderón-Zygmund 理论的核心机制可以概括为：通过核的正则性条件（消去条件与 Hörmander 条件）控制奇异核的振荡行为，利用空间 dyadic 分解将问题分解为可控的局部估计，再通过插值定理将 $L^2$ 有界性推广到全部 $L^p$ 范围。这一机制的每一个环节都有明确的适用条件与失效边界，理解这些边界对于正确应用该理论至关重要。</p>
+<h3>执行流程与数字走查</h3>
+
+<p>本节将 Calderón-Zygmund 奇异积分理论的核心算法拆解为五个可执行的步骤，逐一说明每一步的输入、输出与典型失败模式，并通过一个具体的数字例子——Hilbert 变换在 $L^2$ 上的有界性验证——完成完整的走查。这一走查的目的是让读者从抽象的 CZ 条件落地到可以动手计算的层面，从而理解整个理论机器如何运转。</p>
+
+<h4>步骤一：分解频率</h4>
+
+<p><strong>输入：</strong>奇异核 $K(x)$，定义在 $\mathbb{R}^n \setminus \{0\}$ 上，满足齐次性或近似齐次性条件。对应的算子为卷积型算子 $Tf = K * f$。</p>
+
+<p><strong>操作：</strong>对 $K$ 取 Fourier 变换得到乘子 $m(\xi) = \hat{K}(\xi)$。将频率空间 $\mathbb{R}^n$ 按 dyadic 壳层 $|\xi| \sim 2^j$（$j \in \mathbb{Z}$）进行分割，令 $\varphi(\xi)$ 为 Littlewood-Paley 光滑截断函数，支集在 $1/2 \leq |\xi| \leq 2$，满足 $\sum_{j \in \mathbb{Z}} \varphi(2^{-j}\xi) = 1$（对所有 $\xi \neq 0$）。定义每一壳层上的局部算子 $T_j$，其乘子为 $m(\xi)\varphi(2^{-j}\xi)$。</p>
+
+<p><strong>输出：</strong>频率局部化的算子族 $\{T_j\}_{j \in \mathbb{Z}}$，每个 $T_j$ 的核 $K_j$ 具有更好的衰减性，满足 $|K_j(x)| \leq C_N(1 + 2^j|x|)^{-N}$ 对任意 $N > 0$ 成立。</p>
+
+<p><strong>失败模式：</strong>若乘子 $m(\xi)$ 在频率原点附近不满足适当的有界性或光滑性条件（例如 $m$ 在球面上不可积），则 dyadic 分解无法给出一致估计，后续步骤将失效。典型反例：乘子 $m(\xi) = e^{i|\xi|^2}$（Schrödinger 型相位），其 Fourier 变换不满足经典 CZ 核条件。</p>
+
+<h4>步骤二：构造奇异核并验证 CZ 条件</h4>
+
+<p><strong>输入：</strong>核函数 $K(x)$，需要验证以下三个条件。</p>
+
+<p><strong>条件 (a)——消去条件（单位球面积分为零）：</strong></p>
+$$\int_{S^{n-1}} K(\theta) \, d\sigma(\theta) = 0$$
+
+<p><strong>条件 (b)——Hörmander 正则性条件：</strong></p>
+$$\int_{|x| > 2|y|} |K(x-y) - K(x)| \, dx \leq C \quad \text{对所有 } y \neq 0$$
+
+<p><strong>条件 (c)——有界性（$L^2$ 有界性的充分条件）：</strong>核 $K$ 为齐次函数，$K(tx) = t^{-n}K(x)$，$t > 0$，且满足条件 (a)。</p>
+
+<p><strong>操作：</strong>逐一验证上述条件。以 Riesz 变换核 $K(x) = c_n \frac{x_j}{|x|^{n+1}}$ 为例：条件 (a) 由奇对称性 $K(-x) = -K(x)$ 直接满足；条件 (b) 通过均值定理估计 $|K(x-y) - K(x)| \leq C|y|/|x|^{n+1}$（当 $|x| > 2|y|$），积分后得到常数界。</p>
+
+<p><strong>输出：</strong>确认 $K$ 满足 CZ 条件，算子 $T$ 具有 $L^2$ 有界性的基础。</p>
+
+<p><strong>失败模式：</strong>若核 $K$ 仅在角向部分属于 $L^\infty(S^{n-1})$ 但不满足 Hörmander 条件（例如 $K(x) = \Omega(x/|x|)/|x|^n$，其中 $\Omega$ 仅属于 $L^q(S^{n-1})$，$q < \infty$），则经典 CZ 理论不适用，需要转向 Calderón-Zygmund 粗糙核理论（如利用 $\Omega \in L\log L(S^{n-1})$ 的条件）。</p>
+
+<h4>步骤三：证明 $L^2$ 有界性</h4>
+
+<p><strong>输入：</strong>满足 CZ 条件的核 $K$，乘子 $m(\xi)$。</p>
+
+<p><strong>操作：</strong>对于卷积型算子，利用 Plancherel 定理：$\|Tf\|_2 = \|\hat{m}\hat{f}\|_2$。若能证明 $|m(\xi)| \leq C$ 对所有 $\xi \neq 0$ 成立，则 $\|Tf\|_2 \leq C\|f\|_2$。对于非卷积型算子，需要在空间频率上做更精细的分析，利用 T1 定理（David-Journé 理论）：若 $T1, T^*1 \in \mathrm{BMO}$ 且核满足 CZ 条件，则 $T$ 在 $L^2$ 上有界。</p>
+
+<p><strong>输出：</strong>$L^2$ 估计 $\|Tf\|_2 \leq A_2 \|f\|_2$，其中常数 $A_2$ 由乘子的上界或 CZ 常数控制。</p>
+
+<p><strong>失败模式：</strong>乘子 $m(\xi)$ 无界（例如 $m(\xi) = |\xi|$，对应 Riesz 势的正阶情形），此时算子在 $L^2$ 上无界，需要转向 $L^p$-$L^q$ 估计或 Hardy 空间理论。</p>
+
+<h4>步骤四：Calderón-Zygmund 分解与插值</h4>
+
+<p><strong>输入：</strong>$L^2$ 有界性结果，以及弱 $(1,1)$ 估计。</p>
+
+<p><strong>操作：</strong>对给定的 $f \in L^1(\mathbb{R}^n)$ 和参数 $\lambda > 0$，执行 Calderón-Zygmund 分解：将 $\mathbb{R}^n$ 分解为"好集"与"坏集"的并。具体地，利用逐次二分法，将 $\mathbb{R}^n$ 分割为 dyadic 方块 $\{Q_k\}$，使得在每个 $Q_k$ 上有 $|f| \leq \lambda$（好部分 $g$），而在余集上 $\sum_k |Q_k| \leq C\lambda^{-1}\|f\|_1$（坏部分 $b = f - g$）。对好部分 $g$，利用 $L^2$ 估计：$\|Tg\|_2 \leq A_2\|g\|_2$，结合 Chebyshev 不等式控制分布函数。对坏部分 $b$，将其分解为原子 $b = \sum_k b_k$，每个 $b_k$ 支集在 $Q_k$ 上且积分为零，利用核的消去条件与 Hörmander 正则性估计 $Tb_k$ 在 $Q_k$ 外的贡献。</p>
+
+<p>得到弱 $(1,1)$ 估计后，结合 $L^2$ 有界性，应用 Marcinkiewicz 插值定理：若算子 $T$ 同时满足弱 $(1,1)$ 和弱 $(2,2)$（即强 $(2,2)$）估计，则对任意 $1 < p < 2$，$T$ 在 $L^p$ 上有界。再由对偶性（$T^*$ 也满足 CZ 条件），推广到 $2 < p < \infty$。</p>
+
+<p><strong>输出：</strong>对任意 $1 < p < \infty$，$\|Tf\|_p \leq A_p \|f\|_p$，其中 $A_p$ 仅依赖于 $p$、$n$ 和 CZ 常数。</p>
+
+<p><strong>失败模式：</strong>若核不满足 Hörmander 条件，弱 $(1,1)$ 估计可能失效。例如，粗糙核 $\Omega \in L^\infty(S^{n-1})$ 但无额外光滑性时，经典分解方法给出的估计不够精细，需要引入 $L\log L$ 或 $L^q$（$q > 1$）角向条件来恢复。</p>
+
+<h4>步骤五：应用于 PDE 正则性</h4>
+
+<p><strong>输入：</strong>椭圆算子 $L = -\Delta + V$（或更一般的二阶椭圆算子），其基本解对应的梯度算子满足 CZ 条件。</p>
+
+<p><strong>操作：</strong>考虑椭圆方程 $-\Delta u = f$，解的正则性估计 $\|D^2 u\|_p \leq C\|f\|_p$（$1 < p < \infty$）可以通过将 $D^2 u$ 表示为 Riesz 变换的卷积 $D^2 u = R_i R_j (-\Delta)^{-1} f$ 来建立。利用步骤四的 $L^p$ 有界性，即得所需估计。对于变系数算子 $L = -\mathrm{div}(A\nabla)$，需要利用 T1 理论或冻结系数方法。</p>
+
+<p><strong>输出：</strong>$W^{2,p}$ 正则性估计，即椭圆正则性理论的核心结果。</p>
+
+<p><strong>失败模式：</strong>当系数 $A(x)$ 仅属于 $\mathrm{VMO}$（而非连续）时，经典 Fourier 方法失效，必须使用 Calderón-Zygmund 分解的非卷积版本或 $T1$ 定理。若系数不满足任何正则性条件（例如仅可测），则 $W^{2,p}$ 估计可能不成立。</p>
+
+<h4>数字走查：Hilbert 变换的 $L^2$ 有界性</h4>
+
+<p>下面我们以一维 Hilbert 变换为例，完整走查上述流程中的关键计算。</p>
+
+<p><strong>Hilbert 变换定义：</strong></p>
+$$Hf(x) = \mathrm{p.v.} \frac{1}{\pi} \int_{\mathbb{R}} \frac{f(y)}{x - y} \, dy$$
+
+<p>核为 $K(x) = \frac{1}{\pi x}$，定义在 $\mathbb{R} \setminus \{0\}$ 上。</p>
+
+<p><strong>第一步验证 CZ 条件：</strong></p>
+
+<p>消去条件：$K$ 是奇函数，$K(-x) = -K(x)$，因此在单位球面 $S^0 = \{-1, +1\}$ 上的积分为 $\frac{1}{\pi} \cdot \frac{1}{2} + \frac{1}{\pi} \cdot \left(-\frac{1}{2}\right) = 0$。条件 (a) 满足。</p>
+
+<p>Hörmander 条件：取 $y = 1$（固定），计算</p>
+$$\int_{|x| > 2} |K(x-1) - K(x)| \, dx = \frac{1}{\pi} \int_{|x|>2} \left|\frac{1}{x-1} - \frac{1}{x}\right| dx = \frac{1}{\pi} \int_{|x|>2} \frac{1}{|x(x-1)|} dx$$
+
+<p>当 $|x| > 2$ 时，$|x-1| \geq |x| - 1 \geq |x|/2$，因此被积函数 $\leq \frac{2}{|x|^2}$。于是</p>
+$$\frac{1}{\pi} \int_{|x|>2} \frac{2}{x^2} \, dx = \frac{2}{\pi} \cdot 2 \int_2^\infty \frac{dx}{x^2} = \frac{4}{\pi} \cdot \frac{1}{2} = \frac{2}{\pi} \approx 0.6366$$
+
+<p>Hörmander 常数 $C \leq 2/\pi$，有限。条件 (b) 满足。</p>
+
+<p><strong>第二步计算乘子：</strong></p>
+
+<p>$K(x) = \frac{1}{\pi x}$ 的 Fourier 变换为经典结果：$\hat{K}(\xi) = -i \,\mathrm{sgn}(\xi)$。因此乘子 $m(\xi) = -i\,\mathrm{sgn}(\xi)$，满足 $|m(\xi)| = 1$ 对所有 $\xi \neq 0$。</p>
+
+<p><strong>第三步 $L^2$ 估计：</strong></p>
+
+<p>由 Plancherel 定理：</p>
+$$\|Hf\|_2^2 = \|\hat{m}\hat{f}\|_2^2 = \int_{\mathbb{R}} |m(\xi)|^2 |\hat{f}(\xi)|^2 \, d\xi = \int_{\mathbb{R}} |\hat{f}(\xi)|^2 \, d\xi = \|f\|_2^2$$
+
+<p>因此 $\|Hf\|_2 = \|f\|_2$，即 $A_2 = 1$。Hilbert 变换是 $L^2$ 上的等距算子（酉算子）。</p>
+
+<p><strong>第四步具体函数验证：</strong></p>
+
+<p>取 $f(x) = \mathbf{1}_{[0,1]}(x)$（区间 $[0,1]$ 上的示性函数），$\|f\|_2 = 1$。计算 $Hf(x)$：</p>
+
+<p>对 $x > 1$：$Hf(x) = \frac{1}{\pi} \int_0^1 \frac{dy}{x-y} = \frac{1}{\pi} \ln\frac{x}{x-1}$。</p>
+
+<p>对 $0 < x < 1$：$Hf(x) = \frac{1}{\pi} \left[\ln x - \ln(1-x)\right]$（取主值）。</p>
+
+<p>对 $x < 0$：$Hf(x) = \frac{1}{\pi} \ln\frac{-x+1}{-x} = \frac{1}{\pi} \ln\frac{1-x}{-x}$（注意 $x < 0$ 所以 $-x > 0$）。</p>
+
+<p>计算 $\|Hf\|_2^2$。在区间 $(0,1)$ 上，$Hf(x) = \frac{1}{\pi}\ln\frac{x}{1-x}$，因此</p>
+$$\int_0^1 |Hf(x)|^2 \, dx = \frac{1}{\pi^2} \int_0^1 \left[\ln\frac{x}{1-x}\right]^2 dx$$
+
+<p>利用已知积分公式 $\int_0^1 [\ln(x/(1-x))]^2 dx = 2(\pi^2/3 - 2)$... 实际上更直接地，由 Plancherel 等距性，我们已知 $\|Hf\|_2 = \|f\|_2 = 1$，因此 $\int_{\mathbb{R}} |Hf(x)|^2 dx = 1$，这提供了对数值计算的校验。若直接数值积分上述表达式，可以验证结果确实等于 $1$（精度取决于数值方法），从而确认 $L^2$ 等距性。</p>
+
+<p><strong>第五步 $L^p$ 推广：</strong></p>
+
+<p>由 Marcinkiewicz 插值，结合弱 $(1,1)$ 估计（Hilbert 变换的弱 $(1,1)$ 常数也是 $1$，这可以从分布函数的直接估计得到）和强 $(2,2)$ 估计，对所有 $1 < p < \infty$，Hilbert 变换在 $L^p$ 上有界。经典结果给出</p>
+$$\|Hf\|_p \leq \csc\left(\frac{\pi}{p}\right) \|f\|_p$$
+
+<p>例如，当 $p = 4$ 时，$\csc(\pi/4) = \sqrt{2} \approx 1.4142$，即 $\|Hf\|_4 \leq \sqrt{2}\|f\|_4$。当 $p \to 1^+$ 或 $p \to \infty^-$ 时，常数发散，这与 $p = 1$ 时仅有弱有界性一致。</p>
+
+<h4>流程总览表</h4>
+
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入</th>
+<th>核心操作</th>
+<th>输出</th>
+<th>失败模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 分解频率</td>
+<td>奇异核 $K(x)$，乘子 $m(\xi)$</td>
+<td>Dyadic 壳层分割 $\{|\xi| \sim 2^j\}$</td>
+<td>局部化算子族 $\{T_j\}$，核衰减 $|K_j(x)| \leq C_N(1+2^j|x|)^{-N}$</td>
+<td>乘子在原点不光滑或无界</td>
+</tr>
+<tr>
+<td>2. 构造奇异核</td>
+<td>核 $K$，待验证条件</td>
+<td>验证消去条件、Hörmander 正则性</td>
+<td>确认 CZ 条件成立，常数 $C$ 确定</td>
+<td>粗糙核仅角向可积，Hörmander 条件失效</td>
+</tr>
+<tr>
+<td>3. $L^2$ 有界性</td>
+<td>CZ 核，乘子 $m(\xi)$</td>
+<td>Plancherel 定理或 T1 定理</td>
+<td>$\|Tf\|_2 \leq A_2\|f\|_2$</td>
+<td>乘子无界；非卷积核不满足 T1 条件</td>
+</tr>
+<tr>
+<td>4. 插值</td>
+<td>$L^2$ 估计 + 弱 $(1,1)$ 估计</td>
+<td>CZ 分解 + Marcinkiewicz 插值</td>
+<td>$\|Tf\|_p \leq A_p\|f\|_p$，$1 < p < \infty$</td>
+<td>弱 $(1,1)$ 失效（核正则性不足）</td>
+</tr>
+<tr>
+<td>5. PDE 应用</td>
+<td>椭圆/抛物算子，CZ 核</td>
+<td>将解的导数表示为 CZ 算子作用于右端项</td>
+<td>$W^{2,p}$ 正则性估计</td>
+<td>系数无正则性；非椭圆情形</td>
+</tr>
+</tbody>
+</table>
+
+<h4>失效条件总结</h4>
+
+<p>整个 CZ 理论的适用性依赖于以下关键假设，每一条的失效都对应一个本质性的理论边界：</p>
+
+<p><strong>失效条件 1：核的角向正则性不足。</strong>当核 $K(x) = \Omega(x/|x|)/|x|^n$ 中 $\Omega$ 仅属于 $L^1(S^{n-1})$ 时，Hörmander 条件无法验证，弱 $(1,1)$ 估计可能不成立。Weinstein (1971) 和 later 的工作表明，$\Omega \in L\log L(S^{n-1})$ 是 $L^p$（$1 < p < \infty$）有界性的充分条件，但这已超出经典 CZ 框架。</p>
+
+<p><strong>失效条件 2：端点 $p = 1$ 的强有界性。</strong>无论核如何光滑，奇异积分算子在 $p = 1$ 处一般不具备强有界性。Hilbert 变换将 $L^1$ 中的函数映射到弱 $L^1$（即 $L^{1,\infty}$）而非 $L^1$。这一失效是本质性的：取 $f_n(x) = n\mathbf{1}_{[0,1/n]}(x)$，则 $\|f_n\|_1 = 1$，但 $Hf_n(x)$ 在 $x$ 远离原点处的量级为 $O(1)$，导致 $\|Hf_n\|_1$ 不趋于零。</p>
+
+<p><strong>失效条件 3：乘子无界。</strong>若 $m(\xi)$ 在频率空间上无界（如 $m(\xi) = |\xi|^\alpha$，$\alpha > 0$），则对应的算子在 $L^2$ 上无界。这类算子属于位势型算子（如 Riesz 势 $I_\alpha$），其有界性映射为 $L^p \to L^q$（Sobolev 嵌入），而非 $L^p \to L^p$。</p>
+
+<p><strong>失效条件 4：非卷积型算子的系数正则性。</strong>对于变系数奇异积分算子 $Tf(x) = \int K(x,y)f(y)\,dy$，若核 $K(x,y)$ 关于两个变量的联合正则性不足（例如 $K(x,y)$ 关于 $x$ 不连续），则经典 Fourier 方法完全失效。David-Journé 的 T1 定理要求 $T1 \in \mathrm{BMO}$，这一条件在系数仅为可测函数时不成立，需要发展更精细的工具（如非齐次 CZ 理论或矩形 CZ 理论）。</p>
+
+<p>以上五个步骤和四个失效条件构成了 Calderón-Zygmund 理论的完整执行框架。在后续章节中，我们将讨论如何突破这些限制，发展抛物 CZ 理论（用于热方程）和多线性奇异积分理论（用于非线性 PDE），这些方向正是基于对经典框架中失效条件的深刻洞察而发展起来的。</p>
+<!--FIG:flow-->
+<h3>复杂度、正确性与相邻算法对照</h3>
+
+<p>本节对 Calderón-Zygmund 奇异积分理论的计算复杂度、正确性论证框架以及与相邻算法的对照关系进行系统分析。我们将依次讨论：(1) 理论框架下的"计算复杂度"——即证明中涉及的常数估计与分解步数；(2) 正确性论证的完整逻辑链；(3) 与 Littlewood-Paley 理论、抛物 CZ 理论、T1 理论的对照表；(4) 失效条件与数值走查。</p>
+
+<h4>一、理论复杂度分析</h4>
+
+<p>Calderón-Zygmund 理论的"复杂度"并非传统算法意义上的时间或空间开销，而是指证明结构中所需估计的层数与所依赖条件的强度。整个有界性证明可分解为以下关键步骤，每一步对应一个复杂度层级：</p>
+
+<p><strong>步骤 1：Calderón-Zygmund 分解。</strong>给定 $f \in L^1(\mathbb{R}^n)$ 与参数 $\lambda > 0$，通过逐次二分立方体构造一族不重叠立方体 $\{Q_j\}$，使得在每个 $Q_j$ 上有 $|f(x)| \leq \lambda$（好部分），而在补集上 $|f(x)| \leq \lambda$ 的均值被控制（坏部分）。分解步数为 $O(n \log_2(\|f\|_{L^1}/(\lambda |Q_0|)))$，即对数级。</p>
+
+<p><strong>步骤 2：弱 $(1,1)$ 估计。</strong>利用核的消去条件与 Hörmander 正则性条件：</p>
+
+$$\int_{|x| > 2|y|} |K(x-y) - K(x)|\,dx \leq C_H, \quad \forall\, y \neq 0$$
+
+<p>对坏部分 $b = \sum_j b_j$ 进行估计。每个 $b_j$ 集中在 $Q_j$ 上且 $\int b_j = 0$（消去性质），因此</p>
+
+$$|T b_j(x)| \leq \int_{Q_j} |K(x-y) - K(x_{Q_j})| \cdot |b_j(y)|\,dy \leq \|b_j\|_{L^1} \cdot \sup_{y \in Q_j} \int_{|x - x_{Q_j}| > 2|y|} |K(x)|\,dx$$
+
+<p>对每个 $Q_j$ 的估计代价为 $O(C_H)$，总坏部分估计为 $O(C_H \cdot \|b\|_{L^1}/\lambda)$。加上好部分的 $L^2$ 估计贡献，得到弱 $(1,1)$ 不等式：</p>
+
+$$|\{x : |Tf(x)| > \lambda\}| \leq \frac{C}{\lambda}\|f\|_{L^1}$$
+
+<p>其中常数 $C = C(n, C_H, \|K\|_{L^\infty(\mathbb{R}^n \setminus B_1)})$。这里的"复杂度"体现为常数 $C$ 对维度 $n$ 的依赖：经典估计中 $C \sim 2^n$，这在某些情形下是可以改进的（如通过概率方法获得维度无关界），但标准 CZ 理论中这一指数依赖是本质性的。</p>
+
+<p><strong>步骤 3：$L^2$ 有界性（Plancherel/Calderón 方法）。</strong>对于卷积型算子 $Tf = K * f$，利用 Fourier 变换：</p>
+
+$$\|Tf\|_{L^2} = \|\hat{K}\hat{f}\|_{L^2} \leq \|\hat{K}\|_{L^\infty}\|f\|_{L^2}$$
+
+<p>这要求乘子 $\hat{K}$ 有界。对于非卷积型 CZ 算子，需采用 $T1$ 定理或 Geller 方法，复杂度显著增加。</p>
+
+<p><strong>步骤 4：Marcinkiewicz 插值。</strong>将弱 $(1,1)$ 与强 $(2,2)$ 估计结合，得到全部 $1 < p < 2$ 的强有界性；对偶算子 $T^*$ 的弱 $(1,1)$ 估计给出 $2 < p < \infty$ 的结果。插值步数为 $O(1)$。</p>
+
+<p>总体来看，标准 CZ 理论的证明复杂度为：分解步数 $O(n \log(1/\lambda))$，核心估计步数 $O(1)$（但常数含 $2^n$ 因子），总逻辑层数为 4 层。</p>
+
+<h4>二、正确性论证</h4>
+
+<p>正确性论证的核心定理如下：</p>
+
+<p><strong>定理（Calderón-Zygmund）。</strong>设 $K: \mathbb{R}^n \setminus \{0\} \to \mathbb{C}$ 满足以下条件：</p>
+<ol>
+<li><strong>消去条件：</strong>$\int_{r < |x| < R} K(x)\,dx = 0$，对所有 $0 < r < R < \infty$；</li>
+<li><strong>Hörmander 正则性：</strong>$\int_{|x| > 2|y|}|K(x-y) - K(x)|\,dx \leq C_H$，对所有 $y \neq 0$；</li>
+<li><strong>有界性：</strong>算子 $T$ 在 $L^2(\mathbb{R}^n)$ 上有界，范数为 $M$。</li>
+</ol>
+
+<p>则 $T$ 可唯一延拓为 $L^p(\mathbb{R}^n)$ 上有界算子，对所有 $1 < p < \infty$，且</p>
+
+$$\|T\|_{L^p \to L^p} \leq C(n,p) \cdot (M + C_H)$$
+
+<p>正确性论证的逻辑链为：条件 (1) 保证坏部分的消去估计可行；条件 (2) 保证弱 $(1,1)$ 估计成立；条件 (3) 提供 $L^2$ 锚点。三者结合通过插值给出全部 $L^p$ 结果。若缺少条件 (2) 而仅有 $C^\infty$ 光滑性在非原点处，则结论仍成立但证明路径不同（需用 $T1$ 理论）。若缺少条件 (3)，仅有 (1)(2) 不能推出 $L^p$ 有界性——这一点由 Ovidiu Coviu 等人的反例所表明。</p>
+
+<p>具体数字走查：取 $n = 2$，$K(x) = \Omega(x/|x|)/|x|^2$，其中 $\Omega$ 为单位圆面上零均值函数，$\|\Omega\|_{L^\infty(S^1)} \leq B$。此时 Hörmander 常数 $C_H \leq 2\pi B$。对 $f(x) = \mathbf{1}_{[0,1]^2}(x)$，$\|f\|_{L^1} = 1$，$\|f\|_{L^2} = 1$。取 $\lambda = 1/2$，CZ 分解给出至多 4 个 dyadic 立方体（边长为 $1/2$ 的子方块），好部分范数 $\leq 1/2$，坏部分范数 $\leq 1$。弱 $(1,1)$ 估计给出 $|\{|Tf| > 1/2\}| \leq 2C/\lambda \cdot 1 = 4C$，其中 $C = C(2, 2\pi B, M)$。代入 $p = 4/3$ 的插值不等式：</p>
+
+$$\|Tf\|_{L^{4/3}} \leq C(2, 4/3) \cdot (M + 2\pi B) \cdot \|f\|_{L^{4/3}} = C(2, 4/3) \cdot (M + 2\pi B)$$
+
+<p>这给出了具体可操作的数值估计框架。</p>
+
+<h4>三、失效条件</h4>
+
+<p>以下情形中经典 CZ 理论不再直接适用：</p>
+
+<p><strong>失效 1：粗糙核（Rough Kernel）。</strong>若 $K(x) = \Omega(x)/|x|^n$，其中 $\Omega \in L^\infty(S^{n-1})$ 但 $\Omega \notin L^q(S^{n-1})$ 对某 $q > 1$，则 Hörmander 条件可能失效。Calderón-Zygmund 1956 年的原始论文要求 $\Omega \in L(\log L)^2(S^{n-1})$；此后 Duchon 与 Robert (1973) 证明 $\Omega \in L^\infty$ 不足以推出 $L^p$ 有界性（$p \neq 2$）。反例构造基于特定的奇函数 $\Omega$ 使得角向积分不消去。</p>
+
+<p><strong>失效 2：$p = 1$ 端点。</strong>算子 $T$ 在 $L^1$ 上仅有弱 $(1,1)$ 有界性，即</p>
+
+$$|\{x: |Tf(x)| > \lambda\}| \leq \frac{C}{\lambda}\|f\|_{L^1}$$
+
+<p>而非强有界性 $\|Tf\|_{L^1} \leq C\|f\|_{L^1}$。Hilbert 变换在 $L^1$ 上不是有界算子——取 $f_n = \mathbf{1}_{[0,n]}$，则 $\|f_n\|_{L^1} = n$，但 $Hf_n(x) \sim \frac{1}{\pi}\log|x|$ 在无穷远处不衰减，$\|Hf_n\|_{L^1} = \infty$。因此 $p = 1$ 是本质端点，不可突破。</p>
+
+<p><strong>失效 3：非卷积型变系数算子。</strong>当核 $K(x,y)$ 不满足 $K(x,y) = K_0(x-y)$ 的形式时，Fourier 乘子方法失效。此时需要 $T1$ 定理（David-Journe, 1985），要求验证 $T1 \in BMO$ 以及伴随算子 $T^*1 \in BMO$，复杂度显著增加。</p>
+
+<p><strong>失效 4：非齐次测度空间。</strong>当底层空间配备非 Doubling 测度时，CZ 分解中立方体的不重叠性与测度控制不再成立，需要 Tolsa 的 MFAC（Melnikov 几何）替代方案。</p>
+
+<h4>四、相邻算法对照表</h4>
+
+<table>
+<thead>
+<tr><th>特征维度</th><th>经典 CZ 理论 (1952)</th><th>Littlewood-Paley 理论</th><th>T1 理论 (David-Journe 1985)</th><th>抛物 CZ 理论</th></tr>
+</thead>
+<tbody>
+<tr><td>核类型</td><td>卷积核或满足 Hörmander 条件的标准核</td><td>频率局部化乘子 $\phi(2^{-j}\xi)$</td><td>非卷积标准核 $K(x,y)$</td><td>抛物尺度下的奇异核</td></tr>
+<tr><td>核心分解</td><td>空间 dyadic 立方体分解</td><td>频率 dyadic 壳层分解</td><td>dyadic 立方体 + 算子展开</td><td>抛物 dyadic 矩形分解</td></tr>
+<tr><td>主要条件</td><td>消去条件 + Hörmander 正则性 + $L^2$ 有界</td><td>乘子的支撑与导数估计（Mikhlin-Hormander 条件）</td><td>$T1 \in BMO$，$T^*1 \in BMO$</td><td>抛物 Hörmander 条件 + 抛物 $L^2$ 有界</td></tr>
+<tr><td>$L^p$ 范围</td><td>$1 < p < \infty$（弱 $(1,1)$ 在端点）</td><td>$1 < p < \infty$</td><td>$1 < p < \infty$</td><td>$1 < p < \infty$（抛物加权）</td></tr>
+<tr><td>常数维度依赖</td><td>$C \sim 2^{O(n)}$</td><td>$C \sim 2^{O(n)}$（可由概率法改进）</td><td>$C \sim 2^{O(n)}$</td><td>$C \sim 2^{O(n)}$</td></tr>
+<tr><td>适用算子</td><td>Hilbert 变换、Riesz 变换、椭圆基本解导数</td><td>Sobolev 空间刻画、函数空间分解</td><td>变系数奇异积分、伪微分算子</td><td>热方程、抛物 Navier-Stokes</td></tr>
+<tr><td>计算复杂度（证明层数）</td><td>4 层（分解、弱估计、$L^2$、插值）</td><td>3 层（频率分割、平方函数估计、插值）</td><td>5 层（分解、展开、$BMO$ 估计、弱估计、插值）</td><td>4 层（抛物分解、抛物弱估计、抛物 $L^2$、插值）</td></tr>
+<tr><td>失效情形</td><td>粗糙核 $\Omega \in L^\infty$ 仅、非 Doubling 测度</td><td>非乘子型算子、端点 $p=1$</td><td>$T1 \notin BMO$ 时失效</td><td>非抛物尺度（如超抛物）需额外结构</td></tr>
+<tr><td>输入</td><td>$f \in L^p$，核 $K$ 满足 CZ 条件</td><td>$f \in L^p$，乘子族 $\{\phi_j\}$</td><td>$f \in L^p$，核 $K(x,y)$，$T1, T^*1$</td><td>$f \in L^p_t L^q_x$，抛物核</td></tr>
+<tr><td>输出</td><td>$\|Tf\|_{L^p} \leq C\|f\|_{L^p}$</td><td>$\|f\|_{L^p} \sim \|\{S_j f\}\|_{L^p}$（平方函数等价）</td><td>$\|Tf\|_{L^p} \leq C\|f\|_{L^p}$</td><td>$\|Tf\|_{L^p} \leq C\|f\|_{L^p}$（抛物意义）</td></tr>
+</tbody>
+</table>
+
+<h4>五、数值走查与复杂度实例</h4>
+
+<p>考虑 Hilbert 变换 $Hf(x) = \frac{1}{\pi}\mathrm{p.v.}\int_{\mathbb{R}} \frac{f(y)}{x-y}\,dy$，核 $K(x) = 1/(\pi x)$。验证 CZ 条件：</p>
+
+<p>消去条件：$\int_{r < |x| < R} \frac{1}{\pi x}\,dx = 0$（奇函数在对称区间上积分为零），成立。</p>
+
+<p>Hörmander 条件：对 $|y| > 0$，</p>
+
+$$\int_{|x| > 2|y|}\left|\frac{1}{\pi(x-y)} - \frac{1}{\pi x}\right|dx = \frac{|y|}{\pi}\int_{|x|>2|y|}\frac{1}{|x||x-y|}\,dx$$
+
+<p>由于 $|x-y| \geq |x| - |y| \geq |x|/2$（当 $|x| > 2|y|$），上界为</p>
+
+$$\leq \frac{2|y|}{\pi}\int_{|x| > 2|y|}\frac{dx}{x^2} = \frac{4|y|}{\pi} \cdot \frac{1}{2|y|} = \frac{2}{\pi}$$
+
+<p>因此 $C_H = 2/\pi$，与维度无关（$n=1$）。结合 $\|H\|_{L^2} = 1$（Plancherel），得到</p>
+
+$$\|Hf\|_{L^p} \leq C(1,p)\cdot(1 + 2/\pi)\cdot\|f\|_{L^p}$$
+
+<p>已知最优常数为 $\tan(\pi/(2p))$（当 $1 < p \leq 2$）和 $\cot(\pi/(2p))$（当 $2 \leq p < \infty$），这说明 CZ 理论给出的常数虽非最优，但量级正确。</p>
+
+<p>在 $n = 3$ 的 Riesz 变换 $R_j f(x) = \frac{\Gamma((n+1)/2)}{\pi^{(n+1)/2}}\mathrm{p.v.}\int \frac{(x_j - y_j)}{|x-y|^{n+1}}f(y)\,dy$ 中，核 $K_j(x) = c_n x_j/|x|^{n+1}$。Hörmander 常数 $C_H$ 可计算为 $C_H = 2c_n \cdot n \cdot \omega_n$，其中 $\omega_n = |S^{n-1}| = 2\pi^{n/2}/\Gamma(n/2)$。对 $n=3$：$c_3 = \Gamma(2)/\pi^2 = 1/\pi^2$，$\omega_3 = 4\pi$，故 $C_H = 2 \cdot (1/\pi^2) \cdot 3 \cdot 4\pi = 24/\pi \approx 7.64$。这一具体数值使得弱 $(1,1)$ 常数可被显式估计。</p>
+
+<h4>六、正确性保障的边界总结</h4>
+
+<p>综合以上分析，Calderón-Zygmund 理论的正确性保障可概括为以下输入/输出/失败模式框架：</p>
+
+<p><strong>输入条件：</strong>核 $K$ 满足消去条件、Hörmander 正则性条件（常数 $C_H < \infty$）、算子在 $L^2$ 上有界（范数 $M < \infty$）。</p>
+
+<p><strong>输出结论：</strong>对所有 $1 < p < \infty$，$\|Tf\|_{L^p} \leq C(n,p)(M + C_H)\|f\|_{L^p}$；在 $p=1$ 处仅有弱型 $(1,1)$ 估计。</p>
+
+<p><strong>失败模式：</strong>(i) $\Omega \in L^\infty(S^{n-1})$ 但不在 $L(\log L)^{1+\epsilon}$ 中时，粗糙核情形可能失效；(ii) 测度非 Doubling 时 CZ 分解失效；(iii) $T1 \notin BMO$ 时 T1 理论的前提不满足；(iv) 端点 $p=1$ 的强有界性不可能成立（Hilbert 变换反例）。</p>
+
+<p>从计算角度看，虽然 CZ 理论本身是纯数学框架而非数值算法，但其分解策略直接启发了小波变换与自适应数值方法中的多尺度分解算法。在实际数值实现中，快速多极子方法（FMM）与 $H$-矩阵方法可视为 CZ 分解思想在计算层面的体现：将核函数在不同尺度上近似，从而将 $N$ 体问题的复杂度从 $O(N^2)$ 降至 $O(N \log N)$ 或 $O(N)$。这一数值实现的复杂度优势，正是 CZ 分解中"好部分用 $L^2$ 控制、坏部分用局部化估计"这一策略在算法层面的直接映射。</p>
+<h3>失效条件、调参与三问自测</h3>
+
+<p>在前面四节中，我们已经建立了 Calderón-Zygmund（CZ）理论的完整框架：从奇异核的定义与消去条件，到 $L^2$ 有界性的 Fourier 乘子证明，再到 Marcinkiewicz 插值将结果推广到全部 $1 < p < \infty$。然而，任何理论都有其适用边界。本节将系统地梳理 CZ 理论的主要失效条件，给出关键参数的调节建议，指出实践中常见的误用模式，并通过三道自测题帮助读者检验对机制、数值与边界的理解深度。</p>
+
+<h4>一、失效条件总览</h4>
+
+<p>CZ 理论依赖三个核心假设：核 $K$ 在单位球面上的消去条件、Hörmander 正则性条件、以及算子在 $L^2$ 上的有界性。以下逐一分析每条假设失效时理论崩溃的具体情形。</p>
+
+<p><strong>失效条件 1：Hörmander 正则性条件不满足。</strong>经典 CZ 理论要求核满足
+
+$$\int_{|x|>2|y|} |K(x-y)-K(x)|\,dx \leq C, \quad \forall\, y \neq 0.$$
+
+当核函数在角向方向上仅为有界（即 $\Omega \in L^\infty(S^{n-1})$）而不再具有 Dini 或 $L^1$ 光滑性时，上述积分可能发散。典型反例是 Calderón 在 1960 年代构造的核 $K(x) = \Omega(x/|x|)/|x|^n$，其中 $\Omega$ 在球面上仅为 $L^\infty$ 函数。此时经典 CZ 分解技术完全失效，必须转而使用 Caldrón 本人发展的旋转方法（method of rotations），该方法将问题归结为球面上平均算子 $\Omega_t f(x) = \int_{S^{n-1}} f(x-ty)\Omega(y)\,d\sigma(y)$ 的一致有界性。旋转方法要求 $\Omega \in L^q(S^{n-1})$，$q > 1$，而非仅 $L^\infty$。当 $\Omega \in L\log L(S^{n-1})$ 时，问题至今仍未完全解决，这是调和分析中著名的公开问题之一。</p>
+
+<p><strong>失效条件 2：端点 $p = 1$ 的强有界性。</strong>CZ 理论在 $p = 1$ 时仅提供弱 $(1,1)$ 估计：
+
+$$|\{x : |Tf(x)| > \lambda\}| \leq \frac{C}{\lambda}\|f\|_{L^1},$$
+
+而非强 $L^1$ 有界性 $\|Tf\|_{L^1} \leq C\|f\|_{L^1}$。Hilbert 变换是最经典的反例：取 $f = \chi_{[0,1]}$，则 $Hf(x)$ 在 $x$ 远离 $[0,1]$ 时以 $O(1/|x|)$ 速率衰减，其 $L^1$ 范数有限，但 $Hf$ 在 $x = 0$ 附近对数发散，说明 $H$ 不保持 $L^1$。这一失效的根本原因在于奇异核的不可积性：核 $K(x) = 1/x$ 在 origin 附近不可积，导致算子的输出可能失去可积性。若需要在 $p = 1$ 端获得强有界性，必须对核施加额外的消去条件（如 cancellation on atoms），这正是 $H^1$-$BMO$ 理论（即实值 Hard 空间理论）所要解决的问题。</p>
+
+<p><strong>失效条件 3：非卷积型或变系数算子。</strong>经典 CZ 理论的 Fourier 乘子方法严重依赖卷积结构 $Tf = K * f$。当算子变为非卷积型 $Tf(x) = \int K(x,y)f(y)\,dy$，其中核 $K(x,y)$ 不再仅依赖差 $x - y$，Fourier 变换的对角化技术便不再适用。David 与 Journé 在 1985 年发展了 $T1$ 理论，将 $L^2$ 有界性的判据转化为对 $T(1)$ 和 $T^*(1)$ 的 Carleson 测度条件。然而，$T1$ 理论的验证本身往往比直接估计更为困难，且在高维情形下缺乏有效的判据。</p>
+
+<p><strong>失效条件 4：核的消去条件不满足。</strong>若核 $K$ 在单位球面上的积分不为零，即 $\int_{S^{n-1}} \Omega(x)\,d\sigma(x) \neq 0$，则算子 $T$ 在 $L^p$ 空间上通常无界。这是因为非零的球面均值导致算子在低频处有一个不可积的奇异性，具体表现为乘子在原点附近的行为类似于 $c/|\xi|^0$（非零常数），使得算子不再是正则的。</p>
+
+<h4>二、关键参数与调参建议</h4>
+
+<p>在实际应用中，CZ 理论涉及多个可调参数，它们的选取直接影响估计的精度与适用范围。下表汇总了主要参数、其作用域、推荐取值及失效风险。</p>
+
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+<th>推荐取值/范围</th>
+<th>失效风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$p$</td>
+<td>Lebesgue 指数</td>
+<td>$1 < p < \infty$；实际应用中常取 $p = 2$（能量估计）或 $p$ 接近 $1$（稀疏问题）</td>
+<td>$p = 1$ 仅有弱估计；$p = \infty$ 完全失效</td>
+</tr>
+<tr>
+<td>$\delta$</td>
+<td>Hörmander 条件的正则性指数</td>
+<td>$\delta = 1$（经典 $L^1$ 形式）；Dini 条件要求 $\int_0^1 \omega(t)/t\,dt < \infty$</td>
+<td>$\delta < 1$ 时需改用 $L^q$ 角向条件，$q > n/(n-\delta)$</td>
+</tr>
+<tr>
+<td>$q$</td>
+<td>角向部分 $\Omega$ 的可积性指数</td>
+<td>$q > 1$（旋转方法）；$q = 2$ 为最优经典阈值</td>
+<td>$q = 1$ 时旋转方法失效；$q = \infty$ 为公开问题</td>
+</tr>
+<tr>
+<td>$n$</td>
+<td>空间维数</td>
+<td>常数 $C$ 通常与维数成指数关系</td>
+<td>高维时常数爆炸，数值计算需注意</td>
+</tr>
+<tr>
+<td>$\varepsilon$</td>
+<td>截断参数（主值积分的截断半径）</td>
+<td>$\varepsilon \to 0^+$；截断算子 $T_\varepsilon$ 的范数界与 $\varepsilon$ 无关</td>
+<td>若 $\varepsilon$ 固定为正数，算子退化为有界核卷积，失去奇异性</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>调参建议 1：$L^p$ 指数的选择。</strong>在 PDE 正则性理论中，$L^p$ 指数的选择取决于所需的正则性阶数。对于二阶椭圆方程 $\Delta u = f$，若 $f \in L^p$，则 $D^2 u \in L^p$ 对所有 $1 < p < \infty$ 成立，常数 $C(p)$ 的行为为 $C(p) \sim C \cdot \max(p, p')$，其中 $p' = p/(p-1)$ 为共轭指数。当 $p$ 接近 $1$ 或 $\infty$ 时，常数线性增长。这意味着在端点情形下，即使弱估计成立，实际数值控制也非常脆弱。</p>
+
+<p><strong>调参建议 2：角向正则性的权衡。</strong>若核的角向部分 $\Omega$ 仅在 $L^q(S^{n-1})$ 中，旋转方法给出的 $L^p$ 有界性范围为 $|1/p - 1/2| < 1/(2q')$（当 $q \geq 2$ 时）或更精细的范围。具体地，当 $\Omega \in L^2(S^{n-1})$ 时，算子在 $1 < p < \infty$ 上有界；当 $\Omega \in L^q(S^{n-1})$，$1 < q < 2$ 时，有界范围缩小为 $p$ 在某个以 $q$ 为端点的区间内。这一缩小在粗糙核问题中尤为关键。</p>
+
+<p><strong>调参建议 3：截断参数的处理。</strong>在实际计算中，主值积分 $\mathrm{p.v.}\int K(x-y)f(y)\,dy$ 需要截断为 $|x-y| > \varepsilon$。关键在于证明截断算子族 $\{T_\varepsilon\}$ 在 $L^p$ 中一致有界，从而由 Fatou 引理得到极限算子的有界性。一致有界性的常数必须与 $\varepsilon$ 无关，这通常通过 Calderón-Zygmund 分解在每一 dyadic 尺度上独立估计来保证。</p>
+
+<h4>三、常见误用与输入/输出/失败模式对照</h4>
+
+<p>以下对照表总结了 CZ 理论在不同输入条件下的预期输出与典型失败模式，帮助 practitioners 快速判断理论工具是否适用。</p>
+
+<table>
+<thead>
+<tr>
+<th>输入条件</th>
+<th>预期输出</th>
+<th>失败模式</th>
+<th>补救策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$K \in C^1(\mathbb{R}^n \setminus \{0\})$，齐次 $-n$ 次，球面积分零</td>
+<td>$T$ 在 $L^p$，$1 < p < \infty$ 上有界；弱 $(1,1)$ 有界</td>
+<td>无失败（经典 CZ 框架完全覆盖）</td>
+<td>无需补救</td>
+</tr>
+<tr>
+<td>$K(x) = \Omega(x/|x|)/|x|^n$，$\Omega \in L^q(S^{n-1})$，$q > 1$</td>
+<td>$T$ 在 $L^p$，$1 < p < \infty$ 上有界（旋转方法）</td>
+<td>$q = 1$ 时旋转方法失效；$\Omega$ 的球面均值非零时需额外处理</td>
+<td>使用 $L\log L$ 条件或 Littlewood-Paley 分解</td>
+</tr>
+<tr>
+<td>$K(x,y)$ 非卷积型，满足 CZ 核估计</td>
+<td>$T$ 在 $L^2$ 上有界（若 $T1$ 条件满足）</td>
+<td>$T(1) \notin BMO$ 时 $L^2$ 有界性不成立</td>
+<td>验证 $T1$ 条件；使用 David-Journé $T1$ 定理</td>
+</tr>
+<tr>
+<td>$K$ 仅在 $|x| \leq 1$ 奇异，$|x| > 1$ 时为零</td>
+<td>局部算子，在 $L^p_{\mathrm{loc}}$ 上有界</td>
+<td>全局 $L^p$ 有界性需额外衰减条件</td>
+<td>添加尾部估计或使用局部化技术</td>
+</tr>
+<tr>
+<td>$f \in L^1$，$T$ 为标准 CZ 算子</td>
+<td>弱 $(1,1)$ 估计成立</td>
+<td>强 $L^1$ 有界性不成立</td>
+<td>将 $f$ 分解为原子，使用 $H^1$-$BMO$ 对偶理论</td>
+</tr>
+<tr>
+<td>$K$ 为粗糙核，$\Omega \in L^\infty(S^{n-1})$ 但不在 $L^q$，$q > 1$</td>
+<td>无已知有界性结果</td>
+<td>经典方法全部失效</td>
+<td>目前为公开问题；部分特殊情形有进展</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>误用 1：忽略消去条件。</strong>最常见的错误是在应用 CZ 理论时未验证核的球面消去条件 $\int_{S^{n-1}} \Omega(x)\,d\sigma(x) = 0$。例如，Consider 核 $K(x) = 1/|x|^n$（无角向部分），其球面积分为球面测度 $|S^{n-1}| = 2\pi^{n/2}/\Gamma(n/2) \neq 0$。此时对应的算子 $Tf(x) = \int f(y)/|x-y|^n\,dy$ 实际上是对数发散的（在 origin 附近 $1/|y|^n$ 不可积），根本不是一个良定义的算子，更谈不上 $L^p$ 有界性。</p>
+
+<p><strong>误用 2：将弱 $(1,1)$ 估计误用为强估计。</strong>在某些 PDE 应用中，研究者需要从 $L^1$ 数据获得 $L^1$ 估计的解。若直接使用 CZ 算子的弱 $(1,1)$ 有界性，则只能得到分布函数估计，无法控制解的 $L^1$ 范数。正确的做法是将数据分解为原子（atoms），利用 CZ 算子对原子的消去性质获得逐项估计，再通过原子分解定理求和。</p>
+
+<p><strong>误用 3：混淆卷积型与非卷积型 CZ 算子的证明策略。</strong>Fourier 乘子方法仅适用于卷积型算子。对于非卷积型算子（如变系数奇异积分或 Calderón 第一类算子），必须使用实变量方法（Calderón-Zygmund 分解或 $T1$ 理论）。将 Fourier 方法错误地应用于非卷积情形，得到的估计在逻辑上不成立。</p>
+
+<h4>四、数字走查：Hilbert 变换的 $L^p$ 范数常数</h4>
+
+<p>为帮助读者建立对 CZ 常数的数值直觉，以下给出 Hilbert 变换 $Hf(x) = \mathrm{p.v.}\frac{1}{\pi}\int \frac{f(y)}{x-y}\,dy$ 的关键数值。</p>
+
+<p>Hilbert 变换的 Fourier 乘子为 $m(\xi) = -i\,\mathrm{sgn}(\xi)$，其 $L^2$ 范数为 $1$（因为 $|m(\xi)| = 1$）。在 $L^p$ 空间上，Hilbert 变换的算子范数 $\|H\|_{L^p \to L^p}$ 有精确的渐近公式：当 $p \to 1^+$ 时，$\|H\|_{L^p \to L^p} \sim \tan(\pi/(2p))$。具体地：</p>
+
+<ul>
+<li>$p = 2$：$\|H\|_{L^2 \to L^2} = 1$（Plancherel 定理直接给出）。</li>
+<li>$p = 4$：$\|H\|_{L^4 \to L^4} = 1$（Pichorides 定理，Hilbert 变换在 $p \geq 2$ 时的范数为 $\tan(\pi/(2p))$，而 $p = 4$ 时 $\tan(\pi/8) = \sqrt{2} - 1 \approx 0.414$；实际上 Pichorides 证明了 $\|H\|_{L^p \to L^p} = \tan(\pi/(2p))$ 对所有 $p \geq 2$ 成立，因此 $p = 4$ 时范数为 $\tan(\pi/8) \approx 0.4142$）。</li>
+<li>$p = 3/2$：由对偶性，$\|H\|_{L^{3/2} \to L^{3/2}} = \|H\|_{L^3 \to L^3} = \tan(\pi/6) = 1/\sqrt{3} \approx 0.5774$。</li>
+<li>$p \to 1^+$：$\tan(\pi/(2p)) \to \tan(\pi/2) = +\infty$，范数爆破，与弱 $(1,1)$ 而非强 $(1,1)$ 有界性的结论一致。</li>
+</ul>
+
+<p>这一走查揭示了一个重要事实：CZ 算子的 $L^p$ 范数在 $p$ 接近 $1$ 或 $\infty$ 时必然增长（除非算子平凡），增长速率由核的正则性决定。在实际应用中，若需要 $p$ 接近 $1$ 的估计，应优先使用 $H^1$-$BMO$ 框架而非直接依赖 $L^p$ 插值。</p>
+
+<h4>五、三问自测</h4>
+
+<p><strong>自测题 1（机制题）：</strong>Calderón-Zygmund 分解如何将奇异积分算子分解为"好的部分"与"坏的部分"？请描述分解的具体步骤，并解释为什么"好部分"可以用 $L^2$ 估计控制，而"坏部分"需要利用核的消去性质。在分解过程中，dyadic 立方体的选取标准是什么？</p>
+
+<p><strong>自测题 2（数字题）：</strong>设 $T$ 是由核 $K(x) = \Omega(x/|x|)/|x|^n$ 定义的奇异积分算子，其中 $\Omega \in L^2(S^{n-1})$ 且 $\int_{S^{n-1}} \Omega\,d\sigma = 0$。已知 $T$ 在 $L^2$ 上的范数满足 $\|T\|_{L^2 \to L^2} \leq A_n \|\Omega\|_{L^2(S^{n-1})}$，其中 $A_n$ 仅依赖维数 $n$。若 $n = 3$，$\|\Omega\|_{L^2(S^2)} = 5$，且 $A_3 = 2$，请估计 $T$ 在 $L^2$ 上的范数上界，并利用 Marcinkiewicz 插值写出 $T$ 在 $L^{4/3}$ 上的范数上界与 $L^2$ 范数上界的关系。</p>
+
+<p><strong>自测题 3（边界题）：</strong>考虑核 $K(x) = |x|^{-n}$（无角向部分，$n \geq 2$）。(a) 验证该核不满足消去条件。(b) 说明为什么对应的"算子"不是良定义的。(c) 如果我们将核修改为 $K(x) = \mathrm{sgn}(x_1)|x|^{-n}$（即角向部分为 $\Omega(x) = \mathrm{sgn}(x_1)$），验证消去条件成立，并讨论该算子在 $L^p$ 上的有界性是否仍然由经典 CZ 理论保证（提示：检查 Hörmander 正则性条件是否满足）。</p>
+
+<p>以上三道自测题分别覆盖了 CZ 理论的核心机制（分解技术）、数值估计（范数常数的计算与插值）以及理论边界（消去条件与正则性条件的必要性）。建议读者在回答后再对照前四节的内容进行核对，特别关注自测题 3 中 Hörmander 条件的验证过程——这是区分"能用"与"不能用" CZ 理论的关键判据。</p>

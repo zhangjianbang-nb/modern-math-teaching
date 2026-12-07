@@ -1,0 +1,136 @@
+<h3>失效条件与常见误用</h3>
+
+<h4>一、Grothendieck 群构造中的信息丢失</h4>
+
+<p>拓扑 K-理论最常被误解的一点是：它将向量丛的范畴"压缩"为一个交换群，而这一压缩过程不可避免地丢失了大量几何与拓扑信息。理解这种丢失的具体机制，是避免误用的第一步。</p>
+
+<p><strong>直觉层面</strong>：向量丛的直和运算 $\oplus$ 赋予 $\mathrm{Vect}_{\mathbb{C}}(X)$ 交换幺半群结构，但幺半群缺少逆元。Grothendieck 群完备化通过引入形式差 $[E] - [F]$ 来"补全"逆元，但这一操作会将不同的丛对折叠为同一个群元素。具体而言，等价关系</p>
+$$(E, F) \sim (E', F') \iff \exists\, W: E \oplus F' \oplus W \cong E' \oplus F \oplus W$$
+<p>意味着：只要两个丛对 $(E,F)$ 与 $(E',F')$ 在稳定意义下"相差一个公共丛 $W$"，它们就代表同一个 K-理论类。这种"稳定化"操作抹去了所有秩低于稳定范围的信息。</p>
+
+<p><strong>严格表述</strong>：设 $E$ 和 $E'$ 是定义在 $X$ 上的两个复向量丛。若 $E$ 与 $E'$ 不同构，但存在某个向量丛 $W$ 使得</p>
+$$E \oplus W \cong E' \oplus W,$$
+<p>则 $[E] = [E']$ 在 $K^0(X)$ 中。换言之，K-理论只能区分向量丛的<strong>稳定等价类</strong>，而非同构类本身。</p>
+
+<p><strong>数字例子</strong>：考虑 $X = S^2$ 上的线丛族 $\{L_n\}_{n \in \mathbb{Z}}$，其中 $L_n$ 是第一 Chern 类为 $n$ 的复线丛。虽然 $L_1$ 与 $L_{-1}$ 不同构（因为 $c_1(L_1) = 1 \neq -1 = c_1(L_{-1})$），但在 $K^0(S^2)$ 中，它们的关系并非简单的相等。事实上，$K^0(S^2) \cong \mathbb{Z} \oplus \mathbb{Z}$（秩映射与 Chern 特征值的联合），$L_n$ 的 K-理论类由 $(1, n)$ 完全确定。然而，若取两个秩相同但 Chern 类不同的丛，如 $E_1 = L_1 \oplus L_1$ 与 $E_2 = L_2 \oplus \mathbf{1}$（这里 $\mathbf{1}$ 为平凡线丛），则两者在 $K^0(S^2)$ 中的类分别为 $(2, 2)$ 与 $(2, 2)$——它们代表相同的 K-理论类，尽管 $E_1 \not\cong E_2$ 作为向量丛。这是因为 $c_1(E_1) = 2$，$c_1(E_2) = 2$，且秩相同，Chern 特征在 $S^2$ 上仅取决于秩和 $c_1$。</p>
+
+<p><strong>常见误用</strong>：将 $K^0(X)$ 的元素等同于向量丛的同构类。正确理解是：$K^0(X)$ 的元素是向量丛的<strong>稳定等价类</strong>，即虚拟向量丛（virtual vector bundle）的形式差。一个秩为 $n$ 的丛 $E$ 可以表示为 $[E] - [\mathbf{0}]$，也可以表示为 $[E \oplus \mathbf{1}] - [\mathbf{1}]$，两者在 $K^0(X)$ 中相等。</p>
+
+<h4>二、Bott 周期性与球面 K-理论的适用边界</h4>
+
+<p>Bott 周期性是 K-理论计算中最强大的工具之一，但其正确应用需要严格的空间条件。</p>
+
+<p><strong>定理（Bott 周期性）</strong>：对任意紧 Hausdorff 空间 $X$，有</p>
+$$K^0(X) \cong K^{-2}(X) \cong K^{-2n}(X), \quad K^1(X) \cong K^{-1}(X) \cong K^{-(2n+1)}(X),$$
+<p>其中 $K^{-n}(X) = \tilde{K}^0(S^n \wedge X_+)$ 为约化 K-理论的 $n$ 次移位群，$X_+$ 表示 $X$ 加上一个不相交基点。</p>
+
+<p><strong>失效条件</strong>：Bott 周期性在以下情形中不能直接使用：</p>
+
+<p>（1）$X$ 不是紧 Hausdorff 空间。例如，对无限维空间（如 Hilbert 空间或 Frechet 流形），经典拓扑 K-理论的定义本身就需要推广。Atiyah-Singer 指标定理的原始框架要求 $X$ 是紧的，或者至少是紧子空间对 $(X, A)$。对于非紧空间，需要使用带紧支集的 K-理论 $K_c^0(X)$ 或 C*-代数 K-理论 $K_0(C_0(X))$，其中 $C_0(X)$ 是 $X$ 上衰减至零的连续函数 C*-代数。</p>
+
+<p>（2）Bott 周期性给出的是<strong>群同构</strong>，而非<strong>环同构</strong>。具体而言，$K^0(X) \cong K^{-2}(X)$ 作为交换群成立，但乘积结构（由张量积诱导）在移位下会发生符号变化。设 $\beta \in K^{-2}(\mathrm{pt})$ 为 Bott 生成元，则对任意 $x \in K^0(X)$，有</p>
+$$x \cdot \beta^n \in K^{-2n}(X),$$
+<p>但张量积 $x \otimes \beta^n$ 与 $x$ 在环结构下并不相同。忽略这一点会导致在计算 Atiyah-Hirzebruch 谱序列微分时出现错误。</p>
+
+<p><strong>数字例子</strong>：计算 $K^0(S^4)$。由 Bott 周期性，$K^0(S^4) \cong K^0(S^2) \cong K^0(\mathrm{pt}) \cong \mathbb{Z}$。但更细致地，$\tilde{K}^0(S^4) \cong \mathbb{Z}$，生成元由四元数线丛（或等价地，$S^4 = \mathbb{HP}^1$ 上的 tautological 丛）给出。若误用 $K^0(S^3)$ 的计算（$\tilde{K}^0(S^3) = 0$，$K^1(S^3) \cong \mathbb{Z}$），就会得到错误结论。</p>
+
+<h4>三、Atiyah-Hirzebruch 谱序列中的收敛性障碍</h4>
+
+<p>对于一般拓扑空间，直接计算 $K^0(X)$ 往往不可行。Atiyah-Hirzebruch 谱序列（AHSS）是从普通上同调逼近 K-理论的标准工具，但它的收敛性存在微妙条件。</p>
+
+<p><strong>AHSS 的 $E_2$ 页</strong>：</p>
+$$E_2^{p,q} = H^p(X; K^q(\mathrm{pt})) \Rightarrow K^{p+q}(X),$$
+<p>其中 $K^0(\mathrm{pt}) \cong \mathbb{Z}$，$K^1(\mathrm{pt}) \cong 0$。因此 $E_2$ 页仅在 $q$ 为偶数时非零：$E_2^{p,0} = H^p(X; \mathbb{Z})$，$E_2^{p,-2} = H^p(X; \mathbb{Z})$，$E_2^{p,-4} = H^p(X; \mathbb{Z})$，等等。</p>
+
+<p><strong>失效条件</strong>：AHSS 对以下空间可能不收敛或收敛到错误的对象：</p>
+
+<p>（1）$X$ 的 CW 维数无限且上同调群非有限生成时，谱序列可能不收敛。例如，对无限维复射影空间 $\mathbb{CP}^\infty$，$H^*(\mathbb{CP}^\infty; \mathbb{Z}) \cong \mathbb{Z}[x]$（$x$ 为二次生成元），而 $K^0(\mathbb{CP}^\infty) \cong \mathbb{Z}[[x]]$（形式幂级数环），两者结构截然不同。谱序列在此不退化，且收敛到 $K^0$ 的过滤而非 $E_\infty$ 页的直接读取。</p>
+
+<p>（2）当 $X$ 不是有限维 CW 复形时，谱序列的收敛性需要额外的完备性或有限性条件。Atiyah-Hirzebruch 原始论文中处理的是有限维复形的情况；对无限维情形，需要使用谱的收敛性理论（如 Boardman 条件）。</p>
+
+<p>（3）微分 $d_2: E_2^{p,q} \to E_2^{p+2, q-1}$ 的计算并非总是平凡的。例如，对 $X = \mathbb{CP}^2$，AHSS 的 $d_2$ 微分在 $E_2^{0,0} = \mathbb{Z}$ 到 $E_2^{2,-1} = 0$ 上平凡，但在更高页可能非平凡。具体地，$\mathbb{CP}^2$ 的 $d_2$ 微分将 $H^2(\mathbb{CP}^2; \mathbb{Z}) \cong \mathbb{Z}$ 映到 $H^4(\mathbb{CP}^2; \mathbb{Z}) \cong \mathbb{Z}$ 的 $x^2$ 倍，其中 $x$ 为 $H^2$ 的生成元。这一微分实际上为零（因为 $K^0(\mathbb{CP}^2) \cong \mathbb{Z}^3$ 的秩与 $H^{\mathrm{even}}(\mathbb{CP}^2; \mathbb{Z}) \cong \mathbb{Z}^3$ 一致，且谱序列在此退化）。</p>
+
+<h4>四、Chern 特征同构的适用范围</h4>
+
+<p>Chern 特征是同调 K-理论的核心表示定理，连接 K-理论与普通上同调。但其适用范围存在严格限制。</p>
+
+<p><strong>Chern 特征同构</strong>：对紧 Hausdorff 空间 $X$，Chern 特征诱导有理系数同构</p>
+$$\mathrm{ch} \otimes \mathrm{id}_{\mathbb{Q}}: K^0(X) \otimes \mathbb{Q} \xrightarrow{\sim} H^{\mathrm{even}}(X; \mathbb{Q}),$$
+<p>其中 $H^{\mathrm{even}}(X; \mathbb{Q}) = \bigoplus_{n} H^{2n}(X; \mathbb{Q})$。</p>
+
+<p><strong>失效条件</strong>：</p>
+
+<p>（1）整系数情形不成立。Chern 特征在整系数下不是同构，而仅是环同态。具体地，$\mathrm{ch}: K^0(X) \to H^{\mathrm{even}}(X; \mathbb{Z})$ 的像可能只是 $H^{\mathrm{even}}(X; \mathbb{Z})$ 的一个子群，且存在挠率问题。例如，对透镜空间 $L(5,1) = S^5 / \mathbb{Z}_5$，其 $K^0$ 群包含挠率元素，而 Chern 特征映射到上同调时，挠率部分可能消失或映射到不同的挠率子群。</p>
+
+<p>（2）对非紧空间，Chern 特征需要适当推广。Atiyah-Singer 指标定理中使用的 Chern 特征是针对紧流形上的指标问题定义的；对一般非紧空间，需要使用带紧支集的上同调或 C*-代数 K-理论中的 Chern 特征。</p>
+
+<p>（3）Chern 特征与 Adams 运算的兼容性。Adams 运算 $\psi^k: K^0(X) \to K^0(X)$ 在上同调侧对应 Steenrod 幂运算与 Cup 积的组合。具体地，$\mathrm{ch}(\psi^k(x))$ 与 $\mathrm{ch}(x)$ 的关系由 Adams 操作在模 $p$ 上同调中的表达给出。忽略这一兼容性会导致在计算稳定同伦论中的 Adams 谱序列时出现错误。</p>
+
+<p><strong>数字例子</strong>：对 $X = S^2$，$K^0(S^2) \cong \mathbb{Z}^2$（秩映射与 $c_1$ 映射），$H^{\mathrm{even}}(S^2; \mathbb{Z}) \cong \mathbb{Z} \oplus \mathbb{Z}$（$H^0 \oplus H^2$）。Chern 特征 $\mathrm{ch}(E) = \mathrm{rank}(E) + c_1(E)$ 给出同构 $\mathbb{Z}^2 \to \mathbb{Z} \oplus \mathbb{Z}$。但对 $X = S^3$，$K^0(S^3) = 0$（因为 $\tilde{K}^0(S^3) = 0$），而 $H^{\mathrm{even}}(S^3; \mathbb{Z}) = H^0(S^3; \mathbb{Z}) \cong \mathbb{Z}$。Chern 特征映射 $0 \to \mathbb{Z}$，显然不是同构。有理系数下 $K^0(S^3) \otimes \mathbb{Q} = 0$，$H^{\mathrm{even}}(S^3; \mathbb{Q}) = \mathbb{Q}$，仍然不是同构——这是因为 $S^3$ 的偶数维上同调仅有 $H^0$，而 K-理论的约化群为零。这揭示了一个微妙点：Chern 特征同构要求空间的上同调与 K-理论在"偶数部分"匹配，而球面 $S^{2k+1}$ 的偶数维上同调与 K-理论并不匹配。</p>
+
+<h4>五、向量丛分类定理的适用范围</h4>
+
+<p>K-理论的可表性定理 $K^0(X) \cong [X, \mathbb{Z} \times BU]$ 依赖于向量丛的分类定理，而分类定理本身有严格的拓扑条件。</p>
+
+<p><strong>分类定理</strong>：对任意紧 Hausdorff 空间 $X$，秩 $n$ 复向量丛的同构类与同伦类 $[X, Gr_n(\mathbb{C}^\infty)]$ 一一对应，其中 $Gr_n(\mathbb{C}^\infty)$ 是无穷维 Grassmann 流形。稳定化后，$K^0(X) \cong [X, \mathbb{Z} \times BU]$，其中 $BU = \bigcup_n Gr_n(\mathbb{C}^\infty)$。</p>
+
+<p><strong>失效条件</strong>：</p>
+
+<p>（1）$X$ 必须是紧 Hausdorff 空间（或属于适当范畴，如紧生成空间）。对一般拓扑空间，向量丛的分类定理可能不成立。例如，对某些非紧、非 Hausdorff 空间，向量丛可能不满足局部平凡性，从而无法用映射分类。</p>
+
+<p>（2）分类定理对实向量丛给出不同的结果。实向量丛的分类空间是 $BO = \bigcup_n Gr_n(\mathbb{R}^\infty)$，对应的 K-理论是实 K-理论 $KO^0(X) \cong [X, \mathbb{Z} \times BO]$。混淆复 K-理论与实 K-理论会导致 Bott 周期性的错误应用：复 K-理论的 Bott 周期为 2，而实 K-理论的 Bott 周期为 8。</p>
+
+<p>（3）对参数空间或纤维化情形，K-理论需要推广到 K-理论谱或 Baas-Sullivan 理论。简单地将 $K^0(X)$ 等同于 $[X, \mathbb{Z} \times BU]$ 仅在 $X$ 为紧 Hausdorff 空间时成立；对纤维化 $p: E \to B$，需要使用 Atiyah-Singer 的指标理论框架，其中 $K$-理论沿纤维的推送映射（Gysin 映射）需要 Spin$^c$ 结构或更弱的条件。</p>
+
+<h4>六、常见误用汇总表</h4>
+
+<table>
+<thead>
+<tr>
+<th>误用类型</th>
+<th>错误表述</th>
+<th>正确表述</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>信息丢失</td>
+<td>$K^0(X)$ 的元素等同于向量丛同构类</td>
+<td>$K^0(X)$ 的元素是稳定等价类（虚拟丛）</td>
+<td>不同构的丛可能代表相同 K-理论类</td>
+</tr>
+<tr>
+<td>Bott 周期性</td>
+<td>$K^0(X) \cong K^{-2}(X)$ 作为环同构</td>
+<td>仅作为交换群同构成立，环结构有符号变化</td>
+<td>张量积计算错误</td>
+</tr>
+<tr>
+<td>Chern 特征</td>
+<td>$\mathrm{ch}: K^0(X) \to H^{\mathrm{even}}(X; \mathbb{Z})$ 是同构</td>
+<td>仅在有理系数下是同构，整系数存在挠率问题</td>
+<td>挠率元素被忽略</td>
+</tr>
+<tr>
+<td>分类定理</td>
+<td>$K^0(X) \cong [X, \mathbb{Z} \times BU]$ 对任意拓扑空间成立</td>
+<td>要求 $X$ 为紧 Hausdorff 空间（或适当范畴）</td>
+<td>非紧空间上定义失效</td>
+</tr>
+<tr>
+<td>实/复混淆</td>
+<td>复 K-理论的 Bott 周期为 8</td>
+<td>复 K-理论 Bott 周期为 2，实 K-理论为 8</td>
+<td>周期性计算完全错误</td>
+</tr>
+<tr>
+<td>谱序列收敛</td>
+<td>AHSS 对任意空间都收敛</td>
+<td>需要有限维 CW 复形或额外完备性条件</td>
+<td>无限维空间上收敛性不保证</td>
+</tr>
+</tbody>
+</table>
+
+<p>上述失效条件与误用揭示了拓扑 K-理论的一个根本特征：它的强大力量来自于抽象化与稳定化，但这种抽象化也设定了严格的适用边界。在实际应用中，必须始终检查空间的条件（紧性、Hausdorff 性、维数）、系数的选择（整系数还是有理系数）、以及结构的兼容性（群结构还是环结构）。只有在这些条件得到满足时，K-理论的计算工具（Bott 周期性、Chern 特征、AHSS）才能给出可靠的结果。</p>

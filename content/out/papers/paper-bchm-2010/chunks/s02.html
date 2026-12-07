@@ -1,0 +1,118 @@
+<h3>二、核心思想与架构：把什么换成了什么</h3>
+
+<h4>2.1 从 Mori 到 BCHM：范式转移</h4>
+
+<p>极小模型程序 (MMP) 的核心目标是：给定一对 $(X, \Delta)$，其中 $X$ 是定义在特征零代数闭域 $k$ 上的正规射影簇，$\Delta$ 是有效 $\mathbb{R}$-除子，通过有限步双有理变换（翻转与纤维型收缩）将 $(X, \Delta)$ 化为一个 $(X', \Delta')$，使得 $K_{X'} + \Delta'$ 满足某种"好"的条件——最理想的是 nef（数值半正），即对所有曲线 $C \subset X'$ 都有 $C \cdot (K_{X'} + \Delta') \geq 0$。在 BCHM 之前，这一目标仅在三重维数下由 Mori (1982) 和 Kollmorgen-Miyanoka-Kawamata (1988) 等人的工作完成，而在高维中仅在附加假设下成立，最关键的附加假设是 $K_X + \Delta$ 的大性 (big-ness)。</p>
+
+<p>BCHM 的核心范式转移可以概括为一句话：<strong>把"对数一般型"情形从"大性假设"的庇护中解放出来，仅凭大度条件 $\kappa(X, K_X + \Delta) = \dim X$ 就证明极小模型的存在性。</strong>更精确地说，论文证明了以下主定理：</p>
+
+<p>$$\textbf{定理 (BCHM, 主定理).} \text{ 设 } X \text{ 是 } n \text{ 维正规射影簇，}\Delta \text{ 是有效 } \mathbb{R}\text{-除子，若 } \kappa(X, K_X + \Delta) = n\text{，则 } (X, \Delta) \text{ 的极小模型存在。即存在双有理映射 } f: X' \dashrightarrow X \text{ 使得 } K_{X'} + \Delta' \text{ 是 nef 的。}$$</p>
+
+<p>这里的关键变化在于"换掉了什么"。在早期的 MMP 框架中，处理一般型情形的标准策略依赖于 $K_X + \Delta$ 的大性来调用基类定理 (base point free theorem) 或 Mori 弯曲线引理来直接构造收缩。BCHM 的策略不再假设大性，而是将问题分解为若干子情形，每个子情形利用不同的技术工具处理。这种分解本身构成了论文最深层的架构创新。</p>
+
+<h4>2.2 核心策略：典范环有限生成性作为枢纽</h4>
+
+<p>BCHM 的整个论证可以归结为一个更深的结构性命题：对数一般型对的典范环 (canonical ring) 是有限生成的。具体而言，定义典范环为</p>
+
+$$R(K_X + \Delta) = \bigoplus_{m \geq 0} H^0(X, \lfloor m(K_X + \Delta) \rfloor),$$$$
+
+<p>其中 $\lfloor \cdot \rfloor$ 表示取整部运算。若 $R(K_X + \Delta)$ 是有限生成的 $\mathcal{O}_X$-代数，则 $\operatorname{Proj} R(K_X + \Delta)$ 给出了 $(X, \Delta)$ 的典范模型 (canonical model)，而进一步的最小化则给出极小模型。因此，有限生成性是最小模型存在性的充分条件。</p>
+
+<p>论文证明了以下关键结果：</p>
+
+<p>$$\textbf{定理 (BCHM).} \text{ 设 } (X, \Delta) \text{ 如上，且 } \kappa(X, K_X + \Delta) = n\text{。则 } R(K_X + \Delta) \text{ 是有限生成的。}$$</p>
+
+<p>这个定理的证明策略是归纳的：对维数 $n$ 做归纳。$n = 1, 2$ 的情形是经典的。归纳步骤的核心是将 $n$ 维问题归约到更低维数或更简单的对。这一归约通过以下机制实现：</p>
+
+<h4>2.3 归约路径：从一般型到端簇</h4>
+
+<p>论文处理一般型情形的核心归约路径可以描述为以下层次结构：</p>
+
+<p><strong>第一层：系数扰动与有下界化。</strong>给定 $\Delta = \sum_{i} d_i D_i$，其中 $D_i$ 是素除子，$d_i \in [0, 1]$。若系数 $d_i$ 可以任意接近零，则直接处理会很困难。Shokurov 的有理性 (rationess) 思想指出：在有限生成性问题中，可以将系数扰动到一组固定的有理数集合中，使得问题等价。具体而言，对任意 $\epsilon > 0$，存在有限集 $D(\epsilon) \subset \mathbb{Q} \cap [0, 1]$，使得若 $\Delta$ 的系数属于 $D(\epsilon)$，则有限生成性可以从系数属于 $D(\epsilon')$（$\epsilon' > \epsilon$）的情形推出。这一技术将问题归约为系数有正下界的情形。</p>
+
+<p><strong>第二层：$K_X + \Delta$ 大时的有效基类定理。</strong>当 $K_X + \Delta$ 是大除子时，BCHM 的配套论文 [BCHM, Theorem 1.2] 证明了有效基类定理：存在仅依赖于 $n$ 和 $\epsilon$（系数下界）的正整数 $m$，使得 $m(K_X + \Delta)$ 有基类点。这直接给出了典范环的有限生成性。论文未给出统一数值 $m$ 的有效界，但存在性本身已足够。</p>
+
+<p><strong>第三层：端簇上的 adjunction 与归纳。</strong>当 $K_X + \Delta$ 不是大除子但 $\kappa(X, K_X + \Delta) = n$ 时，需要利用 log canonical centers（对数典型中心）的结构。设 $S$ 是 $(X, \Delta)$ 的一个 log canonical center，则可以通过 adjunction 公式</p>
+
+$$K_S + \Delta_S = (K_X + \Delta)|_S,$$
+
+<p>将对 $(X, \Delta)$ 的分析归约到对 $(S, \Delta_S)$ 的分析。由于 $\dim S < \dim X$（在非平凡情形下），归纳假设适用。这一 adjunction 迭代是论文中最技术化的部分之一，需要处理 $S$ 可能奇异以及 $\Delta_S$ 的系数可能超过 1 的问题。</p>
+
+<p><strong>第四层：翻转序列的终止性。</strong>即使典范环有限生成，仍需证明从 $(X, \Delta)$ 到典范模型的 MMP 步骤在有限步内终止。这需要证明不存在无限长翻转序列。论文利用 $\epsilon$-log terminal 奇点的性质和系数扰动技术来保证终止性。具体而言，对任意 $\epsilon > 0$，$\epsilon$-log terminal 对上的 MMP 步骤在有限步内终止（这由 Birkar-Shokurov 型结果保证），而系数扰动将一般情形归约到此。</p>
+
+<h4>2.4 架构总览与模块分解</h4>
+
+<p>下面以表格形式总结论文的整体架构，列出每个模块的输入、输出、关键技术与失效条件：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>输入</th>
+<th>输出</th>
+<th>关键技术</th>
+<th>失效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>系数扰动</td>
+<td>$\Delta$ 系数任意于 $[0,1]$</td>
+<td>$\Delta$ 系数属于有限集 $D(\epsilon)$</td>
+<td>Shokurov 有理性；扰动引理</td>
+<td>特征零假设失效时（正特征中扰动不保持有限生成性）</td>
+</tr>
+<tr>
+<td>有效基类定理</td>
+<td>$K_X + \Delta$ 大，系数有下界 $\epsilon$</td>
+<td>$m(K_X + \Delta)$ 基类点 free，$m$ 仅依赖 $n, \epsilon$</td>
+<td>Shokurov 非消失定理；BCHM 配套论文</td>
+<td>系数无正下界时不适用</td>
+</tr>
+<tr>
+<td>Adjunction 迭代</td>
+<td>$(X, \Delta)$ 非大但 $\kappa = n$</td>
+<td>归约到 $(S, \Delta_S)$，$\dim S < n$</td>
+<td>log canonical centers 的 adjunction 公式</td>
+<td>$S$ 上 adjunction 系数可能 $\geq 1$，需额外处理</td>
+</tr>
+<tr>
+<td>翻转终止性</td>
+<td>$K_{X_i} + \Delta_i$ 非 nef 的 MMP 步骤</td>
+<td>有限步终止于 nef 模型</td>
+<td>$\epsilon$-log terminal 性质；系数扰动</td>
+<td>无系数下界时可能不终止（已知三维反例的类比）</td>
+</tr>
+<tr>
+<td>有限生成性综合</td>
+<td>上述模块的组合</td>
+<td>$R(K_X + \Delta)$ 有限生成</td>
+<td>归纳法；模块串联</td>
+<td>$\kappa(X, K_X + \Delta) < n$ 时不适用（需 Birkar 2012）</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>2.5 与前期工作的对比：换掉了什么假设</h4>
+
+<p>为了更清楚地理解 BCHM 的架构创新，我们将其与前期关键工作做对比。Mori (1982) 证明了三维情形下翻转的存在性，其核心工具是弯曲线引理 (bend-and-break)，依赖于 $\mathbb{P}^1$ 上有理曲线的几何。Kawamata (1992) 推广了 Shokurov 的非消失定理到 log terminal 情形。然而，从三维到高维的推广面临根本性困难：</p>
+
+<ul>
+<li><strong>弯曲线引理的维数依赖：</strong>在 $n \geq 4$ 时，通过弯曲线得到的极值射线可能与除子不相交，无法直接用于构造收缩。</li>
+<li><strong>奇点消解的复杂性：</strong>高维中 log terminal 奇点的结构远比三维复杂，无法用曲面方法处理。</li>
+<li><strong>系数无下界问题：</strong>当 $\Delta$ 的系数可以任意小时，log terminal 条件变得非常弱，MMP 步骤可能不终止。</li>
+</ul>
+
+<p>BCHM 的解决方案是将上述三个困难分别用三个独立的技术模块处理：系数扰动解决第三个问题，adjunction 与归纳解决第一个问题（通过降维），有效基类定理与 Shokurov 有理性解决第二个问题（通过绕开直接的奇点分析）。这种模块化的架构使得每个模块可以独立验证，也便于后续工作的改进。</p>
+
+<h4>2.6 失效条件与边界</h4>
+
+<p>论文的核心结果有明确的适用边界。首先，底域必须是特征零的代数闭域。在正特征中，即使 $K_X + \Delta$ 是大除子，有限生成性也未被证明（尽管某些特殊情形已知）。其次，结果要求 $\kappa(X, K_X + \Delta) = \dim X$，即对数一般型条件。若 $\kappa(X, K_X + \Delta) < \dim X$，则问题分为对数 Fano 型和纤维型两个子情形，需要 Birkar (2012) 的独立工作。第三，论文不提供有效界：极小模型的存在性是纯存在性结果，不给出构造性算法或 MMP 步数的上界。这意味着虽然理论上极小模型存在，但实际构造可能需要不可控的计算量。</p>
+
+<p>综合来看，BCHM 的核心思想可以浓缩为以下公式化的逻辑链条：</p>
+
+$$\kappa(X, K_X + \Delta) = n \implies R(K_X + \Delta) \text{ 有限生成} \implies \text{典范模型存在} \implies \text{极小模型存在}$$$$
+
+<p>其中每一步蕴含都是确定性的：有限生成性通过 Proj 构造给出典范模型，而典范模型到极小模型的过渡通过取 $\operatorname{Proj}$ 上 $K_{X'} + \Delta'$ 的 nef 包络实现。整条逻辑链的强度取决于有限生成性证明的可靠性，而这正是论文超过一百页篇幅所要建立的核心内容。这一架构的完成，标志着极小模型程序在特征零代数闭域上的全面成立，为任意维数代数簇的双有理分类提供了坚实的理论基础，也为后续连接模空间理论、有理性问题与算术几何的应用打开了全新的空间。</p>

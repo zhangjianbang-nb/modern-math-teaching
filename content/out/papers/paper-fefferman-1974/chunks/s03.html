@@ -1,0 +1,142 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>Fefferman 1974 年论文的核心成果可以浓缩为一个关于 Bergman 核边界渐近行为的主公式，以及由此推导出的双全纯映射边界正则性定理。本节将逐一拆解主公式中每个符号的精确含义，给出变量的完整参数表，梳理从定义函数到最终正则性结论的推导脉络，并明确公式的适用边界与失效条件。</p>
+
+<h4>3.1 主公式的精确形式与逐符号解释</h4>
+
+<p>设 $\Omega \subset \mathbb{C}^n$ 为具有光滑边界的有界严格伪凸域，$\rho$ 为 $\Omega$ 的光滑定义函数，即 $\rho \in C^\infty(\text{邻域 of } \partial\Omega)$，满足 $\Omega = \{z : \rho(z) < 0\}$，$\partial\Omega = \{z : \rho(z) = 0\}$，且在边界上 $d\rho$ 非零。在此条件下，Bergman 核 $K_\Omega(z,w)$ 的对角值 $K_\Omega(z,z)$ 在边界附近具有如下渐近展开：</p>
+
+$$K_\Omega(z,z) \sim \frac{c_n}{\rho(z)^{n+1}} + \frac{b(z)}{\rho(z)^n} + O(\rho(z)^{-(n-1)})$$
+
+<p>这里 $\sim$ 表示当 $\rho(z) \to 0^-$（即 $z$ 从 $\Omega$ 内部趋近边界 $\partial\Omega$）时的渐近等价关系。下面逐符号解释：</p>
+
+<p><strong>$K_\Omega(z,w)$</strong>：域 $\Omega$ 上的 Bergman 核，定义为 $L^2_h(\Omega)$（$\Omega$ 上平方可积全纯函数构成的 Hilbert 空间）的再生核。其定义性质为：对任意 $f \in L^2_h(\Omega)$，有 $f(z) = \int_\Omega K_\Omega(z,w) f(w)\, dV(w)$，其中 $dV$ 为 $\mathbb{C}^n \cong \mathbb{R}^{2n}$ 上的 Lebesgue 体积元。Bergman 核由域唯一确定，且在双全纯映射下具有确定的变换律。</p>
+
+<p><strong>$\rho(z)$</strong>：域 $\Omega$ 的光滑定义函数。严格伪凸性要求 Levi 形式在边界上正定，即对边界上每一点 $p \in \partial\Omega$ 和任意非零切向量 $\xi$，有 $\sum_{j,k} \frac{\partial^2 \rho}{\partial z_j \partial \bar{z}_k}(p)\, \xi_j \bar{\xi}_k > 0$。定义函数不唯一（可用光滑正函数复合），但渐近展开的首项系数 $c_n$ 与定义函数的选取无关。</p>
+
+<p><strong>$c_n$</strong>：仅依赖维数 $n$ 的普适常数。对于单位球 $B^n$，可以精确计算 $c_n$ 的值。具体地，$c_n$ 与球面体积和 $\pi$ 的幂次相关，在标准归一化下 $c_n = \frac{n!}{\pi^n}$（此值依赖于 Bergman 核的归一化约定，不同文献可能有因子差异，论文未给出统一数值，但维数依赖性是关键）。</p>
+
+<p><strong>$b(z)$</strong>：定义在边界邻域内的光滑函数，由定义函数 $\rho$ 的几何信息（如 Levi 曲率、边界曲率的更高阶项）决定。$b(z)$ 在边界上一般不恒为零，它编码了域边界几何的局部信息。若 $\Omega$ 为严格 convex 的椭球，$b(z)$ 可由 $\rho$ 的二阶和三阶导数显式表达。</p>
+
+<p><strong>$O(\rho(z)^{-(n-1)})$</strong>：余项，表示当 $\rho(z) \to 0$ 时，剩余部分的增长阶不超过 $\rho(z)^{-(n-1)}$。这意味着渐近展开的前两项主导了 $K_\Omega(z,z)$ 在边界附近的奇异性结构。</p>
+
+<h4>3.2 变量完整参数表</h4>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值范围/约束</th>
+<th>维度/类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$K_\Omega(z,w)$</td>
+<td>域 $\Omega$ 上的 Bergman 核（再生核）</td>
+<td>$z, w \in \Omega$；全纯-反全纯型</td>
+<td>$\Omega \times \Omega \to \mathbb{C}$</td>
+</tr>
+<tr>
+<td>$K_\Omega(z,z)$</td>
+<td>Bergman 核的对角值</td>
+<td>$z \in \Omega$；实正值，$\rho(z) \to 0$ 时趋于 $+\infty$</td>
+<td>$\Omega \to \mathbb{R}_{>0}$</td>
+</tr>
+<tr>
+<td>$\rho(z)$</td>
+<td>域 $\Omega$ 的光滑定义函数</td>
+<td>$\rho \in C^\infty$；$\Omega = \{\rho < 0\}$；边界上 Levi 形式正定</td>
+<td>$\mathbb{C}^n \to \mathbb{R}$</td>
+</tr>
+<tr>
+<td>$c_n$</td>
+<td>仅依赖维数的普适常数</td>
+<td>与定义函数选取无关；仅依赖 $n \geq 1$</td>
+<td>$\mathbb{R}_{>0}$（正实常数）</td>
+</tr>
+<tr>
+<td>$b(z)$</td>
+<td>由边界几何决定的光滑系数</td>
+<td>$b \in C^\infty(\overline{\Omega})$；依赖于 $\rho$ 的高阶导数</td>
+<td>$\Omega \to \mathbb{R}$</td>
+</tr>
+<tr>
+<td>$n$</td>
+<td>复维数</td>
+<td>$n \geq 1$（$n=1$ 退化为单复变 Riemann 映射定理）</td>
+<td>$\mathbb{Z}_{\geq 1}$</td>
+</tr>
+<tr>
+<td>$f: \Omega \to \Omega'$</td>
+<td>双全纯映射</td>
+<td>$f$ 全纯且双射，$f^{-1}$ 也全纯</td>
+<td>$\Omega \to \Omega'$（全纯同构）</td>
+</tr>
+<tr>
+<td>$\Omega, \Omega'$</td>
+<td>$\mathbb{C}^n$ 中的严格伪凸有界域</td>
+<td>边界 $C^\infty$ 光滑；Levi 形式正定</td>
+<td>$\mathbb{C}^n$ 的开子集</td>
+</tr>
+<tr>
+<td>$J_f(z)$</td>
+<td>$f$ 的复 Jacobian 行列式</td>
+<td>$\det\left(\frac{\partial f_i}{\partial z_j}\right)$；在 $\Omega$ 内非零</td>
+<td>$\Omega \to \mathbb{C}^*$</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>3.3 推导脉络：从 Bergman 核到边界正则性</h4>
+
+<p>Fefferman 定理的推导可以分解为以下逻辑链条，每一步都有明确的数学对象和条件。</p>
+
+<p><strong>第一步：Bergman 核的边界渐近展开。</strong>这一步的基础工作来自 Bergman 本身对单位球的精确计算，以及后续 Kohn、Rossi 等人对一般严格伪凸域的推广。关键输入是：若 $\Omega$ 严格伪凸且边界光滑，则 $K_\Omega(z,z)$ 作为 $\rho(z)$ 的函数在 $\rho(z) \to 0^-$ 时有确定的 Laurent 型展开。这一展开的推导依赖于将 $K_\Omega(z,z)$ 表达为 $\Omega$ 上 $\bar{\partial}$-Neumann 问题的解算子，再利用椭圆正则性理论获得边界附近的局部渐近。严格伪凸性保证了 $\bar{\partial}$-Neumann 算子 $N$ 在边界处的适当行为。</p>
+
+<p><strong>第二步：Bergman 核的双全纯变换律。</strong>设 $f: \Omega \to \Omega'$ 为双全纯映射，则 Bergman 核满足变换公式：</p>
+
+$$K_\Omega(z,w) = K_{\Omega'}(f(z), f(w)) \cdot \det J_f(z) \cdot \overline{\det J_f(w)}$$
+
+<p>这个公式的推导直接来自再生核的定义和变量替换。具体地，$L^2_h(\Omega')$ 上的内积通过 $f$ 拉回到 $\Omega$ 上，Jacobian 因子 $\det J_f$ 恰好补偿了体积元的变换。这个变换律是双全纯不变量，它将两个域的 Bergman 核联系起来。</p>
+
+<p><strong>第三步：比较两域的核奇异性。</strong>取对角值 $z = w$，变换律变为：</p>
+
+$$K_\Omega(z,z) = K_{\Omega'}(f(z), f(z)) \cdot |\det J_f(z)|^2$$
+
+<p>将第一步的渐近展开代入两侧：左侧为 $c_n \rho(z)^{-(n+1)} + \cdots$，右侧为 $c_n \rho'(f(z))^{-(n+1)} |\det J_f(z)|^2 + \cdots$，其中 $\rho'$ 为 $\Omega'$ 的定义函数。这建立了 $\rho(z)$、$\rho'(f(z))$ 与 $|\det J_f(z)|^2$ 之间的精确渐近关系。</p>
+
+<p><strong>第四步：证明 Jacobian 行列式在边界非退化。</strong>这是整个证明的技术核心。Fefferman 的关键观察是：由第三步的等式，$|\det J_f(z)|^2$ 在边界上的行为由 $\rho(z)$ 与 $\rho'(f(z))$ 的比值控制。利用严格伪凸性和定义函数的光滑性，可以证明这个比值在边界上趋于正有限极限，从而 $|\det J_f(z)|$ 在边界上不为零也不为无穷。这意味着 $\det J_f$ 可以连续延拓到边界且非零。</p>
+
+<p><strong>第五步：应用隐函数定理获得光滑性。</strong>一旦 Jacobian 行列式在边界非退化，$f$ 在边界附近的局部逆映射存在且光滑。结合 $f$ 在内部全纯（因此 $C^\infty$）以及边界延拓的连续性，可以逐步提升正则性：首先得到 $f$ 是 $C^1$ 微分同构，然后利用全纯性与椭圆正则性自举得到 $C^\infty$ 光滑性。最终结论是：$f$ 光滑延拓到 $\overline{\Omega}$，且边界延拓 $f|_{\partial\Omega}: \partial\Omega \to \partial\Omega'$ 是 $C^\infty$ 微分同构。</p>
+
+<h4>3.4 具体实例验证：单位球 $B^2$</h4>
+
+<p>以 $n=2$ 为例进行数值验证。设 $\Omega = B^2 = \{z \in \mathbb{C}^2 : |z_1|^2 + |z_2|^2 < 1\}$，定义函数 $\rho(z) = |z|^2 - 1$。$B^2$ 的 Bergman 核有精确表达式：</p>
+
+$$K_{B^2}(z,w) = \frac{1}{\pi^2}(1 - \langle z, w \rangle)^{-3}$$
+
+<p>注意此处 $n=2$，故幂次为 $n+1=3$。取对角值 $w = z$：</p>
+
+$$K_{B^2}(z,z) = \frac{1}{\pi^2}(1 - |z|^2)^{-3}$$
+
+<p>当 $|z| \to 1^-$ 时，$1 - |z|^2 = -\rho(z) \to 0^+$，因此 $K_{B^2}(z,z) = \frac{1}{\pi^2}(-\rho(z))^{-3} = \frac{1}{\pi^2}|\rho(z)|^{-3}$。这精确符合主公式中 $\rho(z)^{-(n+1)} = \rho(z)^{-3}$ 的阶数。首项系数为 $\frac{1}{\pi^2}$，对应 $c_2 = \frac{1}{\pi^2}$（在此归一化约定下）。由于 $B^2$ 是"最规则"的严格伪凸域，其定义函数 $\rho = |z|^2 - 1$ 为实多项式，次项系数 $b(z)$ 在此情形下为零（展开是精确的 Laurent 级数，无低阶修正项），这体现了单位球的特殊对称性。</p>
+
+<p>对于 $B^2$ 的任意自同构（双全纯自映射），由经典结果知必为 Möbius 变换与酉群的复合，这些映射显然是 $C^\infty$ 光滑的，与 Fefferman 定理的结论一致。</p>
+
+<h4>3.5 公式的失效条件与适用范围</h4>
+
+<p>主公式及其推导链条在以下条件下失效或需要根本性修改：</p>
+
+<p><strong>条件一：边界正则性降低。</strong>若定义函数 $\rho$ 仅为 $C^k$ 光滑（$k$ 为有限正整数），则 Bergman 核的渐近展开只能进行到 $O(\rho^{-(n+1-k')})$ 的精度（具体阶数依赖于 $k$ 与维数的关系），余项控制减弱。此时 Fefferman 定理退化为：双全纯映射仅 $C^k$ 光滑延拓到边界，而非 $C^\infty$。这一退化是定量的——边界的 $C^k$ 正则性直接传递为映射的 $C^k$ 正则性。</p>
+
+<p><strong>条件二：伪凸性退化。</strong>若 Levi 形式在边界某点退化（即域仅为弱伪凸），则 $\bar{\partial}$-Neumann 问题失去椭圆正则性，Bergman 核的边界渐近展开不再具有主公式的形式。具体地，奇异性阶数可能从 $\rho^{-(n+1)}$ 变为更低的阶，或者展开本身不再存在（可能出现对数项或振荡行为）。D'Angelo 有限型域是典型的失效案例：虽然 Levi 形式在某方向退化，但存在有限阶的接触条件，此时需要 D'Angelo 1993 年的更精细分析。</p>
+
+<p><strong>条件三：无界域。</strong>若 $\Omega$ 无界，Bergman 空间 $L^2_h(\Omega)$ 可能为零空间（即不存在非零的平方可积全纯函数），此时 Bergman 核无定义。即使 Bergman 核存在，边界可能在无穷远处，渐近展开需要额外的衰减条件。</p>
+
+<p><strong>条件四：维数 $n=1$。</strong>当 $n=1$ 时，$\mathbb{C}^1$ 中的严格伪凸域即为单位圆盘（Riemann 映射定理），双全纯映射的边界正则性是经典结果（Schwarz 反射原理），Fefferman 的方法虽然形式上适用，但并非必要——单复变的情况由更初等的工具完全解决。</p>
+
+<p>综合而言，Fefferman 主公式的适用前提是：$\mathbb{C}^n$（$n \geq 2$）中的有界域、边界 $C^\infty$ 光滑、严格伪凸（Levi 形式正定）。在此框架下，Bergman 核的渐近展开 $K_\Omega(z,z) \sim c_n \rho(z)^{-(n+1)}$ 不仅是一个分析工具，更是连接域边界几何与内部全纯映射正则性的桥梁——边界的光滑性通过核函数的奇异性结构，精确地传递给了双全纯映射的边界行为，从而将 Poincaré 1907 年的离散刚性现象提升为连续的微分正则性定理。这一推导范式——利用全纯不变量的精确渐近行为来推导映射的正则性——深刻影响了此后半个世纪的复分析研究方向。</p>

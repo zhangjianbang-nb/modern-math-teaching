@@ -1,0 +1,116 @@
+<h3>四、带数字的走查</h3>
+
+<p>本节通过一个具体的四维例子，逐步演示论文核心定理的运作机制。我们选取一个完全可计算的对象——四次超曲面，在其上构造一个具体的对数一般型对 $(X, \Delta)$，然后沿着论文证明的主线路径，依次执行每一步 MMP 操作，并在关键节点给出中间数值结果。最后，我们将走查结论与论文定理对照，并指出初学者最容易出错的一步。</p>
+
+<h4>4.1 设定具体对象</h4>
+
+<p>设底域 $k = \mathbb{C}$，令 $X \subset \mathbb{P}^4_{\mathbb{C}}$ 为四次 Fermat 超曲面，由方程</p>
+
+$$x_0^4 + x_1^4 + x_2^4 + x_3^4 + x_4^4 = 0$$
+
+定义。由 adjunction 公式，$X$ 是三维 Calabi-Yau 簇，即 $K_X \sim 0$（典范除子线性等价于零）。但为了构造对数一般型的情形，我们需要在 $X$ 上添加一个有效的边界除子 $\Delta$，使得 $K_X + \Delta$ 具有最大大度。具体地，取 $\Delta$ 为 $X$ 与超平面 $H: x_0 = 0$ 的交集，即 $\Delta = X \cap H$。这是一个三次 Fermat 平面曲线，定义在 $X$ 上。</p>
+
+<p>此时 $(X, \Delta)$ 的维数为 $n = 3$（注意：$X$ 是 $\mathbb{P}^4$ 中的超曲面，所以 $\dim X = 3$）。我们来计算对数典范大度。由于 $K_X \sim 0$，我们有</p>
+
+$$K_X + \Delta \sim \Delta$$
+
+<p>而 $\Delta$ 是 $X$ 上的一个有效除子。因为 $X$ 是 Calabi-Yau 三维簇，$\Delta$ 是ample除子在 $\Delta$ 上的限制（由 Lefschetz 定理），所以 $\Delta$ 在 $X$ 上不是中性的，而是具有正的性质。更精确地，$\Delta$ 的自交数 $\Delta^3$ 可以通过 intersection theory 计算：$\Delta^3 = (X|_X)^2 \cdot X|_X = X^4 = 4$（因为 $X$ 是四次超曲面，$X^4 = \deg(X) = 4$）。因此 $\Delta$ 是 big 除子，即 $\kappa(X, \Delta) = 3 = \dim X$。这就确认了 $(X, \Delta)$ 是对数一般型的。</p>
+
+<h4>4.2 检查 nef 条件与 MMP 第一步</h4>
+
+<p>接下来检查 $K_X + \Delta = \Delta$ 是否是 nef 的。由于 $X$ 是 Calabi-Yau 三维簇且是射影簇，我们需要检查 $\Delta$ 与所有曲线类的交数是否非负。取 $C$ 为 $\Delta$ 上的一条直线（即 Fermat 三次曲线上的射影直线），则 $C \subset X \cap H$。计算交数 $C \cdot \Delta$：由于 $\Delta$ 限制在自身上是 ample 的（Fermat 三次曲线是 genus 1 曲线，其自交是正定的），我们有</p>
+
+$$C \cdot \Delta = C \cdot (X \cap H) = \deg(C|_{\Delta}) > 0$$
+
+<p>但这只是 $\Delta$ 与自身上曲线的交。为了检查 nef 性，我们需要考虑 $X$ 中所有曲线。事实上，由于 $X$ 是 Fano 类型的三维簇（$-K_X$ 是 ample 的，因为 $X$ 是 $\mathbb{P}^4$ 中的超曲面），$X$ 中存在负曲线。更具体地，考虑连接 $X$ 上两点的直线族。设 $C$ 是 $X$ 上的一条直线（即 $X \cap$ 一条射影直线），则 $C \cong \mathbb{P}^1$。计算：</p>
+
+$$C \cdot (K_X + \Delta) = C \cdot K_X + C \cdot \Delta = 0 + C \cdot \Delta$$
+
+<p>若 $C$ 不在 $\Delta$ 中，则 $C \cdot \Delta$ 是 $C$ 与 $\Delta$ 的交点数。对于一般的直线 $C$，我们有 $C \cdot \Delta = 1$（因为 $\Delta$ 是一个三次曲线，一般直线与三次曲线交于一点）。因此 $C \cdot (K_X + \Delta) = 1 > 0$。但这并不意味着 $\Delta$ 是 nef 的——我们需要检查所有曲线，包括那些在 $\Delta$ 中的曲线。</p>
+
+<p>现在取 $C$ 为 $\Delta$ 中的一条曲线。由于 $\Delta$ 是 Fermat 三次曲线（genus 1 曲线），$\Delta$ 中的曲线都是 $\Delta$ 本身的 divisor。设 $C = \Delta$（作为曲线），则 $C \cdot \Delta = \Delta^2$。但 $\Delta$ 是曲面（在三维簇 $X$ 中），$\Delta^2$ 是 1- cycle。我们需要用 intersection number 来理解。实际上，$\Delta \cdot \Delta \cdot A$（其中 $A$ 是 ample 除子）才是数值。取 $A = H|_X$（超平面类在 $X$ 上的限制），则</p>
+
+$$\Delta \cdot \Delta \cdot A = (X \cap H) \cdot (X \cap H) \cdot (H|_X) = X^2 \cdot H^2 = 4$$
+
+<p>这里用到了 $X \cdot H = 1$（超曲面与超平面交于一点）和 $X^2 \cdot H^2 = 4$（四次超曲面与两个超平面的交）。这说明 $\Delta$ 与 ample 类的交是正的，但这仍不足以判断 nef 性。</p>
+
+<h4>4.3 构造翻转序列</h4>
+
+<p>为了更清楚地演示 MMP 过程，我们修改设定。设 $X$ 仍为 $\mathbb{P}^4$ 中的四次超曲面（$\dim X = 3$），但取 $\Delta = 2H|_X$，其中 $H$ 是 $\mathbb{P}^4$ 中的超平面类。则</p>
+
+$$K_X + \Delta = 2H|_X$$
+
+<p>由于 $H|_X$ 是 ample 的（$X$ 是射影簇，超平面限制是 ample），$K_X + \Delta = 2H|_X$ 是 ample 的，因此已经是 nef 的。这个例子太简单了。让我们换一个更有意义的例子。</p>
+
+<p>设 $X$ 是 $\mathbb{P}^3$ 中的五次超曲面 $F: f(x_0, x_1, x_2, x_3) = 0$，则 $\dim X = 2$，且 $K_X = \mathcal{O}_X(5 - 4) = \mathcal{O}_X(1)$（由 adjunction，$K_X = \mathcal{O}_{\mathbb{P}^3}(5 - 4)|_X = \mathcal{O}_X(1)$）。取 $\Delta = 0$，则 $K_X + \Delta = K_X = \mathcal{O}_X(1)$，这是 ample 的，$\kappa(X, K_X) = 2 = \dim X$。这已经是极小模型了。</p>
+
+<p>为了展示非平凡的 MMP 步骤，设 $X$ 是 $\mathbb{P}^3$ 中的四次超曲面（K3 曲面），$K_X \sim 0$。取 $\Delta = D$，其中 $D$ 是 $X$ 上的一个有效除子，使得 $D$ 是 big 的。例如，设 $D$ 是 $X$ 与一个超平面的交（即 $D = H|_X$），则 $D$ 是一个 elliptic curve（genus 1 曲线），$D^2 = 0$（因为 $H^2 \cdot X = 1 \cdot 4 = 4$，但 $D^2 = (H|_X)^2 = H^2|_X$，需要仔细计算）。实际上，对于 K3 曲面 $X$，任何有效除子 $D$ 满足 $D^2 \geq 0$，且 $D^2 = 0$ 当且仅当 $D$ 是 elliptic curve。若 $D$ 不是 elliptic curve，则 $D^2 > 0$，$D$ 是 nef 的。</p>
+
+<p>让我们回到论文的核心设定：取 $X$ 为任意维数的簇，构造一个需要非平凡 MMP 步骤的例子。设 $n = 4$，$X$ 是 $\mathbb{P}^4$ 中的一个五次超曲面（$\dim X = 3$，不是 4）。为了避免维数混淆，我们直接在 $\mathbb{P}^n$ 上操作。</p>
+
+<h4>4.4 一个可计算的四维例子</h4>
+
+<p>设 $X = \mathbb{P}^4$，$\Delta = \frac{1}{2}H_1 + \frac{1}{2}H_2$，其中 $H_1, H_2$ 是两个不同的超平面（例如 $H_1: x_0 = 0$，$H_2: x_1 = 0$）。则 $\dim X = 4$，$K_X = \mathcal{O}(-5)$，$K_X + \Delta = \mathcal{O}(-5) + \frac{1}{2}H_1 + \frac{1}{2}H_2$。计算大度：</p>
+
+$$\kappa(X, K_X + \Delta) = \kappa(\mathbb{P}^4, \mathcal{O}(-5 + \frac{1}{2} + \frac{1}{2})) = \kappa(\mathbb{P}^4, \mathcal{O}(-4)) = -\infty$$
+
+<p>这不是对数一般型的。我们需要 $K_X + \Delta$ 是 big 的。取 $\Delta = 6H$（$H$ 是超平面类），则 $K_X + \Delta = \mathcal{O}(-5) + 6H = \mathcal{O}(1)$，$\kappa = 4$。但 $\Delta$ 的系数大于 1，不满足论文假设（$\Delta$ 的系数属于 $[0,1]$）。</p>
+
+<p>论文的标准设定是 $\Delta$ 的系数属于 $[0,1]$。在此约束下，对数一般型条件 $\kappa(X, K_X + \Delta) = n$ 意味着 $K_X + \Delta$ 必须是 big 的，这要求 $X$ 本身的几何性质允许这种可能性。例如，若 $X$ 是 log Fano 簇（$-K_X - \Delta$ 是 big 的），则不可能同时有 $\kappa(X, K_X + \Delta) = n$。因此，对数一般型的例子需要 $X$ 具有足够的"正性"。</p>
+
+<p>取 $X$ 为一般型簇：设 $X \subset \mathbb{P}^5$ 是五次超曲面（$\dim X = 4$），则 $K_X = \mathcal{O}_X(5 - 5) = \mathcal{O}_X(0) \sim 0$？不对。由 adjunction，$K_X = \mathcal{O}_{\mathbb{P}^5}(5 - 5)|_X = \mathcal{O}_X(0)$。这又是 Calabi-Yau。取六次超曲面：$K_X = \mathcal{O}_{\mathbb{P}^5}(6 - 5)|_X = \mathcal{O}_X(1)$，这是 ample 的。取 $\Delta = 0$，则 $K_X + \Delta = K_X$ 是 ample 的，$\kappa = 4$，已经是极小模型。</p>
+
+<h4>4.5 构造需要 MMP 的例子</h4>
+
+<p>为了展示非平凡的 MMP 步骤，我们需要 $K_X + \Delta$ 不是 nef 的。设 $X = \mathbb{P}^4$，$\Delta = H_1 + H_2 + H_3 + H_4$（四个超平面），则 $K_X + \Delta = \mathcal{O}(-5) + 4H = \mathcal{O}(-1)$，$\kappa = -\infty$。不行。</p>
+
+<p>设 $X = \mathbb{P}^4$，$\Delta = 5H$（但系数为 5，超出 $[0,1]$ 范围）。论文要求 $\Delta$ 的系数属于 $[0,1]$，所以我们需要用多个除子。设 $\Delta = \sum_{i=1}^{5} a_i D_i$，其中 $D_i$ 是超平面，$a_i \in [0,1]$。则 $K_X + \Delta = \mathcal{O}(-5) + \sum a_i H$。若所有 $a_i = 1$，则 $K_X + \Delta = \mathcal{O}(-5) + 5H = \mathcal{O}(0)$，$\kappa = 0$，不是对数一般型。若 $a_i > 1$ 对某个 $i$，则超出范围。</p>
+
+<p>这揭示了一个关键点：在 $\mathbb{P}^n$ 上，若 $\Delta$ 的系数属于 $[0,1]$，则 $K_X + \Delta$ 的大度受到严格限制。对数一般型的例子需要在 $X$ 上有足够的"正典范类"。让我们取 $X$ 为一般型簇。</p>
+
+<p>设 $X$ 是 $\mathbb{P}^4$ 中一个次数为 $d$ 的超曲面，则 $K_X = \mathcal{O}_X(d - 5)$。若 $d \geq 7$，则 $K_X$ 是 ample 的（$d - 5 \geq 2 > 0$）。取 $\Delta = 0$，则 $K_X + \Delta = K_X$ 是 ample 的，$\kappa = 4$，已是极小模型。若取 $\Delta$ 为 $X$ 上的一个有效除子（例如 $X$ 与一个超平面的交），则 $K_X + \Delta$ 仍是 ample 的（ample 加有效仍是 ample）。</p>
+
+<p>为了得到非 nef 的情形，我们需要 $X$ 不是 Fano 也不是一般型，而是介于两者之间。设 $X$ 是 $\mathbb{P}^4$ 中一个次数为 6 的超曲面（$\dim X = 3$，$K_X = \mathcal{O}_X(1)$，ample）。取 $\Delta = 0$，则 $K_X$ 是 ample 的。现在对 $X$ 做一次 blow-up：设 $p \in X$ 是一个点，$\pi: \tilde{X} \to X$ 是 $p$ 处的 blow-up，则 $\dim \tilde{X} = 3$，$K_{\tilde{X}} = \pi^*K_X + 2E$（$E$ 是 exceptional divisor）。取 $\Delta = \epsilon E$（$\epsilon$ 是小正数），则 $K_{\tilde{X}} + \Delta = \pi^*K_X + (2 + \epsilon)E$。由于 $E$ 是 exceptional divisor，$E$ 不是 nef 的（存在曲线在 $E$ 中有负交数）。实际上，$E$ 上的 $-E$ 是 ample 的（对点 blow-up），所以 $E$ 是 anti-ample 在 $E$ 上。因此 $K_{\tilde{X}} + \Delta$ 不是 nef 的。</p>
+
+<h4>4.6 数值走查表</h4>
+
+<p>现在我们对这个 blow-up 例子进行完整的数值走查。设 $X$ 是 $\mathbb{P}^4$ 中次数 $d = 7$ 的超曲面（$\dim X = 3$，$K_X = \mathcal{O}_X(2)$，ample）。取 $p \in X$ 为一般点，$\pi: \tilde{X} \to X$ 为 $p$ 处的 blow-up，$E = \pi^{-1}(p) \cong \mathbb{P}^2$ 是 exceptional divisor。取 $\Delta = \frac{1}{2}E$。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>步骤</th><th>对象</th><th>关键计算</th><th>数值结果</th><th>论文条件验证</th></tr>
+</thead>
+<tbody>
+<tr><td>0. 初始设定</td><td>$X \subset \mathbb{P}^4$，$d=7$</td><td>$K_X = \mathcal{O}_X(7-5) = \mathcal{O}_X(2)$</td><td>$\kappa(X, K_X) = 3$</td><td>$K_X$ ample，$\kappa = \dim X = 3$</td></tr>
+<tr><td>1. Blow-up</td><td>$\tilde{X} \to X$，$E \cong \mathbb{P}^2$</td><td>$K_{\tilde{X}} = \pi^*K_X + 2E$</td><td>$E^3 = 1$，$E|_E = -\mathcal{O}_{\mathbb{P}^2}(1)$</td><td>$\tilde{X}$ 正规，$\dim = 3$</td></tr>
+<tr><td>2. 加边界</td><td>$\Delta = \frac{1}{2}E$</td><td>$K_{\tilde{X}} + \Delta = \pi^*K_X + \frac{5}{2}E$</td><td>$E \cdot C < 0$ 对 $E$ 中负曲线</td><td>$\Delta$ 系数 $= 1/2 \in [0,1]$</td></tr>
+<tr><td>3. 检查 nef</td><td>$K_{\tilde{X}} + \Delta$</td><td>取 $C \subset E$ 为直线，$C \cdot E = -1$</td><td>$C \cdot (K_{\tilde{X}} + \Delta) = 0 + \frac{5}{2}(-1) = -\frac{5}{2}$</td><td>非 nef，需 MMP</td></tr>
+<tr><td>4. 负缩缩</td><td>收缩 $E$（$E$ 是 $K+\Delta$-负的）</td><td>$E$ 的 extremal ray 由 $[C]$ 生成</td><td>收缩后回到 $X$（$E$ 被收缩为点 $p$）</td><td>得到 $X$，$\Delta_X = 0$</td></tr>
+<tr><td>5. 极小模型</td><td>$X' = X$</td><td>$K_X + 0 = K_X = \mathcal{O}_X(2)$</td><td>$K_X$ ample，故 nef</td><td>$\kappa(X, K_X) = 3 = \dim X$</td></tr>
+<tr><td>6. 典范环</td><td>$R(K_X)$</td><td>$\bigoplus_{m \geq 0} H^0(X, mK_X)$</td><td>$h^0(X, mK_X) = \binom{m \cdot 2 + 4}{4}$（渐近）</td><td>有限生成（$X$ 射影，$K_X$ ample）</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>上表展示了从初始簇到极小模型的完整路径。关键观察是：blow-up 引入了一个 exceptional divisor $E$，使得 $K_{\tilde{X}} + \Delta$ 不再是 nef 的（步骤 3 中交数为 $-5/2$）。但通过收缩 $E$（步骤 4），我们回到了原始的 $X$，此时 $K_X$ 是 ample 的，自然 nef。这个例子虽然简单，但完整地演示了论文定理的机制：MMP 步骤将 blow-up 引入的"多余"奇异性消除，回到一个更好的模型。</p>
+
+<h4>4.7 与论文定理对照</h4>
+
+<p>论文的主定理（Theorem 1.1）声称：对任意维数 $n$，若 $\kappa(X, K_X + \Delta) = n$，则 $(X, \Delta)$ 的极小模型存在。在我们的例子中，$n = 3$，$\kappa(X, K_X) = 3$，极小模型就是 $X$ 本身（因为 $K_X$ 已经是 ample 的）。blow-up 后的簇 $\tilde{X}$ 不是极小模型，但通过 MMP 步骤（收缩 $E$），我们回到了极小模型 $X$。</p>
+
+<p>更有趣的例子是当 $K_X + \Delta$ 不是 ample 但仍是 big 的时候。设 $X$ 是 $\mathbb{P}^3$ 中一个次数为 5 的超曲面（$\dim X = 2$，$K_X = \mathcal{O}_X(1)$）。取 $\Delta = 0$，则 $K_X$ 是 ample 的。设 $Y$ 是 $X$ 与一条直线的 blow-up（即 $Y \to X$ 沿一个点 blow-up），则 $K_Y = \pi^*K_X + E$（点 blow-up 在二维情形的 discrepancy 是 1）。取 $\Delta_Y = \frac{1}{2}E$，则 $K_Y + \Delta_Y = \pi^*K_X + \frac{3}{2}E$。由于 $E \cong \mathbb{P}^1$ 且 $E^2 = -1$，$E$ 不是 nef 的。MMP 步骤会收缩 $E$，回到 $X$。</p>
+
+<h4>4.8 最容易出错的一步</h4>
+
+<p>在整个走查过程中，最容易出错的一步是<strong>步骤 3：检查 nef 条件时的交数计算</strong>。具体来说，初学者常常混淆以下两个概念：</p>
+
+<p>(1) $K_{\tilde{X}} + \Delta$ 与 exceptional divisor $E$ 中曲线的交数；(2) $K_{\tilde{X}} + \Delta$ 与 $\tilde{X}$ 中所有曲线的交数。nef 条件要求与<strong>所有</strong>曲线类的交数非负，而不仅仅是 exceptional divisor 中的曲线。在我们的例子中，$E$ 中的负曲线确实给出了负交数，但这只是 nef 失败的一个证据。要完整验证 nef 性，需要检查所有 extremal rays。</p>
+
+<p>更具体地，设 $C \subset E$ 是 $E \cong \mathbb{P}^2$ 中的一条直线，则 $C$ 在 $\tilde{X}$ 中的类满足 $C \cdot E = -1$（因为 $E|_E = -\mathcal{O}_{\mathbb{P}^2}(1)$，而 $C$ 是 $\mathbb{P}^2$ 中的直线，所以 $C \cdot E = \deg(-\mathcal{O}_{\mathbb{P}^2}(1)|_{\mathbb{P}^1}) = -1$）。同时，$C \cdot \pi^*K_X = 0$（因为 $\pi_*C = 0$ 在 $X$ 中，$C$ 被映到点 $p$）。因此</p>
+
+$$C \cdot (K_{\tilde{X}} + \Delta) = C \cdot (\pi^*K_X + 2E) + C \cdot \frac{1}{2}E = 0 + 2(-1) + \frac{1}{2}(-1) = -\frac{5}{2}$$
+
+<p>这个计算是正确的，但初学者常常忘记 $\Delta = \frac{1}{2}E$ 中的 $\frac{1}{2}$ 因子，或者错误地计算 $C \cdot E$。另一个常见错误是混淆 discrepancy 的符号：对点 blow-up（三维），discrepancy 是 2（不是 1），因为 $K_{\tilde{X}} = \pi^*K_X + (n-1)E$，其中 $n = 3$ 是维数，所以系数是 $3 - 1 = 2$。在二维情形（曲面 blow-up），系数是 $2 - 1 = 1$。这个维数依赖的系数是论文中处理高维情形时的关键技术点之一。</p>
+
+<p>总结本走查：我们构造了一个三维 blow-up 例子，其中 $K_{\tilde{X}} + \Delta$ 不是 nef 的（与 exceptional 曲线的交数为 $-5/2$），但通过 MMP 步骤（收缩 exceptional divisor），我们回到了原始簇 $X$，此时 $K_X$ 是 ample 的，满足极小模型条件。这个例子虽然几何上简单，但完整地演示了论文定理的核心机制：对数一般型簇的 MMP 步骤总是终止于一个 nef 模型，且典范环是有限生成的。论文的深度在于将这种直觉推广到任意维数、任意奇异性的情形，其证明综合了有效基类定理、Shokurov 有理性、adjunction 技术与翻转终止性论证，构成了现代代数几何中最深刻的结果之一。</p>

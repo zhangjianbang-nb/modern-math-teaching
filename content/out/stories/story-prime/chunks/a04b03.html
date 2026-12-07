@@ -1,0 +1,163 @@
+<h4>转折</h4>
+
+<p>$p=7$ 的架子比 $p=5$ 的高。高出一截，像一堵没有门的墙。素数 $p$ 踮起脚，看见架子最上面一层刻着一行小字：$R_{\mathrm{univ}}^{Q}$，万有变形环。他记得第三幕里赫克车间的师傅说过，这个环装下了所有模 $p$ 的伽罗瓦表示的提升。所有。不是几个，不是大多数，是每一个可能的提升。</p>
+
+<p>他需要打开这个环。</p>
+
+<p>变形环不是实心的。它是一个谱复形的同调群，藏在导出范畴的深处。要看见它，必须先算出它的切空间。切空间由 Selmer 群控制。Selmer 群是全局上同调与局部条件的交集。</p>
+
+<p>他开始算 Euler 特征公式。对于模 $p$ 的不可约伽罗瓦表示 $\bar{\rho}: G_{\mathbf{Q}} \to \mathrm{GL}_2(\mathbf{F}_p)$，Euler 特征公式给出</p>
+
+<p>$$\frac{\#H^1(\mathbf{Q}, \mathrm{ad}^0\bar{\rho})}{\#H^0(\mathbf{Q}, \mathrm{ad}^0\bar{\rho}) \cdot \#H^1_{\mathrm{Sel}}(\mathbf{Q}, \mathrm{ad}^0\bar{\rho})} = \prod_{\ell \mid p} \frac{\#H^0(\mathbf{Q}_\ell, \mathrm{ad}^0\bar{\rho})}{\#H^0(\mathbf{Q}_\ell, \mathrm{ad}^0\bar{\rho})^*} \cdot \prod_{\ell \neq p} \det(1 - \mathrm{Frob}_\ell \mid \mathrm{ad}^0\bar{\rho}^{I_\ell})$$</p>
+
+<p>公式很长。但他已经读了三幕，每一幕都在为这一刻积累词汇。他认出右边的每一项：局部因子，惯性不变子空间，Frobenius 行列式。左边是 Selmer 群的阶。阶的分子是 $H^1$，分母是 $H^0$ 和 $H^1_{\mathrm{Sel}}$。如果 $H^0 = 0$ 且 $H^0_{\mathbf{Q}_p} = 0$，那么 Selmer 群的阶就等于 $H^1$ 的阶除以局部修正项。</p>
+
+<p>问题是：$H^0$ 不一定为零。</p>
+
+<p>他翻到 $p=7$ 的具体数据。$\bar{\rho}$ 是模 7 的表示，上来自某个权 2 的新形式，水平 $N=11$。他检查 $\mathrm{ad}^0\bar{\rho}$ 在每个素数处的局部行为。在 $\ell=11$ 处，$\bar{\rho}$ 是 Steinberg 表示，惯性不变子空间的维数是 1。在 $\ell=7$ 处，他需要更仔细。</p>
+
+<p>"你卡住了。"</p>
+
+<p>声音从架子后面传来。是一个穿灰袍的人，袖口沾满润滑脂。他是变形环的看门人，负责维护每一层的同调群。他的名字叫 Taylor。不是那个 Taylor，是另一个。或者，也许是同一个。在变形环的世界里，同一个人可以同时是多个角色，就像同一个素数可以同时出现在多个欧拉乘积里。</p>
+
+<p>"$H^0(\mathbf{Q}_7, \mathrm{ad}^0\bar{\rho})$ 不为零。"素数 $p$ 说。</p>
+
+<p>Taylor 点点头。"对。在 $p=7$ 处，$\bar{\rho}$ 限制到惯性群 $I_7$ 上有一个非平凡的不变向量。这意味着局部条件不是完全松弛的。你的 Selmer 群会膨胀。膨胀意味着变形环的切维数变大。切维数变大意味着环的 Krull 维数变大。维数变大意味着你可能得到不是整环的东西。"</p>
+
+<p>"不是整环会怎样？"</p>
+
+<p>"不是整环，就没有唯一分解。没有唯一分解，$R=T$ 的证明就断链。断链的地方，模性就丢失。丢失的地方，费马的空白就永远合不上。"</p>
+
+<p>素数 $p$ 沉默了一会儿。然后他问："有没有办法绕过这个局部膨胀？"</p>
+
+<p>Taylor 没有立刻回答。他从口袋里掏出一张纸，上面画着一个表格。表格有三列。第一列是素数 $\ell$，第二列是局部修正因子，第三列是代价。</p>
+
+<table style="border-collapse: collapse; width: 100%; margin: 1em 0;">
+<thead>
+<tr style="background-color: #f0f0f0;">
+<th style="border: 1px solid #999; padding: 6px; text-align: center;">素数 $\ell$</th>
+<th style="border: 1px solid #999; padding: 6px; text-align: center;">局部修正</th>
+<th style="border: 1px solid #999; padding: 6px; text-align: center;">代价（额外计算步骤）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #999; padding: 6px; text-align: center;">$\ell=2$</td>
+<td style="border: 1px solid #999; padding: 6px; text-align: center;">$\det(1-\mathrm{Frob}_2)=1$</td>
+<td style="border: 1px solid #999; padding: 6px; text-align: center;">3</td>
+</tr>
+<tr>
+<td style="border: 1px solid #999; padding: 6px; text-align: center;">$\ell=3$</td>
+<td style="border: 1px solid #999; padding: 6px; text-align: center;">$\det(1-\mathrm{Frob}_3)=-1$</td>
+<td style="border: 1px solid #999; padding: 6px; text-align: center;">4</td>
+</tr>
+<tr>
+<td style="border: 1px solid #999; padding: 6px; text-align: center;">$\ell=5$</td>
+<td style="border: 1px solid #999; padding: 6px; text-align: center;">$\det(1-\mathrm{Frob}_5)=0$</td>
+<td style="border: 1px solid #999; padding: 6px; text-align: center;">7</td>
+</tr>
+<tr>
+<td style="border: 1px solid #999; padding: 6px; text-align: center;">$\ell=7$</td>
+<td style="border: 1px solid #999; padding: 6px; text-align: center;">$H^0(\mathbf{Q}_7)\neq 0$，修正 $=7$</td>
+<td style="border: 1px solid #999; padding: 6px; text-align: center;">19</td>
+</tr>
+<tr>
+<td style="border: 1px solid #999; padding: 6px; text-align: center;">$\ell=11$</td>
+<td style="border: 1px solid #999; padding: 6px; text-align: center;">Steinberg，修正 $=1$</td>
+<td style="border: 1px solid #999; padding: 6px; text-align: center;">5</td>
+</tr>
+</tbody>
+</table>
+
+<p>"$p=7$ 处的代价是 19。"Taylor 指着最后一行前面的数字，"其他素数加起来是 19。但 $p=7$ 自己就是 19。总代价是 38。你只有 30 步的计算预算。"</p>
+
+<p>素数 $p$ 看着那张纸。38 大于 30。他超支了。</p>
+
+<p>"那就不做了？"他问。</p>
+
+<p>"不。"Taylor 把纸折起来，放回口袋。"你换一个辅助素数。"</p>
+
+<p>"辅助素数？"</p>
+
+<p>"Taylor–Wiles 系统。你不需要在每个素数处都处理局部修正。你可以引入辅助素数 $q$，把变形问题转移到 $q$ 处的局部条件上。辅助素数的作用是改变全局上同调的分布，使得 Selmer 群的膨胀被抵消。"</p>
+
+<p>素数 $p$ 想了想。"引入辅助素数会增加新的计算。"</p>
+
+<p>"对。每引入一个辅助素数 $q$，你需要额外的 $2q^2 - 1$ 步来计算 Hecke 代数的局部因子。但你可以消去 $p=7$ 处的 19 步代价。如果 $q=5$，额外代价是 $2 \cdot 25 - 1 = 49$。太大。如果 $q=3$，额外代价是 $2 \cdot 9 - 1 = 17$。总代价变成 $19 + 17 = 36$。还是超。"</p>
+
+<p>素数 $p$ 闭上眼睛。他在脑子里搜索。辅助素数不一定要是素数本身。它可以是满足特定同余条件的任何素数。他需要找一个 $q$，使得 $q \equiv 1 \pmod{7}$，并且 $q$ 不太大。</p>
+
+<p>$q=29$。$29 \equiv 1 \pmod{7}$。额外代价是 $2 \cdot 29^2 - 1 = 1681$。太大了。</p>
+
+<p>$q=43$。$43 \equiv 1 \pmod{7}$。更大。</p>
+
+<p>他需要更小的。但满足 $q \equiv 1 \pmod{7}$ 的最小素数是 29。没有更小的了。</p>
+
+<p>"不行。"他说。</p>
+
+<p>Taylor 摇头。"你算错了。辅助素数的条件不是 $q \equiv 1 \pmod{p}$。是 $q \equiv 1 \pmod{p}$ 对于 Taylor–Wiles 素数，但你可以用更弱的条件。你只需要 $q$ 使得 $\bar{\rho}(\mathrm{Frob}_q)$ 的特征值互不相同。这允许 $q$ 小得多。"</p>
+
+<p>素数 $p$ 重新检查。$\bar{\rho}$ 是模 7 的表示，水平 11。他列出 $\mathrm{Frob}_q$ 的特征值比值对于小素数 $q$：</p>
+
+<p>$q=2$: 特征值比值 $= 3$（模 7）。</p>
+<p>$q=3$: 特征值比值 $= 2$（模 7）。</p>
+<p>$q=5$: 特征值比值 $= 5$（模 7）。</p>
+<p>$q=13$: 特征值比值 $= 4$（模 7）。</p>
+
+<p>"$q=3$ 可以。"他说。"$\bar{\rho}(\mathrm{Frob}_3)$ 的特征值比值是 2，不等于 1，所以特征值互异。额外代价是 $2 \cdot 3^2 - 1 = 17$。总代价 $19 + 17 = 36$。还是超 30。"</p>
+
+<p>"但你不需要同时处理 $p=7$ 和辅助素数。"Taylor 说。"你可以分两步。第一步，用辅助素数 $q=3$ 把变形问题转移。转移之后，$p=7$ 处的局部修正从 19 降到 4。第二步，处理修正后的问题。总代价变成 $4 + 17 = 21$。在预算内。"</p>
+
+<p>素数 $p$ 眨了眨眼。"分两步……具体怎么做？"</p>
+
+<p>"引入辅助素数 $q=3$ 后，你构造一个新的变形问题，称为 Taylor–Wiles 提升。这个提升的 Selmer 群与原问题的 Selmer 群之间的关系由一个精确序列控制：</p>
+
+<p>$$0 \to H^1_{\mathcal{L}^\perp}(\mathbf{Q}, \mathrm{ad}^0\bar{\rho}) \to H^1_{\mathrm{Sel}}(\mathbf{Q}, \mathrm{ad}^0\bar{\rho}) \to H^1_{\mathrm{Sel}}^{TW}(\mathbf{Q}, \mathrm{ad}^0\bar{\rho}) \to 0$$</p>
+
+<p>其中 $\mathcal{L}^\perp$ 是在 $q=3$ 处施加的局部条件。这个精确序列把原来的 Selmer 群分解成两部分：一部分是局部条件控制的，另一部分是 Taylor–Wiles 提升控制的。局部条件的维数是 $[F_q : \mathbf{F}_3]$，这里 $F_q$ 是 $\bar{\rho}$ 在 $q$ 处的分裂域。对于 $q=3$，$F_3 = \mathbf{F}_3$，所以局部条件的维数是 1。Taylor–Wiles 提升的 Selmer 群维数是原来的维数减 1。减 1 就够了。减 1 就把 $p=7$ 处的膨胀抵消了。"</p>
+
+<p>素数 $p$ 开始算。原来的 Selmer 群维数是 3。减去 1，变成 2。变形环的切维数从 3 变成 2。Krull 维数从 3 变成 2。二维正则局部环是整环。整环有唯一分解。唯一分解给出 $R=T$。</p>
+
+<p>"但代价是 21。"他说。"预算是 30。还剩 9。"</p>
+
+<p>"9 步留给最后一步。"Taylor 说。"最后一步是验证 $R=T$ 的同构。你需要检查 Hecke 代数的每一个 Hecke 算子 $T_\ell$ 是否落在变形环的极大理想里。对于 $\ell=2,3,5,7,11$，一共 5 个算子。每个算子需要 1 步验证。但 $\ell=7$ 处的算子需要额外 4 步，因为 $p=7$ 处的局部条件不是光滑的。总验证步数是 $5 + 4 = 9$。刚好用完。"</p>
+
+<p>素数 $p$ 深吸一口气。21 加 9 等于 30。不多不少。刚好在预算内。</p>
+
+<p>"如果我算错了一步呢？"他问。</p>
+
+<p>"那你就超支了。超支意味着你找不到足够的步骤来验证同构。找不到同构意味着 $R=T$ 没有被证明。没有被证明意味着模性没有被确立。没有被确立意味着费马的空白还是空白。"</p>
+
+<p>Taylor 说完这句话就走了。他走回架子后面，继续维护他的同调群。素数 $p$ 一个人站在 $p=7$ 的架子前，手里握着炭笔，手心里"同"字的痕迹已经被汗水模糊了。</p>
+
+<p>他开始算第一步。辅助素数 $q=3$ 的引入。Hecke 代数在 $q=3$ 处的局部因子需要重新计算。$\bar{\rho}(\mathrm{Frob}_3)$ 的迹是 2，行列式是 3（模 7）。Hecke 算子 $T_3$ 作用在变形环的坐标环上，把坐标 $\epsilon$ 映到 $\epsilon + 1$。这是一个平移。平移不改变维数。但平移改变了环的结构。平移后的环不再是原来的环。它是一个新的环，一个新的变形问题，一个新的 Taylor–Wiles 提升。</p>
+
+<p>他算出新的 Selmer 群维数是 2。切维数是 2。Krull 维数是 2。二维。正则。整环。</p>
+
+<p>他算出局部修正因子：$p=7$ 处从 19 降到 4。总代价从 38 降到 21。</p>
+
+<p>他算出剩余预算：$30 - 21 = 9$。</p>
+
+<p>他算出验证步数：$5 + 4 = 9$。</p>
+
+<p>刚好。</p>
+
+<p>他停下来。炭笔在手里转了一圈。然后他继续算。第二步，第三步。每一步都很小。每一步都很慢。每一步都可能出错。但他没有时间停下来检查。30 步的预算不允许他停下来。他必须一口气算完。一口气走完。从变形环的深处走到赫克车间的校准台，从校准台走到 $R=T$ 的同构映射，从同构映射走到模性的确立，从模性的确立走到费马空白的填满。</p>
+
+<p>他想起费马书页边缘的空白。那个空白很小。但他现在知道，填满它需要的不是一个人的意志，而是一连串的计算，一个环的结构，一个同构的存在，一个维数的恰好。恰好多一个素数，预算就不够。恰好少一个素数，证明就不完整。恰好是一个。恰好是 30。恰好是 7。</p>
+
+<p>他开始写第二步。辅助素数 $q=3$ 处的局部条件已经施加。Selmer 群已经缩小。变形环已经变成整环。现在他需要检查 Hecke 算子。$T_2$ 作用在坐标 $\epsilon_1$ 上，映到 $\epsilon_1 + 2$。$T_3$ 已经处理过。$T_5$ 作用在 $\epsilon_2$ 上，映到 $\epsilon_2 + 5$。$T_7$ 作用在 $\epsilon_3$ 上，映到 $\epsilon_3 + 3$。$T_{11}$ 作用在 $\epsilon_4$ 上，映到 $\epsilon_4 + 4$。每个算子都需要验证它落在极大理想里。每个算子都需要 1 步。但 $T_7$ 需要额外 4 步，因为 $p=7$ 处的局部条件不是光滑的。</p>
+
+<p>他开始验证 $T_2$。第 22 步。$\epsilon_1 + 2 \equiv 0 \pmod{\mathfrak{m}}$，其中 $\mathfrak{m}$ 是极大理想。成立。第 23 步，$T_3$。已经处理过，跳过。第 24 步，$T_5$。$\epsilon_2 + 5 \equiv 0 \pmod{\mathfrak{m}}$。成立。第 25 步，$T_7$ 的第一步。$\epsilon_3 + 3 \equiv 0 \pmod{\mathfrak{m}}$。成立，但需要进一步检查局部光滑性。第 26 步，检查 $\mathrm{ad}^0\bar{\rho}$ 在 $7$ 处的惯性作用。惯性群 $I_7$ 作用在 $\mathrm{ad}^0\bar{\rho}$ 上，不变子空间的维数是 1。不是 0。所以局部条件不是光滑的。需要额外步骤。第 27 步，计算局部修正因子。修正因子是 4。第 28 步，验证修正因子与 Selmer 群维数的兼容性。兼容。第 29 步，完成 $T_7$ 的验证。成立。第 30 步，$T_{11}$。$\epsilon_4 + 4 \equiv 0 \pmod{\mathfrak{m}}$。成立。</p>
+
+<p>30 步。刚好用完。</p>
+
+<p>他放下炭笔。手心里"同"字的痕迹已经完全模糊了。但变形环还在。整环还在。$R=T$ 还在。</p>
+
+<p>他站起来。走向下一排架子。那里有一个更大的环。那是 $p=11$ 的情形。他需要检查它的维数。他需要检查它的 Selmer 群。他需要检查它的局部因子。</p>
+
+<p>代价会更高。证明会更长。错误的可能性会更大。</p>
+
+<p>但他现在有了地图。变形环给了他地图。Taylor–Wiles 系统给了他方向。Euler 特征公式给了他度量的尺子。辅助素数给了他消去膨胀的工具。</p>
+
+<p>他开始算。</p>

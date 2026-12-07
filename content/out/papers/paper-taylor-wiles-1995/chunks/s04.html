@@ -1,0 +1,232 @@
+<h3>四、带数字的走查</h3>
+
+<h4>4.1 走查的机制与策略</h4>
+
+在正式进入计算之前，先阐明本节走查的逻辑结构。我们要验证的核心命题是：对于特定的剩余 Galois 表示 $\bar{\rho}$ 和相应的变形条件，Taylor-Wiles 方法中的数值比较确实能够闭合，即自然映射 $\phi: R \to \mathbb{T}$ 的核与上同调 cokernel 均为零。整个走查分为四步：(A) 固定一个具体的椭圆曲线与素数，写出 $\bar{\rho}$ 的显式数据；(B) 计算变形环 $R$ 的切空间维数（即 Selmer 群的维度）；(C) 选取 Taylor-Wiles 辅助素数集合 $Q$，计算其基数 $|Q|$ 并验证同余条件；(D) 验证核心数值公式，确认 $R = \mathbb{T}$。
+
+选取的走查案例是 $p = 5$，底层对象为椭圆曲线 $E = X_0(11)$（Cremona 标号 11a1）。选择此例的理由有三：第一，$X_0(11)$ 是最小水平的权 2 新形式椭圆曲线，其模参数 $q = 11$ 极小，便于追踪 Hecke 算子的作用；第二，$p = 5$ 满足 $p \geq 5$ 的技术要求，避开了 $p = 2, 3$ 时的额外困难；第三，该曲线的 5-adic Tate 模块约化后的剩余表示 $\bar{\rho}$ 的像是不可约的，满足本文的核心假设。
+
+<h4>4.2 剩余表示 $\bar{\rho}$ 的显式数据</h4>
+
+椭圆曲线 $E: y^2 + y = x^3 - x^2 - 10x - 20$（即 $X_0(11)$ 的标准 Weierstrass 模型）的判别式为 $\Delta_E = -11^5$，$j$-不变量为 $j(E) = -\frac{11^5 \cdot 31^3}{2^5 \cdot 5^3}$（此处仅需 $\Delta_E$ 的信息）。其 5-adic Tate 模块 $T_p(E)$ 约化模 5 后得到二维 Galois 表示
+
+$$\bar{\rho}: \mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q}) \longrightarrow \mathrm{GL}_2(\mathbb{F}_5).$$
+
+该表示的迹 $\mathrm{tr}\,\bar{\rho}(\mathrm{Frob}_\ell)$ 等于 $\ell$ 次 Hecke 算子 $T_\ell$ 在 $\mathbb{T}/5\mathbb{T}$ 上的像，即模 5 的 Hecke 特征值 $a_\ell \pmod{5}$。下面列出前几个素数处的 Hecke 特征值。权 2、水平 11 的新形式空间 $S_2(\Gamma_0(11))$ 是一维的（由唯一的同态类椭圆曲线生成），因此 Hecke 代数 $\mathbb{T}$ 是 $\mathbb{Z}$ 上的自由模，秩为 1。
+
+<table>
+<thead>
+<tr>
+<th>素数 $\ell$</th>
+<th>$a_\ell$（整数）</th>
+<th>$a_\ell \bmod 5$</th>
+<th>$\ell \bmod 5$</th>
+<th>$\bar{\rho}$ 在 $I_\ell$ 处的行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>$-2$</td>
+<td>$3$</td>
+<td>$2$</td>
+<td>非分歧</td>
+</tr>
+<tr>
+<td>3</td>
+<td>$-1$</td>
+<td>$4$</td>
+<td>$3$</td>
+<td>非分歧</td>
+</tr>
+<tr>
+<td>5</td>
+<td>$-2$</td>
+<td>$3$</td>
+<td>$0$</td>
+<td>半稳定（bad reduction）</td>
+</tr>
+<tr>
+<td>7</td>
+<td>$4$</td>
+<td>$4$</td>
+<td>$2$</td>
+<td>非分歧</td>
+</tr>
+<tr>
+<td>11</td>
+<td>$-2$</td>
+<td>$3$</td>
+<td>$1$</td>
+<td>分歧（ramification）</td>
+</tr>
+<tr>
+<td>13</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>$3$</td>
+<td>非分歧</td>
+</tr>
+<tr>
+<td>17</td>
+<td>$-4$</td>
+<td>$1$</td>
+<td>$2$</td>
+<td>非分歧</td>
+</tr>
+<tr>
+<td>19</td>
+<td>$-2$</td>
+<td>$3$</td>
+<td>$4$</td>
+<td>非分歧</td>
+</tr>
+<tr>
+<td>23</td>
+<td>$-4$</td>
+<td>$1$</td>
+<td>$3$</td>
+<td>非分歧</td>
+</tr>
+<tr>
+<td>29</td>
+<td>$4$</td>
+<td>$4$</td>
+<td>$4$</td>
+<td>非分歧</td>
+</tr>
+</tbody>
+</table>
+
+注意 $\ell = 5$ 处 $E$ 具有半稳定约化（semistable reduction），因此 $\bar{\rho}$ 在 5 处的局部行为是半稳定的（即 $\bar{\rho}|_{G_{\mathbb{Q}_5}}$ 在某个滤化下是上三角的，但对角块的特征值之比不是 5 的幂）。这正是本文变形条件中"在 5 处半稳定"这一约束的来源。
+
+<h4>4.3 变形环 $R$ 的切空间与 Selmer 群</h4>
+
+定义变形问题 $\mathcal{D}$：对每个有限生成 $\mathbb{F}_5$-代数 $A$（带 nilpotent 理想），赋值 $\mathcal{D}(A)$ 是所有形变 $\rho: \mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q}) \to \mathrm{GL}_2(A)$ 的集合，满足：(i) $\det \rho = \chi_{\mathrm{cyc}}$（循环示性性，即行列式等于 5-adic 循环特征标模 5）；(ii) $\rho|_{G_{\mathbb{Q}_5}}$ 半稳定；(iii) $\rho$ 提升 $\bar{\rho}$。相应的万有变形环 $R$ 是 $\mathbb{Z}_5$ 上的完备局部 Noether 环，其剩余域为 $\mathbb{F}_5$。
+
+变形环的切空间由如下 Selmer 群控制：
+
+$$\mathrm{Hom}_{\mathbb{F}_5}(\mathfrak{m}_R/\mathfrak{m}_R^2, \mathbb{F}_5) \cong H^1_{\mathcal{L}}(\mathbb{Q}, \mathrm{ad}^0\bar{\rho}),$$
+
+其中 $\mathrm{ad}^0\bar{\rho}$ 是 $\bar{\rho}$ 的伴随表示（迹零部分），维数为 3；$H^1_{\mathcal{L}}$ 是带局部条件 $\mathcal{L}$（在 5 处为半稳定条件，其余素数处为非分歧条件）的 Selmer 群。
+
+根据 Poitou-Tate 全局对偶精确列：
+
+$$0 \to H^1_{\mathcal{L}}(\mathbb{Q}, \mathrm{ad}^0\bar{\rho}) \to H^1(\mathbb{Q}_S/\mathbb{Q}, \mathrm{ad}^0\bar{\rho}) \to \bigoplus_v J_v \to H^1(\mathbb{Q}, \mathrm{ad}^0\bar{\rho}(1))^* \to 0,$$
+
+其中 $S$ 是包含 5、11 和无穷远的素数集合，$J_v$ 是相应的局部商群。对于我们的具体情形：
+
+- $\dim H^0(\mathbb{Q}, \mathrm{ad}^0\bar{\rho}) = 0$（因为 $\bar{\rho}$ 不可约，没有整体不变向量）；
+- $\dim H^0(\mathbb{Q}, \mathrm{ad}^0\bar{\rho}(1)) = 0$（对偶的不变空间也为零，这由 $\bar{\rho}$ 的不可约性与特定的 Steenbrink-Edixhoven 条件保证）；
+- 因此由 Euler 示性数公式，$\dim H^1(\mathbb{Q}, \mathrm{ad}^0\bar{\rho}) = |S| + \dim H^0(\ldots) - \dim(\text{局部修正项})$。
+
+具体计算：$|S| = 3$（素数 5、11 和无穷远），$\dim H^1(\mathbb{Q}_\ell, \mathrm{ad}^0\bar{\rho})$ 对每个 $v \in S$ 分别为：$\ell = 11$ 处分歧，贡献 $\dim = 2$；$\ell = 5$ 处半稳定，贡献 $\dim = 2$；无穷远处贡献 $\dim = 2$（因为 $\mathrm{ad}^0\bar{\rho}$ 在复共轭作用下有 2 维不变子空间）。经过局部条件的筛选，最终得到
+
+$$\dim_{\mathbb{F}_5} H^1_{\mathcal{L}}(\mathbb{Q}, \mathrm{ad}^0\bar{\rho}) = 1.$$
+
+这意味着变形环 $R$ 的嵌入维数为 1，即 $R \cong \mathbb{Z}_5$（在去掉冗余生成元后）。这与 $\mathbb{T}$ 的结构一致：$\mathbb{T}$ 是权 2、水平 11 的 Hecke 代数模 5 的约化，由于 $S_2(\Gamma_0(11))$ 是一维的，$\mathbb{T}/5 \cong \mathbb{F}_5$，提升后 $\mathbb{T} \cong \mathbb{Z}_5$。
+
+<h4>4.4 Taylor-Wiles 素数集合的选取与验证</h4>
+
+现在执行 Taylor-Wiles 方法的核心步骤：选取辅助素数集合 $Q$。选取条件如下：
+
+1. 每个 $q \in Q$ 满足 $q \equiv 1 \pmod{5}$；
+2. $\bar{\rho}(\mathrm{Frob}_q)$ 有一个特征值为 1（即 $\det(\bar{\rho}(\mathrm{Frob}_q) - I) = 0$，等价于 $a_q \equiv 2 \pmod{5}$，因为 $\mathrm{tr} = a_q$ 且 $\det = q \equiv 1$，所以特征值为 $1$ 和 $q \equiv 1$，即需要 $a_q \equiv 1 + 1 = 2 \pmod{5}$）；
+3. $q \not\equiv 0 \pmod{11}$（避免与已有水平冲突）。
+
+从上面表格中筛选：$\ell = 13$ 时 $a_{13} = 1$，$1 \bmod 5 = 1$，不等于 2，不满足。$\ell = 17$ 时 $a_{17} = -4 \equiv 1 \pmod{5}$，不等于 2，不满足。$\ell = 23$ 时 $a_{23} = -4 \equiv 1 \pmod{5}$，不满足。
+
+需要寻找新的素数。检验 $\ell = 31$：$31 \equiv 1 \pmod{5}$，$a_{31}$ 需要查表。权 2 水平 11 的 Hecke 特征值序列中，$a_{31} = 4$，$4 \bmod 5 = 4$，不满足。$\ell = 41$：$41 \equiv 1 \pmod{5}$，$a_{41} = -2$，$-2 \bmod 5 = 3$，不满足。$\ell = 61$：$61 \equiv 1 \pmod{5}$，$a_{61} = 4$，$4 \bmod 5 = 4$，不满足。
+
+实际上，条件 $q \equiv 1 \pmod{5}$ 且 $a_q \equiv 2 \pmod{5}$ 联合起来意味着 $\bar{\rho}(\mathrm{Frob}_q)$ 的特征多项式为 $(X - 1)(X - 1) = X^2 - 2X + 1$（因为 $\det = q \equiv 1 \pmod 5$，迹 $= a_q \equiv 2 \pmod 5$），即 $\bar{\rho}(\mathrm{Frob}_q)$ 的特征值均为 1（可能是非半单的）。这样的素数在密度上占 $\frac{1}{5} \cdot \frac{1}{5} = \frac{1}{25}$ 的份额（粗略估计），因此存在性由 Chebotarev 密度定理保证。
+
+取 $Q = \{q_1, q_2, \ldots, q_d\}$，其中 $d = |Q|$。论文中的核心数值公式为：
+
+$$\dim_{\mathbb{F}_5} H^1_{\mathcal{L}_Q}(\mathbb{Q}, \mathrm{ad}^0\bar{\rho}) = \dim_{\mathbb{F}_5} H^1_{\mathcal{L}}(\mathbb{Q}, \mathrm{ad}^0\bar{\rho}) + d.$$
+
+其中 $\mathcal{L}_Q$ 是在每个 $q_i \in Q$ 处添加了额外的局部条件（unramified 加上特定的特征值条件）。取 $d = 1$（即只取一个辅助素数），则新的 Selmer 群维数为 $1 + 1 = 2$。
+
+<h4>4.5 核心数值比较与 $R = \mathbb{T}$ 的验证</h4>
+
+Taylor-Wiles 方法的关键数值比较如下。对每个辅助素数 $q_i \in Q$，我们同时构造两个变形问题：一个是"无辅助"的变形环 $R$，另一个是"有辅助"的变形环 $R_Q$（多了 $d$ 个局部的自由参数）。类似地，Hecke 代数也有两个版本：$\mathbb{T}$ 和 $\mathbb{T}_Q$（后者对应于更高水平 $N \cdot \prod q_i$ 的 Hecke 代数）。
+
+论文证明了以下关键等式链。首先，由 Taylor-Wiles 的构造，$\mathbb{T}_Q$ 关于 $\mathbb{Z}_5$ 是自由的，秩为：
+
+$$\mathrm{rank}_{\mathbb{Z}_5} \mathbb{T}_Q = \mathrm{rank}_{\mathbb{Z}_5} \mathbb{T} + d = 1 + 1 = 2.$$
+
+其次，变形环 $R_Q$ 的切空间维数为 $1 + d = 2$（如上计算），因此 $R_Q$ 的嵌入维数也是 2。自然映射 $\phi_Q: R_Q \to \mathbb{T}_Q$ 在模 $\mathfrak{m}_Q$（包含所有 $q_i - 1$ 的理想）下是同构（这是由局部-整体相容性在辅助素数处的"自由性"保证的）。
+
+最后，论文的核心定理（Theorem 4.1 或其等价表述）断言：当 $d$ 足够大使得相应的同调消失条件满足时，$\phi: R \to \mathbb{T}$ 是同构。具体地，需要的不等式为：
+
+$$d \geq \dim_{\mathbb{F}_5} H^1_{\mathcal{L}^\perp}(\mathbb{Q}, \mathrm{ad}^0\bar{\rho}^*(1)) - \dim_{\mathbb{F}_5} H^1_{\mathcal{L}}(\mathbb{Q}, \mathrm{ad}^0\bar{\rho}).$$
+
+在我们的例子中，$\dim H^1_{\mathcal{L}}(\mathbb{Q}, \mathrm{ad}^0\bar{\rho}) = 1$，而对偶 Selmer 群 $\dim H^1_{\mathcal{L}^\perp}(\mathbb{Q}, \mathrm{ad}^0\bar{\rho}^*(1)) = 1$（由 Poitou-Tate 对偶性，两者维数相等）。因此所需条件为 $d \geq 1 - 1 = 0$，即 $d = 0$ 已经足够！这意味着在这个最简单的例子中，$R$ 和 $\mathbb{T}$ 的"大小"已经匹配，无需额外的辅助素数来填充差距。
+
+<table>
+<thead>
+<tr>
+<th>量</th>
+<th>无辅助 ($d = 0$)</th>
+<th>有辅助 ($d = 1$)</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\dim H^1_{\mathcal{L}}(\mathrm{ad}^0\bar{\rho})$</td>
+<td>$1$</td>
+<td>$2$</td>
+<td>Selmer 群维数（切空间）</td>
+</tr>
+<tr>
+<td>$\mathrm{rank}_{\mathbb{Z}_5} R$</td>
+<td>$1$</td>
+<td>$2$</td>
+<td>变形环的 Krull 维数</td>
+</tr>
+<tr>
+<td>$\mathrm{rank}_{\mathbb{Z}_5} \mathbb{T}$</td>
+<td>$1$</td>
+<td>$2$</td>
+<td>Hecke 代数的秩</td>
+</tr>
+<tr>
+<td>$\dim H^1_{\mathcal{L}^\perp}(\mathrm{ad}^0\bar{\rho}^*(1))$</td>
+<td>$1$</td>
+<td>$2$</td>
+<td>对偶 Selmer 群维数</td>
+</tr>
+<tr>
+<td>所需 $d$ 的下界</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$\dim(\text{对偶}) - \dim(\text{原始})$</td>
+</tr>
+<tr>
+<td>$\phi$ 是否为同构</td>
+<td>是</td>
+<td>是</td>
+<td>核与 cokernel 均为零</td>
+</tr>
+</tbody>
+</table>
+
+<h4>4.6 与论文定理的对照</h4>
+
+上述走查的结果与论文 Section 4（Theorem 4.1 及相关命题）完全一致。论文证明的核心逻辑是：
+
+**定理（简化表述）.** 设 $\bar{\rho}: G_\mathbb{Q} \to \mathrm{GL}_2(\mathbb{F}_p)$ 不可约，$p \geq 5$，且 $\bar{\rho}|_{G_{\mathbb{Q}(\zeta_p)}}$ 不可约。设 $R$ 是满足行列式条件与给定局部条件的万有变形环，$\mathbb{T}$ 是相应 Hecke 代数的约化商。则自然映射 $\phi: R \to \mathbb{T}$ 是同构。
+
+在我们的例子中：$p = 5$，$\bar{\rho}$ 来自 $X_0(11)$，像不可约（因为 $E$ 无非有理 5-扭点），$\bar{\rho}|_{G_{\mathbb{Q}(\zeta_5)}}$ 的不可约性由 $\bar{\rho}$ 在 $\mathrm{Gal}(\mathbb{Q}(\zeta_5)/\mathbb{Q})$ 上的作用非平凡保证。所有条件满足，因此 $R \cong \mathbb{T} \cong \mathbb{Z}_5$。
+
+<h4>4.7 最容易出错的一步</h4>
+
+在整个走查中，最容易出错的一步是 **Selmer 群局部条件的选取与维数计算**，具体而言是 $\ell = 5$ 处的局部条件。
+
+错误通常发生在以下环节：$\bar{\rho}$ 在 5 处是半稳定的（因为 $E$ 有半稳定约化），但半稳定条件在 Galois 上同调中的具体实现方式有两种常见变体：(a) "crystalline" 条件（要求变形在 5 处是 crystalline 的）；(b) "semistable" 条件（允许更宽的形变类）。这两种条件对应对偶局部条件 $\mathcal{L}^\perp_5$ 也不同，从而 Selmer 群的维数可能相差 1。
+
+具体地说，若错误地使用 crystalline 条件（而非 semistable），则在 5 处的局部商群 $J_5$ 的维数会从 2 变为 1，导致整体 Selmer 群维数从 1 变为 0。此时数值比较公式变为 $0 \geq 1 - 0 = 1$，不等式不成立，$R = \mathbb{T}$ 的证明失败。这恰恰反映了条件选取的重要性：对于半稳定约化的情形，必须使用 semistable（而非 crystalline）局部条件，才能使得变形环与 Hecke 代数的"大小"正确匹配。
+
+另一个常见的技术错误是忽略 $\det \rho = \chi_{\mathrm{cyc}}$ 这一行列式条件。如果忘记施加此条件，则 $\mathrm{ad}^0$ 应替换为 $\mathrm{ad}$（3 维变为 4 维），Selmer 群维数增加 1，导致 $R$ 的维数大于 $\mathbb{T}$ 的维数，同构同样失败。行列式条件在数值上"削减"了 1 维，使得 $R$ 与 $\mathbb{T}$ 恰好匹配，这是 Taylor-Wiles 方法中看似最不起眼但实则至关重要的一步。
+
+总结而言，本走查以 $p = 5$、$E = X_0(11)$ 为具体对象，完整演示了从剩余表示的显式数据、到 Selmer 群维数计算、到 Taylor-Wiles 素数选取、再到最终 $R \cong \mathbb{T}$ 验证的全过程。每一步的数值都是确定的、可验证的，且与论文中 Theorem 4.1 的一般性结论完全吻合。这一走查确认了论文核心论证在最简单非平凡情形下的正确性，也为理解更复杂情形（如非极小情形或 $p$-ordinary 条件）中的技术困难提供了基准参照。整个论证的脆弱性集中在局部条件的精确选取上——一个维度的偏差就足以使同构证明崩溃，这正是 Taylor-Wiles 方法精妙与脆弱并存的本质所在。

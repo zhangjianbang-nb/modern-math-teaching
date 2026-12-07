@@ -1,0 +1,98 @@
+<h3>公式、变量与推导</h3>
+
+<h4>一、直觉：从物理到拓扑</h4>
+
+<p>Seiberg-Witten 不变量的思想根源来自理论物理中的超对称规范场论。1994 年，Edward Witten 注意到四维 $\mathcal{N}=2$ 超对称 Yang-Mills 理论中的配分函数在形变参数下保持不变，从而可以从规范场模空间的拓扑中提取出微分拓扑不变量。这个观察的数学核心是：在一个闭的、连通的光滑四维流形上，满足特定方程组的联络与旋量场的解空间（模去冗余的规范对称性后）是一个有限维对象，它的有向计数仅依赖于流形的光滑结构，而与辅助结构（度量、扰动）的选取无关。</p>
+
+<p>与 Donaldson 不变量相比，Seiberg-Witten 理论的分析基础要简洁得多。Donaldson 理论需要研究反自对偶联络的模空间，其维数公式涉及指标定理与繁复的泛函分析；而 Seiberg-Witten 方程组只是一个一阶椭圆系统，模空间的紧致性与光滑性更容易建立。这一优势使得 Seiberg-Witten 不变量在 applications 中远比 Donaldson 不变量更为灵活。</p>
+
+<h4>二、严格表述：方程组与模空间</h4>
+
+<p>设 $X$ 是一个闭的、连通的、定向的光滑四维流形。取一个 $\operatorname{Spin}^c$ 结构 $\mathfrak{s}$，它决定了正手征自旋丛 $W^+$ 与负手征自旋丛 $W^-$ 的分解。令 $L = \det(W^+)$ 为行列线丛，它是 $X$ 上的一个复线丛，其第一 Chern 类 $c_1(L) \in H^2(X;\mathbb{Z})$ 完全决定了 $\operatorname{Spin}^c$ 结构的拓扑类型。</p>
+
+<p>考虑以下数据：线丛 $A$ 是 $L^{1/2}$ 上的 Hermitian 联络（即满足 $\det(A)$ 诱导 $L$ 上给定联络的联络），$\Psi$ 是正手征自旋丛 $W^+$ 的 $L^2$ 截面（Weyl 旋量场）。<strong>Seiberg-Witten 方程组</strong>为：</p>
+
+$$\begin{cases} D_A \Psi = 0, \\ F_A^+ = q(\Psi), \end{cases}$$
+
+<p>其中各符号的含义如下：$D_A: \Gamma(W^+) \to \Gamma(W^-)$ 是由联络 $A$ 诱导的 Dirac 算子；$F_A^+$ 是联络曲率 $F_A$ 在自对偶部分上的投影（取值于 $i\Lambda^+_2(X)$，即纯虚自对偶 2-形式的空间）；$q(\Psi)$ 是由旋量 $\Psi$ 通过 Clifford 乘法诱导的自对偶 2-形式，具体地，$q(\Psi) = \sigma(\Psi \otimes \Psi^*)$ 在 $\Lambda^+$ 上的投影，其中 $\sigma$ 是 Clifford 乘法的标准映射。</p>
+
+<p>所有解 $(A, \Psi)$ 构成一个仿射空间中的集合。规范群 $\mathcal{G} = \operatorname{Map}(X, U(1))$ 通过 $(A, \Psi) \mapsto (A - 2u^{-1}du,\, u\Psi)$ 作用在此解集上。<strong>Seiberg-Witten 模空间</strong>定义为：</p>
+
+$$\mathcal{M}(\mathfrak{s}) = \{(A, \Psi) \mid D_A\Psi = 0,\; F_A^+ = q(\Psi)\} / \mathcal{G}.$$
+
+<p>当 $\Psi = 0$ 时，方程组退化为 $F_A^+ = 0$，此时解称为<strong>可约解</strong>；当 $\Psi \neq 0$ 时，解称为<strong>不可约解</strong>。可约解部分仅依赖于 $\mathfrak{s}$ 的拓扑数据，而不可约解部分才是真正的"新"信息所在。</p>
+
+<h4>三、变量表</h4>
+
+<table>
+<thead>
+<tr><th>符号</th><th>含义</th><th>取值范围/备注</th></tr>
+</thead>
+<tbody>
+<tr><td>$X$</td><td>闭的、连通、定向的光滑四维流形</td><td>不变量的定义域</td></tr>
+<tr><td>$g$</td><td>$X$ 上的 Riemann 度量</td><td>辅助结构，当 $b_2^+ > 1$ 时不变量与其无关</td></tr>
+<tr><td>$\mathfrak{s}$</td><td>$\operatorname{Spin}^c$ 结构</td><td>决定自旋丛分解 $W = W^+ \oplus W^-$</td></tr>
+<tr><td>$L$</td><td>行列线丛 $\det(W^+)$</td><td>$L \in H^2(X;\mathbb{Z})$，由 $\mathfrak{s}$ 确定</td></tr>
+<tr><td>$A$</td><td>$L^{1/2}$ 上的 Hermitian 联络</td><td>规范场的分量</td></tr>
+<tr><td>$\Psi$</td><td>Weyl 旋量场</td><td>$W^+$ 的截面，$\Psi \in \Gamma(W^+)$</td></tr>
+<tr><td>$D_A$</td><td>Dirac 算子</td><td>$D_A: \Gamma(W^+) \to \Gamma(W^-)$</td></tr>
+<tr><td>$F_A^+$</td><td>联络曲率的自对偶部分</td><td>$F_A^+ \in \Omega^2_+(X; i\mathbb{R})$</td></tr>
+<tr><td>$\mathcal{M}(\mathfrak{s})$</td><td>Seiberg-Witten 模空间</td><td>解空间模去规范群 $\mathcal{G}$ 后的商</td></tr>
+<tr><td>$b_2^+(X)$</td><td>交配形式正定子空间维数</td><td>$b_2^+ > 1$ 是度量无关性的关键条件</td></tr>
+<tr><td>$\chi(X)$</td><td>Euler 示性数</td><td>$\chi = 2 - 2b_1 + b_2$</td></tr>
+<tr><td>$\sigma(X)$</td><td>符号差</td><td>交配形式的正负特征值之差</td></tr>
+<tr><td>$\operatorname{SW}(\mathfrak{s})$</td><td>Seiberg-Witten 不变量</td><td>模空间的有向计数，取值为整数</td></tr>
+</tbody>
+</table>
+
+<h4>四、推导：从模空间维数到不变量</h4>
+
+<p><strong>第一步：模空间的维数公式。</strong>在不可约解且模空间光滑的点处，Seiberg-Witten 方程组的线性化算子的指标由 Atiyah-Singer 指标定理给出。经过计算，模空间的期望维数为：</p>
+
+$$d(\mathfrak{s}) = \frac{c_1(L)^2 - (2\chi(X) + 3\sigma(X))}{4}.$$
+
+<p>这里 $c_1(L)^2$ 表示 $c_1(L)$ 与自身的交配数（即交配形式下的自交数），$\chi(X)$ 是 Euler 示性数，$\sigma(X)$ 是符号差。当 $d(\mathfrak{s}) = 0$ 时，模空间（在正则值条件下）是有限个点，此时不变量的定义最为直接：$\operatorname{SW}(\mathfrak{s})$ 就是这些点的有向个数。</p>
+
+<p><strong>第二步：正则性与横截性。</strong>为了使模空间成为光滑流形，需要证明 Seiberg-Witten 方程组的线性化在每个解处是满射的（即正则性）。这通过引入度量的微扰来实现：将第二方程修改为 $F_A^+ = q(\Psi) + i\mu^+$，其中 $\mu^+$ 是自对偶 2-形式值的小扰动。Sard-Smale 横截性定理保证了在适当的 Banach 空间设置下，几乎所有扰动都使得模空间光滑。</p>
+
+<p><strong>第三步：紧致性。</strong>Seiberg-Witten 方程组的一个关键优势是其解具有天然的一致性估计（a priori estimates）。具体地，通过 Weitzenbock 公式和最大值原理，可以证明：在 $b_2^+ > 1$ 的条件下，当扰动项适当选取时，模空间 $\mathcal{M}(\mathfrak{s})$ 是不可约解部分的紧集。这一紧致性保证了有向计数是有意义的。</p>
+
+<p><strong>第四步：定向。</strong>当模空间维数为零时，每个点贡献 $\pm 1$，符号由线性化算子行列式线的定向决定。Seiberg-Witten 证明了在 $b_2^+ > 1$ 时，模空间存在一致的规范定向（canonical orientation），使得有向计数 well-defined。</p>
+
+<p><strong>第五步：度量无关性。</strong>Taubes 于 1994 年建立了 Seiberg-Witten 不变量与 Gromov 不变量（伪全纯曲线的计数）之间的对应关系，称为 Taubes 对应（Gromov-Taubes 对应）。由此可以严格证明：当 $b_2^+ > 1$ 时，$\operatorname{SW}(\mathfrak{s})$ 不依赖于度量 $g$ 和扰动 $\mu^+$ 的选取，仅依赖于光滑流形的光滑结构和 $\operatorname{Spin}^c$ 结构 $\mathfrak{s}$。</p>
+
+<h4>五、数字例子</h4>
+
+<p><strong>例 1：K3 曲面。</strong>K3 曲面是复代数曲面，其拓扑数据为：$\chi = 24$，$\sigma = -16$，$b_1 = 0$，$b_2 = 20$，$b_2^+ = 3$，$b_2^- = 19$。取标准 $\operatorname{Spin}^c$ 结构使得 $c_1(L) = 0$（即典型 $\operatorname{Spin}^c$ 结构），代入维数公式：</p>
+
+$$d = \frac{0 - (2 \times 24 + 3 \times (-16))}{4} = \frac{0 - (48 - 48)}{4} = 0.$$
+
+<p>模空间维数为零。进一步分析表明，此时模空间恰好由一个可约解组成（对应于 $A$ 为平坦联络且 $\Psi = 0$ 的情形），其有向计数为 $\operatorname{SW} = 1$。这个结果表明 K3 曲面不能分裂为更简单的流形的非平凡连通和（即 K3 曲面是不可约的），因为如果 $X = X_1 \# X_2$ 且 $b_2^+ > 0$，则 $\operatorname{SW} = 0$。</p>
+
+<p><strong>例 2：四维环面 $T^4$。</strong>取 $T^4 = S^1 \times S^1 \times S^1 \times S^1$，其拓扑数据为 $\chi = 0$，$\sigma = 0$，$b_1 = 4$，$b_2 = 6$，$b_2^+ = 3$，$b_2^- = 3$。对于 $c_1(L) = 0$ 的 $\operatorname{Spin}^c$ 结构：</p>
+
+$$d = \frac{0 - (0 + 0)}{4} = 0.$$
+
+<p>然而，由于 $T^4$ 具有非零的标量曲率的平坦度量（$T^4$ 是平坦的），根据 Witten 的消失定理：当 $X$  admitting 正标量曲率的度量时，对所有 $\operatorname{Spin}^c$ 结构有 $\operatorname{SW}(\mathfrak{s}) = 0$。但 $T^4$ 的平坦度量标量曲率为零而非正，因此需要更仔细的分析。实际上，通过 Taubes 的工作可以证明 $T^4$ 上 $c_1(L) = 0$ 的 $\operatorname{Spin}^c$ 结构的 SW 不变量为零，这与 $T^4$ 的纤维结构一致。</p>
+
+<p><strong>例 3：$\mathbb{CP}^2$（复射影平面）。</strong>$\chi = 3$，$\sigma = 1$，$b_2^+ = 1$，$b_2^- = 0$。由于 $b_2^+ = 1$，Seiberg-Witten 不变量的定义需要额外处理——此时存在墙跨现象，不变量依赖于度量的选取。这正是一个说明 $b_2^+ > 1$ 条件重要性的典型例子。</p>
+
+<h4>六、失效条件与边界</h4>
+
+<p>Seiberg-Witten 不变量的定义和应用存在以下几个关键的失效条件：</p>
+
+<p><strong>条件一：$b_2^+(X) > 1$。</strong>这是度量无关性的核心假设。当 $b_2^+ = 1$ 时，模空间可能出现额外的壁（wall），跨越这些壁时不变量发生跳跃。具体地，Witten 证明了墙跨公式：</p>
+
+$$\operatorname{SW}^+(\mathfrak{s}) - \operatorname{SW}^-(\mathfrak{s}) = \pm \binom{(c_1(L) \cdot [\omega]) - K \cdot [\omega] - 1}{2}$$
+
+<p>其中 $[\omega]$ 是度量相关的类，$K$ 是正则类。因此，$b_2^+ = 1$ 的流形上需要分别定义"正侧"和"负侧"的不变量。</p>
+
+<p><strong>条件二：光滑性要求。</strong>Seiberg-Witten 不变量本质上依赖于流形的光滑结构（$C^\infty$ 结构），因为 Dirac 算子、自对偶分解等概念都需要光滑结构才能定义。对于仅有拓扑流形结构（无光滑结构）的四维流形，此不变量无法定义。这正是它能区分拓扑同胚但不同胚的光滑四维流形的原因。例如，$K3$ 曲面与某些同伦等价的拓扑流形可能有不同的光滑结构，而 SW 不变量可以检测这种差异。</p>
+
+<p><strong>条件三：可约解的干扰。</strong>当模空间中存在可约解（$\Psi = 0$）时，这些解处的线性化算子不是满射的，模空间在可约解处可能不是流形而是具有奇点的 orbifold。处理这种情况需要更精细的技术，如使用 Euler 类计数（Fukaya-Ono 方法）或将可约解部分单独处理。</p>
+
+<p><strong>条件四：连通和公式。</strong>当 $b_2^+ > 1$ 时，Seiberg-Witten 不变量满足连通和公式：若 $X = X_1 \# X_2$ 且 $b_2^+(X_i) > 0$（对某个 $i$），则对所有 $\operatorname{Spin}^c$ 结构有 $\operatorname{SW}(X, \mathfrak{s}) = 0$。这意味着 SW 不变量非零的流形一定是不可约的（在连通和意义下），这是它区别于许多其他不变量的重要性质。</p>
+
+<p><strong>条件五：计算复杂性。</strong>即使理论框架完善，实际计算 SW 不变量仍然极为困难。目前仅有少数几类流形的不变量被完全确定：复曲面（通过 adjunction 公式）、连通和（通过连通和公式）、以及某些 L 空间（通过 Heegaard Floer 同调与 SW 不变量的对应关系）。对于一般的四维流形，计算仍然是 open 问题。</p>
+
+<p>总结而言，Seiberg-Witten 不变量通过规范场模空间的有向计数，为四维光滑流形的分类提供了强有力的工具。它的定义清晰（基于椭圆 PDE 的解空间）、计算相对可行（相比 Donaldson 理论）、应用广泛（从不可约性证明到正曲率问题的研究）。理解其公式、变量与推导逻辑，是掌握现代四维拓扑核心技术的必经之路。</p>

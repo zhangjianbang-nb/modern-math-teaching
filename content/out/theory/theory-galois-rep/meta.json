@@ -1,0 +1,59 @@
+{
+ "id": "theory-galois-rep",
+ "title": "伽罗瓦表示与变形",
+ "direction": "nt",
+ "prereq": [
+  "theory-lfunction"
+ ],
+ "plain": "伽罗瓦表示是将绝对伽罗瓦群 $G_{\\mathbb{Q}} = \\operatorname{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q})$ 的同态映射到矩阵群 $\\operatorname{GL}_2$ 上的方法。变形理论的核心任务是：固定一个模 $p$ 的剩余表示 $\\bar{\\rho}$，系统地研究它所有可能的提升，并将这些提升组织在一个称为变形环（或广义变形环、万有变形环）的完备局部环上。该环的几何性质——如维数、光滑性、不可约性——直接决定了模形式与伽罗瓦表示之间的对应关系。变形理论是证明朗兰兹猜想、谷山–岩泽猜想以及费马大定理的关键工具，它将数论问题转化为交换代数与代数几何的语言。",
+ "definition": "设 $p$ 为素数，$\\bar{\\rho}: G_{\\mathbb{Q}} \\to \\operatorname{GL}_2(\\mathbb{F}_q)$ 为连续不可约的模 $p$ 伽罗瓦表示（$\\mathbb{F}_q$ 为有限域）。一个变形（或提升）是指三元组 $(\\rho, \\mathfrak{m}_\\Lambda, \\lambda)$：其中 $\\Lambda$ 为完备局部 Noether 环，$\\mathfrak{m}_\\Lambda$ 为其极大理想，$\\lambda: \\Lambda \\to k$（$k$ 为剩余域）为局部同态，$\\rho: G_{\\mathbb{Q}} \\to \\operatorname{GL}_2(\\Lambda)$ 为连续表示，满足 $\\rho \\bmod \\mathfrak{m}_\\Lambda$ 等价于 $\\bar{\\rho}$。变形环 $R_{\\mathcal{D}}$ 是表示变形函子 $\\mathcal{D}$ 的万有对象，使得对任何系数环 $\\Lambda$ 有自然同构 $\\operatorname{Hom}_{\\text{Cont}}(R_{\\mathcal{D}}, \\Lambda) \\cong \\mathcal{D}(\\Lambda)$。变形条件（如确定行列式、限定分歧行为、施加局部性质）通过子函子 $\\mathcal{D} \\subset \\mathcal{D}_\\emptyset$ 来施加。",
+ "formula": "$$\\rho:G_{\\mathbb{Q}}\\to\\operatorname{GL}_2(\\mathbb{Z}_p)$$",
+ "variables": [
+  {
+   "sym": "G_{\\mathbb{Q}}",
+   "meaning": "绝对伽罗瓦群 $\\operatorname{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q})$，即 $\\mathbb{Q}$ 的绝对伽罗瓦群"
+  },
+  {
+   "sym": "\\rho",
+   "meaning": "从伽罗瓦群到矩阵群的同态，即伽罗瓦表示"
+  },
+  {
+   "sym": "\\operatorname{GL}_2",
+   "meaning": "二阶可逆矩阵群，此处取系数在 $\\mathbb{Z}_p$ 或 $\\Lambda$ 上"
+  },
+  {
+   "sym": "\\bar{\\rho}",
+   "meaning": "模 $p$ 的剩余表示，取值于 $\\operatorname{GL}_2(\\mathbb{F}_q)$"
+  },
+  {
+   "sym": "R_{\\mathcal{D}}",
+   "meaning": "变形环，表示变形函子的万有对象"
+  },
+  {
+   "sym": "\\Lambda",
+   "meaning": "完备局部 Noether 环，作为变形的系数环"
+  },
+  {
+   "sym": "p",
+   "meaning": "给定的素数，决定 $p$-adic 拓扑与变形框架"
+  },
+  {
+   "sym": "\\mathcal{D}",
+   "meaning": "变形条件所对应的子函子，控制变形需满足的约束"
+  }
+ ],
+ "derivation": "变形理论的推导始于 Mazur 在 1989 年的奠基性工作。首先，给定模 $p$ 表示 $\\bar{\\rho}$，定义提升函子 $\\mathcal{D}_\\emptyset(\\Lambda)$ 为所有满足 $\\rho \\bmod \\mathfrak{m}_\\Lambda \\sim \\bar{\\rho}$ 的连续表示 $\\rho: G_{\\mathbb{Q}} \\to \\operatorname{GL}_2(\\Lambda)$ 的集合。由 Schlickewei 紧致性与连续群表示的刚性，该函子是可表示的，其万有对象为幂级数环 $R_\\emptyset \\cong k[[x_1, \\ldots, x_n]]$。然后，施加变形条件——如固定行列式 $\\det\\rho = \\chi_{\\text{cyc}}^k$（$p$-adic 分圆特征标）、在 $p$ 处半稳定或上三角、在有限集 $S$ 外无分歧——得到子函子 $\\mathcal{D} \\subset \\mathcal{D}_\\emptyset$。对应的变形环 $R_{\\mathcal{D}} = R_\\emptyset / I$ 为商环，其中 $I$ 由变形条件生成的理想给出。Taylor–Wiles 方法的核心在于：通过 Hecke 代数 $\\mathbb{T}$ 与变形环 $R_{\\mathcal{D}}$ 之间的环同态 $\\mathbb{T} \\to R_{\\mathcal{D}}$，利用交换代数中的 Patching 技巧（Taylor–Wiles patching）证明此同态为同构，从而建立模形式与伽罗瓦表示的精确对应。",
+ "example": "以 $p = 5$ 为例。设 $\\bar{\\rho}$ 为来自椭圆曲线 $X_0(11)$ 的模 $5$ 表示（$\\Delta$ 处约化后），$\\det\\bar{\\rho} = \\chi_{\\text{cyc}}^{9}$。考虑最小变形条件：固定行列式、在 $5$ 处上三角（$p$-普通）、在 $\\{3\\}$ 外无分歧。此时万有变形环为 $R_{\\mathcal{D}} \\cong \\mathbb{Z}_5[[T_1, T_2, T_3]]$，维数为 $3$。对应的 Hecke 代数 $\\mathbb{T}(\\Gamma_1(11 \\cdot 5), \\chi)$ 作用于权 $2$、level $55$ 的模形式空间，其 $\\mathbb{Z}_5$-秩亦为 $3$。Taylor–Wiles 的 Patching 论证表明 $\\mathbb{T} \\cong R_{\\mathcal{D}}$，从而每个满足变形条件的伽罗瓦表示都来自模形式。特别地，$\\mathbb{Z}_5$-上的点 $T_i = 0$（$i=1,2,3$）对应椭圆曲线 $X_0(11)$ 自身的 $5$-adic 伽罗瓦表示。",
+ "pseudocode": "def universal_deformation_ring(rho_bar, deformation_conditions):\n    # 输入: 模 p 表示 rho_bar, 变形条件列表\n    # 输出: 万有变形环 R_D\n    R_empty = power_series_ring(k, n_variables(rho_bar))\n    # 施加变形条件: 行列式、分歧、局部性质\n    ideal_I = compute_ideal(deformation_conditions, R_empty)\n    R_D = quotient(R_empty, ideal_I)\n    # 计算 Hecke 代数并验证同构\n    T = hecke_algebra(level, weight, character)\n    assert dim(T) == dim(R_D)\n    # Patching 论证确认 T ≅ R_D\n    return R_D, T",
+ "limits": [
+  "变形环 $R_{\\mathcal{D}}$ 的光滑性并非总成立；当变形条件过约束（如同时要求 $p$-adic Hodge 理论中的某些极端条件）时，$R_{\\mathcal{D}}$ 可能非正规或含零因子，此时 Patching 论证失效。",
+  "Taylor–Wiles Patching 方法要求剩余表示 $\\bar{\\rho}$ 在适当意义下大（big image），例如 $\\operatorname{SL}_2(\\mathbb{F}_q)$ 以上；若 $\\bar{\\rho}$ 可解或像太小，变形环的几何性质难以控制。",
+  "对于高维伽罗瓦表示（$n \\geq 3$），当前变形理论尚无完整的 Patching 框架；Taylor–Wiles 方法的推广仅在有限情形（如 $n=2$ 且附加自守性假设）下部分成功。",
+  "变形理论通常仅给出 $p$-adic 族的信息，无法直接决定复数域上的解析性质（如 $L$-函数的特殊值），需借助 $p$-adic $L$-函数与 Iwasawa 理论进行桥接。",
+  "对于函数域上的伽罗瓦表示，变形环的结构与数域情形有本质差异（如存在额外的 Frobenius  twists），现有结果不直接适用。"
+ ],
+ "system_note": "变形环 $R_{\\mathcal{D}}$ 的计算在 $p=2,3$ 时尤为复杂，因 $\\mathbb{Z}_p$-李代数结构退化；实际计算中常借助 Magma 或 SageMath 的 Galois 表示模块辅助。",
+ "papers": [
+  "paper-taylor-wiles-1995"
+ ]
+}

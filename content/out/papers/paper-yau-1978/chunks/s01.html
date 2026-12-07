@@ -1,0 +1,124 @@
+<h3>一、问题史与上一代方法的瓶颈</h3>
+
+<p>在紧 Kähler 几何的研究中，Ricci 曲率与流形拓扑之间的关系一直是核心问题。1900 年前后，E. H. Moore 和 H. Poincaré 在复流形理论中已经注意到：Kähler 度量并非任意选取，而是与复结构的相容性深度耦合。进入 20 世纪中叶，S. S. Chern 建立了 Chern 类的理论，使得第一 Chern 类 $c_1(M)$ 作为流形的整体拓扑不变量，与 Ricci 曲率形式之间产生了精确的上同调联系。具体而言，对任意 Kähler 度量 $\omega$，其 Ricci 形式定义为</p>
+
+$$R_{i\bar{j}} = -\frac{\partial^2 \log \det(g_{i\bar{j}})}{\partial z^i \partial z^{\bar{j}}}$$
+
+<p>该闭的 $(1,1)$-形式代表上同调类 $-2\pi c_1(M)$。这意味着 Ricci 曲率形式并非自由可调的：它被流形的拓扑所约束。这一观察直接催生了 Calabi 的核心问题——在所有与给定上同调类相容的 $(1,1)$-形式中，哪些可以作为某个 Kähler 度量的 Ricci 曲率形式？</p>
+
+<h4>1.1 Calabi 猜想的精确表述与早期进展</h4>
+
+<p>Eugene Calabi 在 1953 年的博士论文及 1954 年的后续工作中，提出了后来以其命名的著名猜想。设 $(M, \omega)$ 为 $n$ 维紧 Kähler 流形，$\rho$ 为给定的光滑闭实 $(1,1)$-形式，代表上同调类 $2\pi c_1(M)$ 的某个倍数。Calabi 猜想断言：存在唯一的常数 $\lambda$ 和唯一的（归一化后）光滑实函数 $\varphi$，使得新的 Kähler 形式</p>
+
+$$\tilde{\omega} = \omega + \sqrt{-1}\,\partial\bar{\partial}\varphi > 0$$
+
+<p>满足 $\mathrm{Ric}(\tilde{\omega}) = \lambda\,\omega - \rho$。当 $\rho = 0$ 时，问题退化为寻找 Einstein–Kähler 度量，即 $\mathrm{Ric}(\tilde{\omega}) = \lambda\,\omega$。当 $\lambda = 0$ 且 $\rho = 0$ 时，问题即为寻找 Ricci 平坦的 Kähler 度量。</p>
+
+<p>Calabi 本人于 1954 年在若干具有高度对称性的流形上验证了猜想：当 $M = \mathbb{CP}^n$ 时，Fubini–Study 度量本身就是 Einstein 度量（$\lambda > 0$）；当 $M$ 为复环面 $\mathbb{C}^n / \Lambda$ 时，平坦度量给出 $\mathrm{Ric} = 0$。这些结果虽然令人鼓舞，但仅限于具有丰富连续对称性的特殊情形。对于没有连续对称性（即自同构群为有限群）的一般紧 Kähler 流形，问题完全悬而未决。</p>
+
+<h4>1.2 Lichnerowicz 障碍与 Einstein 度量的必要条件</h4>
+
+<p>在 Einstein–Kähler 度量（$\rho = 0$）的研究方向上，André Lichnerowicz 于 1957 年给出了一个关键的拓扑必要条件。设 $(M, \omega)$ 为紧 Kähler 流形，$\dim_{\mathbb{C}} M = n$，其全纯双截面曲率算子（或等价地，$\bar{\partial}$-算子的指标）的指标为 $\mathrm{ind}(D)$。Lichnerowicz 证明：若 $M$ 上存在 Einstein–Kähler 度量且 $c_1(M) > 0$（即正的第一 Chern 类），则全纯 $p$-形式的维数满足</p>
+
+$$h^{0,q}(M) = 0 \quad \text{对所有 } 1 \leq q \leq n - 1$$
+
+<p>更精确地说，Lichnerowicz 利用 Bochner 技巧证明：当 $c_1(M) > 0$ 时，Einstein 常数 $\lambda > 0$，此时 $\bar{\partial}$-上同调 $H^{0,q}(M)$ 对所有 $1 \leq q \leq n-1$ 必须消失。这一条件排除了大量候选流形，但即便条件满足，也不构成充分条件。换言之，Lichnerowicz 障碍是必要的但远非充分的——它告诉我们哪些流形不可能有 Einstein 度量，但无法保证剩余流形上一定存在。</p>
+
+<h4>1.3 Aubin 方法的机制与局限</h4>
+
+<p>在变分方法的方向上，Calabi 引入了变分泛函</p>
+
+$$\mathcal{F}[\varphi] = \int_M \varphi \left( \sum_{i,j} \det(g_{i\bar{j}} + \varphi_{i\bar{j}}) - \det(g_{i\bar{j}}) \, e^{F} \right) \frac{\omega^n}{n!}$$
+
+<p>其中 $F$ 由 $\det(\tilde{g}) = \det(g)\,e^{F}$ 定义。该泛函的 Euler–Lagrange 方程恰好是复 Monge–Ampère 方程。然而，Calabi 指出该泛函在自然函数空间上并非凸的，因此标准的变分直接方法（直接法）无法直接应用。</p>
+
+<p>T. Aubin 于 1976 年（与 Yau 几乎同时）在 ICM 演讲中宣布部分解决了 Calabi 猜想，但其方法要求流形具有一种称为"标准嵌入"的条件，本质上要求流形具有足够的自同构。Aubin 的方法核心是对复 Monge–Ampère 方程应用连续性方法，但他未能建立一般情形下所需的全部先验估计。具体而言，Aubin 的 $C^0$ 估计和 $C^2$ 估计在存在连续对称性时可以通过等变约化获得，但对于无对称性的一般流形，这些估计的推导面临根本性困难。</p>
+
+<h4>1.4 连续性方法的瓶颈：先验估计的缺失</h4>
+
+<p>Yau 采用的核心策略是连续性方法。将 Calabi 猜想归结为求解参数化的复 Monge–Ampère 方程族</p>
+
+$$\det\!\left(g_{i\bar{j}} + \frac{\partial^2 \varphi}{\partial z^i \partial z^{\bar{j}}}\right) = \det(g_{i\bar{j}})\, e^{F + t\,\varphi}$$
+
+<p>其中 $t \in [0, 1]$ 为连续性参数。当 $t = 0$ 时，方程退化为线性椭圆方程</p>
+
+$$\sum_{i,j} g^{\bar{j}i}\,\varphi_{i\bar{j}} = e^{F} - 1$$
+
+<p>由经典椭圆理论（Fredholm 择一定理），线性方程在适当的归一化条件下（如 $\int_M \varphi\,\omega^n / n! = 0$）可解。当 $t = 1$ 时，方程恢复为原始的完全非线性复 Monge–Ampère 方程。</p>
+
+<p>连续性方法的关键在于定义集合</p>
+
+$$S = \{t \in [0,1] : \text{方程 } (*)_t \text{ 可解}\}$$
+
+<p>需要证明 $S$ 既开又闭。开性由线性化算子的可逆性（隐函数定理）保证。闭性则需要所有解的先验估计：即存在仅依赖于背景几何（不依赖于 $t$）的常数 $C_0, C_2, C_k$，使得</p>
+
+$$\|\varphi\|_{C^0} \leq C_0, \quad \|\varphi\|_{C^2} \leq C_2, \quad \|\varphi\|_{C^k} \leq C_k$$
+
+<p>对所有解一致成立。若这些估计成立，则解集在适当的 Banach 空间中紧，从而 $S$ 既开又闭，结合 $S$ 非空（$0 \in S$），得到 $S = [0, 1]$。</p>
+
+<p>然而，在 Yau 之前，复 Monge–Ampère 方程的先验估计理论几乎空白。$C^0$ 估计的困难在于：非线性项 $e^{t\varphi}$ 中 $\varphi$ 出现在指数位置，传统的最大值原理无法直接应用——$\varphi$ 的最大值和最小值处无法获得有效等式。$C^2$ 估计更为棘手：需要控制最大特征值 $\Lambda = \sup \lambda_{\max}$，而完全非线性结构的二阶导数项极其复杂，传统的 Schauder 理论无法提供起点。</p>
+
+<h4>1.5 上一代方法的具体失败点</h4>
+
+<p>下表总结了在 Yau 之前，各种方法在处理一般紧 Kähler 流形时的具体失效点：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>方法/工具</th>
+<th>代表人物与年代</th>
+<th>适用条件</th>
+<th>失效原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接变分法</td>
+<td>Calabi (1954)</td>
+<td>泛函需凸或下半连续</td>
+<td>Calabi 泛函非凸，无法保证极小元存在</td>
+</tr>
+<tr>
+<td>等变约化 + 连续性方法</td>
+<td>Aubin (1976)</td>
+<td>流形具有连续自同构群</td>
+<td>无对称性时无法约化维度，先验估计不可得</td>
+</tr>
+<tr>
+<td>Bochner 技巧</td>
+<td>Lichnerowicz (1957)</td>
+<td>Einstein 度量的拓扑必要条件</td>
+<td>仅提供必要条件，不构造解</td>
+</tr>
+<tr>
+<td>线性化 + 摄动</td>
+<td>经典椭圆理论</td>
+<td>非线性项为小扰动</td>
+<td>复 Monge–Ampère 方程非线性程度不可控</td>
+</tr>
+<tr>
+<td>$C^0$ 最大值原理</td>
+<td>标准 PDE 方法</td>
+<td>非线性项单调依赖解</td>
+<td>$e^{t\varphi}$ 中 $\varphi$ 在指数位置，标准比较原理失效</td>
+</tr>
+<tr>
+<td>$C^2$ Schauder 估计</td>
+<td>Krylov–Safonov 等</td>
+<td>需要 $C^2$ 界作为起点</td>
+<td>循环依赖：Schauder 需要 $C^2$ 界，$C^2$ 界本身未知</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>特别值得强调的是 $C^2$ 估计的循环依赖问题。在完全非线性椭圆方程理论中，Evans–Krylov 理论和 Gilbarg–Trudinger 的 Schauder 理论均要求方程在解的 Hessian 具有界时才可用。但对于复 Monge–Ampère 方程，Hessian 的界恰好是需要证明的对象。这一循环依赖构成了分析层面的根本性障碍。Yau 的天才之处在于，他绕过了这一循环：不是从 Hessian 的界出发应用 Schauder 理论，而是利用 Kähler 几何的特殊结构（全纯双截面曲率的非正性）直接估计最大特征值，从而打破循环。</p>
+
+<h4>1.6 为什么此时必须换语言</h4>
+
+<p>到 1970 年代中期，数学界面临一个精确的困境：Calabi 猜想已经被精确地转化为一个完全非线性椭圆偏微分方程的存在性问题，但处理这类方程的现有工具（线性化、摄动理论、标准变分法）全部失效。几何侧（Chern 类、Kähler 几何）和分析侧（椭圆 PDE 理论）之间缺乏有效的桥接机制。</p>
+
+<p>Yau 的突破在于同时引入了三个新的分析工具。第一，他发现了复 Monge–Ampère 方程中一个巧妙的积分恒等式，使得 $C^0$ 估计可以通过对 $\log(\mathrm{tr}_g \tilde{g})$ 应用最大值原理获得，而非直接对 $\varphi$ 本身操作。第二，他建立了二阶微分 Harnack 不等式——一种将最大特征值与最小特征值联系起来的微分不等式——从而将 $C^2$ 估计归结为对最大特征值的上界估计。第三，他将 Yau 的 $C^2$ 估计与 Evans–Krylov 理论和 Schauder 理论串联，形成从低阶到高阶的完整正则性链条。</p>
+
+<p>这三个工具的组合，使得连续性方法的闭合论证首次变得可行。没有 $C^0$ 估计，势函数的整体大小不可控；没有 $C^2$ 估计，方程失去椭圆性，高阶估计无从谈起；没有高阶估计，解的正则性不足以完成紧性论证。每一步估计都是不可或缺的环节，而 Yau 之前的所有方法至多建立了其中一部分，且仅在高度对称的特殊情形下有效。正是这种系统性的方法缺失，构成了 Yau 工作的历史语境——不是对已有方法的修补，而是为全新的分析框架奠基。</p>

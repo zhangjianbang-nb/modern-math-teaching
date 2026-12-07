@@ -1,0 +1,102 @@
+<h3>分类的欲望 · 论文串讲</h3>
+
+<p>在前文概述了各大学派的传统之后，本段将通过一系列里程碑式的论文，串讲分类欲望在二十世纪如何逐步凝聚为可操作的数学纲领。我们将按照时间线依次梳理关键工作，揭示每一篇论文在整体拼图中的位置，并标注其中的核心定理、技术突破和遗留争议。</p>
+
+<p>分类的起点可以追溯到 Riemann 在 1857 年发表的关于 Abelian 函数的开创性论文。Riemann 证明了：亏格为 $g$ 的紧致 Riemann 曲面的同构类由一个 $3g-3$ 维的复参数空间所参数化。这一结论虽然未给出该参数空间的显式构造，但其思想——用有限个不变量完全刻画一个几何对象的同构类——奠定了整个模空间理论的原型。Riemann 还引入了周期矩阵的概念，将曲面与 Hodge 理论联系起来，使得分类问题可以转化为线性代数问题。</p>
+
+<p>进入二十世纪，Noether 在 1927 年系统研究了代数曲面的双有理分类。他建立了 Irregularity $p_g = h^0(X, K_X)$ 与曲面类型之间的基本关系，并给出了有理曲面、K3 曲面和一般型曲面的初步区分。Noether 的工作虽然以现代标准来看尚不完备，但他第一次将"分类"从枚举提升为一种有结构的理论活动。</p>
+
+<p>Enriques 在 1892–1908 年间完成了经典代数曲面的系统分类。他的分类表将不可约非奇异曲面分为有理曲面、K3 曲面（他称之为"超椭圆曲面"的退化情形）、Enriques 曲面、Abelian 曲面和一般型曲面五大类。Enriques 方法的局限在于它严重依赖具体计算，无法处理奇异性，也无法提供模空间的几何结构。</p>
+
+<table border="1" style="border-collapse:collapse;width:100%">
+<thead>
+<tr><th>年份</th><th>论文/著作</th><th>作者</th><th>核心贡献</th><th>方法论特征</th></tr>
+</thead>
+<tbody>
+<tr><td>1857</td><td>Abelian 函数理论</td><td>Riemann</td><td>亏格 $g$ 曲面的 $3g-3$ 维参数空间</td><td>分析-拓扑方法</td></tr>
+<tr><td>1892–1908</td><td>代数曲面分类</td><td>Enriques</td><td>经典五大类曲面分类</td><td>双有理等价的显式计算</td></tr>
+<tr><td>1927</td><td>代数曲面论文</td><td>Noether</td><td>Irregularity 与曲面类型的关系</td><td>不变量方法</td></tr>
+<tr><td>1958</td><td>代数曲面理论</td><td>Kodaira</td><td>Kodaira 维数与一般型曲面的结构</td><td>正则纤维化与极小模型</td></tr>
+<tr><td>1960</td><td>复流形变形理论</td><td>Kodaira–Spencer</td><td>变形与上同调 $H^1(X, T_X)$ 的联系</td><td>层上同调方法</td></tr>
+<tr><td>1965</td><td>几何不变量</td><td>Iitaka</td><td>Kodaira 维数的严格定义与基本性质</td><td>最小模型的存在性</td></tr>
+<tr><td>1979</td><td>三维簇的极小模型</td><td>Mori</td><td>极小有理曲线的存在性定理</td><td>锥定理与翻转技术</td></tr>
+<tr><td>1988</td><td>翻转的存在性</td><td>MMAT (Kawamata et al.)</td><td>极小模型程序中的翻转存在性</td><td>正性引理与终止性</td></tr>
+</tbody>
+</table>
+
+<p>Kodaira 的工作是二十世纪代数几何的分水岭。他在 1963 年发表的论文"Characterization of algebraic varieties"中引入了 Kodaira 维数 $\kappa(X)$，定义为正则环 $R(X) = \bigoplus_{m \geq 0} H^0(X, mK_X)$ 的 Krull 维数。Kodaira 证明了如下基本定理：</p>
+
+<p>$$\kappa(X) = \begin{cases} -\infty & \text{若 } mK_X \text{ 对一切 } m > 0 \text{ 无截面} \\ 0 & \text{若 } h^0(X, mK_X) \text{ 有界但不恒为零} \\ \dim(\text{Iitaka 纤维}) & \text{其他情形} \end{cases}$$</p>
+
+<p>Kodaira 维数的引入使得曲面分类获得了数值化的不变量：$\kappa = -\infty$ 对应双有理有理性或ruled 曲面，$\kappa = 0$ 包含 K3、Enriques、Abelian 和 Calabi-Yau 曲面，$\kappa = 1$ 对应椭圆纤维化曲面，$\kappa = 2$ 对应一般型曲面。这一分类比 Enriques 的经典方案更加精确，且可以推广到高维。</p>
+
+<p>Kodaira 在 1968 年的著名论文"Deformation of complex structures on algebraic manifolds I, II"中建立了变形理论与模空间的关系。他证明了 Kodaira-Spencer 映射将一阶变形映射到 $H^1(X, T_X)$，并定义了正合序列：</p>
+
+<p>$$0 \to H^0(X, T_X) \to H^0(X, T_X) \to H^1(X, \mathcal{O}_X) \xrightarrow{\rho} H^1(X, T_X)$$</p>
+
+<p>其中 $\rho$ 是 Kodaira-Spencer 映射。当 $H^1(X, T_X) = 0$ 时，曲面是刚性的——它没有非平凡变形。这一结果解释了为什么 Abelian 曲面和 K3 曲面的模空间恰好是 $H^1(X, T_X)$ 的维数所决定的：对于 K3 曲面，$h^1(X, T_X) = 20$，因此 K3 曲面的模空间是 20 维的；对于 Abelian 曲面，模空间的维数取决于 Hodge 结构的具体形式。</p>
+
+<p>Mumford 在 1965 年的论文"Toreoidal degenerations of abelian varieties"中首次系统构造了模空间的几何结构。他证明了 Siegel 上模空间 $\mathcal{A}_g$ 可以作为算术商群 $\mathrm{Sp}(2g, \mathbb{Z}) \backslash \mathcal{H}_g$ 的商空间获得自然的代数结构，其中 $\mathcal{H}_g$ 是 Siegel 上半空间。Mumford 的关键创新是引入了 GIT（几何不变量理论）的语言来处理模问题的商构造。他指出，朴素商空间通常不是代数簇，必须通过稳定性和半稳定性的区分来获得好的商。</p>
+
+<p>1977 年，Gieseker 在"Global moduli for families of stable sheaves on surfaces"中将 Mumford 的方法推广到秩为 2、行列式固定的稳定层。他证明了稳定层的模空间是准投影概推，并且在适当的极化下是投影的。这一工作标志着模空间理论从 Abelian 簇推广到一般代数簇的关键一步。</p>
+
+<p>Mori 在 1979 年发表的论文"With theorem on 3-folds"是极小模型程序的奠基之作。他证明了如下核心定理（称为 Mori 锥定理的雏形）：</p>
+
+<p>设 $X$ 是一个三维射影簇且 $K_X$ 不有效，则存在有限条有理曲线 $C_1, C_2, \ldots, C_n$ 使得 $K_X \cdot C_i < 0$。更重要的是，Mori 证明了这些曲线可以通过"翻转"（flip）操作来修改 $X$ 的结构，使得新的模型 $X^+$ 满足 $K_{X^+}$ 更加接近有效。</p>
+
+<p>Mori 的翻转技术可以具体描述如下：给定 $X$ 中的曲线 $C$ 满足 $K_X \cdot C < 0$，考虑 $C$ 在典范映射下的像。如果像是点，则可以从 $X$ 中移除 $C$ 的邻域，然后沿像点重新粘合，得到一个新的三维簇 $X^+$，使得 $K_{X^+}$ 在该邻域内是 $\mathbb{Q}$-有效的。这一操作称为 $(-1,1)$-翻转，因为曲线 $C$ 的法丛形如 $\mathcal{O}(-1) \oplus \mathcal{O}(-1)$ 或 $\mathcal{O}(-1) \oplus \mathcal{O}(-2)$。</p>
+
+<p>Mori 的工作在发表初期并未立即被广泛接受。1982 年，Hironaka 在"Resolution of singularities of algebraic varieties over fields of characteristic zero"中提供了更系统的奇点消解方法，为极小模型程序提供了技术基础。但真正让 Mori 的理论获得完整形态的是 1988 年由 Kawamata、Miyaoka、Kollár 和 Mori 四人组成的团队（简称 MMAT）发表的一系列论文。他们在"Existence of minimal models for varieties of log general type"中证明了：</p>
+
+<p>对于任意 $n$ 维代数簇 $X$，若 $K_X$ 是伪有效的（即 $K_X$ 与所有曲线的交非负），则 $X$ 存在极小模型。更一般地，若 $K_X + D$ 是 log 一般型的（即其 Iitaka 维数等于 $\dim X$），则极小模型程序在有限步内终止。</p>
+
+<p>MMAT 的证明依赖于三个关键技术：(1) 正性引理（positivity lemma），保证翻转序列的终止性；(2) 锥定理（cone theorem），描述有效锥与有效曲线锥之间的关系；(3) 扰动方法，处理 $K_X + D$ 不是 $\mathbb{Q}$- Cartier 的情形。这些技术后来被 Kawamata 在 1992 年的论文"Minimal models and abundance theorem"进一步系统化。</p>
+
+<table border="1" style="border-collapse:collapse;width:100%">
+<thead>
+<tr><th>概念</th><th>定义</th><th>首次出现</th><th>关键性质</th><th>现代推广</th></tr>
+</thead>
+<tbody>
+<tr><td>Kodaira 维数</td><td>$\kappa(X) = \mathrm{Krull}\text{-}\dim R(X)$</td><td>Kodaira, 1963</td><td>双有理不变量</td><td>log 一般型、adjunction</td></tr>
+<tr><td>翻转 (Flip)</td><td>沿 $K$-负曲线的 birational 修改</td><td>Mori, 1979</td><td>改善典范类的正性</td><td>$K$-翻转、$D$-翻转</td></tr>
+<tr><td>极小模型</td><td>$K_X$ 半正定的正规射影簇</td><td>Kawamata, 1982</td><td>存在性由 MMAT 证明</td><td>log 极小模型、Fano 型</td></tr>
+<tr><td>稳定层</td><td>Gieseker 稳定性的相干层</td><td>Gieseker, 1977</td><td>模空间为准投影</td><td>$\mu$-稳定、倾斜稳定</td></tr>
+<tr><td>K-稳定性</td><td>Donaldson-Futaki 不变量的正性</td><td>Donaldson, 2002</td><td>与 CY 度量等价</td><td>统一了模稳定性与度量存在性</td></tr>
+</tbody>
+</table>
+
+<p>在模空间的方向上，一个关键的进展来自 Deligne-Mumford 在 1969 年的论文"The irreducibility of the space of curves of genus $g$"。虽然标题提到的是不可约性，但这篇论文的真正贡献是引入了 Deligne-Mumford 曲线的概念——即允许节点奇点的稳定曲线。他们证明了 $\overline{\mathcal{M}}_g$ 作为 Deligne-Mumford 栈是光滑的、连通的、且维数为 $3g-3$。这一紧化使得模空间成为完备的代数对象，从而可以进行交环计算。</p>
+
+<p>Deligne-Mumford 紧化的核心思想是：一条稳定曲线是指其奇异点仅为节点、且每个奇异点的邻域在去奇异化后不出现 $(-1)$-曲线或 $(-2)$-曲线的曲线。等价地，一个亏格 $g$ 的 nodal 曲线 $C$ 是稳定的，当且仅当其自同构群有限，即 $C$ 的每一条有理分支上至多有两条其他分支与之相交。这一条件保证了模函子的可表示性。</p>
+
+<p>在三维簇的分类方面，Morii 在 1985 年的论文"Classification of non-complete algebraic 3-folds"中将 Mori 的极小模型程序推广到非射影情形。他证明了对于任何三维代数簇 $X$，若 $K_X$ 不是伪有效的，则可以通过有限次翻转得到一个极小模型或一个 Mori 纤维空间。这一结果将极小模型程序从射影簇推广到了更一般的代数空间。</p>
+
+<p>1990 年代，Kollár 和 Shepherd-Barron 在"Characterization of Fano threefolds"中系统研究了 Fano 三维簇的分类。他们证明了每个 Fano 三维簇都可以通过 Mori 的极小模型程序与一个已知的模型相联系，并且 Fano 三维簇的反典范体积 $(-K_X)^3$ 的取值是有界的。具体地，Fano 三维簇的反典范体积满足 $2 \leq (-K_X)^3 \leq 22$（对于光滑情形），且每个取值都对应有限多个同构类。</p>
+
+<p>在模空间与极小模型的交叉领域，一个重要的 conjecture 是所谓的"Shafarevich 猜想的函数域版本"。Kollár 在 1995 年的论文"Shafarevich maps and plurigenera of algebraic varieties"中提出了如下猜想：对于一般型的代数簇 $X$，其 Shafarevich 映射的像是低维的。这一猜想后来被 Campana 和 Hacon 在 2004 年的论文"On the orbifold base of families of canonically polarized varieties"部分证明。他们证明了对于族 $f: X \to B$，若一般纤维是典范型的，则 orbifold base $B_{\mathrm{orb}}$ 的类型由纤维的奇异性决定。</p>
+
+<p>在 K-稳定性的方向上，Donaldson 在 2002 年的论文"Scalar curvature and stability of toric varieties"中建立了 K-稳定性与常标量曲率 Kähler 度量之间的第一座严格桥梁。他证明了：对于 toric Fano 流形，存在常数量曲率 Kähler-Einstein 度量当且仅当该流形是 K-稳定的。这里的 K-稳定性是通过 Futaki 不变量的消失性和 Donaldson-Futaki 不变量的正性来定义的。</p>
+
+<p>具体而言，Donaldson 的 K-稳定性条件可以表述为：对于所有 test configuration $(\mathcal{X}, \mathcal{L})$，Donaldson-Futaki 不变量</p>
+
+<p>$$\mathrm{DF}(\mathcal{X}, \mathcal{L}) = \frac{n}{V} \int_{\mathcal{X}} (\theta_{\mathcal{L}})^{n} \wedge (dd^c \phi)^{n-1} \wedge \eta - \frac{1}{V} \int_{\mathcal{X}_0} \theta_{\mathcal{L}_0} \cdot (\omega_0)^n$$</p>
+
+<p>严格为正，其中 $V$ 是反典范体积，$\theta_{\mathcal{L}}$ 是相对正则化形式，$\phi$ 是 test configuration 的势函数。这一条件将无穷维的规范理论与有限维的代数不变量联系了起来。</p>
+
+<p>Tian 在 1997 年的论文"Kähler-Einstein metrics on Fano manifolds I"中给出了另一个充分条件：若 Fano 流形的 Futaki 不变量非零，则不存在 Kähler-Einstein 度量。他还引入了 $\alpha$-不变量的概念，证明了若 $\alpha(X) > \frac{n}{n+1}$，则 Kähler-Einstein 度量存在。这一结果后来被 Donaldson 在 2002 年的工作中改进为 $\alpha(X) > \frac{n}{n+1}$ 时 K-稳定性成立。</p>
+
+<p>Siu 在 2002 年的论文"Analytic torsion and Kähler-Einstein metrics"中利用解析挠率的概念证明了：对于一般偏振化流形，若其存在 Kähler-Einstein 度量，则该度量是唯一的（在等距同构意义下）。这一结果填补了 Tian 的工作中的唯一性缺口。</p>
+
+<p>在模空间的边界行为方面，Alexeev 在 1996 年的论文"Complete moduli in the presence of semiabelian group action"中构造了 ABEL 紧化——一种适用于一般极化模空间的紧化方法。他证明了对于维度 $d$ 和极化度 $e$，ABEL 紧化 $\overline{\mathcal{M}}_{d,e}$ 是投影的、正规的，且其边界是余维数至少为 1 的闭集。这一结果将 Deligne-Mumford 的曲线模空间紧化推广到了更高维的情形。</p>
+
+<p>值得特别提及的是 Vafa 和 Witten 在 1991 年的论文"On the topological field theory of topological strings"中从物理角度提出的镜像对称猜想。他们指出，对于 Calabi-Yau 三维流形的镜像对 $(X, X^\vee)$，$X$ 的 Hodge 数 $h^{1,1}$ 等于 $X^\vee$ 的 $h^{2,1}$，反之亦然。这一猜想在 1994 年由 Candelas、de la Ossa、Green 和 Parkes 通过计算五维超曲面的 instanton 展开而得到数值验证。镜像对称猜想后来成为连接模空间理论与极小模型程序的重要桥梁：LGrassmannian 的量子上同调环与 Gromov-Witten 不变量的递推关系，正是通过极小模型程序中的壁跨越公式来理解的。</p>
+
+<p>在更近期的发展中，Birkar、Cascini、Hacon 和 McKernan 在 2010 年发表的"Existence of minimal models and flips"中证明了极小模型程序在一般情形下的完全终止性。他们证明了：</p>
+
+<p>设 $(X, \Delta)$ 是一个 log 对，其中 $X$ 是 $n$ 维正规射影簇，$\Delta$ 是有效 $\mathbb{Q}$-除子且 $K_X + \Delta$ 是 log 一般型的。则 $(X, \Delta)$ 的任意 log 极小模型程序在有限步内终止。</p>
+
+<p>这一结果的证明依赖于一个精巧的扰动论证和正性引理的迭代应用。BCHM 的工作标志着极小模型程序作为一个完整理论的正式确立——从三维到任意维数，从射影到 log 一般型，极小模型的存在性和终止性都已得到证明。</p>
+
+<p>然而，争议并未完全平息。关于 K-稳定性与极小模型程序之间的关系，仍然存在重要的开放问题。例如，对于 Fano 流形，Yau-Tian-Donaldson 猜想（K-稳定性等价于 Kähler-Einstein 度量的存在性）在 2014 年由 Chen-Donaldson-Sun 和 Tian 几乎同时证明，但其证明高度依赖于部分 $C^0$ 估计和正则性理论，这些技术在一般情形下尚未完全推广。此外，对于一般型簇，模空间的紧化与极小模型之间的关系仍然是一个活跃的研究领域——Hacking、Prokhorov 和 Alexeev 在 2008 年的论文"Compact moduli spaces for surfaces of general type"中给出了曲面情形的一些结果，但高维情形的完整理论尚未建立。</p>
+
+<p>总结这些论文串讲，我们可以看到一条清晰的线索：从 Riemann 的参数计数，到 Enriques 和 Kodaira 的显式分类，到 Mumford 的 GIT 商构造，到 Mori 的翻转技术，再到 Donaldson 的 K-稳定性——分类的欲望推动了方法的抽象化，而方法的抽象化又反过来揭示了分类本身的深层结构。每一代数学家都在前人的基础上提出了更精确的问题和更强大的工具，而这些问题和工具之间的相互作用，正是几何学作为"国会"得以运转的根本动力。</p>

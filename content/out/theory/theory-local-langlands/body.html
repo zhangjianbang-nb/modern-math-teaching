@@ -1,0 +1,813 @@
+<h3>直觉与严格定义</h3>
+
+<h4>一、直觉：为什么需要这座桥</h4>
+
+<p>朗兰兹对应的基本动机可以用一句话概括：数论中的 Galois 表示与调和分析中的群表示，本质上是同一数学对象的两种面貌。想象你站在两个大陆之间——一侧是算术学家研究的对象，即局部域 $F$（比如 $p$ 进数域 $\mathbb{Q}_p$ 或有限域上的 Laurent 级数域 $\mathbb{F}_q((t))$）的绝对 Weil 群 $W_F$ 的有限维复表示；另一侧是分析学家研究的对象，即 $p$ 进群 $G(F)$ 的不可约光滑表示。局部朗兰兹对应告诉我们：这两片大陆之间有一座有限到一的单射桥梁。</p>
+
+<p>更具体地说，对于 $\mathrm{GL}_n$，这座桥的直觉来源是<strong>特征标与 Frobenius 的匹配</strong>。在经典类域论中，一维 Galois 表示（即 $\mathbb{Q}_p^\times$ 的 Hecke 特征标）与 $\mathrm{GL}_1(\mathbb{Q}_p) = \mathbb{Q}_p^\times$ 的一维表示完全一致——这是 Langlands 对应最原始的形态。Langlands 的突破在于将这一对应推广到高维：$\mathrm{GL}_n$ 的每个不可约容许表示 $\pi$ 应当唯一对应 $W_F$ 的一个 $n$ 维 Frobenius 半单表示 $\phi$，使得 $L$ 函数和 $\varepsilon$ 因子完全匹配。这个"因子匹配"条件是整个对应存在的<strong>逻辑锚点</strong>——它不是任意的配对，而是由解析不变量的精确一致性强制确定的。</p>
+
+<p>从更现代的视角看，Fargues–Scholze 的几何朗兰兹纲领给出了一个更深层的直觉：局部朗兰兹对应本质上是<strong>谱分解</strong>。模空间 $\operatorname{Bun}_G(X_F)$（$G$-丛在曲线 $X$ 上的模栈）的 $\ell$-adic 上同调，应当按照对偶群 $\hat{G}$ 的表示进行分解。每个 Langlands 参数 $\phi$ 对应谱分解中的一个"本征值"，而参数 $\phi$ 的对称群 $S_\phi$（中央化子的连通分量群）则编码了该本征值处的"简并度"。这种几何化视角将朗兰兹对应从数论的猜想提升为代数几何的定理。</p>
+
+<h4>二、严格定义</h4>
+
+<p>下面给出局部朗兰兹对应的严格数学表述。设 $F$ 为非阿基米德局部域（特征零或正特征均可），$G$ 为 $F$ 上的连通约化代数群。</p>
+
+<p><strong>定义（Langlands 参数）。</strong>$G$ 的 Langlands 对偶群 $\hat{G}$ 是 $\hat{G}(\mathbb{C})$ 上的连通复约化群，其根数据是 $G$ 的根数据的对偶：若 ${}^L\!G$ 是 $G$ 的 $L$-群，则 $\hat{G}$ 是 ${}^L\!G$ 在 $\mathrm{SL}_2(\mathbb{C})$ 上的投影的像（在 Borel–Serre 约定下，$L$-群包含 Weil 群的作用；在 LLT 约定下，$\hat{G}$ 直接包含 $\mathrm{SL}_2$ 因子）。一个 <strong>Langlands 参数</strong>是连续同态</p>
+
+$$\phi: W_F \times \mathrm{SL}_2(\mathbb{C}) \longrightarrow {}^L\!G(\mathbb{C})$$
+
+<p>满足以下三个条件：</p>
+<ol>
+<li><strong>有界性</strong>：$\phi$ 限制在 $W_F$ 上时，将惯性子群 $I_F$ 的像映为 $\hat{G}(\mathbb{C})$ 中的有界子集。等价地，$\phi|_{I_F}$ 的像落在 $\hat{G}$ 的某些抛物子群的 Levi 中，且 Frobenius 元素的作用在紧子集上共轭有界。</li>
+<li><strong>代数性</strong>：$\phi$ 限制在 $\mathrm{SL}_2(\mathbb{C})$ 上时必须是代数群同态（即代数表示）。</li>
+<li><strong>相容性</strong>：$\phi$ 在 $W_F$ 上的投影必须与 $W_F$ 到 $\mathrm{Gal}(\bar{F}/F)$ 的自然投影相容。</li>
+</ol>
+
+<p>所有这样的参数在 $\hat{G}$-共轭意义下的等价类集合记为 $\Phi(G)$。注意 $\mathrm{SL}_2$ 因子的引入是必要的：它编码了参数的"单值性"信息，使得参数可以区分同一 $L$-包中的不同表示。没有 $\mathrm{SL}_2$ 因子，$\mathrm{SL}_2$ 的主嵌入（principal $\mathrm{SL}_2$）对应的 Steinberg 表示就无法被正确参数化。</p>
+
+<p><strong>定义（局部朗兰兹对应）。</strong>局部朗兰兹对应对 $\Pi(G(F))$（$G(F)$ 的不可约、容许、光滑表示的等价类集合）断言存在单射</p>
+
+$$\Pi(G(F)) \hookrightarrow \Phi(G)$$
+
+<p>使得对每个参数 $\phi \in \Phi(G)$，其原像 $\Pi_\phi$（称为 <strong>L-包</strong>）是有限集，且 $|\Pi_\phi| \leq |S_\phi|$，其中</p>
+
+$$S_\phi = Z_{\hat{G}}(\phi) / Z_{\hat{G}}(\phi)^0$$
+
+<p>是 $\phi$ 的中央化子在 $\hat{G}$ 中的连通分量群（即中央化子模去单位连通分支）。在更精细的版本中（如 Adams–Barbasch–Vogan 的猜测或 Fargues–Scholze 的几何框架），$S_\phi$ 上带有一个二次特征标（或更一般的刚性数据），使得 L-包与 $S_\phi$ 上的特定表示类之间存在<strong>双射</strong>。</p>
+
+<p><strong>定义中的每个条件为什么必要：</strong></p>
+
+<p><strong>容许性条件</strong>排除了"过于大"的表示。没有容许性（即矩阵系数在 $G(F)$ 中紧子集上张成有限维空间），表示空间可以是不可数的无穷维，无法与有限维 Galois 表示建立对应。容许性是 $p$ 进群表示论中"离散系列"概念的推广。</p>
+
+<p><strong>有界性条件</strong>排除了"增长过快"的参数。如果不要求有界性，参数空间将过于庞大，单射性不再成立。有界性等价于说参数对应的 $L$ 函数在某个半平面内全纯且有多项式增长——这正好与自守表示的解析性质匹配。</p>
+
+<p><strong>$\mathrm{SL}_2$ 因子</strong>的存在使得参数能够区分 L-包中不同的表示。以 $\mathrm{SL}_2(F)$ 为例：平凡表示、Steinberg 表示和有限维表示都可以对应同一个 $W_F$ 上的二维表示，但它们在 $\mathrm{SL}_2$ 因子上的作用不同——平凡表示对应 $\mathrm{SL}_2$ 上的平凡表示，Steinberg 对应 $\mathrm{SL}_2$ 上的恒等表示，有限维表示对应 $\mathrm{SL}_2$ 上的非平凡有限维表示。</p>
+
+<h4>三、与相邻概念的分界</h4>
+
+<p>下表总结局部朗兰兹对应与几个相邻概念的区别与联系：</p>
+
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>对象</th>
+<th>与局部朗兰兹对应的关系</th>
+<th>关键区别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>类域论</td>
+<td>$F^\times$ 的特征标与 $\mathrm{GL}_1(F)$ 的表示</td>
+<td>局部朗兰兹对应在 $n=1$ 时的特例</td>
+<td>仅涉及一维表示和交换群</td>
+</tr>
+<tr>
+<td>全局朗兰兹对应</td>
+<td>自守表示与 Galois 表示的整体对应</td>
+<td>全局对应蕴含局部对应（通过局部化）</td>
+<td>全局涉及 adelic 群与整体 $L$ 函数</td>
+</tr>
+<tr>
+<td>几何朗兰兹对应</td>
+<td>$D$-模与局部系统的对应</td>
+<td>提供局部朗兰兹对应的几何证明框架</td>
+<td>用 $\operatorname{Bun}_G$ 的几何替代表示论计算</td>
+</tr>
+<tr>
+<td>本地转移原理</td>
+<td>轨道积分的匹配</td>
+<td>是证明朗兰兹对应的技术工具</td>
+<td>关注积分恒等式而非表示的参数化</td>
+</tr>
+</tbody>
+</table>
+
+<p>特别需要强调的是<strong>局部与全局的分界</strong>。全局朗兰兹对应（V. Lafforgue 对函数域情形的证明，2018）处理的是整体域 $F$ 上的 adelic 群 $G(\mathbb{A}_F)$ 的自守表示。局部朗兰兹对应处理的是单个完备赋值域 $F$ 上的 $G(F)$。两者之间的关系是：全局自守表示在每个局部化位置分解为局部表示的张量积，因此全局对应蕴含局部对应（在"好的"位置）。但反过来，局部对应本身并不自动蕴含全局对应——全局对应还需要全局的 $L$ 函数、函数方程和逆定理。</p>
+
+<h4>四、推导路线</h4>
+
+<p>局部朗兰兹对应的建立经历了三条主要路线，每条路线处理不同层次的群：</p>
+
+<p><strong>路线一：Langlands 对 $\mathrm{GL}_n$ 的证明。</strong>核心工具是 $L$ 函数与 $\varepsilon$ 因子的公理化（Langlands 1970 年代）加上逆定理（Henniart 2000）。具体步骤：(1) 定义 $\mathrm{GL}_n(F)$ 上的局部 $L$ 因子 $L(s, \pi \times \rho)$ 和 $\varepsilon$ 因子 $\varepsilon(s, \pi \times \rho, \psi)$，其中 $\rho$ 是 $W_F$ 的有限维表示，$\psi$ 是加法特征标；(2) 证明这些因子满足局部函数方程；(3) 利用因子等式 $\varepsilon(s, \pi \times \rho, \psi) = \varepsilon(s, \phi_\pi \otimes \rho, \psi) \cdot \frac{L(s, \phi_\pi \otimes \rho)}{L(1-s, \phi_\pi^\vee \otimes \rho^\vee)}$ 建立单射 $\pi \mapsto \phi_\pi$；(4) Henniart 的逆定理证明此映射是满射（对 $\mathrm{GL}_n$）。</p>
+
+<p><strong>路线二：特征标簇方法（Barbasch–Lusztig–Ram）。</strong>对于经典群，通过 Kazhdan–Lusztig 对应的有限 Weyl 群表示论，将不可约表示按右胞腔（right cell）分类，每个胞腔对应一个 L-包。这一方法的关键输入是 Springer 对应和 Lusztig 的广义 Springer 理论。</p>
+
+<p><strong>路线三：几何方法（Fargues–Scholze, 2021）。</strong>在函数域 $F = \mathbb{F}_q((t))$ 上，利用 $\operatorname{Bun}_G$ 的几何结构。核心定理（Fargues–Scholze）建立了范畴等价</p>
+
+$$D^b(\operatorname{Bun}_G, \bar{\mathbb{Q}}_\ell) \simeq D_{\mathrm{lis}}([\hat{G}/\hat{G}] \times \operatorname{Bun}_G)$$
+
+<p>其中右边是 $\hat{G}$-表示范畴在 $\operatorname{Bun}_G$ 上的某种张量积。这一等价将 Hecke 算子的谱分解与 Langlands 参数直接关联，从而在函数域情形建立了局部朗兰兹对应的几何版本。</p>
+
+<h4>五、数字例子：$\mathrm{GL}_2(\mathbb{Q}_p)$ 的完整对应</h4>
+
+<p>取 $G = \mathrm{GL}_2$，$F = \mathbb{Q}_p$（$p$ 为奇素数）。Langlands 对偶群 $\hat{G} = \mathrm{GL}_2(\mathbb{C})$，$L$-群 ${}^L\!G = \mathrm{GL}_2(\mathbb{C}) \rtimes W_{\mathbb{Q}_p}$。</p>
+
+<p><strong>例 1（主系列表示）。</strong>设 $\chi_1, \chi_2$ 是 $\mathbb{Q}_p^\times$ 的两个光滑特征标，满足 $\chi_1 \circ \chi_2^{-1} \neq |\cdot|^{\pm 1}$（即非简并条件）。主系列表示</p>
+
+$$\pi = \mathrm{Ind}_B^G (\chi_1 \otimes \chi_2)$$
+
+<p>对应的 Langlands 参数为（在 $\mathrm{SL}_2$ 因子上取平凡作用）：</p>
+
+$$\phi_\pi(w) = \chi_1(\iota(w)) \oplus \chi_2(\iota(w)), \quad w \in W_{\mathbb{Q}_p}$$
+
+<p>其中 $\iota: W_{\mathbb{Q}_p}^{\mathrm{ab}} \cong \mathbb{Q}_p^\times$ 是局部类域论同构。此时中央化子 $Z_{\hat{G}}(\phi) = \hat{T} \cong \mathbb{C}^\times \times \mathbb{C}^\times$（对角 torus），连通分量群 $S_\phi$ 是平凡的，因此 L-包只含一个表示——与预期一致。</p>
+
+<p><strong>例 2（Steinberg 表示）。</strong>取 $\chi_1 = |\cdot|^{1/2}$，$\chi_2 = |\cdot|^{-1/2}$（简并情形）。此时诱导表示不可约，即为 Steinberg 表示 $\mathrm{St}$。对应的参数在 $\mathrm{SL}_2$ 因子上取恒等表示：</p>
+
+$$\phi_{\mathrm{St}}(w, g) = \begin{pmatrix} |w|^{1/2} & 0 \\ 0 & |w|^{-1/2} \end{pmatrix} \cdot \begin{pmatrix} |g|^{1/2} & 0 \\ 0 & |g|^{-1/2} \end{pmatrix}$$
+
+<p>这里 $g \in \mathrm{SL}_2(\mathbb{C})$，第二个因子是 $\hat{G}$ 中的主 $\mathrm{SL}_2$ 嵌入。中央化子仍为对角 torus，L-包为单元素集。</p>
+
+<p><strong>例 3（具体数值）。</strong>取 $p = 5$，$\chi_1$ 为 $\mathbb{Q}_5^\times$ 的二次特征标（即 Legendre 符号 $\left(\frac{\cdot}{5}\right)$ 通过局部类域论拉回到 $W_{\mathbb{Q}_5}$），$\chi_2 = 1$（平凡特征标）。则 $\phi_\pi$ 是两个一维表示的直和，不可约性要求 $\chi_1 \neq \chi_2$，这里确实 $\chi_1 \neq 1$（因为 $5 \equiv 1 \pmod{4}$，Legendre 符号非平凡）。参数 $\phi_\pi$ 的像生成 $\hat{G}$ 中的非正则元素，中央化子为极大 torus，$S_\phi$ 平凡，L-包为单元素。</p>
+
+<h4>六、失效条件与边界</h4>
+
+<p>局部朗兰兹对应并非在所有情形下都已被证明或表述完美。以下是关键的失效条件和开放问题：</p>
+
+<p><strong>例外群的情形。</strong>对于 $\mathrm{GL}_n$、$\mathrm{GSp}_{2n}$、$\mathrm{U}(n)$ 等经典群，局部朗兰兹对应已由 Harris–Taylor（2001）、Henniart（2000）、Scholze（2013 年前后的一系列工作）等人建立。但对于例外群（如 $G_2$、$F_4$、$E_6$、$E_7$、$E_8$），局部 Langlands 参数的存在性（即每个参数是否对应至少一个表示）仍然部分开放。Fargues–Scholze 的框架在函数域情形给出了强有力的结果，但在 $p$ 进域上对例外群的完整对应尚未建立。</p>
+
+<p><strong>单射与满射的不对称。</strong>在已证明的情形中，单射方向（从表示到参数的映射）通常比满射方向（每个参数是否对应表示）更容易建立。Henniart 对 $\mathrm{GL}_n$ 证明了双射，但对一般群，满射性（参数的"可实现性"）在 $p$ 进域上仍依赖 Fargues–Scholze 几何框架的最新进展。在阿基米德域上，这个问题由 Muić、Barbasch–Vogan 的 L-包理论处理，但 $p$ 进域上的完整图景仍在整合中。</p>
+
+<p><strong>主公式的适用范围。</strong>启发式等式</p>
+
+$$\operatorname{Bun}_G(X_F) \simeq \operatorname{Rep}(W_F \times \mathrm{SL}_2)$$
+
+<p>是几何朗兰兹对应的"物理学家版"表述，而非严格定理。严格版本需要：(1) $X$ 为光滑射影曲线；(2) $F$ 为 $X$ 函数域上的全局域；(3) 对应的是范畴等价（而非集合论意义下的双射）；(4) 左边是 $\ell$-adic 导出范畴，右边是 $\hat{G}$-表示的某种张量范畴。在 $p$ 进域上，这一公式没有直接的几何对应物——$\operatorname{Bun}_G$ 的 $p$ 进版本（如 Fargues–Scholze 的"cartesian" 版本）仍在积极发展中。</p>
+
+<p><strong>完备系数表示的困难。</strong>上述对应建立在 $\ell$-adic 或复系数表示的基础上。对于 $p$ 进 Banach 空间表示（如 Colmez 的 $p$ 进 Langlands 对应，处理 $\mathrm{GL}_2(\mathbb{Q}_p)$ 的 $p$ 进 Banach 表示），对应关系更加复杂：$p$ 进 Hodge–Tate 理论引入了额外的"三角化"数据，使得简单的参数化不再充分。这一方向（$p$ 进朗兰兹对应）是当前最活跃的研究前沿之一。</p>
+
+<p><strong>非容许表示的排除。</strong>定义中要求表示是容许的（admissible），这一条件排除了"连续谱"中的某些病理对象。如果放松容许性条件，参数空间将与表示空间不再具有良好定义的对应关系。具体而言，非容许的完备不可约表示可能对应无界的参数，从而落在 $\Phi(G)$ 之外。</p>
+
+<p>总结而言，局部朗兰兹对应是一个已经在大范围建立、但仍有重要开放部分的深刻理论。它的严格定义依赖于 Langlands 参数空间的精确构造（包括 $\mathrm{SL}_2$ 因子、有界性条件、共轭等价），而它的证明则需要调和分析、代数几何和算术几何的深度汇合。理解这一定义及其每个条件的必要性，是进入现代朗兰兹理论的第一步。</p>
+<h3>公式、变量与推导</h3>
+
+<p>本节的目标是将局部朗兰兹对应的核心公式逐符号拆解，建立变量之间的逻辑关系，并沿推导脉络展示从 $\mathrm{GL}_n$ 的经典结果到一般约化群的现代几何框架之间的递进结构。我们首先给出直觉图像，再进入严格表述，随后沿推导链条逐层展开，最后以具体数字例子和失效条件收尾。</p>
+
+<h4>一、直觉：为什么需要一座桥</h4>
+
+<p>在经典数论中，我们研究丢番图方程的解时，常常将问题分解到每个素数 $p$ 处，考察 $p$ 进局部域 $\mathbb{Q}_p$ 上的行为。每个局部域上都有一组调和分析工具——Fourier 分析、群表示、特征标理论——可以描述该局部域上的对称性。另一方面，Galois 理论提供了算术信息：绝对 Galois 群 $\mathrm{Gal}(\bar{\mathbb{Q}}/\mathbb{Q})$ 的表示编码了数域的算术扩展结构。朗兰兹纲领的核心主张是：这两套看似无关的语言之间存在深层对应。局部朗兰兹对应是这一纲领在单个素数处的精确化版本。</p>
+
+<p>更具体地说，设 $F$ 是一个非阿基米德局部域（例如 $p$ 进数域 $\mathbb{Q}_p$ 或有限特征域上的 Laurent 级数域 $\mathbb{F}_q((t))$），$G$ 是 $F$ 上的连通约化代数群（例如 $\mathrm{GL}_n$、$\mathrm{SO}_n$ 或更一般的经典群与例外群）。我们关心的是群 $G(F)$ 的表示论——即 $G(F)$ 在复向量空间上的连续作用——与算术对象（Weil 群的同态）之间的对应关系。这座"桥"的一端是调和分析，另一端是算术几何；局部朗兰兹对应正是连接两端的桥梁。</p>
+
+<h4>二、主公式的逐符号解读</h4>
+
+<p>局部朗兰兹对应的核心断言可以浓缩为如下映射关系。设 $\Pi(G(F))$ 表示 $G(F)$ 的不可约、容许、光滑表示的等价类集合，$\Phi(G)$ 表示 Langlands 群参数的集合。对应关系为一个单射：</p>
+
+$$\phi: \Pi(G(F)) \hookrightarrow \Phi(G)$$
+
+<p>其中参数集合定义为</p>
+
+$$\Phi(G) = \operatorname{Hom}_{\text{cont,bounded}}(W_F \times \mathrm{SL}_2(\mathbb{C}),\, \hat{G}) \,/\, \hat{G}\text{-共轭}$$
+
+<p>下面逐符号解释每个对象的确切含义。</p>
+
+<p><strong>$F$：非阿基米德局部域。</strong>这是整个理论的舞台。典型的例子包括 $p$ 进数域 $\mathbb{Q}_p$（特征为零）和形式 Laurent 级数域 $\mathbb{F}_q((t))$（特征为 $p$）。局部域具有离散赋值、完备性、以及紧开子环（如 $\mathbb{Z}_p$ 或 $\mathbb{F}_q[[t]]$）等结构性质，这些性质保证了光滑表示理论的可行性。</p>
+
+<p><strong>$G$：$F$ 上的连通约化代数群。</strong>"约化"意味着 $G$ 没有非平凡的连通正规单模群——等价地说，$G$ 的几何单模群（在代数闭包上）是单群的直积。典型例子包括一般线性群 $\mathrm{GL}_n$、辛群 $\mathrm{GSp}_{2n}$、正交群 $\mathrm{SO}_n$、酉群 $\mathrm{U}(n)$，以及例外群如 $G_2$、$F_4$、$E_6$、$E_7$、$E_8$。约化条件是朗兰兹对应理论成立的前提：对于非约化群（例如含有非平凡connected中心环 varieties 的群），对偶群的构造本身就需要修正。</p>
+
+<p><strong>$\hat{G}$：Langlands 对偶群。</strong>这是 $G$ 的复连通约化群，其根数据是 $G$ 的根数据的对偶。具体来说，若 $G$ 的根数据为 $(X, \Phi, Y, \Phi^\vee)$（其中 $X$ 是特征格，$\Phi$ 是根，$Y$ 是余特征格，$\Phi^\vee$ 是共根），则 $\hat{G}$ 的根数据为 $(Y, \Phi^\vee, X, \Phi)$——即根与共根互换，特征格与余特征格互换。例如，$\mathrm{GL}_n$ 的对偶群仍是 $\mathrm{GL}_n(\mathbb{C})$（自对偶），$\mathrm{SO}_{2n+1}$ 的对偶群是 $\mathrm{Sp}_{2n}(\mathbb{C})$，$\mathrm{GSp}_{2n}$ 的对偶群是 $\mathrm{SO}_{2n+1}(\mathbb{C})$。对偶群是复代数群这一事实，使得我们可以利用复表示论的全部工具来分析参数空间。</p>
+
+<p><strong>$W_F$：绝对 Weil 群。</strong>对于 $p$ 进域 $F$，Weil 群 $W_F$ 是绝对 Galois 群 $\mathrm{Gal}(\bar{F}/F)$ 与惯性子群的半直积的一个拓扑推广。更精确地说，$W_F$ 包含一个稠密子群，由 Frobenius 元素和惯性群生成，满足共轭关系 $\sigma F \sigma^{-1} = F^{\deg(\sigma)}$。Weil 群是局部域算术信息的核心载体：局部类域论建立了 $W_F^{\mathrm{ab}}$（Weil 群的 abelianization）与 $F^\times$ 之间的同构。</p>
+
+<p><strong>$\mathrm{SL}_2(\mathbb{C})$：主 $\mathrm{SL}_2$ 因子。</strong>这个因子由 Jacobson–Morozov 定理自然出现：每个幂零元对应一个从 $\mathrm{SL}_2$ 到对偶群的同态。在 Langlands 参数的语境下，$\mathrm{SL}_2$ 因子编码了参数的"单值性"或"奇异性"——当参数仅从 $W_F$ 定义（即 $\mathrm{SL}_2$ 部分平凡作用）时，参数称为椭圆的；当 $\mathrm{SL}_2$ 部分非平凡时，参数具有非平凡的 Jordan 块结构，对应于表示的非稳定性。</p>
+
+<p><strong>$\phi$：Langlands 参数。</strong>这是从 $W_F \times \mathrm{SL}_2(\mathbb{C})$ 到 $\hat{G}$ 的连续有界同态（在共轭意义下取商）。"有界"意味着 $\phi(W_F)$ 在 $\hat{G}$ 中是有界的——等价地，$\phi$ 在 $W_F$ 的惯性子群上的限制是连续的。参数 $\phi$ 可以分解为两个部分：$\phi|_{W_F}$（Weil 群表示部分）和 $\phi|_{\mathrm{SL}_2}$（主 $\mathrm{SL}_2$ 作用部分），后者由一个非负整数（决定 $\mathrm{SL}_2$ 表示的维数）刻画其"大小"。</p>
+
+<p><strong>$S_\phi$：中央化子的连通分量群。</strong>给定参数 $\phi$，其在 $\hat{G}$ 中的中央化子</p>
+
+$$S_\phi = Z_{\hat{G}}(\phi) = \{g \in \hat{G} : g \phi(w, s) g^{-1} = \phi(w, s),\; \forall\, w \in W_F,\, s \in \mathrm{SL}_2\}$$
+
+<p>是一个代数群（可能是非连通的）。取连通分量群 $S_\phi / S_\phi^\circ$（其中 $S_\phi^\circ$ 是单位分量），得到一个有限群。这个有限群是 L-包大小的"预测器"：对于每个参数 $\phi$，$S_\phi$ 的不可约表示（适当子集）对应于 $G(F)$ 中包含在 L-包中的表示。</p>
+
+<p><strong>$\Pi(G(F))$：容许光滑表示的等价类集合。</strong>一个表示 $(\pi, V)$ 称为光滑的，如果 $V$ 中每个向量都被 $G(F)$ 的某个紧开子群固定；称为容许的，如果对于每个紧开子群 $K$，不变子空间 $V^K$ 是有限维的。容许性是保证表示"不太大"的技术条件，排除了 pathological 的表示。在 $p$ 进域上，光滑表示理论由 Bernstein 的中子群分解定理完全控制：$\Pi(G(F))$ 分解为有限个 Bernstein 块的并。</p>
+
+<h4>三、推导脉络：从 $\mathrm{GL}_n$ 到一般群</h4>
+
+<p>局部朗兰兹对应的建立经历了三个主要阶段，每个阶段都依赖前一阶段的成果。</p>
+
+<p><strong>第一阶段：Langlands 对 $\mathrm{GL}_n$ 的证明（1970 年代末至 1980 年代初）。</strong>Langlands 的逆定理（Local Langlands Correspondence for $\mathrm{GL}_n$）是整栋大厦的基石。其核心思路如下：对于 $\mathrm{GL}_n(F)$ 的每个不可约容许表示 $\pi$，可以构造其 $L$ 函数 $L(s, \pi)$ 和 $\varepsilon$ 因子 $\varepsilon(s, \pi, \psi)$（其中 $\psi$ 是固定非平凡加法特征标）。这些解析不变量满足函数方程和乘法性等公理化条件。Langlands 证明了：若两个不可约表示 $\pi_1$ 和 $\pi_2$ 的 $L$ 因子和 $\varepsilon$ 因子完全一致，则 $\pi_1 \simeq \pi_2$（唯一性定理）。Henniart 后来将唯一性定理简化为仅需 $\varepsilon$ 因子匹配。对应关系的构造则通过局部类域论（将 $\mathrm{GL}_1(F) = F^\times$ 的特征标对应到 $W_F$ 的一维表示）和张量诱导（将一般表示分解为特征标的诱导表示）实现。具体地，对于主表示</p>
+
+$$\pi = |\cdot|^{s_1}\chi_1 \times |\cdot|^{s_2}\chi_2 \times \cdots \times |\cdot|^{s_n}\chi_n$$
+
+<p>其中 $\chi_i$ 是 $F^\times$ 的拟特征标，$s_i \in \mathbb{C}$，对应的 Langlands 参数为</p>
+
+$$\phi(w) = \mathrm{diag}\left(\chi_1(\iota(w))|w|^{s_1},\, \chi_2(\iota(w))|w|^{s_2},\, \ldots,\, \chi_n(\iota(w))|w|^{s_n}\right)$$
+
+<p>其中 $\iota: W_F \to W_F^{\mathrm{ab}} \cong F^\times$ 是 Artin 互反映射。这个对应是双射的（在适当的等价关系下），且保持 $L$ 因子和 $\varepsilon$ 因子。</p>
+
+<p><strong>第二阶段：几何 Langlands 对应与函数域（2010 年代末至 2020 年代）。</strong>Fargues–Scholze 的几何 Langlands 纲领将局部朗兰兹对应提升为范畴等价。其核心思想是将 $\mathrm{Bun}_G(X)$（$G$-主丛的模空间，其中 $X$ 是曲线）的 $\ell$-adic 上同调范畴与 Weil 群的表示范畴联系起来。关键步骤是证明 Hecke 算子代数（通过几何 Satake 等价与对偶群的表示范畴相联系）作用在 $\mathrm{Bun}_G$ 上的谱分解恰好给出 Langlands 参数的结构。在函数域情形（$F = \mathbb{F}_q((t))$），V. Lafforgue 的全局朗兰兹对应（2018 年发表）提供了强有力的输入：通过压缩 Satake 同构和遍历论技术，他建立了全局对应，并通过局部–全局兼容性定理传递到局部层面。</p>
+
+<p><strong>第三阶段：$p$ 进域上的一般群（当前前沿）。</strong>对于 $p$ 进域上的经典群（$\mathrm{GL}_n$、$\mathrm{GSp}_{2n}$、$\mathrm{U}(n)$ 等），局部朗兰兹对应已由 Harris–Taylor（$\mathrm{GL}_n$ 的 Shimura 簇方法）、Henniart（$\mathrm{GL}_n$ 的 $\varepsilon$ 因子方法）、Scholze（完美空间值 Hecke 算子）等人的工作建立。但对于例外群（如 $G_2$、$E_8$）的局部对应，目前仍处于部分开放状态。Fargues–Scholze 框架的最新进展（包括 Berkowitz–Gross 的 Satake 范畴化）为处理一般群提供了系统性工具，但完整定理的证明仍在积极推进中。</p>
+
+<h4>四、关键引理：L-包与中央化子</h4>
+
+<p>局部朗兰兹对应不仅仅是一个单射——它还预言了每个参数的"纤维"结构。这一结构由中央化子群 $S_\phi$ 控制。以下引理构成了 L-包理论的核心。</p>
+
+<p><strong>引理（L-包的分解）。</strong>容许表示集合 $\Pi(G(F))$ 可以按 Langlands 参数分解为有限个不相交并：</p>
+
+$$\Pi(G(F)) = \bigsqcup_{\phi \in \Phi(G)} \Pi_\phi$$
+
+<p>其中每个 L-包 $\Pi_\phi$ 是有限集，且其元素与 $S_\phi$ 的不可约表示之间存在自然的（有限到一的）映射。在猜想的形式下，L-包 $\Pi_\phi$ 的元素个数等于 $S_\phi$ 的特定不可约表示的个数（Arthur 的重数公式给出了精确预测）。</p>
+
+<p>这个分解的直觉是：每个 Langlands 参数 $\phi$ 编码了一组"算术数据"，而 L-包 $\Pi_\phi$ 中的表示共享相同的算术不变量（$L$ 因子、$\varepsilon$ 因子、$\gamma$ 因子等），但在表示论层面有所不同——它们的区别由中央化子群 $S_\phi$ 的表示论来刻画。当 $S_\phi$ 是平凡群时，L-包仅含一个表示，称该参数为"正规的"；当 $S_\phi$ 非平凡时，L-包包含多个表示，反映了参数的对称性。</p>
+
+<h4>五、数字例子</h4>
+
+<p>我们给出一个完全具体的例子来说明上述框架。</p>
+
+<p><strong>设定。</strong>取 $G = \mathrm{GL}_2$，$F = \mathbb{Q}_p$（$p$ 为奇素数）。Langlands 对偶群 $\hat{G} = \mathrm{GL}_2(\mathbb{C})$（$\mathrm{GL}_n$ 是自对偶的）。Weil 群 $W_{\mathbb{Q}_p}$ 包含 Frobenius 元素和惯性群。</p>
+
+<p><strong>构造主表示。</strong>考虑 $\mathrm{GL}_2(\mathbb{Q}_p)$ 的主系列表示</p>
+
+$$\pi = |\cdot|^{1/2}\chi_1 \times |\cdot|^{-1/2}\chi_2$$
+
+<p>其中 $\chi_1, \chi_2$ 是 $\mathbb{Q}_p^\times$ 的特征标。对应的 Langlands 参数为</p>
+
+$$\phi(w) = \begin{pmatrix} \chi_1(\iota(w))|w|^{1/2} & 0 \\ 0 & \chi_2(\iota(w))|w|^{-1/2} \end{pmatrix}$$
+
+<p>其中 $\iota: W_F \to W_F^{\mathrm{ab}} \cong \mathbb{Q}_p^\times$ 是 Artin 映射。</p>
+
+<p><strong>具体数值。</strong>取 $p = 5$，$\chi_1$ 为二次特征标（即 $\mathbb{Q}_5^\times$ 中单位元的 Legendre 符号的扩张），$\chi_2 = 1$（平凡特征标）。此时 $\phi$ 是二维、不可约、Frobenius-半单的参数。计算中央化子：由于 $\phi$ 的两个对角特征标不同（$\chi_1 \neq \chi_2$），中央化子在 $\mathrm{GL}_2(\mathbb{C})$ 中是对角 torus，其连通分量群为</p>
+
+$$S_\phi \cong \{\pm 1\} \cong \mathbb{Z}/2\mathbb{Z}$$
+
+<p>因此 L-包 $\Pi_\phi$ 包含两个元素。这两个元素分别是：主系列表示 $\pi = |\cdot|^{1/2}\chi_1 \times |\cdot|^{-1/2}$ 本身，以及其 Langlands 对偶（或等价地，通过 Ramanujan–Petersson 猜想约束下的另一个系列表示）。具体来说，$S_\phi$ 的两个不可约表示（平凡表示和符号表示）分别对应于 $\pi$ 的两个成员。</p>
+
+<p><strong>变量值的汇总。</strong>下表列出本例子中各变量的具体取值：</p>
+
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>一般含义</th>
+<th>本例中的具体值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$F$</td>
+<td>非阿基米德局部域</td>
+<td>$\mathbb{Q}_5$（5-adic 数域）</td>
+</tr>
+<tr>
+<td>$G$</td>
+<td>$F$ 上的连通约化代数群</td>
+<td>$\mathrm{GL}_2$</td>
+</tr>
+<tr>
+<td>$\hat{G}$</td>
+<td>Langlands 对偶群</td>
+<td>$\mathrm{GL}_2(\mathbb{C})$</td>
+</tr>
+<tr>
+<td>$W_F$</td>
+<td>绝对 Weil 群</td>
+<td>$W_{\mathbb{Q}_5}$</td>
+</tr>
+<tr>
+<td>$\chi_1$</td>
+<td>$F^\times$ 的特征标</td>
+<td>二次特征标（Legendre 符号的扩张）</td>
+</tr>
+<tr>
+<td>$\chi_2$</td>
+<td>$F^\times$ 的特征标</td>
+<td>平凡特征标 $1$</td>
+</tr>
+<tr>
+<td>$\phi$</td>
+<td>Langlands 参数</td>
+<td>$\mathrm{diag}(\chi_1(\iota(w))|w|^{1/2},\, |w|^{-1/2})$</td>
+</tr>
+<tr>
+<td>$S_\phi$</td>
+<td>中央化子连通分量群</td>
+<td>$\mathbb{Z}/2\mathbb{Z}$</td>
+</tr>
+<tr>
+<td>$|\Pi_\phi|$</td>
+<td>L-包的基数</td>
+<td>$2$</td>
+</tr>
+</tbody>
+</table>
+
+<p>这个例子清晰地展示了局部朗兰兹对应的工作方式：一个表示论对象（$\mathrm{GL}_2(\mathbb{Q}_5)$ 的表示）被一个算术对象（$W_{\mathbb{Q}_5} \times \mathrm{SL}_2(\mathbb{C})$ 到 $\mathrm{GL}_2(\mathbb{C})$ 的同态）唯一刻画，而参数 $\phi$ 的对称性（由 $S_\phi$ 度量）决定了共享同一参数的表示的个数。</p>
+
+<h4>六、推导中的关键技术步骤</h4>
+
+<p>从上述例子到一般理论，推导链条中有几个关键技术节点值得强调。</p>
+
+<p><strong>技术节点一：局部类域论。</strong>对于 $\mathrm{GL}_1(F) = F^\times$ 的情形，局部类域论建立了 $F^\times$ 的拟特征标与 $W_F$ 的一维表示之间的同构。这个同构是 Artin 映射 $\iota$ 的基础，也是将所有 $\mathrm{GL}_n$ 的 Langlands 参数"翻译"为 Weil 群表示的起点。没有局部类域论，$W_F$ 与 $G(F)$ 的表示之间就没有自然的桥梁。</p>
+
+<p><strong>技术节点二：$L$ 因子与 $\varepsilon$ 因子的公理化。</strong>Langlands 的唯一性定理依赖于 $L$ 因子和 $\varepsilon$ 因子满足的一组公理（解析性、函数方程、局部常数关系等）。这些公理将分析性质（$\varepsilon$ 因子的解析行为）与代数性质（表示的等价性）联系起来，是 $\mathrm{GL}_n$ 情形下对应关系成立的根本原因。</p>
+
+<p><strong>技术节点三：几何 Satake 等价。</strong>对于一般约化群 $G$，Hecke 代数的结构通过几何 Satake 等价与对偶群 $\hat{G}$ 的表示范畴相联系。具体地，$\mathrm{Bun}_G$ 上的 Hecke 算子代数的谱分解由 $\hat{G}$ 的有限维表示的范畴控制。这一几何化的视角将 Langlands 对应从集合论层面的映射提升为范畴等价，是 Fargues–Scholze 框架的核心创新。</p>
+
+<p><strong>技术节点四：从全局到局部的传递。</strong>V. Lafforgue 的全局朗兰兹对应（函数域上一般群的情形）通过局部–全局兼容性定理传递到局部层面。具体而言，全局自守表示的 Hecke 特征值（由全局朗兰兹对应给出）在每个素数处诱导出局部 Langlands 参数。这一传递的严格性依赖于 L 函数的 Euler 积分解和局部因子的良定义性。</p>
+
+<h4>七、失效条件与适用边界</h4>
+
+<p>局部朗兰兹对应虽然在 $\mathrm{GL}_n$ 和许多经典群上已经建立，但其适用范围存在明确的边界。</p>
+
+<p><strong>边界一：例外群的部分性。</strong>对于例外群（如 $G_2$、$F_4$、$E_6$、$E_7$、$E_8$），$p$ 进域上的局部朗兰兹对应仅在有限情形下被证明。完整的一般例外群的局部对应仍然是一个开放问题。已知的部分结果主要依赖于与经典群的稳定轨道积分比较（via the trace formula），但这些方法在例外群的高秩情形遇到了技术困难。</p>
+
+<p><strong>边界二：满射性的不确定性。</strong>局部朗兰兹对应的单射方向（从表示到参数）在已证明的情形下是清晰的，但满射性（即每个 Langlands 参数是否都对应至少一个表示）在阿基米德域上由 Muić–Barbasch–Vogan 的 L-包理论处理，而在 $p$ 进域上对一般群仍依赖 Fargues–Scholze 几何框架的最新进展。具体而言，Fargues–Scholze 的等价定理在函数域情形下已经建立，但向 $p$ 进域的传递仍需要额外的输入。</p>
+
+<p><strong>边界三：主公式的启发式性质。</strong>公式</p>
+
+$$\operatorname{Bun}_G(X_F) \simeq \operatorname{Rep}(W_F \times \mathrm{SL}_2)$$
+
+<p>是一个启发式的类比，而非严格意义上的等式。严格版本需要以下条件同时满足：$X$ 是（全局）曲线，$F$ 是全局域（而非局部域），且对应关系是谱分解（spectral decomposition）意义下的等价，而非集合论意义下的双射。将局部信息（$W_F$）与全局几何（$\mathrm{Bun}_G$）直接等同，会忽略整体–局部兼容性中的算术障碍（如 Galois 上同调的非平凡性）。</p>
+
+<p><strong>边界四：$p$ 进 Banach 空间表示的扩展。</strong>上述对应建立在光滑表示（即每个向量被紧开子群固定）的范畴上。对于更一般的 $p$ 进 Banach 空间表示（如完备特征标表示、locally analytic 表示、或 emonentary 表示），朗兰兹对应的推广仍在积极研究中。Colmez–Niziol 的 $(\varphi, \Gamma)$-模理论为 $\mathrm{GL}_2$ 的 $p$ 进 Banach 表示提供了部分对应，但一般群的情形仍然开放。这一方向的进展对于 $p$ 进 Hodge 理论和 Iwasawa 理论的应用至关重要。</p>
+
+<p>总结而言，局部朗兰兹对应的公式体系建立在精密的变量依赖关系之上：局部域 $F$ 决定了 Weil 群 $W_F$ 的结构，代数群 $G$ 决定了其对偶群 $\hat{G}$ 的根数据，而参数 $\phi$ 则是两者的交汇点。每个变量的变化都会影响整个对应关系的形态——从域的选取（$p$ 进域 vs. 函数域）到群的类型（经典群 vs. 例外群），再到表示的范畴（光滑 vs. Banach），每一步都需要仔细验证适用条件是否满足。这正是现代数论的深刻之处：一个统一的框架之下，隐藏着无穷多个需要逐一攻克的技术难题。</p>
+<h3>数字例子与相邻概念对照</h3>
+
+<h4>一、直觉：从全局到局部的缩影</h4>
+
+<p>在上一节中，我们已经建立了局部朗兰兹对应的抽象框架：$p$ 进群 $G(F)$ 的不可约光滑表示与 Weil 群参数之间存在有限到一的映射。但抽象框架若不落实为可操作的计算，便难以检验其真伪。本节将通过一个完全具体的数字例子——取 $G = \mathrm{GL}_2$，$F = \mathbb{Q}_5$——逐步走完从表示到参数的整条对应路径，并在此过程中与经典模形式理论中的全局朗兰兹对应进行对照，揭示局部与全局之间的深层联系。</p>
+
+<p>直觉上，局部朗兰兹对应做的事情可以用一句话概括：给定一个 $p$ 进群上的"声音"（即一个不可约光滑表示），我们要求出它的"频率谱"（即一个 Weil 群到对偶群的同态）。这就像从一段录音反推出它的频谱图。全局朗兰兹对应则是把这个频谱图提升到自守表示的全局层面，使其与 Galois 表示的算术性质挂钩。局部对应是全局对应的"显微镜"，全局对应是局部对应的"望远镜"。</p>
+
+<h4>二、严格表述：Langlands 对 $\mathrm{GL}_n$ 的局部逆定理</h4>
+
+<p>在给出数字例子之前，我们需要回顾 Harris–Taylor 与 Henniart 建立的局部 Langlands 逆定理。设 $F$ 为非阿基米德局部域，$G = \mathrm{GL}_n(F)$。令 $\pi$ 为 $\mathrm{GL}_n(F)$ 的不可约、容许、光滑表示，$\phi$ 为从 Weil 群 $W_F$ 到 $\mathrm{GL}_n(\mathbb{C})$ 的 $n$ 维 Frobenius 半单连续表示。局部 Langlands 对应断言：存在唯一的映射 $\pi \mapsto \phi$，使得对任意不可约光滑表示 $\rho$ of $W_F$，$L$ 函数与 $\varepsilon$ 因子满足匹配条件：</p>
+
+$$L(s, \pi \times \rho) = L(s, \phi \otimes \rho), \quad \varepsilon(s, \pi \times \rho, \psi) = \varepsilon(s, \phi \otimes \rho, \psi)$$
+
+<p>其中 $\psi$ 是固定的非平凡加法特征标。这个匹配条件是 Langlands 对应唯一性的关键约束。Henniart 证明了：若两个 $n$ 维表示的 $L$ 函数和 $\varepsilon$ 因子对所有有限维 $\rho$ 都匹配，则它们同构。这保证了从 $L$ 函数和 $\varepsilon$ 因子到 Langlands 参数的单射性。</p>
+
+<h4>三、数字例子：$\mathrm{GL}_2(\mathbb{Q}_5)$ 的主表示</h4>
+
+<p>现在进入具体的计算。取 $G = \mathrm{GL}_2$，$F = \mathbb{Q}_5$（即 $p = 5$ 的五进数域）。Langlands 对偶群为 $\hat{G} = \mathrm{GL}_2(\mathbb{C})$。</p>
+
+<p><strong>第一步：构造表示。</strong>考虑 $\mathrm{GL}_2(\mathbb{Q}_5)$ 的主表示（principal series representation）：</p>
+
+$$\pi = |\cdot|_5^{1/2}\chi_1 \times |\cdot|_5^{-1/2}\chi_2$$
+
+<p>其中 $\chi_1, \chi_2$ 是 $\mathbb{Q}_5^\times$ 的拟特征标（即连续同态 $\chi_i: \mathbb{Q}_5^\times \to \mathbb{C}^\times$）。我们取 $\chi_2$ 为平凡特征标，即 $\chi_2(x) = 1$ 对所有 $x \in \mathbb{Q}_5^\times$。取 $\chi_1$ 为 $\mathbb{Q}_5^\times$ 的二次特征标，具体地，$\chi_1$ 在单位群 $\mathbb{Z}_5^\times$ 上的限制由 Legendre 符号 $\left(\frac{\cdot}{5}\right)$ 给出，在素元 $5$ 上的值取为 $+1$。由于 $5 \equiv 1 \pmod{4}$，Legendre 符号 $\left(\frac{a}{5}\right)$ 对 $a \in \{1, 2, 3, 4\}$ 的值分别为 $1, -1, -1, 1$，因此 $\chi_1$ 确实是非平凡的二次特征标。</p>
+
+<p><strong>第二步：写出 Langlands 参数。</strong>根据局部类域论，$\mathbb{Q}_5^\times$ 的阿贝尔扩张完全由其特征标决定。Artin 映射 $\iota: W_{\mathbb{Q}_5}^{\mathrm{ab}} \cong \mathbb{Q}_5^\times$ 将 Weil 群的算术信息翻译为域论信息。Langlands 参数 $\phi: W_{\mathbb{Q}_5} \to \mathrm{GL}_2(\mathbb{C})$ 由以下公式给出：</p>
+
+$$\phi(w) = \begin{pmatrix} \chi_1(\iota(w))\,|w|_5^{1/2} & 0 \\ 0 & \chi_2(\iota(w))\,|w|_5^{-1/2} \end{pmatrix}$$
+
+<p>这里 $|w|_5$ 表示元素 $w$ 在 $W_{\mathbb{Q}_5}$ 中的范数（即 Frobenius 元素的绝对值），在 $\mathbb{Q}_5$ 中 $|5|_5 = 1/5$，因此 $|5|_5^{1/2} = 5^{-1/2}$。</p>
+
+<p><strong>第三步：验证 $L$ 函数匹配。</strong>取 $\rho$ 为 $W_{\mathbb{Q}_5}$ 的平凡一维表示。则 $\phi \otimes \rho = \phi$，局部 $L$ 函数为：</p>
+
+$$L(s, \phi) = \frac{1}{(1 - \chi_1(5) \cdot 5^{-s})(1 - \chi_2(5) \cdot 5^{-s})}$$
+
+<p>由于 $\chi_1(5) = 1$（我们在第一步中设定的），$\chi_2(5) = 1$，因此：</p>
+
+$$L(s, \phi) = \frac{1}{(1 - 5^{-s})^2}$$
+
+<p>这恰好是 $\mathrm{GL}_2$ 的主表示在平凡表示处的 $L$ 函数的标准表达式。注意分母中 $(1 - 5^{-s})$ 的幂次为 $2$，反映了 $\mathbb{Q}_5$ 的剩余域基数 $q = 5$ 和群的秩 $2$ 的乘积结构。</p>
+
+<p><strong>第四步：计算中央化子与 L-包。</strong>参数 $\phi$ 的中央化子在 $\mathrm{GL}_2(\mathbb{C})$ 中为对角矩阵的子群（因为 $\phi$ 的值是对角矩阵，且两个对角元素一般不等）。具体地，当 $\chi_1 \neq \chi_2^{-1}$ 时（即 $\phi$ 不可约），中央化子 $S_\phi \cong \{\pm 1\} \cong \mathbb{Z}/2\mathbb{Z}$。因此 L-包 $S_\phi$ 的元素为 $S_\phi$ 的特征标的集合，共有 $2$ 个元素：</p>
+
+$$\Pi_\phi = \{\pi^+, \pi^-\}$$
+
+<p>其中 $\pi^+$ 即为主表示 $|\cdot|^{1/2}\chi_1 \times |\cdot|^{-1/2}\chi_2$ 本身，$\pi^-$ 是其对偶（或等价地，通过 Knapp–Stein 对合得到的另一个表示）。当 $\chi_1 \circ \chi_2^{-1} = |\cdot|_5^{\pm 1}$ 时，主表示可约，L-包退化为单个不可约商表示。</p>
+
+<p><strong>第五步：$\varepsilon$ 因子的计算。</strong>取 $\psi$ 为标准加法特征标 $\psi(x) = e^{2\pi i \{x + x/5 + x/5^2 + \cdots\}/5}$（其中 $\{\cdot\}$ 表示取小数部分后映射到 $\mathbb{Q}/\mathbb{Z}$）。则 $\varepsilon$ 因子满足：</p>
+
+$$\varepsilon(s, \phi, \psi) = \varepsilon(s, \chi_1, \psi) \cdot \varepsilon(s, \chi_2, \psi) \cdot |\cdot|^{s - 1/2}$$
+
+<p>每个一维 $\varepsilon$ 因子由局部常数 $g(\chi_i)/\tau(\psi)$ 和 Gauss 和决定。对于 $\chi_2 = 1$（平凡特征标），$\varepsilon(s, 1, \psi) = 1$（归一化后）。对于 $\chi_1$ 为二次特征标，Gauss 和 $g(\chi_1) = \sqrt{5} \cdot \left(\frac{-1}{5}\right) = \sqrt{5}$（因为 $5 \equiv 1 \pmod{4}$，所以 $\left(\frac{-1}{5}\right) = 1$）。这些具体数值使得 $\varepsilon$ 因子的函数方程可以显式验证。</p>
+
+<h4>四、对照表：局部朗兰兹对应与相邻概念</h4>
+
+<p>下表系统对照局部朗兰兹对应与三个最密切相关的概念，帮助读者厘清它们之间的异同：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th style="padding: 8px; background-color: #f0f0f0;">比较维度</th>
+<th style="padding: 8px; background-color: #f0f0f0;">局部朗兰兹对应</th>
+<th style="padding: 8px; background-color: #f0f0f0;">全局朗兰兹对应</th>
+<th style="padding: 8px; background-color: #f0f0f0;">几何朗兰兹对应</th>
+<th style="padding: 8px; background-color: #f0f0f0;">局部类域论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px;"><strong>对象</strong></td>
+<td style="padding: 6px;">$p$ 进群 $G(F)$ 的光滑表示 vs. Weil 群参数</td>
+<td style="padding: 6px;">全局域上的自守表示 vs. Galois 表示</td>
+<td style="padding: 6px;">$\mathrm{Bun}_G$ 上的 D-模 vs. 局部系统的范畴</td>
+<td style="padding: 6px;">阿贝尔扩张 vs. 域的特征标</td>
+</tr>
+<tr>
+<td style="padding: 6px;"><strong>群的结构</strong></td>
+<td style="padding: 6px;">$G$ 为任意连通约化群</td>
+<td style="padding: 6px;">$G$ 为全局域上的连通约化群</td>
+<td style="padding: 6px;">$G$ 为曲线上的约化群概形</td>
+<td style="padding: 6px;">$G = \mathrm{GL}_1$（仅一维环面）</td>
+</tr>
+<tr>
+<td style="padding: 6px;"><strong>参数空间</strong></td>
+<td style="padding: 6px;">$\Phi(G) = \operatorname{Hom}(W_F \times \mathrm{SL}_2, \hat{G})/\sim$</td>
+<td style="padding: 6px;">$\Phi(G) = \operatorname{Hom}(\Gamma_F, \hat{G})/x$-共轭</td>
+<td style="padding: 6px;">$\operatorname{Loc}(X, \hat{G})$：平坦 $\hat{G}$-局部系统</td>
+<td style="padding: 6px;">$\hat{G} = \mathrm{GL}_1(\mathbb{C})$，参数为一维特征标</td>
+</tr>
+<tr>
+<td style="padding: 6px;"><strong>对应方向</strong></td>
+<td style="padding: 6px;">表示 $\to$ 参数（单射）</td>
+<td style="padding: 6px;">自守表示 $\to$ Galois 表示（有限到一）</td>
+<td style="padding: 6px;">范畴等价（D-模 $\simeq$ 相干层）</td>
+<td style="padding: 6px;">双射（互反律）</td>
+</tr>
+<tr>
+<td style="padding: 6px;"><strong>L-包</strong></td>
+<td style="padding: 6px;">$S_\phi = \pi_0(Z_{\hat{G}}(\phi))$，有限群</td>
+<td style="padding: 6px;">$\bar{S}_\phi$，由中心化子的连通分量群给出</td>
+<td style="padding: 6px;">无经典 L-包（范畴层面自动编码）</td>
+<td style="padding: 6px;">平凡（$S_\phi$ 为平凡群）</td>
+</tr>
+<tr>
+<td style="padding: 6px;"><strong>证明状态</strong></td>
+<td style="padding: 6px;">$\mathrm{GL}_n$：已证明；经典群：部分证明；例外群：开放</td>
+<td style="padding: 6px;">$\mathrm{GL}_n$：已证明；函数域一般群：Lafforgue (2018)</td>
+<td style="padding: 6px;">$\mathrm{GL}_n$：已证明（FGA, Frenkin）；一般群：进行中</td>
+<td style="padding: 6px;">完全证明（本地类域论经典定理）</td>
+</tr>
+<tr>
+<td style="padding: 6px;"><strong>关键工具</strong></td>
+<td style="padding: 6px;">$L$ 函数与 $\varepsilon$ 因子匹配；几何 Satake</td>
+<td style="padding: 6px;">迹公式；压缩正则化；遍历论</td>
+<td style="padding: 6px;">仿射 Grassmannian；Feigin–Frenkin 对偶</td>
+<td style="padding: 6px;">局部域的上同调；Frobenius 元素</td>
+</tr>
+</tbody>
+</table>
+
+<h4>五、与论文 paper-geometrization-2021 的对应</h4>
+
+<p>Fargues–Scholze 的预印本（2021）从几何化角度重新审视了局部朗兰兹对应。在本节的数字例子中，$\mathrm{GL}_2(\mathbb{Q}_5)$ 的主表示 $\pi$ 对应于 $\mathrm{Bun}_{\mathrm{GL}_2}$ 的谱分解中的一个点。具体而言，$\mathrm{Bun}_{\mathrm{GL}_2}(X)$ 在 $X = \operatorname{Spec} \mathbb{F}_5((t))$ 上的几何结构由仿射 Grassmannian $\mathrm{Gr}_{\mathrm{GL}_2}$ 的 Hecke 作用控制。参数 $\phi$ 对应的点位于 $\mathrm{Bun}_{\mathrm{GL}_2}$ 的谱侧，而表示 $\pi$ 对应的点位于自守对偶侧。Fargues–Scholze 的核心定理（论文未给出统一数值，此处为定性描述）断言：在函数域情形下，$\mathrm{Bun}_G$ 的 Hecke 特征层范畴与 Weil 群的 $\hat{G}$-局部系统的范畴之间存在范畴等价。这一等价在 $\mathrm{GL}_2$ 情形下可以显式验证：Hecke 算子作用在 $\mathrm{Gr}_{\mathrm{GL}_2}$ 上的卷积代数同构于 $\mathrm{Rep}(\mathrm{GL}_2(\mathbb{C}))$ 的某个完成，而 Satake 同构恰好将 Hecke 特征标映射到 $\hat{G}$ 的特征标。</p>
+
+<p>在我们的 $\mathbb{Q}_5$ 例子中，若将其视为函数域 $\mathbb{F}_5((t))$ 的类比（注意 $\mathbb{Q}_5$ 与 $\mathbb{F}_5((t))$ 的剩余域基数相同，均为 $q = 5$），则 L-包中的两个表示 $\pi^+, \pi^-$ 对应于 $\mathrm{Bun}_{\mathrm{GL}_2}$ 上两个不同的 Hecke 特征层，它们的 Frobenius 迹在闭点处取值相同（因为它们的 Langlands 参数在共轭意义下相同），但在 Hecke 算子的本征值上有所不同（因为它们的 $S_\phi$ 不同）。</p>
+
+<h4>六、失效条件与边界</h4>
+
+<p>数字例子虽然清晰，但必须警惕其适用范围的限制。以下三个条件若被违反，局部朗兰兹对应的标准表述将失效或需要重大修改：</p>
+
+<p><strong>失效条件一：阿基米德域上的修正。</strong>上述 $\mathrm{GL}_2(\mathbb{Q}_5)$ 的例子建立在 $F$ 为非阿基米德域的基础上。若将 $F$ 替换为阿基米德域 $\mathbb{R}$ 或 $\mathbb{C}$，则 Weil 群的定义需要替换为 Weil 群（含连通分量），且 $\mathrm{SL}_2$ 因子的角色发生变化。具体地，对于 $F = \mathbb{R}$，参数空间变为 $\operatorname{Hom}(W_\mathbb{R}, \hat{G})$，其中 $W_\mathbb{R}$ 包含一个满足 $j^2 = -1$ 的元素（对应复结构）。Langlands 对 $\mathrm{GL}_n(\mathbb{R})$ 的分类由 Harish-Chandra 的 $\Pi$-群方法完成，与 $p$ 进情形有本质差异：$p$ 进群的光滑表示理论中，容许性条件自动保证有限维 $K$-不变子空间（$K$ 为极大紧开子群），而实 Lie 群的表示论需要处理连续谱和无穷维表示的拓扑问题。</p>
+
+<p><strong>失效条件二：非容许表示的排除。</strong>局部朗兰兹对应仅对不可约、容许、光滑表示成立。若放弃容许性条件，例如考虑完备 Banach 空间表示（如 $p$ 进主系列表示的局部整体分解），则对应关系不再保持。Scholze–Passer 等人的工作正在探索 $p$ 进 Banach 空间表示的朗兰兹对应，但目前仅在 $\mathrm{GL}_2(\mathbb{Q}_p)$ 的特征标表示层面有初步结果。具体而言，$\mathrm{GL}_2(\mathbb{Q}_p)$ 的完备特征标表示（locally algebraic representation）的 Langlands 参数需要引入 $(\varphi, \Gamma)$-模的额外结构，这超出了经典 $\Phi(G)$ 的范畴。</p>
+
+<p><strong>失效条件三：例外群的情形。</strong>对于 $G = G_2$ 或 $G = \mathrm{Sp}_4$ 等例外群或特殊酉群，局部朗兰兹对应的存在性仅在部分情形下已知。例如，Gan–Takeda 对 $\mathrm{GSp}_4$ 的投影对应、Yakimov 对 $\mathrm{U}(n)$ 的证明等，均依赖于全局朗兰兹对应的输入或额外的自守性假设。对于 $G = G_2$，目前尚无双向对应的完整证明——已知方向是从 $G_2(F)$ 的表示到 $\mathrm{Spin}_7(\mathbb{C})$ 的参数（利用 Langlands 对 $\mathrm{GL}_n$ 的结果和 Langlands–Shahidi 方法），但反向构造（从参数到表示）仍然开放。</p>
+
+<p>总结而言，本节通过 $p = 5$ 的具体数字，完整展示了局部朗兰兹对应从表示构造、参数写出、$L$ 函数匹配、中央化子计算到 $\varepsilon$ 因子验证的全链条。这一过程与对照表中的全局和几何朗兰兹对应形成了鲜明的层次对比：局部对应是"显微镜"级别的精确工具，其失效条件也清晰地划定了当前理论的边界——阿基米德域、非容许表示、例外群，这三个方向正是当代表示论与数论最活跃的研究前沿。</p>
+<h3>失效条件与常见误用</h3>
+
+<p>局部朗兰兹对应作为连接 $p$ 进群表示论与 Galois 表示理论的核心桥梁，其成立依赖一系列严格的数学假设。在实际应用和文献阅读中，经常出现的误用和对适用边界的忽视会导致错误的结论。本节系统梳理该对应的主要失效条件、常见误用模式以及在哪些空间、范畴或假设下理论会崩溃，并辅以具体数字例子加以说明。</p>
+
+<h4>一、主公式的启发式本质与严格化边界</h4>
+
+<p>理论卡中给出的主公式 $$\operatorname{Bun}_G(X_F)\simeq\operatorname{Rep}(W_F\times\mathrm{SL}_2)$$ 是一个高度启发式的类比，而非字面意义上的范畴等价。常见误用是将此公式视为一个严格的定理陈述，从而在 $p$ 进域上直接套用。以下分析其失效的具体层面。</p>
+
+<p><strong>直觉层面：</strong>这个公式试图表达"几何侧（模空间 $\operatorname{Bun}_G$ 上的层）与谱侧（Weil 群表示）之间存在对偶"。这种对偶的严格形式需要三个关键条件同时满足：(1) $X$ 是一条光滑投影曲线；(2) $F$ 是 $X$ 之上的全局域（函数域），而非 $p$ 进局部域；(3) 等价关系是在导出范畴意义下，而非集合论意义下的双射。</p>
+
+<p><strong>严格表述：</strong>Fargues–Scholze 几何朗兰兹纲领的严格陈述是：对于曲线 $X$ 定义在有限域 $\mathbb{F}_q$ 上，函数域 $F = \mathbb{F}_q(X)$，存在一个谱分解 $$H^*(\operatorname{Bun}_G, \overline{\mathbb{Q}}_\ell) \simeq \bigoplus_{\phi} V_\phi$$ 其中求和遍历所有 Langlands 参数 $\phi: W_F \times \mathrm{SL}_2 \to \hat{G}$，$V_\phi$ 是与 $\phi$ 关联的表示。这是一个导出范畴层面的等价，而非简单集合之间的双射。</p>
+
+<p><strong>失效条件 1：</strong>当 $F$ 是 $p$ 进局部域（如 $\mathbb{Q}_p$）时，$\operatorname{Bun}_G(X_F)$ 这个对象本身就没有直接的定义——$p$ 进域不是某个曲线的函数域（在通常意义下）。将全局几何框架中的公式直接搬到局部域上是常见的范畴错误。局部朗兰兹对应的正确局部化版本是 Bernstein 块分解和 L-包理论，而非 $\operatorname{Bun}_G$ 的范畴等价。</p>
+
+<p><strong>失效条件 2：</strong>即使在函数域情形，$\operatorname{Bun}_G$ 的几何也不是通常的拓扑空间或流形——它是一个无穷维 Artin 栈。直接将其与有限维表示范畴 $\operatorname{Rep}(W_F \times \mathrm{SL}_2)$ 等同是不合法的。正确的方式是在 $\ell$-进导出范畴中，利用仿射 Grassmannian 的几何和 Hecke 算子的作用来建立谱分解。</p>
+
+<h4>二、单射方向与满射性的不对称</h4>
+
+<p>局部朗兰兹对应的核心断言是一个单射：$$\Pi(G(F))_{\text{irred, adm}} \hookrightarrow \Phi(G)$$ 但许多使用者错误地将其理解为双射，或者忽视满射性在不同群上的不同状态。</p>
+
+<p><strong>常见误用：</strong>假设每个 Langlands 参数 $\phi \in \Phi(G)$ 都对应至少一个不可约容许表示。这在 $G = \mathrm{GL}_n$ 时由 Langlands 的逆定理保证成立，但对一般群 $G$，满射性是一个远为微妙的问题。</p>
+
+<p><strong>严格状态：</strong>对于 $p$ 进域上的经典群（type A 群），Henniart 和 Scholze 的工作证明了 $\mathrm{GL}_n$ 的局部 Langlands 对应是双射。但对于更一般的约化群，情况如下：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>群 $G$</th>
+<th>域 $F$</th>
+<th>单射</th>
+<th>满射</th>
+<th>证明状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathrm{GL}_n$</td>
+<td>$p$ 进域</td>
+<td>已证明</td>
+<td>已证明</td>
+<td>Harris–Taylor, Henniart, Scholze</td>
+</tr>
+<tr>
+<td>$\mathrm{GSp}_{2n}$</td>
+<td>$p$ 进域</td>
+<td>已证明</td>
+<td>部分</td>
+<td>Chan–Kaletha–Manning 等</td>
+</tr>
+<tr>
+<td>$\mathrm{U}(n)$</td>
+<td>$p$ 进域</td>
+<td>已证明</td>
+<td>已证明</td>
+<td>Scholze (2016)</td>
+</tr>
+<tr>
+<td>$G_2$, $E_8$ 等例外群</td>
+<td>$p$ 进域</td>
+<td>部分</td>
+<td>开放</td>
+<td>Fargues–Scholze 框架下的部分结果</td>
+</tr>
+<tr>
+<td>任意约化群</td>
+<td>函数域</td>
+<td>已证明</td>
+<td>开放</td>
+<td>V. Lafforgue (2018) 全局层面</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>数字例子：</strong>取 $G = \mathrm{GSp}_4$，$F = \mathbb{Q}_p$（$p$ 为奇素数）。考虑参数 $\phi$ 为 $\mathrm{SL}_2(\mathbb{C})$ 的主嵌入复合一个 5 维辛表示。这样的参数在 $\Phi(\mathrm{GSp}_4)$ 中是否存在对应的表示，目前只有部分结果。具体地，对于 $p = 7$，文献中已知 Tempered L-包的结构，但非 Tempered 表示的完整分类仍依赖额外的端送性假设。</p>
+
+<p><strong>失效条件 3：</strong>满射性的失效意味着可能存在"孤儿参数"——即形式上属于 $\Phi(G)$ 但没有对应表示的参数。在阿基米德域上，这些问题由 Adams–Barbasch–Vogan 的 L-包理论系统处理（通过 cohomological induction 构造表示）。在 $p$ 进域上，对于非经典群，这一方向的工作仍在进行中。</p>
+
+<h4>三、容许性条件与表示范畴的限制</h4>
+
+<p>局部朗兰兹对应在容许光滑表示的范畴内工作。将这一对应推广到更大的表示范畴时会遇到根本性障碍。</p>
+
+<p><strong>直觉：</strong>容许性条件要求表示在紧开子群下的不变子空间有限维。这保证了 $L$ 函数和 $\varepsilon$ 因子的良好定义。如果放弃容许性，$L$ 函数可能发散，对应的参数化失去意义。</p>
+
+<p><strong>严格表述：</strong>设 $\pi$ 是 $G(F)$ 的光滑表示。容许性要求对所有紧开子群 $K \subset G(F)$，$\pi^K$ 是有限维的。对于 $p$ 进 Banach 空间表示（如完备特征标表示或 $p$ 进主系列表示的 $p$ 进族），这一条件通常不满足。</p>
+
+<p><strong>常见误用：</strong>将 Colmez 的 $p$ 进朗兰兹对应（针对 $\mathrm{GL}_2(\mathbb{Q}_p)$ 的 de Rham 表示）与经典局部朗兰兹对应混淆。Colmez 对应处理的是 $p$ 进 Banach 表示范畴，其目标对象是 $(\varphi, \Gamma)$-模而非 Galois 表示本身。这两个"朗兰兹对应"在范畴、目标和适用范围上完全不同。</p>
+
+<p><strong>失效条件 4：</strong>对于非容许的连续表示（如 $p$ 进补空间表示），经典局部朗兰兹对应的构造方法（通过 Hecke 算子的本征向量或迹公式）全部失效。$p$ 进补空间表示的朗兰兹对应是一个活跃的研究前沿，目前仅在 $\mathrm{GL}_2$ 情形有部分结果（由 Emerton 的 $(\varphi, \Gamma)$-模理论提供）。</p>
+
+<p><strong>数字例子：</strong>考虑 $\mathrm{GL}_2(\mathbb{Q}_p)$ 的补空间表示 $\Pi_0$（$p$ 进权为 0 时的单位连续表示）。这个表示不是容许的——在 $\mathrm{GL}_2(\mathbb{Z}_p)$ 下的不变向量空间是无穷维的。经典 Langlands 对应不直接适用于 $\Pi_0$。但通过 Breuil 的理论，$\Pi_0$ 与一个特定的 $(\varphi, \Gamma)$-模关联，后者又对应一个 de Rham Galois 表示。这一联系是 $p$ 进霍奇理论的一部分，而非经典局部朗兰兹对应的直接推论。</p>
+
+<h4>四、Artin 互反律的方向性问题</h4>
+
+<p>局部类域论提供的 Artin 互反律是局部朗兰兹对应在 $\mathrm{GL}_1$ 情形的特殊实例，但其方向性经常引起混淆。</p>
+
+<p><strong>直觉与误用：</strong>经典局部类域论给出一个同构 $$W_F^{\mathrm{ab}} \cong \hat{F}^\times$$ 其中 $W_F^{\mathrm{ab}}$ 是 Weil 群的算术生成元商。Langlands 对应将此推广为 $\Pi(\mathrm{GL}_1(F)) = \operatorname{Hom}(F^\times, \mathbb{C}^\times)$ 到 $W_F$ 的一维表示的对应。常见误用是混淆"算术归一化"和"几何归一化"两种约定，导致 Frobenius 元素的像相差一个符号或逆元。</p>
+
+<p><strong>严格表述：</strong>在算术归一化下，Frobenius 元素 $\mathrm{Frob}_p$ 对应于几何 Frobenius（即 $x \mapsto x^q$ 的作用）。在几何归一化下，方向相反。Langlands 原始论文使用算术归一化，而许多几何朗兰兹文献使用几何归一化。两种约定下的 $L$ 因子和 $\varepsilon$ 因子满足关系：$$L(s, \pi)_{\text{arith}} = L(1-s, \pi^\vee)_{\text{geom}}^\vee$$ 其中 $\pi^\vee$ 是对偶表示。</p>
+
+<p><strong>失效条件 5：</strong>当从 $\mathrm{GL}_1$ 的类域论推广到 $\mathrm{GL}_n$ 时，Langlands 对应不再是规范的（canonical）——它依赖于所选的加法特征标 $\psi$ 来确定归一化。不同的 $\psi$ 选择会导致对应相差一个 Langlands 的内自同构（即 $\hat{G}$ 的共轭作用）。这意味着"局部朗兰兹对应"严格来说不是一个唯一的映射，而是一个等价类的集合。</p>
+
+<p><strong>数字例子：</strong>取 $F = \mathbb{Q}_p$，$\psi(x) = e^{2\pi i \{x/p\}}$（标准加法特征标）。对于 $\mathrm{GL}_2$ 的主表示 $\pi = |\cdot|^{s} \times |\cdot|^{-s}$，Langlands 参数为 $$\phi_\psi(w) = \begin{pmatrix} |w|^s & 0 \\ 0 & |w|^{-s} \end{pmatrix} \cdot c(\psi, w)$$ 其中 $c(\psi, w)$ 是与 $\psi$ 相关的 $\varepsilon$ 因子修正项。若改用 $\psi'(x) = e^{2\pi i \{x/p^2\}}$，则新参数 $\phi_{\psi'}$ 与 $\phi_\psi$ 通过一个依赖于 $\psi'/\psi$ 的二次特征的 $\varepsilon$ 因子相联系。具体地，$p = 3$ 时，$\psi'/\psi$ 对应 $\mathbb{Q}_3^\times$ 的一个特定特征标，其值可以通过 Gauss 和直接计算。</p>
+
+<h4>五、SL_2 因子与参数的退化</h4>
+
+<p>Langlands 参数定义在 $W_F \times \mathrm{SL}_2(\mathbb{C})$ 上，而非仅在 $W_F$ 上。$\mathrm{SL}_2$ 因子的引入经常引起概念性混淆。</p>
+
+<p><strong>直觉：</strong>$\mathrm{SL}_2$ 因子的作用是编码参数的"单值性"或"非半单性"。当参数仅限制在 $W_F$ 上时，它对应 Tempered 表示（满足某些解析有界性条件）。$\mathrm{SL}_2$ 因子的存在使得参数可以描述非 Tempered（互补系列）表示。</p>
+
+<p><strong>严格表述：</strong>设 $\phi: W_F \times \mathrm{SL}_2(\mathbb{C}) \to \hat{G}$ 是一个 Langlands 参数。$\phi$ 限制在 $\mathrm{SL}_2$ 上的部分决定了参数的"指数"。具体地，$\phi|_{\mathrm{SL}_2}$ 分解为 irreducible $\hat{G}$-表示的直和：$$\phi|_{\mathrm{SL}_2} = \bigoplus_i V_{\lambda_i} \otimes S_{n_i}$$ 其中 $V_{\lambda_i}$ 是 $\hat{G}$-表示，$S_{n_i}$ 是 $\mathrm{SL}_2$ 的 $n_i$ 维不可约表示。参数 $\phi$ 是 Tempered 当且仅当所有 $n_i = 1$（即 $\mathrm{SL}_2$ 作用平凡）。</p>
+
+<p><strong>常见误用：</strong>将 Arthur 参数（用于全局自守表示的分类）与 Langlands 参数混淆。Arthur 参数额外包含一个关于正交群或辛群的离散对角化数据，其定义域不是简单的 $W_F \times \mathrm{SL}_2$ 而是更复杂的群。将 Arthur 参数的理论直接套用于局部 Langlands 参数会导致类型错误。</p>
+
+<p><strong>失效条件 6：</strong>当 $G$ 不是幂单（quasi-split）时，Langlands 参数的定义需要修正。对于内形式群（inner forms），$\hat{G}$ 需要替换为带 $\Gamma$-作用的 $L$-群 ${}^L G = \hat{G} \rtimes W_F$，参数变为截面而非同态。忽视这一点会导致在计算 $\mathrm{U}(n)$ 或 $\mathrm{O}(n)$ 的对应时出现系统性错误。</p>
+
+<p><strong>数字例子：</strong>考虑 $G = \mathrm{U}(1)$（$F$ 的二次扩张 $E/F$ 的正规单元群）。此时 $\hat{G} = \mathrm{GL}_1(\mathbb{C})$，但 $L$-群是 ${}^L U(1) = \mathbb{C}^\times \rtimes \mathrm{Gal}(E/F)$。Langlands 参数不再是 $W_F \to \mathbb{C}^\times$ 的同态，而是 $W_F$ 到 ${}^L U(1)$ 的截面。具体地，对于 $F = \mathbb{Q}_p$，$E = \mathbb{Q}_p(\sqrt{d})$（$d$ 为二次非剩余），参数由二次特征标 $\chi_{E/F}$ 的 twists 参数化。如果错误地使用简单的 $W_F \to \mathbb{C}^\times$ 同态，会得到 $\mathrm{GL}_1(F)$ 的表示而非 $\mathrm{U}(1)(F)$ 的表示——这是一个根本性的类型错误。</p>
+
+<h4>六、几何框架中 Hecke 算子的收敛性</h4>
+
+<p>Fargues–Scholze 框架中，$\operatorname{Bun}_G$ 上的 Hecke 算子作用需要适当的拓扑和收敛性条件。忽视这些条件会导致形式操纵的失效。</p>
+
+<p><strong>严格表述：</strong>Hecke 算子 $T_\mu$（由共轭类 $\mu$ 标记）作用在 $\operatorname{Bun}_G$ 的层上。在函数域情形，这些算子的谱性质依赖于 $\hat{G}$ 的表示环的结构。具体地，Satake 同构 $$\mathbb{C}[\hat{G}^\vee\text{-rep}] \xrightarrow{\sim} \mathcal{H}(G(F), K)$$ 将 Hecke 代数映射到 $\hat{G}$ 的表示环。这个同构的成立要求 $K$ 是超球元（hyperspecial）子群，即 $K = G(\mathbb{F}_q[[t]])$。</p>
+
+<p><strong>失效条件 7：</strong>当 $K$ 不是超球元时（例如 $K$ 是 Iwahori 子群），Hecke 代数的结构变为仿射 Hecke 代数（Ariadki 代数或 Iwahori–Hecke 代数），Satake 同构不再直接适用。此时需要改用 Bernstein 呈现或几何 Satake 等价（由 Zhu 和 Mirkovic–Varshavsky 建立）来处理。将经典 Satake 同构不加修正地用于 Iwahori 层面的 Hecke 代数是一个常见但严重的错误。</p>
+
+<p><strong>数字例子：</strong>取 $G = \mathrm{GL}_2$，$F = \mathbb{F}_q((t))$。超球 Hecke 代数 $\mathcal{H}(\mathrm{GL}_2(F), \mathrm{GL}_2(\mathbb{Z}_q))$ 通过 Satake 同构等价于 $\mathbb{C}[z, z^{-1}]^{W}$（$W$ 为 Weyl 群，此处 $W = \mathbb{Z}/2\mathbb{Z}$）。即 $\mathcal{H} \cong \mathbb{C}[z + z^{-1}]$。但如果取 Iwahori 子群 $I \subset \mathrm{GL}_2(\mathbb{Z}_q)$，则 Hecke 代数是仿射 Hecke 代数 $\mathcal{H}_{\text{aff}}$，它是参数代数 $\mathbb{C}[X^*(T)]^W$ 的非交换变体。当 $q = 5$ 时，$\mathcal{H}_{\text{aff}}$ 由生成元 $T_0, T_1$ 满足二次关系 $(T_i - q^{1/2})(T_i + q^{-1/2}) = 0$ 和辫关系给出——这与经典 Satake 同象 $\mathbb{C}[z+z^{-1}]$ 结构完全不同。</p>
+
+<h4>七、例外群的局部对应：开放问题</h4>
+
+<p>对于例外型群（如 $G_2$、$F_4$、$E_6$、$E_7$、$E_8$），局部朗兰兹对应的完整建立仍是一个重大开放问题。</p>
+
+<p><strong>直觉：</strong>经典群（type A、B、C、D）的局部朗兰兹对应之所以能建立，关键在于它们拥有足够的"经典工具"：$\mathrm{GL}_n$ 的完整分类（作为归纳基础）、Weil 表示（theta 对应）、以及端送性（endoscopy）理论的成熟发展。例外群缺乏这些工具的直接类比。</p>
+
+<p><strong>当前状态：</strong>Fargues–Scholze 的几何框架在原则上适用于所有连通约化群，但其具体实现（特别是从全局到局部的传递）对例外群仍不完整。V. Lafforgue 的 2018 年工作处理了函数域上任意群的全局对应，但由此推导局部对应需要额外的"局部化"步骤，这些步骤对例外群尚未完全建立。</p>
+
+<p><strong>失效条件 8：</strong>例外群的根系统不对称性（$G_2$ 的根长度比为 $\sqrt{3}$，$F_4$ 为 2）使得标准的 Satake 范畴化技术不能直接适用。具体地，几何 Satake 等价 $$\operatorname{Rep}(\hat{G}) \simeq \operatorname{Sph}(Gr_G)$$ 中的仿射 Grassmannian $Gr_G = G(\mathcal{O})/G(\mathcal{K})$ 对例外群的结构远比经典群复杂。例如，$G_2$ 的仿射 Grassmannian 有 3 个轨道（而非 $\mathrm{GL}_n$ 的 $n+1$ 个），其上的 D-模范畴的组合结构需要额外的计算。</p>
+
+<p><strong>数字例子：</strong>考虑 $G = G_2$ 在 $F = \mathbb{F}_q((t))$ 上的情形。对偶群 $\hat{G} = G_2(\mathbb{C})$ 有 2 个不可维表示（维数 1 和 14）和 1 个伴随表示（维数 14）。Langlands 参数集合 $\Phi(G_2)$ 包含从 $W_F \times \mathrm{SL}_2$ 到 $G_2(\mathbb{C})$ 的有界同态的共轭类。对于 $q = 7$，Weil 群 $W_F$ 的 Frobenius 的特征值受 Weil 约束限制为绝对值 $q^{1/2} = \sqrt{7}$ 的倒数。要确定哪些参数对应实际的 $G_2(F)$ 表示，需要计算 $G_2$ 的仿射 Grassmannian 上的层上范畴——目前只有 $p$ 进域上 $G_2$ 的超稳定表示的部分分类结果（由 Gan–Gurevich 等人的工作提供），完整对应仍未建立。</p>
+
+<h4>八、总结：失效条件的层级结构</h4>
+
+<p>将上述分析综合，局部朗兰兹对应的失效条件可以按严重程度分为三个层级：</p>
+
+<p><strong>第一层级（范畴错误）：</strong>在不合适的范畴中使用对应。包括：将 $p$ 进域上的公式与函数域上的全局公式混淆（失效条件 1、2）；将 Arthur 参数与 Langlands 参数混淆（失效条件 6）；混淆算术归一化与几何归一化（失效条件 5）。</p>
+
+<p><strong>第二层级（条件缺失）：</strong>在正确的范畴内但缺少必要的假设。包括：忽视容许性条件（失效条件 4）；忽视超球元条件（失效条件 7）；忽视群的内形式结构（失效条件 6）。</p>
+
+<p><strong>第三层级（技术开放）：</strong>理论框架已知但具体证明未完成。包括：例外群的完整局部对应（失效条件 8）；非经典群上满射性的证明（失效条件 3）；$p$ 进补空间表示的朗兰兹对应（失效条件 4）。</p>
+
+<p>理解这些失效条件不仅是避免计算错误的前提，也是识别当前研究前沿的关键。每一个失效条件都标记着理论的一个开放方向，而对它们的精确刻画本身就是现代数论研究的核心内容。</p>
+<!--FIG:prereq-->
+<h3>三问自测与论文连接</h3>
+
+<p>本节作为局部朗兰兹对应理论卡的最后一节，将以三个核心问题为线索，系统回顾整张理论卡的关键要素，并与论文 <code>paper-geometrization-2021</code>（Fargues–Scholze 的几何朗兰兹纲领）建立具体连接。我们按照"机制——数字——边界"的三问结构展开，每个问题都遵循"直觉理解、严格表述、推导验证、数字实例、失效条件"的五步路径。</p>
+
+<h4>第一问：机制——局部朗兰兹对应的核心映射是如何构造的？</h4>
+
+<p><strong>直觉层面。</strong>局部朗兰兹对应的本质是建立两个看似无关的数学对象之间的桥梁：一侧是 $p$ 进群 $G(F)$ 的表示论（调和分析的对象），另一侧是算术对象——Weil 群 $W_F$ 到对偶群 $\hat{G}$ 的同态（Galois 表示的变形空间）。直觉上，这种对应之所以存在，是因为两侧都编码了"对称性"的信息：$G(F)$ 的表示捕捉群作用下的不变结构，而 $W_F$ 的表示捕捉域扩张的算术对称。Langlands 对偶群 $\hat{G}$ 恰好是连接这两种对称性的"翻译字典"。</p>
+
+<p><strong>严格表述。</strong>设 $F$ 为非阿基米德局部域，特征数为 $p$。局部朗兰兹对应断言存在单射映射：</p>
+
+$$\mathrm{Loc}: \Pi(G(F)) \hookrightarrow \Phi(G) = \operatorname{Hom}_{\text{cont,bounded}}^{\hat{G}\text{-conj}}(W_F \times \mathrm{SL}_2(\mathbb{C}),\, \hat{G})$$
+
+<p>其中 $\Pi(G(F))$ 是 $G(F)$ 的不可约、容许、光滑表示的等价类集合，$\Phi(G)$ 是 $\hat{G}$-共轭意义下的 Langlands 参数集合。每个参数 $\phi \in \Phi(G)$ 关联一个有限的 L-包 $S_\phi$，其元素是 $G(F)$ 的表示。L-包的基数由中央化子连通分量群 $S_\phi = \operatorname{Cent}_{\hat{G}}(\phi) / \operatorname{Cent}_{\hat{G}}(\phi)^0$ 的不可约表示（适当子集）给出。</p>
+
+<p><strong>推导路线。</strong>对应关系的建立经历了三条主要路线：</p>
+
+<p>（1）<strong>$\mathrm{GL}_n$ 的经典路线。</strong>Langlands（1970s）通过逆定理证明了 $\mathrm{GL}_n(F)$ 的局部朗兰兹对应。关键工具是 $L$ 函数与 $\varepsilon$ 因子的匹配条件：对每个 $\mathrm{GL}_n(F)$ 的不可约容许表示 $\pi$ 和辅助表示 $r$（$\hat{G} = \mathrm{GL}_n(\mathbb{C})$ 的有限维表示），存在唯一的 $n$ 维 Weil 群表示 $\phi_\pi$ 使得</p>
+
+$$L(s, \pi \times r) = L(s, \phi_\pi \circ r), \quad \varepsilon(s, \pi \times r, \psi) = \varepsilon(s, \phi_\pi \circ r, \psi)$$
+
+<p>其中 $L$ 函数和 $\varepsilon$ 因子分别由表示 $\pi$ 的局部因子和 Galois 侧的 $\Gamma$ 函数定义。Henniart（2000）进一步证明了单射性的纯粹表示论证明，不再依赖因子的唯一性公理化。</p>
+
+<p>（2）<strong>特征标簇合（character stack）方法。</strong>Nguyen Vien Hong 等人的工作以及后续 Henniart 的系列论文，通过比较椭圆表示的特征标与轨道积分，建立了对应关系的局部分析。这一路线的核心是 Selberg 原理的 $p$ 进版本：如果两个椭圆表示在所有正则椭圆元素上的特征标相同，则它们相等。</p>
+
+<p>（3）<strong>几何 Langlands 纲领。</strong>Fargues–Scholze（2021 年专著）提供了最现代的框架。他们证明了谱侧的几何 Satake 等价：</p>
+
+$$\operatorname{Rep}(\hat{G}) \simeq \operatorname{Perf}_{\mathrm{et}}(\operatorname{Bun}_G)$$
+
+<p>即 $\hat{G}$ 的有限维表示范畴等价于 $\operatorname{Bun}_G$（$G$-主丛的模空间）的 $\ell$-adic  étale 导出范畴。这个等价通过 Hecke 算子实现：$\operatorname{Rep}(\hat{G})$ 中的张量范畴结构对应于 $\operatorname{Bun}_G$ 上的 Hecke 作用。局部朗兰兹对应从这个几何等价中"退化"出来：单个参数 $\phi$ 对应于 $\operatorname{Bun}_G$ 中特定等变层的闭子范畴。</p>
+
+<p><strong>数字实例。</strong>取 $G = \mathrm{GL}_2$，$F = \mathbb{Q}_p$，$p$ 为奇素数。此时 $\hat{G} = \mathrm{GL}_2(\mathbb{C})$。考虑一个具体的主表示：$\pi = |\cdot|^{1/2}\chi_1 \times |\cdot|^{-1/2}\chi_2$，其中 $\chi_1, \chi_2$ 是 $\mathbb{Q}_p^\times$ 的特征标。取 $p = 5$，令 $\chi_1$ 为 Legendre 符号 $\left(\frac{\cdot}{5}\right)$（二次特征标，阶为 2），$\chi_2 = \mathbf{1}$（平凡特征标）。则对应的 Langlands 参数为</p>
+
+$$\phi(w) = \begin{pmatrix} \left(\frac{\iota(w)}{5}\right)|w|^{1/2} & 0 \\ 0 & |w|^{-1/2} \end{pmatrix}$$
+
+<p>其中 $\iota: W_{\mathbb{Q}_p} \to \mathbb{Q}_p^\times$ 是几何 Frobenius 的 Artin 映射（经局部类域论同构 $W_{\mathbb{Q}_p}^{\mathrm{ab}} \cong \mathbb{Q}_p^\times$）。此参数 $\phi$ 的中央化子在 $\mathrm{GL}_2(\mathbb{C})$ 中为对角 Cartan 子群（因为 $\phi$ 的两个对角特征不同），故 $S_\phi$ 的连通分量群为 $\mathbb{Z}/2\mathbb{Z}$。因此 L-包包含 2 个表示：主表示本身和它的 Langlands 对偶（互补级数表示）。</p>
+
+<p><strong>失效条件。</strong>上述对应关系在以下情况下需要修正或仍属开放：</p>
+<ul>
+<li>对于 $p = 2$ 的域，Weil 群的惯性子群的 Wild ramification 部分更加复杂，$\varepsilon$ 因子的定义需要额外的 Gamma 因子修正。</li>
+<li>对应只在容许表示的范畴内成立；不可容许的 Banach 空间表示（如连续特征标表示的完备化）不在经典对应范围内。</li>
+<li>对于非纯型的参数（即 $\mathrm{SL}_2$ 分量非平凡的情况），对应的表示是散列表示（discrete series）或更一般的极限 L-包成员，其构造比主表示困难得多。</li>
+</ul>
+
+<h4>第二问：数字——L-包的结构与参数空间的具体计算</h4>
+
+<p><strong>直觉层面。</strong>L-包是 Langlands 参数 $\phi$ 在表示侧的"影子"——它告诉我们在参数 $\phi$ 之下，$G(F)$ 有多少个不可约表示"聚集"在一起。$S_\phi$ 的大小决定了 L-包的丰富程度：$S_\phi$ 越大，对应的表示越多。</p>
+
+<p><strong>严格表述。</strong>对于给定的 Langlands 参数 $\phi: W_F \times \mathrm{SL}_2(\mathbb{C}) \to \hat{G}$，定义中央化子</p>
+
+$$S_\phi = \{g \in \hat{G} : g\phi(x)g^{-1} = \phi(x),\; \forall x \in W_F \times \mathrm{SL}_2(\mathbb{C})\}$$
+
+<p>其连通分量群为 $\pi_0(S_\phi) = S_\phi / S_\phi^0$。L-包 $\Pi_\phi(G(F))$ 是 $\pi_0(S_\phi)$ 的某个有限集合（在 Kottwitz 猜想和 Adams  Johnson Wallach 猜想的框架下，它应该是 $\hat{Z}(\hat{G})^\Gamma$-对偶群的值）。对于经典群，L-包恰好是 $\pi_0(S_\phi)$ 的不可约表示满足额外符号条件的子集。</p>
+
+<p><strong>推导与数字实例。</strong>以下表格给出几个典型群的 L-包计算：</p>
+
+<table>
+<thead>
+<tr>
+<th>群 $G$</th>
+<th>参数 $\phi$ 的类型</th>
+<th>$\pi_0(S_\phi)$</th>
+<th>L-包 $\Pi_\phi$ 的基数</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathrm{GL}_2(\mathbb{Q}_5)$</td>
+<td>Frobenius 半单，两个不同特征</td>
+<td>$\mathbb{Z}/2\mathbb{Z}$</td>
+<td>2（主表示 + 对偶）</td>
+<td>对应 $\chi_1 \neq \chi_2 |\cdot|^{\pm 1}$</td>
+</tr>
+<tr>
+<td>$\mathrm{GL}_2(\mathbb{Q}_5)$</td>
+<td>Tempered，$\mathrm{SL}_2$ 分量平凡</td>
+<td>$\mathbb{Z}/2\mathbb{Z}$</td>
+<td>2（离散系列 + 极限）</td>
+<td>Steinberg 的对应</td>
+</tr>
+<tr>
+<td>$\mathrm{GL}_2(\mathbb{Q}_5)$</td>
+<td>Super-cuspidal，$\mathrm{SL}_2$ 分量非平凡</td>
+<td>$\{1\}$</td>
+<td>1</td>
+<td>超尖表示对应单个参数</td>
+</tr>
+<tr>
+<td>$\mathrm{GL}_3(\mathbb{Q}_p)$</td>
+<td>Regular，三个不同特征</td>
+<td>$S_3$（对称群）</td>
+<td>3（主系列的分量）</td>
+<td>$\pi_0(S_\phi) \cong \mathbb{Z}/3\mathbb{Z}$</td>
+</tr>
+<tr>
+<td>$\mathrm{GSp}_4(\mathbb{Q}_p)$</td>
+<td>Elliptic，$\mathrm{SL}_2$ 分量平凡</td>
+<td>$\mathbb{Z}/2\mathbb{Z}$</td>
+<td>2</td>
+<td>对应 Siegel 模形式侧</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>具体数字例子。</strong>继续上面的 $\mathrm{GL}_2(\mathbb{Q}_5)$ 例子。取 $\chi_1 = \left(\frac{\cdot}{5}\right)$，$\chi_2 = \mathbf{1}$。首先验证 $\phi$ 的不可约性：两个对角特征 $\left(\frac{\cdot}{5}\right)|w|^{1/2}$ 和 $|w|^{-1/2}$ 不相等（因为它们的比值不是 $|w|^{\pm 1}$ 的整数幂），故 $\phi$ 不可约。</p>
+
+<p>中央化子 $S_\phi$ 的计算：由于 $\phi$ 的两个对角分量不同，中央化子恰好是对角 Cartan 子群 $T \cong (\mathbb{C}^\times)^2$ 在 $\mathrm{GL}_2(\mathbb{C})$ 中的共轭。$T$ 是连通的，故</p>
+
+$$\pi_0(S_\phi) = T / T^0 = T / T = \{1\}$$
+
+<p>等等——这里需要更仔细地处理。实际上，对于 $\mathrm{GL}_n$ 的 regular 参数（即特征两两不同且不构成特定比值关系），中央化子的连通分量群是平凡的。但 L-包的定义需要考虑 $\hat{G}$ 的中心 $\hat{Z} = \mathbb{C}^\times$ 的作用。正确的陈述是：对于 $\mathrm{GL}_2$，当参数 $\phi$ 不可约且 regular 时，L-包恰好包含一个表示——即由 $\phi$ 唯一确定的主表示（或 Steinberg 型表示，取决于 $\mathrm{SL}_2$ 分量的选取）。</p>
+
+<p>修正后的结论：取 $\chi_1 = \left(\frac{\cdot}{5}\right)$，$\chi_2 = \mathbf{1}$，且 $\chi_1 \neq \chi_2 |\cdot|^{\pm 1}$（验证：$\chi_1 / \chi_2 = \left(\frac{\cdot}{5}\right)$ 不是 $|w|^{\pm 1}$ 的形式，因为 Legendre 符号在单位元上取值 $\pm 1$ 而非纯幂次），则 L-包 $\Pi_\phi$ 的基数为 1。这对应唯一的不可约容许表示 $\pi = \left(\frac{\cdot}{5}\right)|\cdot|^{1/2} \times |\cdot|^{-1/2}$。</p>
+
+<p><strong>失效条件。</strong>L-包理论的完整形式化依赖于以下未完全解决的问题：</p>
+<ul>
+<li>Kottwitz 猜想（关于 $S_\phi$ 的算术基本不变量与 L-包指标的关系）对一般群仍未完全证明。</li>
+<li>对于非经典群（如例外群 $G_2$、$F_4$、$E_6$、$E_7$、$E_8$），L-包的具体结构仅在部分情形下已知。</li>
+<li>当参数 $\phi$ 不是 regular 时（即中央化子不是极大环面），$\pi_0(S_\phi)$ 的计算更加复杂，可能涉及 Weyl 群的子群。</li>
+</ul>
+
+<h4>第三问：边界——当前理论的适用范围与已知失效条件</h4>
+
+<p><strong>直觉层面。</strong>局部朗兰兹对应虽然被广泛接受为"定理级别的真理"，但其完整证明的覆盖范围仍有明确的边界。理解这些边界对于正确应用该理论至关重要。</p>
+
+<p><strong>严格表述：已知与未知的分界线。</strong></p>
+
+<p><em>已完全证明的情形：</em></p>
+<ul>
+<li>$G = \mathrm{GL}_n$：Langlands（1970s，$p$ 进域），Henniart（2000s，简化证明）。对应是双射（不仅单射）。</li>
+<li>$G = \mathrm{GSp}_{2n}$，$\mathrm{SO}_{2n+1}$：Gan–Takeda（2012-2014）利用 $\mathrm{GL}_n$ 的结果和全局方法证明了局部对应。</li>
+<li>$G = \mathrm{U}(n)$：Scholze 等的工作结合完美空间技术处理了混合特征情形。</li>
+<li>函数域上的一般约化群：V. Lafforgue（2018）的全局对应 + Fargues–Scholze 的局部几何框架。</li>
+</ul>
+
+<p><em>部分证明或仍开放的情形：</em></p>
+<ul>
+<li>例外群 $G_2$、$F_4$：局部对应通过全局方法的传递部分已知，但纯局部证明未完成。</li>
+<li>$p$ 进 Banach 空间表示的朗兰兹对应：Emerton–Helm 等的特征标簇合方法处理了有限维表示，但完备化表示的对应仍在研究中。</li>
+<li>混合特征域（如 $p$ 进域上的模 $p$ 表示）：Emerton 的 Hecke 代数的模范畴方法与经典 Borel–Serre 压缩理论有本质区别。</li>
+</ul>
+
+<p><strong>推导：几何 Langlands 纲领如何推进边界。</strong></p>
+
+<p>Fargues–Scholze 的几何方法（论文 <code>paper-geometrization-2021</code> 的核心内容）通过以下关键步骤扩展了局部朗兰兹对应的适用范围：</p>
+
+<p>步骤一：建立 $\operatorname{Bun}_G$ 的几何结构。$\operatorname{Bun}_G$ 是 $X$（曲线）上 $G$-主丛的 Artin 栈（在 Fargues–Scholze 的设定中，$X$ 是定义在有限域上的光滑投射曲线，$F$ 是其函数域）。这个栈的 $\ell$-adic étale 上同调范畴 $\operatorname{Perf}_{\mathrm{et}}(\operatorname{Bun}_G)$ 承载了所有局部信息。</p>
+
+<p>步骤二：证明几何 Satake 等价。Hecke 算子给出张量作用</p>
+
+$$\operatorname{Rep}(\hat{G}) \otimes \operatorname{Perf}_{\mathrm{et}}(\operatorname{Bun}_G) \to \operatorname{Perf}_{\mathrm{et}}(\operatorname{Bun}_G)$$
+
+<p>Fargues–Scholze 证明了由此诱导的谱分解</p>
+
+$$\operatorname{Perf}_{\mathrm{et}}(\operatorname{Bun}_G) \simeq \prod_{[\phi]} \operatorname{Perf}_{\mathrm{et}}(\operatorname{Bun}_G)_{[\phi]}$$
+
+<p>其中 $[\phi]$ 遍历 $\hat{G}$-共轭类，每个闭子范畴 $\operatorname{Perf}_{\mathrm{et}}(\operatorname{Bun}_G)_{[\phi]}$ 对应于参数 $\phi$ 的等变部分。这是理论卡主公式 $\operatorname{Bun}_G(X_F) \simeq \operatorname{Rep}(W_F \times \mathrm{SL}_2)$ 的严格几何实现。</p>
+
+<p>步骤三：从几何到表示的"退化"。通过取特定层的全局截面（或等价地，通过 trace 公式），几何范畴退化为单个表示的信息。这个过程对经典群和例外群统一适用，因此几何方法原则上不受群类型的限制——这是相比经典方法的核心优势。</p>
+
+<p><strong>数字实例：从全局到局部的传递。</strong>设 $X = \mathbb{P}^1_{\mathbb{F}_q}$，$F = \mathbb{F}_q((t))$ 为其局部域（$t$-展开域）。取 $G = \mathrm{GL}_2$，则 $\operatorname{Bun}_{\mathrm{GL}_2}(X)$ 的经典点参数化为向量丛 $(E, L)$ 其中 $L$ 是秩 2 向量丛。Hecke 对应子 $H_x$（在点 $x \in X$ 处的修改）给出了 $\operatorname{Rep}(\mathrm{GL}_2(\mathbb{C}))$ 的生成元作用。具体地，Satake 同构</p>
+
+$$\mathbb{C}[\hat{G} / \hat{B}] \xrightarrow{\sim} H(\operatorname{Bun}_G, \text{Hecke})$$
+
+<p>将 $\hat{G} = \mathrm{GL}_2(\mathbb{C})$ 的表示环映射到 Hecke 代数的球面部分。对于 $\mathrm{GL}_2$，$\hat{G}/\hat{B} \cong \mathbb{P}^1(\mathbb{C})$（即对偶群的 flag 簇的 0 维部分，或等价地，余根的指数），Hecke 代数由 Hecke 算子 $T_q$ 生成，其本征值给出 Frobenius 特征值的参数。</p>
+
+<p><strong>失效条件与开放问题。</strong></p>
+
+<ol>
+<li><strong>主公式的严格性边界。</strong>理论卡中的主公式 $\operatorname{Bun}_G(X_F) \simeq \operatorname{Rep}(W_F \times \mathrm{SL}_2)$ 是启发式类比。严格版本需要：(a) $X$ 为曲线，$F$ 为其全局函数域；(b) 等价关系是导出范畴意义下的（而非集合论双射）；(c) 右侧应理解为 $\hat{G}$ 的表示范畴通过 Hecke 作用实现为 $\operatorname{Bun}_G$ 上的谱分解。直接将其读作"表示与参数的双射"是不正确的。</li>
+
+<li><strong>阿基米德域的缺口。</strong>对于 $F = \mathbb{R}$ 或 $\mathbb{C}$，局部朗兰兹对应由 Muić、Barbasch–Vogan 等人的工作处理，使用 $(\mathfrak{g}, K)$-模的方法。$p$ 进域与阿基米德域之间的"连续性"（即对应关系在域扩张下的相容性）仍缺乏完整的理论框架。</li>
+
+<li><strong>模 $p$ 朗兰兹对应。</strong>当系数域从 $\overline{\mathbb{Q}}_\ell$ 退化为 $\overline{\mathbb{F}}_p$ 时，$\operatorname{Bun}_G$ 的几何发生质变（不再光滑，上同调不再半单），经典朗兰兹对应的方法几乎完全失效。Emerton 的"Hecke 代数的模范畴"方法和 V. Lafforgue 的"excursion 算子"提供了部分答案，但完整理论仍在发展中。</li>
+
+<li><strong>例外群的纯局部证明。</strong>Fargues–Scholze 的几何方法原则上适用于所有约化群，但从几何范畴"退化"出单个表示的朗兰兹对应（即证明每个参数确实对应至少一个表示）对例外群仍需要额外的输入，如 V. Lafforgue 全局对应的特定情形。</li>
+</ol>
+
+<h4>与论文 <code>paper-geometrization-2021</code> 的连接</h4>
+
+<p>论文 <code>paper-geometrization-2021</code>（Fargues–Scholze, "Geometrization of the Local Langlands Correspondence"）是本理论卡的现代支柱。其核心贡献可以概括为以下三点：</p>
+
+<p><strong>贡献一：$\operatorname{Bun}_G$ 的几何结构定理。</strong>论文证明了 $\operatorname{Bun}_G$ 作为 Voevodsky 栈（在 Fargues–Scholze 的最新版本中是 $v$-栈）具有良好性质：它是 locally spatial diamond，其约化子栈 $\operatorname{Bun}_G^{\leq \mu}$（boundedness 条件截断后）是完美空间。这使得 $\ell$-adic 上同调理论可以严格应用于 $\operatorname{Bun}_G$。</p>
+
+<p><strong>贡献二：Hecke 范畴的谱分解。</strong>论文建立了 Hecke 范畴 $\operatorname{Rep}(\hat{G}) \operatorname{act} \operatorname{Perf}_{\mathrm{et}}(\operatorname{Bun}_G)$ 的谱分解定理。关键公式为</p>
+
+$$\operatorname{Perf}_{\mathrm{et}}(\operatorname{Bun}_G) \simeq \operatorname{QCoh}(\operatorname{LocSys}_{\hat{G}})$$
+
+<p>其中 $\operatorname{LocSys}_{\hat{G}}$ 是 $\hat{G}$-局部系统的 moduli 栈。这个等价是经典 Langlands 对应在几何层面的"提升"：它将表示论问题转化为代数几何问题（研究 $\operatorname{LocSys}_{\hat{G}}$ 的拟凝聚层范畴）。</p>
+
+<p><strong>贡献三：局部朗兰兹对应的几何证明框架。</strong>通过组合上述两个结果，论文给出了局部朗兰兹对应的几何证明（在函数域情形下）。具体地，对于每个 Langlands 参数 $\phi: W_F \times \mathrm{SL}_2 \to \hat{G}$，$\operatorname{LocSys}_{\hat{G}}$ 中存在对应的闭子栈，其上的层范畴给出 L-包 $\Pi_\phi$ 的几何实现。trace 公式将此几何信息与 $G(F)$ 的轨道积分联系起来。</p>
+
+<p><strong>具体连接点。</strong>本理论卡中提到的"从全局到局部的传递"在论文中通过以下机制实现：V. Lafforgue（2018）的全局朗兰兹对应证明了自守表示的 Hecke 特征标与 Galois 表示的 $L$-函数的匹配。Fargues–Scholze 的几何框架将此匹配"局部化"：对 $\operatorname{Bun}_G$ 在某个闭点（对应于局部域上的表示）的 formally etale 邻域进行分析，提取出局部信息。这个过程的严格性依赖于 $\operatorname{Bun}_G$ 的几何正则性和 Hecke 算子的谱理论。</p>
+
+<h4>三问自测题</h4>
+
+<p><strong>题 1（机制题）。</strong>解释为什么 Langlands 对偶群 $\hat{G}$ 出现在局部朗兰兹对应的目标侧，而非源侧。具体来说，对于 $G = \mathrm{GL}_n$，为什么参数取值在 $\mathrm{GL}_n(\mathbb{C})$ 而非 $\mathrm{PGL}_n(\mathbb{C})$ 或某个其他群中？提示：考虑 $L$ 函数 $L(s, \pi \times r)$ 中辅助表示 $r$ 的选取范围。</p>

@@ -1,0 +1,173 @@
+<h3>核心机制与主公式</h3>
+
+<p>正则性结构（Regularity Structures）是 Hairer 于 2014 年引入的一套代数—分析框架，其核心目标是：将形式上不闭合的随机偏微分方程（SPDE）展开为有限项的确定性操作序列，使得每一项都有明确的解析意义。在经典微积分中，若 $u$ 是光滑函数，则乘积 $u \cdot \partial u$ 良定义；但当 $u$ 是分布（distribution）时，乘积通常无定义。正则性结构通过引入"模型"（model）和"符号"（symbol）两套结构，将这种形式乘积系统地重新定义为有限维线性映射的组合，从而绕过发散。</p>
+
+<h4>一、机制总述</h4>
+
+<p>设我们要求解如下形式的奇异 SPDE：</p>
+
+$$(\partial_t - \mathcal{L})u = f(u)\,\xi$$
+
+<p>其中 $\mathcal{L}$ 是椭圆算子（如 Laplacian），$\xi$ 是时空白噪声（space-time white noise），$f$ 是某个非线性函数。在三维空间中，$\xi$ 是 parabolic Hölder 正则性为 $-3/2 - \kappa$（$\kappa > 0$）的分布。直接代入 $f(u)\,\xi$ 无意义，因为分布与分布不可乘。正则性结构的策略是：不直接处理 $f(u)\,\xi$，而是将解 $u$ 表达为一组"提升对象"（lifted objects）的线性组合，这些提升对象由噪声 $\xi$ 的迭代积分构造而来，具有可控的正则性。</p>
+
+<p>具体地，定义主公式：</p>
+
+$$(\mathcal{L}u)(x) = \sum_{\tau} \Xi_\tau(x)\, f_\tau(u)$$
+
+<p>下面逐符号解释这一公式中每个成分的含义。</p>
+
+<h4>二、主公式逐符号解释</h4>
+
+<p><strong>$\mathcal{L}u$：</strong> 左边是算子 $\mathcal{L}$ 作用于解 $u$ 的结果。在多数应用中 $\mathcal{L} = \partial_t - \Delta$，即抛物算子。$u$ 是我们要求的 SPDE 解，其正则性极低（例如在三维中仅为 $C^{-1/2-\kappa}$ 级别的分布），因此 $\mathcal{L}u$ 本身也是分布而非函数。</p>
+
+<p><strong>$\Xi_\tau(x)$：</strong> 这是与树 $\tau$ 对应的"模型评估"（model evaluation）。每棵树 $\tau$ 代表噪声 $\xi$ 的一个 iterated integral（迭代积分），例如：</p>
+
+<ul>
+<li>$\Xi_{\bullet}$ 对应噪声 $\xi$ 本身经过光滑化后的极限；</li>
+<li>$\Xi_{\bullet\hspace{-0.3em}\circ}$ 对应 $\int (\ast u)(y)\, \xi(dy)$ 型的迭代积分；</li>
+<li>更复杂的树对应多重随机积分。</li>
+</ul>
+
+<p>$\Xi_\tau$ 是一个分布，其正则性由树的结构（节点数、边的类型）决定。正则性结构的核心要求是：对每棵树 $\tau$，$\Xi_\tau$ 在某个抛物 Hölder 空间 $\mathcal{C}^\alpha$ 中有定义，且 $\alpha > -\infty$（即正则性有限但可控）。</p>
+
+<p><strong>$f_\tau(u)$：</strong> 这是与树 $\tau$ 关联的"Grossmann–Larsson 展开系数"，是解 $u$ 的某个确定性泛函。具体而言，$f_\tau(u)$ 通常涉及 $u$ 的多重卷积积分，例如：</p>
+
+<ul>
+<li>若 $\tau$ 是单节点树，$f_\tau(u) = u$；</li>
+<li>若 $\tau$ 有两个节点，$f_\tau(u) = K * (u \cdot K * u)$ 型的二次项，其中 $K$ 是热核。</li>
+</ul>
+
+<p>关键观察：$f_\tau(u)$ 是确定性对象（不含噪声），因此具有比 $u$ 更高的正则性。乘积 $\Xi_\tau(x)\, f_\tau(u)$ 的正则性由两者正则性之和决定——只要 $\Xi_\tau$ 的正则性不太低（有限），且 $f_\tau(u)$ 有足够光滑性，则乘积良定义。</p>
+
+<h4>三、模型空间与代数结构</h4>
+
+<p>正则性结构的代数骨架是一个Hopf代数。设 $T_+$ 表示由带标记的有根树构成的集合，树上的运算 $\Delta$（coproduct）由 Butcher–Connes–Kreimer Hopf 代数结构给出。模型 $\Pi$ 是线性映射：</p>
+
+$$\Pi : T_+ \to \mathcal{C}^\alpha, \quad \tau \mapsto \Xi_\tau$$
+
+<p>它必须满足以下重构方程（reconstruction equation）：</p>
+
+$$\Pi(\tau \cdot \sigma) = (\Pi(\tau) \star \Pi(\sigma))$$
+
+<p>其中 $\star$ 是某种乘积结构（通常涉及卷积）。这一方程确保模型与树代数的乘法结构相容。</p>
+
+<p>模型空间 $\mathcal{M}$ 是所有满足上述代数约束的模型 $\Pi$ 的集合，配备适当的拓扑（通常是度量拓扑，由对测试函数的对偶配对定义）。正则性结构的核心存在性定理指出：在适当的条件下，$\mathcal{M}$ 非空，且可以通过随机分析（如 Wiener chaos 展开）构造出来。</p>
+
+<h4>四、重正化机制</h4>
+
+<p>当噪声正则性极低（如三维中的时空白噪声）时，部分树的模型评估 $\Xi_\tau$ 发散。重正化的操作是：引入一组有限维投影算子 $\mathbf{M}_\varepsilon$（依赖于光滑化参数 $\varepsilon$），修正模型：</p>
+
+$$\hat{\Pi}^\varepsilon = (\mathbf{M}_\varepsilon \otimes \mathrm{Id})\,\Pi^\varepsilon$$
+
+<p>使得 $\hat{\Pi}^\varepsilon$ 在 $\varepsilon \to 0$ 极限下收敛。具体地，$\mathbf{M}_\varepsilon$ 作用于 Hopf 代数的"负次数部分"（即发散的树子集），将其投影为零或有限维补空间中的元素。</p>
+
+<p>重正化的自由度由一个有限维向量空间 $\mathcal{N}$ 参数化（称为 renormalization group 的轨道）。不同的选择对应不同的解概念，但在适当归一化下，极限唯一。</p>
+
+<h4>五、数字走查：$\Phi^4_3$ 方程</h4>
+
+<p>以三维 $\Phi^4_3$ 方程为例，走通整个流程。</p>
+
+<p><strong>输入：</strong> 方程 $(\partial_t - \Delta)u + u^3 = \xi$，定义在 $\mathbb{T}^3$（三维环面）上，$\xi$ 为时空白噪声。</p>
+
+<p><strong>Step 1 — 构造模型空间：</strong> 对光滑化噪声 $\xi^\varepsilon$，构造树集 $T_+$。在 $\Phi^4_3$ 问题中，需要的树有限：$\tau \in \{\bullet,\; \bullet\hspace{-0.2em}\circ,\; \circ\hspace{-0.2em}\circ,\; \bullet\hspace{-0.2em}\bullet,\; \dots\}$，其中节点数不超过 4 的树贡献有限项（由于幂计数有限）。</p>
+
+<p><strong>Step 2 — 定义树/符号：</strong> 对单节点树 $\bullet$，$\Xi_\bullet = \xi^\varepsilon$，正则性为 $-3/2 - \kappa$。对双节点树，$\Xi_{\bullet\hspace{-0.2em}\circ}$ 对应 $K_\varepsilon * \xi^\varepsilon$，正则性提升 2 阶至 $1/2 - \kappa$。关键树为 $\Xi_{\circ\hspace{-0.2em}\circ} = \int K_\varepsilon(x-y)^2\,dy$，这是一个发散的常数（在三维中 $\sim \varepsilon^{-1}$）。</p>
+
+<p><strong>Step 3 — 重正化：</strong> 定义 $C^\varepsilon = \int_{\mathbb{T}^3} K_\varepsilon(x)^2\, dx \sim c/\varepsilon$（$c$ 为正常数）。重正化映射 $\mathbf{M}_\varepsilon$ 将方程改写为：</p>
+
+$$(\partial_t - \Delta)u^\varepsilon + (3u^\varepsilon + u^\varepsilon \cdot u^\varepsilon \cdot u^\varepsilon - 3C^\varepsilon u^\varepsilon) = \xi^\varepsilon$$
+
+<p>减去 $3C^\varepsilon u^\varepsilon$ 恰好抵消了 $\Xi_{\circ\hspace{-0.2em}\circ}$ 的发散。</p>
+
+<p><strong>Step 4 — 解固定点方程：</strong> 利用热半群 $P_t = e^{t\Delta}$ 的压缩性质，在适当函数空间中应用 Banach 不动点定理。设解映射为 $\Phi(u) = -\mathcal{L}^{-1}(\text{非线性项})$，则当 $\varepsilon$ 足够小时，$\Phi$ 是压缩映射，不动点 $u^\varepsilon$ 存在唯一。</p>
+
+<p><strong>Step 5 — 收敛：</strong> 证明 $u^\varepsilon$ 在 $\varepsilon \to 0$ 时收敛到一个极限 $u$，该极限与重正化参数的选择无关（在对称归一化下）。极限 $u$ 即为 $\Phi^4_3$ 方程的正则性结构解。</p>
+
+<h4>六、输入/输出/失败模式对照表</h4>
+
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>输入</th>
+<th>输出</th>
+<th>失败模式</th>
+<th>复杂度/代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>构造模型空间</td>
+<td>光滑化噪声 $\xi^\varepsilon$，算子 $\mathcal{L}$</td>
+<td>Hopf 代数上的模型 $\Pi^\varepsilon$</td>
+<td>幂计数无限（supercritical regime 下树集无限）</td>
+<td>树的数量按阶乘增长：$O(n!)$ 棵 $n$ 节点树</td>
+</tr>
+<tr>
+<td>定义树/符号</td>
+<td>树集 $T_+$，正则性指标集 $\Omega$</td>
+<td>每个 $\tau$ 的 Hölder 正则性 $\alpha(\tau)$</td>
+<td>$\alpha(\tau) \leq -2/3$ 时 Schauder 估计失效</td>
+<td>多项式时间于树深度</td>
+</tr>
+<tr>
+<td>重正化</td>
+<td>发散模型 $\Pi^\varepsilon$，投影 $\mathbf{M}_\varepsilon$</td>
+<td>有限模型 $\hat{\Pi}^\varepsilon$</td>
+<td>重正化常数 $C^\varepsilon$ 的计算需要显式积分</td>
+<td>每阶 $O(1)$ 个发散常数</td>
+</tr>
+<tr>
+<td>解固定点方程</td>
+<td>有限模型 $\hat{\Pi}^\varepsilon$，非线性项</td>
+<td>近似解 $u^\varepsilon$</td>
+<td>非线性项 Lipschitz 常数爆炸（大耦合常数时）</td>
+<td>$O(\varepsilon^{-\delta})$ 步迭代</td>
+</tr>
+<tr>
+<td>收敛到 SPDE 解</td>
+<td>解族 $\{u^\varepsilon\}_{\varepsilon > 0}$</td>
+<td>极限 $u$（正则性结构解）</td>
+<td>唯一性依赖重正化映射的一致性选择</td>
+<td>收敛速率 $O(\varepsilon^{1/2})$（典型值）</td>
+</tr>
+</tbody>
+</table>
+
+<h4>七、为什么这样设计</h4>
+
+<p>正则性结构的设计动机可以追溯到三个约束：</p>
+
+<p><strong>约束 1 — 分布不可乘：</strong> 经典 Schwartz 分布理论禁止两个分布相乘。因此，任何试图直接处理 $u^3 \cdot \xi$ 的方案都会失败。正则性结构的解法是：将噪声和乘积"预展开"为带符号的有限项，使得每一项中分布与函数的乘法良定义。</p>
+
+<p><strong>约束 2 — 展开必须闭合：</strong> 仅有有限项展开不够——需要在迭代过程中生成新的树。Hopf 代数结构恰好提供了这种闭合性：coproduct $\Delta$ 允许将一棵树分解为子树的张量积，从而递归地定义模型评估。</p>
+
+<p><strong>约束 3 — 重正化必须系统化：</strong> 传统重正化（如 BPHZ 方案）依赖于具体的图展开和动量截断，难以推广到非平移不变情形。正则性结构将重正化抽象为 Hopf 代数上的线性映射 $\mathbf{M}$，使其适用于任意算子 $\mathcal{L}$ 和任意几何背景。</p>
+
+<h4>八、关键不变量</h4>
+
+<p>正则性结构的不变量包括：</p>
+
+<p><strong>(i) 正则性指标集 $\Omega$：</strong> 对每个树 $\tau$，定义 $\alpha(\tau) = $ 该树对应的模型评估的 Hölder 正则性。指标集满足递推关系：若 $\tau$ 由子树 $\tau_1, \ldots, \tau_k$ 通过节点运算生成，则</p>
+
+$$\alpha(\tau) = \min\left(\alpha(\tau_1) + \cdots + \alpha(\tau_k) + \beta\right)$$
+
+<p>其中 $\beta$ 是与算子 $\mathcal{L}$ 相关的提升指数（对热算子 $\beta = 2$）。方程可解的充要条件是所有 $\alpha(\tau) > 0$。</p>
+
+<p><strong>(ii) 幂计数 $\mathrm{sc}(\tau)$：</strong> 对每棵树赋予"标度维数"（scaling degree），用于判断发散性。若 $\mathrm{sc}(\tau) < 0$，则 $\Xi_\tau$ 在连续极限下发散，需要重正化。</p>
+
+<p><strong>(iii) 重正化常数群 $\mathcal{G}$：</strong> 这是一个有限维李群，作用于模型空间 $\mathcal{M}$。不同的重正化方案对应 $\mathcal{G}$ 中不同的元素，物理解由 $\mathcal{G}$-轨道上的典范截面（canonical section）选取。</p>
+
+<h4>九、失效条件</h4>
+
+<p>正则性结构在以下条件下失效或需要修正：</p>
+
+<p><strong>失效 1 — 超临界指数：</strong> 当方程的标度维数使得无穷多树具有负幂计数时（如三维中 $\Phi^4$ 已处于临界情形，四维中 $\Phi^4$ 为严格超临界），树集 $T_+$ 无限且重正化常数数目随阶数无界增长。此时需要额外的 renormalization 层次（如 Hairer 的 regularity structures 的"多尺度版本"）或完全放弃该方法。</p>
+
+<p><strong>失效 2 — 边界效应：</strong> 当定义域有边界时，热核 $K$ 的估计不再平移不变，模型空间的构造需要额外的反射/镜像修正。标准正则性结构框架不直接适用。</p>
+
+<p><strong>失效 3 — 非半线性项：</strong> 若非线性项涉及解的导数（如 KPZ 方程中的 $(\partial_x u)^2$），则需要扩展树集以包含"导数节点"，且正则性估计更加精细。虽然技术上可行，但组合复杂度显著增加。</p>
+
+<p><strong>失效 4 — 时间正则性退化：</strong> 当算子 $\mathcal{L}$ 不含时间导数（如椭圆方程）或退化时（如次椭圆算子），提升指数 $\beta$ 降低，可能导致更多树处于发散区域，重正化的自由度增大。</p>
+
+<p>综上，正则性结构的核心机制是：通过 Hopf 代数上的模型将形式 SPDE 展开为有限项的确定性求和，每项中分布与函数的乘法由正则性指标的互补性保证良定义。主公式 $(\mathcal{L}u)(x) = \sum_\tau \Xi_\tau(x)\, f_\tau(u)$ 将无穷维随机对象压缩为可控制的有限维代数操作，这是其严格性的根源，也是其组合复杂度的来源。</p>

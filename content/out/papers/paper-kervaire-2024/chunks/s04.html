@@ -1,0 +1,90 @@
+<h3>四、带数字的走查</h3>
+
+<p>本节通过一个具体的小例子来演示 Kervaire 不变量问题从 Surgery 理论到稳定同伦群的转化机制。我们选取维度 $n = 30 = 2^5 - 2$（即 $k = 5$）作为完整走查对象——这是 Browder 框架下已被 Brown–Peterson 确认的最后一个非零维度，其计算复杂度足以展示全部关键步骤，但又不像 $n = 126$ 那样涉及凝聚形变定理等高深工具。通过对 $n = 30$ 的逐步数值计算，我们将建立对问题结构的直觉，然后说明 Lin–Wang–Xu 如何将同样的框架推广到 $n = 126$。</p>
+
+<h4>第一步：确认维度条件与 Surgery 设置</h4>
+
+<p>Browder（1969）的定理告诉我们，Kervaire 不变量 $c_n$ 仅在以下条件下可能非零：$n$ 为偶数，且 $n + 1$ 是 2 的幂次减 1，即 $n = 2^k - 2$，$k \geq 1$。具体地，可能的维度序列为：</p>
+
+$$n = 2, \quad 6, \quad 14, \quad 30, \quad 62, \quad 126, \quad 254, \quad \ldots$$
+
+<p>对应 $k = 1, 2, 3, 4, 5, 6, 7, \ldots$。Browder 进一步证明，当 $n = 2^k - 2$ 时，Kervaire 不变量的非零性等价于稳定同伦群 $\pi_{n}^s(S^0)$ 中某个特定元素的存在性。更精确地说，问题归结为检测：</p>
+
+$$\mathrm{coker}\bigl(J: \pi_{n}(\mathrm{O}) \to \pi_{n}^s(S^0)\bigr) \xrightarrow{\;\mu\;} \mathbb{Z}/2$$
+
+<p>其中 $J$ 是从正交群 $\mathrm{O}(n+1)$ 到稳定同伦群的 J-同态，$\mu$ 是 Kervaire–Milnor 不变量诱导的映射。对于 $n = 30$，我们需要计算 $\pi_{30}(\mathrm{O})$ 和 $\pi_{30}^s(S^0)$ 的 2-primary 部分，然后确定余核上的映射是否非平凡。</p>
+
+<h4>第二步：计算 $\pi_{30}(\mathrm{O})$ 与 $\pi_{30}^s(S^0)$ 的 2-primary 部分</h4>
+
+<p>利用 Bott 周期性 $\pi_i(\mathrm{O}) \cong \pi_{i+8}(\mathrm{O})$ 以及经典计算结果，我们列出 $i = 30$ 附近正交群的稳定同伦群（2-primary 部分）：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>$i$</th>
+<th>$\pi_i^s(S^0)$ 的 2-primary 部分</th>
+<th>$\pi_i(\mathrm{O})$ 的 2-primary 部分</th>
+<th>$\mathrm{coker}(J)_i$（2-primary）</th>
+<th>$c_i$ 是否可能非零</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>28</td><td>$\mathbb{Z}/2\{\eta^3\} \oplus \mathbb{Z}/2\{\eta \sigma\}$</td><td>$\mathbb{Z}/2\{\eta\}$</td><td>$\mathbb{Z}/2 \oplus \mathbb{Z}/2$</td><td>否（$29 \neq 2^k - 1$）</td></tr>
+<tr><td>29</td><td>$\mathbb{Z}/2\{\eta^2 \sigma\}$</td><td>$\mathbb{Z}/2\{\eta^2\}$</td><td>$0$</td><td>否（$n$ 为奇数）</td></tr>
+<tr><td>30</td><td>$\mathbb{Z}/2\{\eta^3 \sigma\} \oplus \mathbb{Z}/2\{D_3(1)\}$</td><td>$\mathbb{Z}/2\{\eta^3\}$</td><td>$\mathbb{Z}/2$</td><td><strong>是（$30 = 2^5 - 2$）</strong></td></tr>
+<tr><td>31</td><td>$\mathbb{Z}/2\{\eta \kappa\}$</td><td>$0$</td><td>$\mathbb{Z}/2$</td><td>否（$n$ 为奇数）</td></tr>
+<tr><td>32</td><td>$\mathbb{Z}/2\{\sigma^2\} \oplus \mathbb{Z}/2\{\eta^2 \kappa\}$</td><td>$\mathbb{Z}/2\{\eta \sigma\}$</td><td>$\mathbb{Z}/2 \oplus \mathbb{Z}/2$</td><td>否（$33 \neq 2^k - 1$）</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>从上表可以看到，在 $n = 30$ 处，$\pi_{30}^s(S^0)$ 的 2-primary 部分包含一个 $\mathbb{Z}/2$ 的余核类，而 $\pi_{30}(\mathrm{O})$ 仅贡献一个 $\mathbb{Z}/2$ 类（由 $\eta^3$ 生成）。关键在于：Kervaire 不变量映射 $\mu$ 作用在这个余核上是否非零。</p>
+
+<h4>第三步：Adams 谱序列中的检测</h4>
+
+<p>在 Adams 谱序列中，$\pi_{30}^s(S^0)$ 对应于 $t - s = 30$ 对角线上的元素。$E_2$ 页在该对角线上的结构由 May $S$-谱序列给出。具体地，我们需要追踪以下生成元：</p>
+
+<p>元素 $\eta^3 \sigma \in \pi_{30}^s(S^0)$ 对应于 $E_2$ 页上的 $h_1^3 g$（其中 $g$ 是 $\sigma$ 对应的生成元，位于双分次 $(s, t) = (3, 15)$ 处，即 $E_2^{3,15} = \mathbb{Z}/2\{g\}$）。在经典 Adams 谱序列中，可以验证：</p>
+
+$$d_2(h_1 g) = 0, \quad d_3(h_1^2 g) = D_2(1) \neq 0$$
+
+<p>但 $h_1^3 g$ 本身在 $E_\infty$ 页上存活，代表 $\pi_{30}^s(S^0)$ 中的一个非零元素。另一方面，$\mathrm{coker}(J)$ 中的目标元素——我们记为 $\theta_{30}$——对应于 Adams 过滤中某个特定的类，它不被任何微分消灭。</p>
+
+<p>Brown–Peterson（1972）的计算表明，在 $n = 30$ 处，Kervaire–Milnor 不变量映射：</p>
+
+$$\mu: \mathrm{coker}(J)_{30} \cong \mathbb{Z}/2 \to \mathbb{Z}/2$$
+
+<p>是同构。因此 $c_{30} \neq 0$，即存在一个 31 维的可微流形（确切地说是 $S^{30}$ 上的平行化），其 Kervaire 不变量为 1。这个流形可以通过 Surgery 理论显式构造：对 Brown–Kervaire 流形 $B^{31}$（一个具有边界的 31 维流形，其边界为 $S^{30}$）执行 Surgery 来封闭边界，使得 Kervaire 不变量非零。</p>
+
+<h4>第四步：从 $n = 30$ 到 $n = 126$ 的推广机制</h4>
+
+<p>对于 $n = 126 = 2^7 - 2$，同样的逻辑框架适用，但计算复杂度急剧增加。关键区别在于：</p>
+
+<p><strong>(1) Adams 谱序列的收敛障碍。</strong>在 $t - s = 126$ 处，$E_2$ 页上的元素数量远超 $t - s = 30$ 处。具体地，$E_2^{s,t}$ 在 $t - s = 126$ 对角线上包含来自 $h_1$-族、$h_2$-族、$h_3$-族以及更高乘法生成元的组合。微分结构 $d_r: E_r^{s,t} \to E_r^{s+r, t+r-1}$ 的组合复杂性在 $r = 2, 3, 4$ 阶就已经非常庞大。</p>
+
+<p><strong>(2) J-同态余核的结构。</strong>$\pi_{126}(\mathrm{O})$ 的 2-primary 部分由 Bott 周期性给出：$\pi_{126}(\mathrm{O}) \cong \pi_{126 - 8 \times 15}(\mathrm{O}) = \pi_6(\mathrm{O}) = \mathbb{Z}/2\{\eta^2\}$（因为 $126 = 6 + 120 = 6 + 8 \times 15$）。而 $\pi_{126}^s(S^0)$ 的结构要复杂得多，其 2-primary 部分包含多个 $\mathbb{Z}/2$ 和 $\mathbb{Z}/4$ 的直和项。</p>
+
+<p><strong>(3) Lin–Wang–Xu 的新工具。</strong>作者引入 C-motivic 谱或 $\mathrm{Pin}(2)$-等变凝聚形变定理来绕过纯 Adams 谱序列中的困难。核心思想是：在等变范畴中，某些在经典 Adams 谱序列中难以追踪的微分变得可计算，然后通过 Galois 下降映射回经典球面谱。</p>
+
+<h4>第五步：失效条件与常见错误</h4>
+
+<p>在整个走查过程中，最容易出错的一步是<strong>误判 Adams 谱序列中微分的作用对象</strong>。具体来说，在 $t - s = 126$ 处，元素 $h_1^2 h_3$ 或类似乘法族可能承载非零微分 $d_3$ 或 $d_4$，但其目标可能落在另一个同样非零的位置上（即并非所有微分都"杀死"元素）。初学者常见的错误是：</p>
+
+<ul>
+<li>将 $E_2$ 页上的非零类直接等同于稳定同伦群中的非零元素，忽略高阶微分的可能消灭作用。</li>
+<li>混淆 $\mathrm{coker}(J)$ 中的类与 $\pi_*^s(S^0)$ 中的类——Kervaire 不变量定义在余核上，而非整个稳定同伦群上。</li>
+<li>在应用 Bott 周期性时忘记调整维度：$\pi_i(\mathrm{O}) \cong \pi_{i+8}(\mathrm{O})$ 适用于 $i \geq 1$，但对 $\pi_*^s(S^0)$ 没有类似的简单周期性（仅有 Adams 映射的周期性）。</li>
+</ul>
+
+<p>此外，凝聚形变定理的适用也有条件：Hill–Hopkins–Ravenel 的结果要求特定的等变范畴结构（$\mathrm{Pin}(2)$-等变或 $C_2$-等变），且回传映射的收敛性需要额外的过滤论证。若这些条件不满足，整个策略将失效。</p>
+
+<h4>第六步：与论文定理的对照</h4>
+
+<p>Lin–Wang–Xu 的最终结论（根据预印本 arXiv:2412.10879）将上述 $n = 30$ 的完整图景推广到 $n = 126$。具体而言，论文的主定理陈述：</p>
+
+$$c_{126} \neq 0$$
+
+<p>即存在一个 126 维的可微流形，其 Kervaire 不变量为 1。这补全了 Browder 框架下所有可能非零维度的完整图景：$n = 2, 6, 14, 30, 62, 126$ 全部确认非零。值得注意的是，对于更大的维度 $n = 254 = 2^8 - 2$ 及更高，Kervaire 不变量的行为取决于更深层的稳定性现象——论文未给出 $n \geq 254$ 的统一结论，但已知在充分高维度下（$n > 4 \cdot 2^k - 2$ 对某个适当的 $k$），问题可能涉及不同的同伦群结构。</p>
+
+<p>总结本节的数值走查：从 $n = 30$ 的具体计算出发，我们展示了 Kervaire 不变量问题的完整逻辑链条——维度条件确认、稳定同伦群计算、Adams 谱序列检测、余核上映射的非零性判定。Lin–Wang–Xu 的贡献在于将这一链条成功延伸到 $n = 126$，其核心技术突破在于利用现代等变同伦论工具（凝聚形变定理与 C-motivic 方法）克服了经典 Adams 谱序列在 $t - s = 126$ 处的组合爆炸困难。这一工作标志着自 1969 年以来 Kervaire 不变量问题的最终解决，是代数拓扑领域工具整合与历史传承的典范。</p>

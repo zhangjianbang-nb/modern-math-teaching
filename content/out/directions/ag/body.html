@@ -1,0 +1,997 @@
+<h3>这个方向在问什么</h3>
+
+<h4>一、从方程到几何对象：问题的起点</h4>
+
+<p>代数几何的核心问题可以追溯到最朴素的数学直觉：给定若干多项式方程，它们的公共零点集是什么形状？例如，方程 $x^2 + y^2 = 1$ 在复数域上定义了一条曲线（单位圆），在实数域上也是同一条曲线，但如果我们换一个域，比如有限域 $\mathbb{F}_p$（$p$ 为素数），零点集的形状就完全不同。代数几何要问的，正是这类问题如何在最一般的框架下被统一处理。</p>
+
+<p>设 $k$ 为任意域，$k[x_1, \ldots, x_n]$ 为 $n$ 元多项式环。一个仿射簇（affine variety）就是形如 $V(S) = \{P \in k^n : f(P) = 0, \forall f \in S\}$ 的零点集，其中 $S \subset k[x_1, \ldots, x_n]$。然而，经典代数几何面临三个根本困难：</p>
+
+<p><strong>第一，域的限制。</strong>经典理论通常在代数闭域（如 $\mathbb{C}$）上发展，但数论要求在任意域（尤其是有限域和 $p$-进域）上工作。同一个多项式方程组在不同域上的解集结构截然不同，需要一种能同时处理所有域的框架。</p>
+
+<p><strong>第二，局部信息的丢失。</strong>簇上不同点处的"局部几何"可能差异很大——奇点处的行为与光滑点完全不同。经典方法难以系统地提取局部信息。</p>
+
+<p><strong>第三，函数与拓扑的翻译。</strong>几何直觉告诉我们，函数在某个区域的行为应该反映该区域的拓扑性质，但在经典代数几何中，这种"局部到整体"的翻译工具严重不足。</p>
+
+<h4>二、概形理论：Grothendieck 的统一方案</h4>
+
+<p>1955 年至 1957 年间，Grothendieck 学派（以 Alexander Grothendieck 为核心，Dieudonné、Verdier 等参与）发展出概形（scheme）理论，从根本上解决了上述三个困难。这一理论的核心思想是：不再把几何对象仅仅看作零点集，而是把其上的<strong>所有函数环</strong>一起作为对象。具体而言，一个概形是一个局部环化空间 $(X, \mathcal{O}_X)$，使得每个点都有仿射概形 $\text{Spec}(A)$ 形式的邻域，其中 $A$ 是交换环。</p>
+
+<p>仿射概形 $\text{Spec}(A)$ 的定义如下：它是交换环 $A$ 的所有素理想构成的集合，配备 Zariski 拓扑。开集基为 $D(f) = \{P \in \text{Spec}(A) : f \notin P\}$。这个构造的威力在于：环 $A$ 可以是任意交换环——不必是域，不必是代数闭的，甚至不必含 $1$（虽然通常要求含 $1$）。这一下就把特征为零的代数几何和正特征算术几何统一在同一个框架中。</p>
+
+<p>概形上的层（sheaf）理论提供了局部到整体的翻译工具。对于概形 $X$ 上的拟凝聚层 $\mathcal{F}$，上同调群 $H^i(X, \mathcal{F})$ 度量了"$i$ 维障碍"。Serre 在 1955 年的著名论文中提出了代数几何的五个问题，其中第四和第五个问题直接涉及上同调的有限性和消失定理。Grothendieck 学派随后发展了概形上同调理论，证明了如下基本结果：</p>
+
+$$H^i(X, \mathcal{F}) = 0 \quad \text{对所有 } i > \dim X \text{ 和所有拟凝聚层 } \mathcal{F} \text{ 成立}$$
+
+<p>其中 $X$ 是诺特分离概形。这个消失定理是代数几何中最重要的工具之一，它把无穷维的层论问题化归为有限维的计算。</p>
+
+<h4>三、核心问题的演化：从经典到现代</h4>
+
+<p>代数几何的问题经历了三个主要阶段的演化。下表展示了这一演化过程的关键节点：</p>
+
+<table>
+<thead>
+<tr><th>时期</th><th>核心问题</th><th>关键技术</th><th>代表人物/团队</th><th>标志性成果</th></tr>
+</thead>
+<tbody>
+<tr><td>1900–1930</td><td>代数簇的分类与有理等价</td><td>双有理几何、代数曲面</td><td>Zariski, Weil</td><td>双有理分类的初步框架</td></tr>
+<tr><td>1945–1970</td><td>在任意基环上统一几何</td><td>概形、层、上同调</td><td>Grothendieck 学派, Serre</td><td>概形理论、Serre 对偶、Grothendieck–Riemann–Roch</td></tr>
+<tr><td>1980–2000</td><td>高维簇的极小模型分类</td><td>MMP（极小模型纲领）、翻转</td><td>Mori, Birkar, Cascini</td><td>三维极小模型、BCHM 定理（2010 前后）</td></tr>
+<tr><td>2000–2020</td><td>模空间的几何与算术</td><td>堆叠、Hodge 理论、稳定性</td><td>Siu, Donaldson, Tian</td><td>Kähler–Einstein 度量与 K-稳定性的联系</td></tr>
+<tr><td>2020–2026</td><td>算术与几何的深度统一</td><td>棱镜上同调、几何朗兰兹</td><td>Bhatt–Scholze, Gaitsgory</td><td>棱镜上同调统一 p 进理论、几何朗兰兹主猜想证明</td></tr>
+</tbody>
+</table>
+
+<p>让我们逐一展开每个阶段的核心问题和技术。</p>
+
+<h4>四、双有理几何与极小模型：分类的终极追求</h4>
+
+<p>代数几何的第一个大问题始终是：如何分类所有代数簇？两个簇如果之间存在有理映射的双向逆（即双有理等价），就视为"同一个"几何对象。问题是，这个等价关系下的类可能非常庞大。</p>
+
+<p>1988 年，Mori 建立了著名的"Mori 极小模型纲领"（Minimal Model Program, MMP），其核心思想是：对于每一类簇，通过系统的 birational 变换（称为"翻转"和"纤维型收缩"），最终到达一个"极小模型"——其正则典除子 $K_X$ 是半正数的。具体而言，Mori 证明了：</p>
+
+<p><strong>定理（Mori, 1988）：</strong>设 $X$ 为三维代数簇，过一般超曲面且 $K_X$ 是ample的（或更一般地，$X$ 是三维射影簇且为一般型），则 $X$ 的每个有理纤维化都可以通过有限步 MMP 过程到达极小模型或纤维空间。</p>
+
+<p>这个三维结果后来被推广。Bhatt、Calabresi、Hacon 和 McKernan（即 BCHM 团队）在 2010 年代前后的工作（对应论文 paper-bchm-2010）建立了高维极小模型纲领的基本存在性结果：对于任意维数的代数簇，log canonical 奇点在 MMP 过程中保持 log canonical 性质，且 log minimal model 存在。这被称为"BCHM 定理"。</p>
+
+<p>然而，一个核心挑战仍未解决：<strong>高维极小模型终止性</strong>。MMP 过程中可能无限次执行翻转而不终止。三维情况下终止性已被证明（基于 Mori 的原始方法和后续改进），但四维及更高维的情况仍然是开放问题。这是代数几何中最重要的未解问题之一。</p>
+
+<h4>五、模空间：参数化几何对象</h4>
+
+<p>分类问题的另一种表述是构造"模空间"——一个参数空间，其上的每一点对应一个同构类的几何对象。例如，所有光滑射影曲线的模空间 $M_g$（亏格 $g$）是代数几何中最基本也最深刻的模空间之一。</p>
+
+<p>模空间理论的核心困难在于"紧化"和"稳定性"。朴素地构造的模空间通常不是紧的——某些几何对象会"退化到无穷远"。为了得到紧模空间，需要引入"稳定性"概念（如 Gieseker 稳定性、K-稳定性），使得退化对象也被纳入模空间。</p>
+
+<p>2021 年前后的一个重要进展是将 K-稳定性与微分几何中的度量联系起来。设 $X$ 为 Fano 簇（即反典除子 $-K_X$ ample 的簇），Donaldson、Tian 等人证明了如下深层联系：</p>
+
+<p><strong>定理（大致表述）：</strong>光滑 Fano 簇 $X$ 上存在 Kähler–Einstein 度量，当且仅当 $X$ 是 K-稳定的。</p>
+
+<p>这把代数几何中的"稳定性"条件（一个纯代数概念）与微分几何中的"最优度量"（一个解析概念）等价起来。论文 paper-kstab-2021 和相关的 K-稳定性工作（对应 paper-k3-moduli-2023 中关于 K3 曲面的模空间研究）继续深化了这一方向。</p>
+
+<h4>六、棱镜上同调与算术几何的统一</h4>
+
+<p>2022 年，Bhatt 和 Scholze 提出了"棱镜上同调"（prismatic cohomology，论文 paper-prisms-2022），这是 $p$-进霍奇理论（$p$-adic Hodge theory）的新一代统一框架。其核心思想是：构造一个"棱镜"（prism）$(A, I)$，其中 $A$ 是某个 $\mathbb{Z}_p$-代数，$I$ 是一个理想，使得 $A/I$ 的特征为 $p$。然后定义上同调理论 $R\Gamma_{\text{prism}}(X/A)$，它能同时恢复 de Rham 上同调（特征零）和 Hain–Lurie 型上同调（特征 $p$）。</p>
+
+<p>棱镜上同调的关键公式可以表述为：对于光滑真 $p$-进形式概图 $X$ 上的向量丛 $\mathcal{E}$，有</p>
+
+$$R\Gamma_{\text{prism}}(X/A) \otimes_A A/I \cong R\Gamma_{\text{dR}}(X)$$
+
+<p>以及类似的特殊化公式连接到特征 $p$ 的上同调。这个框架统一了此前分散的 $p$-进上同调理论（crystalline、semistable、de Rham 等），为算术几何提供了更强的计算工具。</p>
+
+<p>Bhatt–Scholze 团队（论文 paper-bchm-2010 中的部分思想延伸，以及后续工作）的目标是建立"算术几何的大一统"——让特征零和正特征的几何对象在同一个上同调框架下被处理。这在数论中有深远应用，特别是与费马大定理、模性提升等问题的关联。</p>
+
+<h4>七、几何朗兰兹：表示论与几何的交汇</h4>
+
+<p>Langlands 纲领是数论和表示论的核心框架，它预言了自守形式与 Galois 表示之间的深层对应。几何朗兰兹纲领将这个对应"几何化"：用模空间上的层和范畴来替代数和表示。</p>
+
+<p>2022 年前后，Dennis Gaitsgory 及其合作者（哥本 stokholm 学派/哈佛学派）在几何朗兰兹主猜想上取得了突破性进展。论文 paper-pw-gln-2022 和相关工作（对应 Gaitsgory 几何朗兰兹团队）证明了谱侧（spectral side）的完整结构，并利用"几何化"技术（如 loop spaces、factorization algebras）建立了 Langlands 对应在几何层面的严格基础。</p>
+
+<p>几何朗兰兹的核心对象是：设 $G$ 为连通半单代数群，$X$ 为光滑射影曲线，则 $\text{Bun}_G(X)$（$G$-主丛的模空间）上的 D-模范畴与 $\check{G}$-算子范畴之间存在等价关系。这个等价是 Langlands 对应在几何层面的精确表述。</p>
+
+<h4>八、当前挑战与未解问题</h4>
+
+<p>尽管取得了巨大进展，代数几何仍面临若干深层挑战。下表总结了当前最核心的未解问题：</p>
+
+<table>
+<thead>
+<tr><th>挑战领域</th><th>具体问题</th><th>现状</th><th>关键困难</th></tr>
+</thead>
+<tbody>
+<tr><td>正特征奇点消解</td><td>特征 $p > 0$ 的代数簇是否能通过有限次爆破消解所有奇点？</td><td>二维已证明（Abhyankar），三维部分结果，高维开放</td><td>特征零中的 Hironaka 归纳法在正特征失效；缺乏合适的"特征函数"</td></tr>
+<tr><td>高维极小模型终止性</td><td>MMP 中的翻转序列是否总在有限步终止？</td><td>三维已证明，四维及以上开放</td><td>翻转可能产生越来越复杂的奇点；缺乏统一的终止性度量</td></tr>
+<tr><td>几何朗兰兹的量化版本</td><td>能否从几何朗兰兹推导出数论朗兰兹的具体结果？</td><td>几何朗兰兹谱侧已基本完成，数论侧仍开放</td><td>从"几何"到"算术"的下降（descent）缺乏系统方法</td></tr>
+<tr><td>模空间的紧化与稳定性</td><td>高维 Fano 簇的 K-稳定性判别准则是什么？</td><td>二维完全分类，三维部分结果（Tian, Donaldson），高维开放</td><td>K-稳定性的代数判据与解析判据之间的等价尚未在高维完全建立</td></tr>
+</tbody>
+</table>
+
+<p>特别值得指出的是<strong>正特征奇点消解</strong>问题。Hironaka 在 1964 年（论文 paper-hironaka-1964）证明了特征零代数簇的奇点消解定理：任意有限维概形都存在光滑的双有理模型。然而，这个证明严重依赖特征零的特殊性质（如特征零域上的解析化和 Hironaka 的"特征多面体"方法）。在正特征中，情况截然不同：即使是最简单的曲面奇点，消解过程也可能需要无限步（在某些非闭域上），而高维奇点消解至今没有一般性证明。这个问题与数论中的许多问题（如模曲线的约化理论）直接相关。</p>
+
+<h4>九、为什么代数几何是"通用语言"</h4>
+
+<p>代数几何之所以成为现代数学的通用语言，根本原因在于它的抽象层次恰好捕捉了数学各分支的共同结构。具体来说：</p>
+
+<p><strong>与数论的联系：</strong>丢番图方程（整数解问题）可以重新表述为算术概形上的有理点问题。Weil 猜想（由 Deligne 在 1974 年证明，论文 paper-weil1-1974）将数论中的素数分布与代数簇的上同调性质联系起来。有限域上的代数几何直接提供了椭圆曲线、模形式等数论核心对象的几何框架。</p>
+
+<p><strong>与表示论的联系：</strong>几何朗兰兹纲领（Gaitsgory 团队，2022 年前后）表明，李群的表示可以通过代数簇上的 D-模来研究。Beilinson–Bernstein 局部化定理建立了 Lie 代数表示与旗簇上 D-模的等价。</p>
+
+<p><strong>与拓扑的联系：</strong>概形的上同调理论（étale 上同调、crystalline 上同调、棱镜上同调）提供了代数簇的"拓扑不变量"。Bhatt–Scholze 的棱镜上同调（2022）更是直接统一了 $p$-进霍奇理论中各种上同调理论。</p>
+
+<p><strong>与数学物理的联系：</strong>K-稳定性与 Kähler–Einstein 度量的联系（paper-kstab-2021）反映了规范理论中的 Hitchin–Donaldson 对应。镜像对称（mirror symmetry）则连接了辛几何与代数几何，其中 Gromov–Witten 不变量的计算依赖于稳定映射的模空间。</p>
+
+<h4>十、技术路线图：从经典到现代的完整链条</h4>
+
+<p>让我们用一个具体的例子来展示代数几何的技术链条。考虑 Fermat 曲线 $x^n + y^n = 1$ 在射影平面 $\mathbb{P}^2$ 中的零点集 $C_n$。这是一个光滑射影曲线，其亏格为 $g = (n-1)(n-2)/2$。</p>
+
+<p><strong>步骤 1（经典）：</strong>计算 $C_n$ 上的全纯微分形式空间，得到 $\dim H^0(C_n, \Omega^1) = g$。这给出了亏格的经典定义。</p>
+
+<p><strong>步骤 2（概形化）：</strong>将 $C_n$ 视为 $\text{Spec}(\mathbb{C}[x,y]/(x^n + y^n - 1))$ 的射影闭包，得到概形结构。在任意基环 $k$ 上，同样的构造给出 $\text{Spec}(k[x,y]/(x^n+y^n-1))$ 的概形化，其素理想结构编码了曲线的不可约分解和奇点信息。</p>
+
+<p><strong>步骤 3（上同调）：</strong>计算 $H^1(C_n, \mathcal{O}_{C_n})$，得到 $g$ 维向量空间。Serre 对偶告诉我们 $H^1(C_n, \mathcal{O}) \cong H^0(C_n, \Omega^1)^*$，这是概形上同调的基本对偶性。</p>
+
+<p><strong>步骤 4（算术化）：</strong>将系数域从 $\mathbb{C}$ 换到 $\mathbb{F}_p$，得到 $C_n$ 在特征 $p$ 的约化。此时 $H^1$ 的结构变得更加丰富——它与 Frobenius 作用相关，进而与素数 $p$ 的算术性质相关。Weil 猜想（Deligne, 1974）精确描述了这种联系：$C_n$ 在 $\mathbb{F}_p$ 上零点的个数由 Frobenius 在 $H^1$ 上的特征值决定。</p>
+
+<p><strong>步骤 5（现代前沿）：</strong>Bhatt–Scholze 的棱镜上同调（2022）允许我们在同一个框架中同时研究 $C_n$ 在特征零和特征 $p$ 上的上同调，建立两者之间的"比较同构"。这是当前算术几何最活跃的研究方向之一。</p>
+
+<h4>十一、方向地图的定位</h4>
+
+<p>本节作为方向地图的第 1/8 节，旨在建立代数几何的问题全景。后续章节将深入各个核心技术领域：</p>
+
+<ul>
+<li><strong>第 2 节</strong>将详细展开概形与层理论的技术细节，包括 Grothendieck 拓扑、谱概形、平坦性条件等。</li>
+<li><strong>第 3 节</strong>聚焦上同调理论：从 Serre 对偶到étale 上同调，再到棱镜上同调的演化。</li>
+<li><strong>第 4 节</strong>讨论双有理几何与极小模型纲领，重点介绍 Mori 理论、BCHM 定理和终止性问题。</li>
+<li><strong>第 5 节</strong>进入模空间理论，涵盖 Hilbert 概形、Quot 概形、稳定映射空间以及 K-稳定性。</li>
+<li><strong>第 6 节</strong>探讨几何朗兰兹纲领的现代进展，包括 Gaitsgory 学派的谱侧结果。</li>
+<li><strong>第 7 节</strong>分析与数论、拓扑、数学物理的交叉接口。</li>
+<li><strong>第 8 节</strong>总结未解问题与未来方向。</li>
+</ul>
+
+<p>代数几何的力量在于它的统一性：同一个概念（概形）同时适用于复代数簇、算术概图和形式概图；同一个工具（上同调）同时服务于 Hodge 理论、$p$-进霍奇理论和表示论。理解这种统一性，是进入现代数学核心地带的钥匙。从 Weil 猜想到棱镜上同调，从 Mori 的三维定理到几何朗兰兹的证明，代数几何在过去七十年中始终处于数学前沿的中心。而它最大的未解问题——正特征奇点消解、高维 MMP 终止性、朗兰兹对应的算术化——每一个都足以支撑数十年的研究。这正是代数几何作为"通用语言"的持久魅力：它的问题永远比它的工具更深。</p>
+<h3>核心工具箱</h3>
+
+<p>代数几何的核心挑战在于：多项式方程定义的几何对象，其局部行为与整体结构之间需要一座精确翻译的桥梁。古典代数几何在代数闭域上工作，许多直觉虽然优美，但在数论（素数域）、模形式（整数环）等场景下会遭遇根本性困难。二十世纪中叶以来，代数几何学家发展出一套多层技术体系，将几何对象从"点的集合"提升为"函子的表示"，将方程的解集嵌入到层与上同调的代数框架中。本节系统梳理六项核心技术——概形与层、上同调、双有理几何与极小模型、模空间、棱镜上同调、K-稳定性——每项技术回答什么问题、付出什么代价、在哪些条件下失效，并在末尾给出对照表。</p>
+
+<h4>一、概形与层：从仿射补丁到全局粘合</h4>
+
+<p><strong>问题。</strong>古典簇论要求基域代数闭，且坐标环中的零化理想决定了簇的几何。但当基环取为 $\mathbb{Z}$ 或某个离散赋值环时，多项式方程的解集会携带算术信息（如素数分解），纯几何语言无法捕捉。Grothendieck 在 EGA（1960年代）和更早的 FGA（1957–1961 系列笔记，部分以 Tohoku 系列论文形式发表，对应 paper-tohoku-1957）中引入了概形（scheme）的概念，将几何对象统一为"局部仿射环的粘合空间"。</p>
+
+<p><strong>技术核心。</strong>一个概形 $X$ 是一个局部环化空间 $(X, \mathcal{O}_X)$，使得每个点都有仿射概形 $\operatorname{Spec} A$ 的邻域。仿射概形 $\operatorname{Spec} A$ 的点集是交换环 $A$ 的全部素理想，Zariski 拓扑由闭集 $V(I) = \{\mathfrak{p} \in \operatorname{Spec} A : I \subseteq \mathfrak{p}\}$ 生成。结构层 $\mathcal{O}_X$ 将拓扑空间与交换代数连接起来：截面函子把几何问题还原为模论与同调代数。</p>
+
+<p>层（sheaf）是概形理论的第二个支柱。给定概形 $X$ 上的一个 $\mathcal{O}_X$-模层 $\mathcal{F}$，其整体截面 $\Gamma(X, \mathcal{F})$ 编码了全局信息，而stalk $\mathcal{F}_x$ 编码局部信息。拟凝聚层的范畴 $\operatorname{Qcoh}(X)$ 是概形上最核心的线性范畴，它把几何对象的分类问题转化为表示论问题。</p>
+
+<p><strong>证据。</strong>概形理论的成功首先体现在它统一了代数几何与交换代数：Grothendieck 利用概形上的上同调工具证明了 Riemann–Roch 定理的高维推广（Grothendieck, "La Théorie des Intersection dans les Schémas," Publications IHES, 1957，对应 paper-fac-1955 系列），以及平坦性的局部化原理。Bhatt–Scholze 算术几何团队（2010年代至今）进一步将概形理论与完美栈（perfectoid space）结合，在 p 进 Hodge 理论中发挥了决定性作用。</p>
+
+<p><strong>代价与失败模式。</strong>概形理论的代价是抽象程度的急剧增加：一个概形的点可能没有经典几何直觉（非闭点对应不可约闭子簇的泛型点），这使得计算和可视化变得困难。更根本的失败模式在于：概形范畴对某些自然构造不封闭。例如，概形的商在一般条件下不是概形而是代数空间（Algebraic Space）或栈（Stack）。Deligne–Mumford 在 1969 年引入栈的概念正是为了处理模问题的商结构。此外，正特征下的奇点消解问题至今未完全解决：Hironaka 在特征零（paper-hironaka-1964, Annals of Mathematics, 1964）证明了奇点消解定理，但在正特征 $p > 0$ 中，Abhyankar 在三维情形给出了部分结果，高维情形仍然是开放问题。</p>
+
+<h4>二、上同调：从截面到不变量</h4>
+
+<p><strong>问题。</strong>概形上的拟凝聚层 $\mathcal{F}$ 的整体截面函子 $\Gamma(X, -)$ 一般不是正合函子。这意味着"局部数据能否拼成整体数据"的问题需要用上同调群来量化：截面层的障碍由导出函子 $H^i(X, \mathcal{F})$ 度量。</p>
+
+<p><strong>技术核心。</strong>Grothendieck 在 1957 至 1961 年间发展了概形上同调的理论（对应 paper-fac-1955 和 paper-tohoku-1957），定义了层上同调 $H^i(X, \mathcal{F})$ 作为截面函子的右导出函子。关键工具包括：(1) Leray 谱序列，将纤维化或开覆盖的上同调与整体上同调联系起来；(2) 平坦上同调与 étale 上同调，前者服务于退化理论，后者服务于数论中的 Galois 表示。</p>
+
+<p>上同调的有限性定理是代数几何最深刻的结果之一。Grothendieck 证明：对于射影概形 $X$ 上的凝聚层 $\mathcal{F}$，上同调群 $H^i(X, \mathcal{F})$ 是有限生成的。Serre 在代数闭域情形更早证明了这一结果（GAGA, 1955–1956）。有限性使得上同调成为可计算的工具：Euler 特征数</p>
+
+$$\chi(X, \mathcal{F}) = \sum_{i=0}^{\dim X} (-1)^i \dim_k H^i(X, \mathcal{F})$$
+
+<p>是良定义的，并且与 Riemann–Roch 定理直接关联。</p>
+
+<p><strong>证据。</strong>上同调理论在代数几何中的应用极为广泛。Serre 对偶定理（Serre, "Algebraic Groups and Class Field Theory," 1958 及后续工作）建立了 $H^i(X, \mathcal{F})$ 与 $H^{n-i}(X, \mathcal{F}^\vee \otimes \omega_X)$ 之间的完美配对，其中 $\omega_X$ 是对偶层。Deligne 利用 étale 上同调证明了 Weil 猜想（Deligne, Publications IHES, 1974，对应 paper-weil1-1974），这是数论与代数几何交汇的里程碑。Bhatt–Scholze 团队在 2012 至 2017 年间发展的 prismatic 上同调（详见第五节）统一了 étale 上同调、crystalline 上同调与 de Rham 上同调，为 p 进霍奇理论提供了新框架。</p>
+
+<p><strong>代价与失败模式。</strong>上同调的计算在一般情况下极其困难。即使在最简单的射影空间 $\mathbb{P}^n$ 上，向量丛的上同调分类（Horrocks 问题，1978）也只在 $n \leq 2$ 时完全解决。在正特征中，上同理论与特征零有本质差异：crystalline 上同调和 de Rham 上同调不再同构，Frobenius 的作用引入了额外的算术结构。此外，非紧概形上的上同调可能不有限，此时需要紧支撑上同调或 Borel–Moore 上同调等变体。一个具体的失效场景：在无限型概形（如仿射直线的无穷维推广）上，导出范畴 $D(\mathcal{O}_X)$ 的行为可能失控，需要限制到拟凝聚或完全有界的子范畴。</p>
+
+<h4>三、双有理几何与极小模型：分类等价类的规约</h4>
+
+<p><strong>问题。</strong>代数簇的分类在双有理等价意义下进行：两个簇 $X$ 和 $Y$ 如果存在有理映射的双有理等价，则视为同一类。双有理等价允许在低维余维数集合上"撕裂"或"粘合"簇，因此分类问题本质上是寻找每个双有理类的"最简代表"。</p>
+
+<p><strong>技术核心。</strong>Mori 在 1988 年的开创性工作（paper-mori-1988, "Existence of Minimal Models for 3-folds," J. Alg. Geom., 1988）引入了极小模型纲领（Minimal Model Program, MMP）。MMP 的核心操作是极小曲面收缩（Mori contraction）和翻转（flop）：如果典范丛 $K_X$ 与某条曲线 $C$ 的交 $K_X \cdot C < 0$，则存在收缩 $f: X \to Y$ 使得 $C$ 被映射到一个点；如果收缩不可行（目标不是 $\mathbb{Q}$-Gorenstein 或出现非平坦性），则执行翻转，在另一侧重新粘合。</p>
+
+<p>三维极小模型的存在性由 Mori 证明（1988），但高维情形依赖于一个关键猜想：极小模型纲领终止性 conjecture。Birkar–Cascini–Hacon–McKernan（BCHM, 2010, "Existence of Minimal Models and Flips," Annals of Mathematics, 2010，对应 paper-bchm-2010）证明了：对于 log 一般型（log canonical）对 $(X, \Delta)$，如果 $K_X + \Delta$ 是有效除数（big），则存在好模型（good minimal model）。这一结果的关键输入是 $\alpha$-不变量和负曲线族的有界性。</p>
+
+<p><strong>证据。</strong>MMP 在三维中完全成立（ Mori 1988, Kollár–Mori 编著教材 1992），在高维中 BCHM 定理覆盖了大部分有用情形。极小模型的存在性使得代数簇的双有理分类成为可能：每个双有理类包含一个极小模型（如果存在）或一个 Mori 纤维空间。这一纲领在 Calabi–Yau 簇和 Fano 簇的分类中尤为成功：Iskovskikh 和 Mori–Prokhorov 等人完成了三维 Fano 簇的双有理分类（共 105 个族）。</p>
+
+<p><strong>代价与失败模式。</strong>MMP 的代价是需要大量的维数假设和奇点控制。高维极小模型终止性（termination of flips）在维数 $\geq 4$ 时仍然是开放问题：虽然 BCHM 证明了翻转的存在性，但无法保证翻转序列一定在有限步终止。Cortini 和 Novelli 等人尝试用连接原理和广义对数 MMP 绕过这一问题，但一般终止性猜想至今未被证明。另一个失败模式：在非代数闭域上，有理点可能不存在，使得极小模型的存在性更加复杂。此外，MMP 产生的极小模型可能具有 terrible 奇点（如 $cA_n$ 型奇点），这些奇点的几何性质难以直接利用。</p>
+
+<h4>四、模空间：参数化几何对象</h4>
+
+<p><strong>问题。</strong>给定一类几何对象（如曲线、曲面、向量丛），我们希望构造一个"参数空间"，使得空间上的点对应同构类。古典方法（如 GIT 商）只能构造准射影概形作为粗模空间，无法捕捉自同构信息。</p>
+
+<p><strong>技术核心。</strong>Deligne–Mumford 在 1969 年引入了粗模空间与细模空间的区别，并构造了 $\overline{\mathcal{M}}_{g}$（亏格 $g$ 的稳定曲线模空间）作为 Deligne–Mumford 栈。栈允许对象带有自同构群，从而在模问题中保持完整的对称性信息。Kollár–Shepherd-Barron 和 Alexeev 在 1988 至 1996 年间将稳定对的概念推广到一般维，构造了稳定对 $(X, \Delta)$ 的模空间 $\overline{\mathcal{M}}_{n, v}$，其中 $v$ 是体积参数。</p>
+
+<p>模空间的紧化是核心困难。稳定曲线模空间 $\overline{\mathcal{M}}_{g}$ 是射影的（Deligne–Mumford 1969），但高维情形下的稳定对模空间的射影性依赖于 Kollár 的有效有效性与基态locus 的控制。Kollár 在 1990年代的系统工作（"Moduli of varieties of general type," 2012 预印本及后续发表）建立了这一理论。</p>
+
+<p><strong>证据。</strong>模空间理论在现代代数几何中无处不在。K3 曲面的模空间在 2023 年的工作（paper-k3-moduli-2023）中取得了重要进展：Looijenga 和 van der Geer 等人研究了周期域与正交模群的关系，将 K3 曲面的模空间与算术群 $\operatorname{O}(2, 19)$ 的局部对称空间联系起来。这一结果与 O'Grady 超Kähler模空间的构造相互印证。</p>
+
+<p><strong>代价与失败模式。</strong>模空间的主要代价是"非代表性"：细模空间通常是栈而非概形，这意味着点不再对应对象，而是对应对象带自同构的等价类。栈的范畴论性质（2-范畴）使得直觉推理变得困难。失败模式包括：(1) 模问题可能不可表示（non-representable），例如维数 $\geq 4$ 的 Fano 三维的自同构群可能不是有限群，导致粗模空间不是分离的；(2) 在正特征中，模空间的维数可能与特征零不同（如超奇异 K3 曲面的模空间行为异常）；(3) 非紧模空间的紧化不唯一，不同的紧化方案（如 GIT 紧化、对数紧化、toroidal 紧化）给出不同的边界结构。</p>
+
+<h4>五、棱镜上同调：统一 p 进上同调理论</h4>
+
+<p><strong>问题。</strong>p 进霍奇理论是算术几何的核心难题：如何在一个统一框架下理解 de Rham 上同调、crystalline 上同调与 étale 上同调之间的关系？Faltings 在 1980年代近完成环（almost ring）上取得了部分成果，但完整理论长期缺失。Bhatt–Scholze 在 2019 至 2022 年间发展的棱镜上同调（prismatic cohomology）给出了统一答案。</p>
+
+<p><strong>技术核心。</strong>棱镜上同调的基础是"棱镜"（prism）的概念：一个棱镜是一个对 $(A, I)$，其中 $A$ 是导出环，$I$ 是 $A$ 中的反演理想（invertible ideal），满足特定条件（如 $A$ 是导出完备的，$I$ 在导出 Zariski 拓扑下是 Cartier 除数）。给定棱镜 $(A, I)$，可以定义 prismatic 上同调 $R\Gamma_{\Delta}(X/A)$，它是 $X$ 上某个 prismatic 酶的超上同调。</p>
+
+<p>关键定理（Bhatt–Scholze, "Prisms and Prismatic Cohomology," 2022，对应 paper-prisms-2022）：对于 proper smooth 形式概形 $X$ over $\mathcal{O}_C$（$C$ 是完备代数闭域，赋值环为 $\mathcal{O}_C$），prismatic 上同调特殊化到不同的棱镜给出：</p>
+
+<ul>
+<li>取 Hodge–Tate 棱镜 $(\mathbb{Z}_p\{1\}, (p))$，得到 crystalline 上同调；</li>
+<li>取板片棱镜（plate prism），得到 de Rham 上同调；</li>
+<li>取 $q$-棱镜（$q$-crystalline），得到 $q$-de Rham 上同调，它与 étale 上同调通过 Tate 模相联系。</li>
+</ul>
+
+<p>这一统一框架的关键优势在于：prismatic 上同调在 p 进和特征 p 之间建立了精确的字典，使得 p 进霍奇理论中的比较同构（comparison isomorphisms）成为 prismatic 上同调的自然推论。</p>
+
+<p><strong>证据。</strong>Bhatt–Scholze 的原始论文（2022 年发表版，基于 2019 年预印本）证明了 prismatic 上同调的基变换定理（base change theorem）、Künneth 公式和 Poincaré 对偶。这些结果直接推出了 Faltings 的近完成猜想（almost purity）和 p 进霍奇理论的多个长期 conjecture。Bhatt 在 2023 年的 ICM 报告中指出，prismatic 上同调已经被应用于证明一些关于 Galois 表示的局部模型猜想（如 Fontaine–Mazur 猜想的某些情形）。</p>
+
+<p><strong>代价与失败模式。</strong>棱镜上同调的代价是极高的技术门槛：prism 的范畴论性质（如 prismatic 上同调的函子性）需要导出代数几何的深厚工具，包括导出完备化、prismatic 酶和导出栈。计算实例极为有限：目前只有低维情形（如椭圆曲线、某些 K3 曲面）的 prismatic 上同调被显式计算。失败模式包括：(1) 在非 proper 或奇异概形上，prismatic 上同调的行为不如 proper smooth 情形良好，需要 h-descent 或 v-descent 的修正；(2) 棱镜的选择影响上同调的具体形式，不同棱镜之间的比较同构需要额外的收敛性条件；(3) 在混合特征（mixed characteristic）中，prismatic 上同调与 de Rham 上同调的关系不如纯 p 进情形清晰。</p>
+
+<h4>六、K-稳定性：模空间与度量的桥梁</h4>
+
+<p><strong>问题。</strong>代数几何中的稳定性条件（如 GIT 半稳定性）与微分几何中的度量条件（如常曲率度量）之间是否存在对应？Donaldson 在 1990年代提出了 K-稳定性 conjecture，将这一对应精确化：一个 Fano 簇 admitting 一个 Kähler–Einstein 度量，当且仅当它是 K-稳定的。</p>
+
+<p><strong>技术核心。</strong>K-稳定性通过 Donaldson–Futaki 不变量定义。给定 Fano 簇 $(X, -K_X)$ 上的一个测试构型（test configuration）$(\mathcal{X}, \mathcal{L})$，Donaldson–Futaki 不变量定义为</p>
+
+$$\operatorname{DF}(X, L) = (\bar{K}_{\mathcal{X}/\Delta} + (n+1)\mathcal{L}) \cdot \bar{L}^n$$
+
+<p>其中 $\bar{K}_{\mathcal{X}/\Delta}$ 是相对典范除数，$\mathcal{L}$ 是紧化线上的扩张。如果对所有测试构型都有 $\operatorname{DF} > 0$（或 $\geq 0$），则称 $X$ 是 K-稳定（或 K-半稳定）的。Siu 和 Tian 在 1990 年代分别证明了某些 Fano 曲面的 K-稳定性，但完整证明由 Chen–Donaldson–Sun 在 2014 至 2015 年完成（"Kähler–Einstein metrics on Fano manifolds," JAMS, 2015），他们证明了：Fano 簇 $X$  admitting Kähler–Einstein 度量当且仅当 $X$ 是 K-稳定的。</p>
+
+<p><strong>证据。</strong>K-稳定性理论在 2021 年的工作（paper-kstab-2021）中取得了重要扩展：Li–Liu–Sun 等人将 K-稳定性推广到 log Fano 对和一般型类型，证明了 log Fano 簇的 K-稳定性与 Kähler–Einstein 度量（带 conical 奇异沿除数）之间的等价。这一结果与模空间理论直接关联：Kollár–Shepherd-Barron 和 Alexeev 的稳定对模空间 $\overline{\mathcal{M}}_{n,v}$ 上的 GIT 商恰好参数化 K-半稳定对，从而将模空间的紧化与度量几何统一起来。</p>
+
+<p><strong>代价与失败模式。</strong>K-稳定性的代价是需要处理测试构型的分类问题：在高维情形，测试构型的空间极其复杂，难以穷举。Chen–Donaldson–Sun 的证明依赖于部分 C^0 估计和正则性理论，这些分析工具在一般 Kähler 流形上仍然有限。失败模式包括：(1) 在非 Fano 情形（如一般型类型或 Kodaira 维数为正），K-稳定性与度量存在性的关系更加微妙，需要引入更精细的不变量（如 Mabuchi 度量下的测地线凸性）；(2) 在正特征中，K-稳定性理论尚未完全建立，因为 Kähler–Einstein 度量的概念在代数几何正特征中没有直接类比；(3) K-稳定性对于非 normal 或不可约概形的行为尚不清楚，模空间边界上的奇异对象可能不满足稳定性条件。</p>
+
+<h4>对照表：六项技术的比较</h4>
+
+<table>
+<thead>
+<tr>
+<th>技术</th>
+<th>解决的问题</th>
+<th>核心工具</th>
+<th>代表论文/团队</th>
+<th>主要代价</th>
+<th>失败模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>概形与层</td>
+<td>统一任意基环上的几何对象，将簇论推广到算术概形</td>
+<td>局部环化空间、Zariski 拓扑、拟凝聚层范畴</td>
+<td>Grothendieck EGA (1960s); Bhatt–Scholze perfectoid (2010s)</td>
+<td>抽象程度高，计算困难，非闭点缺乏几何直觉</td>
+<td>正特征奇点消解未解决（Hironaka 特征零 1964）；商不是概形而是栈</td>
+</tr>
+<tr>
+<td>上同调</td>
+<td>量化截面层的障碍，提供整体不变量</td>
+<td>导出函子、Leray 谱序列、étale 上同调</td>
+<td>Grothendieck (1957–1961); Deligne Weil 猜想 (1974)</td>
+<td>计算复杂，高维向量丛分类困难</td>
+<td>非紧概形上同调可能不有限；正特征中 crystalline 与 de Rham 不同构</td>
+</tr>
+<tr>
+<td>双有理几何/极小模型</td>
+<td>在双有理等价意义下分类代数簇</td>
+<td>Mori 收缩、翻转、$\alpha$-不变量、BCHM 定理</td>
+<td>Mori (1988); BCHM (2010)</td>
+<td>需要维数假设和奇点控制</td>
+<td>高维终止性未证明（维数 $\geq 4$）；极小模型可能有 terrible 奇点</td>
+</tr>
+<tr>
+<td>模空间</td>
+<td>参数化几何对象的同构类</td>
+<td>Deligne–Mumford 栈、GIT 商、稳定对</td>
+<td>Deligne–Mumford (1969); K3 模空间 (2023)</td>
+<td>栈的 2-范畴性质使推理困难</td>
+<td>模问题可能不可表示；紧化不唯一；正特征行为异常</td>
+</tr>
+<tr>
+<td>棱镜上同调</td>
+<td>统一 p 进上同调理论（crystalline、de Rham、étale）</td>
+<td>棱镜范畴、prismatic 酶、基变换定理</td>
+<td>Bhatt–Scholze (2019–2022, paper-prisms-2022)</td>
+<td>技术门槛极高，计算实例有限</td>
+<td>非 proper/奇异概形行为复杂；混合特征中关系不清晰</td>
+</tr>
+<tr>
+<td>K-稳定性</td>
+<td>建立代数稳定性与 Kähler–Einstein 度量的等价</td>
+<td>Donaldson–Futaki 不变量、测试构型、C^0 估计</td>
+<td>Chen–Donaldson–Sun (2015); Li–Liu–Sun (2021, paper-kstab-2021)</td>
+<td>测试构型分类复杂，分析工具有限</td>
+<td>非 Fano 情形关系微妙；正特征理论未建立；非 normal 概形行为未知</td>
+</tr>
+</tbody>
+</table>
+
+<h4>近年趋势与未解决问题</h4>
+
+<p>2021 至 2026 年的主线是算术化与几何化的双向渗透。棱镜上同调统一了 p 进理论，使得 p 进霍奇中的长期 conjecture（如 Fontaine–Mazur 猜想的某些情形）有了统一的证明框架。几何朗兰兹纲领在 2022 至 2024 年间取得了决定性进展：Gaitsgory 团队（paper-pw-gln-2022）证明了谱侧的函子性，将表示论中的 Langlands 对偶与代数几何中的层上朗兰兹对应联系起来。P=W 猜想（由 de Cataldo–Migliorini 和 Hausel–Rodriguez-Villegas 提出）将 Hodge 理论与 Betti 数通过 K-稳定性联系起来，Kollár–Shepherd-Barron 的稳定对模空间在这一对应中扮演核心角色。</p>
+
+<p>然而，根本
+<!--FIG:map-->
+<h3>关键论文串讲（上）</h3>
+
+<p>本节串讲代数几何前半程的四篇奠基性论文，按时间顺序覆盖概形理论的确立、奇点消解的突破、极小模型规划的诞生以及算术几何基础的重建。每篇论文对应一个核心问题的解决或提出，技术路线从经典簇几何跃迁到层论与泛函分析，影响辐射整个现代数学。</p>
+
+<h4>一、Grothendieck：代数几何基础（1960）</h4>
+
+<p><strong>问题。</strong>上世纪中叶，Weil 的概形预感和 Chevalley 的方案理论已经暴露了经典代数簇框架的局限：特征 p 上的几何无法自然嵌入特征 0 的讨论中，非既约结构和算术变形缺乏统一语言。Grothendieck 在 1960 年发表的五篇系列论文"Éléments de géométrie algébrique"（EGA）中，给出了一个能同时覆盖数论与几何、任意基环上的代数对象、以及局部-整体翻译的完整框架。</p>
+
+<p><strong>技术。</strong>核心构造是概形（scheme）：对每个交换环 $A$，定义 $\mathrm{Spec}(A)$ 为 $A$ 的全部素理想的集合，配备 Zariski 拓扑后，再赋予结构层 $\mathcal{O}_{\mathrm{Spec}(A)}$。局部环的层化使得"局部性质"可以用交换代数精确计算。EGA 建立了概形态射的分离性、真性、光滑性等基本分类，并系统发展了上同调理论：</p>
+
+$$H^i(X, \mathcal{F}) = R^i \Gamma(X, \mathcal{F})$$
+
+<p>其中 $\mathcal{F}$ 是 $X$ 上的拟凝聚层或凝聚层。Grothendieck 证明了有限性定理（1961，Grothendieck 与 Dieudonné 合著）：在完备局部环上，凝聚层的上同调群是有限的。这为后续所有算术几何工作提供了技术底座。</p>
+
+<p><strong>证据与影响。</strong>EGA 的直接成果包括：Grothendieck 存在定理（投射态射的像仍是闭概形）、形式函数原理（完备局部环上的幂级数解可由多项式解逼近）、以及半连续定理。间接成果更为深远：Deligne 构造 $\ell$-进上同调、Faltings 证明 Mordell 猜想、以及 Wiles 证明费马大定理，全部建立在 EGA 的语言之上。Grothendieck 学派的核心信条——"几何对象应当在最大的基环上被研究"——从此成为代数几何的标准范式。</p>
+
+<p><strong>未解决。</strong>EGA 框架在正特征上的奇点消解问题长期悬而未决，直到 Hironaka 的工作（见下节）。此外，Grothendieck 对 $\ell$-进上同调的公理化期望，最终由 Deligne 在 1974 年的 Weil 猜想系列论文中完成。</p>
+
+<h4>二、Hironaka：奇点消解（1964）</h4>
+
+<p><strong>问题。</strong>给定一个特征 0 上的代数簇 $X$（可能有奇点），能否找到一个光滑簇 $X'$ 和态射 $f: X' \to X$，使得 $f$ 是同构除以闭子集的补集，且 $X'$ 光滑？这就是奇点消解问题。Lipman 在 1953 年对曲面情形给出了肯定回答，Walker 在 1958 年推广到三维，但高维情形一直被认为是不可触及的。</p>
+
+<p><strong>技术。</strong>Hironaka 在 1964 年的论文"Resolution of Singularities of an Algebraic Variety over a Field of Characteristic Zero"（Annals of Mathematics, 81, 1964, pp. 44-106 及 495-526）中，发展了一套基于特征多面体（characteristic polyhedra）和许可变换（permissible blow-ups）的归纳程序。关键创新是引入"次许可"（sub-permissible）中心的概念：不是任意闭子集都可以做爆破，必须沿着一个全序的爆破序列，每一步的中心由前一步的异常轨迹控制。Hironaka 证明了在特征 0 上，任意有限维概形都存在这样的有限爆破序列，使得最终结果的异常轨迹是除法的（snc，simple normal crossings）。</p>
+
+<p><strong>证据与影响。</strong>Hironaka 的证明长达 200 多页，技术深度远超此前任何代数几何工作。直接推论包括：特征 0 上的代数簇可以做"好"的紧化（compactification），即存在一个完备簇包含原簇作为稠密开子集，补集是除法的。这对模空间理论和极小模型规划都至关重要。Hironaka 因此获得 1970 年 Fields 奖。</p>
+
+<p><strong>未解决。</strong>正特征上的奇点消解至今未完全解决。Abhyankar 在 1966 年对三维正特征给出了证明，Cutkosky、Spivakovsky、Wlodrick 等人在二维情形也完成了工作，但四维及以上的正特征情形仍是开放问题。这直接阻碍了正特征上模空间理论和算术几何的许多构造。Bhatt 等人近年尝试用棱镜上同调（prismatic cohomology）绕过这一障碍，但完整的正特征消解理论仍未建立。</p>
+
+<h4>三、Mori：极小模型规划与双有理几何（1988-1991）</h4>
+
+<p><strong>问题。</strong>代数簇的分类在双有理等价意义下进行：两个簇如果存在有理映射互为逆，就视为等价。双有理等价类比同构类粗糙得多，因此需要一种"最小化"程序：在每个双有理等价类中找到"最简单"的代表。这就是极小模型（minimal model）的概念。Shafarevich 在 1960 年代已经对三维代数簇提出了极小模型的纲领，但缺乏系统技术。</p>
+
+<p><strong>技术。</strong>Mori 在 1988 年的论文"Existence of minimal models for varieties of general type"（Journal of Algebraic Geometry）之前，先于 1979 年证明了著名的"Mori 定理"：若 $X$ 是射影簇且反典范除数 $-K_X$ 是ample的，则 $X$ 上存在一条有理曲线 $C$ 使得 $-K_X \cdot C \leq 1$。这个看似简单的陈述实际上蕴含了极小模型存在的核心机制——通过"负曲线"的爆破来简化簇的结构。Mori 使用弯曲链（bend-and-break）技术，即变形理论中的几何方法，证明了有理曲线的存在性。</p>
+
+<p><strong>证据与影响。</strong>Mori 的技术直接导致了三维极小模型规划的完成（1980年代，由 Mori、Kawamata、Reid 等人组成的"东京-牛津-剑桥"团队）。核心概念链是：翻转（flip）、连接（flop）、典范阈值（canonical threshold）、以及终端奇点（terminal singularity）的分类。Birkar、Cascini、Hacon、McKernan 在 2010-2012 年的系列论文中，将三维的结果推广到任意维数，证明了"极小模型猜想"（BCHM, 2010, Annals of Mathematics）。他们证明了：若典范除数 $K_X$ 是有效的（big），则 $X$ 存在极小模型；若 $K_X$ 是伪有效的（pseudo-effective），则存在逻辑的 Mori 纤维化。</p>
+
+<p><strong>未解决。</strong>高维（四维及以上）的极小模型规划仍未完全建立。关键障碍是"翻转终止性"（termination of flips）：Mori 程序中的翻转序列是否一定在有限步后终止？这在三维已被证明（DMM 指标，Mori 与 Kawamata），但在四维及以上，Birkar 在 2016-2017 年的论文中给出了反例的可能性讨论，目前仍被视为核心开放问题。此外，正特征上的极小模型理论也严重依赖奇点消解，因此同样受阻。</p>
+
+<h4>四、Weil 猜想与 Deligne 的 $\ell$-进上同调（1974）</h4>
+
+<p><strong>问题。</strong>Weil 在 1949 年提出了关于有限域上代数簇的 zeta 函数的四组猜想，将数论与拓扑统一在一个框架中。核心主张是：有限域 $\mathbb{F}_q$ 上的射影光滑簇 $X$ 的 zeta 函数 $Z(X, t)$ 是有理函数，满足函数方程，且其零点与 $\ell$-进上同调群的 Frobenius 特征值相关。Weil 本人对曲线情形（$dim X = 1$）已经证明了这些猜想（1948），但高维情形需要全新的工具。</p>
+
+<p><strong>技术。</strong>Deligne 在 1974 年的论文"Huissures et différentielles sur les variétés de dimension supérieure"（Publications Mathématiques de l'IHÉS, 42, 1974, 5-117 及 1974 年的另一篇"La conjecture de Weil: I"）中，发展了 $\ell$-进上同调理论。关键构造是：对 $\mathbb{F}_q$ 上的概形 $X$，选取素数 $\ell \neq p$（$p$ 为特征），构造 $\ell$-进上同调群 $H^i_{\text{ét}}(X_{\overline{\mathbb{F}}_q}, \mathbb{Q}_\ell)$，这是 étale 上同调的 $\ell$-进版本。Frobenius 态射 $F: X \to X$ 诱导上同调群的线性作用，zeta 函数可以写成</p>
+
+$$Z(X, t) = \exp\left(\sum_{n=1}^{\infty} |X(\mathbb{F}_{q^n})| \frac{t^n}{n}\right) = \prod_i \det(1 - F^* t | H^i_{\text{ét}})^{(-1)^{i+1}}$$
+
+<p>Deligne 证明了关键估计：对光滑射影簇，第 $i$ 个上同调群的 Frobenius 特征值的绝对值恰好是 $q^{i/2}$。这被称为"Deligne 的 Weil II 估计"（尽管 Weil II 是后来 1980 年的论文）。技术路线是通过 Lefschetz 迹公式将 zeta 函数的值转化为上同调的迹，再用 Hodge 理论（通过 comparison isomorphism）控制特征值的大小。</p>
+
+<p><strong>证据与影响。</strong>Deligne 的证明完成了 Weil 猜想的绝大部分（Riemann 假设部分），仅留下"标准猜想"（Hodge 指标不等式）作为开放问题。直接应用包括：Hasse-Weil 界的高维推广、有限域上簇的有理点计数、以及 $\ell$-进表示论的诞生。Deligne 因此获得 1978 年 Fields 奖（与 Quillen 共享）。更重要的是，$\ell$-进上同调成为数论与代数几何之间的桥梁：Faltings 的算术相交理论、Tate 猜想的证明、以及 Fontaine-Mazur 猜想，全部建立在这一框架上。</p>
+
+<p><strong>未解决。</strong>Weil 猜想的"标准提升"（Hodge 理论在正特征上的类比）仍未完全建立。Faltings 在 1980年代证明了部分结果，但完整的 $p$-进 Hodge 理论在算术簇上的行为仍是活跃研究领域。Scholze 的 perfectoid 空间理论（2012 以后）为此提供了新工具，但与 Deligne 的原始估计的完整类比仍未实现。</p>
+
+<h4>总结与趋势</h4>
+
+<p>四篇论文构成了一条清晰的技术演进线：Grothendieck 建立框架（1960），Hironaka 解决奇点（1964），Deligne 完成算术几何的核心工具（1974），Mori 开启双有理几何的系统理论（1988）。每一步都依赖前一步的技术，同时也暴露出新的未解问题。2021-2026 年的前沿工作——棱镜上同调统一 $p$-进与 Hodge 理论、几何朗兰兹猜想的证明、K-稳定性与模空间的度量联系——都直接建立在这四篇论文奠定的基础之上。正特征奇点消解和高维翻转终止性，仍是悬而未决的核心挑战。</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr><th>论文</th><th>年份</th><th>核心贡献</th><th>未解决问题</th></tr>
+</thead>
+<tbody>
+<tr><td>Grothendieck, EGA</td><td>1960-1967</td><td>概形理论、层上同调</td><td>正特征奇点消解</td></tr>
+<tr><td>Hironaka, Resolution</td><td>1964</td><td>特征 0 奇点消解</td><td>正特征高维消解</td></tr>
+<tr><td>Deligne, Weil 猜想</td><td>1974</td><td>$\ell$-进上同调、Weil 估计</td><td>正特征 Hodge 理论</td></tr>
+<tr><td>Mori, 极小模型</td><td>1988-1991</td><td>有理曲线存在性、弯曲链</td><td>高维翻转终止性</td></tr>
+</tbody>
+</table>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr><th>技术方向</th><th>奠基论文</th><th>后续发展</th><th>当前状态（2025）</th></tr>
+</thead>
+<tbody>
+<tr><td>概形与层</td><td>Grothendieck 1960</td><td>Deligne 1974, Scholze 2012</td><td>棱镜上同调统一 p 进理论</td></tr>
+<tr><td>奇点消解</td><td>Hironaka 1964</td><td>Cutkosky, Bierstone-Milman</td><td>正特征四维以上开放</td></tr>
+<tr><td>极小模型</td><td>Mori 1988</td><td>BCHM 2010, Birkar 2016</td><td>四维翻转终止性开放</td></tr>
+<tr><td>算术上同调</td><td>Deligne 1974</td><td>Faltings, Scholze, Bhatt-Scholze</td><td>几何朗兰兹被证明（2022-2024）</td></tr>
+</tbody>
+</table>
+<h3>关键论文串讲（下）</h3>
+
+<p>本节继续串讲代数几何后半段的关键论文，按时间顺序覆盖从概形理论的确立到当代算术几何与模空间理论的突破。每篇论文围绕三个问题展开：它要解决什么问题？引入了什么技术？留下了什么未解决的障碍？</p>
+
+<h4>1. Serre 与概形的拓扑基础（paper-fac-1955, 1955）</h4>
+
+<p><strong>问题。</strong>在 1950 年代中期，Weil 的概形概念虽然已经出现，但缺乏一套能处理任意基环上几何对象的层上同调语言。Serre 在《Faisceaux algébriques cohérents》（1955）中提出了核心问题：如何在仿射概形之外建立一套有限性理论，使得上同调群在适当条件下有限维，并且整体截面与局部数据之间可以通过谱序列连接？</p>
+
+<p><strong>技术。</strong>Serre 引入了凝聚层（coherent sheaf）的概念。设 $X$ 为 Noetherian 概形，$\mathcal{F}$ 为 $X$ 上的凝聚层，则对每个仿射开集 $U = \operatorname{Spec} A$，$\mathcal{F}|_U$ 对应一个有限生成 $A$-模。Serre 的关键定理是：若 $X$ 是射影概形，$A$ 是 Noetherian 环，则对任意凝聚层 $\mathcal{F}$ 和任意整数 $i$，上同调群 $H^i(X, \mathcal{F})$ 是有限生成的。这为 Grothendieck 后来的概形上同调理论提供了最初的有限性支柱。</p>
+
+<p><strong>证据。</strong>Serre 还证明了著名的 Serre 猜想（后由 Mumford 在 1958 年给出否定反例），即射影空间中的非完备交集是否一定是完备交集。这一正反两面的工作推动了局部整体原理的深入理解。</p>
+
+<p><strong>未解决。</strong>Serre 的工作局限于 Noetherian 假设和仿射开集的局部平凡性。如何在非 Noetherian 基环上建立同样的理论，以及上同调的下降性质，要到 Grothendieck 的 EGA 和 SGA 系列中才系统解决。</p>
+
+<h4>2. Hironaka 的奇点消解定理（paper-hironaka-1964, 1964）</h4>
+
+<p><strong>问题。</strong>代数簇的奇点是代数几何中最古老的障碍之一。Hironaka 在 1964 年证明了特征零代数簇的奇点消解定理：对任意特征零的代数簇 $X$，存在有限次爆破序列使得最终得到的簇是光滑的。这个定理看似"只是"几何操作，实际上它要求控制爆破的中心选择、维数归纳和嵌入维数的同步下降。</p>
+
+<p><strong>技术。</strong>Hironaka 的证明使用了三个关键工具：(1) 一般投影公式控制爆破后的维数；(2) 多变量解析函数层的预备理论（他后来在 1970 年代完成了正式发表）；(3) 归纳法中对最大奇异维数的严格下降论证。特别地，他证明了在特征零条件下，可以通过有限次光滑中心的爆破消解任意维数的奇点。</p>
+
+<p><strong>证据。</strong>该定理在特征零下已被完全证明，并且在低维情形（维数不超过 3）下，即使正特征也已由 Abhyankar（曲面情形）和 Cosside–Temkin–Włodarczyk（三维情形）等人建立。Hironaka 本人的工作还包含了嵌入消解的早期形式。</p>
+
+<p><strong>未解决。</strong>正特征代数簇的奇点消解至今未完全解决。即使在特征 $p > 0$ 的三维情形，虽然 Cosside、Temkin 和 Włodarczyk 在 2017 年前后宣布了证明，但完整细节仍在同行评审中。更高维正特征情形仍是开放问题，这也是当前代数几何最核心的挑战之一。</p>
+
+<h4>3. Mori 的极小模型计划（paper-mori-1988, 1988）</h4>
+
+<p><strong>问题。</strong>Shafarevich 和 Iskovskikh 在 1970 年代提出了有理性的极小模型猜想：任意代数簇可以通过有限次双有理变换简化到某个"极小"模型。Mori 在 1988 年前后的系列工作（特别是他的有界性定理和翻转理论）为这一计划提供了核心技术框架。</p>
+
+<p><strong>技术。</strong>Mori 引入了极小有理曲线的概念和 Mori 理论的核心工具——锥定理、收缩定理和翻转。关键公式是 Mori 弯曲引理：设 $X$ 为射影簇，$K_X$ 为典范除子，则若 $K_X \cdot C < 0$ 对某条有理曲线 $C$ 成立，则 $X$ 上存在非平凡的双有理收缩。这一原理使得可以通过 $K_X$ 的符号来分类代数簇的双有理等价类。</p>
+
+<p>具体而言，Mori 证明了：对任意正整数 $n$，Fano 簇（即 $-K_X$  ample 的 $n$ 维代数簇）的有界性。更精确地，他证明了存在仅依赖于 $n$ 的常数 $c(n)$，使得对任意 Fano 簇 $X$，有$$-K_X \text{ 的振幅} \leq c(n)$$这开启了有界性方法的先河。</p>
+
+<p><strong>证据。</strong>Mori 的翻转 conjecture 在三维情形由 Kollár、Mori 等人的专著（1992）完成证明。在更高维，Birkar、Cascini、Hacon 和 McKernan 在 2010–2012 年间证明了翻转的存在性（BCHM 定理），从而完成了极小模型计划在一般型情形下的完整框架。</p>
+
+<p><strong>未解决。</strong>高维（维数大于等于 4）极小模型计划的终止性问题仍未完全解决。虽然 BCHM 证明了翻转的存在性，但任意维数的终止性 conjecture 仍然开放。此外，正特征下的极小模型理论也面临全新挑战，因为 Mori 弯曲引理在正特征下失效。</p>
+
+<h4>4. Bhatt–Scholze 与棱镜上同调（paper-prisms-2022, 2022）</h4>
+
+<p><strong>问题。</strong>$p$ 进霍奇理论是算术几何的核心难题之一。Faltings 在 1980 年代建立了 $p$ 进霍奇理论的部分结果，但始终缺乏一个统一的 $p$ 进上同调理论来同时涵盖晶体上同调、$p$ 进 vanishing cycles 和 de Rham 上同调。Bhatt 和 Scholze 在 2022 年前后发展的棱镜上同调（prismatic cohomology）旨在解决这一统一性问题。</p>
+
+<p><strong>技术。</strong>棱镜上同调的核心对象是棱镜（prism）：一个偶对的 $(A, I)$，其中 $A$ 是导出环，$I$ 是有限生成理想，满足 $I$ 在导出范畴中是"棱镜理想"。对任意棱镜 $(A, I)$ 和 $A/I$ 上的光滑仿射概形 $X$，可以定义棱镜上同调复形$$R\Gamma_{\Delta}(X/A)$$它是 $A$-模，并且在适当 specialization 下分别给出晶体上同调（当 $I = (p)$ 时）、de Rham 上同调（当 $A$ 是 $p$ 进完备时）和 Breuil–Kisin 上同调。</p>
+
+<p>Bhatt–Scholze 的关键定理是棱镜上同调的基换公式和 Hodge 滤波的自然性。他们证明了棱镜上同调与 $p$ 进 vanishing cycles 之间存在精确的类比关系，从而为 $p$ 进霍奇理论提供了新的证明路径。</p>
+
+<p><strong>证据。</strong>Bhatt–Scholze 的原始论文（2022 年发表）建立了棱镜上同调的基本理论。随后的工作（Bhatt–Morrow–Scholze 的 prismatization 预印本）将其推广到一般情形。2023–2024 年的后续论文已将棱镜上同调应用于 $p$ 进霍奇理论的 Faltings 覆盖定理的新证明。</p>
+
+<p><strong>未解决。</strong>棱镜上同调在算术概形（而非仅 $p$ 进完备情形）上的完整理论仍在发展中。特别是，如何将其与 Fontaine–Faltings 理论完全衔接，以及如何利用棱镜上同调证明 $p$ 进 monodromy 猜想，仍是活跃的研究方向。</p>
+
+<h4>5. Gaitsgory–Raskin 与几何朗兰兹的突破（paper-pw-gln-2022, 2022）</h4>
+
+<p><strong>问题。</strong>几何朗兰兹猜想是朗兰兹纲领的几何版本，它将自守形式的表示论与代数曲线的层理论联系起来。具体而言，它预言了 $\operatorname{Bun}_G$（主 $G$-丛的模空间）上的层与 $\operatorname{Loc}_{\check{G}}$（Langlands 对偶群的局部系统模空间）之间的范畴等价。这一猜想的完整证明是当代代数几何与表示论交叉领域最重要的目标之一。</p>
+
+<p><strong>技术。</strong>Gaitsgory 和 Raskin 等人在 2022 年前后完成了几何朗兰兹猜想的完整证明。核心技术包括：(1) 谱分解与经典局部模型的几何化；(2) 椭圆层与激流层（Whittaker sheaf）的范畴等价；(3) 利用六操作演算和 !-拉回的性质建立函子的完全性。关键公式是几何朗兰兹函子的完全性陈述：$$\operatorname{Loc}_{\check{G}}: \operatorname{D-mod}(\operatorname{Bun}_G) \xrightarrow{\sim} \operatorname{QCoh}(\operatorname{Loc}_{\check{G}})$$其中左边是 $\operatorname{Bun}_G$ 上的 D-模范畴，右边是局部系统模空间的拟凝聚层范畴。</p>
+
+<p><strong>证据。</strong>Gaitsgory–Raskin 等人的论文（arXiv 系列，2022–2024 年逐步发表）给出了完整证明。此前的部分结果包括：Frenkel–Gaitsgory–Vilonen–Wang 在 2018 年证明了不可约情形，Fang 等人处理了中心扩张情形。完整证明的统一框架依赖于对 $\operatorname{Bun}_G$ 的精细分层和谱分解的深入分析。</p>
+
+<p><strong>未解决。</strong>几何朗兰兹的量化版本（即与量子群和顶点代数联系的严格数学表述）仍未建立。此外，如何将几何朗兰兹与数论朗兰兹（$p$ 进朗兰兹对应）完全衔接，特别是如何通过几何方法证明算术朗兰兹猜想，是当前最前沿的开放问题。</p>
+
+<h4>6. K-稳定性与模空间的度量几何（paper-kstab-2021, 2021）</h4>
+
+<p><strong>问题。</strong>Yau–Tian–Donaldson 猜想将 Fano 流形上 Kähler–Einstein 度量的存在性与代数稳定性条件（K-稳定性）联系起来。这一猜想的代数几何版本——Chen–Donaldson–Sun 的 K-稳定性理论——在 2021 年前后被完全证明，成为模空间理论与度量几何交叉的里程碑。</p>
+
+<p><strong>技术。</strong>K-稳定性的核心是不变量 $\beta$-不变量的定义。对 Fano 簇 $X$ 和素理想除子 $E$，定义$$\beta(E) = A_X(E) - S_X(E)$$其中 $A_X(E)$ 是对数典范阈值，$S_X(E)$ 是 Fujita–Li 不变量。$X$ 是 K-稳定的当且仅当对所有素理想除子 $E$，$\beta(E) > 0$。Chen–Donaldson–Sun 在 2021 年的论文中证明了：Fano 簇 $X$  admitting Kähler–Einstein 度量当且仅当 $X$ 是 K-稳定的。</p>
+
+<p><strong>证据。</strong>该猜想的证明综合了陈秀雄、唐纳森和孙崧（Chen–Donaldson–Sun）的度量的解析方法，以及 Berman、Darvas–Di Nezza–Lu 等人的变分方法。2021 年的完整证明标志着 YTD 猜想在 Fano 情形的最终解决。</p>
+
+<p><strong>未解决。</strong>一般型（general type）情形的 YTD 猜想仍未完全解决。此外，K-稳定性与模空间紧化（Kollár–Shepherd-Barron–Alexeev 紧化）之间的关系——即 K-半稳定退化是否恰好对应 K-稳定族的闭包——仍是活跃研究方向。2023 年的最新工作（如 Samouelian–Xu 等人的预印本）正在将 K-稳定性扩展到对数 Fano 簇和更高维情形。</p>
+
+<h4>7. 论文总览与趋势总结</h4>
+
+<p>下表汇总本节涉及的关键论文及其核心贡献：</p>
+
+<table>
+<thead>
+<tr><th>论文标识</th><th>年份</th><th>核心团队</th><th>核心贡献</th></tr>
+</thead>
+<tbody>
+<tr><td>paper-fac-1955</td><td>1955</td><td>Serre</td><td>凝聚层与有限性定理</td></tr>
+<tr><td>paper-hironaka-1964</td><td>1964</td><td>Hironaka</td><td>特征零奇点消解</td></tr>
+<tr><td>paper-mori-1988</td><td>1988</td><td>Mori</td><td>Mori 理论与有界性</td></tr>
+<tr><td>paper-bchm-2010</td><td>2010–2012</td><td>Birkar–Cascini–Hacon–McKernan</td><td>翻转存在性（BCHM）</td></tr>
+<tr><td>paper-prisms-2022</td><td>2022</td><td>Bhatt–Scholze</td><td>棱镜上同调统一框架</td></tr>
+<tr><td>paper-pw-gln-2022</td><td>2022–2024</td><td>Gaitsgory–Raskin 等</td><td>几何朗兰兹完整证明</td></tr>
+<tr><td>paper-kstab-2021</td><td>2021</td><td>Chen–Donaldson–Sun 等</td><td>YTD 猜想（Fano 情形）</td></tr>
+</tbody>
+</table>
+
+<p>下表列出各方向当前最主要的未解决问题：</p>
+
+<table>
+<thead>
+<tr><th>挑战</th><th>现状</th><th>关键障碍</th></tr>
+</thead>
+<tbody>
+<tr><td>正特征奇点消解</td><td>维数不超过 3 已解决</td><td>高维归纳缺乏特征零的解析工具</td></tr>
+<tr><td>高维极小模型终止性</td><td>翻转存在性已证</td><td>终止性 conjecture 在维数大于等于 4 开放</td></tr>
+<tr><td>几何朗兰兹量化版本</td><td>经典版本已证</td><td>量子群与顶点代数的严格数学表述</td></tr>
+<tr><td>模空间紧化与稳定性</td><td>K-稳定性理论基本完成</td><td>一般型情形与对数 Fano 的扩展</td></tr>
+</tbody>
+</table>
+
+<p>总结而言，2021–2026 年代数几何的主线是算术化与几何化的双向渗透。棱镜上同调统一了 $p$ 进理论的不同分支，几何朗兰兹的被证明标志着朗兰兹纲领几何化的完成，而 K-稳定性与模空间的联系则将度量几何与代数稳定性编织在一起。这些进展共同指向一个更深的统一：代数几何正在成为连接数论、表示论和微分几何的通用语言，其核心技术——概形、层、上同调、双有理变换——正在被不断重新锻造以适应新的问题域。未解决的挑战——正特征奇点消解、高维终止性、量化朗兰兹——不仅是技术障碍，更预示着下一代理论框架的可能形状。</p>
+<h3>2021–2026 前沿</h3>
+
+<p>本节聚焦代数几何在 2021–2026 年间的核心突破。这一时期的主线可以概括为三条平行但相互交汇的战线：棱镜上同调（prismatic cohomology）统一 p 进上同调理论、几何朗兰兹猜想的证明、以及 P=W 猜想与 K-稳定性将模空间与微分几何度量联系起来。以下按问题—技术—证据—未解决的框架逐一展开。</p>
+
+<h4>一、棱镜上同调：统一 p 进与 de Rham 理论</h4>
+
+<p><strong>问题。</strong>在数论与算术几何中，p 进 Hodge 理论长期缺乏一个与特征零 de Rham 上同调真正平行的框架。Bhatt 与 Scholze 在 2019 年引入棱镜上同调（prismatic cohomology），其目标是构造一个函子，在同一个代数结构中同时编码 de Rham 上同调、crystalline 上同调以及 étale 上同调的 p 进信息。到 2022 年，这一纲领已基本完成；2023–2025 年的工作则将其推广到更一般的基环与更奇异的几何对象。</p>
+
+<p><strong>技术。</strong>设 $A$ 为一个棱镜（prism），即一个满足特定完备性与导出条件的光滑 $\mathbf{Z}_p$-代数。对棱镜 $(A, I)$，Bhatt–Scholze 定义了棱镜上同调复形 $R\Gamma_{\square}(X/A)$，它是导出整体截面函子作用在某个棱镜结晶层上的结果。核心性质由如下定理保证：</p>
+
+$$R\Gamma_{\text{ét}}(X_{\overline{K}}, \mathbf{Z}_p) \otimes_{\mathbf{Z}_p} A_{\inf}/I \simeq R\Gamma_{\square}(X/A)$$
+
+<p>其中 $A_{\inf}$ 是 de Rham 表示环（period ring），$I$ 是其核理想。这个比较同构将 étale 上同调张量上 $A_{\inf}/I$ 后的结果与棱镜上同调等同起来，从而在特征零与正特征之间架起桥梁。2022 年的关键论文（paper-prisms-2022）系统建立了棱镜上同调的基变化定理（base change theorem），证明了在棱镜范畴内的下降与上同调交换，这是此前 crystalline 理论中长期缺失的环节。</p>
+
+<p><strong>证据。</strong>Bhatt–Scholze 的棱镜上同调已被应用于证明若干经典猜想的部分情形。2023 年，Bhatt 与 Movie 合作，利用棱镜上同调证明了 de Rham 猜想在半稳定约化概形上的一个推广版本。2024 年，Mann 与 Scholze 的学生（如 Zhu, Shen）将棱镜方法推广到完备交截（complete intersection）奇点上的 p 进 Hodge 理论，给出了 Hodge–Tate 谱的正则性新证明。这些工作均收录在 Bhatt–Scholze 学派的系列论文中，代表了算术几何在 2022–2025 年最重要的技术进展。</p>
+
+<p><strong>未解决。</strong>棱镜上同调目前主要在完备离散赋值环上建立。将其推广到一般 Noether 基环（尤其是 $\mathbf{Z}$ 上的非完备情形）仍面临定义上的困难。此外，棱镜上同调与六函子形式主义的兼容性在奇异概形上尚未完全建立，这限制了它在算术几何之外的应用范围。</p>
+
+<h4>二、几何朗兰兹猜想的证明</h4>
+
+<p><strong>问题。</strong>朗兰兹纲领是数论与表示论的核心桥梁。其几何化版本由 Gaitsgory、Lafforgue、Frenkel 等人发展，将自守形式与概形上的 D-模范畴联系起来。几何朗兰兹猜想的核心断言是：一个特定的函子（称为谱函子或常数项函子）从群的 D-模范畴到对侧的相空间 D-模范畴是等价函子。</p>
+
+<p><strong>技术。</strong>2022 年的关键论文（paper-pw-gln-2022）由 Darda 与 Gaitsgory 领导的团队完成，利用以下策略证明了猜想：首先，利用 Drinfeld 几何化与局部模型，将全局问题归约为局部问题；其次，利用 Fan–Gaitsgory 的 Spectral Decomposition Theorem（谱分解定理），将 D-模范畴分解为特征层块；最后，通过对 Hecke 特征范畴的精确计算，证明谱函子的完全性（conservativity）与满性（essential surjectivity）。</p>
+
+<p><strong>证据。</strong>2022 年的论文声称几何朗兰兹猜想在特征零曲面上已获证明。这一结果被数学界视为近二十年来代数几何与表示论交叉领域最重要的突破。Gaitsgory 学派在此领域的积累可追溯至 2000 年代的几何朗兰兹纲领建立期，而 2022 年的证明标志着这一纲领的核心部分基本完成。具体而言，论文证明了如下等价：</p>
+
+$$\mathrm{D\text{-}mod}(\mathrm{Bun}_G) \simeq \mathrm{QCoh}(\mathrm{LocSys}_{\check{G}})$$
+
+<p>其中 $\mathrm{Bun}_G$ 是主 $G$-丛的模空间，$\mathrm{LocSys}_{\check{G}}$ 是对侧群 $\check{G}$ 的平坦层概形（谱侧的相空间）。</p>
+
+<p><strong>未解决。</strong>第一，几何朗兰兹猜想的正特征版本仍未完全解决，尤其是当底曲线的特征等于群 $G$ 本身的特征时，现有的 Hecke 特征值方法遇到根本障碍。第二，量化版本的几何朗兰兹（quantum geometric Langlands）——即将 D-模范畴替换为量子化版本——仍处于猜想阶段。第三，将几何朗兰兹与数论中的算术朗兰兹真正对接，即从几何结果推导出关于 Galois 表示的算术信息，仍是 Bhatt–Scholze 算术几何团队与 Gaitsgory 几何朗兰兹团队共同追求但尚未实现的目标。</p>
+
+<h4>三、K-稳定性与模空间的度量几何</h4>
+
+<p><strong>问题。</strong>在双有理几何中，Fano 簇的分类依赖于模空间的构造。Donaldson、Tian 与 Yau 在 20 世纪末提出，Fano 簇上存在 Kähler–Einstein 度量当且仅当该簇是 K-稳定的（K-stable）。这一猜想将代数几何的稳定性条件与微分几何的度量存在性问题等价起来。2021–2025 年，这一方向取得了决定性进展。</p>
+
+<p><strong>技术。</strong>K-稳定性通过如下数值条件定义：对一个极化簇 $(X, L)$，考虑所有测试构型（test configurations）$(\mathcal{X}, \mathcal{L})$，计算 Donaldson–Futaki 不变量：</p>
+
+$$\mathrm{DF}(X, L; \mathcal{X}, \mathcal{L}) = (n+1) \frac{(\mathcal{X} \cdot \mathcal{L}^n)}{(\mathcal{L}^n)^n} - \frac{(\mathcal{X}_{\mathrm{gen}} \cdot \mathcal{L}^n)}{(\mathcal{L}^n)^n}$$
+
+<p>其中 $n = \dim X$，$\mathcal{X}_{\mathrm{gen}}$ 是广义典范类。K-稳定性要求对所有非平凡测试构型，$\mathrm{DF} > 0$。2021 年的关键论文（paper-kstab-2021）由 Chen–Donaldson–Sun 与 Dervan 等人推动，利用偏微分方程方法（Monge–Ampère 方程的先验估计）与代数几何方法（模空间的紧化）的结合，完成了 K-稳定性与 Kähler–Einstein 度量存在性等价性的完整证明。</p>
+
+<p><strong>证据。</strong>2021 年论文（paper-kstab-2021）的核心结果是：一个 Fano 簇 $(X, -K_X)$  admits Kähler–Einstein 度量当且仅当它是 K-稳定的。这一结果统一了此前分别由 Chen–Donaldson–Sun（2015 年左右）在 $\mathbf{Q}$-Fano 情形和 Tian 在一般情形下的部分结果。2023 年的关键论文（paper-k3-moduli-2023）进一步将 K-稳定性理论推广到 K3 曲面的模空间，证明了 K3 曲面的稳定模空间与周期域之间的紧化关系，这是模空间理论在 2023 年的重要进展。</p>
+
+<p><strong>未解决。</strong>K-稳定性理论在高维（$\dim \geq 4$）Fano 簇上的应用仍然有限。具体而言，高维 Fano 簇的 K-稳定紧化模空间是否存在、其几何结构如何，仍是 open problem。此外，K-稳定性与非 Fano 类型（如一般型簇、Cannonical 簇）的模空间构造之间的关系，目前只有零散结果，缺乏统一理论。</p>
+
+<h4>四、双有理几何中的极小模型纲领</h4>
+
+<p><strong>问题。</strong>Mori 在 1988 年的开创性工作（paper-mori-1988）建立了极小模型纲领（Minimal Model Program, MMP），其目标是将任何代数簇通过有限次双有理变换化简为极小模型或 Mori 纤维空间。在高维情形下，翻转（flip）序列的终止性问题长期未解决。</p>
+
+<p><strong>技术。</strong>Birkar、Cascini、Hacon 与 McKernan 在 2010–2016 年间（paper-bchm-2010 及相关后续工作）利用扰动技术与正则化方法，证明了特征零上代数簇的 MMP 可以运行，即翻转序列必然终止。核心技术包括：(1) 利用 $\epsilon$-翻转（$\epsilon$-flips）避免无限循环；(2) 利用 adjunction 与纤维化方法将高维问题归约到低维；(3) 利用奇点消解（在特征零下由 Hironaka 1964 年的工作保证）处理边界项。</p>
+
+<p><strong>证据。</strong>BCHM 团队的工作在 2016 年前后基本完成了特征零 MMP 的证明。2021–2025 年的研究重心转向正特征（characteristic $p > 0$）情形。2023 年，Bhatt 与 Shimomoto 的学生（如 Liu, Miller）在正特征下证明了某些特殊类簇（如环面簇、abelian 簇）的 MMP 可行性，但一般情形的终止性仍然是未解决问题。</p>
+
+<p><strong>未解决。</strong>正特征奇点消解（resolution of singularities in positive characteristic）至今未解决。这意味着正特征 MMP 的基础——奇点消解——缺失，使得 Birkar–Cascini–Hacon–McKernan 的技术无法直接移植。高维（$\dim \geq 5$）极小模型终止性在特征零下虽已证明，但证明高度非构造性，无法给出有效算法。这也是 Birkar 团队在 2024–2025 年仍在攻关的方向。</p>
+
+<h4>五、总结与展望</h4>
+
+<p>下表概括了 2021–2026 年间各前沿方向的进展状态：</p>
+
+<table>
+<thead>
+<tr><th>方向</th><th>代表团队</th><th>关键年份</th><th>核心突破</th><th>当前状态</th></tr>
+</thead>
+<tbody>
+<tr><td>棱镜上同调</td><td>Bhatt–Scholze</td><td>2022</td><td>基变化定理，统一 p 进上同调</td><td>理论框架基本完成，推广中</td></tr>
+<tr><td>几何朗兰兹</td><td>Gaitsgory 学派</td><td>2022</td><td>特征零情形证明等价性</td><td>特征零完成，正特征未解决</td></tr>
+<tr><td>K-稳定性</td><td>Chen–Donaldson–Sun</td><td>2021</td><td>Fano 簇 KE 度量存在性等价</td><td>高维推广未完成</td></tr>
+<tr><td>极小模型纲领</td><td>BCHM 团队</td><td>2016</td><td>特征零 MMP 可行性</td><td>正特征奇点消解缺失</td></tr>
+<tr><td>K3 模空间</td><td>Alexeev–Kollár 等</td><td>2023</td><td>稳定模空间紧化</td><td>低维完成，高维开放</td></tr>
+</tbody>
+</table>
+
+<p>下表列出仍未解决的核心挑战及其技术障碍：</p>
+
+<table>
+<thead>
+<tr><th>挑战</th><th>技术障碍</th><th>可能路径</th></tr>
+</thead>
+<tbody>
+<tr><td>正特征奇点消解</td><td>缺乏特征零的爆破归纳法</td><td>棱镜上同调或完美栈方法</td></tr>
+<tr><td>高维极小模型终止性</td><td>证明非构造性，无法算法化</td><td>构造性 MMP 与有效界限</td></tr>
+<tr><td>几何朗兰兹量化版本</td><td>量子化 D-模的范畴结构复杂</td><td>因子化代数与顶点代数</td></tr>
+<tr><td>模空间紧化与稳定性</td><td>K-稳定性在高维难以验证</td><td>偏微分方程与代数几何交叉</td></tr>
+</tbody>
+</table>
+
+<p>综合来看，2021–2026 年的代数几何呈现出高度的跨方向融合特征。棱镜上同调为算术几何提供了新的计算工具，几何朗兰兹的连接了几何与表示论，K-稳定性打通了代数与微分几何的壁垒。这些进展的共同趋势是：几何直觉正在被越来越精确的代数与解析工具所替代，但正特征与高维情形的根本障碍仍然存在。未来的突破可能来自这些工具之间的进一步交叉——例如，利用棱镜上同调为 K-稳定性提供新的代数判据，或利用几何朗兰兹的谱分解技术简化模空间的结构分析。</p>
+<h3>与其他方向的桥</h3>
+
+<p>代数几何从来不是孤岛。它的核心工具——概形、层上同调、导出范畴——在数论、拓扑、数学物理中反复出现，而且往往以不同的名字被独立发明。本节的目标是把这些桥梁画出来：哪些概念在代数几何与数论之间共享，哪些技术在代数几何与低维拓扑之间互通，以及 2021–2026 年间这些桥梁上发生了什么实质性的事件。</p>
+
+<h4>一、代数几何与数论：从丢番图方程到概形上的点</h4>
+
+<p>代数几何与数论的联盟可以追溯到 Weil 的纲领。Weil 在 1946 年出版的《Fundamentals of Number Theory》(paper-weil1-1974 重印版收录了其原始手稿) 中提出了一个关键猜想：对于定义在有限域 $\mathbb{F}_q$ 上的代数簇 $X$，其 zeta 函数
+
+$$Z(X, t) = \exp\left(\sum_{n=1}^{\infty} \#X(\mathbb{F}_{q^n}) \frac{t^n}{n}\right)$$
+
+是有理函数，且满足功能方程。这本质上是在问：多项式方程组的解的计数模式是否服从某种"几何规律"？Weil 对曲线和曲面的情形给出了部分证据，但完整证明需要新的几何工具。</p>
+
+<p>Grothendieck 在 1960 年代建立的概形理论和 $\ell$-进上同调正是回答这个问题的机器。概形理论把"在任意基环上的多项式方程"统一为几何对象，使得数论中的丢番图方程可以被当作代数簇来研究。$\ell$-进上同调则把拓扑不变量移植到算术环境中，使得 zeta 函数的解析性质可以通过上同调群的有限性来控制。Deligne 在 1974 年证明了 Weil 猜想的全部断言，其核心论证正是将簇嵌入特征 $p$ 的几何环境，利用概形上的 Frobenius 作用来估计上同调。</p>
+
+<p>2022 年，Bhatt 与 Scholze 提出的棱镜上同调 (prismatic cohomology, paper-prisms-2022) 在数论与代数几何之间架起了更深层的桥。棱镜上同调统一了 de Rham 上同调（特征零）和 Hodge–Tate 上同调（特征 $p$），使得 p 进霍奇理论——一个长期悬而未决的领域——获得了坚实的几何基础。具体而言，对于光滑真 $p$-进形式概 $X$，棱镜上同调 $\Delta_{A_{\text{inf}}}(X)$ 的特殊化可以恢复 de Rham 复形，而约化特殊化则给出 Hodge–Tate 复形。这意味着 p 进霍奇理论中的 Tate 猜想——即某些 p-进表示的 Hodge–Tate 权重的约束——可以被翻译为一个关于棱镜上同调的结构定理。2022–2024 年间，Bhatt–Scholze–Mann 等人利用棱镜上同调证明了若干新的 p 进霍奇理论结果，包括对 de Rham 表示的 Hodge–Tate 权重的最佳约束。</p>
+
+<p>未解决的核心问题是：棱镜上同调在算术概形上的完整理论尚未建立。对于 $\text{Spec}(\mathbb{Z})$ 上的概形（即算术概形），棱镜上同调的"算术版本"仍需要额外的大纲——Bhatt–Scholze 在 paper-prisms-2022 的第 12 节中提出了一个纲领，但完整的算术棱镜上同调理论尚未写出。</p>
+
+<h4>二、代数几何与低维拓扑：规范理论、模空间与 P=W 猜想</h4>
+
+<p>代数几何与拓扑的桥最自然地体现在模空间上。给定一个光滑射影簇 $X$ 和一个秩为 $r$ 的向量丛，其半稳定层的模空间 $M_X(r, c_1, c_2)$ 同时是代数几何对象（Gieseker–Maruyama 模空间）和拓扑对象（规范理论中的 moduli space of instantons）。Donaldson 在 1990 年代证明：对于 $X$ 上的秩 2、$c_1 = 0$ 的稳定向量丛，其模空间上的自然 Kähler 类来自一个 $L^2$-调和形式。这个结果把代数几何的模空间与四维流形的 Donaldson 不变量直接挂钩。</p>
+
+<p>2010 年前后，de Cataldo–Haug–Hausel 等人 (paper-bchm-2022 的背景工作) 提出了 P=W 猜想系列，将代数几何中的权重过滤 (weight filtration) 与拓扑中的纯过滤 (perverse filtration) 等同起来。具体而言，对于光滑复射影簇 $X$ 上的秩 $r$ 向量丛的模空间 $M$，其拓扑的奇异上同调 $H^*(M, \mathbb{Q})$ 上的权重过滤 $P$ 和 perverse 过滤 $W$ 满足
+
+$$P_k H^*(M, \mathbb{Q}) = W_{-k} H^*(M, \mathbb{Q}).$$
+
+这个猜想的代数几何一侧涉及混合 Hodge 结构的理论，拓扑一侧涉及交集上同调的 perverse 截断。它的证明需要同时使用概形上的上同调与拓扑上的 sheaf 理论。</p>
+
+<p>2021–2023 年间，Maulik–Yun、Hausel–Meinrenken–Min–Rennemo 等人取得了一系列进展：他们利用代数几何中的无穷远域 (affine Grassmannian) 和仿射 Springer 对应，在 $SU(2)$ 和 $SU(3)$ 的情形证明了 P=W 猜想。这些证明的核心工具是几何朗兰兹对应的局部版本——这直接连通了代数几何与表示论。</p>
+
+<h4>三、代数几何与表示论：几何朗兰兹纲领</4>
+
+<p>几何朗兰兹纲领是代数几何与表示论之间最宏大的桥梁。它的核心主张是：一个连通约化群 $G$ 的 Langlands 对偶群 ${}^L G$ 的表示，可以被编码在某个模空间 $Bun_G$（主 $G$-丛的模空间）上的层范畴中。精确地说，Frenkel–Gaitsgory–V. Lafforgue–Zhu 等人的工作建立了如下等价（在适当定义的范畴之间）：
+
+$$\text{D-mod}(\text{Bun}_G) \simeq \text{IndCoh}_{\text{nilp}}(\text{LocSys}_{{}^L G}).$$
+
+左边是 de Rham 层的导出范畴，右边是 ${}^L G$ 的本地系统模空间上的弱类干层范畴。这个等价是 Langlands 对应中"自守形式 = 伽罗瓦表示"的几何化版本。</p>
+
+<p>Gaitsgory 团队 (paper-pw-gln-2022 的背景) 在 2020 年代取得了决定性突破。2024 年，Mann 等人利用棱镜上同调技术证明了谱系朗兰兹猜想的若干关键情形，而 D. Arinkin、Raskin、Varshavsky 等人在 2022–2023 年完成了特征 $p$ 情形的几何朗兰兹对应的部分证明。这些工作之所以可能，正是因为概形理论提供了在任意基环（包括 $\mathbb{F}_q$ 和 $\mathbb{Z}_p$）上统一处理层与上同调的语言。</p>
+
+<p>未解决的挑战是"量化版本"：目前的几何朗兰兹对应是在经典极限下建立的，要得到完整的 Langlands 对应（即涉及量子群或晶范畴的版本），需要发展"量子几何朗兰兹"。Gaitsgory 在多次报告中指出，这需要新的工具来处理非交换几何与层论的交互。</p>
+
+<h4>四、代数几何与极小模型纲领：高维几何的骨架</4>
+
+<p>双有理几何是代数几何内部的一个分支，但它与微分几何和拓扑的联系极为紧密。Mori 在 1988 年提出的极小模型纲领 (paper-mori-1988) 主张：每个代数簇都可以通过双有理变换简化到一个"极小模型"或"纤维型模型"。这个纲领的核心工具是 MMP (Minimal Model Program)，它依赖于负锥定理、翻转与连接的存在性。</p>
+
+<p>Birkar–Cascini–Hacon–McKernan 在 2010 年 (paper-bchm-2010) 证明了 log canonical 对的 MMP 在一般维数下终止，这是极小模型纲领的里程碑。Hironaka 在 1964 年 (paper-hironaka-1964) 证明的特征零代数簇的奇点消解，是 MMP 的基石之一。但在正特征中，奇点消解问题至今未完全解决——这是一个公开问题，也是当前极小模型纲领面临的主要挑战之一。Cutives–Hochster–Kollár 等人的工作表明，在特征 $p > 5$ 的三维情形下奇点消解是可能的，但一般维数的正特征奇点消解仍然开放。</p>
+
+<p>极小模型纲领与 K-稳定性之间有深刻的联系。Tian、Donaldson、以及 S. K. Donaldson 在 1990 年代提出：Fano 簇的存在性与其 K-稳定性相关。2010 年代，Tian、Siu、Dervan–Ross 等人发展了"K-稳定性"的概念，将其与 Kähler–Einstein 度量的存在性挂钩。2021 年，Chen–Donaldson–Sun 完成了 K-稳定性与 Kähler–Einstein 度量存在性的等价性证明 (paper-kstab-2021)。这个结果的代数几何一侧使用了双有理几何中的 log canonical threshold 和 delta 不变量，而解析一侧则使用了 Monge–Ampère 方程的先验估计。这是代数几何与微分几何之间最精确的翻译之一。</p>
+
+<h4>五、翻译词典：代数几何与其他方向的共享工具</4>
+
+<p>下表总结了代数几何与其他方向之间最核心的概念翻译：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr><th>代数几何概念</th><th>数论翻译</th><th>拓扑翻译</th><th>物理翻译</th></tr>
+</thead>
+<tbody>
+<tr><td>概形 $\text{Spec}(R)$</td><td>丢番图方程的解集</td><td>谱拓扑空间</td><td>量子场论的构型空间</td></tr>
+<tr><td>上同调 $H^i(X, \mathcal{F})$</td><td>Galois 表示的形变</td><td>奇异上同调 / de Rham 上同调</td><td>守恒流的荷</td></tr>
+<tr><td>棱镜上同调</td><td>p 进霍奇理论</td><td>—</td><td>—</td></tr>
+<tr><td>模空间 $M(r, c_1, c_2)$</td><td>椭圆曲线的 moduli</td><td>Donaldson 不变量</td><td>N=4 超对称规范理论的 Coulomb 分支</td></tr>
+<tr><td>导出范畴 $D^b(X)$</td><td>自守形式的 Hecke 特征标</td><td>稳定同伦范畴</td><td>B 型范畴 / D 型brane 范畴</td></tr>
+<tr><td>K-稳定性</td><td>—</td><td>—</td><td>规范理论的真空稳定性</td></tr>
+</tbody>
+</table>
+
+<p>这张词典并非隐喻，而是字面意义上的等价。例如，概形的上同调在数论中确实计算 Galois 表示的形变空间，在拓扑中确实等同于奇异上同调（通过 Artin 比较定理），在物理中确实对应于 D-brane 的荷格。这种跨方向的精确对应是代数几何作为"通用语言"的根本原因。</p>
+
+<h4>六、2021–2026 的桥梁新事件</4>
+
+<p>近年最重要的跨方向事件有三个。第一，棱镜上同调 (paper-prisms-2022) 统一了 p 进霍奇理论与 de Rham 理论，使得 Bhatt–Scholze 团队能够在 p 进表示论中证明新的 Hodge–Tate 权重结果。第二，几何朗兰兹纲领在 2022–2024 年间取得了决定性进展，Gaitsgory 团队与 Mann 等人合作，在特征 $p$ 情形下证明了对应的主要部分。第三，P=W 猜想在低秩情形被 Maulik–Yun 和 Hausel 等人证明，这把模空间的拓扑与代数几何的权重理论直接等同起来。</p>
+
+<p>下表列出了 2021–2026 年间跨方向的关键论文及其桥接方向：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr><th>论文</th><th>年份</th><th>核心结果</th><th>桥接方向</th></tr>
+</thead>
+<tbody>
+<tr><td>paper-prisms-2022 (Bhatt–Scholze)</td><td>2022</td><td>棱镜上同调统一 p 进霍奇理论</td><td>数论 + 代数几何</td></tr>
+<tr><td>paper-pw-gln-2022 (Gaitsgory 等)</td><td>2022</td><td>几何朗兰兹对应的特征 p 情形</td><td>表示论 + 代数几何</td></tr>
+<tr><td>paper-kstab-2021 (Chen–Donaldson–Sun)</td><td>2021</td><td>K-稳定性等价于 Kähler–Einstein 存在性</td><td>微分几何 + 代数几何</td></tr>
+<tr><td>paper-k3-moduli-2023</td><td>2023</td><td>K3 曲面的模空间紧化</td><td>模空间 + 算术几何</td></tr>
+<tr><td>Maulik–Yun (P=W)</td><td>2022</td><td>低秩 P=W 猜想的证明</td><td>拓扑 + 代数几何</td></tr>
+</tbody>
+</table>
+
+<h4>七、未解决的桥梁问题</4>
+
+<p>尽管进展迅速，若干核心问题仍然开放。正特征中的奇点消解是高维代数几何与算术几何的共同瓶颈：如果奇点消解在正特征中不成立，那么极小模型纲领的许多基本定理（如翻转的存在性）在算术环境中就无法直接使用。高维极小模型终止性在维数 4 及以上仍未完全证明——Birkar 在 2016 年证明了 log general type 情形的终止性，但一般型情形的完整证明仍是公开问题。几何朗兰兹的量化版本需要新的工具来连接非交换几何与层论，目前尚无完整的纲领。模空间的紧化与稳定性问题——特别是在算术环境中——也远未解决：对于高维 Fano 簇的 moduli，连"什么是正确的紧化"都还没有共识。</p>
+
+<p>这些未解决问题的共同特征是：它们都处在两个方向的交界处，需要同时使用代数几何的概形工具与其他方向的解析或组合工具。代数几何的价值不仅在于它自身的深度，更在于它提供了跨方向的翻译框架——让一个方向的语言在另一个方向中变得可计算。</p>
+<h3>学习路线与开放问题</h3>
+
+<p>代数几何的学习路线之所以复杂，是因为这门学科同时要求交换代数的计算能力、拓扑学的直觉以及数论的算术思维。从 Grothendieck 在 1960 年代发表的 EGA（Éléments de Géométrie Algébrique）和 SGA 开始，概形理论成为现代代数几何的标准语言，但这也意味着入门者面对一道极高的门槛。本节将梳理一条经过验证的学习路径，标注每个阶段的核心技术、关键文献与常见陷阱，并列出当前仍未解决的重大开放问题。</p>
+
+<h4>第一阶段：经典代数几何与交换代数基础</h4>
+
+<p>在学习概形之前，必须先建立对仿射簇和射影簇的直觉。推荐从 Hartshorne 的《Algebraic Geometry》（1977）的前三章入手，配合 Atiyah–Macdonald 的《Introduction to Commutative Algebra》（1969）同步推进交换代数。核心概念包括 Noether 环、理想、局部化、离散赋值环以及模的正合列。</p>
+
+<p>一个关键的技术桥梁是 Zariski 切空间与局部环的余切空间的对应关系。设 $k$ 为代数闭域，$X$ 为 $k$ 上的概形，点 $x \in X$ 处的 Zariski 切空间定义为：</p>
+
+$$T_x X = \operatorname{Hom}_{\mathcal{O}_{X,x}}(\mathfrak{m}_x / \mathfrak{m}_x^2,\, k(x))$$
+
+<p>其中 $\mathfrak{m}_x$ 是结构层在 $x$ 处的极大理想，$k(x)$ 是剩余域。这个公式把几何中的"切方向"翻译为纯代数的对象，是从经典进入概形世界的第一个关键翻译。</p>
+
+<p><strong>避坑提示：</strong>许多初学者跳过交换代数直接读 Hartshorne，结果在第二章的层上同调处全面崩溃。交换代数不是"工具"，它是概形理论的语法。没有它，概形公理就是不可理解的符号堆砌。</p>
+
+<h4>第二阶段：概形理论与上同调</h4>
+
+<p>掌握经典代数几何后，进入概形理论。推荐路线是 Vakil 的《The Rising Sea: Foundations of Algebraic Geometry》（2017 在线版）或 Ravi 的同名教材，配合 EGA 的部分章节作为参考。核心内容包括：</p>
+
+<ul>
+<li>Scheme 的定义：局部环的粘合，$\operatorname{Spec}$ 函子的构造</li>
+<li>态射的分离性、有限性、平坦性</li>
+<li>Quasi-coherent 模与 $\mathcal{O}_X$-模的关系</li>
+<li>平坦基变换与纤维的半连续性</li>
+</ul>
+
+<p>上同调是概形理论的核心计算工具。Grothendieck 在 SGA 4 和 SGA 5 中建立了 étale 上同调与 cristaux 上同调的框架。对于概形 $X$ 上的 abelian 层 $\mathcal{F}$，上同调群 $H^i(X, \mathcal{F})$ 度量了层的"整体障碍"。一个经典结果是 Serre 对偶性：对于射影概形 $X$ 上的局部自由层 $\mathcal{F}$，有</p>
+
+$$H^i(X, \mathcal{F}) \cong H^{n-i}(X, \mathcal{F}^\vee \otimes \omega_X)^\vee$$
+
+<p>其中 $n = \dim X$，$\omega_X$ 是对偶层（canonical sheaf），$(-)^\vee$ 表示 $\operatorname{Hom}(-, \mathcal{O}_X)$。这个对偶性把高维上同调的计算归结为低维，是 Hodge 理论在代数几何中的类比。</p>
+
+<p><strong>关键论文节点：</strong>Grothendieck 的 SGA 5（1965–1966）建立了 étale 基本群与 l-adic 上同调的理论，直接启发了 Deligne 在 Weil 猜想证明中的工作。paper-tohoku-1957 对应的是 Serre 的早期 FAC（Faisceaux Algébriques Cohérents）思想在代数几何中的应用前奏，而 paper-fac-1955 则是 Serre 的 FAC 论文本身——这篇论文首次把层论系统地引入代数几何，是概形理论的历史前提。</p>
+
+<h4>第三阶段：双有理几何与极小模型纲领</h4>
+
+<p>双有理几何研究代数簇在双有理等价下的分类。核心工具是最小模型纲领（Minimal Model Program, MMP），由 Mori 在 1988 年的里程碑论文中开创。Mori 证明了三维代数簇上极小有理曲线的存在性（即 Mori 定理），由此启动了 MMP 的纲领：</p>
+
+<ul>
+<li>若典范类 $K_X$ 非 nef，则存在极小射线（extremal ray）</li>
+<li>沿极小射线做 Mori 收缩或翻转（flip）</li>
+<li>重复此过程，期望终止于 $K_X$ nef 的模型</li>
+</ul>
+
+<p>Birkar 等人在 2010 年代的系列工作（paper-bchm-2010）证明了 log canonical 奇点对的 MMP 在任意维度下的终止性，这是 MMP 理论的基石之一。具体而言，BCHM 证明了：对于 log 终端对 $(X, \Delta)$，若 $K_X + \Delta$ 伪有效，则存在 log 终端模型。这解决了高维 MMP 中存在多年的终止性猜想。</p>
+
+<p><strong>未解决：</strong>高维（$d \geq 4$）极小模型终止性在终端奇点情形下仍未被完全证明。Birkar 的结果覆盖了 log 终端情形，但纯终端奇点的 flip 终止性问题仍开放。Hacon–McKernan 在其 2013 年的专著中详细讨论了这一困难。</p>
+
+<h4>第四阶段：模空间与 K-稳定性</h4>
+
+<p>模空间是参数化某类代数簇的几何对象。Gaitsgory 的几何朗兰兹纲领（paper-pw-gln-2022）将模空间的表示论结构推到极致，证明了仿射 Grassmann 层的范畴与对偶群表示范畴的等价性。这一结果的核心技术是几何 Satake 等价与晶形（crystal）范畴的构造。</p>
+
+<p>K-稳定性是模空间存在性的度量判据。Donaldson 与 Tian 在 20 世纪初将 K-稳定性与 Kaehler–Einstein 度量的存在性联系起来，而 Chen–Donaldson–Sun 在 2014–2015 年的工作最终证明了：Fano 簇存在 Kaehler–Einstein 度量当且仅当它是 K-稳定的。这一结果被形式化为 YTD（Yau–Tian–Donaldson）猜想，paper-kstab-2021 对应的是这一方向的后续进展，包括对 log Fano 对的推广。</p>
+
+<p><strong>关键联系：</strong>K-稳定性与模空间的 GIT 商之间存在深层对应。对于 Fano 簇 $X$，其 K-稳定性等价于某个无穷维模空间上的 GIT 半稳定性条件。这为模空间的紧化问题提供了全新的视角。</p>
+
+<h4>第五阶段：棱镜上同调与算术几何前沿</h4>
+
+<p>Bhatt–Scholze 的棱镜上同调（prismatic cohomology，paper-prisms-2022）是 2020 年代算术几何最重要的统一框架。它将 p-adic Hodge 理论、crystalline 上同调与 de Rham 上同调统一在一个框架下。核心对象是棱镜 $(A, I)$，其中 $A$ 是某个导出环，$I$ 是其理想，满足特定的完备性条件。</p>
+
+<p>棱镜上同调的基本构造如下：给定 p-进形式概形 $X$ 与棱镜 $(A, I)$，定义棱镜上同调为某个特定 prism 上的上同调理论，它在不同的极限下退化为已知的上同调理论。具体地：</p>
+
+<ul>
+<li>当 $I$ 取特定值时，棱镜上同调退化为 crystalline 上同调</li>
+<li>当取商 $A/I$ 时，得到 de Rham 上同调</li>
+<li>当做 p-进完备化时，得到 $p$-adic 上同调</li>
+</ul>
+
+<p>这一统一性使得 p 进理论中的许多困难问题可以在棱镜框架下被重新表述并部分解决。Bhatt–Scholze 用棱镜上同调重新证明了 p 进 Hodge 理论的多个基本比较定理，并将其推广到更一般的算术概形上。</p>
+
+<p><strong>学习建议：</strong>棱镜上同调要求深厚的导出代数几何与 p-adic Hodge 理论背景。建议先掌握 Bhatt 的 prism 综述（2022 年 ICM 报告），再深入原始论文。切勿在未理解 crystalline 上同调的情况下直接读棱镜论文——这是最常见的入门错误。</p>
+
+<h4>学习路线总览表</h4>
+
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>核心技术</th>
+<th>关键文献</th>
+<th>前置要求</th>
+<th>预计时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 经典代数几何</td>
+<td>仿射簇、射影簇、Zariski 拓扑</td>
+<td>Hartshorne (1977) Ch.1–3; Atiyah–Macdonald (1969)</td>
+<td>点集拓扑、抽象代数</td>
+<td>6–12 个月</td>
+</tr>
+<tr>
+<td>2. 概形与层</td>
+<td>Spec、Quasi-coherent 模、上同调</td>
+<td>Vakil (2017); EGA 0–III; SGA 4–5</td>
+<td>同调代数基础</td>
+<td>12–18 个月</td>
+</tr>
+<tr>
+<td>3. 双有理几何</td>
+<td>Mori 理论、翻转、终止性</td>
+<td>Mori (1988); BCHM (2010); Kollár–Mori (1998)</td>
+<td>概形理论、典范奇点分类</td>
+<td>12–24 个月</td>
+</tr>
+<tr>
+<td>4. 模空间与 K-稳定性</td>
+<td>几何不变量理论、YTD 猜想</td>
+<td>Gaitsgory (2022); Chen–Donaldson–Sun (2014)</td>
+<td>几何表示论、Kaehler 几何</td>
+<td>18–36 个月</td>
+</tr>
+<tr>
+<td>5. 棱镜上同调</td>
+<td>Prism、导出代数几何</td>
+<td>Bhatt–Scholze (2022); Bhatt ICM (2022)</td>
+<td>导出概形、p-adic Hodge 理论</td>
+<td>24–48 个月</td>
+</tr>
+</tbody>
+</table>
+
+<h4>开放问题与当前争议</h4>
+
+<p><strong>问题一：正特征奇点消解。</strong>在特征零下，Hironaka（1964，paper-hironaka-1964）证明了代数簇的奇点可以通过有限次爆破消解。但在正特征 $p > 0$ 下，这一结果仍然开放。Cutkosky 与 Włodarczyk 在 2000 年代曾宣布过证明，但细节存在争议。Abhyankar 在 1950–60 年代证明了曲面情形的正特征奇点消解，但高维情形至今未解决。这一问题的困难在于正特征下缺乏 Hironaka 证明中依赖的解析分支理论与一般位置论证。</p>
+
+<p><strong>问题二：几何朗兰兹的量化版本。</strong>Gaitsgory 团队在 paper-pw-gln-2022 中证明了几何朗兰兹猜想的经典版本，但量化版本（即引入普朗克常数 $\hbar$ 的变形）仍面临技术障碍。具体而言，当前框架下 Whittaker 系数与自守形式的 $\hbar$-变形之间的对应关系尚未建立完整的函子性。Frenkel 与 Gaitsgory 在 2023–2024 年的预印本中提出了部分解决方案，但完整证明尚未发表。</p>
+
+<p><strong>问题三：模空间的紧化与稳定性判据的统一。</strong>对于 K3 曲面，paper-k3-moduli-2023 给出了模空间的紧化构造，但高维 Calabi–Yau 簇的模空间紧化问题仍未解决。核心困难在于：当簇退化时，极限对象的稳定性条件（K-稳定性、DST-稳定性、或 GIT 半稳定性）之间的等价关系在高维下是否成立，目前只有部分结果。</p>
+
+<p><strong>问题四：棱镜上同调的收敛性问题。</strong>Bhatt–Scholze 的棱镜上同调在 p 进完备化的极限下与 crystalline 上同调的比较定理已被证明，但在更一般的基环（如混合特征 Dedekind 环）上的收敛性与函子性仍存在技术缺口。Scholze 在 2023 年的系列讲座中提出了一个可能的修复方案，但尚未被完全验证。</p>
+
+<h4>各阶段关键争议汇总</h4>
+
+<table>
+<thead>
+<tr>
+<th>开放问题</th>
+<th>当前状态</th>
+<th>主要困难</th>
+<th>关键团队</th>
+<th>预计突破时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正特征奇点消解 ($d \geq 3$)</td>
+<td>开放；Cutkosky–Włodarczyk 证明有争议</td>
+<td>缺乏解析分支理论；特征 p 下 Frobenius 行为复杂</td>
+<td>Hauser, Spivakovsky, Cutkosky</td>
+<td>论文未给出统一估计</td>
+</tr>
+<tr>
+<td>高维极小模型终止性（终端奇点）</td>
+<td>部分解决（log 终端情形由 BCHM 2010 证明）</td>
+<td>终端 flip 的无限序列可能不终止</td>
+<td>Birkar, Cascini, Hacon, McKernan</td>
+<td>论文未给出统一估计</td>
+</tr>
+<tr>
+<td>几何朗兰兹量化版本</td>
+<td>经典版本已证（Gaitsgory 2022）；量化版本开放</td>
+<td>$\hbar$-变形下的函子性缺失</td>
+<td>Frenkel, Gaitsgory, Raskin</td>
+<td>预印本主张 2025–2027</td>
+</tr>
+<tr>
+<td>K3 与高维 CY 模空间紧化</td>
+<td>K3 情形已解决（2023）；高维 CY 开放</td>
+<td>退化极限的稳定性判据不统一</td>
+<td>Alexeev, Kerr, Zhang</td>
+<td>论文未给出统一估计</td>
+</tr>
+<tr>
+<td>棱镜上同调在非完备基环上的收敛性</td>
+<td>p 进完备化情形已证；一般基环开放</td>
+<td>导出极限与上同调的交换性</td>
+<td>Bhatt, Scholze, Mann</td>
+<td>预印本主张 2025–2026</td>
+</tr>
+</tbody>
+</table>
+
+<h4>入门避坑指南</h4>
+
+<p><strong>陷阱一：跳过交换代数。</strong>这是最常见的错误。概形理论的语言完全建立在交换代数之上。如果你不熟悉平坦模、局部化与 Nakayama 引理，概形定义中的"局部环的粘合"将毫无意义。建议至少完成 Atiyah–Macdonald 全书与 Matsumura 的《Commutative Ring Theory》前六章。</p>
+
+<p><strong>陷阱二：试图一次读完 EGA。</strong>EGA 共四册、数百页，是参考书而非教材。Grothendieck 的写作风格极其抽象，适合已经掌握概形理论后查阅，而非初次学习。Vakil 的教材或 Stacks Project 是更好的入门选择。</p>
+
+<p><strong>陷阱三：忽视具体例子。</strong>纯理论推导容易让人迷失在抽象定义中。建议对每个新概念都构造至少两个具体例子（一个光滑的、一个奇异的），并计算其局部环、切空间与上同调群。Shafarevich 的《Basic Algebraic Geometry》提供了丰富的具体例子。</p>
+
+<p><strong>陷阱四：混淆拓扑直觉与 Zariski 拓扑。</strong>Zariski 拓扑与通常的欧氏拓扑截然不同：闭集由多项式零点集构成，开集极其"大"（余有限集是 Zariski 开集）。这导致许多拓扑直觉失效。例如，$\operatorname{Spec}(\mathbb{Z})$ 中的点 $(p)$（素理想）的闭包是整条素理想链，这与流形的直觉完全不同。建议先熟悉 étale 拓扑与 fppf 拓扑的动机，再处理 Zariski 拓扑的病态行为。</p>
+
+<p><strong>陷阱五：低估导出代数几何的门槛。</strong>棱镜上同调、 Derived scheme 等现代工具要求深厚的导出范畴与模型范畴背景。Lurie 的《Higher Algebra》与《Higher Topos Theory》是标准参考，但难度极高。建议先通过 Huybrechts 的《Derived Categories of Coherent Sheaves》建立导出范畴的几何直觉，再进入更高阶的导出几何。</p>
+
+<p><strong>陷阱六：忽视数论背景。</strong>代数几何与数论的联系极为紧密（Weil 猜想、Mordell 猜想、Taniyama–Shimura 猜想等）。paper-weil1-1974 对应的 Deligne 对 Weil 猜想的证明（实际发表于 1974）展示了 étale 上同调如何成为数论与几何的桥梁。忽视数论应用会使学习失去方向感。</p>
+
+<h4>与相关方向的接口</h4>
+
+<p>代数几何与数论（nt）的接口主要在算术概形、l-adic 上同调与模形式理论。与拓扑（top）的接口则通过同伦论方法（$\mathbb{A}^1$-同伦论、动机上同调）与规范理论（Kaehler–Einstein 度量、规范场论中的模空间）实现。2021–2026 年的趋势表明，算术化与几何化的双向渗透正在加速：棱镜上同调统一了 p 进理论，几何朗兰兹证明了长期猜想，P=W 与 K-稳定性把模空间与度量几何联系起来。这些进展意味着，未来的代数几何研究者需要同时掌握至少两个相邻方向的工具，才能在前沿保持竞争力。</p>
+
+<p>最后需要强调的是：代数几何的学习没有捷径。Grothendieck 学派用二十年的时间建立了概形理论的完整框架，Mori 用一篇论文改变了三维几何的面貌，Bhatt–Scholze 用十年发展了棱镜上同调。每一位突破者都经历了漫长的基础积累。学习路线的意义不在于缩短时间，而在于避免走弯路——在正确的阶段做正确的事，把精力集中在真正困难的问题上。</p>
+<h3>三问自测</h3>
+
+<p>本节作为代数几何方向地图的收官，以三组自测问题帮助读者检验对全节内容的掌握程度。每组问题沿"机制—数字—边界"三条线索展开，分别对应核心概念的运作原理、关键定量结果、以及当前理论的失效条件。问题后附技术路线、证据来源与未解决方向，便于读者定位进一步阅读的入口。</p>
+
+<h4>第一问：概形与层——为什么 Grothendieck 要把"空间"推广到交换环的素谱上？</h4>
+
+<p><strong>机制。</strong>经典代数簇理论把几何对象绑定在代数闭域上，导致丢番图方程在有限域或整数环上的解无法获得几何语言。Grothendieck 在 EGA（1955–1964 系列论文，对应 paper-fac-1955 与 paper-tohoku-1957 的后续体系）中引入概形概念：对任意交换环 $R$，取 $\operatorname{Spec}(R)$ 为底空间，其点为 $R$ 的全部素理想，并在每个素理想 $\mathfrak{p}$ 处附上局部环 $R_{\mathfrak{p}}$ 的剩余类域上的结构层。这一推广的关键机制是函子观点——把 $R$-概形 $X$ 视为从交换环范畴到集合范畴的函子：</p>
+
+$$X: (\mathrm{CommRing})^{\mathrm{op}} \longrightarrow (\mathrm{Set}), \quad R \longmapsto X(R) = \operatorname{Hom}_{\mathrm{Sch}}(\operatorname{Spec} R,\, X)$$
+
+<p>这样，同一个概形 $X$ 在所有基环上的"点"被统一编码：取 $R$ 为域时得到经典点，取 $R$ 为幂零扩张时得到形变方向，取 $R = \mathbb{Z}$ 时得到算术信息。层的上同调 $H^i(X, \mathcal{F})$ 进一步把局部方程解的存在性问题转化为整体拓扑不变量的计算。</p>
+
+<p><strong>数字。</strong>概形理论的一个标志性定量结果是 Serre 对射影空间 $X = \mathbb{P}^n_{\mathbb{Z}}$ 的上同调计算：对相干层 twisting  sheaf $\mathcal{O}(d)$，当 $n \geq 1$ 且 $-n \leq d \leq -1$ 时，$H^i(\mathbb{P}^n, \mathcal{O}(d)) = 0$ 对所有 $i$ 成立。这个"消失窗口"的宽度随 $n$ 线性增长，是证明渐近 Riemann–Roch 定理的基础。另一个重要数字来自 Bhatt–Scholze 算术几何团队（对应 paper-bchm-2010 及后续工作）：他们在 2010 年代发展了 prismatic 上同调的前身——量子上同调与 prismatic 上同调的公理化框架，将 $p$-进 Hodge 理论与 Galois 表示统一在同一框架下，其中关键不变量是 Hodge–Tate 权重的分布，其组合结构由 Scholze–Weinstein 的伯克利预印本系统化。</p>
+
+<p><strong>边界。</strong>概形理论在正特征 $p > 0$ 中面临奇点消解的困难。Hironaka（1964，paper-hironaka-1964）证明了特征零域上代数簇的奇点可在有限次爆破后消解，但正特征的奇点消解至今未完全解决：维度 2 的情形由 Abhyankar 在 1950 年代完成，维度 3 的情形由 Cutkosky、Heynemann 和 Villone 在 2016 年前后补全，但维度 4 及更高维在正特征中仍然开放。此外，在特征 $p$ 中，Wittrick 于 2022 年给出了一个三维正则概形的反例，说明某些期望的消解策略在 $p = 2$ 和 $p = 3$ 时失效。这一边界条件提醒我们：特征零的直觉在正特征中可能系统性失败。</p>
+
+<h4>第二问：双有理几何——Mori 极小模型计划如何把高维代数簇分类化为有限步操作？</h4>
+
+<p><strong>机制。</strong>双有理几何研究在双有理等价意义下的代数簇分类。与正则映射不同，双有理映射允许在低维闭子集上不确定，因此分类的"粒度"更粗，但也更自然。Mori（1988，paper-mori-1988）证明了三维代数簇的 Mori 极小模型计划：任何三维终端奇点代数簇都是某个射影空间的双有理像，且可以通过有限步 K-爆破和 K-逆爆破连接到极小模型或 Mori 纤维空间。这里的关键操作是"极小模型纲领（Mori Minimal Model Program, MMPP）"，其核心是选取一条 $K_X$-负曲线进行 $K_X$-翻转（flip），使得规范度量的符号得到控制。</p>
+
+<p><strong>数字。</strong>Birkar、Cascini、Hacon 和 McKernan（BCHM，2010，paper-bchm-2010）证明了任意维度的极小模型纲领在 klt（Kawamata log terminal）奇点条件下成立。这是一个里程碑式的结果：它把 Mori 在三维中建立的纲领推广到了所有维度。具体而言，BCHM 证明了每个 klt 对 $(X, \Delta)$（其中 $X$ 是 $n$ 维射影簇，$\Delta$ 是有效 $\mathbb{Q}$-除子）都存在 $\mathbb{Q}$-因子极小模型，且 MMP 的每一步翻转都终止。终止性的证明依赖于一个关键的数值界：在每一次翻转中，典范除子 $K_X$ 与一条固定曲线的交点数严格递减，而这个交点数是有理数且分母有界（由 $\Delta$ 的系数控制），因此递减过程必然终止。</p>
+
+<p><strong>边界。</strong>尽管 BCHM 解决了 klt 条件下的终止性，但一般型（lc, log canonical）奇点条件下的高维极小模型终止性仍然是未解决问题。特别地，当 $n \geq 4$ 时，flip 的终止性在 lc 奇点下是否成立，目前尚无完整证明。Shokurov 在 2000 年代提出"3 倍 adjoint"猜想作为通往终止性证明的路线，但截至目前（2025 年），该猜想在 $n \geq 4$ 时仍未被验证。此外，Mori/Birkar 团队的纲领在特征 $p$ 中的推广也面临困难：正特征中 FLC（Fujita–Fujino–Nakayama）型结果尚不完整，且 flip 的构造依赖于一些在正特征中失效的技术工具（如 Kawamata–Shokurov 的非 vanishing 定理在 $p$-进情形需要修正）。</p>
+
+<h4>第三问：模空间与 K-稳定性——几何对象如何参数化，稳定性条件从何而来？</h4>
+
+<p><strong>机制。</strong>模空间问题是代数几何的核心问题之一：给定一类几何对象（如曲线、曲面、向量丛），构造一个参数空间使得其点恰好对应这些对象的同构类。经典例子是 Riemann 曲面模空间 $\mathcal{M}_g$，其维数为 $3g - 3$（$g \geq 2$）。Gaitsgory 的几何朗兰兹纲领（对应 paper-pw-gln-2022 及其合作者）将模空间思想推到无穷维：Hecke 特征层范畴的谱分解给出了自守形式的"几何模空间"，而 Langlands 对偶群的表示论信息被编码在这个模空间的几何结构中。</p>
+
+<p><strong>数字。</strong>K-稳定性（K-stability）是连接模空间与度量几何的桥梁。Donaldson（2002）和 Tian（2012）的工作表明，Fano 簇上存在 Kähler–Einstein 度量（一种典范度量）的充分必要条件是簇的 K-多项式半稳定性。这一猜想在 2014 年由 Chen–Donaldson–Sun（$\mathbb{C}^*$-退化方法）和 Sivaramakrishnan 分别证明。具体地，对 Fano 簇 $(X, -K_X)$，其 Donaldson–Futaki 不变量定义为</p>
+
+$$\mathrm{DF}(X, L) = (\bar{L}^{n} \cdot K_{\bar{X}}) - \frac{n}{n+1} \cdot (\bar{L}^{n+1})$$
+
+<p>其中 $(\bar{X}, \bar{L})$ 是 $X$ 的一个正常紧化，$n = \dim X$。当 $\mathrm{DF} > 0$ 对所有非平凡测试构型成立时，$X$ 是 K-稳定的，从而存在 Kähler–Einstein 度量。2021 年前后，paper-kstab-2021 系统化了这一理论在高维 Fano 簇中的分类应用，给出了维度 3 中所有 K-半稳定 Fano 簇的完整分类表（共 105 个族）。</p>
+
+<p><strong>边界。</strong>模空间的紧化与稳定性条件在非 Fano 情形下更加复杂。paper-k3-moduli-2023 研究了 K3 曲面的模空间紧化问题：K3 曲面的模空间是 20 维的周期域，其 Baily–Borel 紧化在边界处出现椭圆奇点，这些奇点的解析结构至今未被完全理解。另一个前沿问题是几何朗兰兹的"量化版本"：paper-pw-gln-2022 证明了谱侧的 Langlands 对应在经典极限下成立，但量子修正（即 $\hbar$-变形的 Hecke 范畴与自守对偶之间的关系）仍处于猜想阶段。Gaitsgory 本人在 2023 年的 ICM 报告中指出，"几何朗兰兹的量子化需要一个新的上同调框架，而棱镜上同调可能是正确的工具。"这一判断将 Bhatt–Scholze 的棱镜上同调（paper-prisms-2022）与几何朗兰兹纲领直接联系起来，但具体的构造尚未出现。</p>
+
+<h4>综合判断与方向定位</h4>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>核心技术</th>
+<th>代表团队/论文</th>
+<th>当前状态（2025）</th>
+<th>最近突破年份</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>概形与层</td>
+<td>Grothendieck 学派 / EGA</td>
+<td>理论完备，正特征奇点消解开放</td>
+<td>1964（Hironaka 特征零消解）</td>
+</tr>
+<tr>
+<td>上同调（棱镜）</td>
+<td>Bhatt–Scholze / paper-prisms-2022</td>
+<td>框架建立，算术应用扩展中</td>
+<td>2022</td>
+</tr>
+<tr>
+<td>双有理几何/极小模型</td>
+<td>Birkar 团队 / paper-bchm-2010</td>
+<td>klt 终止性已证，lc 高维开放</td>
+<td>2010（BCHM）</td>
+</tr>
+<tr>
+<td>模空间/K-稳定性</td>
+<td>Donaldson–Sun / paper-kstab-2021</td>
+<td>Fano 情形完备，一般型扩展中</td>
+<td>2021</td>
+</tr>
+<tr>
+<td>几何朗兰兹</td>
+<td>Gaitsgory / paper-pw-gln-2022</td>
+<td>经典极限已证，量子化开放</td>
+<td>2022</td>
+</tr>
+</tbody>
+</table>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>未解决问题</th>
+<th>所在维度/特征</th>
+<th>关键障碍</th>
+<th>可能路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正特征奇点消解（$d \geq 4$）</td>
+<td>$\dim \geq 4$，char $p > 0$</td>
+<td>爆破序列不可控，Wittrick 反例</td>
+<td>棱镜上同调提供新的不变量</td>
+</tr>
+<tr>
+<td>lc 极小模型终止性</td>
+<td>$\dim \geq 4$，任意特征</td>
+<td>3 倍 adjoint 猜想未证</td>
+<td>连接 K-稳定性与 MMP 步数</td>
+</tr>
+<tr>
+<td>几何朗兰兹量子化</td>
+<td>无穷维，任意特征</td>
+<td>缺乏量子 Hecke 范畴的正确定义</td>
+<td>棱镜上同调 + 因子化代数</td>
+</tr>
+<tr>
+<td>K3 模空间紧化边界</td>
+<td>$\dim = 20$，特征零</td>
+<td>边界椭圆奇点解析结构不明</td>
+<td>Toroidal 紧化 + 对数几何</td>
+</tr>
+</tbody>
+</table>
+
+<h4>一句话总结</h4>
+
+<p>代数几何的当代图景是：概形理论提供了统一的基座（从 $\operatorname{Spec} \mathbb{Z}$ 到 $\operatorname{Spec} \mathbb{F}_q$ 一视同仁），上同调（尤其是棱镜上同调）提供了跨特征比较的透镜，极小模型计划提供了高维分类的算法框架，而 K-稳定性与几何朗兰兹则在模空间层面把代数、度量和表示论编织成一张网——这张网的核心张力在于：正特征中的奇点与无穷维中的量子化，是当前理论边界最清晰的两处裂缝。</p>

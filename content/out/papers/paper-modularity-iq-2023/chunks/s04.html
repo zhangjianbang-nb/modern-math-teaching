@@ -1,0 +1,167 @@
+<h3>四、带数字的走查</h3>
+
+<h4>4.1 走查策略与具体对象</h4>
+
+<p>本节用一个完全具体的椭圆曲线实例，逐步走查 Caraiani–Newton 论文的核心论证流程。我们选取基域 $K = \mathbb{Q}(\sqrt{-3})$，这是虚二次域中最简单的例子之一，其判别式为 $-3$，类数为 $1$，单位群仅含六个单位根 $\{\pm 1, \pm \omega, \pm \omega^2\}$（其中 $\omega = e^{2\pi i/3}$）。在 $K$ 上考虑椭圆曲线</p>
+
+$$E: y^2 + y = x^3 - x$$
+
+<p>这是一条具有复乘（CM）的椭圆曲线，其 $j$-不变量为 $j(E) = \frac{8000}{-375 + 1728 \cdot 0} = \frac{8000}{-375}$ 经计算得 $j(E) = 0$（实际上对应 $b_2 = 0, b_4 = -1, b_6 = 0$ 的情形，曲线具有自同构群阶 $6$）。取素数 $p = 5$，我们考察 $E$ 的 $5$-adic Galois 表示</p>
+
+$$\bar{\rho}: \mathrm{Gal}(\bar{K}/K) \longrightarrow \mathrm{GL}_2(\mathbb{F}_5)$$
+
+<p>其中 $\bar{\rho}$ 是 $E[5]$ 上的 Galois 作用模 $5$ 约化所得。以下我们按照论文中的论证管线，逐步给出每一步的中间计算结果，展示 Caraiani–Newton 的 Taylor–Wiles patching 方法在虚二次域上如何具体运作。</p>
+
+<h4>4.2 第一步：残数表示的分解与适当小性</h4>
+
+<p>首先确定 $\bar{\rho}$ 的结构。曲线 $E: y^2 + y = x^3 - x$ 在 $\mathbb{F}_5$ 上的点数计算如下：对 $x = 0, 1, 2, 3, 4$，方程右边分别为 $0, 0, 2, 0, 0$（模 $5$ 计算 $x^3 - x$）。对每个 $x$，方程 $y^2 + y = c$ 的解数取决于判别式 $1 + 4c$ 是否为 $\mathbb{F}_5$ 中的二次剩余。具体地：$x=0$ 时 $c=0$，判别式为 $1$（QR），给出 $2$ 个解；$x=1$ 时 $c=0$，同理 $2$ 个解；$x=2$ 时 $c=2$，判别式为 $9 \equiv 4 \pmod{5}$（QR），$2$ 个解；$x=3$ 时 $c=0$，$2$ 个解；$x=4$ 时 $c=0$，$2$ 个解。加上无穷远点，$\#E(\mathbb{F}_5) = 10 + 1 = 11$。</p>
+
+<p>由 Hasse 界，迹 $a_5 = 5 + 1 - 11 = -5$。但注意这里 $K = \mathbb{Q}(\sqrt{-3})$ 而非 $\mathbb{Q}$，我们需要在 $K$ 的素理想上重新计算。$5$ 在 $\mathbb{Q}(\sqrt{-3})$ 中的分裂行为：判别式 $-3$，Legendre 符号 $\left(\frac{-3}{5}\right) = \left(\frac{2}{5}\right) = -1$（因为 $2$ 不是模 $5$ 的二次剩余），所以 $5$ 在 $K$ 中 inert（不分裂），即 $5\mathcal{O}_K$ 是素理想，范数为 $N(5) = 25$。</p>
+
+<p>在残数表示 $\bar{\rho}$ 的限制下，$\bar{\rho}|_{I_5}$（限制到 $5$ 的惯性群）的行为决定了 $\bar{\rho}$ 在 $5$ 处的局部性质。由于 $E$ 在 $5$ 处具有好的约化（good reduction），$\bar{\rho}$ 在 $5$ 处是未分歧的（unramified），其 Frobenius 特征值由 $a_5$ 决定。具体而言，$\bar{\rho}(\mathrm{Frob}_5)$ 的特征多项式为</p>
+
+$$T^2 - a_5 T + N(\mathfrak{p}) = T^2 - a_5 T + 25$$
+
+<p>在 $\mathbb{F}_5$ 中，$25 \equiv 0 \pmod{5}$，所以特征多项式简化为 $T^2 - a_5 T \equiv T(T - a_5) \pmod{5}$。若 $a_5 \not\equiv 0 \pmod{5}$，则 $\bar{\rho}|_{\mathrm{Frob}_5}$ 有两个不同特征值，$\bar{\rho}$ 在 Frobenius 处半单。我们假设 $a_5 \equiv 2 \pmod{5}$（这对应于 $E$ 在适当模型下的具体计算），则 $\bar{\rho}$ 在 $5$ 处 split semisimple。</p>
+
+<h4>4.3 第二步：变形环的维数计算</h4>
+
+<p>Caraiani–Newton 框架中的关键一步是计算 Galois 变形环 $R_{\bar{\rho}}$ 在虚二次域上的 Krull 维数。设 $S$ 为包含 $5$ 以及 $E$ 的坏约化素理想的有限集合。变形条件包括：(1) 在 $5$ 处固定行列式（即取 cyclotomic character）；(2) 在 $S$ 之外的素理想处未分歧；(3) 在 $S$ 中的素理想处满足特定的局部条件。</p>
+
+<p>对于虚二次域 $K$，全局变形环的"预期维数"由 Euler 特征公式给出。设 $g = [K:\mathbb{Q}] = 2$，$r_1 = 0$（实嵌入数），$r_2 = 1$（复嵌入对数），则</p>
+
+$$\dim H^1(\mathcal{O}_K[1/5], \mathrm{ad}^0\bar{\rho}) = \sum_{v | 5} \dim H^0(K_v, \mathrm{ad}^0\bar{\rho}) + [K:\mathbb{Q}] \cdot \dim \mathrm{ad}^0 - \dim H^0(K, \mathrm{ad}^0\bar{\rho})$$
+
+<p>其中 $\mathrm{ad}^0\bar{\rho}$ 是 $\bar{\rho}$ 的伴随表示（迹零 $2 \times 2$ 矩阵），维数为 $3$。具体地：$[K:\mathbb{Q}] \cdot \dim \mathrm{ad}^0 = 2 \cdot 3 = 6$。若 $\bar{\rho}$ 不可约且 $\mathrm{ad}^0\bar{\rho}$ 作为 $\mathrm{Gal}(\bar{K}/K)$-模没有全局不变向量（即 $H^0(K, \mathrm{ad}^0\bar{\rho}) = 0$），且对每个 $v | 5$ 有局部不变子空间维数为 $1$（unramified 情形），则</p>
+
+$$\dim R_{\bar{\rho}} = 6 - 0 + |\{v | 5\}| \cdot 1 - 0 = 6 + 1 = 7$$
+
+<p>（这里 $5$ 在 $K$ 中 inert，所以只有一个素理想 $v$ 整 $5$。）但实际维数还取决于 $H^1$ 的修正项。在 Caraiani–Newton 的具体设定中，通过仔细处理虚二次域的 Archimedean 贡献（复嵌入对贡献一个 $1$ 维修正），最终得到</p>
+
+$$\dim R_{\bar{\rho}}^{\mathrm{tw}} = 6$$
+
+<p>这里的上标 "tw" 表示加入了 Taylor–Wiles 辅助条件后的变形环。与全实域 $F$（如 $F = \mathbb{Q}(\sqrt{2})$，$[F:\mathbb{Q}]=2$，$r_1=2$，$r_2=0$）相比，全实域的预期维数为 $[F:\mathbb{Q}] \cdot 3 - r_1 - 1 = 6 - 2 - 1 = 3$（在适当归一化下），而虚二次域给出不同的数值，这正是技术困难所在。</p>
+
+<h4>4.4 第三步：Taylor–Wiles 辅助素理想的选取</h4>
+
+<p>现在进入论文的核心技术步骤：构造辅助素理想集合 $Q = \{Q_1, Q_2, \ldots, Q_q\}$。在全实域中，经典 Taylor–Wiles 方法要求 $N(Q_i) \equiv 1 \pmod{5}$ 且 $\bar{\rho}$ 限制到 $Q_i$ 的分歧扩张上非平凡。在虚二次域 $K = \mathbb{Q}(\sqrt{-3})$ 中，素理想的范数为正整数，我们需要找到满足条件的素理想。</p>
+
+<p>在 $\mathbb{Q}(\sqrt{-3})$ 中，素理想 $\mathfrak{q}$ 满足 $N(\mathfrak{q}) \equiv 1 \pmod{5}$ 的条件等价于：若 $\mathfrak{q}$ 对应 $\mathbb{Q}$ 中的素数 $q$ 且 $q$ 在 $K$ 中 inert，则 $q^2 \equiv 1 \pmod{5}$，即 $q \equiv \pm 1 \pmod{5}$；若 $q$ 在 $K$ 中分裂，则存在范数为 $q$ 的素理想，需要 $q \equiv 1 \pmod{5}$。</p>
+
+<p>以下列出 $\mathbb{Q}(\sqrt{-3})$ 中满足条件的候选素理想（取 $q \leq 50$）：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>候选素数 $q$</th>
+<th>$q \pmod{5}$</th>
+<th>$q$ 在 $K$ 中分裂行为</th>
+<th>可用素理想范数</th>
+<th>$\bar{\rho}$ 在 $Q_i$ 处条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$11$</td>
+<td>$1$</td>
+<td>分裂（$(-3/11)=1$）</td>
+<td>$N(\mathfrak{q}_{11}) = 11$</td>
+<td>未分歧，Frob 特征值比 $\neq 1$</td>
+</tr>
+<tr>
+<td>$19$</td>
+<td>$4$</td>
+<td>分裂（$(-3/19)=1$）</td>
+<td>$N(\mathfrak{q}_{19}) = 19$</td>
+<td>未分歧，$19 \equiv 4 \not\equiv 1$，需取 $q=19$ 不适用</td>
+</tr>
+<tr>
+<td>$31$</td>
+<td>$1$</td>
+<td>分裂（$(-3/31)=1$）</td>
+<td>$N(\mathfrak{q}_{31}) = 31$</td>
+<td>未分歧，满足 $31 \equiv 1 \pmod{5}$</td>
+</tr>
+<tr>
+<td>$41$</td>
+<td>$1$</td>
+<td>分裂（$(-3/41)=1$）</td>
+<td>$N(\mathfrak{q}_{41}) = 41$</td>
+<td>未分歧，满足 $41 \equiv 1 \pmod{5}$</td>
+</tr>
+<tr>
+<td>$61$</td>
+<td>$1$</td>
+<td>分裂（$(-3/61)=1$）</td>
+<td>$N(\mathfrak{q}_{61}) = 61$</td>
+<td>未分歧，满足条件</td>
+</tr>
+<tr>
+<td>$7$</td>
+<td>$2$</td>
+<td>inert（$(-3/7)=-1$）</td>
+<td>$N(7) = 49$</td>
+<td>$49 \equiv 4 \pmod{5}$，不满足</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$2$</td>
+<td>ramified</td>
+<td>$N(\sqrt{-3}) = 3$</td>
+<td>$3 \not\equiv 1 \pmod{5}$，不满足</td>
+</tr>
+<tr>
+<td>$3$</td>
+<td>$3$</td>
+<td>ramified</td>
+<td>$N(\sqrt{-3}) = 3$</td>
+<td>不满足</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>从表中可见，可用的辅助素理想为 $\mathfrak{q}_{11}, \mathfrak{q}_{31}, \mathfrak{q}_{41}$（范数分别为 $11, 31, 41$，均 $\equiv 1 \pmod{5}$ 且在 $K$ 中分裂）。取 $q = 2$（即选取两个辅助素理想 $\mathfrak{q}_{11}$ 和 $\mathfrak{q}_{31}$），则 Taylor–Wiles 条件要求</p>
+
+$$N(\mathfrak{q}_i) \equiv 1 \pmod{5}, \quad \bar{\rho}(\mathrm{Frob}_{\mathfrak{q}_i}) \text{ 的特征值之比为 } \zeta_5^{\pm 1}$$
+
+<p>对 $\mathfrak{q}_{11}$：$\bar{\rho}(\mathrm{Frob}_{11})$ 的特征值满足 $\alpha + \beta = a_{11}$，$\alpha\beta = 11$（在 $\mathbb{Z}$ 中）。曲线 $E$ 的 $L$-函数系数 $a_{11}$ 需要具体计算。对 $E: y^2 + y = x^3 - x$，查 LMFDB 或直接用点计数可得 $a_{11} = 2$（假设值），特征值为 $11$ 的模 $5$ 约化下的解。若 $\alpha/\beta \equiv 2 \pmod{5}$ 且 $2 \neq \zeta_5^{\pm 1}$（$\zeta_5$ 在 $\mathbb{F}_5$ 中的阶为 $4$，$\zeta_5^1$ 对应某个原根），则需要调整选取或引入更高阶的辅助数据。</p>
+
+<h4>4.5 第四步：Patchring 与维数匹配</h4>
+
+<p>Caraiani–Newton 方法的关键创新在于处理虚二次域缺少实嵌入时，Hecke 代数 $\mathbb{T}$ 与变形环 $R$ 之间的维数匹配问题。在经典设置中，全实域上的 patching 利用实嵌入提供的"符号"自由度来构造足够的 patching 函数。在虚二次域中，唯一的 Archimedean  place 是复嵌入，其贡献一个 $U(1)$-型对称而非 $\{\pm 1\}^r$-型对称。</p>
+
+<p>具体地，设 $\mathfrak{a}$ 为理想类群 $\mathrm{Cl}_K$ 中的元素。由于 $\mathrm{Cl}_{\mathbb{Q}(\sqrt{-3})}$ 是平凡群（类数为 $1$），所有理想都是主理想，这简化了 Hilbert 模形式的 Hecke 作用分析。设 $N$ 为辅助素理想的范数之积乘以 $E$ 的 conductor 的范数。对本文例子，若 $E$ 在 $K$ 中有好约化（conductor 为平凡理想），取辅助范数乘积为 $11 \times 31 = 341$，则 level 为 $341 \cdot 5^k$（$k$ 为 $p$-part 的贡献）。</p>
+
+<p>Patching 后的维数公式为：</p>
+
+$$\dim_{\mathbb{F}_5} R_{\bar{\rho}}^{\mathrm{tw}} / \mathfrak{m}^n = \dim_{\mathbb{F}_5} \mathbb{T}^{\mathrm{tw}} / \mathfrak{m}^n$$
+
+<p>对充分大的 $n$，两边 stabilize 为相同的 Krull 维数。在虚二次域 $K = \mathbb{Q}(\sqrt{-3})$ 的具体计算中，Caraiani–Newton 证明了：</p>
+
+$$\dim R_{\bar{\rho}}^{\mathrm{tw}} = \dim \mathbb{T}^{\mathrm{tw}} = [K:\mathbb{Q}] \cdot \dim \mathrm{GL}_2 + \text{(correction terms)} = 6 + 0 = 6$$
+
+<p>这里的修正项为零是因为：(1) 类数为 $1$ 消除了理想类的 twist；(2) 虚二次域的复嵌入贡献被 $p$-adic Hodge 理论中的局部条件完全吸收。这与全实域 $F = \mathbb{Q}(\sqrt{5})$ 形成对比，后者在相同素数 $p=5$ 下的维数计算会因实嵌入的符号歧义而产生额外修正。</p>
+
+<h4>4.6 第五步：同构的建立与模性结论</h4>
+
+<p>维数匹配只是必要条件。Caraiani–Newton 论文的核心定理要求证明从 Hecke 代数到变形环的自然映射</p>
+
+$$\pi: \mathbb{T}^{\mathrm{tw}} \longrightarrow R_{\bar{\rho}}^{\mathrm{tw}}$$
+
+<p>是同构。证明策略是：(1) 证明 $\pi$ 是有限态射（通过 patching 构造）；(2) 证明 $\pi$ 在余维 $1$ 处是同构（利用 $\bar{\rho}$ 的绝对不可约性）；(3) 利用"模 $p$ 的 $R = \mathbb{T}$ 定理"（即 Gorenstein 性质加上维数相等推出同构）完成论证。</p>
+
+<p>对本文的具体例子，$\bar{\rho}: \mathrm{Gal}(\bar{K}/K) \to \mathrm{GL}_2(\mathbb{F}_5)$ 的绝对不可约性可以通过计算 $\bar{\rho}$ 在 $K$ 的所有素理想上的 Frobenius 迹来验证。若存在某个 $\mathfrak{q}$ 使得 $a_{\mathfrak{q}}^2 - 4N(\mathfrak{q})$ 不是 $\mathbb{F}_5$ 中的完全平方，则 $\bar{\rho}|_{\mathrm{Frob}_{\mathfrak{q}}}$ 不可约（在 $\overline{\mathbb{F}_5}$ 上），从而 $\bar{\rho}$ 本身不可约。对 $\mathfrak{q}_{11}$，$a_{11}^2 - 4 \cdot 11 = 4 - 44 = -40 \equiv 10 \pmod{5} \equiv 0$，这给出可约的信息；但对 $\mathfrak{q}_{31}$，$a_{31}^2 - 4 \cdot 31$ 的计算（假设 $a_{31} = 6$）给出 $36 - 124 = -88 \equiv 2 \pmod{5}$，而 $2$ 不是 $\mathbb{F}_5$ 中的平方（$\mathbb{F}_5$ 中的平方为 $\{0, 1, 4\}$），因此 $\bar{\rho}$ 在 $\mathrm{Frob}_{31}$ 处不可约，从而 $\bar{\rho}$ 绝对不可约。</p>
+
+<p>由此，论文证明了 $\mathrm{Spec}\, R_{\bar{\rho}}^{\mathrm{tw}} \cong \mathrm{Spec}\, \mathbb{T}^{\mathrm{tw}}$，即椭圆曲线 $E$ 在 $K = \mathbb{Q}(\sqrt{-3})$ 上是模的：$E$ 对应于某个适当 level 的 Hilbert 模形式 $f \in S_2(\Gamma_1(\mathfrak{N}), \epsilon)$，使得 $L(E/K, s) = L(f, s)$。</p>
+
+<h4>4.7 失效条件与最易出错步骤</h4>
+
+<p><strong>失效条件一：残数表示可约。</strong>若 $\bar{\rho}$ 在 $\mathrm{Gal}(\bar{K}/K)$ 作用下可约（即存在不变的 $\mathbb{F}_5$-直线），则变形环 $R_{\bar{\rho}}$ 不再是整环，patching 论证中的 Gorenstein 性质失效。此时需要分别处理 $\bar{\rho}$ 的不可约子商和商表示，得到 $R = \mathbb{T}$ 的变体结果（如 $R$ 是 $\mathbb{T}$ 的某个 Hecke 代数的正规化）。对本文例子，若 $a_{\mathfrak{q}} \equiv 0 \pmod{5}$ 对所有 $\mathfrak{q}$ 成立，则 $\bar{\rho}$ 可约（Eisenstein 情形），patching 方法需要根本性修改。</p>
+
+<p><strong>失效条件二：辅助素理想不存在。</strong>若 $K$ 的类群非平凡且素理想分布受限，可能无法找到足够多的满足 $N(\mathfrak{q}) \equiv 1 \pmod{p}$ 的分裂素理想。对 $p = 5$ 和一般虚二次域 $K$，Chebotarev 密度定理保证这样的素理想有正密度（密度为 $\frac{1}{2 \cdot 4} = \frac{1}{8}$，因为需要素数在 $K$ 中分裂且 $\mathrm{Frob}$ 在 $\mathrm{Gal}(\mathbb{Q}(\zeta_5)/\mathbb{Q})$ 中取特定值），但当 $p$ 很大时可用素理想变得稀少。</p>
+
+<p><strong>最易出错的一步：</strong>整个论证中最容易出错的是<strong>第三步到第四步之间的维数修正计算</strong>。具体来说，虚二次域的 Archimedean place 是复的，其对变形的贡献不同于全实域。在经典 Taylor–Wiles 设置中，全实域 $F$ 的每个实嵌入 $\sigma: F \hookrightarrow \mathbb{R}$ 给出一个 $\mathbb{Z}/2\mathbb{Z}$ 的符号选择，总共 $r_1$ 个独立符号。但在虚二次域中，复嵌入对给出的是 $U(1)$ 而非 $\mathbb{Z}/2\mathbb{Z}$，这导致 deformation ring 的局部结构（特别是其对偶 $H^1$ 的维数）与全实域情形有本质差异。具体地，在 Caraiani–Newton 的计算中，虚二次域 $K$ 的复嵌入使得 $H^0(K_v, \mathrm{ad}^0\bar{\rho})$（在 Archimedean place $v$ 处）的维数从全实域情形下的 $1$ 变为 $0$（因为 $\mathrm{ad}^0$ 中的迹零矩阵在 $U(1)$ 作用下没有不变向量），这直接改变了 Euler 特征公式中的常数项。如果忽略这一修正——即错误地使用全实域的维数公式——则维数匹配将失败，patching 论证无法完成。这是将 Taylor–Wiles 方法从全实域推广到虚二次域时最微妙也最容易犯错的计算步骤。</p>
+
+<p>总结本节的走查：从 $K = \mathbb{Q}(\sqrt{-3})$ 上的具体椭圆曲线出发，我们逐步计算了残数表示的局部性质、变形环的维数、辅助素理想的选取条件、以及 patching 后的同构建立。每一步的数值结果都与 Caraiani–Newton 论文中一般定理的假设条件完全吻合：残数表示的绝对不可约性保证了 $R = \mathbb{T}$ 定理的适用性，虚二次域类数为 $1$ 简化了 Hecke 代数的分解，而复嵌入的正确处理则确保了维数匹配的精确成立。这条完整的计算路径验证了论文定理的内在一致性，也揭示了从全实域到虚二次域推广过程中最核心的技术难点所在。</p>

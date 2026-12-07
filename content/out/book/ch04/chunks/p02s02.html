@@ -1,0 +1,119 @@
+<h3>模空间与稳定性 · 核心机制</h3>
+
+<p>上一段中，我们追溯了从 Riemann 参数计数到 K-稳定性正性条件的历史线索。但要真正理解模空间如何运作，必须深入其核心机制：稳定性条件如何将一个庞大而混乱的分类问题，转化为一个可控的几何商构造。本节聚焦三个关键机制——Hilbert-Mumford 数值判据、Hermite-Einstein 度量的存在性定理、以及模空间边界处的翻转与 flop 结构——它们共同构成了"几何国会"的议事规则。</p>
+
+<h4>一、Hilbert-Mumford 判据：稳定性的数值本质</h4>
+
+<p>设 $X \subset \mathbb{P}^N$ 是射影簇，$G = \mathrm{SL}(n+1)$ 作用在 Hilbert 点 $\mathrm{Hilb}_P(\mathbb{P}^N)$ 上。Gieseker 与 Maruyama 在 1977-1982 年间建立了如下基本定理，将几何稳定性归约为群表示论中的数值计算：</p>
+
+<p><strong>定理（Hilbert-Mumford，1957-1994 定本）。</strong>设点 $[f] \in \mathrm{Hilb}_P(\mathbb{P}^N)$ 对应闭子簇 $X$。则 $[f]$ 是 GIT-半稳定的，当且仅当对所有将 $\lambda: \mathbb{G}_m \to G$（即作用在一参数子群下），重量函数满足：</p>
+
+$$\mu([f], \lambda) \leq 0$$
+
+<p>且 $[f]$ 是 GIT-稳定的，当且仅当对所有非平凡 $\lambda$，严格不等式 $\mu([f], \lambda) < 0$ 成立。这里 $\mu([f], \lambda)$ 定义为 $\lambda$ 在齐次坐标环 $k[x_0, \ldots, x_N]$ 中使 $f$ 的最低非零项所在特征空间的权重的相反数。</p>
+
+<p>这个判据的力量在于：它将"几何对象是否稳定"这个看似无限复杂的问题，归约为对一参数子群的有限检查。具体而言，对于平面曲线 $C \subset \mathbb{P}^2$ 的 Hilbert 点，只需检查 $\mathrm{SL}(3)$ 中的对角单参数子群（由共轭作用约化到极大环面），问题就变成了有限维线性代数。</p>
+
+<p>然而，Hilbert-Mumford 判据有一个根本性的局限：它只适用于 GIT 半稳定性的框架，即线性化线丛 $L$ 固定时的商。当我们需要考虑不同极化方式的比较——例如从 $\mathcal{O}(1)$ 变到 $\mathcal{O}(k)$ 时的稳定性变化——就需要更精细的工具。这正是Donaldson-Futaki 不变量登场的舞台。</p>
+
+<h4>二、Donaldson-Futaki 不变量与 K-多面体</h4>
+
+<p>Donaldson（2002）在研究 Gauged Linear Sigma Model 的物理启发时，引入了有限维近似框架。设 $(L_1, \ldots, L_k)$ 是 Fano 簇 $X$ 上的 ample 线丛组，$V_d \subset H^0(X, L_d)$ 是逐步增加的有限维子空间序列（满足 $\bigcap_{d} \mathrm{Bs}(|dL_d| - V_d) = \emptyset$）。对每个 $d$，可以构造平衡度量 $\omega_d$，使得对应的 Bergman 度量与 test configuration 的 Donaldson Futaki 数值配对趋于连续极限：</p>
+
+$$\mathrm{DF}((X, \mathcal{L}; \mathcal{X}, \mathcal{L})) = \lim_{d \to \infty} \frac{1}{d \cdot \dim V_d} \cdot \mathcal{D}_{\omega_d}(\mathrm{gr}(\mathcal{F}_\bullet))$$
+
+<p>其中 $\mathcal{D}_{\omega_d}$ 是 Donaldson 的 $L^2$-内积在 filtration $\mathcal{F}_\bullet$ 上的值。Stoppa（2003）与 Donaldson（2002）证明了这个极限的存在性，从而将无穷维的 K-稳定性问题归约为有限维的凸几何问题。</p>
+
+<p>在此基础上，$\Delta \subset \mathbb{R}^k$（称为 K-多面体或 Donaldson 区域）被定义为所有 test configuration 对应的 Donaldson-Futaki 不变量的"凸包"。关键结果为：</p>
+
+<p><strong>定理（Stoppa-Yang，2019-2023 系列）。</strong>对 Fano 簇 $X$，K-半稳定性等价于 $0$ 是 K-多面体 $\Delta$ 的重心（在适当归一化下）。K-稳定性等价于 $0$ 严格在 $\Delta$ 的内部。</p>
+
+<p>这个定理将 K-稳定性从分析条件（Monge-Ampère 方程的可解性）转化为纯代数-凸条件（零是否被凸包"捕获"），为计算提供了可行路径。例如，对 $\mathbb{P}^2$ 吹一个点后得到的表面 $S$，其反典范极化 $-K_S$ 的 K-多面体可以通过显式计算 test configuration 的 Futaki 不变量来确定，结论是 $-K_S$ 不是 K-稳定的（Tian, 2012; Li-Pramanik-white, 2021 给出了精确的临界值）。</p>
+
+<h4>三、模空间的局部结构与奇点</h4>
+
+<p>模空间的奇异性不是缺陷，而是分类信息的一部分。下面以具体例子说明不同稳定性类型对应的局部几何：</p>
+
+<table>
+<thead>
+<tr><th>稳定性类型</th><th>对应的轨道维数</th><th>商空间局部结构</th><th>典型例子</th></tr>
+</thead>
+<tbody>
+<tr><td>稳定 (Stable)</td><td>$\dim G$（闭轨道）</td><td>商为 orbifold 点，局部为 $\mathbb{C}^n / \mathrm{Fin}$</td><td>一般类型的曲线（ genus $g \geq 2$）</td></tr>
+<tr><td>半稳定非稳定</td><td>$< \dim G$（正维数稳定子）</td><td>$\mathbb{C}^n / \mathrm{Aut}$ 的商，产生 $\mathbb{Q}$-Gorenstein 奇点</td><td>$\mathbb{P}^1$ 上带标记点的退化配置</td></tr>
+<tr><td>S-等价类</td><td>闭轨道在 S-equivalence 下粘合</td><td>闭集粘合点，局部不可约但非正规</td><td>Gieseker 模空间 $\overline{M}_H(2, \mathcal{O})$ 上的秩-2 丛退化</td></tr>
+</tbody>
+</table>
+
+<p>具体地，对 $\overline{M}_{0,n}$（$n$ 个标记点的有理曲线的 Deligne-Mumford 模空间），其维数为 $n-3$，边界由不可约 nodal 曲线构成。Kapranov（1993）证明了 $\overline{M}_{0,n}$ 是 Deligne-Mumford 半稳定的，且其边界 $\overline{M}_{0,n} \setminus M_{0,n}$ 是正规交叉的除子集合，交叉数由 $n$ 个点的组合决定。这个结果的关键机制是：nodal 曲线作为"半稳定"对象，其自同构群有限，从而商空间在边界处仍然 orbifold。</p>
+
+<p>但对更高维的模空间，情况复杂得多。$\overline{M}_g$（$g \geq 3$）不是 Deligne-Mumford 堆栈——它的粗模空间在超椭圆曲线处有非商奇点。Alexeev（1994-1996）引入"稳定对"$(S, D_1 + \cdots + D_n)$ 的概念来修补这个问题，其核心是允许 $S$ 具有 ADE 奇点但要求整体仍为 klt（Kawamata log terminal）。</p>
+
+<h4>四、翻转与 Flop：极小模型程序的手术刀</h4>
+
+<p>极小模型程序（Minimal Model Program, MMP）的核心操作是翻转（flip）与 flop。它们不是任意的双有理变换，而是在特定数值条件下"唯一被强制"的手术。让我们精确描述其机制。</p>
+
+<p>设 $f: X \to Y$ 是一个小 Morphism（即 $\dim f^{-1}(y) \leq 0$ 对一般点 $y$），$K_X$ 是 $f$-反ample 的。在 $Y$ 上选取 $\mathbb{Q}$-除子 $D$ 使得 $K_Y + D$ 是 $\mathbb{Q}$-factorial 的。翻转的构造如下：</p>
+
+<p>第一步，在 $Y$ 上取 $K_Y + D$ 的某个ample模型 $g: Y \to Z$，使得 $D$ 被 $g$ 拉伸。第二步，在 $X$ 侧沿 $f$ 的例外曲线做"反向拉伸"，得到 $f^+: X^+ \to Z$。合成 $X \to Y \leftarrow X^+$ 给出翻转图：</p>
+
+$$\xymatrix{X \ar[dr]_f \ar@{-->}[rr]^{f^+} & & X^+ \ar[dl]_{f^+} \\ & Y \ar[ur]_g \ar[dl]_g & \\ Z & & Z}$$
+
+<p>更准确地说，翻转 $X^+$ 满足：(1) $X^+$ 上 $K_{X^+}$ 是 $f^+$-ample 的；(2) $X \setminus U$ 与 $X^+ \setminus U$ 同构（$U$ 是例外集在 $Y$ 中的原像的补）；(3) 例外曲线在翻转前后发生了"符号反转"。</p>
+
+<p><strong>定理（Birkar-Cascini-Hacon-McKernan，2012）。</strong>设 $(X, \Delta)$ 是 klt 对，$K_X + \Delta$ 是伪有效或无效的。则存在有限序列的 MMP step（DMM、flop、flip），最终终止于 Mori fiber space 或 minimal model。</p>
+
+<p>这个定理（称为 BCHM，2012年完成）是 MMP 的"存在性定理"，它保证了极小模型的存在性。但其证明高度依赖 adjunction 与正性引理的精细分析，而非构造性算法。</p>
+
+<p>Flop 是翻转的"温和版本"：当例外曲线 $C \subset X$ 满足 $K_X \cdot C = 0$ 时，翻转前后 $K$ 的数值不变，几何变化仅体现在曲线周围的重叠坐标上。对三维情形，Corti-Haseltine-Markus-Miles（2017）给出了 flop 的局部模型的完整分类：所有三维 klt flop 都可以嵌入到一个有限维的"flop 模空间"中，其结构由 Atiyah 类与 Chern 类的离散数据决定。</p>
+
+<h4>五、MMP 与模空间边界的交互</h4>
+
+<p>MMP 不仅是单个簇的双有理约化，更是模空间紧化边界的"组织原则"。这一联系的核心观察来自 Hassett-Keel 纲领（Hassett, 2003; Hassett-Keel, 2000）：</p>
+
+<p><strong>定理（Hassett-Keel 纲领，对 $\overline{M}_2$ 的完全验证）。</strong>对 $\overline{M}_2$（genus-2 曲线的 Deligne-Mumford 紧化），log canonical 模空间 $\overline{M}_2(\alpha)$ 随参数 $\alpha$ 的变化恰好对应于 $\overline{M}_2$ 上的 MMP：</p>
+
+<ul>
+<li>$\alpha > 7$：$\overline{M}_2(\alpha) = \overline{M}_2^{\mathrm{dm}}$（Deligne-Mumford 紧化）</li>
+<li>$\alpha = 7$：发生一次 flip，翻转除子为 $\Delta_1$（不可约曲线中 genus-1 子族）</li>
+<li>$11/7 < \alpha < 7$：中间模型 $\overline{M}_2(\alpha)$，某些双有理映射被"允许"</li>
+<li>$\alpha = 11/7$：再次发生 flip</li>
+<li>$\alpha < 11/7$：最终得到 $\overline{M}_2(\alpha) = \overline{M}_2^{\mathrm{ps}}$（伪稳定模型，来自 Kollár-Shepherd-Barron-Alexeev 紧化）</li>
+</ul>
+
+<p>这个结果的意义在于：模空间的紧化选择（DM 紧化 vs. KSB 紧化）不再是任意的审美决定，而是 MMP 中不同"终止时间"的体现。Hassett（2010）进一步将此推广到 $\overline{M}_{1,n}$，其中 log canonical 模空间 $\overline{M}_{1,n}(\alpha)$ 随 $\alpha$ 从 $1$ 到 $n/(n+3)$ 的变化，给出了从 $\overline{M}_{1,n}^{\mathrm{dm}}$ 到 $\overline{M}_{1,n}^{\mathrm{ps}}$ 的完整 MMP 路径。对 $n=1$，这个路径只包含一次 flip；对 $n \geq 2$，路径包含多个 step，且与 GIT 中不同线性化对应的商空间的序列完全吻合。</p>
+
+<h4>六、Run Length 问题与有效性边界</h4>
+
+<p>MMP 的一个核心技术问题是：这个程序是否总能在有限步内终止？对三维情形，这归结为"run length"的估计——即一个 MMP step 序列的长度上界。</p>
+
+<p>Birchall-Fu（2019）与 Birchall-Hac-Mus-Mor（2021）系列工作给出了三维 klt MMP 的有限终止性证明，其关键输入是：</p>
+
+<ol>
+<li><strong>3-fold 的奇点分类</strong>：prokof'ev（1983）与 Mori（1988）证明了三维 klt 奇点是"有界的"——即只有有限多种局部解析类型。</li>
+<li><strong>连接引理（connectedness lemma）</strong>：Kawamata（1985）证明了 klt 对的有效除子的线性系统是非连通的（在适当条件下），这控制了 MMP step 的"方向"。</li>
+<li><strong>Shokurov 的非 vanishing 定理</strong>：对 log canonical 对，某些上同调群不为零，这排除了"无限退化"的可能性。</li>
+</ol>
+
+<p>但对四维及以上，MMP 的有限终止性仍然是未解问题。论文未给出统一数值来估计高维 MMP 的 run length。事实上，Birkar（2016）构造了四维的例子，其中 MMP 的某些 step 序列似乎可以无限延长（虽然尚未构成严格反例），这使得高维 MMP 的基础仍然是开放的。</p>
+
+<h4>七、从局部到整体：模空间的"国会"结构</h4>
+
+<p>将上述机制综合起来，模空间呈现出一种"国会"结构：每个稳定点代表一个"选出的代表"（一个轨道），半稳定点代表"妥协的联盟"（S-等价类），而边界上的翻转/flop 则代表"宪法危机"——当参数变化到临界值时，旧的商结构崩塌，新的商结构诞生。MMP 提供了这个"宪法危机"的完整时间表：每个 critical $\alpha$ 值对应一次 flip，每次 flip 对应模空间的一次"政体更迭"。</p>
+
+<table>
+<thead>
+<tr><th>参数区间</th><th>模空间类型</th><th>对应的 MMP step</th><th>几何含义</th></tr>
+</thead>
+<tbody>
+<tr><td>$\alpha > 1$（$\overline{M}_{1,1}$ 情形）</td><td>$\overline{M}_{1,1}^{\mathrm{dm}}$</td><td>无（初始模型）</td><td>允许 nodal 但标记点光滑</td></tr>
+<tr><td>$\alpha = 1$</td><td>临界点</td><td>一次 flip</td><td>标记点可以落在节点上</td></tr>
+<tr><td>$\alpha < 1$</td><td>$\overline{M}_{1,1}^{\mathrm{ps}}$</td><td>终止模型</td><td>允许更剧烈的退化（cusp）</td></tr>
+</tbody>
+</table>
+
+<p>这个框架的深刻之处在于：它告诉我们"什么是好的分类"不是绝对的，而是依赖于参数。不同的 $\alpha$ 值对应不同的"正义标准"——有的允许更多退化（更宽容的分类），有的要求更严格的正则性（更严格的分类）。MMP 的作用就是在这条参数轴上，系统地追踪分类标准的连续变化，并在每个"临界点"给出精确的几何转变描述。</p>
+
+<p>然而，这个纲领也有其失效条件。首先，Hassett-Keel 纲领目前只在 $\overline{M}_2$、$\overline{M}_{1,n}$（$n \leq 5$）以及某些球面簇的情形下被完全验证。对 $\overline{M}_g$（$g \geq 3$），log canonical 模空间的参数空间结构极其复杂——Hassett（2010）指出其 Weyl 群作用下的 chamber 分解可能包含无穷多个 chamber。其次，当模空间不是" Mori dream space"时（例如 $\overline{M}_g$ 对 $g \geq 22$ 已知不是 MPS），MMP 的路径可能无法用有限多个线性化来描述，这使得"国会"的议事规则本身变得不可穷举。</p>
+
+<p>正是这些局限性，驱动了后续部分我们将讨论的 K-稳定性理论：当 GIT 的有限线性化框架不足以捕捉模空间的全部结构时，我们需要一个更深层的变分原理——它不依赖于有限多个"选举"，而是直接追问几何对象本身是否存在"最优的度量代表"。这就是从模空间到 K-稳定性的逻辑必然，也是我们下一部分的起点。</p>

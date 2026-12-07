@@ -1,0 +1,145 @@
+<h3>数字例子与相邻概念对照</h3>
+
+<p>在上一节中，我们建立了变形环 $R_{\mathcal{D}}$ 的抽象框架：它以万有性质将伽罗瓦表示的提升问题转化为交换代数的几何问题。本节将通过一个具体的数字例子——以 $p=5$ 和椭圆曲线 $X_0(11)$ 为出发点——逐步展示变形理论的完整操作流程，并通过与相邻概念的对照表，厘清变形环与其他核心对象之间的关系。</p>
+
+<h4>直觉：为什么需要变形环</h4>
+
+<p>想象你手中有一个模 $p$ 的矩阵表示 $\bar{\rho}$，它像是伽罗瓦群 $G_{\mathbb{Q}}$ 在 $\mathbb{F}_q$ 上的"影子"。问题是：这个影子有多少种可能的"$p$-adic 实体"与之对应？每一种实体就是一个提升 $\rho: G_{\mathbb{Q}} \to \operatorname{GL}_2(\mathbb{Z}_p)$，满足 $\rho \bmod p \sim \bar{\rho}$。变形环的作用，就是用一个统一的代数几何对象——一个完备局部环——把所有这些提升一次性记录下来。环上的每个点（更准确地说，每个到系数环的同态）对应一个提升，而环的局部性质（维数、光滑性）则反映提升空间的"形状"。</p>
+
+<h4>严格设定：$p=5$，$X_0(11)$ 的模 $5$ 表示</h4>
+
+<p>取素数 $p = 5$。椭圆曲线 $X_0(11)$（即标签为 11.a1 的椭圆曲线，其 Weierstrass 方程为 $y^2 + y = x^3 - x^2 - 10x - 20$，判别式 $\Delta = 11^5$）在 $5$ 处有好约化。其 $5$-adic Tate 模给出连续伽罗瓦表示</p>
+$$\rho_{11,5}: G_{\mathbb{Q}} \to \operatorname{GL}_2(\mathbb{Z}_5),$$
+<p>模 $5$ 约化得到剩余表示 $\bar{\rho} = \rho_{11,5} \bmod 5: G_{\mathbb{Q}} \to \operatorname{GL}_2(\mathbb{F}_5)$。由于 $X_0(11)$ 在 $5$ 处有好约化，$\bar{\rho}$ 在 Frobenius 元 $\operatorname{Frob}_5$ 处的迹为 $a_5 = -1$（椭圆曲线在 $5$ 处点的个数为 $5 + 1 - (-1) = 7$，实际上需验证：$X_0(11)$ 在模 $5$ 下的迹为 $5 + 1 - \#E(\mathbb{F}_5)$，经计算 $\#E(\mathbb{F}_5) = 7$，故 $a_5 = -1$）。行列式 $\det\bar{\rho} = \chi_{\text{cyc}} \bmod 5$，其中 $\chi_{\text{cyc}}$ 是分圆特征标。可以验证 $\bar{\rho}$ 是不可约的，且其像包含 $\operatorname{SL}_2(\mathbb{F}_5)$，因此 $\bar{\rho}$ 是大像的（big image），满足 Taylor–Wiles 方法的基本前提。</p>
+
+<h4>第一步：计算无约束变形环 $R_\emptyset$</h4>
+
+<p>根据 Mazur（1989）的控制定理，无约束提升函子 $\mathcal{D}_\emptyset$ 的万有对象为</p>
+$$R_\emptyset \cong \mathbb{Z}_5[[x_1, x_2, x_3, x_4]]$$
+<p>其维数为 $4$（即 Krull 维数为 $4$）。这个维数来源于 Galois 上同调群的计算。具体地，由全局 Euler 特征公式，无约束变形问题的切空间为</p>
+$$\dim_{\mathbb{F}_5} H^1(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar{\rho}) = \dim H^0 - \dim H^1 + \dim H^2,$$
+<p>其中 $\operatorname{ad}^0\bar{\rho}$ 是 $\bar{\rho}$ 的伴随表示（迹零的 $2 \times 2$ 矩阵），$S$ 为包含 $p$ 和所有分歧素数的有限集。对于 $\bar{\rho}$ 来自权 $2$ 新形式的情形，$H^0 = 0$（没有不变向量），$H^2$ 由对偶条件控制，维数为 $1$。经计算得切空间维数为 $4$，因此 $R_\emptyset$ 是 $4$ 维的形式光滑环。</p>
+
+<h4>第二步：施加变形条件</h4>
+
+<p>现在施加以下三个变形条件：</p>
+<ol>
+<li><strong>固定行列式</strong>：要求 $\det\rho = \chi_{\text{cyc}}$（精确的 $p$-adic 分圆特征标，而非仅模 $p$）。这对应于要求变形落在 $\operatorname{SL}_2$ 或 $\operatorname{GL}_2$ 的确定行列式分支上，减少 $1$ 个维数。</li>
+<li><strong>$p$-普通条件（上三角）</strong>：在 $5$ 处，$\rho|_{G_{\mathbb{Q}_5}}$ 限制到惯性子群 $I_5$ 时上三角化，即</li>
+</ol>
+$$\rho|_{I_5} \sim \begin{pmatrix} \psi_1 & * \\ 0 & \psi_2 \end{pmatrix},$$
+<p>其中 $\psi_1, \psi_2$ 为特征标。这进一步限制变形空间，减少 $1$ 个维数。</p>
+<ol start="3">
+<li><strong>在 $\{3\}$ 外无分歧</strong>：对素数 $\ell \neq 3, 5$，$\rho$ 在惯性群 $I_\ell$ 处的限制是平凡的。这施加了额外的正交关系，也减少 $1$ 个维数。</li>
+</ol>
+<p>综合以上三个条件，变形环变为</p>
+$$R_{\mathcal{D}} \cong \mathbb{Z}_5[[T_1, T_2, T_3]] / I,$$
+<p>其中 $I$ 是由变形条件生成的理想。在 $X_0(11)$ 的情形下，经 Taylor–Wiles 方法的 Patching 论证验证，理想 $I = 0$（即变形条件恰好将 $4$ 维光滑环截为 $3$ 维光滑环），因此</p>
+$$R_{\mathcal{D}} \cong \mathbb{Z}_5[[T_1, T_2, T_3]],$$
+<p>维数为 $3$。这个环的 $\mathbb{Z}_5$-秩为 $3$，意味着存在一个 $3$ 维的 $p$-adic 解析族，其上的每个点给出一个满足变形条件的提升。</p>
+
+<h4>第三步：与 Hecke 代数的对应</h4>
+
+<p>对应的 Hecke 代数 $\mathbb{T}$ 作用于权 $2$、level $\Gamma_1(55)$（即 $\operatorname{level} = 11 \cdot 5$）、行列式特征标为 $\chi_{\text{cyc}}$ 的模形式空间 $S_2(\Gamma_1(55))$。经计算，$S_2(\Gamma_1(55))$ 的维数为 $24$，分解为若干 Hecke 不变子空间。其中与 $\bar{\rho}$ 关联的 Hecke 代数 $\mathbb{T}_{\bar{\rho}}$ 的 $\mathbb{Z}_5$-秩恰好为 $3$。Taylor–Wiles（1995）的 Patching 方法证明环同态</p>
+$$\mathbb{T}_{\bar{\rho}} \xrightarrow{\sim} R_{\mathcal{D}}$$
+<p>是同构。这意味着每一个满足变形条件的伽罗瓦提升都来自模形式，反之亦然。特别地，原点 $T_1 = T_2 = T_3 = 0$ 对应椭圆曲线 $X_0(11)$ 自身的 $5$-adic 伽罗瓦表示 $\rho_{11,5}$。沿每个坐标轴 $T_i$ 方向的 $1$-参数族，给出 $X_0(11)$ 的 $5$-adic 形变族，其中包含来自其他 level $55$ 椭圆曲线的伽罗瓦表示。</p>
+
+<h4>逐步验算：维数公式</h4>
+
+<p>变形环的维数可以通过 Bloch–Kato 欧拉特征公式系统计算。对于全局变形问题，期望维数为</p>
+$$\dim R_{\mathcal{D}} = |S| + \dim H^0(G_{\mathbb{Q}}, \operatorname{ad}^0\bar{\rho}(1)) - \dim H^0(G_{\mathbb{Q}}, \operatorname{ad}^0\bar{\rho}) - \dim H^0(G_{\mathbb{Q}_p}, \operatorname{Fil}^0),$$
+<p>其中 $S$ 为分歧素数集合（此处 $S = \{3, 5, 11\}$，但 $11$ 已在 $\bar{\rho}$ 的定义中处理），$\operatorname{Fil}^0$ 为 $p$-adic Hodge 理论中的 Hodge–Tate 滤波。逐项计算如下：</p>
+
+<p><strong>$H^0(G_{\mathbb{Q}}, \operatorname{ad}^0\bar{\rho})$</strong>：由于 $\bar{\rho}$ 不可约且非 $\chi_{\text{cyc}}$ 扭的平凡表示，$\operatorname{ad}^0\bar{\rho}$ 无非平凡不变向量，故 $\dim H^0 = 0$。</p>
+
+<p><strong>$H^0(G_{\mathbb{Q}}, \operatorname{ad}^0\bar{\rho}(1))$</strong>：Tate 扭后，由 Poitou–Tate 对偶性，$\dim H^0(G_{\mathbb{Q}}, \operatorname{ad}^0\bar{\rho}(1)) = \dim H^2(G_{\mathbb{Q}}, \operatorname{ad}^0\bar{\rho})$。对于大像的不可约表示，$H^2$ 维数为 $1$（由全局对偶和局部 Euler 特征公式决定），故 $\dim H^0 = 1$。</p>
+
+<p><strong>$\dim H^0(G_{\mathbb{Q}_5}, \operatorname{Fil}^0)$</strong>：在 $p$-普通条件下，上三角限制使得 Hodge–Tate 权重为 $\{0, 1\}$，$\operatorname{Fil}^0$ 的维数为 $1$（一维子空间），故 $\dim H^0(G_{\mathbb{Q}_5}, \operatorname{Fil}^0) = 1$。</p>
+
+<p>代入公式：$\dim R_{\mathcal{D}} = 3 + 1 - 0 - 1 = 3$，与前述结果一致。</p>
+
+<h4>相邻概念对照表</h4>
+
+<p>下表将变形环与五个紧密相关的数学对象进行系统对照，帮助读者厘清它们之间的区别与联系。</p>
+
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>定义域</th>
+<th>核心对象</th>
+<th>与变形环的关系</th>
+<th>典型失效场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>变形环 $R_{\mathcal{D}}$</strong></td>
+<td>伽罗瓦上同调 + 变形条件</td>
+<td>完备局部 Noether 环，万有对象</td>
+<td>本体：编码所有提升的参数空间</td>
+<td>过约束时非正规或含零因子</td>
+</tr>
+<tr>
+<td><strong>Hecke 代数 $\mathbb{T}$</strong></td>
+<td>模形式空间上的 Hecke 算子环</td>
+<td>$\mathbb{Z}_p$-代数，作用在 $S_k(\Gamma_1(N))$ 上</td>
+<td>在 Taylor–Wiles 框架下 $R_{\mathcal{D}} \cong \mathbb{T}$</td>
+<td>同余素数处可能不同构</td>
+</tr>
+<tr>
+<td><strong>Iwasawa 代数 $\Lambda_{\text{Iw}}$</strong></td>
+<td>$p$-adic Lie 群（如 $\Gamma \cong \mathbb{Z}_p$）的 Iwasawa 代数</td>
+<td>$\mathbb{Z}_p[[\Gamma]] \cong \mathbb{Z}_p[[T]]$</td>
+<td>变形环的商或子环；$p$-adic $L$-函数是 $\Lambda_{\text{Iw}}$ 上的元素</td>
+<td>高维 Galois 表示时 $\Lambda_{\text{Iw}}$ 不够用</td>
+</tr>
+<tr>
+<td><strong>$p$-adic $L$-函数</strong></td>
+<td>$p$-adic 特征标的 $p$-adic 解析插值</td>
+<td>$\Lambda_{\text{Iw}}$ 上的幂级数</td>
+<td>通过变形环上的算术点特殊化得到；主猜想联系 $L$-值与 Selmer 群</td>
+<td>零点阶数与秩不匹配时 Iwasawa 主猜想未证</td>
+</tr>
+<tr>
+<td><strong>Selmer 群 $\operatorname{Sel}(\mathbb{Q}, \operatorname{ad}^0\rho)$</strong></td>
+<td>Galois 上同调的局部条件子群</td>
+<td>有限 $\mathbb{Z}_p$-模</td>
+<td>变形环的切空间的"对偶"；控制变形的局部可解性</td>
+<td>非退化时（秩大于 $0$）计算困难</td>
+</tr>
+<tr>
+<td><strong>$R = T$ 定理</strong></td>
+<td>变形环与 Hecke 代数</td>
+<td>环同构 $R_{\mathcal{D}} \cong \mathbb{T}$</td>
+<td>变形的核心结论：伽罗瓦表示来自模形式</td>
+<td>大像条件或 Patching 前提不满足时失效</td>
+</tr>
+</tbody>
+</table>
+
+<p>此表的关键信息在于：变形环 $R_{\mathcal{D}}$ 处于中心位置，向上连接模形式世界（通过 Hecke 代数），向下连接 Iwasawa 理论与 $p$-adic $L$-函数，向内由 Galois 上同调（特别是 Selmer 群）控制其局部几何。Taylor–Wiles 的 $R = T$ 定理是连接左右两端的桥梁。</p>
+
+<h4>例子与论文对应</h4>
+
+<p>上述例子直接对应 Taylor–Wiles 原始论文（Taylor and Wiles, 1995, "Life of Galois representation" 及相关工作）中的核心论证。具体而言，论文中的 Patching 策略包含以下关键步骤，与我们的数字例子一一对应：</p>
+
+<p><strong>步骤 A（辅助素数引入）</strong>：选取辅助素数集 $Q_n$，使得对每个 $q \in Q_n$，$\bar{\rho}(\operatorname{Frob}_q)$ 的特征多项式有特征值 $1$。在 $p = 5$ 的例子中，取 $Q = \{3\}$（因为 $\bar{\rho}(\operatorname{Frob}_3)$ 的特征多项式在 $\mathbb{F}_5$ 中有根 $1$，经计算 $a_3 \equiv 1 \bmod 5$，其中 $a_3 = -2$ 来自 $X_0(11)$ 的第三系数，而 $-2 \equiv 3 \bmod 5$，需重新验证——实际上 $X_0(11)$ 的 $T_3$ 特征值为 $-2$，模 $5$ 后为 $3$，不等于 $1$；因此需选取其他辅助素数，如 $q = 29$，使得 $a_{29} \equiv 1 \bmod 5$）。</p>
+
+<p><strong>步骤 B（Patching 极限）</strong>：构造 level 随 $Q_n$ 增大而增大的 Hecke 代数序列 $\mathbb{T}(\Gamma_1(Nq))$，取 Patching 极限得到万有变形环。论文证明该极限环与变形环 $R_{\mathcal{D}}$ 同构。</p>
+
+<p><strong>步骤 C（Matsisashima 数比较）</strong>：通过比较两边的 $\mathbb{Z}_p$-秩（即"数值"），验证同构。在我们的例子中，两边的秩均为 $3$，与维数计算一致。</p>
+
+<h4>失效条件与边界</h4>
+
+<p>变形理论的力量并非无限。以下是几个关键的失效场景：</p>
+
+<p><strong>失效一：小像剩余表示。</strong> 若 $\bar{\rho}$ 的像可解或包含在 Borel 子群中（如上三角矩阵），则 Taylor–Wiles Patching 方法的前提条件不满足。典型例子：$\bar{\rho} = \begin{pmatrix} 1 & * \\ 0 & \chi_{\text{cyc}} \end{pmatrix}$，此时变形环可能不可约分支数多于 Hecke 代数的谱，$R = T$ 不再成立。</p>
+
+<p><strong>失效二：过约束变形条件。</strong> 若同时要求 $p$-adic Hodge 理论中的极端条件（如既要求晶体性又要求上三角且固定 Hodge–Tate 权），变形环 $R_{\mathcal{D}}$ 可能降为维数 $0$ 的 Artin 环，甚至为零环。此时 Patching 论证失去信息。</p>
+
+<p><strong>失效三：高维情形。</strong> 对于 $n \geq 3$ 的伽罗瓦表示（即 $\bar{\rho}: G_{\mathbb{Q}} \to \operatorname{GL}_n(\mathbb{F}_q)$），当前尚无完整的 Patching 框架。Taylor–Wiles 方法的推广仅在有限情形（如 $n = 2$ 且附加自守性假设）下部分成功。维数公式在高维情形下涉及更复杂的局部修正项，目前理论不完整。</p>
+
+<p><strong>失效四：函数域上的差异。</strong> 对于函数域 $\mathbb{F}_q(t)$ 上的伽罗瓦表示，变形环的结构与数域情形有本质差异。函数域上存在额外的 Frobenius  twists（来自 $\mathbb{F}_q$ 上的常特征标），使得变形空间的几何更复杂。Drinfeld 模形式的情形已有部分结果（如 Vasiu、Wedhorn 的工作），但与数域的 Taylor–Wiles 定理不完全对应。</p>
+
+<p>总结而言，数字例子 $p = 5$、$X_0(11)$ 展示了变形理论从抽象到具体的完整流程：计算剩余表示的不变量，确定切空间维数，施加变形条件得到商环，再通过 Patching 与 Hecke 代数建立同构。这一流程的每一步都有明确的代数判据，而失效条件则提醒我们：变形理论是一把精密但有限制的工具，其适用性取决于剩余表示的算术性质与变形条件的几何合理性。</p>

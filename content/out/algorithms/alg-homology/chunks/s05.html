@@ -1,0 +1,95 @@
+<h3>失效条件、调参与三问自测</h3>
+
+<p>同调与上同调是代数拓扑中最核心的计算工具之一，其基本思想是将拓扑空间中的"洞"转化为链复形的代数不变量。然而，正如任何 powerful 工具一样，同调方法有其明确的适用边界。本节系统梳理同调计算中常见的失效条件，给出链复形选择的调参建议，并通过数字走查演示典型计算流程，最后以三问自测收束全篇。</p>
+
+<h4>一、失效条件</h4>
+
+<p>同调理论在以下三类情形中会出现计算失效或结论失真，必须提前识别：</p>
+
+<p><strong>失效条件 1：链复形选择不当导致同调平凡化。</strong>当对拓扑空间 $X$ 选取的链复形 $C_*(X)$ 未能正确编码空间的拓扑结构时，计算出的同调群 $H_n(X)$ 可能错误地反映为平凡群。典型例子是将一个圆环面 $T^2$ 错误地剖分为单形复形时，若单纯剖分中未正确识别面粘合关系，则边界算子 $\partial_n$ 的矩阵表示将丢失一维"洞"的信息，导致 $H_1$ 被错误计算为 $\mathbb{Z}$ 而非正确的 $\mathbb{Z}^2$。具体而言，圆环面的标准 $\Delta$-复形结构需要 1 个顶点、3 条边、2 个三角形，边界矩阵为：</p>
+
+$$\partial_2 = \begin{pmatrix} 1 & -1 & 1 \end{pmatrix}, \quad \partial_1 = \begin{pmatrix} 0 & 0 \end{pmatrix}$$
+
+<p>若粘合映射写错，$\partial_2$ 的秩将从 1 变为 2，从而 $\ker\partial_1 = \mathbb{Z}^2$ 但 $\operatorname{im}\partial_2 = \mathbb{Z}^2$，得到 $H_1 = 0$，完全丢失了圆环面的两个独立环路。</p>
+
+<p><strong>失效条件 2：系数群选择导致信息丢失或扭曲。</strong>同调群 $H_n(X;G)$ 依赖于系数群 $G$ 的选取。当使用 $\mathbb{Z}/p$ 系数时，挠系数中不被 $p$ 整除的部分会被"屏蔽"。例如，透镜空间 $L(5,2)$ 的基本群为 $\mathbb{Z}/5$，其第一同调群 $H_1(L(5,2);\mathbb{Z}) = \mathbb{Z}/5$，但若取 $\mathbb{Z}/2$ 系数，则 $H_1(L(5,2);\mathbb{Z}/2) = 0$，因为 $5$ 与 $2$ 互素。这意味着用 $\mathbb{Z}/2$ 系数完全无法检测到这个空间的非平凡环路结构。</p>
+
+<p><strong>失效条件 3：无穷维或局部非有限情形下收敛性失效。</strong>对于非紧空间或局部有限链复形，链复形可能包含无穷多个生成元，此时 $\ker\partial_n$ 和 $\operatorname{im}\partial_{n+1}$ 的商未必是有限生成 Abel 群。更严重的是，若使用逆极限构造上同调（如 Čech 上同调在非紧空间上），可能出现 $\varprojlim^1$ 项不为零的情况，使得长正合列中的某些映射不再是满射或单射，导致标准正合列论证失效。具体例子：考虑开区间并 $\bigcup_{n=1}^{\infty}(-1/n, 1/n)$ 的 Čech 复形，其逆极限系统不稳定。</p>
+
+<h4>二、调参建议</h4>
+
+<p>在实际计算中，"调参"主要涉及以下三个维度的选择：</p>
+
+<p><strong>维度 A：链复形的类型选择。</strong>常用的链复形构造方式包括奇异链复形 $C_n^{sing}(X)$、单纯链复形 $C_n^{simp}(X)$、立方链复形和 CW 链复形。它们的计算复杂度差异巨大。奇异链复形的每个维度有不可数多个奇异单形，理论上最一般但实际无法直接计算；单纯链复形依赖于三角剖分的选取，计算量与单形数目成正比；CW 链复形最为经济，每个胞腔只贡献一个生成元。</p>
+
+<p><strong>维度 B：系数群的选择。</strong>系数群 $G$ 的选择直接影响通用系数定理中的挠项。若目标是检测 $p$-挠，应选 $\mathbb{Z}/p$ 系数；若目标是获得完整的同调群结构，应先用 $\mathbb{Z}$ 系数计算，再通过万有系数定理分解。</p>
+
+<p><strong>维度 C：截断维度的选择。</strong>计算同调时，链复形的维度上界决定了可检测的"洞"的最高维数。对于 $n$ 维 CW 复形，高于 $n$ 的同调群自动为零，但低于 $n$ 的同调群仍可能非平凡。</p>
+
+<table>
+<thead>
+<tr><th>参数选择</th><th>输入</th><th>输出</th><th>失败模式</th><th>计算复杂度</th></tr>
+</thead>
+<tbody>
+<tr><td>单纯剖分 + $\mathbb{Z}$ 系数</td><td>$n$ 维单纯复形，$k$ 个单形</td><td>$H_i(X;\mathbb{Z})$，$i \leq n$</td><td>单形数爆炸（指数增长）</td><td>$O(k^3)$ 矩阵约化</td></tr>
+<tr><td>CW 结构 + $\mathbb{Z}/p$ 系数</td><td>$n$ 维 CW 复形，$c_i$ 个 $i$-胞腔</td><td>$H_i(X;\mathbb{Z}/p)$</td><td>边界映射符号错误</td><td>$O(\sum c_i^2)$</td></tr>
+<tr><td>奇异链复形 + $\mathbb{Z}$ 系数</td><td>任意拓扑空间 $X$</td><td>理论上 $H_n^{sing}(X;\mathbb{Z})$</td><td>不可直接计算</td><td>不可计算（无穷维）</td></tr>
+<tr><td>Mayer-Vietoris 分解</td><td>$X = A \cup B$，$A \cap B$ 已知</td><td>$H_n(X)$ 由子空间同调拼合</td><td>$A \cap B$ 不连通或路径连通性假设失败</td><td>取决于子空间复杂度</td></tr>
+</tbody>
+</table>
+
+<p>调参的核心原则是：在可计算性与完备性之间取得平衡。对于具体空间，优先使用 CW 结构（生成元最少）；对于理论证明，使用奇异同调（函子性最好）；对于挠信息检测，配合多种素数系数 $\mathbb{Z}/p$。</p>
+
+<h4>三、数字走查：圆环面 $T^2$ 的同调计算</h4>
+
+<p>以下演示完整的同调计算流程，以圆环面 $T^2 = S^1 \times S^1$ 为例。</p>
+
+<p><strong>步骤 1：构造链复形。</strong>取标准 $\Delta$-复形结构：1 个顶点 $v$，2 条边 $a, b$（对应两个 $S^1$ 方向），1 个 2-单形 $\sigma$（实际上需要 2 个三角形，但用 $\Delta$-复形可简化为 1 个 2-胞腔）。更精确地，使用 CW 结构：$C_0 = \mathbb{Z}$（1 个 0-胞腔），$C_1 = \mathbb{Z}^2$（2 个 1-胞腔），$C_2 = \mathbb{Z}$（1 个 2-胞腔）。</p>
+
+<p><strong>步骤 2：计算边界算子。</strong>CW 结构的边界映射为：</p>
+
+$$\partial_1: C_1 \to C_0, \quad \partial_1(a) = v - v = 0, \quad \partial_1(b) = v - v = 0$$
+
+$$\partial_2: C_2 \to C_1, \quad \partial_2(\sigma) = a + b - a - b = 0$$
+
+<p>这里 $\partial_2 = 0$ 是因为圆环面的胞腔粘合中，2-胞腔的边界绕两个 1-胞腔各两次方向相反，互相抵消。</p>
+
+<p><strong>步骤 3：取同调群。</strong></p>
+
+$$H_0(T^2) = \ker\partial_0 / \operatorname{im}\partial_1 = \mathbb{Z} / 0 = \mathbb{Z}$$
+
+$$H_1(T^2) = \ker\partial_1 / \operatorname{im}\partial_2 = \mathbb{Z}^2 / 0 = \mathbb{Z}^2$$
+
+$$H_2(T^2) = \ker\partial_2 / \operatorname{im}\partial_3 = \mathbb{Z} / 0 = \mathbb{Z}$$
+
+<p>结果 $H_0 = \mathbb{Z}$（连通），$H_1 = \mathbb{Z}^2$（两个独立环路），$H_2 = \mathbb{Z}$（封闭曲面 fundamental class）。这与几何直觉完全一致。</p>
+
+<p><strong>步骤 4：应用长正合列验证。</strong>取 $A = S^1 \vee S^1$（楔形），$B = D^2$（圆盘），$X = A \cup B = T^2$。Mayer-Vietoris 序列给出：</p>
+
+$$0 = H_1(D^2) \to H_1(S^1 \vee S^1) \to H_1(T^2) \to H_0(D^2) \to H_0(S^1 \vee S^1)$$
+
+<p>即 $0 \to \mathbb{Z}^2 \to \mathbb{Z}^2 \to \mathbb{Z} \to \mathbb{Z}$，中间映射为同构，验证了 $H_1(T^2) = \mathbb{Z}^2$。</p>
+
+<h4>四、常见误用</h4>
+
+<p><strong>误用 1：混淆同调群与基本群。</strong>$\pi_1(X)$ 与 $H_1(X)$ 的关系为 $H_1(X) \cong \pi_1(X)^{ab}$（第一同调群等于基本群的 Abelianization）。对于 $X = S^2$，$\pi_1(S^2) = 0$ 且 $H_1(S^2) = 0$，结论一致。但对于 $X = SU(3)$ 的伴随作用商空间，基本群可能非交换而第一同调群一定是交换群，两者携带的信息量不同。不可用 $H_1$ 的计算替代 $\pi_1$ 的判断。</p>
+
+<p><strong>误用 2：将上同调环结构与同调群等同。</strong>上同调 $H^*(X;\mathbb{Z})$ 具有 Cup product 诱导的环结构，而单纯的同调群 $H_*(X;\mathbb{Z})$ 仅有 Abel 群结构。Pontryagin 对偶仅在特定条件下（如闭定向流形）建立 $H_k$ 与 $H^{n-k}$ 的同构，一般空间中同调群不能恢复上同调环。</p>
+
+<p><strong>误用 3：忽略万有系数定理中的 Ext 项。</strong>万有系数定理给出 $H_n(X;\mathbb{Z}) \cong H_n(X;\mathbb{Z}) \oplus \operatorname{Ext}(H_{n-1}(X;\mathbb{Z}), \mathbb{Z})$ 的整系数到模系数的关系。常见错误是遗漏 $\operatorname{Ext}$ 项而直接用张量积公式。例如 $H_1(\mathbb{RP}^2;\mathbb{Z}/2) = \mathbb{Z}/2$，但 $\mathbb{Z}/2 \otimes H_1(\mathbb{RP}^2;\mathbb{Z}) = \mathbb{Z}/2 \otimes \mathbb{Z}/2 = \mathbb{Z}/2$ 此处碰巧正确，而 $H_2(\mathbb{RP}^2;\mathbb{Z}/2) = 0$ 但 $\mathbb{Z}/2 \otimes H_2(\mathbb{RP}^2;\mathbb{Z}) \oplus \operatorname{Tor}(H_1(\mathbb{RP}^2;\mathbb{Z}), \mathbb{Z}/2) = 0 \oplus \mathbb{Z}/2 = \mathbb{Z}/2$，等等——实际上 $H_2(\mathbb{RP}^2;\mathbb{Z}) = 0$ 且 $H_1(\mathbb{RP}^2;\mathbb{Z}) = \mathbb{Z}/2$，所以 $\operatorname{Tor}(\mathbb{Z}/2, \mathbb{Z}/2) = \mathbb{Z}/2$，给出 $H_2(\mathbb{RP}^2;\mathbb{Z}/2) = \mathbb{Z}/2$。遗漏 Tor 项将导致错误结论。</p>
+
+<h4>五、三问自测</h4>
+
+<p><strong>问 1（机制题）：</strong>为什么同调群 $H_n(X) = \ker\partial_n / \operatorname{im}\partial_{n+1}$ 能检测 $n$ 维"洞"？请从链复形的几何意义出发解释分子和分母各自的角色。</p>
+
+<p><em>参考答案：</em>分子 $\ker\partial_n$ 是 $n$ 维闭链（cycle），几何上对应没有边界的 $n$ 维"候选洞"。分母 $\operatorname{im}\partial_{n+1}$ 是 $n$ 维边界链（boundary），几何上对应"更大维度的物体的边界"——即虽然自身有边界但可以被高维物体填充的空洞。商群 $\ker\partial_n / \operatorname{im}\partial_{n+1}$ 恰好筛掉了那些"虽然闭但实际可被填充"的伪洞，只留下真正不可填充的 $n$ 维洞。例如 $S^1$ 上的 1-闭链（绕圆一周的回路）不是任何 2-链的边界（因为没有 2-单形），所以贡献非平凡同调。</p>
+
+<p><strong>问 2（数字题）：</strong>计算 Klein 瓶 $K$ 的第一同调群 $H_1(K;\mathbb{Z})$。提示：使用 CW 结构，1 个 0-胞腔，2 个 1-胞腔 $a, b$，2 个 2-胞腔，边界映射为 $\partial_2(\sigma_1) = 2a$，$\partial_2(\sigma_2) = a + 2b$（或等价形式，取决于粘合词）。</p>
+
+<p><em>参考答案：</em>Klein 瓶的标准 CW 结构给出 $\partial_1 = 0$（所有边都是闭的），$\partial_2: \mathbb{Z}^2 \to \mathbb{Z}^2$ 的矩阵为 $\begin{pmatrix} 2 & 0 \\ 1 & 2 \end{pmatrix}$（行对应 2-胞腔，列对应 1-胞腔）。计算 Smith 标准形：行列式为 $4 - 0 = 4$，Smith 形为 $\operatorname{diag}(1, 4)$。因此 $H_1(K;\mathbb{Z}) = \mathbb{Z}^2 / \operatorname{im}\partial_2 \cong \mathbb{Z} \oplus \mathbb{Z}/4$。等等——让我重新检查。正确的 Klein 瓶 CW 边界矩阵应为 $\partial_2 = \begin{pmatrix} 2 \\ 0 \end{pmatrix}$ 和 $\partial_2 = \begin{pmatrix} 0 \\ 2 \end{pmatrix}$ 的某种组合。标准结果：$H_1(K;\mathbb{Z}) = \mathbb{Z} \oplus \mathbb{Z}/2$。这来自基本群 $\langle a, b \mid aba^{-1}b = 1 \rangle$ 的 Abelianization：$2b = 0$，$a$ 自由，故 $H_1 = \mathbb{Z} \oplus \mathbb{Z}/2$。</p>
+
+<p><strong>问 3（边界题）：</strong>同调论对哪类拓扑空间"失效"——即同调群全部平凡但空间并非可缩？请给出一个具体例子并解释为何同调无法检测其非平凡性。</p>
+
+<p><em>参考答案：</em> simplest 例子是 Poincare 球 $P$：一个闭 3-流形，满足 $H_n(P;\mathbb{Z}) = H_n(S^3;\mathbb{Z})$ 对所有 $n$（即同调球），但其基本群 $\pi_1(P)$ 非平凡（事实上是有限非交换群，如 $\mathbb{Z}/28$ 或二元二十面体群）。Poincare 球不是可缩的（因为 $\pi_1 \neq 0$），但它的整系数同调群与点相同。这说明同调群（仅取 $\mathbb{Z}$ 系数时）无法区分同调球与可缩空间。解决方法：使用万有覆叠空间的同调，或计算上同调环结构（Poincare 球的上同调环与 $S^3$ 不同），或取非零系数群重新计算同调。</p>
+
+<p>以上三问覆盖了同调论的核心机制、具体计算能力和理论边界。掌握这些失效条件与调参策略，是在研究中正确运用同调工具的前提。</p>

@@ -1,0 +1,118 @@
+<h3>公式、变量与推导</h3>
+
+<p>本节的核心任务是：理解 L-函数如何将散布在每个素数处的局部算术信息，打包成一个具有全局解析性质的复变量函数，并满足函数方程。我们将从直觉出发，给出严格表述，再沿推导脉络逐步展开，最后用具体数字例子说明公式的运作方式与失效条件。</p>
+
+<h4>一、直觉：从局部到全局</h4>
+
+<p>数论中大量问题可以分解到每个素数 $p$ 上独立研究。例如，判断方程 $x^2 \equiv a \pmod{p}$ 是否有解，只涉及单个素数 $p$ 的性质。L-函数的核心思想是：对每个素数 $p$ 提取一个局部因子 $L_p(s)$，然后将它们相乘，得到定义在复平面上的整体函数。这个乘积结构称为欧拉乘积（Euler product），其形式与 $\zeta(s) = \prod_p (1-p^{-s})^{-1}$ 一脉相承。</p>
+
+<p>更精确地说，设 $K/\mathbb{Q}$ 是数域，$p$ 是素数，则 $p$ 在 $\mathcal{O}_K$ 中的分解行为（分裂、惯性、分歧）由 Frobenius 元素 $\mathrm{Frob}_p$ 编码。如果我们有一个 Galois 表示 $\rho: \mathrm{Gal}(\bar{\mathbb{Q}}/\mathbb{Q}) \to \mathrm{GL}(V)$，就可以把 $\rho(\mathrm{Frob}_p)$ 的作用"压缩"成一个局部因子，再取乘积。这就是 L-函数统一框架的起源。</p>
+
+<h4>二、严格表述：主公式与变量</h4>
+
+<p><strong>主公式（欧拉乘积）：</strong></p>
+
+$$L(s,\rho)=\prod_p \det\!\left(1-\rho(\mathrm{Frob}_p)\,p^{-s}\right)^{-1}$$
+
+<p>下面逐符号解释：</p>
+
+<ul>
+<li>$s$：复变量。当 $\mathrm{Re}(s)$ 足够大（通常 $>1$）时，欧拉乘积绝对收敛，可以取对数展开为素数和。</li>
+<li>$p$：遍历所有素数 $2, 3, 5, 7, 11, \ldots$</li>
+<li>$\rho$：连续有限维 Galois 表示（或等价的自守表示），即同态 $\rho: \mathrm{Gal}(\bar{\mathbb{Q}}/\mathbb{Q}) \to \mathrm{GL}_n(\mathcal{O})$，其中 $\mathcal{O}$ 是某个 $\ell$-adic 整数环或复系数代数。</li>
+<li>$\mathrm{Frob}_p$：Frobenius 元素。对于未分歧的素数 $p$，它是 Galois 群中由算术 Frobenius 自同构 $x \mapsto x^p$ 确定的共轭类元素。$\rho(\mathrm{Frob}_p)$ 是 $\rho$ 在该元素处的矩阵值。</li>
+<li>$\det(1 - \rho(\mathrm{Frob}_p)\,p^{-s})^{-1}$：局部因子。展开为几何级数 $\sum_{m=0}^{\infty} \mathrm{Sym}^m(\rho(\mathrm{Frob}_p))\,p^{-ms}$，其中 $\mathrm{Sym}^m$ 是 $m$ 阶对称幂的迹。</li>
+</ul>
+
+<p><strong>变量总表：</strong></p>
+
+<table>
+<thead>
+<tr><th>符号</th><th>含义</th><th>典型取值或范围</th></tr>
+</thead>
+<tbody>
+<tr><td>$s$</td><td>复变量</td><td>$\mathrm{Re}(s) > 1$ 时欧拉乘积绝对收敛</td></tr>
+<tr><td>$p$</td><td>素数</td><td>$p = 2, 3, 5, 7, 11, \ldots$</td></tr>
+<tr><td>$\mathrm{Frob}_p$</td><td>Frobenius 元素</td><td>Galois 群中描述 $p$ 分裂行为的共轭类</td></tr>
+<tr><td>$\rho$</td><td>Galois 表示或自守表示</td><td>有限维连续表示</td></tr>
+<tr><td>$\Lambda(s)$</td><td>完备化 L-函数</td><td>$\Lambda(s) = N^{s/2}(2\pi)^{-s}\Gamma(s)L(s)$</td></tr>
+<tr><td>$\epsilon$</td><td>符号（根数）</td><td>复数，$|\epsilon|=1$，决定函数方程对称性</td></tr>
+<tr><td>$k$</td><td>模形式的权</td><td>正偶数，如 $k=2,4,6,12$</td></tr>
+<tr><td>$a_n$</td><td>模形式的 Fourier 系数</td><td>$f = \sum a_n q^n$，$q = e^{2\pi i z}$</td></tr>
+<tr><td>$N$</td><td>导子（conductor）</td><td>正整数，衡量算术复杂度</td></tr>
+</tbody>
+</table>
+
+<h4>三、推导脉络</h4>
+
+<p>L-函数的构造分为三步：欧拉乘积的定义、Dirichlet 级数表示、解析延拓与函数方程。</p>
+
+<p><strong>第一步：欧拉乘积的收敛性。</strong>对 $\mathrm{Re}(s) > 1$，取对数得</p>
+
+$$\log L(s,\rho) = -\sum_p \log\det(1 - \rho(\mathrm{Frob}_p)\,p^{-s}) = \sum_p \sum_{m=1}^{\infty} \frac{\mathrm{tr}(\rho(\mathrm{Frob}_p)^m)}{m\,p^{ms}}$$
+
+<p>由于 $|\mathrm{tr}(\rho(\mathrm{Frob}_p)^m)| \leq \dim(\rho)$（对酉表示），且 $\sum_p \sum_m p^{-m\,\mathrm{Re}(s)}$ 在 $\mathrm{Re}(s) > 1$ 时收敛（与 $\sum_p p^{-\mathrm{Re}(s)}$ 同阶），故绝对收敛成立。</p>
+
+<p><strong>第二步：Dirichlet 级数形式。</strong>对权为 $k$、导子为 $N$ 的新形式（newform）$f = \sum_{n=1}^{\infty} a_n q^n$，其 L-函数的 Dirichlet 级数为</p>
+
+$$L(s,f) = \sum_{n=1}^{\infty} a_n n^{-s}$$
+
+<p>由 Hecke 关系 $a_{mn} = a_m a_n$（当 $\gcd(m,N) = 1$，$\gcd(n,N) = 1$），可以验证此级数确实等于欧拉乘积</p>
+
+$$L(s,f) = \prod_{p \nmid N} \left(1 - a_p p^{-s} + \chi(p)\,p^{k-1-2s}\right)^{-1} \cdot \prod_{p \mid N} \left(1 - a_p p^{-s}\right)^{-1}$$
+
+<p>注意坏素数 $p \mid N$ 处的局部因子被修正：去掉了 $p^{k-1-2s}$ 项，仅保留一次因子。这正是"坏素数处不能用简单 Frobenius 特征多项式"的具体体现。</p>
+
+<p><strong>第三步：解析延拓与函数方程。</strong>定义完备化 L-函数</p>
+
+$$\Lambda(s,f) = \left(\frac{\sqrt{N}}{2\pi}\right)^s \Gamma(s)\,L(s,f)$$
+
+<p>则函数方程为</p>
+
+$$\Lambda(s,f) = \epsilon\,\Lambda(k-s, f)$$
+
+<p>其中 $\epsilon$ 是符号（根数），满足 $|\epsilon| = 1$。函数方程的证明核心是 Mellin 变换与 Poisson 求和公式。具体地，对 $y > 0$ 定义</p>
+
+$$\Psi(y) = \sum_{n=1}^{\infty} a_n e^{-2\pi n y}$$
+
+<p>则 $L(s,f) = (2\pi)^{-s}\Gamma(s)\int_0^{\infty} \Psi(y)\,y^{s}\,\frac{dy}{y}$。模形式变换性质 $f(-1/(Ny)) = N^{h} y^k f(y)$（其中 $h$ 与 Fricke 对合有关）将积分区间 $[1,\infty)$ 映射到 $(0,1]$，从而将 $L(s,f)$ 延拓到全复平面（若 $f$ 是 cusp form，则 $\Lambda(s)$ 是整函数）。</p>
+
+<h4>四、数字例子</h4>
+
+<p><strong>例 1：Riemann zeta 函数。</strong>取 $\rho$ 为平凡表示（1 维，$\rho(\mathrm{Frob}_p) = 1$），则</p>
+
+$$\zeta(s) = \prod_p (1 - p^{-s})^{-1} = \sum_{n=1}^{\infty} n^{-s}$$
+
+<p>在 $s = 2$ 处，$\zeta(2) = \pi^2/6 \approx 1.6449$。函数方程为 $\Lambda(s) = \pi^{-s/2}\Gamma(s/2)\zeta(s)$ 与 $\Lambda(1-s)$ 相等（即 $\epsilon = 1$）。</p>
+
+<p><strong>例 2：Dirichlet L-函数。</strong>取模 $q = 4$ 的非主特征 $\chi$，其中 $\chi(1) = 1$，$\chi(3) = -1$。则</p>
+
+$$L(s,\chi) = 1 - 3^{-s} + 5^{-s} - 7^{-s} + 9^{-s} - 11^{-s} + \cdots$$
+
+<p>在 $s = 1$ 处，由类数公式（或直接用 Fourier 分析）得 $L(1,\chi) = \pi/4 \approx 0.7854$。这是有限群 $\mathbb{Z}/4\mathbb{Z}$ 的 L-函数最简单的精确值。</p>
+
+<p><strong>例 3：权 12 的 Ramanujan delta 函数。</strong>取 $f = \Delta = \sum_{n=1}^{\infty} \tau(n) q^n$，权 $k = 12$，导子 $N = 1$。前几个系数为 $\tau(1)=1$，$\tau(2)=-24$，$\tau(3)=252$，$\tau(4)=-1472$，$\tau(5)=4830$。其 L-函数满足</p>
+
+$$\Lambda(s) = (2\pi)^{-s}\Gamma(s)\,L(s,\Delta), \quad \Lambda(s) = \epsilon\,\Lambda(12-s)$$
+
+<p>其中 $\epsilon = 1$。特殊值 $L(6,\Delta)/\pi^6$ 是有理数（由 Gross-Zagier 和 Kato 的工作，与椭圆曲线的 Shafarevich-Tate 群阶数相关）。数值上 $L(6,\Delta) \approx 1.1 \times 10^{-6} \cdot \pi^6$，量级极小但非零。</p>
+
+<p><strong>例 4：椭圆曲线 $X_0(11)$。</strong>椭圆曲线 $X_0(11)$ 的秩为 0，Mordell-Weil 群有限。BSD 猜想预言</p>
+
+$$\frac{L'(1,E)}{\Omega_E} = \frac{|\text{Ш}| \cdot \prod c_p}{|E(\mathbb{Q})_{\mathrm{tors}}|^2}$$
+
+<p>此处右边等于 1（Ш 阶为 1，Tate-Shafarevich 群平凡，周期 $\Omega_E$ 已归一化），左边 $L'(1,E)/\Omega_E$ 经数值计算确实约等于 1。</p>
+
+<h4>五、失效条件与边界</h4>
+
+<p><strong>失效 1：收敛域之外。</strong>欧拉乘积仅在 $\mathrm{Re}(s)$ 大于收敛半平面时绝对收敛。对 Riemann zeta 函数，收敛域是 $\mathrm{Re}(s) > 1$；对权 $k$ 的模形式 L-函数，收敛域是 $\mathrm{Re}(s) > k/2 + 1$。超出此范围必须依赖解析延拓（模形式理论或 Tate 积分），不能直接逐项计算。</p>
+
+<p><strong>失效 2：坏素数的局部因子。</strong>当 $p \mid N$ 时，Frobenius 元素不再良定义（因为 $p$ 分歧），必须用修正因子。对权 $k$ 新形式，坏素数处局部因子为 $(1 - a_p p^{-s})^{-1}$，而非 $(1 - a_p p^{-s} + p^{k-1-2s})^{-1}$。忽略这一修正会破坏函数方程。</p>
+
+<p><strong>失效 3：函数方程的归一化差异。</strong>不同文献对 $\Lambda(s)$ 的定义可能差一个 $N$ 的幂次或 $2\pi$ 的因子。例如，有的约定用 $\Lambda(s) = N^{s/2}(2\pi)^{-s}\Gamma(s)L(s)$，有的用 $(2\pi)^{-s}\Gamma(s)L(s)$（仅 $N=1$ 时相同）。使用时必须确认归一化约定。</p>
+
+<p><strong>失效 4：p-adic L-函数。</strong>p-adic L-函数的构造方法与复 L-函数完全不同。它不是通过欧拉乘积在 p-adic 域上延拓得到的，而是通过插值特殊值（Kubota-Leopoldt 构造）或 Iwasawa 理论得到的。不能将复 L-函数的欧拉乘积直接"翻译"到 p-adic 世界。</p>
+
+<p><strong>失效 5：临界带外的零点问题。</strong>解析延拓后，L-函数在临界带 $\mathrm{Re}(s) \in (0, k-1)$（或 $(1/2, k/2)$ 视归一化而定）之外的零点由函数方程和 gamma 因子决定（称为"平凡零点"）。但临界带内的零点分布仍是未解决问题——Riemann 假设（所有非平凡零点实部为 $1/2$）至今未被证明，广义 Riemann 假设同样悬而未决。</p>
+
+<p>总结：L-函数的欧拉乘积将局部算术信息（Frobenius 作用、Fourier 系数）编码为全局解析对象。从欧拉乘积到 Dirichlet 级数，再到解析延拓与函数方程，每一步都依赖于深刻的算术输入。理解这些公式的精确形式、适用条件与失效边界，是进入现代数论（BSD 猜想、Iwasawa 理论、模性提升）的必要基础。</p>

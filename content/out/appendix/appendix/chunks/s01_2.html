@@ -1,0 +1,178 @@
+<h3>现代数学年表</h3>
+
+<p>本段为年表的第 2 部分，聚焦核心条目与对照表。第 1 部分已给出定义与起源背景，第 3 部分将讨论边界、争议与现代发展。此处所列条目以 1850–2000 年间的关键人物、论文、术语为主，辅以精确年份与原始文献名称，便于读者按图索骥。</p>
+
+<h4>一、分析学的严格化与公理化（1850–1930）</h4>
+
+<p>19 世纪中叶，分析学面临基础危机。柯西（Augustin-Louis Cauchy）在 1821 年出版的《分析教程》（<i>Cours d'Analyse</i>）中首次给出极限的代数式定义，但缺乏实数构造。魏尔斯特拉斯（Karl Weierstrass）在 1860 年代的教学讲义中引入 $\varepsilon$-$\delta$ 语言，确立了极限的严格表述：</p>
+
+<p>$$\lim_{n \to \infty} a_n = L \iff \forall\, \varepsilon > 0,\; \exists\, N \in \mathbb{N},\; \forall\, n > N:\; |a_n - L| < \varepsilon$$</p>
+
+<p>这一表述取代了此前依赖直觉的"无穷小"概念。戴德金（Richard Dedekind）于 1872 年在《连续性与无理数》（<i>Stetigkeit und irrationale Zahlen</i>）中通过切割（Dedekind cut）构造实数，定义了实数的完备性：实数集的任意非空有上界子集必有上确界。康托尔（Georg Cantor）同年发表基于基本序列的实数构造。两者方法不同但等价，标志着分析学基础的第一次系统化。</p>
+
+<p>1872 年，魏尔斯特拉斯构造了一个处处连续但处处不可微的函数：</p>
+
+<p>$$f(x) = \sum_{n=0}^{\infty} a^n \cos(b^n \pi x)$$</p>
+
+<p>其中 $0 < a < 1$，$b$ 为奇整数且 $ab > 1 + \frac{3}{2}\pi$。这一反例摧毁了"连续曲线除个别点外应光滑"的直觉信念，推动了分析严格化的紧迫性。</p>
+
+<p>勒贝格（Henri Lebesgue）于 1902 年出版《积分研究》（<i>Leçons sur l'intégration et la recherche des fonctions primitives</i>），建立了勒贝格积分理论。其核心思想是对值域而非定义域进行分割。若 $f$ 是非负可测函数，则</p>
+
+<p>$$\int_E f\, d\mu = \sup\left\{\int_E \varphi\, d\mu : 0 \leq \varphi \leq f,\; \varphi \text{ 为简单函数}\right\}$$</p>
+
+<p>勒贝格积分的可控收敛定理（控制收敛定理）使得极限与积分交换的条件大幅放宽：若 $f_n \to f$ 几乎处处成立且 $|f_n| \leq g$（$g$ 可积），则 $\lim \int f_n\, d\mu = \int f\, d\mu$。</p>
+
+<h4>二、代数结构的抽象化（1870–1930）</h4>
+
+<p>伽罗瓦（Évariste Galois）在 1832 年（去世前夜写就的备忘录）中引入群的概念来研究多项式方程的根式可解性。其核心判据为：多项式方程可用根式求解当且仅当其伽罗瓦群是可解群。具体而言，对于一般五次及以上方程，对称群 $S_n$（$n \geq 5$）不是可解群，因此不存在通用根式公式。这一结论直到 1930 年代才被诺特（Emmy Noether）和范德瓦尔登（Bartel van der Waerden）系统纳入抽象代数框架。</p>
+
+<p>诺特在 1920 年代发表了一系列奠基性论文，将"理想"概念从交换环推广到非交换代数。1927 年的《环中的理想系统》（<i>Abstrakte Begründung der kommutativen Idealtheorie</i>）统一了代数数论与不变量理论。她的学生范德瓦尔登 1930 年出版的《近世代数学》（<i>Moderne Algebra</i>）将群、环、域的理论公理化，成为第二代结构主义的宣言。</p>
+
+<p>以下对照表列出关键代数结构与定义年份：</p>
+
+<table>
+<thead>
+<tr><th>结构</th><th>关键人物</th><th>奠基文献</th><th>年份</th><th>核心公理</th></tr>
+</thead>
+<tbody>
+<tr><td>群（Group）</td><td>伽罗瓦、凯莱（Arthur Cayley）</td><td><i>On the theory of groups</i>（Cayley）</td><td>1854</td><td>封闭、结合、单位元、逆元</td></tr>
+<tr><td>环（Ring）</td><td>戴德金、诺特</td><td><i>Zahlringe</i>（Noether）</td><td>1921</td><td>加法交换群、乘法结合、分配律</td></tr>
+<tr><td>域（Field）</td><td>戴德金</td><td><i>Über die Definition durch algebraische Gleichungen</i></td><td>1894</td><td>交换环中非零元均可逆</td></tr>
+<tr><td>模（Module）</td><td>诺特</td><td><i>The theory of modules</i></td><td>1926</td><td> Abel 群上的环作用</td></tr>
+<tr><td>格（Lattice）</td><td>戴德金</td><td><i>Über zerlegbare Darstellungen</i></td><td>1897</td><td>偏序集中任意两元有上确界与下确界</td></tr>
+<tr><td>拓扑空间</td><td>豪斯多夫（Felix Hausdorff）</td><td><i>Grundzüge der Mengenlehre</i></td><td>1914</td><td>开集公理：任意并、有限交、含空集与全集</td></tr>
+</tbody>
+</table>
+
+<h4>三、集合论与基础数学（1874–1931）</h4>
+
+<p>康托尔 1874 年在《克雷尔杂志》（<i>Journal für die reine und angewandte Mathematik</i>）发表论文《关于全体实数集的代数性质》，首次证明实数集不可数。其证明采用对角线法：若将实数区间 $(0,1)$ 中的数排成序列，则可构造一个新数与序列中每个数都不同。1891 年他再次使用对角线论证证明幂集的幂次严格大于原集合的基数：</p>
+
+<p>$$|P(A)| > |A| \quad \text{对任意集合 } A$$</p>
+
+<p>由此推出基数层级：$|\mathbb{N}| = \aleph_0$，$|\mathbb{R}| = 2^{\aleph_0} = \aleph_1$（连续统假设，CH）。康托尔在 1878 年提出连续统假设：不存在基数严格介于 $\aleph_0$ 与 $2^{\aleph_0}$ 之间的集合。</p>
+
+<p>哥德尔（Kurt Gödel）1938 年证明 CH 与 ZFC 公理系统相容（相对相容性）：若 ZFC 一致，则 ZFC + CH 一致。科恩（Paul Cohen）1963 年用forcing方法证明 CH 独立于 ZFC：存在 ZFC 的模型使 CH 成立，也存在使 CH 不成立的模型。因此 CH 既不能被证明也不能被否证。</p>
+
+<p>哥德尔 1931 年的不完备性定理是第一不完备定理：任何包含皮亚诺算术的一致递归公理系统必存在不可证明的真命题。形式表述为：设 $T$ 为一致的、递归公理化的理论，能表示算术，则存在哥德尔句 $G_T$ 使得</p>
+
+<p>$$T \nvdash G_T \quad \text{且} \quad T \nvdash \neg G_T$$</p>
+
+<p>第二不完备定理进一步指出 $T \nvdash \text{Con}(T)$，即一致理论无法在自身内部证明自身的一致性。</p>
+
+<h4>四、几何学的革命（1870–1960）</h4>
+
+<p>黎曼（Bernhard Riemann）1854 年就职演讲《论作为几何学基础的假设》中定义了黎曼流形：局部同胚于 $\mathbb{R}^n$ 的光滑流形，配备黎曼度量 $g_{ij}$。度量的线元为</p>
+
+<p>$$ds^2 = \sum_{i,j} g_{ij}\, dx^i\, dx^j$$</p>
+
+<p>黎曼几何为 1915 年爱因斯坦的广义相对论提供了数学框架。度量的曲率由黎曼曲率张量 $R^i_{jkl}$ 刻画，里奇张量 $R_{jk} = R^i_{jki}$ 和标量曲率 $R = g^{jk} R_{jk}$ 由此派生。</p>
+
+<p>克莱因（Felix Klein）1872 年的爱尔兰根纲领（Erlangen Programm）将几何分类为不变量理论：给定变换群 $G$ 作用于空间 $X$，几何即研究 $G$-不变性质。欧几里得几何对应刚体运动群，射影几何对应射影线性群 $PGL(n+1)$，拓扑对应同胚群。</p>
+
+<p>格罗莫夫（Mikhail Gromov）1981 年的论文《双曲流形、群与多项式增长》开创了对称空间之外的一般度量几何研究。他引入 Gromov-Hausdorff 收敛和双曲空间（CAT($\kappa$) 空间）的概念，将几何群论与黎曼几何统一。</p>
+
+<h4>五、概率论与随机分析（1900–1965）</h4>
+
+<p>柯尔莫哥洛夫（Andrey Kolmogorov）1933 年出版《概率论的基本概念》（<i>Grundbegriffe der Wahrscheinlichkeitsrechnung</i>），以测度论为基础建立了概率论的公理体系。公理如下：设 $(\Omega, \mathcal{F}, P)$ 为概率空间，则</p>
+
+<p>$$P(\Omega) = 1, \quad P(A) \geq 0,\quad P\left(\bigcup_{i=1}^{\infty} A_i\right) = \sum_{i=1}^{\infty} P(A_i) \text{（对互不相交的 } A_i\text{）}$$</p>
+
+<p>伊藤清（Kiyoshi Itô）1944 年发表《随机积分在随机微分方程中的应用》，建立了伊藤积分与伊藤引理。对于维纳过程 $W_t$ 和光滑函数 $f$，伊藤引理为</p>
+
+<p>$$df(W_t) = f'(W_t)\, dW_t + \frac{1}{2} f''(W_t)\, dt$$</p>
+
+<p>这与经典链式法则的区别在于多出 $\frac{1}{2} f'' \, dt$ 项，源于布朗运动的二次变差 $[W]_t = t$。伊藤 calculus 成为金融数学（Black-Scholes 方程）和随机控制理论的核心工具。</p>
+
+<h4>六、计算机科学中的数学（1936–2000）</h4>
+
+<p>图灵（Alan Turing）1936 年的论文《论可计算数》（<i>On Computable Numbers</i>）定义了图灵机，证明了停机问题不可判定。哥德尔 1934 年的递归函数与图灵 1936 年的 $\lambda$-演算、波斯特（Emil Post）1936 年的正规系统，三者被 Church-Turing 论题证明等价，确立了"可计算"的精确含义。</p>
+
+<p> Cook（Stephen Cook）1971 年发表《证明系统的复杂度》，证明 SAT 问题是 NP-完全的，奠定了计算复杂性理论。Karp 同年列出 21 个 NP-完全问题。NP-完全性的判定标准为：问题属于 NP 且多项式时间可归约到 SAT。此后数千个问题被证明 NP-完全，形成了著名的 P vs NP 开放问题。</p>
+
+<p>以下对照表列出计算复杂性核心类及其关系：</p>
+
+<table>
+<thead>
+<tr><th>复杂性类</th><th>定义（资源约束）</th><th>典型完备问题</th><th>已知关系</th></tr>
+</thead>
+<tbody>
+<tr><td>P</td><td>确定性图灵机多项式时间</td><td>最短路、排序</td><td>$\text{P} \subseteq \text{NP}$</td></tr>
+<tr><td>NP</td><td>非确定性图灵机多项式时间</td><td>SAT、团（Clique）</td><td>$\text{NP} \subseteq \text{PSPACE}$</td></tr>
+<tr><td>PSPACE</td><td>多项式空间图灵机</td><td>广义地理博弈</td><td>$\text{NP} \subseteq \text{PSPACE} \subseteq \text{EXP}$</td></tr>
+<tr><td>BPP</td><td>概率多项式时间，错误率 $< 1/3$</td><td>素性检验</td><td>$\text{BPP} \subseteq \text{PSPACE}$；是否 $\text{BPP} = \text{P}$ 未知</td></tr>
+<tr><td>NP-hard</td><td>至少与 NP 中所有问题一样难</td><td>TSP、图着色</td><td>不要求属于 NP</td></tr>
+</tbody>
+</table>
+
+<h4>七、数论的核心里程碑（1801–1995）</h4>
+
+<p>高斯（Carl Friedrich Gauss）1801 年的《算术研究》（<i>Disquisitiones Arithmeticae</i>）系统引入同余记号 $a \equiv b \pmod{m}$，并证明二次互反律。狄利克雷（Peter Gustav Lejeune Dirichlet）1837 年证明算术等差数列中含无穷多素数：对互素的 $a, d$，级数</p>
+
+<p>$$\sum_{\substack{p \text{ 素数} \\ p \equiv a \pmod{d}}} \frac{1}{p}$$</p>
+
+<p>发散。其证明依赖 L-函数 $L(s, \chi) = \sum_{n=1}^{\infty} \chi(n) n^{-s}$ 在 $s = 1$ 处不为零。</p>
+
+<p>黎曼 1859 年的论文《论小于给定值的素数个数》提出黎曼假设（RH）：$\zeta(s) = 0$ 的所有非平凡零点的实部均为 $1/2$。等价地，素数计数函数 $\pi(x)$ 满足</p>
+
+<p>$$|\pi(x) - \text{Li}(x)| < \frac{1}{8} \sqrt{x} \ln x \quad \text{对所有 } x > 2$$</p>
+
+<p>其中 $\text{Li}(x) = \int_2^x \frac{dt}{\ln t}$。RH 至今未解决，是千禧年七大问题之一。</p>
+
+<p>怀尔斯（Andrew Wiles）1995 年在《数学年刊》（<i>Annals of Mathematics</i>）发表两篇论文，证明费马大定理：对 $n > 2$，方程 $x^n + y^n = z^n$ 无正整数解。证明路线为：假设存在椭圆曲线的非平凡半稳定表示（Frey 曲线），利用 Ribet 定理（1986 年）将其与模形式联系，再通过模性提升定理（Wiles 与 Taylor 合作完成）导出矛盾。</p>
+
+<h4>八、拓扑学与微分几何的交汇（1900–1980）</h4>
+
+<p>庞加莱（Henri Poincaré）1904 年提出庞加莱猜想：单连通的闭 3-流形同胚于 $S^3$。该猜想在 4 维以下由纽结理论处理，在高维由斯梅尔（Stephen Smale）1961 年证明（$n \geq 5$），弗里德曼（Michael Freedman）1982 年证明 4 维情形。3 维情形由佩雷尔曼（Grigori Perelman）2002–2003 年在 arXiv 预印本中利用里奇流（Ricci flow）</p>
+
+<p>$$\frac{\partial g_{ij}}{\partial t} = -2 R_{ij}$$</p>
+
+<p>连同其熵公式和约化体积完成证明。里奇流由汉密尔顿（Richard Hamilton）1982 年引入，描述度量在曲率流下的演化，类比于热方程 $\partial_t u = \Delta u$。</p>
+
+<p>阿蒂亚（Michael Atiyah）与辛格（Isadore Singer）1963 年证明阿蒂亚-辛格指标定理：紧流形 $M$ 上的椭圆算子 $D$ 的指标</p>
+
+<p>$$\text{ind}(D) = \dim \ker D - \dim \text{coker}\, D = \int_M \text{ch}(\sigma(D)) \cdot \text{Td}(M)$$</p>
+
+<p>其中 $\text{ch}$ 为 Chern 示性类，$\text{Td}$ 为 Todd 类。该定理将分析（算子指标）与拓扑（示性类）统一，是 20 世纪几何分析最重要的成果之一。</p>
+
+<h4>九、关键术语对照表</h4>
+
+<p>以下表格按主题分类，列出本附录中涉及的核心术语、英文原名、首次出现年份与提出者：</p>
+
+<table>
+<thead>
+<tr><th>中文术语</th><th>英文/拉丁文原名</th><th>提出者</th><th>首次文献年份</th><th>所属分支</th></tr>
+</thead>
+<tbody>
+<tr><td>极限的 $\varepsilon$-$\delta$ 定义</td><td>epsilon-delta definition of limit</td><td>魏尔斯特拉斯</td><td>1861（讲义）</td><td>分析</td></tr>
+<tr><td>戴德金切割</td><td>Dedekind cut</td><td>戴德金</td><td>1872</td><td>实分析/集合论</td></tr>
+<tr><td>勒贝格可测</td><td>Lebesgue measurable</td><td>勒贝格、哈尔（Frigyes Riesz）</td><td>1902</td><td>测度论</td></tr>
+<tr><td>拓扑空间</td><td>topological space</td><td>豪斯多夫</td><td>1914</td><td>拓扑学</td></tr>
+<tr><td>希尔伯特空间</td><td>Hilbert space</td><td>希尔伯特（David Hilbert）</td><td>1909（积分方程）</td><td>泛函分析</td></tr>
+<tr><td>巴拿赫空间</td><td>Banach space</td><td>巴拿赫（Stefan Banach）</td><td>1922（<i>Théorie des opérations linéaires</i>）</td><td>泛函分析</td></tr>
+<tr><td>Filter（滤子）</td><td>filter</td><td>Cartan、图基（John Tukey）</td><td>1937/1940</td><td>拓扑/集合论</td></tr>
+<tr><td>Forcing（力迫法）</td><td>forcing</td><td>科恩</td><td>1963</td><td>集合论/数理逻辑</td></tr>
+<tr><td>概型</td><td>schema</td><td>格罗滕迪克（Alexander Grothendieck）</td><td>1960（<i>EGT</i> 第 0 章）</td><td>代数几何</td></tr>
+<tr><td>导出范畴</td><td>derived category</td><td>韦伊（Alexander Grothendieck 与 Verdier）</td><td>1963（<i>SGA 4</i>）</td><td>同调代数</td></tr>
+<tr><td>里奇流</td><td>Ricci flow</td><td>汉密尔顿</td><td>1982</td><td>微分几何</td></tr>
+<tr><td>NP-完全</td><td>NP-complete</td><td>Cook</td><td>1971</td><td>计算复杂性</td></tr>
+</tbody>
+</table>
+
+<h4>十、格罗滕迪克与代数几何的革命（1960）</h4>
+
+<p>格罗滕迪克 1960 年出版的《代数几何原理》（<i>Éléments de géométrie algébrique</i>，简称 EGA）和塞米纳尔（<i>Séminaire de Géométrie Algébrique du Bois Marie</i>，简称 SGA）彻底重构了代数几何。核心创新包括：概型理论（将环谱 $\text{Spec}(A)$ 作为几何对象）、函子观点（将簇视为表示函子）、拓扑斯理论（推广集合论以处理"可变集"）。</p>
+
+<p>概型的关键定义为：仿射概型 $\text{Spec}(A)$ 的底集为环 $A$ 的所有素理想的集合，配备 Zariski 拓扑。局部仿射概型为每点有邻域同构于某个 $\text{Spec}(A_i)$ 的空间。这一推广使得数论中的丢番图方程与代数几何中的簇可以统一处理，算术概型 $\text{Spec}(\mathbb{Z})$ 成为连接数论与几何的桥梁。</p>
+
+<p>阿尔斯（Mikhail Arts) 的模型论方法也在 1970 年代被引入数论：罗姆（Yuri Manin）和 Tate（John Tate）利用概型上的上同调理论研究椭圆曲线。伯奇（Bryan Birch）和斯温纳顿-戴尔（Peter Swinnerton-Dyer）的猜想将 L-函数在 $s = 1$ 处的阶与椭圆曲线的有理点群秩联系起来，成为米尔福德千禧年问题之一。</p>
+
+<h4>十一、泛函分析的三大支柱</h4>
+
+<p>希尔伯特 1909 年在研究积分方程时引入无穷维空间的概念，定义了希尔伯特空间：完备的内积空间。其核心性质为正交分解定理：若 $H$ 是希尔伯特空间，$M$ 为闭子空间，则 $H = M \oplus M^{\perp}$。里斯（Frigyes Riesz）1907 年的表示定理指出：希尔伯特空间上的有界线性泛函必可表示为与某固定向量的内积：</p>
+
+<p>$$\varphi(x) = \langle x, y \rangle \quad \forall\, x \in H$$</p>
+
+<p>巴拿赫 1922 年的《线性泛函分析理论》（<i>Théorie des opérations linéaires</i>）建立了巴拿赫空间的一般理论，包含三大定理：哈恩-巴拿赫延理定理（有界线性泛函可保范延拓到全空间）、巴拿赫-斯坦豪斯闭图像定理、开映射定理。一致有界原理（共鸣定理）指出：若 $\{T_\alpha\}$ 是巴拿赫空间到赋范空间的有界算子族且对每个 $x$ 有 $\sup_\alpha \|T_\alpha x\| < \infty$，则 $\sup_\alpha \|T_\alpha\| < \infty$。</p>
+
+<p>冯·诺依曼（John von Neumann）1930 年代建立了算子代数理论，引入 $C^*$-代数与冯·诺依曼代数的概念。19

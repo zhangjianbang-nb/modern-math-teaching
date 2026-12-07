@@ -1,0 +1,303 @@
+<h3>15 张理论卡索引</h3>
+
+<h4>核心条目与对照表（第 2/3 部分）</h4>
+
+<p>在上一段中，我们给出了 15 张理论卡的定义与起源概览。本段将逐条展开每张理论卡的核心条目，列出关键年份、代表人物、原始论文标题、核心公式以及与其他理论卡之间的逻辑关系，并以两张对照表加以汇总。第 3 部分将讨论每张理论卡的边界条件、已知争议与现代发展前沿。</p>
+
+<p><strong>卡 1：测度论与积分统一（Lebesgue 积分）。</strong>Henri Lebesgue 于 1902 年在博士论文《积分、长度与面积》(Intégrale, longueur, aire) 中提出以集合的测度为基础重新定义积分。其核心思想是将定义域而非值域进行分割。设 $(X, \mathcal{F}, \mu)$ 为测度空间，$f: X \to [0, +\infty]$ 为非负可测简单函数的逐点增序列的上确界，则 Lebesgue 积分定义为 $$\int_X f \, d\mu = \sup \left\{ \sum_{i=1}^{n} y_i \, \mu(E_i) \;\middle|\; f = \sum_{i=1}^{n} y_i \mathbf{1}_{E_i} \right\}$$ 其中 $y_i \geq 0$，$E_i \in \mathcal{F}$ 互不相交。Riesz–Fischer 定理（1907）保证了 $L^2$ 空间的完备性，使 $L^p$ 理论成为现代泛函分析的基石。本卡与卡 2（可测动力学）、卡 5（概率公理化）直接关联。</p>
+
+<p><strong>卡 2：遍历理论与各态历经假说。</strong>Ludwig Boltzmann 在 1870 年代提出各态历经假说，用以解释统计力学中宏观不可逆性的微观起源。George David Birkhoff 于 1931 年在论文《动力学系统的遍历定理与动力学定理》( ergodic theorem and the ergodic theorem in dynamical theory ) 中证明了遍历定理：设 $(X, \mathcal{F}, \mu)$ 为概率测度空间，$T: X \to X$ 为保测变换，则对任意 $f \in L^1(X, \mu)$，时间平均几乎处处存在且等于条件期望 $$\lim_{N \to \infty} \frac{1}{N} \sum_{n=0}^{N-1} f(T^n x) = \mathbb{E}[f \mid \mathcal{I}](x) \quad \text{a.e.}$$ 其中 $\mathcal{I}$ 为 $T$-不变 $\sigma$-代数的集合。若 $T$ 是遍历的，则 $\mathcal{I}$ 为平凡 $\sigma$-代数，时间平均等于空间平均 $\int_X f \, d\mu$。Birkhoff 的点态遍历定理与 von Neumann 于 1932 年证明的平均遍历定理 $$\left\| \frac{1}{N} \sum_{n=0}^{N-1} T^n f - \bar{f} \right\|_{L^2} \to 0$$ 共同构成了遍历理论的双重支柱。Yakov Sinai 与 Yaakov Guriyevich 在 1950 年代将遍历理论推广到双曲系统，建立了 $S$-系统的结构理论。</p>
+
+<p><strong>卡 3：集合论公理化（ZFC 系统）。</strong>Ernst Zermelo 于 1908 年发表《集合论 foundations Ⅰ》(Untersuchungen über die Grundlagen der Mengenlehre I)，首次给出公理化集合论的系统框架。Abraham Fraenkel 与 Thoralf Skolem 分别在 1922 年独立添加了替换公理与选择公理的精确表述，形成 ZF 系统。加上选择公理 AC 即得 ZFC。ZFC 的八条核心公理为：外延公理、空集公理、配对公理、并集公理、幂集公理、无穷公理、替换公理模式、正则公理（基础公理），以及选择公理。Kurt Gödel 于 1938 年证明 AC 与 ZF 的相容性（相对相容性），Paul Cohen 于 1963 年用forcing 方法证明 AC 的独立性。本卡与卡 7（哥德尔不完全性定理）、卡 11（可计算性理论）紧密关联。</p>
+
+<p><strong>卡 4：拓扑空间的同调与同伦不变量。</strong>Henri Poincaré 于 1895 年在《位置分析之分析 situs》(Analysis Situs) 中引入 Betti 数与基本群，开创代数拓扑。Emil Artin、Oswald Veblen 与 Samuel Eilenberg 在 1940 年代建立了奇异同调理论。设 $X$ 为拓扑空间，$C_n(X)$ 为奇异链复形，其边界算子 $\partial_n: C_n \to C_{n-1}$ 满足 $\partial_{n-1} \circ \partial_n = 0$，则第 $n$ 个同调群定义为 $$H_n(X) = \ker(\partial_n) \,/\, \mathrm{im}(\partial_{n+1})$$ Poincaré 对偶定理指出，紧 orientable $n$-流形 $M$ 满足 $H_k(M) \cong H^{n-k}(M)$。Lefschetz 不动点定理（1926）给出连续映射 $f: X \to X$ 存在不动点的充分条件：Lefschetz 数 $$\Lambda(f) = \sum_{k=0}^{n} (-1)^k \mathrm{tr}(f_{*,k}) \neq 0$$ 本卡与卡 6（微分流形）、卡 9（K-理论）直接关联。</p>
+
+<p><strong>卡 5：概率论的 Kolmogorov 公理化。</strong>Andrey Nikolaevich Kolmogorov 于 1933 年在德文著作《概率论的基本概念》(Grundbegriffe der Wahrscheinlichkeitsrechnung) 中，将概率论建立在测度论基础之上。其公理体系为：设 $(\Omega, \mathcal{F}, P)$ 为概率空间，则 $P: \mathcal{F} \to [0,1]$ 满足三条公理：(i) $P(A) \geq 0$ 对所有 $A \in \mathcal{F}$；(ii) $P(\Omega) = 1$；(iii) 对可数个两两不交事件的可数可加性 $$P\left( \bigcup_{i=1}^{\infty} A_i \right) = \sum_{i=1}^{\infty} P(A_i)$$ Kolmogorov 于 1941 年进一步建立了强大数定律的一般形式，并于 1958 年提出 Kolmogorov 复杂度（算法信息论的前身）。本卡与卡 1（测度论）、卡 2（遍历理论）、卡 11（信息论）构成核心交叉网络。</p>
+
+<p><strong>卡 6：微分流形与 de Rham 上同调。</strong>Hermann Weyl 于 1913 年在《Riemann surfaces》中首次使用"manifold"一词的现代含义。Whitney 于 1935 年建立了光滑流形的嵌入定理。设 $M$ 为光滑 $n$-维流形，$\Omega^k(M)$ 为光滑 $k$-形式空间，外微分 $d: \Omega^k \to \Omega^{k+1}$ 满足 $d^2 = 0$，则第 $k$ 个 de Rham 上同调群为 $$H^k_{\mathrm{dR}}(M) = \ker(d: \Omega^k \to \Omega^{k+1}) \,/\, \mathrm{im}(d: \Omega^{k-1} \to \Omega^k)$$ de Rham 定理（Georges de Rham, 1931）断言 $H^k_{\mathrm{dR}}(M) \cong H^k(M; \mathbb{R})$，将微分拓扑与代数拓扑连接起来。Hodge 理论（W. V. D. Hodge, 1941）进一步在紧 Kähler 流形上建立了调和形式与上同调类的对应。Atiyah–Singer 指标定理（1963）是本卡的深层推广，将在卡 9 中详述。</p>
+
+<p><strong>卡 7：哥德尔不完全性定理与可判定性边界。</strong>Kurt Gödel 于 1931 年在论文《论〈数学原理〉及相关系统中形式不可判定命题》(Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I) 中证明了两条不完全性定理。第一不完全性定理：任何包含 Peano 算术的一致递归可公理化理论 $T$ 都存在在 $T$ 中既不可证明也不可反驳的语句。其证明通过构造哥德尔语句 $G_T$，其语义为"$G_T$ 在 $T$ 中不可证"，形式化表达为 $$G_T \iff \forall n \, \neg \mathrm{Prov}_T(\ulcorner G_T \urcorner, n)$$ 其中 $\mathrm{Prov}_T(y, x)$ 为证明谓词，$\ulcorner G_T \urcorner$ 为 $G_T$ 的 Gödel 编码。第二不完全性定理：这样的 $T$ 不能证明自身的一致性，即 $T \nvdash \mathrm{Con}(T)$。Alan Turing 于 1936 年在论文《论可计算数》(On Computable Numbers) 中用图灵机模型独立证明了判定问题（Entscheidungsproblem）的不可解性，与哥德尔的工作互为补充。本卡与卡 3（ZFC 公理化）、卡 11（可计算性）构成本索引中最深层的逻辑三角。</p>
+
+<p><strong>卡 8：范畴论与 Yoneda 引理。</strong>Samuel Eilenberg 与 Saunders Mac Lane 于 1945 年在论文《泛自然性》(General Theory of Natural Equivalences) 中首次提出范畴 (category) 的概念。设 $\mathcal{C}$ 为局部小范畴，$F, G: \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ 为预层函子，则 Yoneda 引理（Nobuo Yoneda 于 1954 年明确发表，但 Mac Lane 指出其思想可追溯至 1940 年代）建立了自然同构 $$\mathrm{Nat}(\mathrm{Hom}_{\mathcal{C}}(-, A), \, F) \cong F(A)$$ 这意味着任何对象 $A$ 由其在所有预层函子上的表示完全决定。Mac Lane 于 1971 年在《范畴之数学哲学，或：为什么数学家使用范畴？》中系统阐述了范畴论作为"数学的结构之结构"的哲学地位。本卡与卡 4（同调代数）、卡 9（K-理论与拓扑斯）构成现代数学的"统一语言"层。</p>
+
+<p><strong>卡 9：K-理论与 Atiyah–Singer 指标定理。</strong>Alexander Grothendieck 于 1957 年在拓扑斯理论研讨会上引入了 $K_0$ 群的概念。Michael Atiyah 与 Isadore Singer 于 1963 年在论文《椭圆算子与复几何中的指标定理》(The Index of Elliptic Operators) 中证明了广义 Riemann–Roch 定理与指标定理。设 $D: \Gamma(E) \to \Gamma(F)$ 为紧流形 $M$ 上的椭圆微分算子，其中 $E, F$ 为光滑向量丛，则解析指标 $$\mathrm{ind}(D) = \dim \ker(D) - \dim \mathrm{coker}(D)$$ 等于拓扑指标，由 Atiyah–Singer 指标公式给出 $$\mathrm{ind}(D) = \int_M \mathrm{ch}(\sigma(D)) \cdot \mathrm{Td}(M)$$ 其中 $\mathrm{ch}$ 为 Chern 特征，$\sigma(D)$ 为 $D$ 的符号，$\mathrm{Td}(M)$ 为 Todd 类。此公式统一了 Gauss–Bonnet 定理、Riemann–Roch 定理与 Hirzebruch 符号差定理。Index 理论在规范场论、字符串理论中有深刻应用。本卡与卡 4（同调）、卡 6（de Rham 上同调）、卡 14（非交换几何）交叉。</p>
+
+<p><strong>卡 10：模型论与稳定性理论。</strong>Michael Morley 于 1965 年证明了 Morley 秩定理：若一个可数理论 $T$ 在某个不可数基数 $\kappa > \aleph_0$ 上有超过 $\aleph_1$ 个可数模型，则它在所有不可数基数上都有相同的模型数。这一结果催生了稳定性理论。设 $T$ 为完全理论，$p(x)$ 为全体参数集上的偏类型，则 $T$ 称为稳定的当且仅当不存在某个公式 $\phi(x, y)$ 使得对某个全序 $\{a_i\}_{i < \omega}$ 有 $$\phi(x, a_i) \implies \phi(x, a_j) \quad \text{对所有 } i < j$$ Saharon Shelah 于 1971 年建立了分类理论的一般框架，将模型论与群论、组合数论连接起来。Hrushovski 于 1990 年代将稳定性理论应用于 Mordell–Leggett 猜想相关的丢番图几何问题。本卡与卡 3（集合论）、卡 7（不完全性）构成逻辑三角的第三条边。</p>
+
+<p><strong>卡 11：可计算性理论与 Church–Turing 论题。</strong>Alonzo Church 与 Alan Turing 分别在 1936 年独立给出了"有效可计算函数"的精确数学定义。Church 使用 $\lambda$-可定义函数，Turing 使用图灵机。Church–Turing 论题断言：任何直觉上可计算的函数都是 $\lambda$-可定义的（等价地，图灵可计算的）。该论题不可证明也不可证伪，它是可计算性理论的基础假设。设 $f: \mathbb{N}^k \to \mathbb{N}$ 为部分递归函数，则 $f$ 是图灵可计算的当且仅当存在图灵机 $M$ 使得对任意输入 $\vec{n}$，$M(\vec{n})$ 在停机时输出 $f(\vec{n})$。Rice 定理（1953）指出：图灵可识别函数的任何非平凡语义性质都是不可判定的。本卡与卡 7（哥德尔）、卡 3（ZFC）构成逻辑基础的核心三角。</p>
+
+<p><strong>卡 12：表示论与 Peter–Weyl 定理。</strong>Friedrich Peter 与 Ernst Weyl 于 1927 年在《群表示论》(Theorie der Groupen) 中系统发展了紧群的表示理论。Peter–Weyl 定理断言：设 $G$ 为紧拓扑群，$\rho$ 为其不可约酉表示的完备集，则正则表示 $L^2(G)$ 分解为 $$L^2(G) \cong \bigoplus_{\pi \in \hat{G}} (\dim \pi) \cdot V_\pi$$ 其中 $\hat{G}$ 为等价类集合，$V_\pi$ 为表示 $\pi$ 的表示空间。Harish-Chandra 于 1950 年代将表示论推广到半单李群，建立了 Plancherel 公式与轨道方法。Bertrand Kostant 于 1959 年引入 Kirillov 轨道方法，将不可约表示与余伴随轨道对应。Langlands 纲领（1967 年起）将自守形式与 Galois 表示联系起来，成为当代数论与表示论的核心框架。本卡与卡 6（李群与流形）、卡 13（代数几何）深度交叉。</p>
+
+<p><strong>卡 13：概形理论与 Grothendieck 代数几何。</strong>Alexander Grothendieck 于 1960 年在 International Congress of Mathematicians 上发表了《代数几何原理》(Fondements de la géométrie algébrique) 的纲领性演讲，引入概形 (scheme) 的概念。设 $A$ 为交换环，则仿射概形 $\mathrm{Spec}(A)$ 为 $A$ 的所有素理想的集合，配备 Zariski 拓扑与结构层 $\mathcal{O}_{\mathrm{Spec}(A)}$。概形的范畴包含并推广了经典簇理论、Scheme 上的上同调理论（étale cohomology, crystalline cohomology）以及模空间理论。Grothendieck 于 1966 年证明了 Grothendieck 标准基定理（无 Noetherian 假设），并于 1970 年代提出 Weil 猜想纲领，由 Deligne 于 1974 年部分证明。本卡与卡 4（同调）、卡 8（范畴论）、卡 12（表示论）构成交叉网络。</p>
+
+<p><strong>卡 14：非交换几何与 Connes 谱三元组。</strong>Alain Connes 于 1994 年在《非交换几何》(Noncommutative Geometry) 一书中建立了非交换几何的公理化框架——谱三元组 $(\mathcal{A}, \mathcal{H}, D)$，其中 $\mathcal{A}$ 为 $*$-代数的表示，$\mathcal{H}$ 为 Hilbert 空间，$D$ 为 $\mathcal{H}$ 上的自伴算子（Dirac 算子），满足紧预解集条件。Connes 距离公式 $$d(\varphi, \psi) = \sup \left\{ |\varphi(a) - \psi(a)| \;\middle|\; a \in \mathcal{A}, \, \| [D, a] \| \leq 1 \right\}$$ 其中 $\varphi, \psi$ 为 $\mathcal{A}$ 上的态，将度量几何完全代数化。Connes 于 1986 年用谱三元组方法重新证明了 Atiyah–Singer 指标定理的非交换推广。此理论在标准模型、量子引力中有重要应用。本卡与卡 9（K-理论与指标定理）、卡 12（表示论）紧密关联。</p>
+
+<p><strong>卡 15：动力系统的 Sarnak 猜想与混沌层级。</strong>Peter Sarnak 于 1980 年代提出关于算术曲面测度测度密度猜想（Sarnak 密度猜想）：设 $X = \Gamma \backslash \mathbb{H}$ 为模曲面，则 Hecke 本征态在 $X$ 上的 $L^2$ 质量在极限意义下均匀分布。Rudnick 与 Sarnak 于 1993 年在论文《节点上的节点与算术流形的量子遍历性》(The distribution of values of Dirichlet L-functions) 中证明了算术曲面上的量子遍历性。Lindemann 于 1893 年证明了 $\pi$ 的无理性，其证明方法基于连分数与有理逼近，与动力系统理论中的丢番图逼近紧密相关。设 $T: X \to X$ 为紧度量空间上的连续映射，则 $T$ 称为混沌的（在 Devaney 意义下）当且仅当 (i) $T$ 拓扑传递，(ii) 周期点在 $X$ 中稠密，(iii) 对初值敏感依赖。Devaney 混沌与 Li–Yorke 混沌（1975 年，"周期三意味着混沌"）之间的关系至今仍有争议。本卡与卡 2（遍历理论）、卡 12（表示论与自守形式）构成交叉。</p>
+
+<p>以下对照表汇总了 15 张理论卡的核心信息：</p>
+
+<table>
+<thead>
+<tr>
+<th>卡号</th>
+<th>理论卡名称</th>
+<th>关键年份</th>
+<th>代表人物</th>
+<th>核心公式/定理</th>
+<th>关联卡号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>测度论与 Lebesgue 积分</td>
+<td>1902</td>
+<td>H. Lebesgue</td>
+<td>$\int_X f \, d\mu = \sup \sum y_i \mu(E_i)$</td>
+<td>2, 5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>遍历理论与各态历经假说</td>
+<td>1931–1932</td>
+<td>G. D. Birkhoff, J. von Neumann</td>
+<td>点态遍历定理</td>
+<td>1, 15</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ZFC 公理系统</td>
+<td>1908–1963</td>
+<td>E. Zermelo, P. Cohen</td>
+<td>八条公理 + AC</td>
+<td>7, 10, 11</td>
+</tr>
+<tr>
+<td>4</td>
+<td>同调与同伦不变量</td>
+<td>1895–1945</td>
+<td>H. Poincaré, S. Eilenberg</td>
+<td>$H_n = \ker \partial_n / \mathrm{im} \, \partial_{n+1}$</td>
+<td>6, 8, 9, 13</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Kolmogorov 概率公理化</td>
+<td>1933</td>
+<td>A. N. Kolmogorov</td>
+<td>可数可加性公理</td>
+<td>1, 2, 11</td>
+</tr>
+<tr>
+<td>6</td>
+<td>微分流形与 de Rham 上同调</td>
+<td>1931–1935</td>
+<td>H. Whitney, G. de Rham</td>
+<td>$H^k_{\mathrm{dR}}(M) \cong H^k(M;\mathbb{R})$</td>
+<td>4, 9, 12</td>
+</tr>
+<tr>
+<td>7</td>
+<td>哥德尔不完全性定理</td>
+<td>1931</td>
+<td>K. Gödel, A. Turing</td>
+<td>$G_T \iff \neg \mathrm{Prov}_T(\ulcorner G_T \urcorner)$</td>
+<td>3, 10, 11</td>
+</tr>
+<tr>
+<td>8</td>
+<td>范畴论与 Yoneda 引理</td>
+<td>1945–1971</td>
+<td>S. Mac Lane, N. Yoneda</td>
+<td>$\mathrm{Nat}(\mathrm{Hom}(-,A), F) \cong F(A)$</td>
+<td>4, 9, 13</td>
+</tr>
+<tr>
+<td>9</td>
+<td>K-理论与指标定理</td>
+<td>1957–1963</td>
+<td>A. Grothendieck, M. Atiyah, I. Singer</td>
+<td>$\mathrm{ind}(D) = \int_M \mathrm{ch}(\sigma(D)) \cdot \mathrm{Td}(M)$</td>
+<td>4, 6, 14</td>
+</tr>
+<tr>
+<td>10</td>
+<td>模型论与稳定性理论</td>
+<td>1965–1971</td>
+<td>M. Morley, S. Shelah</td>
+<td>Morley 秩定理</td>
+<td>3, 7, 11</td>
+</tr>
+<tr>
+<td>11</td>
+<td>可计算性与 Church–Turing 论题</td>
+<td>1936–1953</td>
+<td>A. Church, A. Turing, G. Rice</td>
+<td>Rice 定理</td>
+<td>3, 5, 7</td>
+</tr>
+<tr>
+<td>12</td>
+<td>表示论与 Peter–Weyl 定理</td>
+<td>1927–1967</td>
+<td>F. Peter, E. Weyl, R. Langlands</td>
+<td>$L^2(G) \cong \bigoplus (\dim \pi) V_\pi$</td>
+<td>6, 13, 15</td>
+</tr>
+<tr>
+<td>13</td>
+<td>概形理论与 Grothendieck 代数几何</td>
+<td>1960</td>
+<td>A. Grothendieck, P. Deligne</td>
+<td>$\mathrm{Spec}(A)$ 的素理想谱</td>
+<td>4, 8, 12</td>
+</tr>
+<tr>
+<td>14</td>
+<td>非交换几何与谱三元组</td>
+<td>1986–1994</td>
+<td>A. Connes</td>
+<td>Connes 距离公式</td>
+<td>9, 12</td>
+</tr>
+<tr>
+<td>15</td>
+<td>动力系统与 Sarnak 猜想</td>
+<td>1975–1993</td>
+<td>P. Sarnak, J. Li, T. Y. Yorke</td>
+<td>Devaney 混沌三条件</td>
+<td>2, 12</td>
+</tr>
+</tbody>
+</table>
+
+<p>以下第二张对照表按"逻辑层级"与"交叉密度"对 15 张理论卡进行分类与量化评估。交叉密度定义为：该卡在上述 15 张卡中被其他卡引用的次数（含双向引用）。</p>
+
+<table>
+<thead>
+<tr>
+<th>卡号</th>
+<th>逻辑层级</th>
+<th>被引次数</th>
+<th>核心交叉对象</th>
+<th>前置知识要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>基础层（逻辑与集合论）</td>
+<td>5</td>
+<td>7, 10, 11</td>
+<td>朴素集合论</td>
+</tr>
+<tr>
+<td>7</td>
+<td>基础层（逻辑与集合论）</td>
+<td>4</td>
+<td>3, 10, 11</td>
+<td>一阶逻辑</td>
+</tr>
+<tr>
+<td>11</td>
+<td>基础层（逻辑与集合论）</td>
+<td>4</td>
+<td>3, 7, 5</td>
+<td>递归论基础</td>
+</tr>
+<tr>
+<td>1</td>
+<td>分析层（测度与积分）</td>
+<td>4</td>
+<td>2, 5, 15</td>
+<td>实分析</td>
+</tr>
+<tr>
+<td>5</td>
+<td>分析层（测度与积分）</td>
+<td>3</td>
+<td>1, 2, 11</td>
+<td>测度论</td>
+</tr>
+<tr>
+<td>2</td>
+<td>分析层（测度与积分）</td>
+<td>3</td>
+<td>1, 15, 5</td>
+<td>测度论、拓扑</td>
+</tr>
+<tr>
+<td>4</td>
+<td>几何层（拓扑与几何）</td>
+<td>6</td>
+<td>6, 8, 9, 13</td>
+<td>点集拓扑、抽象代数</td>
+</tr>
+<tr>
+<td>6</td>
+<td>几何层（拓扑与几何）</td>
+<td>4</td>
+<td>4, 9, 12</td>
+<td>微分流形、外代数</td>
+</tr>
+<tr>
+<td>8</td>
+<td>结构层（范畴与代数）</td>
+<td>5</td>
+<td>4, 9, 13</td>
+<td>抽象代数、拓扑</td>
+</tr>
+<tr>
+<td>9</td>
+<td>结构层（范畴与代数）</td>
+<td>5</td>
+<td>4, 6, 8, 14</td>
+<td>同调代数、泛函分析</td>
+</tr>
+<tr>
+<td>10</td>
+<td>基础层（逻辑与集合论）</td>
+<td>2</td>
+<td>3, 7</td>
+<td>一阶模型论</td>
+</tr>
+<tr>
+<td>12</td>
+<td>结构层（范畴与代数）</td>
+<td>4</td>
+<td>6, 13, 15</td>
+<td>李群、抽象代数</td>
+</tr>
+<tr>
+<td>13</td>
+<td>几何层（拓扑与几何）</td>
+<td>3</td>
+<td>4, 8, 12</td>
+<td>交换代数、概形</td>
+</tr>
+<tr>
+<td>14</td>
+<td>前沿层（现代扩展）</td>
+<td>2</td>
+<td>9, 12</td>
+<td>算子代数、K-理论</td>
+</tr>
+<tr>
+<td>15</td>
+<td>前沿层（现代扩展）</td>
+<td>2</td>
+<td>2, 12</td>
+<td>动力系统、数论</td>
+</tr>
+</tbody>
+</table>
+
+<p>从交叉密度来看，卡 4（同调与同伦不变量）被引次数最高（6 次），是全站 15 张理论卡中的"枢纽节点"。这反映了同调代数作为现代数学"通用语言"的核心地位：它同时连接了代数拓扑（卡 4 自身）、微分几何（卡 6）、范畴论（卡 8）、K-理论与指标定理（卡 9）以及概形理论（卡 13）。卡 3（ZFC 公理化）与卡 8（范畴论）分别以 5 次被引紧随其后，前者是逻辑基础层的枢纽，后者是结构层的枢纽。</p>
+
+<p>逻辑层级方面，基础层（卡 3、7、10、11）构成"逻辑-集合-模型论"三角，是整个理论卡索引的底层支撑。分析层（卡 1、2、5）以测度论为共同基础。几何层（卡 4、6、13）围绕拓扑与几何不变量展开。结构层（卡 8、9、12）以范畴论与代数结构为核心。前沿层（卡 14、15）代表当前研究的活跃方向，其前置知识要求最高，交叉引用也相对稀疏，反映了这些领域尚未完全成熟的特点。</p>
+
+<p>以下补充几张关键理论卡之间的精确数学关系。首先，测度论（卡 1）与概率公理化（卡 5）的关系可以精确表述为：Kolmogorov 概率空间 $(\Omega, \mathcal{F}, P)$ 是测度空间 $(X, \mathcal{F}, \mu)$ 在 $\mu(\Omega) = 1$ 时的特例。遍历理论（卡 2）的 Birkhoff 遍历定理可以视为概率论中强大数定律的推广：当 $T$ 为遍历变换时，取 $f = \mathbf{1}_A$ 即得 $$\frac{1}{N} \sum_{n=0}^{N-1} \mathbf{1}_A(T^n x) \to P(A) \quad \text{a.e.}$$ 这正是 Kolmogorov 强大数定律在动力系统中的体现。</p>
+
+<p>其次，de Rham 上同调（卡 6）与同调理论（卡 4）的关系由 de Rham 定理精确给出：对光滑流形 $M$，$H^k_{\mathrm{dR}}(M) \cong H^k(M; \mathbb{R})$。这一同构将微分形式（分析对象）与单纯同调（代数对象）等同起来，是连接几何层与分析层的桥梁。Atiyah–Singer 指标定理（卡 9）进一步将 de Rham 复形与 K-理论联系起来：椭圆算子 $D$ 的指标可以表示为 $K$-理论中的配对 $$\mathrm{ind}(D) = \langle [\sigma(D)], [M] \rangle \in K^0(M)$$ 其中 $[\sigma(D)]$ 为符号类，$[M]$ 为基本类。</p>
+
+<p>第三，范畴论（卡 8）的 Yoneda 引理为概形理论（卡 13）提供了基础框架：

@@ -1,0 +1,157 @@
+<h3>核心工具箱</h3>
+
+<p>偏微分方程的核心问题可以归结为三个层面：解是否存在？解是否唯一？解是否光滑？围绕这三个问题，现代分析发展出了一整套技术工具箱。本节系统介绍六项核心技术，每项技术说明它解决什么问题、代价是什么、在什么条件下失效，并在最后给出综合对照表。我们将从 Leray 在 1934 年的开创性工作出发，沿着 Caffarelli–Kohn–Nirenberg 1982 年的部分正则性理论，一直追踪到 2019 年 Buckmaster–Vicol 对 Leray–Hopf 弱解非唯一性的证明，以及 2025 年关于 Leray–Hopf 框架下非唯一性的最新进展。</p>
+
+<h4>一、弱解与能量方法</h4>
+
+<p><strong>问题。</strong>1934 年，Leray 在论文 <em>Essai sur le mouvement d'un liquide visqueux emplissant l'espace</em>（paper-leray-1934）中提出了一个根本性的策略：与其直接在原始函数空间中寻找经典解，不如放松对光滑性的要求，在更弱的函数意义下构造解。具体而言，对不可压缩 Navier–Stokes 方程</p>
+
+$$\partial_t u + (u \cdot \nabla) u - \Delta u + \nabla p = 0, \qquad \nabla \cdot u = 0,$$
+
+<p>Leray 引入了弱解的概念：$u \in L^\infty(0,T; L^2(\mathbb{R}^3)) \cap L^2(0,T; \dot{H}^1(\mathbb{R}^3))$，满足积分恒等式。这一策略的核心工具是<strong>能量估计</strong>：将方程与 $u$ 作内积，得到能量等式</p>
+
+$$\frac{1}{2}\frac{d}{dt}\|u(t)\|_{L^2}^2 + \|\nabla u(t)\|_{L^2}^2 = 0,$$
+
+<p>由此推出 $\|u(t)\|_{L^2}^2 + 2\int_0^t \|\nabla u\|_{L^2}^2\,ds = \|u_0\|_{L^2}^2$。这个恒等式告诉我们动能不会增长，粘性耗散提供了对 $\dot{H}^1$ 范数的全局控制。借助 Galerkin 逼近和 Aubin–Lions 紧性定理，Leray 证明了三维 Navier–Stokes 弱解的全局存在性。</p>
+
+<p><strong>证据与进展。</strong>能量方法的价值远不止于 Navier–Stokes。Caffarelli、Kohn 和 Nirenberg 在 1982 年的里程碑论文（paper-ckn-1982）中，将能量方法推向了部分正则性的方向。他们证明了著名的 $\epsilon$-正则性准则：若在某抛物柱面 $Q_r(x_0, t_0)$ 上，无量纲能量</p>
+
+$$\frac{1}{r^2}\int_{Q_r} |u|^3\,dx\,dt \leq \epsilon,$$
+
+<p>则该柱面内部的速度场 $u$ 是有界的。由此推出三维 Navier–Stokes 弱解的奇异集 $\mathcal{S}$ 的一维抛物 Hausdorff 测度为零，即 $\mathcal{H}^1(\mathcal{S}) = 0$。换言之，如果解在有限时间爆破，奇点只能在一个非常"薄"的集合上出现。</p>
+
+<p><strong>代价与失效。</strong>能量方法的根本局限在于：它只能控制 $L^2$ 级别的范数。三维 Navier–Stokes 的超临界性体现在 $L^2$ 范数在缩放变换 $u_\lambda(x,t) = \lambda u(\lambda x, \lambda^2 t)$ 下不保持有界。具体地，$\|u_\lambda(t=0)\|_{L^2} = \lambda^{-1/2}\|u_0\|_{L^2}$，当 $\lambda \to 0$ 时范数发散。这意味着能量估计无法控制小尺度行为，全局正则性问题至今悬而未决。更严重的是，2019 年 Buckmaster 和 Vicol（paper-ns-nonunique-2019）利用凸积分方法证明了三维 Navier–Stokes 弱解的非唯一性——存在同一个初始数据对应无穷多个 Leray–Hopf 弱解。2025 年关于 Leray–Hopf 非唯一性的进一步工作（paper-leray-hopf-nonunique-2025）强化了这一结论。这说明仅靠能量方法，即使加上弱强唯一性准则（如 Escauriaza–Seregin–Sverak 条件 $u \in L^\infty_t L^3_x$），也无法完全驯服三维流动的奇异性。</p>
+
+<h4>二、奇异积分与调和分析</h4>
+
+<p><strong>问题。</strong>线性偏微分方程的求解经常归结为某种积分算子的有界性问题。Hormander 在 1971 年的论文（paper-hormander-1971）中建立了 $L^p$ 有界算子的微局部理论，将伪微分算子演算推到了前所未有的精度。这一技术的核心问题是：给定一个算子 $T$ 由核 $K(x,y)$ 定义，</p>
+
+$$Tf(x) = \int K(x,y) f(y)\,dy,$$
+
+<p>在什么条件下 $T$ 是 $L^2$ 有界的？Caldern 和 Zygmund 在 1952 年给出了充分条件：若核满足 Hörmander 条件</p>
+
+$$\int_{|x|>2|y|} |K(x-y) - K(x)|\,dx \leq C$$
+
+<p>则 $T$ 在 $L^p$ 上有界（$1 < p < \infty$）。这一结果直接催生了 Fourier 乘子定理、抛物算子理论以及 Singular Integral Operator 的完整框架。</p>
+
+<p><strong>证据与进展。</strong>调和分析在几何问题中的应用同样深刻。Fefferman 在 1974 年的论文（paper-fefferman-1974）中，利用 Ball 不等式证明了三维球乘子问题，解决了 Bochner–Riesz 猜想在 $n \geq 2$ 时的关键情形。这一工作表明，调和分析中的"曲率"假设是乘子有界性的本质条件。在 Kakeya 猜想方向上，2025 年的最新工作（paper-kakeya-2025）在三维情形取得了突破性进展，证明了三维 Kakeya 集合的 Hausdorff 维数为 3。这一结果的核心工具正是多项式分割与黏性（viscosity）型调和分析方法，将 Fefferman 1971 年反例的思路推向了正向定理。</p>
+
+<p><strong>代价与失效。</strong>奇异积分方法的主要代价是对算子结构的强依赖。Caldern–Zygmund 理论要求核具有特定的光滑性和消去性质，这在非线性问题中往往不直接适用。此外，在高维情形下，Kakeya 猜想的证明仍然遥远：$n \geq 4$ 时，已知的最佳下界仅为 $n$ 的一个非常弱的函数。调和分析方法的另一个失效模式是端点情形：许多 $L^p$ 估计在 $p = 1$ 或 $p = \infty$ 时失败，需要替换为 BMO 或 Hardy 空间，这增加了技术复杂性。</p>
+
+<h4>三、色散与 Strichartz 估计</h4>
+
+<p><strong>问题。</strong>对于色散型偏微分方程（如 Schrödinger 方程、波动方程），解的 $L^2$ 守恒律不足以控制非线性项。色散效应意味着波包在时间演化中会扩散，从而获得额外的时空可积性。Strichartz 估计正是量化这种色散效应的核心工具。对 $n$ 维自由 Schrödinger 方程 $i\partial_t u + \Delta u = 0$，Strichartz 估计的形式为</p>
+
+$$\|u\|_{L^q_t L^r_x} \lesssim \|u_0\|_{L^2},$$
+
+<p>其中 $(q, r)$ 满足 Stein–Tomas 相容性条件 $2/q = n(1/2 - 1/r)$，$r > 2n/(n-1)$（波动方程有类似形式但指标不同）。这一估计的本质是色散衰减 $\|e^{it\Delta}f\|_{L^\infty} \lesssim |t|^{-n/2}\|f\|_{L^1}$ 与 $L^2$ 守恒的插值。</p>
+
+<p><strong>证据与进展。</strong>Strichartz 估计是现代非线性色散方程理论的基石。在能量临界和亚临界非线性 Schrödinger 方程的全局适定性理论中，Strichartz 估计与质量守恒、能量守恒配合使用，构成了 Kenig–Ponce–Vega 纲领的核心。在广义相对论中，Klainerman 和 Christodoulou 对 Einstein 方程的证明深度依赖于波动坐标下的色散估计。近年来，decoupling 理论（paper-decoupling-2015）由 Bourgain 和 Dembow 引入、由 Guth 等人发展，为 Strichartz 估计和 Fourier restriction 猜想提供了全新的多线性视角。2015 年的 decoupling 论文直接导致了数学界对 Fourier restriction 猜想的重大突破（Guth–Maldagana–Wang 等），并将这一工具应用于指数和估计和 Weyl 剩余项问题。</p>
+
+<p><strong>代价与失效。</strong>Strichartz 估计对色散结构有本质依赖。对于热型方程（如 Navier–Stokes），抛物性提供的正则化效果是耗散型的而非色散型的，Strichartz 估计不直接适用——需要替换为抛物型时空估计，且指数范围受到严格限制。另一个关键失效场景是陷阱度规或曲率背景下的色散：当底层几何不是平坦的（如黑洞时空），色散衰减可能被 trapping 效应破坏。Kerr 和 Schwarzschild 黑洞的稳定性证明（paper-kerr-2023, paper-schwarzschild-2021）中，Dafermos 和 Szeftel 等人发展了"红移估计"和"r-加权能量"来补偿 trapping 区域的色散损失，这正是 Strichartz 方法在弯曲时空中的代价体现。</p>
+
+<h4>四、几何流</h4>
+
+<p><strong>问题。</strong>几何分析的核心目标之一是：给定流形上的一个几何结构，通过演化方程将其"流"向更canonical的形态。Hamilton 在 1982 年的开创性论文（paper-hamilton-1982）引入了 Ricci 流</p>
+
+$$\partial_t g_{ij} = -2R_{ij},$$
+
+<p>其中 $R_{ij}$ 是 Ricci 曲率张量。这个方程的形式像一个热方程：曲率被"扩散"，使度量趋向更均匀的分布。Yau 在 1978 年的论文（paper-yau-1978）中证明了 Kähler 流形上 Ricci 平坦度量的存在性（Calabi 猜想的解决），使用了复 Monge–Ampère 方程的高阶估计，为几何流方法奠定了先验估计的基础。</p>
+
+<p><strong>证据与进展。</strong>Ricci 流的最重大成就是 Perelman 在 2002–2003 年的两篇预印本（paper-perelman-2002）中对 Poincaré 猜想的证明。Perelman 引入了三个关键创新：(1) 熵泛函 $\mathcal{F}$ 和 $\mathcal{W}$ 的单调性；(2) 约化体积（reduced volume）的非局部量；(3) $\kappa$-解的分类。这些工具共同构成了"梯度 Ricci 流"理论，使得 Ricci 流在奇异时刻的行为可以被精确控制。Hamilton 的 Ricci 流纲领——通过手术（surgery）处理奇异点后继续演化——在 Perelman 的工作中被严格完成。Hairer 在 2014 年的论文（paper-hairer-2014）中为 stochastic quantization 建立了正则性结构理论，虽然面向的是 SPDE，但其思想——将奇异非线性项的"乘法"问题分解为线性对象加修正项——与几何流中处理曲率奇异性的策略有深层联系。</p>
+
+<p><strong>代价与失效。</strong>几何流的主要代价是奇点的不可避免性。在三维 Ricci 流中，奇异模型（如 cigar 解、capillary 解）的出现使得手术过程极其技术化。Perelman 的 $\kappa$-解分类定理是三维特有的结果，在更高维度中，奇异模型的分类至今未完成。四维 Ricci 流的奇点结构是一个重大开放问题。此外，对于非紧流形或具有边界的流形，Hamilton 的 Ricci 流理论需要额外的渐近控制条件，这在实践中往往难以验证。</p>
+
+<h4>五、正则性结构</h4>
+
+<p><strong>问题。</strong>许多重要的随机偏微分方程（如 $\Phi^4_3$ 方程、KPZ 方程、Navier–Stokes 在粗糙驱动下的版本）的解在经典意义下不存在：非线性项在分布意义下无法定义。Hairer 在 2014 年的论文（paper-hairer-2014）中发展的正则性结构（Regularity Structures）理论，为这类方程提供了系统的小扰动框架。核心思想是将"病态"的解分解为随机部分（通常由随机热核给出）和确定性部分，然后对确定性部分建立固定的点定理。正则性结构本质上是一种"提升"（lift）：它将经典乘法无法定义的分布提升为模型（model）中的对象，使得乘法在提升后的空间中重新有意义。</p>
+
+<p><strong>证据与进展。</strong>正则性结构理论已经被成功应用于一系列此前无法处理的 SPDE：二维 stochastic quantization equation、三维 $\Phi^4_3$ 方程、Parisi–Wu–Zhang 方程、Magnetic Schrödinger 方程、KPZ 方程的原始–对偶对等。Gubinelli、Hofmanova'rova' 和 Perkowski 在 2015 年前后发展了正则性结构的代数化框架，使其可以更系统地处理各种非线性项。与 classical Schauder 估计不同，正则性结构不要求解的经典连续性，而是允许解具有任意低的 Hölder 正则性（甚至分布意义下），只要非线性项可以通过提升来定义。</p>
+
+<p><strong>代价与失效。</strong>正则性结构理论的适用范围受限于"次临界"或"临界"正则性区域。当非线性项的正则性指数低于某个阈值时，随机部分的收敛性本身就不再成立，正则性结构无法弥补这一缺陷。例如，三维 Navier–Stokes 方程本身（无随机驱动）的正则性问题不在正则性结构的处理范围内，因为问题的困难不在于随机乘法的定义，而在于确定性非线性项的能量级联。此外，正则性结构的"模型"依赖于对噪声的具体假设（通常是空间白噪声或分数 Brownian 噪声），对更一般的噪声结构（如时间相关的长程噪声），理论需要实质性修改。</p>
+
+<h4>六、凸积分</h4>
+
+<p><strong>问题。</strong>凸积分（convex integration）是一种构造性地生成偏微分方程"病态解"的技术。它的起源可以追溯到 John Nash 在 1954 年对 $C^1$ 等距嵌入的存在性证明，以及 Gromov 在 1970 年代对其的系统化。在偏微分方程领域，凸积分的核心用途是证明<strong>非唯一性</strong>和<strong>反常行为</strong>：给定一个具有光滑解的方程，构造大量非常规的弱解。</p>
+
+<p><strong>证据与进展。</strong>2019 年，Buckmaster 和 Vicol（paper-ns-nonunique-2019）将 convex integration 应用于三维 Navier–Stokes 方程，证明了 Leray–Hopf 弱解的非唯一性：存在 $u_0 \in L^2(\mathbb{T}^3)$ 使得对应的弱解不唯一，且存在无穷多个满足能量等式的弱解。这一工作使用了"凸积分的间歇性"（intermittency）变体，通过精心设计的速度场叠加来模拟湍流中的能量级联。2025 年的后续工作（paper-leray-hopf-nonunique-2025）进一步证明了在更弱的解类中非唯一性的鲁棒性，表明 Leray 1934 年框架下的弱解概念本身不足以唯一确定流体演化。在几何领域，De Lellis 和 Szekelyhidi 在 2010年代利用凸积分证明了 Onsager 猜想的临界情形：对于 Hölder 指数 $\alpha < 1/5$ 的速度场，Euler 方程的能量守恒可以失败。</p>
+
+<p><strong>代价与失效。</strong>凸积分的代价是它只能产生"弱"解——这些解通常不具备物理合理性所要求的额外正则性。三维 Navier–Stokes 的 Buckmaster–Vicol 构造中的弱解不在 $L^3_{t,x}$ 空间中（因此不违反 Escauriaza–Seregin–Sverak 的正则性准则），也不满足局部能量不等式。凸积分方法无法解决正向问题（存在性和正则性），它只回答"解可以有多坏"这一否定性问题。另一个技术代价是构造的极端复杂性：需要无穷多步迭代和精细的频率局部化，使得这些解缺乏显式表达。</p>
+
+<h4>综合对照表</h4>
+
+<table>
+<thead>
+<tr>
+<th>技术</th>
+<th>解决的问题</th>
+<th>代表论文/年份</th>
+<th>核心代价</th>
+<th>失效模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>弱解与能量方法</td>
+<td>全局存在性、部分正则性</td>
+<td>Leray 1934; CKN 1982</td>
+<td>仅控制 $L^2$ 范数，无法捕捉小尺度</td>
+<td>三维 Navier–Stokes 超临界性；弱解非唯一（Buckmaster–Vicol 2019）</td>
+</tr>
+<tr>
+<td>奇异积分/调和分析</td>
+<td>线性算子有界性、乘子问题</td>
+<td>Hormander 1971; Fefferman 1974; Kakeya 2025</td>
+<td>依赖核结构；端点情形失败</td>
+<td>高维 Kakeya（$n \geq 4$）；非线性问题中核条件不直接适用</td>
+</tr>
+<tr>
+<td>色散与 Strichartz 估计</td>
+<td>非线性色散方程适定性</td>
+<td>Decoupling 2015; Kerr 2023</td>
+<td>依赖平坦背景或可控度规</td>
+<td>Trapping 区域色散损失；抛物型方程不直接适用</td>
+</tr>
+<tr>
+<td>几何流</td>
+<td>度规规范化、拓扑猜想</td>
+<td>Hamilton 1982; Perelman 2002; Yau 1978</td>
+<td>奇点不可避免；手术技术复杂</td>
+<td>四维以上奇异模型分类未完成；非紧流形需渐近控制</td>
+</tr>
+<tr>
+<td>正则性结构</td>
+<td>奇异 SPDE 的良定性</td>
+<td>Hairer 2014</td>
+<td>限于次临界/临界正则性区域</td>
+<td>确定性 PDE 不适用；噪声结构受限</td>
+</tr>
+<tr>
+<td>凸积分</td>
+<td>弱解非唯一性、反常行为</td>
+<td>Buckmaster–Vicol 2019; Leray–Hopf 2025</td>
+<td>只产生弱解，无物理正则性</td>
+<td>不解决存在性/正则性正向问题；构造极度复杂</td>
+</tr>
+</tbody>
+</table>
+
+<h4>技术之间的协作与张力</h4>
+
+<p>上述六项技术并非孤立运作。以三维 Navier–Stokes 正则性问题为例：能量方法（技术一）提供全局存在性和 CKN 部分正则性；调和分析（技术二）通过 Littlewood–Paley 分解和 Bony 仿积分解提供非线性项的频率分析工具；Strichartz 估计（技术三）的抛物类比——即 $L^p_t L^q_x$ 时空估计——在临界空间中给出正则性准则（如 Koch–Tataru 2001 使用 $\dot{B}^{-1+3/p}_{p,\infty}$ 临界空间）；凸积分（技术六）则从反面说明，仅靠能量框架内的信息不足以排除病态行为。</p>
+
+<p>在几何分析方向上，几何流（技术四）与调和分析（技术二）深度耦合：Hamilton–Ivey 定理、Perelman 的约化体积估计都依赖于精确的曲率–距离关系，这本质上是抛物型 Schauder 估计在流形上的应用。正则性结构（技术五）与几何流的交汇体现在 stochastic Ricci flow 的研究中：当度规受到随机扰动时，Einstein–Hilbert 作用量的非线性项需要正则性结构来定义，但目前这一方向的结果仍限于形式计算和小规模验证。</p>
+
+<h4>未解决的核心挑战</h4>
+
+<p>尽管工具箱日益丰富，以下问题仍然开放：</p>
+
+<p><strong>三维 Navier–Stokes 全局正则性。</strong>能量方法和 CKN 理论给出了 $\mathcal{H}^1$ 维数的奇异集约束，但无法排除有限时间奇点的存在。Buckmaster–Vicol 2019 的非唯一性结果表明弱解框架本身不充分，但临界空间中的唯一性和正则性仍未解决。关键障碍是缩放临界范数 $\|u\|_{\dot{H}^{1/2}}$ 的全局有界性——能量方法无法触及这一量级。</p>
+
+<p><strong>Yang–Mills 质量间隙。</strong>在四维紧流形上，Yang–Mills 泛函的非平凡临界点的能量是否有一个正的下界？这一 Clay  millennium 问题需要几何流（技术四）与调和分析（技术二）的深层结合，目前仅有部分结果（如 Taubes 在紧 Kähler 曲面上的工作）。</p>
+
+<p><strong>高维 Kakeya。</strong>三维 Kakeya 猜想在 2025 年（paper-kakeya-2025）取得突破后，$n \geq 4$ 的情形仍然是调和分析中最基本的开放问题之一。已知的多项式分割方法在高维中遭遇组合复杂度的指数增长，需要全新的结构性输入。</p>
+
+<p><strong>Kerr 黑洞稳定性的完整参数范围。</strong>Dafermos–Szeftel 2021–2023 的工作（paper-schwarzschild-2021, paper-kerr-2023）证明了 Schwarzschild 和慢旋转 Kerr 黑洞对外部扰动的非线性稳定性。但快旋转 Kerr 黑洞（$|a|/M$ 接近 1）的稳定性仍开放，trapping 区域的色散退化使得 Strichartz 型估计需要根本性改进。Hairer 2014 的正则性结构思想能否为随机初始数据下的黑洞稳定性提供新视角，是一个值得探索的方向。</p>
+
+<p>总结而言，现代 PDE 分析的工具箱已经从单一的能量估计发展为多层次、多尺度的技术体系。每种技术都有其精确的适用边界，而真正的突破往往发生在技术交汇之处——用调和分析的语言重述几何流的奇点问题，用凸积分的构造来检验能量方法的极限，用正则性结构来驯服随机偏微分方程中的发散项。理解这些技术的代价与失效模式，与掌握它们本身同等重要。</p>

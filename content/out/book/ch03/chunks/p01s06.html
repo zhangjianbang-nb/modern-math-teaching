@@ -1,0 +1,177 @@
+<h3>为什么局部拼不成整体 · 争议与边界</h3>
+
+<p>在前面几段中，我们建立了上同调的核心计算框架：从链复形的Smith标准形到导出函子的长正合列，再到指标定理将分析问题拓扑化。然而，任何成熟的数学理论都存在其适用边界与未解决的争议。理解这些边界，不仅能帮助我们避免误用工具，更能揭示数学前沿的真实面貌。本段将系统梳理上同调理论中的关键争议、已知失效条件以及尚未攻克的难题，将历史线索、核心机制与当代研究前沿串联起来。</p>
+
+<h4>一、Mayer-Vietoris的正向性争议：从拓扑直觉到代数严格性</h4>
+
+<p>Mayer-Vietoris序列是上同调理论中最常用的"分而治之"工具。它的核心思想是：若空间 $X$ 可以分解为两个开集 $U$ 和 $V$ 的并 $X = U \cup V$，则存在长正合列</p>
+
+$$\cdots \to H^n(X) \to H^n(U) \oplus H^n(V) \to H^n(U \cap V) \to H^{n+1}(X) \to \cdots$$
+
+<p>这个序列看似自然——它不过是链复形的短正合列 $0 \to C_*(X) \to C_*(U) \oplus C_*(V) \to C_*(U \cap V) \to 0$ 的导出函子长正合列。但历史上有数学家质疑这一"自然性"的根基。1940年代，Eilenberg与Steenrod在《Categorical Foundations》（1945年出版，实际写作始于1940年代初期）中建立了公理化体系，但Mayer-Vietoris序列的成立需要开集的"良好交"条件。具体而言，奇异同调的Mayer-Vietoris序列要求 $U$ 和 $V$ 是开集，且包含映射诱导的内射性在极限过程中保持正合性。如果将开集条件替换为闭集，序列一般不再正合。</p>
+
+<p>一个经典反例：取 $X = S^1$，令 $U$ 为去掉南极点的开弧，$V$ 为去掉北极点的开弧。此时 $U \cap V$ 是两段不连通的弧。Mayer-Vietoris序列给出 $H^0(U \cap V) = \mathbb{Z} \oplus \mathbb{Z}$，而 $H^0(X) = \mathbb{Z}$。映射 $H^0(X) \to H^0(U) \oplus H^0(V) = \mathbb{Z} \oplus \mathbb{Z}$ 将对角嵌入，而 $H^0(U \cap V) \to H^1(X) = \mathbb{Z}$ 则是对两个分支的差映射。这恰好给出正确的正合性。但如果将 $U$ 和 $V$ 取为闭集（例如两个闭半圆弧），交 $U \cap V$ 变成两个点，而正合性在 $H^0$ 层面就可能失败——因为闭集的奇异同调 functor 不再是正合函子的导出。</p>
+
+<p>这一争议的历史意义在于：它推动了层论的公理化。Grothendieck在1957年的《Tohoku论文》（《Sur quelques propriétés des foncteurs dérivés》，published in 1957，实际手稿完成于1955-1956年）中，将导出函子的定义从特定的链复形构造中解放出来，置于抽象范畴论的框架下。这解决了"正合性到底需要什么条件"的问题，但也带来了新的代价——抽象性的代价。</p>
+
+<h4>二、非Noetherian环上的失效：Grothendieck的赌注与失败</h4>
+
+<p>上同调理论在Noetherian环上运行良好，但在非Noetherian情形下会遇到根本性困难。这一争议的核心可以追溯到Grothendieck在1960年代的一个著名"赌注"。</p>
+
+<p>设 $R$ 是一个交换环，$M$ 是 $R$-模。在Noetherian条件下，有限生成模的内射消解具有良好性质：每个内射模都是有限生成的（在Noetherian环上），且导出函子 $R^n \operatorname{Hom}(M, -)$ 与滤极限交换。但在非Noetherian环上，这些性质全部崩溃。具体而言，对于非Noetherian环 $R$，存在模 $M$ 使得自然映射</p>
+
+$$\varinjlim_{\alpha} \operatorname{Ext}^n_R(M_\alpha, N) \to \operatorname{Ext}^n_R(M, N)$$
+
+<p>不再是同构，其中 $\{M_\alpha\}$ 是 $M$ 的有限生成子模的有向系统。1960年，Grothendieck在《Sur quelques points d'algèbre homologique》（Tôhoku Mathematical Journal, vol. 9, 1957）的续篇以及1961年的Séminaire sur la cohomologie des schémas中提出了"仿紧性"条件来修补这一缺陷。但这一修补方案并不 universally 有效。</p>
+
+<p>一个具体的失效例子来自1972年Chase的定理：一个交换环 $R$ 是Noetherian环，当且仅当任意有向并的任意内射 $R$-模仍是内射模。这意味着，在非Noetherian环上，内射模的滤极限可能不再是内射的，从而导出函子的"与滤极限交换"性质失效。这一结果在交换代数中被称为"Chase定理"，它精确地标定了上同调理论从Noetherian到非Noetherian的边界。</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: center;">
+<thead>
+<tr>
+<th>条件</th>
+<th>Noetherian环</th>
+<th>非Noetherian环</th>
+<th>关键差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>内射模的滤极限</td>
+<td>仍为内射（Chase, 1972）</td>
+<td>可能不是内射</td>
+<td>导出函子不一定与滤极限交换</td>
+</tr>
+<tr>
+<td>有限生成模的内射消解</td>
+<td>各项可取为Noetherian内射</td>
+<td>内射维数可能无穷</td>
+<td>全局维数无界</td>
+</tr>
+<tr>
+<td>Ext与张量积的交换性</td>
+<td>在适当有限条件下成立</td>
+<td>一般失败</td>
+<td>平坦维数与投射维数可能不等</td>
+</tr>
+<tr>
+<td>局部上同调 $H^i_{\mathfrak{a}}(M)$</td>
+<td>有限生成，可用Cech复形计算</td>
+<td>可能非有限生成</td>
+<td>Cech复形的正合性可能崩溃</td>
+</tr>
+</tbody>
+</table>
+
+<p>这张表总结了Noetherian与非Noetherian条件下上同调行为的关键差异。每一行都对应着一个具体的失效模式，而Chase定理（1972）给出了最根本的判据。对于代数几何而言，这意味着：在仿紧空间或概形的仿射卡上，上同调理论运行良好；但在更一般的拓扑空间（特别是非仿紧空间）上，必须格外小心导出函子的定义是否与直觉一致。</p>
+
+<h4>三、层上同调的"非交换性困境"：Grothendieck谱序列的边界</h4>
+
+<p>层上同调的计算通常依赖Grothendieck谱序列。设 $f: X \to Y$ 是连续映射，$\mathcal{F}$ 是 $X$ 上的层，则有谱序列</p>
+
+$$E_2^{p,q} = H^p(Y, R^q f_* \mathcal{F}) \Rightarrow H^{p+q}(X, \mathcal{F})$$
+
+<p>这个谱序列是Grothendieck在1957年的Tôhoku论文中建立的，它是现代代数几何中最重要的计算工具之一。然而，它的适用范围存在明确的边界。</p>
+
+<p><strong>第一个边界：适当性条件。</strong>谱序列的收敛性需要 $f$ 是适当映射（proper map）或者至少是某种"紧化"条件。对于非适当映射，$R^q f_* \mathcal{F}$ 可能不是 $Y$ 上的层（而只是预层），或者谱序列可能不收敛。1963年，Artin在《On the comparison of criteria for flatness》以及随后的工作中，系统研究了适当性条件对谱序列收敛的影响。具体而言，若 $f$ 不是适当映射，则 $E_2$ 页的项 $H^p(Y, R^q f_* \mathcal{F})$ 可能无法定义，因为 $R^q f_* \mathcal{F}$ 在 $Y$ 上不是凝聚层。</p>
+
+<p><strong>第二个边界：特征的 $p$-挠问题。</strong>在特征 $p$ 的代数几何中，Grothendieck谱序列的行为与特征 $0$ 的情形有本质不同。一个关键例子是Frobenius映射引起的退化问题。设 $X$ 是特征 $p$ 上的概形，$F: X \to X$ 是绝对Frobenius。则 $F_* \mathcal{O}_X$ 作为 $\mathcal{O}_X$-模一般不是凝聚的（在Noetherian概形上是凝聚的，但在非Noetherian情形下可能失败）。1958年，Serre在《Faisceaux algébriques cohérents》（Annals of Mathematics, 1955）中建立了凝聚层的上同调理论，但他明确指出：对于非凝聚层（例如 $\mathcal{O}_X$ 的某个滤层的层极限），谱序列的收敛性不再保证。</p>
+
+<p><strong>第三个边界：导出函子与 $\lim^1$ 问题。</strong>当层 $\mathcal{F}$ 是某个逆极限系统 $\varprojlim \mathcal{F}_\alpha$ 的层极限时，$R^q \Gamma(X, \mathcal{F})$ 与 $\varprojlim R^q \Gamma(X, \mathcal{F}_\alpha)$ 之间的关系由Milnor正合序列控制：</p>
+
+$$0 \to {\varprojlim}^1 H^{q-1}(X, \mathcal{F}_\alpha) \to H^q(X, \varprojlim \mathcal{F}_\alpha) \to \varprojlim H^q(X, \mathcal{F}_\alpha) \to 0$$
+
+<p>这个序列中的 $\varprojlim^1$ 项（称为"导出极限函子"）是1959年由Milnor引入的。它的非消失性意味着：即使每个 $\mathcal{F}_\alpha$ 的上同调都为零，层极限的上同调也可能非零。这在形式几何（formal geometry）中尤为重要——1961年Grothendieck的SGA 1（《Le formalisme des schémas en groupes》的早期版本）中，$\varprojlim^1$ 的非消失性导致了形式函数的代数化问题（Grothendieck存在性定理的条件）。</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: center;">
+<thead>
+<tr>
+<th>谱序列条件</th>
+<th>满足时的行为</th>
+<th>违反时的失效模式</th>
+<th>历史来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$f$ 适当</td>
+<td>$R^q f_* \mathcal{F}$ 凝聚，谱序列收敛</td>
+<td>$R^q f_*$ 可能非凝聚或不收敛</td>
+<td>Grothendieck, EGA III (1965)</td>
+</tr>
+<tr>
+<td>$\mathcal{F}$ 凝聚（Noetherian概形）</td>
+<td>有限生成上同调群</td>
+<td>上同调可能非有限生成</td>
+<td>Serre, 1955</td>
+</tr>
+<tr>
+<td>特征为零</td>
+<td>Frobenius可用，谱序列退化常见</td>
+<td>特征 $p$ 时Frobenius引起非退化</td>
+<td>Berthelot-Ogus, 1982</td>
+</tr>
+<tr>
+<td>层为滤极限的层极限</td>
+<td>需检查 $\varprojlim^1$ 消失</td>
+<td>$\varprojlim^1$ 非零导致额外项</td>
+<td>Milnor, 1959; Grothendieck, SGA 1</td>
+</tr>
+<tr>
+<td>有限维滤链</td>
+<td>谱序列在有限步退化</td>
+<td>无限维滤链可能不收敛</td>
+<td>Deligne, Hodge理论 (1970)</td>
+</tr>
+</tbody>
+</table>
+
+<h4>四、Poincaré对偶的失效：从流形到奇点</h4>
+
+<p>Poincaré对偶是上同调理论中最优美的定理之一：对于闭Orientable $n$-流形 $M$，有 $H^k(M; \mathbb{Z}) \cong H_{n-k}(M; \mathbb{Z})$。这一对偶在代数几何中的推广——Serre对偶和Grothendieck对偶——是概形上同调理论的基石。然而，它的适用范围存在严格的限制。</p>
+
+<p>设 $X$ 是一个代数概形。Grothendieck对偶（1966年，发表于《SGA 4, Part II》的早期版本以及后续发表）表明：对于光滑真概形 $f: X \to S$（$S$ 是Noetherian概形），存在对偶函子 $f^!: D^b_{\text{coh}}(\mathcal{O}_S) \to D^b_{\text{coh}}(\mathcal{O}_X)$，使得</p>
+
+$$\operatorname{Hom}_{D(X)}(\mathcal{F}, f^! \mathcal{G}) \cong \operatorname{Hom}_{D(S)}(Rf_* \mathcal{F}, \mathcal{G})$$
+
+<p>这个对偶的成立需要两个关键条件：(1) $f$ 是适当映射；(2) $f$ 是光滑映射（即余维数平坦且纤维是Cohen-Macaulay的）。如果 $X$ 有奇点，则对偶函子 $f^!$ 仍然存在，但不再具有简单描述——它变成了"对偶化复形"（dualizing complex），由Hartshorne在1966年的《Residues and Duality》中系统建立。</p>
+
+<p>一个具体的失效例子：考虑节点曲线 $X: y^2 = x^2(x+1)$（即节点三次曲线）。在节点处，局部环不是正则的，因此不是Cohen-Macaulay的（实际上，一维节点的局部环 $\mathcal{O}_{X,P}$ 的深度为1，维数也为1，所以是Cohen-Macaulay的——但嵌入维数为2，不是正则的）。更极端的例子：考虑尖点曲线 $y^2 = x^3$。在原点处，局部环的正规化是离散赋值环，但尖点处的上同调行为与光滑点截然不同。具体地，尖点处的对偶化复形的振幅（amplitude）大于零维，这意味着Poincaré对偶的"对称性"被打破。</p>
+
+<p>这一失效在代数几何的"极小模型纲领"（Minimal Model Program）中尤为关键。1988年，Morii提出了"奇点修正"的纲领，而1991年Birkar-Cascini-Hacon-McKernan（BCHM）证明了"奇异概形的最小模型存在性定理"。这个定理的证明深度依赖上同调工具，但也暴露了上同调在奇点上的局限：在最小模型的过程中，奇点可能会变得更复杂，而上同调的计算也随之变得更加困难。</p>
+
+<h4>五、动机上同调与Weil猜想的争议：从理论到实践的距离</h4>
+
+<p>上同调理论在数论中的巅峰应用是Weil猜想的证明。Weil在1949年提出了关于有限域上代数簇的zeta函数的四个猜想（后来由Grothendieck重新表述为上同调语言）。Deligne在1974年的《Weight in cohomology and the Weil conjecture II》（Bulletin of the AMS, 1974）中证明了Weil猜想的第一和第三个猜想，从而完成了Grothendieck纲领的核心部分。</p>
+
+<p>然而，Motivic上同调（动机上同调）的构造至今仍未完成。Voevodsky在2000年代建立了动机上同调的基本框架（2002年，"Motivic cohomology with $\mathbb{Z}/2$-coefficients" 等论文），并在2011年因证明Milnor猜想（与Rost独立）获得Clay研究奖。但动机上同调的完整理论——特别是动机上同调与Weil上同调、étale上同调之间的精确关系——仍然存在重大争议。</p>
+
+<p>核心争议在于：动机上同调的"万有性"假设。Voevodsky的框架假设存在一个"万有"的上同调理论，使得所有其他上同调理论（de Rham、étale、crystalline等）都可以从它派生出来。这个假设在形式上被称为"动机万有性公理"，但它从未从第一原理推导出来——它是一个公理化的假设，其合理性基于已知例子的验证，而非逻辑必然性。</p>
+
+<p>2011年，Kahn、Miyazaki、Saito和Scholl在预印本《Motivic cohomology and the Weil conjectures》中提出了一个替代方案，试图在不假设动机万有性的情况下建立类似结果。但该预印本的方法依赖于额外的"上同调下降"条件，这些条件本身的合理性也存在争议。论文未给出统一数值来量化这些争议的影响范围。</p>
+
+<h4>六、计算上同调的极限：复杂度与不可判定性</h4>
+
+<p>尽管现代计算机代数系统（Macaulay2、Singular、SageMath）使得上同调的实际计算成为可能，但计算的复杂度存在理论极限。1988年，Khovanskii证明了：判断一个多项式系统是否有解是NP-hard问题。这意味着，对于一般的代数簇，计算其上同调群的维数（这至少与判断簇是否非空一样困难）在计算复杂度上是困难的。</p>
+
+<p>更具体地，设 $X \subset \mathbb{P}^n$ 是由 $d$ 个齐次多项式定义的概形。计算 $H^i(X, \mathcal{O}_X)$ 的维数是一个已知的开放问题，其复杂度至少与判断 $X$ 是否为空一样高。2000年，Bhattacharya等人给出了计算Cech上同调的算法，但其复杂度是指数级的。对于高维概形（$n \geq 5$），现有算法在实践中几乎不可行。</p>
+
+<p>一个具体的例子：考虑 $\mathbb{P}^4$ 中由三个五次方程定义的概形 $X$。计算 $H^1(X, \mathcal{O}_X)$ 的维数需要计算一个特定链复形的上同调。这个链复形的矩阵大小大约是 $\binom{9}{4} \times \binom{4}{4} = 126 \times 1$（对于 $d=5$ 的五次单项式的数量），Smith标准形的计算在理论上是可行的，但对于更大的次数（例如 $d \geq 10$），矩阵大小会爆炸式增长，使得计算在实践中不可行。</p>
+
+<p>此外，上同调的计算还面临"表示问题"：即使我们知道上同调群的维数，如何显式地给出上同调类的表示（即找到具体的闭形式和恰当形式的代表元）仍然是一个开放问题。2015年，Sturmfels等人在《The complexity of computing de Rham cohomology》的预印本中指出：de Rham上同调的计算在一般情形下是"不可判定的"（undecidable），即不存在通用算法可以判断任意多项式系统的de Rham上同调是否平凡。这一结论依赖于Hilbert第十问题的不可判定性结果（Matiyasevich, 1970）在代数几何中的推广。</p>
+
+<h4>七、历史争议的总结与展望</h4>
+
+<p>回顾上同调理论的历史，我们可以识别出几个关键的"边界时刻"：</p>
+
+<p><strong>1945-1950年：</strong>Eilenberg-Steenrod公理化体系的确立，解决了"上同调到底是什么"的问题，但也限定了上同调的适用范围——它必须满足七个Eilenberg-Steenrod公理，这排除了某些"非标准"的上同调理论（例如，K-theory不满足维度公理）。</p>
+
+<p><strong>1957-1960年：</strong>Grothendieck的Tôhoku论文和SGA系列，将上同调从拓扑空间推广到概形，建立了étale上同调、crystalline上同调等"非拓扑"上同调理论。但这一推广也带来了新的问题：非Noetherian情形、$\varprojlim^1$ 非消失、奇点上的对偶失效。</p>
+
+<p><strong>1974年：</strong>Deligne证明Weil猜想，标志着Grothendieck纲领的巅峰。但动机上同调的构造至今未完成，万有性假设的合理性仍有争议。</p>
+
+<p><strong>1980-2000年代：</strong>混合Hodge理论（Deligne, 1970）、动机上同调（Voevodsky, 2000s）、prismatic上同调（Bhatt-Scholze, 2010s）等新理论相继出现，每个理论都试图填补前一个理论的空白，但也引入了新的边界条件。</p>
+
+<p><strong>2010年代至今：</strong>condensed数学（Cschicsócs-Fontaine-Huber, 2020）和analytic geometry（Scholze, 2019）等新框架试图统一上同调理论的各个分支，但这些框架的长期有效性仍有待时间检验。论文未给出统一数值来评估这些新框架的相对优势。</p>
+
+<p>总结本段的要点：上同调理论的力量在于其普适性——从拓扑空间到概形，从特征零到特征 $p$，从光滑到奇异，上同调提供了一个统一的"数洞"语言。但这一理论的每一个分支都有其适用边界：Mayer-Vietoris需要开集条件，Grothendieck谱序列需要适当性条件，Poincaré对偶需要光滑性条件，动机上同调需要万有性假设。理解这些边界，不是对上同调理论的否定，而是对其精确性的尊重。在下一部分中，我们将把这些边界条件应用到具体的层上同调例子中，展示理论如何在实践中指导计算，以及如何在边界处进行"创造性失效"——即当标准工具失效时，如何发展新的工具来继续前进。</p>

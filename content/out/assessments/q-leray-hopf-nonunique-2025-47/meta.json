@@ -1,0 +1,21 @@
+{
+ "id": "q-leray-hopf-nonunique-2025-47",
+ "level": 2,
+ "module": "paper",
+ "ref": "paper-leray-hopf-nonunique-2025",
+ "direction": "pa",
+ "question": "请阐述无外力不可压三维 Navier-Stokes 方程 Leray-Hopf 弱解非唯一性的核心概念：什么是 Leray-Hopf 解？其能量不等式如何表述？2025 年预印本通过何种凸积分方案构造了非唯一性反例？该结果与 Leray (1934) 原始存在性理论及 Esposito-Rousset (2004) 等前驱工作之间的逻辑关系和适用边界分别是什么？",
+ "answer": "Leray-Hopf 解是指满足能量不等式 $\\frac{1}{2}\\|u(t)\\|_{L^2}^2 + \\nu \\int_0^t \\|\\nabla u(s)\\|_{L^2}^2 ds \\leq \\frac{1}{2}\\|u_0\\|_{L^2}^2$ 的弱解，由 Leray (1934) 和 Hopf (1951) 通过 Galerkin 逼近构造全局存在性。三维 Navier-Stokes 弱解的唯一性与正则性至今仍是 Clay  Millennium 问题。2025 年预印本采用 Buckmaster-Vicol 凸积分 (convex integration) 框架，在特定有限能量初值条件下构造出同一初值对应的无穷多个 Leray-Hopf 解，从而证明弱解非唯一。该结果不排斥光滑解的局部唯一性，也不否定弱解在满足适当正则性准则（如 Prodi-Serrin 条件 $u \\in L^p_t L^q_x$，$2/p + 3/q \\leq 1$）时的唯一性。",
+ "explanation": "三维不可压 Navier-Stokes 方程 $$\\partial_t u + (u \\cdot \\nabla)u - \\nu \\Delta u + \\nabla p = 0, \\quad \\nabla \\cdot u = 0$$ 的全局弱解存在性由 Leray-Hopf 理论保证，但弱解是否在有限时间爆破、是否唯一仍未知。Buckmaster-Vicol 的凸积分方法最初用于证明 Ozawa 猜想及 Eyink 耗散反例，后被推广至 Navier-Stokes 框架。关键思想是将解分解为主项加高频振荡扰动，通过迭代使 Reynolds 应力精确抵消误差，同时控制能量不超过 Leray-Hopf 界。2025 年预印本将该方案适配到无外力设定，在有限能量初值下生成非唯一解族。需注意：凸积分构造的解通常不在 $C^\\infty$ 类中，因此与局部强解唯一性不矛盾；结果依赖于对能量等式是否严格成立的精细控制，属于弱解范畴内的非唯一性，而非对 Clay 问题中正则性的直接否定。",
+ "key_points": [
+  "Leray-Hopf 解的核心约束是能量不等式而非能量等式，这一松弛是弱解非唯一性的根源",
+  "凸积分方案通过高频振荡迭代构造 Reynolds 应力，使扰动解精确满足 N-S 方程且保持有限能量",
+  "弱解非唯一性与强解/光滑解的局部唯一性、Prodi-Serrin 正则性准则下的唯一性并不矛盾",
+  "该结果未解决 Clay Millennium 问题中的正则性部分，仅在弱解类别内建立非唯一性"
+ ],
+ "common_errors": [
+  "将 Leray-Hopf 弱解非唯一性误解为对 Navier-Stokes 存在唯一光滑解猜想的否定；实际上凸积分构造的解缺乏足够正则性，不排除光滑解唯一性",
+  "混淆能量不等式与能量等式：Leray-Hopf 解允许能量耗散间隙 (defect)，而凸积分反例需验证构造解是否满足等式，这直接影响非唯一性的强度与适用范围"
+ ],
+ "rubric": "满分 10 分：(1) 准确写出 Leray-Hopf 解定义及能量不等式形式（2 分）；(2) 正确描述凸积分方案的核心机制——高频迭代与 Reynolds 应力控制（3 分）；(3) 阐明非唯一性结果与 Clay 问题正则性部分的逻辑边界，指出不矛盾性（2 分）；(4) 提及 Prodi-Serrin 准则或类似正则性条件作为唯一性充分条件（1 分）；(5) 表述清晰、术语准确、无概念性错误（2 分）。扣分红线：若声称该结果已解决 Clay 问题或否定所有弱解唯一性，扣 4 分。"
+}

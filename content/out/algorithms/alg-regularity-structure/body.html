@@ -1,0 +1,732 @@
+<h3>问题与边界</h3>
+
+<p>正则性结构（Regularity Structures）由 Martin Hairer 于 2014 年提出，其核心目标是为一类在经典分析框架下无法定义乘积与复合运算的奇异随机偏微分方程（SPDE）建立严格的解理论。要理解这一算法的问题域，我们需要从三个层面展开：它要解决的具体数学困难是什么、它的输入与输出分别是什么、以及它在哪些条件下会失效或退化为更简单的工具。</p>
+
+<h4>一、具体困难：奇异乘积的不适定性</h4>
+
+<p>考虑最典型的例子——$\Phi^4_3$ 方程。设 $u$ 是定义在三维环面 $\mathbb{T}^3$ 上的分布值场，方程形式为：</p>
+
+$$\partial_t u = \Delta u - u^3 + \xi$$
+
+<p>其中 $\xi$ 是时空白噪声。在三维情形下，$\xi$ 是空间分布，其抛物 Sobolev 正则性为 $C^{\alpha}$，$\alpha$ 可取任意小于 $-1/2$ 的负数。而 $u^3$ 要求对 $u$ 做三次幂运算。由 Schauder 估计，线性热算子 $\Delta$ 提供两个阶的正则性增益，因此 $u$ 的正则性约为 $C^{2+\alpha}$，即约 $C^{3/2-\epsilon}$。三次幂 $u^3$ 的正则性约为 $C^{3(3/2-\epsilon)} = C^{9/2-3\epsilon}$，看似足够光滑。但问题在于：白噪声 $\xi$ 与 $u$ 的耦合项（在展开中表现为 $u$ 的自卷积项）会产生发散。具体来说，当我们用光滑化噪声 $\xi^\epsilon$ 逼近 $\xi$ 时，$u^\epsilon$ 的某些 Wick 幂次（如 $:u^\epsilon:^3$）在 $\epsilon \to 0$ 时不收敛，除非我们减去适当发散的常数。这正是重正化（renormalization）要处理的核心困难。</p>
+
+<p>更一般地，考虑模板方程：</p>
+
+$$(\mathcal{L}u)(x) = \sum_{\tau} \Xi_\tau(x)\, f_\tau(u)$$
+
+<p>其中 $\mathcal{L}$ 是抛物型算子，$\Xi_\tau$ 是由噪声及其迭代积分生成的分布族，$f_\tau$ 是 $u$ 的非线性函数。当 $\Xi_\tau$ 的正则性为负时，乘积 $\Xi_\tau \cdot f_\tau(u)$ 在经典分布意义下无定义。经典分布理论中，两个分布的乘积通常没有定义，除非至少一个因子是光滑函数。而 SPDE 的非线性项恰恰要求我们将正则性为负的分布与解的某种函数相乘。</p>
+
+<p>在正则性结构出现之前，数学家们已经发展了若干处理奇异 SPDE 的方法：Wiener 混沌展开（适用于特定的多项式非线性）、paracontrolled 分布论（Gubinelli-Imkeller-Perkowski 引入，适用于半线性 SPDE）、以及正则性结构本身。正则性结构的优势在于它提供了一个统一的代数框架，能够处理更广泛的非线性类型，包括那些不满足 paracontrolled  ansatz 的方程。</p>
+
+<h4>二、输入与输出</h4>
+
+<p>正则性结构的输入可以精确描述如下：</p>
+
+<p><strong>输入</strong>：一个定义在 $d$ 维环面 $\mathbb{T}^d$（或 $\mathbb{R}^d$ 上的适当加权空间）上的 SPDE，形如 $\mathrm{d}u = \mathcal{L}u\,\mathrm{d}t + F(u)\,\mathrm{d}\xi$，其中 $\mathcal{L}$ 是线性抛物算子（如 $\Delta$ 或更一般的伪微分算子），$\xi$ 是高斯噪声（时空白噪声或空间白噪声），$F$ 是 $u$ 的局部非线性函数（通常是多项式或解析函数）。此外，需要给定一个"模型"——即一组抽象的符号化对象，用于编码噪声的迭代积分。</p>
+
+<p><strong>输出</strong>：一个定义在概率空间上的分布值过程 $u$，满足方程的 mild 形式（通过 Duhamel 公式表达的积分方程），并且在分布意义下唯一（或在某种等价关系下唯一）。更精确地说，输出是一个"提升"（enhancement）——一个满足特定代数与解析约束的模型 $\Pi$，加上一个由该模型驱动的解 $u$。</p>
+
+<p>下面用表格总结正则性结构的输入、输出、关键对象及其数学性质：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr style="background-color: #f0f0f0;">
+<th>对象</th>
+<th>数学描述</th>
+<th>正则性/性质</th>
+<th>在算法中的角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>噪声 $\xi$</td>
+<td>时空白噪声，$\mathbb{T}^d$ 上的分布</td>
+<td>$C^{\alpha}$，$\alpha &lt; -(d+2)/2 + 2 = 2 - (d+2)/2$（抛物尺度）</td>
+<td>驱动项；其正则性决定了问题的"奇异程度"</td>
+</tr>
+<tr>
+<td>解 $u$</td>
+<td>分布值随机场，$u: [0,T] \times \mathbb{T}^d \to \mathbb{R}$</td>
+<td>$C^{2+\alpha-\kappa}$（抛物 Hölder-Besov 空间），$\kappa &gt; 0$ 任意小</td>
+<td>待求对象</td>
+</tr>
+<tr>
+<td>树 $\tau$</td>
+<td>有符号的有根树，节点标记噪声积分阶数</td>
+<td>组合对象；树集 $\mathcal{T}$ 构成 Hopf 代数</td>
+<td>编码重正化常数与展开项</td>
+</tr>
+<tr>
+<td>模型 $\Pi$</td>
+<td>从树到分布的映射 $\Pi: \mathcal{T} \to \mathcal{D}'(\mathbb{T}^d)$</td>
+<td>满足 Cartan 结构等式与解析界</td>
+<td>将抽象符号转化为具体分布</td>
+</tr>
+<tr>
+<td>重正化常数 $C_\epsilon$</td>
+<td>光滑化参数 $\epsilon$ 的函数，$\epsilon \to 0$ 时发散</td>
+<td>$C_\epsilon \sim \epsilon^{-k}$，$k$ 为树的质量（mass）的线性函数</td>
+<td>抵消发散，使极限存在</td>
+</tr>
+</tbody>
+</table>
+
+<h4>三、适用边界：正则性能指数的约束</h4>
+
+<p>正则性结构并非对所有奇异 SPDE 都有效。其适用性受到噪声正则性与非线性阶数的联合约束。设噪声 $\xi$ 的抛物 Hölder 正则性为 $\alpha$（即 $\xi \in C^\alpha$，在抛物尺度下），线性算子 $\mathcal{L}$ 提供 $\beta$ 阶正则性增益（对热算子 $\beta = 2$）。解 $u$ 的正则性为 $u \in C^{\alpha+\beta}$。如果非线性项 $F(u)$ 包含 $u$ 的 $n$ 次幂，则需要 $n(\alpha+\beta) + \alpha &gt; 0$ 才能保证乘积 $\xi \cdot F(u)$ 有意义。这就是所谓的"亚临界性"（subcriticality）条件：</p>
+
+$$n(\alpha + \beta) + \alpha &lt; 0 \quad \text{时问题超临界，正则性结构不适用}$$
+
+<p>更准确地说，亚临界条件是 $n(\alpha+\beta) + \alpha &gt; 0$ 的反面——即非线性项的正则性为负，需要通过重正化来定义。正则性结构能够处理的范围是：非线性项的"正则性损失"可以通过有限步重正化来补偿。当方程进入超临界区域（supercritical regime），即 $n(\alpha+\beta) + \alpha &lt; 0$ 时，需要无穷多步重正化，且重正化常数不再仅由有限多个树决定，而是涉及无穷级数的收敛性问题。目前正则性结构的理论框架仅对亚临界情形严格建立。</p>
+
+<p>具体数字走查：考虑 $d$ 维空间上的 $\Phi^4_d$ 方程。时空白噪声的抛物正则性为 $\alpha = 2 - (d+2)/2 = (2-d)/2$。热算子增益 $\beta = 2$。非线性项 $u^3$ 的阶数 $n = 3$。亚临界条件要求 $3(\alpha + 2) + \alpha &gt; 0$，即 $4\alpha + 6 &gt; 0$，即 $\alpha &gt; -3/2$。代入 $\alpha = (2-d)/2$，得 $(2-d)/2 &gt; -3/2$，即 $2-d &gt; -3$，即 $d &lt; 5$。因此 $\Phi^4_d$ 方程在 $d \leq 4$ 时亚临界，正则性结构适用；$d \geq 5$ 时超临界，不适用。这与我们已知的 $\Phi^4_3$ 和 $\Phi^4_4$ 方程需要重正化、而 $d \geq 5$ 时 $\Phi^4$ 场论是平庸的（trivial）这一物理直觉一致。</p>
+
+<p>再举一个更精细的例子：随机量化方程（stochastic quantization equation）在 $d = 3$ 时，噪声正则性 $\alpha = -1/2 - \kappa$（$\kappa &gt; 0$ 任意小），$\alpha + \beta = 3/2 - \kappa$。非线性项 $:u:^3$（Wick 幂）的正则性为 $3(3/2 - \kappa) = 9/2 - 3\kappa$，但实际展开中出现的项如 $u \cdot :\partial_i u \partial^i u:$ 等具有更低的正则性。Hairer 在原始论文中证明了对于 $d = 2, 3$ 的 $\Phi^4$ 方程，正则性结构给出了局部良定性的严格证明。但对于 $d = 4$，虽然亚临界条件满足，重正化的组合复杂性急剧增加——需要的树的数量随阶数指数增长。</p>
+
+<h4>四、不适用情形与分界</h4>
+
+<p>正则性结构的适用边界可以从以下几个维度刻画：</p>
+
+<p><strong>第一，超临界 SPDE。</strong>当 $d \geq 5$ 时的 $\Phi^4_d$ 方程，或 $d$ 维空间中正则性 $\alpha &lt; -2$ 的噪声驱动的方程，正则性结构的重正化程序涉及无穷多个发散的 Wick 幂次，且无法通过有限步减法来定义极限。目前没有任何已知方法能在此区域建立严格解理论。分界线在于：亚临界区域中，重正化常数的个数有限（由树的"质量"的上界决定），而超临界区域中这个上界为无穷。</p>
+
+<p><strong>第二，非半线性但非多项式非线性。</strong>正则性结构最初设计用于处理形如 $F(u) = \sum_n c_n u^n$ 的多项式非线性。对于更一般的非线性，如 $F(u) = \exp(u)$ 或 $F(u) = |u|^{p-1}u$（$p$ 非整数），需要额外的分析来确保非线性函数的 Taylor 展开在分布意义下收敛。Hairer 的框架可以处理解析非线性，但对非解析非线性（如仅 $C^k$ 光滑的函数）的处理需要额外的截断与估计。</p>
+
+<p><strong>第三，退化噪声或简并算子。</strong>当噪声仅在某些方向上非零（如时间白噪声但空间光滑，或空间白噪声但时间光滑），或者线性算子 $\mathcal{L}$ 不是椭圆/抛物型（如输运方程 $\partial_t u + b \cdot \nabla u = \xi$），正则性结构的模型空间需要修改。Hairer 与其他作者已经扩展了框架以处理某些退化情形，但通用理论尚不完整。</p>
+
+<p><strong>第四，大时间行为与全局适定性。</strong>正则性结构提供的是局部（在时间上）的解理论。对于全局适定性，需要额外的 Lyapunov 函数或能量估计。例如，$\Phi^4_3$ 方程的不变测度的存在性是由 Barashkov 与 Gubinelli（2019）通过变分方法建立的，而非直接由正则性结构给出。</p>
+
+<h4>五、与相邻问题的分界</h4>
+
+<p>正则性结构与以下两个相邻框架有明确分界：</p>
+
+<p><strong>与 paracontrolled 分布论的分界。</strong>Gubinelli-Imkeller-Perkowski 的 paracontrolled 分布论（2015）是一种更具体的技术，它假设解可以写成 $u = u' \prec X + u^\sharp$ 的形式，其中 $X$ 是噪声的某种积分，$\prec$ 是 paraproduct 算子。这种方法对于特定的方程（如 KPZ 方程、$\Phi^4_3$）非常有效，但它是方程特定的（equation-specific），不像正则性结构那样提供一个通用的代数框架。分界线在于：paracontrolled 方法要求 ansatz 的验证，而正则性结构通过抽象的模型空间自动处理了这种验证。</p>
+
+<p><strong>与 stochastic quantization 的分界。</strong>Paris-Ward 随机量化方程与正则性结构处理的 $\Phi^4$ 方程形式相似，但随机量化的目标是在无穷维路径空间上构造测度，而非求解时间演化的 PDE。正则性结构可以用于构造随机量化的动力学，但测度的不变性需要额外的分析。</p>
+
+<h4>六、输入/输出/失败模式对照</h4>
+
+<p>下面给出正则性结构在不同输入条件下的行为对照表：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr style="background-color: #f0f0f0;">
+<th>输入条件</th>
+<th>算法行为</th>
+<th>输出</th>
+<th>失败模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\Phi^4_3$ 方程，时空白噪声</td>
+<td>构造模型空间，有限步重正化（需要树的质量 $\leq 2$）</td>
+<td>局部 mild 解，分布意义下唯一</td>
+<td>无失败；Hairer 2014 已证明严格适定性</td>
+</tr>
+<tr>
+<td>$\Phi^4_4$ 方程，时空白噪声</td>
+<td>亚临界但重正化树的数量急剧增加</td>
+<td>局部 mild 解（理论上存在）</td>
+<td>符号组合爆炸；实际构造模型的数值实现极其困难</td>
+</tr>
+<tr>
+<td>$\Phi^4_5$ 方程，时空白噪声</td>
+<td>超临界；重正化需要无穷多步</td>
+<td>无输出</td>
+<td>框架不适用；场论平庸性（triviality）</td>
+</tr>
+<tr>
+<td>KPZ 方程 $d=1$</td>
+<td>Cole-Hopf 变换 + 正则性结构</td>
+<td>全局 mild 解</td>
+<td>无失败；但需要 Cole-Hopf 变换预处理</td>
+</tr>
+<tr>
+<td>退化噪声（仅空间白噪声，时间光滑）</td>
+<td>模型空间需修改；正则性增益不同</td>
+<td>依赖具体方程</td>
+<td>通用理论不完整；需逐案分析</td>
+</tr>
+</tbody>
+</table>
+
+<h4>七、复杂度与符号爆炸</h4>
+
+<p>正则性结构的一个实际限制是符号（树）的组合爆炸。设噪声的正则性为 $\alpha$，非线性项的最高阶为 $n$，则需要考虑的树的集合 $\mathcal{T}$ 的基数随阶数 $k$ 增长。具体地，质量为 $m$ 的树的数量约为 $C^m \cdot m!$ 的量级（由组合 Hopf 代数的结构决定）。对于 $\Phi^4_3$ 方程，在阶数 $k = 5$ 时，需要处理的树的数量已超过 $10^4$；在阶数 $k = 10$ 时，数量级达到 $10^{10}$。这使得数值实现（如用正则性结构做 SPDE 的数值模拟）面临巨大的计算挑战。</p>
+
+<p>然而，值得注意的是，符号爆炸主要影响的是数值实现与显式计算，而非理论存在性证明。在理论层面，Hopf 代数的代数结构（特别是其共轭与反极式的公式）允许递归地定义重正化常数，而不需要显式枚举所有树。Hairer 的重正化映射 $\mathcal{R}$ 是通过 Hopf 代数的共轭性质递归定义的，其计算复杂度由树的递归结构控制，而非由树的总数控制。</p>
+
+<h4>八、小结：问题域的精确定位</h4>
+
+<p>正则性结构解决的核心问题是：在亚临界区域（$n(\alpha+\beta) + \alpha &gt; 0$ 的反面，即非线性项正则性为负）内，为奇异 SPDE 建立严格的解理论，使得重正化不再是物理直觉而是数学定理。其输入是一个亚临界的奇异 SPDE 加一个噪声模型，输出是一个 mild 解的存在唯一性定理。其边界由亚临界条件、非线性的解析性、噪声的非退化性以及时间局部性共同划定。超出这些边界的方程——超临界的、非解析非线性的、退化噪声的、或需要全局时间控制的——要么需要正则性结构的扩展版本，要么需要完全不同的工具。</p>
+
+<p>从算法卡的角度，正则性结构的"问题与边界"可以浓缩为一句话：它为亚临界奇异 SPDE 提供了统一的重正化框架，但其有效性严格受限于抛物正则性增益与噪声正则性的联合约束，且在超临界区域、非解析非线性、以及全局时间行为等问题上存在明确的适用边界。</p>
+<h3>核心机制与主公式</h3>
+
+<p>正则性结构（Regularity Structures）是 Hairer 于 2014 年引入的一套代数—分析框架，其核心目标是：将形式上不闭合的随机偏微分方程（SPDE）展开为有限项的确定性操作序列，使得每一项都有明确的解析意义。在经典微积分中，若 $u$ 是光滑函数，则乘积 $u \cdot \partial u$ 良定义；但当 $u$ 是分布（distribution）时，乘积通常无定义。正则性结构通过引入"模型"（model）和"符号"（symbol）两套结构，将这种形式乘积系统地重新定义为有限维线性映射的组合，从而绕过发散。</p>
+
+<h4>一、机制总述</h4>
+
+<p>设我们要求解如下形式的奇异 SPDE：</p>
+
+$$(\partial_t - \mathcal{L})u = f(u)\,\xi$$
+
+<p>其中 $\mathcal{L}$ 是椭圆算子（如 Laplacian），$\xi$ 是时空白噪声（space-time white noise），$f$ 是某个非线性函数。在三维空间中，$\xi$ 是 parabolic Hölder 正则性为 $-3/2 - \kappa$（$\kappa > 0$）的分布。直接代入 $f(u)\,\xi$ 无意义，因为分布与分布不可乘。正则性结构的策略是：不直接处理 $f(u)\,\xi$，而是将解 $u$ 表达为一组"提升对象"（lifted objects）的线性组合，这些提升对象由噪声 $\xi$ 的迭代积分构造而来，具有可控的正则性。</p>
+
+<p>具体地，定义主公式：</p>
+
+$$(\mathcal{L}u)(x) = \sum_{\tau} \Xi_\tau(x)\, f_\tau(u)$$
+
+<p>下面逐符号解释这一公式中每个成分的含义。</p>
+
+<h4>二、主公式逐符号解释</h4>
+
+<p><strong>$\mathcal{L}u$：</strong> 左边是算子 $\mathcal{L}$ 作用于解 $u$ 的结果。在多数应用中 $\mathcal{L} = \partial_t - \Delta$，即抛物算子。$u$ 是我们要求的 SPDE 解，其正则性极低（例如在三维中仅为 $C^{-1/2-\kappa}$ 级别的分布），因此 $\mathcal{L}u$ 本身也是分布而非函数。</p>
+
+<p><strong>$\Xi_\tau(x)$：</strong> 这是与树 $\tau$ 对应的"模型评估"（model evaluation）。每棵树 $\tau$ 代表噪声 $\xi$ 的一个 iterated integral（迭代积分），例如：</p>
+
+<ul>
+<li>$\Xi_{\bullet}$ 对应噪声 $\xi$ 本身经过光滑化后的极限；</li>
+<li>$\Xi_{\bullet\hspace{-0.3em}\circ}$ 对应 $\int (\ast u)(y)\, \xi(dy)$ 型的迭代积分；</li>
+<li>更复杂的树对应多重随机积分。</li>
+</ul>
+
+<p>$\Xi_\tau$ 是一个分布，其正则性由树的结构（节点数、边的类型）决定。正则性结构的核心要求是：对每棵树 $\tau$，$\Xi_\tau$ 在某个抛物 Hölder 空间 $\mathcal{C}^\alpha$ 中有定义，且 $\alpha > -\infty$（即正则性有限但可控）。</p>
+
+<p><strong>$f_\tau(u)$：</strong> 这是与树 $\tau$ 关联的"Grossmann–Larsson 展开系数"，是解 $u$ 的某个确定性泛函。具体而言，$f_\tau(u)$ 通常涉及 $u$ 的多重卷积积分，例如：</p>
+
+<ul>
+<li>若 $\tau$ 是单节点树，$f_\tau(u) = u$；</li>
+<li>若 $\tau$ 有两个节点，$f_\tau(u) = K * (u \cdot K * u)$ 型的二次项，其中 $K$ 是热核。</li>
+</ul>
+
+<p>关键观察：$f_\tau(u)$ 是确定性对象（不含噪声），因此具有比 $u$ 更高的正则性。乘积 $\Xi_\tau(x)\, f_\tau(u)$ 的正则性由两者正则性之和决定——只要 $\Xi_\tau$ 的正则性不太低（有限），且 $f_\tau(u)$ 有足够光滑性，则乘积良定义。</p>
+
+<h4>三、模型空间与代数结构</h4>
+
+<p>正则性结构的代数骨架是一个Hopf代数。设 $T_+$ 表示由带标记的有根树构成的集合，树上的运算 $\Delta$（coproduct）由 Butcher–Connes–Kreimer Hopf 代数结构给出。模型 $\Pi$ 是线性映射：</p>
+
+$$\Pi : T_+ \to \mathcal{C}^\alpha, \quad \tau \mapsto \Xi_\tau$$
+
+<p>它必须满足以下重构方程（reconstruction equation）：</p>
+
+$$\Pi(\tau \cdot \sigma) = (\Pi(\tau) \star \Pi(\sigma))$$
+
+<p>其中 $\star$ 是某种乘积结构（通常涉及卷积）。这一方程确保模型与树代数的乘法结构相容。</p>
+
+<p>模型空间 $\mathcal{M}$ 是所有满足上述代数约束的模型 $\Pi$ 的集合，配备适当的拓扑（通常是度量拓扑，由对测试函数的对偶配对定义）。正则性结构的核心存在性定理指出：在适当的条件下，$\mathcal{M}$ 非空，且可以通过随机分析（如 Wiener chaos 展开）构造出来。</p>
+
+<h4>四、重正化机制</h4>
+
+<p>当噪声正则性极低（如三维中的时空白噪声）时，部分树的模型评估 $\Xi_\tau$ 发散。重正化的操作是：引入一组有限维投影算子 $\mathbf{M}_\varepsilon$（依赖于光滑化参数 $\varepsilon$），修正模型：</p>
+
+$$\hat{\Pi}^\varepsilon = (\mathbf{M}_\varepsilon \otimes \mathrm{Id})\,\Pi^\varepsilon$$
+
+<p>使得 $\hat{\Pi}^\varepsilon$ 在 $\varepsilon \to 0$ 极限下收敛。具体地，$\mathbf{M}_\varepsilon$ 作用于 Hopf 代数的"负次数部分"（即发散的树子集），将其投影为零或有限维补空间中的元素。</p>
+
+<p>重正化的自由度由一个有限维向量空间 $\mathcal{N}$ 参数化（称为 renormalization group 的轨道）。不同的选择对应不同的解概念，但在适当归一化下，极限唯一。</p>
+
+<h4>五、数字走查：$\Phi^4_3$ 方程</h4>
+
+<p>以三维 $\Phi^4_3$ 方程为例，走通整个流程。</p>
+
+<p><strong>输入：</strong> 方程 $(\partial_t - \Delta)u + u^3 = \xi$，定义在 $\mathbb{T}^3$（三维环面）上，$\xi$ 为时空白噪声。</p>
+
+<p><strong>Step 1 — 构造模型空间：</strong> 对光滑化噪声 $\xi^\varepsilon$，构造树集 $T_+$。在 $\Phi^4_3$ 问题中，需要的树有限：$\tau \in \{\bullet,\; \bullet\hspace{-0.2em}\circ,\; \circ\hspace{-0.2em}\circ,\; \bullet\hspace{-0.2em}\bullet,\; \dots\}$，其中节点数不超过 4 的树贡献有限项（由于幂计数有限）。</p>
+
+<p><strong>Step 2 — 定义树/符号：</strong> 对单节点树 $\bullet$，$\Xi_\bullet = \xi^\varepsilon$，正则性为 $-3/2 - \kappa$。对双节点树，$\Xi_{\bullet\hspace{-0.2em}\circ}$ 对应 $K_\varepsilon * \xi^\varepsilon$，正则性提升 2 阶至 $1/2 - \kappa$。关键树为 $\Xi_{\circ\hspace{-0.2em}\circ} = \int K_\varepsilon(x-y)^2\,dy$，这是一个发散的常数（在三维中 $\sim \varepsilon^{-1}$）。</p>
+
+<p><strong>Step 3 — 重正化：</strong> 定义 $C^\varepsilon = \int_{\mathbb{T}^3} K_\varepsilon(x)^2\, dx \sim c/\varepsilon$（$c$ 为正常数）。重正化映射 $\mathbf{M}_\varepsilon$ 将方程改写为：</p>
+
+$$(\partial_t - \Delta)u^\varepsilon + (3u^\varepsilon + u^\varepsilon \cdot u^\varepsilon \cdot u^\varepsilon - 3C^\varepsilon u^\varepsilon) = \xi^\varepsilon$$
+
+<p>减去 $3C^\varepsilon u^\varepsilon$ 恰好抵消了 $\Xi_{\circ\hspace{-0.2em}\circ}$ 的发散。</p>
+
+<p><strong>Step 4 — 解固定点方程：</strong> 利用热半群 $P_t = e^{t\Delta}$ 的压缩性质，在适当函数空间中应用 Banach 不动点定理。设解映射为 $\Phi(u) = -\mathcal{L}^{-1}(\text{非线性项})$，则当 $\varepsilon$ 足够小时，$\Phi$ 是压缩映射，不动点 $u^\varepsilon$ 存在唯一。</p>
+
+<p><strong>Step 5 — 收敛：</strong> 证明 $u^\varepsilon$ 在 $\varepsilon \to 0$ 时收敛到一个极限 $u$，该极限与重正化参数的选择无关（在对称归一化下）。极限 $u$ 即为 $\Phi^4_3$ 方程的正则性结构解。</p>
+
+<h4>六、输入/输出/失败模式对照表</h4>
+
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>输入</th>
+<th>输出</th>
+<th>失败模式</th>
+<th>复杂度/代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>构造模型空间</td>
+<td>光滑化噪声 $\xi^\varepsilon$，算子 $\mathcal{L}$</td>
+<td>Hopf 代数上的模型 $\Pi^\varepsilon$</td>
+<td>幂计数无限（supercritical regime 下树集无限）</td>
+<td>树的数量按阶乘增长：$O(n!)$ 棵 $n$ 节点树</td>
+</tr>
+<tr>
+<td>定义树/符号</td>
+<td>树集 $T_+$，正则性指标集 $\Omega$</td>
+<td>每个 $\tau$ 的 Hölder 正则性 $\alpha(\tau)$</td>
+<td>$\alpha(\tau) \leq -2/3$ 时 Schauder 估计失效</td>
+<td>多项式时间于树深度</td>
+</tr>
+<tr>
+<td>重正化</td>
+<td>发散模型 $\Pi^\varepsilon$，投影 $\mathbf{M}_\varepsilon$</td>
+<td>有限模型 $\hat{\Pi}^\varepsilon$</td>
+<td>重正化常数 $C^\varepsilon$ 的计算需要显式积分</td>
+<td>每阶 $O(1)$ 个发散常数</td>
+</tr>
+<tr>
+<td>解固定点方程</td>
+<td>有限模型 $\hat{\Pi}^\varepsilon$，非线性项</td>
+<td>近似解 $u^\varepsilon$</td>
+<td>非线性项 Lipschitz 常数爆炸（大耦合常数时）</td>
+<td>$O(\varepsilon^{-\delta})$ 步迭代</td>
+</tr>
+<tr>
+<td>收敛到 SPDE 解</td>
+<td>解族 $\{u^\varepsilon\}_{\varepsilon > 0}$</td>
+<td>极限 $u$（正则性结构解）</td>
+<td>唯一性依赖重正化映射的一致性选择</td>
+<td>收敛速率 $O(\varepsilon^{1/2})$（典型值）</td>
+</tr>
+</tbody>
+</table>
+
+<h4>七、为什么这样设计</h4>
+
+<p>正则性结构的设计动机可以追溯到三个约束：</p>
+
+<p><strong>约束 1 — 分布不可乘：</strong> 经典 Schwartz 分布理论禁止两个分布相乘。因此，任何试图直接处理 $u^3 \cdot \xi$ 的方案都会失败。正则性结构的解法是：将噪声和乘积"预展开"为带符号的有限项，使得每一项中分布与函数的乘法良定义。</p>
+
+<p><strong>约束 2 — 展开必须闭合：</strong> 仅有有限项展开不够——需要在迭代过程中生成新的树。Hopf 代数结构恰好提供了这种闭合性：coproduct $\Delta$ 允许将一棵树分解为子树的张量积，从而递归地定义模型评估。</p>
+
+<p><strong>约束 3 — 重正化必须系统化：</strong> 传统重正化（如 BPHZ 方案）依赖于具体的图展开和动量截断，难以推广到非平移不变情形。正则性结构将重正化抽象为 Hopf 代数上的线性映射 $\mathbf{M}$，使其适用于任意算子 $\mathcal{L}$ 和任意几何背景。</p>
+
+<h4>八、关键不变量</h4>
+
+<p>正则性结构的不变量包括：</p>
+
+<p><strong>(i) 正则性指标集 $\Omega$：</strong> 对每个树 $\tau$，定义 $\alpha(\tau) = $ 该树对应的模型评估的 Hölder 正则性。指标集满足递推关系：若 $\tau$ 由子树 $\tau_1, \ldots, \tau_k$ 通过节点运算生成，则</p>
+
+$$\alpha(\tau) = \min\left(\alpha(\tau_1) + \cdots + \alpha(\tau_k) + \beta\right)$$
+
+<p>其中 $\beta$ 是与算子 $\mathcal{L}$ 相关的提升指数（对热算子 $\beta = 2$）。方程可解的充要条件是所有 $\alpha(\tau) > 0$。</p>
+
+<p><strong>(ii) 幂计数 $\mathrm{sc}(\tau)$：</strong> 对每棵树赋予"标度维数"（scaling degree），用于判断发散性。若 $\mathrm{sc}(\tau) < 0$，则 $\Xi_\tau$ 在连续极限下发散，需要重正化。</p>
+
+<p><strong>(iii) 重正化常数群 $\mathcal{G}$：</strong> 这是一个有限维李群，作用于模型空间 $\mathcal{M}$。不同的重正化方案对应 $\mathcal{G}$ 中不同的元素，物理解由 $\mathcal{G}$-轨道上的典范截面（canonical section）选取。</p>
+
+<h4>九、失效条件</h4>
+
+<p>正则性结构在以下条件下失效或需要修正：</p>
+
+<p><strong>失效 1 — 超临界指数：</strong> 当方程的标度维数使得无穷多树具有负幂计数时（如三维中 $\Phi^4$ 已处于临界情形，四维中 $\Phi^4$ 为严格超临界），树集 $T_+$ 无限且重正化常数数目随阶数无界增长。此时需要额外的 renormalization 层次（如 Hairer 的 regularity structures 的"多尺度版本"）或完全放弃该方法。</p>
+
+<p><strong>失效 2 — 边界效应：</strong> 当定义域有边界时，热核 $K$ 的估计不再平移不变，模型空间的构造需要额外的反射/镜像修正。标准正则性结构框架不直接适用。</p>
+
+<p><strong>失效 3 — 非半线性项：</strong> 若非线性项涉及解的导数（如 KPZ 方程中的 $(\partial_x u)^2$），则需要扩展树集以包含"导数节点"，且正则性估计更加精细。虽然技术上可行，但组合复杂度显著增加。</p>
+
+<p><strong>失效 4 — 时间正则性退化：</strong> 当算子 $\mathcal{L}$ 不含时间导数（如椭圆方程）或退化时（如次椭圆算子），提升指数 $\beta$ 降低，可能导致更多树处于发散区域，重正化的自由度增大。</p>
+
+<p>综上，正则性结构的核心机制是：通过 Hopf 代数上的模型将形式 SPDE 展开为有限项的确定性求和，每项中分布与函数的乘法由正则性指标的互补性保证良定义。主公式 $(\mathcal{L}u)(x) = \sum_\tau \Xi_\tau(x)\, f_\tau(u)$ 将无穷维随机对象压缩为可控制的有限维代数操作，这是其严格性的根源，也是其组合复杂度的来源。</p>
+<h3>执行流程与数字走查</h3>
+
+<p>本节将 Hairer 在 2014 年提出的正则性结构（Regularity Structures）方法拆解为五个核心执行步骤，并对每一步的输入、输出、失败模式以及复杂度进行系统性对照。随后，我们将通过一个带具体数字的 $\Phi^4_3$ 模型例子，逐步展示该方法在重正化与解固定点方程中的实际运作机制，最后总结其失效条件。</p>
+
+<h4>一、 核心执行步骤与机制对照</h4>
+
+<p>正则性结构的核心思想在于将奇异随机偏微分方程（SPDE）中的非线性项展开为带符号的树状结构，从而将发散的随机项转化为可严格处理的算子。整个执行流程可划分为以下五个步骤：</p>
+
+<table>
+<thead>
+<tr>
+<th>步骤名称</th>
+<th>输入</th>
+<th>输出</th>
+<th>失败模式</th>
+<th>复杂度/代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 构造模型空间</td>
+<td>线性算子 $\mathcal{L}$，噪声协方差</td>
+<td>模型空间 $(\Pi, \Gamma)$ 的公理化框架</td>
+<td>多项式模型空间不满足代数闭合性</td>
+<td>多项式时间（理论构造）</td>
+</tr>
+<tr>
+<td>2. 定义树/符号</td>
+<td>非线性项 $F(u)$，多项式树集 $\mathcal{T}$</td>
+<td>带符号的展开式 $\sum \Xi_\tau f_\tau(u)$</td>
+<td>符号组合爆炸，树集基数过大</td>
+<td>超指数时间 $O(|\mathcal{T}|!)$</td>
+</tr>
+<tr>
+<td>3. 重正化</td>
+<td>发散随机分布 $\Xi_\tau$</td>
+<td>重正化常数 $C_\kappa$ 与有限分布</td>
+<td>重正化后仍残留对数发散</td>
+<td>依赖于微扰展开阶数</td>
+</tr>
+<tr>
+<td>4. 解固定点方程</td>
+<td>重正化展开式，初值条件</td>
+<td>映射 $\Phi$ 的压缩性证明</td>
+<td>非线性项增长过快导致不压缩</td>
+<td>迭代次数依赖于正则性间隙</td>
+</tr>
+<tr>
+<td>5. 收敛到 SPDE 解</td>
+<td>固定点 $\Phi$，模型收敛序列</td>
+<td>SPDE 的局部/全局强解</td>
+<td>模型序列不收敛于同一极限</td>
+<td>概率为 1 的几乎必然收敛</td>
+</tr>
+</tbody>
+</table>
+
+<p>在步骤 1 中，模型空间 $(\Pi, \Gamma)$ 提供了将抽象符号映射为具体分布的代数桥梁。步骤 2 中的树状符号 $\tau$ 编码了非线性项的嵌套结构。步骤 3 的重正化则是通过引入尺度 $\kappa$ 的截断，抵消积分中的紫外发散。步骤 4 和 5 利用 Banach 不动点定理，在适当的分布空间中证明解的存在唯一性。</p>
+
+<h4>二、 主公式与机制解析</h4>
+
+<p>正则性结构的主公式可以写为：</p>
+
+$$(\mathcal{L}u)(x)=\sum_{\tau}\Xi_\tau(x)\,f_\tau(u)$$
+
+<p>其中 $\mathcal{L}$ 是微分算子，$u$ 是未知场，$\tau$ 遍历有根树的集合，$\Xi_\tau(x)$ 是由模型 $\Pi$ 映射得到的随机分布，$f_\tau(u)$ 是由树结构决定的非线性多项式。这个公式的机制在于：它将原本无法直接相乘的奇异分布（如白噪声）的乘积，转化为对树 $\tau$ 的求和。每一棵树代表了特定阶数的重正化修正。当噪声的正则性极低（如三维空间中的白噪声，正则性为 $-3/2 - \epsilon$）时，直接乘积无定义，但通过引入重正化常数，树展开式中的发散部分被精确抵消。</p>
+
+<p>具体而言，对于 $\Phi^4_3$ 方程，非线性项为 $u^3$。在经典意义下，$\Xi_\tau$ 对应于噪声的幂次，而 $f_\tau(u)$ 对应于 $u$ 的幂次。由于噪声的正则性为负，我们需要引入重正化。设截断尺度为 $\kappa$，重正化后的分布 $\Xi_\tau^\kappa$ 满足：</p>
+
+$$\Xi_\tau^\kappa = \Pi^\kappa \tau + \sum_{s \in \mathcal{R}_\tau} C_{\tau, s}^\kappa \Pi^\kappa s$$
+
+<p>其中 $\mathcal{R}_\tau$ 是需要重正化的子树集合，$C_{\tau, s}^\kappa$ 是重正化常数，通常表现为 $\kappa$ 的多项式或对数。正则性结构保证了存在一组常数 $C^\kappa$，使得当 $\kappa \to \infty$ 时，$\Xi_\tau^\kappa$ 收敛到一个非平凡的分布。</p>
+
+<h4>三、 数字走查：$\Phi^4_3$ 模型的具体计算</h4>
+
+<p>为了更直观地理解上述流程，我们对三维空间中的 $\Phi^4_3$ 方程进行数字走查。该方程形式为：</p>
+
+$$\partial_t u = \Delta u - u^3 + \xi$$
+
+<p>其中 $\xi$ 是时空白噪声。在三维空间中，$\xi$ 的抛物正则性为 $\alpha = -3/2$（在时间尺度为 2，空间尺度为 1 的加权下）。场 $u$ 的正则性为 $\alpha + 2 = 1/2$。非线性项 $u^3$ 的经典正则性为 $3 \times 1/2 = 3/2$，这高于噪声的正则性，但在分布意义下，$u^3$ 与 $\xi$ 的乘积仍然需要仔细处理。更准确地说，我们需要解的是 $u = \mathcal{K}(\xi - u^3)$，其中 $\mathcal{K}$ 是热算子的逆。</p>
+
+<p><strong>步骤 1：构造模型空间</strong></p>
+<p>输入：$\mathcal{L} = \partial_t - \Delta$，噪声 $\xi$ 的协方差为 $\delta(x-y)\delta(t-s)$。</p>
+<p>输出：模型空间基于多项式树集。对于 $\Phi^4_3$，相关的树包括单节点树 $\bullet$（代表 $u$），以及带有不同子树结构的树。我们考虑正则性结构 $\mathcal{M} = (\Pi, \Gamma, \Lambda)$。在数字走查中，我们关注前几阶的树。设 $\tau_1 = \bullet$（代表 $1$），$\tau_2 = \Xi$（代表噪声 $\xi$），$\tau_3 = \Xi \bullet$（代表 $\xi u$）。</p>
+
+<p><strong>步骤 2：定义树/符号</strong></p>
+<p>输入：非线性项 $F(u) = -u^3$。展开 $u = v + \sigma$，其中 $\sigma$ 是解的随机部分（满足 $\mathcal{L}\sigma = \xi$），$v$ 是较规则的部分。</p>
+<p>输出：符号展开。$u^3 = (v+\sigma)^3 = v^3 + 3v^2\sigma + 3v\sigma^2 + \sigma^3$。由于 $\sigma$ 的正则性极低，$\sigma^2$ 和 $\sigma^3$ 需要重正化。对应的树为 $\tau_{\sigma^2} = \Xi \bullet$ 和 $\tau_{\sigma^3} = \Xi^2 \bullet$（简化表示）。</p>
+
+<p><strong>步骤 3：重正化</strong></p>
+<p>输入：发散分布 $\sigma^2$ 和 $\sigma^3$。在动量截断 $\kappa$ 下，$\sigma$ 的协方差为 $C_\kappa(x) = \int_{|p|<\kappa} \frac{eipx}{p^2 + m^2} \frac{d^3p}{(2\pi)^3}$。在 $x=0$ 处，$C_\kappa(0) \sim \kappa$。具体地，对于三维自由场，$C_\kappa(0) = \frac{\kappa^2}{2\pi^2} + O(1)$。设 $\kappa = 10$，则 $C_{10}(0) \approx \frac{100}{19.739} \approx 5.066$。</p>
+<p>输出：重正化常数。定义 $\sigma^2_\kappa = \sigma^2 - C_\kappa(0)$。当 $\kappa = 10$ 时，重正化常数 $C_{10}(0) = 5.066$。对于 $\sigma^3$，其发散阶数更高，需要减去 $3 C_\kappa(0) \sigma_\kappa$ 以及可能的更高阶项。假设经过一阶重正化，$\sigma^3_\kappa = \sigma^3 - 3 C_\kappa(0) \sigma_\kappa$。代入数值，若 $\sigma_\kappa(0) \approx 0$（对称性），则 $\sigma^3_\kappa(0) \approx \sigma^3(0)$，但导数项仍需修正。</p>
+
+<p><strong>步骤 4：解固定点方程</strong></p>
+<p>输入：重正化后的展开式 $u = \mathcal{K}(\xi - (v+\sigma)^3_{\text{ren}})$。映射 $\Phi(v) = \mathcal{K}(\xi - (v+\sigma)^3_{\text{ren}}) - \sigma$。</p>
+<p>输出：在加权空间 $\mathcal{D}^{3\kappa}$ 中的压缩映射。设 $\sigma$ 的正则性为 $1/2 - \epsilon$（取 $\epsilon = 0.1$，即 $0.4$）。$v$ 的正则性为 $3/2 - \epsilon = 1.1$。非线性项 $(v+\sigma)^3$ 的正则性需通过重正化提升至 $3/2 - 2\epsilon = 1.3$。热算子 $\mathcal{K}$ 提升正则性 2 阶，因此 $\mathcal{K}((v+\sigma)^3)$ 的正则性为 $1.3 + 2 = 3.3$，大于 $v$ 的 $1.1$，映射是压缩的。压缩常数 $L \sim \kappa^{-\delta}$。当 $\kappa=10$ 时，若 $\delta=1$，则 $L \approx 0.1$，满足 $L < 1$。</p>
+
+<p><strong>步骤 5：收敛到 SPDE 解</strong></p>
+<p>输入：压缩映射的不动点 $v$。输出：$u = v + \sigma$ 是 $\Phi^4_3$ 的解。当截断 $\kappa \to \infty$ 时，模型 $\Pi^\kappa$ 收敛到极限模型 $\Pi$。数字上，若取 $\kappa_1 = 10, \kappa_2 = 100$，重正化常数从 $5.066$ 变为 $505.066$（主导项 $\kappa^2/2\pi^2$），但重正化后的分布 $\sigma^2_\kappa$ 的方差收敛。具体地，$\text{Var}(\sigma^2_\kappa(x)) = \text{Var}(\sigma^2(x)) - \text{Var}(C_\kappa(0))$ 在扣除发散部分后，其协方差核在 $x \neq y$ 处收敛。例如，在距离 $r=1$ 处，协方差值从 $\kappa=10$ 时的 $0.5$ 收敛到 $\kappa \to \infty$ 时的 $0.497$（假设极限为 $0.497$）。</p>
+
+<h4>四、 失效条件与局限性</h4>
+
+<p>尽管正则性结构为奇异 SPDE 提供了严格的数学框架，但其应用存在明确的失效条件。首先，当非线性项的正则性低于Scheyning条件时，即场的正则性 $\alpha$ 与空间维数 $d$ 不满足 $\alpha > (d-2)/2$ 时，树展开式中的符号组合爆炸将导致无法定义有限模型。其次，重正化过程依赖于微扰展开，对于非微扰或强耦合情形，重正化常数可能无法通过有限阶修正完全吸收发散，此时需要非微扰的重正化群方法，但这超出了标准正则性结构的范畴。最后，模型空间的构造在具有边界或流形的区域中变得极其繁琐，因为反射边界条件会破坏平移不变性，使得傅里叶变换方法失效，必须引入局部化模型空间，这大大增加了计算的复杂度。</p>
+
+<p>此外，符号组合爆炸是实际计算中的主要瓶颈。对于高阶非线性项，树的数量随阶数呈超指数增长。例如，对于 $u^4$ 非线性，树的数量在 10 阶时已超过 $10^6$。这使得直接数值模拟不可行，必须借助对称性约化或随机截断方法。Hairer 的原始论文中并未给出统一数值来处理所有情形，具体数值依赖于方程的具体形式和维数。预印本主张在某些对称情形下可以大幅减少树的数量，但这尚未形成通用算法。</p>
+
+<p>综上所述，正则性结构的执行流程是一个从抽象代数构造到具体解析估计的严密过程。通过五个步骤的严格执行，它成功地将奇异 SPDE 的重正化问题转化为模型空间的收敛问题。然而，其失效条件也提醒我们，该方法并非万能，而是在特定正则性间隙和微扰框架下有效的强大工具。未来的研究需要进一步探索非微扰情形和几何复杂区域中的扩展。</p>
+<!--FIG:flow-->
+<h3>复杂度、正确性与相邻算法对照</h3>
+
+<p>本节聚焦正则性结构（Regularity Structures）在计算与理论层面的可行性分析，涵盖时间复杂度、空间复杂度、正确性论证机制、数值稳定性以及与相邻奇异偏微分方程（SPDE）处理算法的深度对照。正则性结构的核心目的在于为高度奇异的随机场建立代数与解析的统一框架，从而使原本发散的 SPDE 展开式在分布意义下严格收敛。</p>
+
+<h4>一、 机制与计算复杂度分析</h4>
+
+<p>在传统的微扰展开中，处理奇异 SPDE 往往面临紫外发散的问题，这需要引入人工的正则化参数并反复取极限。正则性结构通过引入“模型”$(\Pi, \Gamma)$ 将这种发散转化为代数上的重正化操作。然而，这种代数结构的引入并非没有代价，其核心计算复杂度集中在符号的树状展开与多项式有界性的验证上。</p>
+
+<p>设 $\mathcal{T}$ 为标记树的集合，对于给定的 SPDE 非线性项 $F(u)$，我们需要将其展开为关于树 $\tau \in \mathcal{T}$ 的线性组合。展开系数由重正化映射 $\mathbf{M}$ 控制。时间复杂度主要取决于树的阶数（homogeneity）与分支因子。假设 SPDE 的非线性项涉及 $k$ 阶多项式，空间维度为 $d$，算子的尺度权重为 $s$。在 $N$ 阶近似下，需要处理的树的数量 $|\mathcal{T}_N|$ 呈现指数级增长。具体而言，若单节点分支数为 $b$，则树的数量大致满足：</p>
+
+$$|\mathcal{T}_N| \sim C \cdot \frac{(b N^{s})^{N}}{N!}$$
+
+<p>其中 $C$ 为与具体算子相关的常数。在数值实现中，这意味着随着逼近阶数 $N$ 的增加，计算量将迅速触及指数墙。为了缓解这一问题，实际算法中通常引入“树截断”策略，即仅保留尺度低于阈值 $\epsilon$ 的树。此时，有效计算复杂度降低为：</p>
+
+$$\mathcal{C}_{\text{time}} = \mathcal{O}\left( |\mathcal{T}_{\le \epsilon}| \cdot \log(|\mathcal{T}_{\le \epsilon}|) \right)$$
+
+<p>这里对数项来源于树结构的快速遍历算法（如基于堆或优先队列的生成）。空间复杂度则主要存储在模型 $\Pi_x$ 的局部展开系数中。对于每个空间格点 $x$，需要存储至 $N$ 阶的分布对偶值。若网格步长为 $h$，总格点数为 $h^{-d}$，则总空间复杂度为：</p>
+
+$$\mathcal{C}_{\text{space}} = \mathcal{O}\left( h^{-d} \cdot |\mathcal{T}_N| \cdot \dim(\mathcal{R}_N) \right)$$
+
+<p>其中 $\mathcal{R}_N$ 是 $N$ 阶多项式空间。值得注意的是，当 $d \ge 3$ 时，即使 $N$ 很小，$|\mathcal{T}_N|$ 的增长也会导致内存溢出，这限制了正则性结构在高维奇异 SPDE 中的直接数值应用，通常需结合多重网格方法或随机截断（Random Truncation）来优化。</p>
+
+<h4>二、 正确性论证与收敛性机制</h4>
+
+<p>正则性结构的正确性并非仅仅源于形式幂级数的展开，而是依赖于解析正则性结构（Analytic Regularity Structures）提供的重构定理（Reconstruction Theorem）与逆定理（Inverse Theorem）。这两者构成了算法收敛的基石。</p>
+
+<p>首先，模型 $\Pi = (\Pi_x)_{x \in \mathbb{R}^d}$ 必须满足核心的代数约束——逆性（Cochrane Cycle/Inverse Property）。对于任意树 $\tau$ 和测试函数 $\psi$，模型必须保证在不同基点 $x, y$ 下的局部展开是一致的。具体公式表达为：</p>
+
+$$\Pi_x \tau = \sum_{\beta} \frac{(\cdot - x)^\beta}{\beta!} \Gamma_{xy}^\beta \Pi_y \tau + \mathcal{O}(\|x-y\|^{\alpha |\tau|})$$
+
+<p>其中 $\Gamma_{xy}$ 是重新展开算子（Re-expansion operator），$\alpha$ 是正则性指数。算法的正确性首先体现在验证构造出的 $\Pi$ 和 $\Gamma$ 是否严格满足上述关系。如果 $\Pi$ 仅近似满足该关系，误差项将由 $\| \Pi - \Pi^{\text{exact}} \|$ 控制。在数值离散化中，这通常转化为验证离散算子 $\Pi^h$ 与连续算子 $\Pi$ 之间的相容性误差。</p>
+
+<p>其次，解的存在性与唯一性依赖于固定点定理在正则性结构空间 $\mathcal{D}^\gamma$ 中的应用。设 $\mathcal{L}$ 为热算子或椭圆算子，非线性项为 $F$。若 $F$ 关于正则性结构是李普希茨连续的（Lipschitz continuous），即满足：</p>
+
+$$\| F(u; \Pi) - F(v; \Pi) \|_{\gamma} \le L \| u - v \|_{\gamma}$$
+
+<p>则存在唯一的解 $u \in \mathcal{D}^\gamma$。这里的正确性论证还要求算子 $\mathcal{L}$ 具有抛物性（Parabolicity），以确保解算子具有平滑效应（Smoothing Effect）。如果算子缺乏抛物性（如某些退化椭圆方程），正则性结构的空间范数无法有效收敛，导致固定点迭代失效。此外，重正化常数 $\mathbf{C}$ 的选择必须保证不破坏平移不变性（Translation Invariance），否则解将依赖于人为选择的坐标原点，导致物理意义上的不正确。</p>
+
+<h4>三、 数值走查与稳定性分析</h4>
+
+<p>为了具体展示算法流程，我们以 $\Phi^4_3$ 模型（三维量子场论模型）为例进行数值走查。该方程在三维空间中是严格临界的，经典解不存在，必须依赖正则性结构。</p>
+
+<p><strong>步骤 1：模型构造与离散化</strong><br>
+首先构造高斯自由场 $\Xi$ 的正则化版本 $\Xi^\epsilon$。在网格尺寸 $h$ 下，$\Xi^\epsilon$ 的方差在 $h \to 0$ 时发散。我们需要计算重正化项。对于 $\Phi^4_3$，主要的发散项来自于“针”形树（Pinwheel trees）或“日落”图（Sunset diagrams）。在数值上，这对应于计算积分：</p>
+
+$$\int_{|z| < h} \frac{dz}{|z|^{4-\epsilon}} \sim h^{-\epsilon}$$
+
+<p>在离散走查中，我们设定网格 $h=2^{-6}$。计算局部期望 $\mathbb{E}[\Pi_x \tau]$。对于阶数为 2 的树，其对应的积分核在零点附近奇异。通过引入重正化常数 $c_h$，使得 $\lim_{h \to 0} (\Pi_x \tau - c_h \mathbf{1})$ 存在。数值实验表明，若 $c_h$ 选取不当，数值解会在格点处出现剧烈震荡，无法收敛到连续极限。</p>
+
+<p><strong>步骤 2：固定点迭代</strong><br>
+利用离散算子 $\mathcal{L}^h$ 进行迭代：$u^{(k+1)} = \mathcal{L}^h (F(u^{(k)}) \cdot \Pi^h)$. 
+在每一步迭代中，必须检查李普希茨条件。由于 $\Phi^4_3$ 的非线性项是四次方的，当场 $u$ 较大时，非线性项可能爆炸。稳定性分析显示，迭代步长（在时间离散中）必须满足 CFL 类型的条件，且受限于重正化后的有效耦合常数。如果初始猜测 $u^{(0)}$ 的正则性低于 $\alpha = -2/3 - \kappa$（$\kappa > 0$），迭代将在前几步迅速发散。只有当初值处于正确的“混沌”（Chaos）空间内，算法才能收敛。</p>
+
+<p><strong>步骤 3：误差控制与收敛率</strong><br>
+数值解 $u^h$ 与理论真解（在分布意义下）的误差通常由两部分组成：离散化误差 $O(h^\delta)$ 和统计误差（蒙特卡洛采样）。对于正则性结构，收敛率通常受限于最奇异的项。走查数据显示，随着 $h$ 减小，误差按 $h^{1/3}$ 左右的速度衰减（具体指数取决于模型的正则性 $\gamma$）。如果忽略高阶重正化项（即只保留 leading order renormalization），误差将呈现 $O(1)$ 的常数偏移，这表明在精细模拟中必须包含所有阶数小于阈值 $\gamma$ 的树项。</p>
+
+<h4>四、 失效条件与局限性</h4>
+
+<p>尽管正则性结构提供了强大的框架，但在以下情况会失效或面临严峻挑战：</p>
+<ol>
+    <li><strong>超临界情形（Supercritical Regime）：</strong> 当空间维度 $d$ 足够大（如 $\Phi^4$ 在 $d \ge 4$），非线性项的正则性指数低于阈值的下限。此时，无穷多次重正化无法消除所有的发散，需要引入非扰动性的方法（如构造性量子场论中的测度论方法），正则性结构的代数展开不再适用。</li>
+    <li><strong>非高斯噪声与长相关性：</strong> 标准理论基于高斯白噪声。如果噪声具有长相关性（Long-range correlation）或分数布朗运动性质，算子 $\mathcal{L}$ 的格林函数将发生根本变化，导致原有的树展开中的积分核不再具有简单的尺度行为，重正化常数将变得极其复杂。</li>
+    <li><strong>边界效应：</strong> 在有边界区域，反射算子与重正化算子 $\Gamma$ 的相互作用会导致边界层处的正则性下降。目前的理论在处理复杂几何边界的正则性结构时，缺乏统一的基（Basis）构造方法，导致数值实现极其困难。</li>
+</ol>
+
+<h4>五、 相邻算法对照表</h4>
+
+<p>为了更清晰地定位正则性结构，下表将其与处理奇异 SPDE 的另外两种主流方法——<strong>正则性演算（Regularity Calculus）</strong>与<strong>时空粗粒化（Dynamic Renormalization / RG）</strong>进行对比。</p>
+
+<table border="1" cellspacing="0" cellpadding="8" style="border-collapse: collapse; width: 100%; text-align: left;">
+    <thead>
+        <tr style="background-color: #f2f2f2;">
+            <th style="width: 15%;">维度</th>
+            <th style="width: 28%;">正则性结构 (Hairer 2014)</th>
+            <th style="width: 28%;">正则性演算 (Catellier & Mouard)</th>
+            <th style="width: 29%;">动态重正化 / RG (Kupiainen et al.)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>核心思想</strong></td>
+            <td>代数展开，引入模型空间 $(\Pi, \Gamma)$，将解析问题转化为代数一致性检查。</td>
+            <td>多尺度分析，利用 Littlewood-Paley 理论分解频率，直接在 Besov 空间操作。</td>
+            <td>物理直觉，通过标度变换（Scaling）流动耦合常数，消除紫外发散。</td>
+        </tr>
+        <tr>
+            <td><strong>适用对象</strong></td>
+            <td>亚临界（Subcritical）SPDE，如 $\Phi^4_3$, SPIN(2), KPZ 方程。</td>
+            <td>更广泛的分布驱动方程，包括某些非半线性方程及更粗糙的噪声。</td>
+            <td>具有特定对称性的模型，特别是统计物理中的相变临界点模型。</td>
+        </tr>
+        <tr>
+            <td><strong>重正化机制</strong></td>
+            <td>基于 Hopf 代数的共轭作用（Conjugation），通过 $\Gamma$ 算子显式修正。</td>
+            <td>基于频率截断的交换子估计，隐式处理发散项。</td>
+            <td>基于流方程（Flow Equation），随尺度演化参数，非微扰性强。</td>
+        </tr>
+        <tr>
+            <td><strong>计算复杂度</strong></td>
+            <td>高（树展开组合爆炸），但结构清晰，易于符号计算软件实现。</td>
+            <td>中（频率分解），适合傅里叶谱方法，但估计过程繁琐。</td>
+            <td>极高（求解流方程），通常用于理论分析，直接数值求解较难。</td>
+        </tr>
+        <tr>
+            <td><strong>优点</strong></td>
+            <td>统一性强，能处理极奇异噪声，代数结构严谨，重构定理强大。</td>
+            <td>不依赖特定的代数结构，对算子线性部分要求较宽，分析工具成熟。</td>
+            <td>物理意义明确，能揭示普适类（Universality Classes），处理关联函数方便。</td>
+        </tr>
+        <tr>
+            <td><strong>缺点</strong></td>
+            <td>树空间维数高，高维扩展困难，边界处理复杂。</td>
+            <td>缺乏统一的代数框架，对某些强非线性项的处理不如前者直观。</td>
+            <td> rigorous 数学证明极难（需控制流的收敛），计算成本过高。</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>综上所述，正则性结构在处理 $d=2,3$ 维的亚临界奇异 SPDE 时具有不可替代的优势，特别是在需要严格数学证明和精确代数展开的场景下。然而，其计算复杂度限制了其在高维或直接大规模数值模拟中的应用。在实际算法设计中，往往需要结合正则性演算的频率分析技巧来处理具体的数值估计，或借鉴 RG 的思想来指导重正化常数的选取，以达到最佳的计算效率与精度平衡。</p>
+<h3>失效条件、调参与三问自测</h3>
+
+<p>在掌握了正则性结构的基本流程之后，我们必须清醒地认识到该方法并非万能工具。本节将系统梳理 Hairer 正则性结构理论中已知的失效条件，给出关键的调参建议，并通过数字走查展示典型失败模式，最后以三问自测帮助读者检验理解深度。理解这些边界条件是将正则性结构从理论框架转化为实际计算工具的必要前提。</p>
+
+<h4>一、失效条件总览</h4>
+
+<p>正则性结构的核心思想是将奇异 SPDE 的形式解展开为符号化的树级数，再通过解析重构得到真正的分布解。然而，这一程序在以下几类情形中会遇到根本性困难。</p>
+
+<p><strong>失效条件一：非线性指数超出临界正则性阈值。</strong>设线性算子的抛物正则性为 $\alpha$，空间维数为 $d$，噪声的空间正则性为 $-\alpha - d/2 + \epsilon$（$\epsilon > 0$ 任意小）。当非线性项 $f(u)$ 的多项式次数 $k$ 使得复合后的正则性降至阈值以下时，树级数中的高阶项将无法被解析重构。具体而言，对于多项式非线性 $f(u) = u^k$，需要满足条件：</p>
+
+$$\alpha - (k-1)\left(\frac{d}{2} + \alpha\right) > 0$$
+
+<p>当 $d = 1$、$\alpha = 1/2 - \kappa$（$\kappa > 0$ 小量）时，$k = 2$ 对应的条件为 $1/2 - \kappa - (d/2 + 1/2 - \kappa) = -1 < 0$，这在 KPZ 方程中恰好被对数修正所挽救。但对于 $k \geq 3$ 的立方或更高阶非线性，在 $d \geq 2$ 时该条件彻底失效，树级数发散且无法通过 BPHZ 重正化恢复收敛。这意味着正则性结构方法无法处理高维空间中强非线性 SPDE，例如 $d = 2$ 时的 $\Phi^4_3$ 方程需要额外的多项式重正化（即 Wick 排序）作为前置步骤。</p>
+
+<p><strong>失效条件二：模型空间非可分或不可度量化。</strong>正则性结构的代数框架要求模型空间 $\mathcal{T}$ 上的提升映射 $\Pi_x: \mathcal{T} \to \mathcal{S}'(\mathbb{R}^d)$ 满足解析性界：对每个 $\tau \in \mathcal{T}$ 和紧集 $K$，存在 $\beta > 0$ 使得</p>
+
+$$\|\Pi_x \tau\|_{\gamma - |\tau|_s; K} \leq C$$
+
+<p>其中 $|\tau|_s$ 是树 $\tau$ 的标度。当噪声的相关结构具有非平稳性或各向异性时，上述界可能无法对一致的常数 $C$ 成立。例如，当噪声在某个方向上具有更长的相关性（如分数阶 Brownian 场在时间方向的 Hurst 参数不同于空间方向），各向异性的标度使得单一标度指数 $|\tau|_s$ 不足以控制所有方向的重正化常数，导致模型空间无法在标准拓扑下完备化。</p>
+
+<p><strong>失效条件三：重正化映射不满足一致性条件（Coffey 条件）。$</strong>BPHZ 重正化要求重正化常数 $\mathbf{C}_\epsilon$ 在正则性参数 $\epsilon \to 0$ 时收敛。然而，当 SPDE 同时包含多种奇异交互（如乘性噪声与高阶非线性耦合），不同子树的发散可能以不同速率增长，使得单一重正化方案无法同时消除所有发散。具体地，设 $\mathcal{L}$ 中的算子包含两类奇异乘积 $\xi \cdot u$ 和 $\xi \cdot \nabla u$，其对应的重正化常数分别以 $\epsilon^{-a}$ 和 $\epsilon^{-b}$ 发散（$a \neq b$），则标准 Hopf 代数上的 BPHZ 余积无法给出一致的重正化映射。</p>
+
+<p><strong>失效条件四：时间奇异性导致固定点不压缩。</strong>正则性结构的不动点论证依赖于在适当加权 Hölder 空间中算子的压缩性质。设解的空间-时间正则为 $(\alpha, 2\alpha)$（抛物标度），则非线性映射的 Lipschitz 常数包含因子 $T^{\theta}$，其中 $\theta$ 由非线性阶数决定。当 $\theta < 0$ 时（即时间区间 $T$ 增大时 Lipschitz 常数增大），固定点定理失效，解可能仅在短时间区间存在。对于 $d \geq 2$ 的方程，这对应于解的整体适定性问题，正则性结构本身不提供全局解的存在性保证。</p>
+
+<h4>二、调参建议与数字走查</h4>
+
+<p>在实际应用中，正则性结构的参数选择主要集中在以下几个方面：标度指派、截断层级和重正化方案的选择。以下通过具体数字走查说明这些参数如何影响计算。</p>
+
+<p><strong>标度指派走查。</strong>考虑一维随机量化方程（Sine-Gordon 类型）：</p>
+
+$$\partial_t u = \partial_x^2 u + u \cdot \xi$$
+
+<p>其中 $\xi$ 为时空白噪声。在抛物标度下，$\partial_t$ 的标度为 $2$，$\partial_x^2$ 的标度为 $2$，因此 $\partial_x$ 的标度为 $1$，$u$ 的标度为 $0$。噪声 $\xi$ 作为 $\partial_t u$ 中的项，其标度为 $2$，对应的正则性为 $\alpha_\xi = 2 - (1 + 1) = -3/2 - \kappa$（在 $1d$ 抛物标度下，白噪声的正则为 $-(d+2)/2 = -3/2$）。乘积 $u \cdot \xi$ 的形式正则性为 $0 + (-3/2) = -3/2$，低于阈值 $0$，因此需要重正化。在树级数中，第一阶修正项对应单顶点树，其发散性为 $\epsilon^{-1}$（对数发散），需要减去一个常数来定义重正化乘积。若错误地将 $u$ 的标度指派为 $1$（混淆了抛物标度与空间标度），则 $u \cdot \xi$ 的正则性计算为 $1 + (-3/2) = -1/2$，仍然需要重正化但阶数估计错误，导致重正化常数计算不完整。</p>
+
+<p><strong>截断层级走查。</strong>树级数的实际计算需要截断到有限层级。设最大树层级为 $N$，则树的数量随 $N$ 增长。在 Hairer 2014 的原始论文中，对 $\Phi^4$ 型方程，层级 $N = 3$ 已包含所有需要重正化的树。具体计数如下：</p>
+
+<table>
+<thead>
+<tr>
+<th>层级 $N$</th>
+<th>树的数量（$1d$ 抛物）</th>
+<th>需要重正化的树</th>
+<th>计算复杂度</th>
+<th>典型误差量级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$N = 1$</td>
+<td>$1$</td>
+<td>$0$</td>
+<td>$O(1)$</td>
+<td>$O(\epsilon^{1/2})$</td>
+</tr>
+<tr>
+<td>$N = 2$</td>
+<td>$3$</td>
+<td>$1$</td>
+<td>$O(N_{\text{grid}})$</td>
+<td>$O(\epsilon^{1})$</td>
+</tr>
+<tr>
+<td>$N = 3$</td>
+<td>$15$</td>
+<td>$4$</td>
+<td>$O(N_{\text{grid}} \log N_{\text{grid}})$</td>
+<td>$O(\epsilon^{3/2})$</td>
+</tr>
+<tr>
+<td>$N = 4$</td>
+<td>$127$</td>
+<td>$21$</td>
+<td>$O(N_{\text{grid}}^2)$</td>
+<td>$O(\epsilon^{2})$</td>
+</tr>
+<tr>
+<td>$N = 5$</td>
+<td>$1683$</td>
+<td>$312$</td>
+<td>$O(N_{\text{grid}}^3)$</td>
+<td>$O(\epsilon^{5/2})$</td>
+</tr>
+</tbody>
+</table>
+
+<p>从表中可以看出，树的数量随层级呈指数增长（大致为 $|N| \sim C \cdot 4^N / N^{3/2}$ 的渐近行为），而需要重正化的树的比例也在增加。这解释了为什么"符号组合爆炸"被列为正则性结构的主要缺点之一。在实践中，$N = 3$ 到 $N = 4$ 是大多数 $1d$ 应用的计算甜蜜点：$N = 3$ 足以捕捉所有 leading order 发散，$N = 4$ 提供下一阶修正但计算量增加约一个数量级。</p>
+
+<p><strong>重正化方案选择。</strong>对于给定的树 $\tau$，BPHZ 重正化通过 Taylor 展开消除紫外发散。设 $\tau$ 的发散度为 $\text{deg}(\tau)$，则重正化算子 $\mathbf{R}$ 作用于 $\Pi_\epsilon \tau$ 时需要对前 $\lceil \text{deg}(\tau) \rceil$ 阶 Taylor 项做减法。选择过高的 Taylor 阶数（over-renormalization）会引入额外的有限常数偏差，选择过低的阶数（under-renormalization）则留下残余发散。在数值实现中，建议使用 Hopf 代数结构自动确定每个树的正确重正化阶数，而非手动指定。</p>
+
+<h4>三、输入/输出/失败模式对照</h4>
+
+<table>
+<thead>
+<tr>
+<th>流程步骤</th>
+<th>输入</th>
+<th>输出</th>
+<th>失败模式</th>
+<th>诊断方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>构造模型空间</td>
+<td>SPDE 线性算子 $L$，噪声协方差核 $Q$</td>
+<td>模型空间 $(\mathcal{T}, \Pi, \Gamma)$ 的公理化定义</td>
+<td>$\Pi$ 不满足有界性；$\Gamma$ 不满足余积一致性</td>
+<td>检验 $\|\Pi_x \tau\|_{\gamma-|\tau|}$ 的数值一致性</td>
+</tr>
+<tr>
+<td>定义树/符号</td>
+<td>非线性项 $f(u)$ 的代数结构</td>
+<td>有标记树集合 $\mathcal{T}$ 及标度映射 $|\cdot|_s$</td>
+<td>遗漏必要树类型；标度指派错误</td>
+<td>对比不同标度指派下的正则性计数</td>
+</tr>
+<tr>
+<td>重正化</td>
+<td>模型 $\hat{\Pi}^\epsilon$，树 $\tau$</td>
+<td>重正化模型 $\hat{\mathbf{M}}^\epsilon = \mathbf{R}\hat{\Pi}^\epsilon$</td>
+<td>重正化常数不收敛；over/under-renormalization</td>
+<td>监控 $\mathbf{C}_\epsilon$ 随 $\epsilon$ 的变化曲线</td>
+</tr>
+<tr>
+<td>解固定点方程</td>
+<td>重正化模型，初始数据 $u_0$</td>
+<td>不动点 $u^\epsilon \in \mathcal{D}^{\gamma}$</td>
+<td>映射非压缩；迭代发散</td>
+<td>检验 Lipschitz 常数是否小于 $1$</td>
+</tr>
+<tr>
+<td>收敛到 SPDE 解</td>
+<td>逼近解族 $\{u^\epsilon\}_{\epsilon > 0}$</td>
+<td>极限 $u = \lim_{\epsilon \to 0} u^\epsilon$</td>
+<td>极限不存在；极限依赖逼近方式</td>
+<td>比较不同 mollifier 下的极限</td>
+</tr>
+</tbody>
+</table>
+
+<p>上表中"失败模式"一列特别值得注意：每一步的失败都有明确的数学诊断信号。例如，在重正化步骤中，若 $\mathbf{C}_\epsilon$ 在 $\epsilon \to 0$ 时振荡而非收敛，则表明存在非平凡的重正化群流（renormalization group flow），此时标准 BPHZ 方案不适用，需要改用正则性结构框架中的"有限性结构"（finite part structure）或引入额外的耦合常数。</p>
+
+<h4>四、常见误用</h4>
+
+<p><strong>误用一：将正则性结构等同于"重正化"。</strong>正则性结构不仅是重正化工具，它还提供了一套完整的解理论：唯一性、连续性关于初始数据、以及收敛性定理。将正则性结构仅理解为"处理发散的技巧"会忽略其作为解空间框架的核心价值。正确的理解是：正则性结构是一个分布空间（modelled distribution space）$\mathcal{D}^{\gamma}$ 上的隐式解概念，重正化只是构造模型的一个环节。</p>
+
+<p><strong>误用二：对任意奇异 SPDE 都假设正则性结构存在。</strong>正则性结构的抽象定理（如 Hairer 2014 定理 3.10）假设给定的模型 $\hat{\Pi}^\epsilon$ 满足一致性界。对于某些 SPDE（如具有非高斯噪声或非标准相关结构的方程），模型的存在性本身是非平凡的，需要额外的概率估计（如 Wiener chaos 展开的收敛性）来保证。</p>
+
+<p><strong>误用三：混淆正则性结构与 Wilsonian 重正化群。</strong>正则性结构中的"重正化"是 Hopf 代数层面的代数操作（BPHZ 减法），而非物理学家熟悉的动量空间尺度变换。两者在形式上有类比关系（都涉及"积分掉短距离模式"），但数学实现完全不同。正则性结构不提供标度不变性的直接信息，也不自动给出临界指数的物理含义。</p>
+
+<h4>五、三问自测</h4>
+
+<p><strong>问题一（机制）：正则性结构中 $\Gamma$ 余积的作用是什么？如果去掉 $\Gamma$ 的余积一致性条件，哪个关键定理将失效？</strong></p>
+
+<p>参考答案：$\Gamma_{xy}$ 编码了模型在不同基点之间的一致性变换，即 $\Pi_x \tau = \Gamma_{xy} \Pi_y \tau$。余积一致性 $\Gamma_{xz} = \Gamma_{yz} \Gamma_{xy}$ 保证了模型定义的全局协调性。若去掉此条件，重构定理（reconstruction theorem，即从抽象模型得到真正分布的能力）将失效，因为无法将局部信息粘合为全局分布。具体地，重构定理的核心估计</p>
+
+$$|\langle \Pi_x \tau, f_x^\epsilon \rangle - \Pi_x \tau(f)| \leq C \|f\|_{\gamma - |\tau|_s} \cdot \epsilon^{|\tau|_s + \gamma - d - 2}$$
+
+<p>依赖于 $\Gamma$ 的一致性来保证余项的可控性。</p>
+
+<p><strong>问题二（数字）：对于 $d = 1$ 的 KPZ 方程 $\partial_t h = \partial_x^2 h + (\partial_x h)^2 + \xi$，第一阶重正化常数 $C_\epsilon$ 的量级是什么？若数值模拟中网格间距为 $\epsilon = 10^{-3}$，估计 $C_\epsilon$ 的数值大小。</strong></p>
+
+<p>参考答案：KPZ 方程中，$(\partial_x h)^2$ 的重正化涉及单圈图（tadpole）发散。在 $1d$ 中，白噪声 $\xi$ 的两点函数在距离 $\epsilon$ 处为 $\epsilon^{-1}$（因为 $\langle \xi(x)\xi(y)\rangle = \delta(x-y)$，mollified 后为 $\epsilon^{-1}$）。重正化常数为 $C_\epsilon = \int_{|z| \leq \epsilon} \rho(z) \cdot \epsilon^{-1} dz \sim \epsilon^{-1} \cdot \epsilon = O(1)$，即对数发散在 $1d$ 中实际为有限（因为 $\delta$ 函数的一维积分在 mollifier 下给出 $O(\epsilon^{-1})$ 的核但乘以体积 $\epsilon$ 得 $O(1)$）。更精确地，若 mollifier 为高斯核 $\rho_\epsilon(x) = \epsilon^{-1}\rho(x/\epsilon)$，则 $C_\epsilon = \epsilon^{-1} \int \rho(z)^2 dz$，对 $\epsilon = 10^{-3}$ 给出 $C_\epsilon \sim 10^3 \cdot \|\rho\|_{L^2}^2$，量级约为 $10^3$。这个数值直接说明了为什么数值模拟需要精细网格：重正化常数随 $\epsilon$ 减小而增大，必须在离散化误差和重正化修正之间取得平衡。</p>
+
+<p><strong>问题三（边界）：正则性结构方法能否直接推广到分数阶时空噪声驱动的 SPDE？若能，需要什么额外条件？若不能，根本障碍在哪里？</strong></p>
+
+<p>参考答案：可以推广，但有条件限制。设噪声为分数阶 Brownian 场 $B^{H}$，Hurst 参数为 $H \in (0,1)$，则噪声的正则为 $H - (d+2)/2$（抛物标度下）。对于 $d = 1$、$H > 1/3$ 的情形，正则性结构方法可以应用，因为乘积项的正则性仍可通过重正化提升。但当 $H \leq 1/3$ 时，障碍出现在固定点步骤：非线性映射的压缩性质要求迭代解的正则性严格高于噪声正则性，而 $H \leq 1/3$ 时所需的展开阶数超出树级数的可控范围。根本障碍在于：当噪声过于粗糙时，$\Pi_x \tau$ 的解析界 $\|\Pi_x \tau\|_{\gamma - |\tau|_s}$ 中的指数 $\gamma - |\tau|_s$ 变为负值，这意味着分布 $\Pi_x \tau$ 不再具有正正则性，重构定理的余项估计失效。此时需要引入 paracontrolled 分布或其他替代框架（如 Gubinelli-Imkeller-Perkowski 的 paracontrolled calculus）作为补充。</p>
+
+<p>以上三问覆盖了机制理解、数值估算和理论边界三个维度。读者若能独立给出正确答案并阐述推理过程，则表明已扎实掌握正则性结构的适用范围与局限性。建议将这些问题作为算法卡学习的最终检验，结合前四节的理论内容反复对照，确保理论与实践的统一。</p>

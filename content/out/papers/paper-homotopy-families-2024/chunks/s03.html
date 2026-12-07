@@ -1,0 +1,118 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>本节的核心任务是厘清 Bhattacharya、Bobkova 和 Quigley 论文中涉及的全部关键公式与符号系统，并梳理从 motivic 稳定同伦理论回推到经典球面稳定同伦群的完整推导链条。整个方法论可以概括为一个"提升—计算—回推"的三步流程，每一步都有精确的代数对象和收敛条件与之对应。我们首先建立 Adams 谱序列的经典框架，再引入 motivic 提升所需的双过滤结构，最后说明比较映射如何将 motivic 信息转化为经典同伦群的陈述。</p>
+
+<p><strong>经典 Adams 谱序列的基本公式。</strong>论文的全部工作建立在经典 Adams 谱序列之上。设 $\mathcal{A}$ 为模 2 Steenrod 代数，$\pi_n(S)$ 为球面 $S$ 的第 $n$ 个稳定同伦群，则 Adams 谱序列的 $E_2$ 页由 Ext 群给出：</p>
+
+$$E_2^{s,t} = \mathrm{Ext}_{\mathcal{A}}^{s,t}(\mathbb{Z}_2, \mathbb{Z}_2) \Longrightarrow \pi_{t-s}(S)^{\wedge}_2$$
+
+<p>这里上标 $s$ 为同调次数（Adams 过滤），$t$ 为上同调次数（内部次数），收敛目标为球面稳定同伦群的 2-局部化。符号 $\pi_{t-s}(S)^{\wedge}_2$ 表示 $\pi_{t-s}(S) \otimes \mathbb{Z}_2^{\wedge}$，即 2-adic 完备化后的稳定同伦群。Adams 谱序列的微分 $d_r$ 将 $E_r^{s,t}$ 映射到 $E_r^{s+r, t+r-1}$，即每次微分将 Adams 过滤提升 $r$ 步，同时将内部次数降低 $r-1$ 步。正是这些微分决定了谱序列从 $E_2$ 页到收敛页 $E_\infty$ 的塌缩模式，进而决定了 $\pi_*(S)$ 的扩张结构。</p>
+
+<p><strong>Motivic 稳定同伦群的提升公式。</strong>论文的核心创新在于将经典元素提升到 motivic 设定中。设 $\mathbb{M}$ 表示基域（通常为 $\mathbb{C}$ 或 $\mathbb{R}$），motivic 球面谱 $S_{\mathbb{M}}$ 的稳定同伦群定义为双分次群：</p>
+
+$$\pi_{w,n}^{\mathbb{M}}(S) = [S^{w,n}, S_{\mathbb{M}}]_{\mathbb{M}\mathcal{H}^{\bullet}(S^1)}$$
+
+<p>其中 $S^{w,n}$ 表示 motivic 球面谱，$w$ 为 motivic 权重（Weil 权重或拓扑权重，取决于上下文），$n$ 为拓扑维度。符号 $\mathcal{H}^{\bullet}$ 表示相应基域上的 motivic 同伦范畴。当基域取 $\mathbb{C}$ 时，motivic 上同调环为 $\mathbb{Z}_2[\tau]$，其中 $\tau$ 位于双次数 $(0, -1, -1)$（即 homological bidegree $(0,1)$，topological bidegree $(1,1)$ 的某种约定，具体取决于符号惯例）。当基域取 $\mathbb{R}$ 时，motivic 上同调环为 $\mathbb{Z}_2[\tau, \rho]$，其中 $\rho$ 位于 $(-1, -1)$ 处，满足 $\rho$ 的阶为 2。这两种基域的选择导致了 motivic Adams 谱序列（MASS）的不同行为，论文在两种情形下均进行了分析。</p>
+
+<p><strong>Motivic Adams–Novikov 谱序列。</strong>MANSS 是论文计算的核心工具。其 $E_2$ 页为 motivic Steenrod 代数上的 Ext 群：</p>
+
+$$E_{2,\mathrm{MANSS}}^{s,w,t} = \mathrm{Ext}_{\Gamma}^{s,w,t}(\mathbb{M}_*, \mathbb{M}_*) \Longrightarrow \pi_{t-s,w}^{\mathbb{M}}(S)$$
+
+<p>其中 $\Gamma$ 为对偶 Steenrod 代数（motivic Hopf 代数），$\mathbb{M}_*$ 为 motivic Steenrod 代数（即基域上的 motivic Steenrod 运算的上同调环）。这里 $s$ 为 Adams 过滤次数，$w$ 为 motivic 权重，$t$ 为拓扑维度。MANSS 与经典 Adams 谱序列的关键区别在于：MANSS 的 $E_2$ 页包含了 $\tau$ 的幂次信息，而 $\tau$ 在从 motivic 到经典的比较映射中的行为决定了哪些 motivic 元素能存活到经典同伦群中。具体而言，$\tau$ 在 $\mathbb{C}$-motivic 设定中不是零因子，但在 $\mathbb{R}$-motivic 设定中满足 $\tau \cdot h_0 = \rho \cdot h_1$ 等关系，这些关系在经典极限下退化为已知的 Adams 谱序列关系。</p>
+
+<p><strong>变量总表。</strong>以下表格系统列出论文中出现的全部关键符号、其含义、典型取值范围以及在推导中的角色：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>类型/取值</th>
+<th>在推导中的角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\pi_n(S)$</td>
+<td>球面 $S$ 的第 $n$ 个稳定同伦群</td>
+<td>有限生成 Abel 群的 2-局部化</td>
+<td>最终计算目标</td>
+</tr>
+<tr>
+<td>$\mathcal{A}$</td>
+<td>模 2 Steenrod 代数</td>
+<td>$\mathbb{Z}_2$-代数，由 $\mathrm{Sq}^i$ 生成</td>
+<td>经典 Adams 谱序列的代数基础</td>
+</tr>
+<tr>
+<td>$\mathrm{Ext}_{\mathcal{A}}^{s,t}(\mathbb{Z}_2, \mathbb{Z}_2)$</td>
+<td>Steenrod 模的 Ext 群</td>
+<td>双分次 $\mathbb{Z}_2$-向量空间</td>
+<td>经典 Adams 谱序列 $E_2$ 页</td>
+</tr>
+<tr>
+<td>$\pi_{w,n}^{\mathbb{M}}(S)$</td>
+<td>motivic 球面谱在双过滤次数 $(w,n)$ 处的同伦群</td>
+<td>双分次 Abel 群</td>
+<td>提升后的计算对象</td>
+</tr>
+<tr>
+<td>$\tau$</td>
+<td>motivic 上同调中的周期元素</td>
+<td>$\mathbb{C}$-motivic: $(0,-1,-1)$; $\mathbb{R}$-motivic: 同</td>
+<td>控制 motivic-to-classical 比较映射的核</td>
+</tr>
+<tr>
+<td>$\rho$</td>
+<td>$\mathbb{R}$-motivic 设定中的符号元素</td>
+<td>$(-1,-1)$，阶为 2</td>
+<td>$\mathbb{R}$-motivic 中额外的关系来源</td>
+</tr>
+<tr>
+<td>$h_0$</td>
+<td>对应 $\mathrm{Sq}^1$ 的 Ext 生成元</td>
+<td>$\mathrm{Ext}$ 中次数 $(1,1)$</td>
+<td>经典与 motivic 中的基本生成元，乘法塔的基底</td>
+</tr>
+<tr>
+<td>$h_1$</td>
+<td>对应 $\eta$ 的 Ext 生成元</td>
+<td>$\mathrm{Ext}$ 中次数 $(1,2)$</td>
+<td>生成 $\pi_1(S) \cong \mathbb{Z}_2$</td>
+</tr>
+<tr>
+<td>$g$</td>
+<td>次数 $(2,6)$ 的 Ext 生成元</td>
+<td>$\mathrm{Ext}$ 中特定双次数</td>
+<td>用于构造 $h_1 g$ 等复合元素</td>
+</tr>
+<tr>
+<td>$E_r^{s,t}$</td>
+<td>Adams 谱序列第 $r$ 页的双过滤元素</td>
+<td>$\mathbb{Z}_2$-向量空间中的类</td>
+<td>微分 $d_r$ 的定义域与陪域</td>
+</tr>
+<tr>
+<td>$\Gamma$</td>
+<td>对偶 motivic Steenrod 代数</td>
+<td>$\mathbb{M}_*$-Hopf 代数</td>
+<td>MANSS $E_2$ 页的计算基础</td>
+</tr>
+<tr>
+<td>$\mathbb{M}_*$</td>
+<td>motivic Steenrod 代数（上同调环）</td>
+<td>$\mathbb{Z}_2[\tau]$ 或 $\mathbb{Z}_2[\tau,\rho]$</td>
+<td>motivic Ext 计算的系数环</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>推导链条的分步说明。</strong>论文的推导可以分解为以下精确步骤。第一步，给定经典 Ext 群中的一个元素 $x \in \mathrm{Ext}_{\mathcal{A}}^{s,t}(\mathbb{Z}_2, \mathbb{Z}_2)$，构造其 motivic 提升 $\tilde{x} \in \mathrm{Ext}_{\Gamma}^{s,w,t}(\mathbb{M}_*, \mathbb{M}_*)$。motivic 提升的存在性由 motivic Adams 谱序列与经典 Adams 谱序列之间的自然比较映射保证，该映射在 $E_2$ 页水平上为 $\mathrm{Ext}_{\Gamma} \to \mathrm{Ext}_{\mathcal{A}}$（通过设 $\tau = 1$ 或 $\rho = 1$ 实现）。第二步，在 MANSS 中计算 $\tilde{x}$ 乘以 $\tau$ 的适当幂次后的微分行为。关键观察是：若 $d_r(\tau^k \tilde{x}) = 0$ 对某个 $k$ 成立，则 $\tau^k \tilde{x}$ 在收敛的 motivic 同伦群中存活。第三步，通过 motivic-to-classical 比较映射 $\pi_{*,*}^{\mathbb{R}}(S) \to \pi_*(S^0_{\mathbb{C}}) \cong \pi_*(S)$，将存活的 motivic 元素映射到经典同伦群。若该映射的像非零，则在经典 $\pi_*(S)$ 中产生一个非平凡元素。</p>
+
+<p><strong>$\tau$-周期性与乘法塔结构。</strong>论文中一个反复出现的技术工具是 $h_0$-乘法塔。在经典 Adams 谱序列中，$h_0$ 乘法诱导了一个从 $\mathrm{Ext}^{s,t}$ 到 $\mathrm{Ext}^{s+1,t+1}$ 的映射，其锥对应于 mod 2 Moore 谱的 Adams 谱序列。在 motivic 设定中，$h_0$ 乘法塔与 $\tau$-周期性相互作用：motivic 权重过滤允许 $h_0$ 乘法塔中的元素在 motivic 端有不同的微分行为，从而在经典端产生新的信息。具体地，若 $\alpha \in \pi_n(S)$ 的经典 Adams  filtration 为 $s$，则其 motivic 提升的权重 $w$ 满足 $w \leq n$（权重不超过拓扑维度的经典约束），且 $\tau$-幂次 $k$ 的选择需要满足 $w + k$ 落在 MANSS 中已知微分模式的范围内。论文未给出统一数值来确定所有可能的 $(s,w,k)$ 组合，但作者在多个具体位置（如 $s=3$ 附近的区域）完成了显式计算。</p>
+
+<p><strong>失效条件与边界。</strong>本文方法的适用范围受到以下条件的严格限制。首先，motivic Adams–Novikov 谱序列的 $E_2$ 页必须在目标双过滤次数 $(s,w)$ 处已被完全确定或至少部分确定；对于 motivic Ext 计算尚未完成的区域（例如极高 Adams 过滤 $s > 12$ 或极低权重 $w < 0$ 的区域），方法无法直接应用。其次，motivic-to-classical 比较映射的核在 $\mathbb{R}$-motivic 设定中由 $\rho$-幂次控制，但 $\rho$ 的作用在经典极限下并不总是平凡的——某些 motivic 元素在映射到经典同伦群时可能恰好落入核中，导致经典像为零。论文在 $\mathbb{C}$-motivic 设定下规避了这一问题（因为 $\mathbb{C}$-motivic 到经典的比较映射更为直接），但代价是无法利用 $\rho$-Bockstein 带来的额外结构。第三，全部工作仅在素数 $p=2$ 的 2-局部情形下完成；对于奇素数 $p > 2$，motivic Steenrod 代数的结构更为复杂（涉及 Voevodsky 的 motivic Steenrod 运算的奇素数类比），相应的 motivic Adams–Novikov 谱序列计算尚未系统完成，因此本文的方法论无法直接推广到奇素数情形。最后，论文中构造的新无限族元素的确切阶数（即它们在 $\pi_*(S)$ 中的加法阶）依赖于 Adams 谱序列中从 $E_2$ 页到 $E_\infty$ 页的完整微分模式，而论文仅确定了足以证明非零性的部分微分，因此新元素的精确阶数在论文中并未完全确定。</p>
+
+<p>总结而言，本文的主公式体系以经典 Adams 谱序列的 $E_2$ 页为出发点，通过 motivic 提升引入额外的权重过滤和 $\tau$-周期性结构，利用 MANSS 中的微分计算获取经典方法无法检测的信息，最终通过比较映射回推到经典球面稳定同伦群。整个推导链条的每一步都有明确的代数对象和收敛条件，但其有效性受限于 motivic 计算的已知范围和 $p=2$ 的素数约束。理解这些公式与变量的精确含义及其适用边界，是评估论文贡献的关键前提。</p>

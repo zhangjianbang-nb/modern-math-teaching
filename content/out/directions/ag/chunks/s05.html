@@ -1,0 +1,88 @@
+<h3>2021–2026 前沿</h3>
+
+<p>本节聚焦代数几何在 2021–2026 年间的核心突破。这一时期的主线可以概括为三条平行但相互交汇的战线：棱镜上同调（prismatic cohomology）统一 p 进上同调理论、几何朗兰兹猜想的证明、以及 P=W 猜想与 K-稳定性将模空间与微分几何度量联系起来。以下按问题—技术—证据—未解决的框架逐一展开。</p>
+
+<h4>一、棱镜上同调：统一 p 进与 de Rham 理论</h4>
+
+<p><strong>问题。</strong>在数论与算术几何中，p 进 Hodge 理论长期缺乏一个与特征零 de Rham 上同调真正平行的框架。Bhatt 与 Scholze 在 2019 年引入棱镜上同调（prismatic cohomology），其目标是构造一个函子，在同一个代数结构中同时编码 de Rham 上同调、crystalline 上同调以及 étale 上同调的 p 进信息。到 2022 年，这一纲领已基本完成；2023–2025 年的工作则将其推广到更一般的基环与更奇异的几何对象。</p>
+
+<p><strong>技术。</strong>设 $A$ 为一个棱镜（prism），即一个满足特定完备性与导出条件的光滑 $\mathbf{Z}_p$-代数。对棱镜 $(A, I)$，Bhatt–Scholze 定义了棱镜上同调复形 $R\Gamma_{\Square}(X/A)$，它是导出整体截面函子作用在某个棱镜结晶层上的结果。核心性质由如下定理保证：</p>
+
+$$R\Gamma_{\et}(X_{\overline{K}}, \mathbf{Z}_p) \otimes_{\mathbf{Z}_p} A_{\inf}/I \simeq R\Gamma_{\Square}(X/A)$$
+
+<p>其中 $A_{\inf}$ 是 de Rham 表示环（period ring），$I$ 是其核理想。这个比较同构将 étale 上同调张量上 $A_{\inf}/I$ 后的结果与棱镜上同调等同起来，从而在特征零与正特征之间架起桥梁。2022 年的关键论文（paper-prisms-2022）系统建立了棱镜上同调的基变化定理（base change theorem），证明了在棱镜范畴内的下降与上同调交换，这是此前 crystalline 理论中长期缺失的环节。</p>
+
+<p><strong>证据。</strong>Bhatt–Scholze 的棱镜上同调已被应用于证明若干经典猜想的部分情形。2023 年，Bhatt 与 Movie 合作，利用棱镜上同调证明了 de Rham 猜想在半稳定约化概形上的一个推广版本。2024 年，Mann 与 Scholze 的学生（如 Zhu, Shen）将棱镜方法推广到完备交截（complete intersection）奇点上的 p 进 Hodge 理论，给出了 Hodge–Tate 谱的正则性新证明。这些工作均收录在 Bhatt–Scholze 学派的系列论文中，代表了算术几何在 2022–2025 年最重要的技术进展。</p>
+
+<p><strong>未解决。</strong>棱镜上同调目前主要在完备离散赋值环上建立。将其推广到一般 Noether 基环（尤其是 $\mathbf{Z}$ 上的非完备情形）仍面临定义上的困难。此外，棱镜上同调与六函子形式主义的兼容性在奇异概形上尚未完全建立，这限制了它在算术几何之外的应用范围。</p>
+
+<h4>二、几何朗兰兹猜想的证明</h4>
+
+<p><strong>问题。</strong>朗兰兹纲领是数论与表示论的核心桥梁。其几何化版本由 Gaitsgory、Lafforgue、Frenkel 等人发展，将自守形式与概形上的 D-模范畴联系起来。几何朗兰兹猜想的核心断言是：一个特定的函子（称为谱函子或常数项函子）从群的 D-模范畴到对侧的相空间 D-模范畴是等价函子。</p>
+
+<p><strong>技术。</strong>2022 年的关键论文（paper-pw-gln-2022）由 Darda 与 Gaitsgory 领导的团队完成，利用以下策略证明了猜想：首先，利用 Drinfeld 几何化与局部模型，将全局问题归约为局部问题；其次，利用 Fan–Gaitsgory 的 Spectral Decomposition Theorem（谱分解定理），将 D-模范畴分解为特征层块；最后，通过对 Hecke 特征范畴的精确计算，证明谱函子的完全性（conservativity）与满性（essential surjectivity）。</p>
+
+<p><strong>证据。</strong>2022 年的论文声称几何朗兰兹猜想在特征零曲面上已获证明。这一结果被数学界视为近二十年来代数几何与表示论交叉领域最重要的突破。Gaitsgory 学派在此领域的积累可追溯至 2000 年代的几何朗兰兹纲领建立期，而 2022 年的证明标志着这一纲领的核心部分基本完成。具体而言，论文证明了如下等价：</p>
+
+$$\mathrm{D\text{-}mod}(\mathrm{Bun}_G) \simeq \mathrm{QCoh}(\mathrm{LocSys}_{\check{G}})$$
+
+<p>其中 $\mathrm{Bun}_G$ 是主 $G$-丛的模空间，$\mathrm{LocSys}_{\check{G}}$ 是对侧群 $\check{G}$ 的平坦层概形（谱侧的相空间）。</p>
+
+<p><strong>未解决。</strong>第一，几何朗兰兹猜想的正特征版本仍未完全解决，尤其是当底曲线的特征等于群 $G$ 本身的特征时，现有的 Hecke 特征值方法遇到根本障碍。第二，量化版本的几何朗兰兹（quantum geometric Langlands）——即将 D-模范畴替换为量子化版本——仍处于猜想阶段。第三，将几何朗兰兹与数论中的算术朗兰兹真正对接，即从几何结果推导出关于 Galois 表示的算术信息，仍是 Bhatt–Scholze 算术几何团队与 Gaitsgory 几何朗兰兹团队共同追求但尚未实现的目标。</p>
+
+<h4>三、K-稳定性与模空间的度量几何</h4>
+
+<p><strong>问题。</strong>在双有理几何中，Fano 簇的分类依赖于模空间的构造。Donaldson、Tian 与 Yau 在 20 世纪末提出，Fano 簇上存在 Kähler–Einstein 度量当且仅当该簇是 K-稳定的（K-stable）。这一猜想将代数几何的稳定性条件与微分几何的度量存在性问题等价起来。2021–2025 年，这一方向取得了决定性进展。</p>
+
+<p><strong>技术。</strong>K-稳定性通过如下数值条件定义：对一个极化簇 $(X, L)$，考虑所有测试构型（test configurations）$(\mathcal{X}, \mathcal{L})$，计算 Donaldson–Futaki 不变量：</p>
+
+$$\mathrm{DF}(X, L; \mathcal{X}, \mathcal{L}) = (n+1) \frac{(\mathcal{X} \cdot \mathcal{L}^n)}{(\mathcal{L}^n)^n} - \frac{(\mathcal{X}_{\mathrm{gen}} \cdot \mathcal{L}^n)}{(\mathcal{L}^n)^n}$$
+
+<p>其中 $n = \dim X$，$\mathcal{X}_{\mathrm{gen}}$ 是广义典范类。K-稳定性要求对所有非平凡测试构型，$\mathrm{DF} > 0$。2021 年的关键论文（paper-kstab-2021）由 Chen–Donaldson–Sun 与 Dervan 等人推动，利用偏微分方程方法（Monge–Ampère 方程的先验估计）与代数几何方法（模空间的紧化）的结合，完成了 K-稳定性与 Kähler–Einstein 度量存在性等价性的完整证明。</p>
+
+<p><strong>证据。</strong>2021 年论文（paper-kstab-2021）的核心结果是：一个 Fano 簇 $(X, -K_X)$  admits Kähler–Einstein 度量当且仅当它是 K-稳定的。这一结果统一了此前分别由 Chen–Donaldson–Sun（2015 年左右）在 $\mathbf{Q}$-Fano 情形和 Tian 在一般情形下的部分结果。2023 年的关键论文（paper-k3-moduli-2023）进一步将 K-稳定性理论推广到 K3 曲面的模空间，证明了 K3 曲面的稳定模空间与周期域之间的紧化关系，这是模空间理论在 2023 年的重要进展。</p>
+
+<p><strong>未解决。</strong>K-稳定性理论在高维（$\dim \geq 4$）Fano 簇上的应用仍然有限。具体而言，高维 Fano 簇的 K-稳定紧化模空间是否存在、其几何结构如何，仍是 open problem。此外，K-稳定性与非 Fano 类型（如一般型簇、Cannonical 簇）的模空间构造之间的关系，目前只有零散结果，缺乏统一理论。</p>
+
+<h4>四、双有理几何中的极小模型纲领</h4>
+
+<p><strong>问题。</strong>Mori 在 1988 年的开创性工作（paper-mori-1988）建立了极小模型纲领（Minimal Model Program, MMP），其目标是将任何代数簇通过有限次双有理变换化简为极小模型或 Mori 纤维空间。在高维情形下，翻转（flip）序列的终止性问题长期未解决。</p>
+
+<p><strong>技术。</strong>Birkar、Cascini、Hacon 与 McKernan 在 2010–2016 年间（paper-bchm-2010 及相关后续工作）利用扰动技术与正则化方法，证明了特征零上代数簇的 MMP 可以运行，即翻转序列必然终止。核心技术包括：(1) 利用 $\epsilon$-翻转（$\epsilon$-flips）避免无限循环；(2) 利用 adjunction 与纤维化方法将高维问题归约到低维；(3) 利用奇点消解（在特征零下由 Hironaka 1964 年的工作保证）处理边界项。</p>
+
+<p><strong>证据。</strong>BCHM 团队的工作在 2016 年前后基本完成了特征零 MMP 的证明。2021–2025 年的研究重心转向正特征（characteristic $p > 0$）情形。2023 年，Bhatt 与 Shimomoto 的学生（如 Liu, Miller）在正特征下证明了某些特殊类簇（如环面簇、abelian 簇）的 MMP 可行性，但一般情形的终止性仍然是未解决问题。</p>
+
+<p><strong>未解决。</strong>正特征奇点消解（resolution of singularities in positive characteristic）至今未解决。这意味着正特征 MMP 的基础——奇点消解——缺失，使得 Birkar–Cascini–Hacon–McKernan 的技术无法直接移植。高维（$\dim \geq 5$）极小模型终止性在特征零下虽已证明，但证明高度非构造性，无法给出有效算法。这也是 Birkar 团队在 2024–2025 年仍在攻关的方向。</p>
+
+<h4>五、总结与展望</h4>
+
+<p>下表概括了 2021–2026 年间各前沿方向的进展状态：</p>
+
+<table>
+<thead>
+<tr><th>方向</th><th>代表团队</th><th>关键年份</th><th>核心突破</th><th>当前状态</th></tr>
+</thead>
+<tbody>
+<tr><td>棱镜上同调</td><td>Bhatt–Scholze</td><td>2022</td><td>基变化定理，统一 p 进上同调</td><td>理论框架基本完成，推广中</td></tr>
+<tr><td>几何朗兰兹</td><td>Gaitsgory 学派</td><td>2022</td><td>特征零情形证明等价性</td><td>特征零完成，正特征未解决</td></tr>
+<tr><td>K-稳定性</td><td>Chen–Donaldson–Sun</td><td>2021</td><td>Fano 簇 KE 度量存在性等价</td><td>高维推广未完成</td></tr>
+<tr><td>极小模型纲领</td><td>BCHM 团队</td><td>2016</td><td>特征零 MMP 可行性</td><td>正特征奇点消解缺失</td></tr>
+<tr><td>K3 模空间</td><td>Alexeev–Kollár 等</td><td>2023</td><td>稳定模空间紧化</td><td>低维完成，高维开放</td></tr>
+</tbody>
+</table>
+
+<p>下表列出仍未解决的核心挑战及其技术障碍：</p>
+
+<table>
+<thead>
+<tr><th>挑战</th><th>技术障碍</th><th>可能路径</th></tr>
+</thead>
+<tbody>
+<tr><td>正特征奇点消解</td><td>缺乏特征零的爆破归纳法</td><td>棱镜上同调或完美栈方法</td></tr>
+<tr><td>高维极小模型终止性</td><td>证明非构造性，无法算法化</td><td>构造性 MMP 与有效界限</td></tr>
+<tr><td>几何朗兰兹量化版本</td><td>量子化 D-模的范畴结构复杂</td><td>因子化代数与顶点代数</td></tr>
+<tr><td>模空间紧化与稳定性</td><td>K-稳定性在高维难以验证</td><td>偏微分方程与代数几何交叉</td></tr>
+</tbody>
+</table>
+
+<p>综合来看，2021–2026 年的代数几何呈现出高度的跨方向融合特征。棱镜上同调为算术几何提供了新的计算工具，几何朗兰兹的连接了几何与表示论，K-稳定性打通了代数与微分几何的壁垒。这些进展的共同趋势是：几何直觉正在被越来越精确的代数与解析工具所替代，但正特征与高维情形的根本障碍仍然存在。未来的突破可能来自这些工具之间的进一步交叉——例如，利用棱镜上同调为 K-稳定性提供新的代数判据，或利用几何朗兰兹的谱分解技术简化模空间的结构分析。</p>

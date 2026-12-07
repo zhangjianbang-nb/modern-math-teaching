@@ -1,0 +1,114 @@
+<h3>五、证据链、与前序工作的差异</h3>
+
+<h4>5.1 证据链的完整结构</h4>
+
+Leray 1934 年论文的核心主张是：对三维不可压缩 Navier-Stokes 方程，任意有限能量无散度初始数据 $u_0 \in L^2(\mathbb{R}^3)$，$\nabla \cdot u_0 = 0$，都存在全局弱解。这一主张的成立依赖一条完整的证据链，从方程的函数空间设定到最终极限验证，每一环都不可或缺。我们逐环拆解其机制，标明具体对象与具体条件。
+
+<b>第一环：函数空间与弱解定义。</b>Leray 将解的存在空间选定为 $L^\infty(0,\infty; L^2_\sigma) \cap L^2(0,\infty; \dot{H}^1_\sigma)$，其中 $L^2_\sigma$ 表示 $L^2(\mathbb{R}^3)$ 中无散度向量场的闭子空间。弱解不要求逐点满足方程，而是满足对所有光滑无散度测试函数 $\phi \in C_c^\infty(\mathbb{R}^3 \times [0,\infty))$（$\nabla \cdot \phi = 0$）的积分恒等式：
+
+$$\int_0^\infty \int_{\mathbb{R}^3} u \cdot \left(\frac{\partial \phi}{\partial t} + \Delta \phi\right) dx\, dt + \int_{\mathbb{R}^3} u_0(x) \cdot \phi(x,0)\, dx = \int_0^\infty \int_{\mathbb{R}^3} (u \otimes u) : \nabla \phi\, dx\, dt$$
+
+这一定义的关键在于将非线性项 $(u \cdot \nabla)u$ 转化为 $(u \otimes u) : \nabla \phi$ 的形式，使得只需要 $u \in L^2$ 的积分信息即可让非线性项有意义。具体而言，由 $u \in L^2(0,T; \dot{H}^1)$ 和 Sobolev 嵌入 $\dot{H}^1(\mathbb{R}^3) \hookrightarrow L^6(\mathbb{R}^3)$，可得 $u \in L^2(0,T; L^6)$，从而 $u \otimes u \in L^1(0,T; L^3)$，非线性项在分布意义下良定义。这一环的成立条件是空间维数 $n \leq 3$：在 $n \geq 4$ 时，$\dot{H}^1 \hookrightarrow L^{2n/(n-2)}$ 的指数使得 $u \otimes u$ 的积分可能不可控。
+
+<b>第二环：Galerkin 逼近的构造。</b>设 $\{w_j\}_{j=1}^\infty$ 为 $L^2_\sigma(\mathbb{R}^3)$ 中的一组标准正交基，每个 $w_j$ 取为 Stokes 算子的特征函数（或更一般地，取为 $H^1_\sigma$ 中光滑无散度函数经 Gram-Schmidt 正交化所得）。定义 $N$ 维近似解：
+
+$$u_N(x,t) = \sum_{j=1}^N g_j^{(N)}(t)\, w_j(x)$$
+
+其中系数函数 $g_j^{(N)}(t)$ 满足常微分方程组：
+
+$$\frac{dg_j^{(N)}}{dt} + \sum_{k,l=1}^N \int_{\mathbb{R}^3} (w_j \cdot \nabla w_k) \cdot w_l\, g_k^{(N)} g_l^{(N)}\, dx + \nu \lambda_j\, g_j^{(N)} = 0$$
+
+初始条件为 $g_j^{(N)}(0) = \langle u_0, w_j \rangle$。由 Cauchy-Lipschitz（Picard-Lindelöf）定理，这是一个有限维常微分方程组，右端是系数的二次多项式，局部解存在且唯一。Galerkin 逼近的关键性质是：近似解 $u_N$ 始终在 $u_0$ 的无散度投影张成的有限维空间内，因此自动满足 $\nabla \cdot u_N = 0$，不可压缩约束在逼近层面就被精确保持。
+
+<b>第三环：能量估计——一致先验界。</b>将 Galerkin 方程与 $u_N$ 做 $L^2$ 内积。由于非线性项的三线性形式在正交基下满足反对称恒等式 $\int (u_N \cdot \nabla)u_N \cdot u_N\, dx = 0$（这源于 $\nabla \cdot u_N = 0$），得到精确的能量等式：
+
+$$\frac{1}{2}\frac{d}{dt}\|u_N(t)\|_{L^2}^2 + \nu \|\nabla u_N(t)\|_{L^2}^2 = 0$$
+
+从 $t = 0$ 到 $t = T$ 积分：
+
+$$\|u_N(T)\|_{L^2}^2 + 2\nu \int_0^T \|\nabla u_N(s)\|_{L^2}^2\, ds = \|u_0\|_{L^2}^2$$
+
+这一估计的意义在于：右端仅依赖初始数据的 $L^2$ 范数，与 $N$ 无关，也与时间 $T$ 无关。因此 $\{u_N\}$ 在 $L^\infty(0,\infty; L^2)$ 和 $L^2(0,\infty; \dot{H}^1)$ 中一致有界。这是整个框架的支柱——没有粘性项 $\nu > 0$，能量等式中的正定耗散项消失，先验界不再成立。Leray 本人清楚地认识到这一点：粘性系数 $\nu > 0$ 是保证全局能量控制的前提条件。
+
+<b>第四环：紧性论证与弱收敛子列的提取。</b>由第三环的一致界，$L^\infty(0,\infty; L^2)$ 是 $L^2(0,\infty; L^2)$ 的对偶空间的子空间，由 Banach-Alaoglu 定理，存在子列 $u_{N_k}$ 弱*收敛到某个极限 $u \in L^\infty(0,\infty; L^2)$。同时 $u_{N_k}$ 在 $L^2(0,T; \dot{H}^1)$ 中有界，提取子列弱收敛到 $u$。然而，仅有弱收敛不足以处理非线性项——弱极限与非线性运算不交换。Leray 需要更强的收敛性。他利用了一个关键的紧性结果：由 $u_N$ 在 $L^\infty(0,T; L^2) \cap L^2(0,T; \dot{H}^1)$ 中有界，且时间导数 $\partial_t u_N$ 在某个负索博列夫空间中一致有界（这从 Galerkin 方程的右端估计可得），可以推出 $u_N$ 在 $L^2(\mathbb{R}^3 \times (0,T))$ 中强收敛。这一论证的思想后来被系统化为 Aubin-Lions 紧性引理，虽然该引理要到 1960 年代才被明确表述。
+
+<b>第五环：极限验证。</b>有了强收敛 $u_{N_k} \to u$ 在 $L^2_{\text{loc}}(\mathbb{R}^3 \times (0,\infty))$ 中，可以验证非线性项的收敛：$u_{N_k} \otimes u_{N_k} \to u \otimes u$ 在分布意义下。压力项 $p$ 的处理较为微妙——Leray 通过对 Navier-Stokes 方程取散度，得到压力满足的 Poisson 方程 $-\Delta p = \nabla \cdot ((u \cdot \nabla)u)$，从而 $p$ 由速度场隐式确定。在弱解的积分恒等式中，压力项因测试函数的无散度条件而消失。最终，极限 $u$ 满足弱解定义中的所有积分恒等式，存在性证明完成。
+
+<b>证据链的失效条件。</b>上述五环中任何一环的失效都会导致整个框架崩溃。具体而言：（1）若初始数据 $u_0$ 不属于 $L^2$（例如仅为分布），则第一环的函数空间设定失效，能量估计的右端无意义；（2）若 $\nu = 0$（Euler 方程），则第三环的能量等式退化为 $\frac{d}{dt}\|u_N\|_{L^2}^2 = 0$，虽然 $L^2$ 范数守恒，但无法获得 $\dot{H}^1$ 控制，第四环的紧性论证失效；（3）在维数 $n \geq 4$ 时，Sobolev 嵌入 $\dot{H}^1 \hookrightarrow L^{2n/(n-2)}$ 的指数使得 $u \otimes u$ 仅在 $L^1$ 中有界而非更好的空间，非线性项的分布意义定义需要更高的正则性，第一环失效；（4）Leray 本人未证明弱解的唯一性——证据链在"存在性"处终止，不延伸到"唯一性"或"正则性"。
+
+<h4>5.2 与前序工作的逐项差异</h4>
+
+Leray 之前的 Navier-Stokes 数学研究主要集中在两个方向：一是 Cauchy（1827）和 Navier（1827）对方程本身的物理推导，二是 Saint-Venant、Stokes 等人对定常解和线性化问题的研究。在 Leray 1934 年之前，不存在对三维不可压缩 Navier-Stokes 方程非定常解的任何全局存在性定理。下表逐项比较 Leray 的工作与前序方法的关键差异：
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>前序方法（Cauchy, Navier, Stokes, Bateman 等）</th>
+<th>Leray 1934 的方法</th>
+<th>差异的本质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>解的概念</td>
+<td>经典解：要求 $u$ 至少 $C^2$ 光滑，逐点满足方程</td>
+<td>弱解：$u \in L^2 \cap L^2_t \dot{H}^1$，满足积分恒等式</td>
+<td>从逐点满足到分布意义满足，解的空间大幅拓广</td>
+</tr>
+<tr>
+<td>初始数据要求</td>
+<td>要求 $u_0$ 光滑且衰减充分快，或为解析函数</td>
+<td>仅要求 $u_0 \in L^2(\mathbb{R}^3)$，$\nabla \cdot u_0 = 0$</td>
+<td>允许初始数据不连续、无正则性</td>
+</tr>
+<tr>
+<td>时间范围</td>
+<td>仅能证明短时间存在性（依赖数据的正则性范数）</td>
+<td>全局时间 $t \in (0,\infty)$ 上的存在性</td>
+<td>能量估计提供的先验界与时间无关</td>
+</tr>
+<tr>
+<td>空间域</td>
+<td>多数限于有界域或周期性域，需处理边界条件</td>
+<td>整个空间 $\mathbb{R}^3$，无边界条件</td>
+<td>利用 $\mathbb{R}^3$ 上的 Fourier 分析和 Sobolev 嵌入</td>
+</tr>
+<tr>
+<td>非线性项处理</td>
+<td>线性化（Oseen 迭代）或假设小数据使非线性项可控</td>
+<td>Galerkin 逼近 + 能量估计 + 紧性，不要求小数据</td>
+<td>非线性项在弱拓扑下通过强收敛子列处理</td>
+</tr>
+<tr>
+<td>维数</td>
+<td>多数结果限于二维或三维线性化</td>
+<td>三维非线性，对任意大的初始数据</td>
+<td>首次处理三维非线性全局问题</td>
+</tr>
+<tr>
+<td>唯一性</td>
+<td>经典解的唯一性可通过能量方法证明</td>
+<td>未证明弱解的唯一性</td>
+<td>Leray 坦承这一局限，将其留为开放问题</td>
+</tr>
+<tr>
+<td>正则性</td>
+<td>经典解自动光滑</td>
+<td>未证明弱解光滑；Leray 提出了可能的正则性猜想</td>
+<td>存在性与正则性被明确分离为两个问题</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>5.3 继承与改写的具体辨识</h4>
+
+Leray 的工作并非凭空创造，而是对已有数学工具的综合改写与创造性提升。下面区分哪些成分是继承，哪些是改写。
+
+<b>继承的成分：</b>（1）Navier-Stokes 方程组本身的形式完全继承自 Cauchy-Navier-Stokes 传统，Leray 未修改方程结构；（2）Galerkin 方法的思想继承自 Galerkin（1930）在弹性力学中对变分问题的应用，Leray 将其从线性问题移植到非线性偏微分方程；（3）能量方法的思想可追溯到 Liapunov（1892）的稳定性理论和 Hopf 的早期工作，Leray 将其具体化为 $\|u(t)\|_{L^2}^2$ 的时间衰减估计；（4）紧性论证中的弱收敛提取使用了 Banach-Alaoglu 定理和对角线方法，这些泛函分析工具在 1930 年代已经成熟。
+
+<b>改写的成分：</b>（1）Leray 将 Galerkin 方法从线性椭圆问题改写为非线性抛物系统，关键改写在于处理非线性项的三线性形式 $b(u_N, u_N, w_j) = \int (u_N \cdot \nabla w_j) \cdot u_N\, dx$ 的一致估计；（2）能量估计从等式形式（对经典解）改写为不等式形式（对弱解），这是因为弱解可能不满足能量守恒——Leray 本人意识到了这一点但未深入讨论；（3）紧性论证从有限维空间的 Arzela-Ascoli 定理改写为无穷维空间的 Aubin-Lions 型论证，虽然 Leray 未明确表述该引理，但其证明中使用的插值不等式和导数估计实质上蕴含了该引理的内容；（4）Leray 将压力从独立变量改写为速度的隐式函数——通过对速度场取散度得到 Poisson 方程，这消除了弱解定义中对压力的显式依赖。
+
+<b>Leray 未解决但明确提出问题的部分：</b>Leray 在论文末尾提出了两个关键猜想：第一，弱解是否在某个时间之后变为光滑的？第二，弱解是否唯一？这两个问题在随后九十年中驱动了无数研究。1982年 Scheffer 和 1984年 Cavendish 等人通过数值模拟和构造性方法探索了可能的奇点行为。2019年 Buckmaster 和 Vicol 在特定意义下（非 Leray 弱解框架内）证明了三维 Navier-Stokes 弱解的不唯一性，但这并不否定 Leray 弱解框架下的唯一性问题。Leray 1934年的论文之所以成为里程碑，不仅在于它证明了存在性，更在于它精确地划定了已知与未知的边界——哪些已经解决（全局弱解存在），哪些仍然开放（唯一性、正则性、可能的爆破），这一边界至今定义着 Navier-Stokes 正则性问题的研究议程。Leray 的"近似-估计-极限"范式超越了 Navier-Stokes 本身，成为处理所有耗散型非线性偏微分方程的标准方法论，其影响深入几何分析、广义相对论和数学物理的核心。

@@ -1,0 +1,130 @@
+<h3>直觉与严格定义</h3>
+
+<h4>一、直觉：对称性编码算术</h4>
+
+<p>想象你在一张无限大的棋盘上行走，棋盘上每个格子标着一个复数。现在你发现一个惊人的事实：无论你怎么用某种特定的"对称操作"去旋转或平移这张棋盘，棋盘上的数字图案始终不变——只是被一个精确的因子重新缩放。模形式就是这样的对象：它是定义在上半复平面上的全纯函数，在一个极其刚性的变换群作用下保持精确的协变性。这种刚性的代价是自由度极低，但正是这种极低的自由度使得模形式能够"记住"深刻的算术信息——素数的分布、椭圆曲线的有理点结构、Galois 表示的算术性质——全部被压缩进一个解析函数的傅里叶系数中。</p>
+
+<p>更具体地说，上半平面 $\mathbb{H} = \{\tau \in \mathbb{C} \mid \mathrm{Im}(\tau) > 0\}$ 上的模群 $\Gamma = \mathrm{SL}(2,\mathbb{Z})$ 通过分数线性变换作用在 $\tau$ 上。模形式是在这个作用下满足特定变换律的全纯函数。由于模群包含平移 $\tau \mapsto \tau + 1$，模形式必然具有周期 1，因此可以写成关于 $q = e^{2\pi i \tau}$ 的 Laurent 级数。这个 $q$-展开的系数 $a_n$ 就是携带算术信息的"密码本"。赫克算子则是一套作用在系数空间上的线性代数机器，它的本征形式（eigenform）的系数构成完全乘性的算术序列，从而直接生成 $L$-函数的 Euler 乘积。</p>
+
+<h4>二、严格定义：模形式</h4>
+
+<p>设 $k$ 为正偶整数（$k \in 2\mathbb{Z}$，$k > 0$），模群 $\Gamma = \mathrm{SL}(2,\mathbb{Z})$ 由所有行列式为 1 的整数矩阵组成。对任意矩阵 $\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma$ 和 $\tau \in \mathbb{H}$，定义作用：</p>
+
+$$\gamma \cdot \tau = \frac{a\tau + b}{c\tau + d}$$
+
+<p><strong>定义（权 $k$ 的全纯模形式）。</strong>函数 $f: \mathbb{H} \to \mathbb{C}$ 称为权 $k$ 的全纯模形式，若满足以下三个条件：</p>
+
+<p><strong>条件 (M1)——变换律：</strong>对一切 $\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma$，有</p>
+
+$$f\!\left(\frac{a\tau + b}{c\tau + d}\right) = (c\tau + d)^k\, f(\tau)$$
+
+<p><strong>条件 (M2)——全纯性：</strong>$f$ 在 $\mathbb{H}$ 上全纯。</p>
+
+<p><strong>条件 (M3)——尖点全纯性：</strong>$f$ 在所有尖点（cusp）处全纯，即 $f$ 的 $q$-展开中不出现负幂次项。</p>
+
+<p>条件 (M1) 是整个理论的灵魂。它要求 $f$ 在模群变换下不是严格不变的（那将导致 $f$ 为常数），而是以权重因子 $(c\tau+d)^k$ 进行协变变换。权 $k$ 必须是偶数这一要求来自 $-I \in \Gamma$：取 $\gamma = -I$，则 $c=0, d=-1$，变换律给出 $f(\tau) = (-1)^k f(\tau)$，故当 $f \not\equiv 0$ 时必须有 $k$ 为偶数。</p>
+
+<p><strong>定义（尖形式）。</strong>若模形式 $f$ 的 $q$-展开 $f(\tau) = \sum_{n \geq 0} a_n q^n$ 满足 $a_0 = 0$，则称 $f$ 为尖形式（cusp form）。尖形式在尖点 $\tau = i\infty$ 处以指数速度衰减。</p>
+
+<p><strong>定义（$q$-展开）。</strong>由条件 (M1) 中取生成元 $T: \tau \mapsto \tau + 1$（对应矩阵 $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$），得 $f(\tau+1) = f(\tau)$，即 $f$ 关于 $\tau$ 具有周期 1。因此可以作变量替换 $q = e^{2\pi i \tau}$（注意 $|q| = e^{-2\pi \mathrm{Im}(\tau)} < 1$），将 $f$ 展开为</p>
+
+$$f(\tau) = \sum_{n=0}^{\infty} a_n q^n, \qquad q = e^{2\pi i \tau}, \quad |q| < 1$$
+
+<p>这个级数在 $\mathbb{H}$ 上绝对收敛，且系数 $a_n$ 由积分公式 $a_n = \int_0^1 f(x+iy)\, e^{-2\pi i n x}\, dx$ 给出（对任意 $y > 0$）。</p>
+
+<h4>三、严格定义：赫克算子</h4>
+
+<p>赫克算子是在模形式空间 $M_k(\Gamma)$ 上的线性算子，由 Erich Hecke 在 1937 年引入。其核心作用是操控傅里叶系数，同时保持模形式的变换性质不变。</p>
+
+<p><strong>定义（赫克算子 $T_n$）。</strong>对正整数 $n$，第 $n$ 个赫克算子 $T_n$ 作用在 $q$-级数 $f = \sum_{m \geq 0} a_m q^m$ 上，定义为</p>
+
+$$(f|T_n)(\tau) = \sum_{m=1}^{\infty} \left(\sum_{d \mid \gcd(m,n)} d^{k-1}\, a_{mn/d^2}\right) q^m$$
+
+<p>其中内层求和取遍 $\gcd(m,n)$ 的全部正因子 $d$，且仅当 $mn/d^2$ 为非负整数时 $a_{mn/d^2}$ 才有意义（否则该项为零）。</p>
+
+<p>赫克算子的关键性质可以概括如下表：</p>
+
+<table>
+<thead>
+<tr>
+<th>性质</th>
+<th>陈述</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保持模形式性</td>
+<td>$T_n$ 将 $M_k(\Gamma)$ 映到 $M_k(\Gamma)$</td>
+<td>算子与对称性相容</td>
+</tr>
+<tr>
+<td>算子代数</td>
+<td>$T_m T_n = T_{mn}$（当 $\gcd(m,n)=1$）</td>
+<td>乘法结构，生成 Euler 积</td>
+</tr>
+<tr>
+<td>本征值的乘性</td>
+<td>若 $T_p f = \lambda_p f$ 对所有素数 $p$ 成立，则 $a_n$ 为乘性函数</td>
+<td>连接 $L$-函数</td>
+</tr>
+<tr>
+<td>自伴性</td>
+<td>$T_n$ 关于 Petersson 内积自伴（$n$ 为素数时）</td>
+<td>本征值为实数，本征形式正交</td>
+</tr>
+<tr>
+<td>递推关系</td>
+<td>$\lambda_{p^{r+1}} = \lambda_p \lambda_{p^r} - p^{k-1} \lambda_{p^{r-1}}$</td>
+<td>完全确定赫克代数的结构</td>
+</tr>
+</tbody>
+</table>
+
+<p>特别地，当 $f$ 是赫克本征形式（即对所有 $n$ 同时为 $T_n$ 的本征函数）且首项系数 $a_1 = 1$（归一化）时，其傅里叶系数满足：</p>
+
+<p><strong>乘性：</strong>$a_{mn} = a_m a_n$，对所有 $\gcd(m,n) = 1$ 成立。</p>
+
+<p><strong>递推：</strong>$a_{p^{r+1}} = a_p\, a_{p^r} - p^{k-1}\, a_{p^{r-1}}$，对所有素数 $p$ 和 $r \geq 1$ 成立。</p>
+
+<p>这两条性质恰好对应了 $L$-函数 $L(s,f) = \sum_{n=1}^{\infty} a_n n^{-s}$ 的 Euler 乘积分解：</p>
+
+$$L(s,f) = \prod_p \frac{1}{1 - a_p\, p^{-s} + p^{k-1}\, p^{-2s}}$$
+
+<h4>四、推导：从变换律到 $q$-展开</h4>
+
+<p>模群 $\Gamma = \mathrm{SL}(2,\mathbb{Z})$ 由两个元素生成：$T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ 和 $S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$。变换律对 $T$ 的作用给出 $f(\tau+1) = f(\tau)$，这直接保证了周期性和 $q$-展开的存在性。</p>
+
+<p>对 $S$ 的作用 $f(-1/\tau) = \tau^k f(\tau)$ 则给出更深的约束。它决定了 $q$-展开系数之间的对偶关系，并且与模形式空间的有限维性直接相关：权 $k$ 的模形式空间 $M_k(\Gamma)$ 的维数由 $k/12$ 和尖点个数等拓扑数据决定。具体地，当 $k \geq 4$ 且 $12 \mid k$ 时，$\dim M_k(\Gamma) = \lfloor k/12 \rfloor + 1$。</p>
+
+<p>赫克算子 $T_n$ 的模形式性证明依赖于双陪集分解。几何上，$T_n$ 对应于模曲线 $X(1) = \Gamma \backslash \mathbb{H}^*$ 上的 Hecke 对应：考虑所有指数为 $n$ 的子群 $ \Gamma' \subset \Gamma$，通过对应曲线之间的映射在 $H^1$ 上诱导算子。解析上，这等价于对 $f$ 取特定矩阵的和再作权因子缩放。</p>
+
+<h4>五、数字例子：判别式 $\Delta$</h4>
+
+<p>权 12 的模形式空间 $M_{12}(\Gamma)$ 维数为 2，尖形式子空间 $S_{12}(\Gamma)$ 维数为 1。唯一的（归一化）尖形式就是判别式：</p>
+
+$$\Delta(\tau) = q \prod_{n=1}^{\infty} (1 - q^n)^{24} = \sum_{n=1}^{\infty} \tau(n)\, q^n$$
+
+<p>展开前几项得：</p>
+
+$$\Delta(\tau) = q - 24q^2 + 252q^3 - 1472q^4 + 4830q^5 - 6048q^6 + \cdots$$
+
+<p>因此 $\tau(1) = 1$，$\tau(2) = -24$，$\tau(3) = 252$，$\tau(4) = -1472$，$\tau(5) = 4830$。</p>
+
+<p>验证赫克本征性：计算 $\Delta|T_2$。根据定义，$\Delta|T_2$ 的第 $m$ 个系数为 $\sum_{d \mid \gcd(m,2)} d^{11}\, a_{2m/d^2}$。对 $m=1$：$\gcd(1,2)=1$，唯一因子 $d=1$，得 $1^{11} \cdot a_2 = -24$。对 $m=2$：$\gcd(2,2)=2$，因子 $d=1,2$，得 $1^{11} \cdot a_4 + 2^{11} \cdot a_{2/4}$（第二项无意义取零），即 $-1472$。等等。结果 $\Delta|T_2 = -24\Delta$，验证了 $\Delta$ 是 $T_2$ 的本征形式，本征值为 $\tau(2) = -24$。类似地 $\Delta|T_3 = 252\Delta$，$\Delta|T_5 = 4830\Delta$。</p>
+
+<p>拉马努杰 $\tau$ 函数的乘性可以验证：$\tau(2)\cdot\tau(3) = (-24)(252) = -6048 = \tau(6)$，确实 $\Delta$ 的 $q^6$ 系数为 $-6048$。递推关系 $\tau(p^{r+1}) = \tau(p)\tau(p^r) - p^{11}\tau(p^{r-1})$ 也成立，例如 $\tau(4) = \tau(2)\tau(2) - 2^{11}\tau(1) = 576 - 2048 = -1472$。</p>
+
+<p>Deligne（1974）证明了拉马努杰猜想 $|\tau(p)| \leq 2p^{11/2}$。数值验证：$p=2$ 时 $|\tau(2)| = 24$，而 $2 \cdot 2^{11/2} = 2 \cdot 45.25... \approx 90.5$；$p=5$ 时 $|\tau(5)| = 4830$，而 $2 \cdot 5^{11/2} = 2 \cdot 2795.08... \approx 5590$。两者均满足不等式。</p>
+
+<h4>六、失效条件与边界</h4>
+
+<p><strong>权非正偶整数时失效。</strong>当 $k$ 为奇数时，$-I$ 的变换律要求 $f \equiv 0$。当 $k \leq 0$ 时，全纯性加变换律强制 $f$ 为全纯且有界（在紧化后的模曲线上），从而为常数或零。非整数权需要推广到半整数权的 Jacobi 形式或 Theta 级数，标准赫克算子的构造不再直接适用。</p>
+
+<p><strong>非全纯情形需要不同框架。</strong>弱模形式（如拟模形式、调和 Maass 形式）不满足全纯性条件，需要 Maass 赫克算子——一个二阶微分算子——来处理。全纯赫克算子是代数算子（作用于系数的线性组合），而 Maass 赫克算子是分析算子（涉及双曲 Laplace 算子），两者的谱理论本质不同。</p>
+
+<p><strong>$U_p$ 算子与 $T_p$ 不等价。</strong>Atkin-Lehner 算子 $U_p$ 定义为 $(f|U_p) = \sum_{m \geq 1} a_{pm} q^m$，即直接"抽取"系数而非混合。$U_p$ 不保持正交性，不是正规算子，且对本征性的保持不如 $T_p$ 完整。一个形式可能对所有 $T_p$（$p \nmid N$）是本征的，但对 $U_p$ 不是。</p>
+
+<p><strong>收敛性问题。</strong>乘积公式 $\prod(1-q^n)^{24}$ 的数值计算在 $\mathrm{Im}(\tau)$ 较小时收敛极慢（因为 $|q| = e^{-2\pi \mathrm{Im}(\tau)}$ 接近 1）。实际计算需要利用模变换 $\tau \mapsto -1/\tau$ 将点映射到标准基本域 $\{|\tau| \geq 1, |\mathrm{Re}(\tau)| \leq 1/2\}$ 中，此时 $|q| \leq e^{-\pi} \approx 0.0432$，收敛迅速。</p>
+
+<p><strong>赫克本征值与 Galois 表示的对应。</strong>Deligne 建立的对应（即每个赫克本征形式对应一个连续的 Galois 表示 $\rho_f: \mathrm{Gal}(\bar{\mathbb{Q}}/\mathbb{Q}) \to \mathrm{GL}(2,\bar{\mathbb{Q}}_\ell)$）仅对归一化的赫克本征形式成立，且要求形式具有整系数（即 $a_n \in \mathbb{Z}$ 对所有 $n$）。非本征形式必须先分解为赫克本征分量的线性组合，再对各分量分别应用此对应。</p>

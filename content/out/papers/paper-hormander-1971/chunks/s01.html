@@ -1,0 +1,151 @@
+<h3>一、问题史与上一代方法的瓶颈</h3>
+
+<h4>1.1 伪微分算子的兴起与局限</h4>
+
+20 世纪 60 年代，Atiyah 与 Singer 指标定理的发现极大地推动了椭圆算子理论的发展。为了在紧流形上建立指标公式，Kohn 与 Nirenberg（1965）引入了拟微分算子（pseudo-differential operators）的概念，随后 Hörmander（1965, 1968）将其系统化，建立了符号类 $S^m_{\rho,\delta}$ 与算子演算的完整框架。一个伪微分算子 $P$ 作用于 $u \in C_0^\infty(\mathbb{R}^n)$ 的标准表达为：
+
+$$
+Pu(x) = (2\pi)^{-n}\int_{\mathbb{R}^n} e^{i\langle x,\xi\rangle}\, p(x,\xi)\,\hat{u}(\xi)\,d\xi
+$$
+
+其中相函数严格为 $\phi(x,\xi) = \langle x,\xi\rangle$，即 Fourier 逆变换核，振幅 $p(x,\xi) \in S^m_{1,0}$ 满足估计：
+
+$$
+|\partial_\xi^\alpha \partial_x^\beta p(x,\xi)| \leq C_{\alpha\beta}(1+|\xi|)^{m-|\alpha|}
+$$
+
+这类算子的力量在于：它们构成了一个代数量（pseudo-differential calculus），在复合、伴随、参数族运算下封闭，且其 $L^2$ 有界性可由符号的阶数精确控制。然而，相函数的刚性限制 $\phi(x,\xi) = \langle x,\xi\rangle$ 使得伪微分算子只能描述一种非常特殊的奇性传播模式——奇性在所有频率方向上均匀行为。换言之，伪微分算子的"频率响应"是各向同性的（isotropic），它无法刻画奇性沿特定方向传播的几何现象。
+
+<h4>1.2 波动方程奇性传播的几何图像</h4>
+
+考虑最基础的波动方程问题。设 $\Box = \partial_t^2 - \Delta_x$ 为 $\mathbb{R}^{1+n}$ 上的 d'Alembert 算子，初始条件为 $u(0,x) = 0$，$\partial_t u(0,x) = g(x)$。若 $g$ 在某点 $x_0$ 处不光滑（例如 $g$ 仅在 $x_0$ 处有 conormal 奇性），则解 $u(t,x)$ 的奇性将沿 $x_0$ 处的特征锥面向未来和过去传播。在 $n=3$ 的三维空间中，根据 Kirchhoff 公式，奇性沿球面 $|x - x_0| = t$ 传播——这是 Huygens 原理的精确数学表述。
+
+更一般地，对于严格双曲算子 $P$，其主符号 $p_m(x,\xi)$ 定义了特征簇 $\Sigma = \{(x,\xi) : p_m(x,\xi) = 0\}$，这是余切丛 $T^*\mathbb{R}^n \setminus 0$ 中的 $(n-1)$ 维超曲面。特征簇上的 Hamilton 向量场 $H_{p_m}$ 生成的积分曲线（即双有理线，bicharacteristics）描述了奇性传播的路径。问题的核心在于：解算子 $E_+$（retarded fundamental solution）必须将奇性精确地沿这些 Hamilton 轨道传播，而不能"扩散"到其他方向。
+
+这意味着解算子的相函数 $\phi(t,x,\xi)$ 不能是简单的 $\langle x,\xi\rangle$ 型，而必须是满足 eikonal 方程的非平凡函数。例如，在欧氏空间中到原点的距离函数 $\phi(x,\xi) = |x|\,|\xi|$ 满足 eikonal 方程 $|\nabla_x \phi|^2 = |\xi|^2$，其 Hamilton 流沿径向传播——这正是球面波解算子的几何基础。伪微分算子框架中 $\phi = \langle x,\xi\rangle$ 对应的 Hamilton 流 $\dot{x} = \nabla_\xi\langle x,\xi\rangle = \xi$，$|\dot{\xi}| = 0$，即沿直线匀速运动，无法描述径向汇聚或沿弯曲特征面传播的几何。
+
+<h4>1.3 上一代方法的具体瓶颈</h4>
+
+在 Hörmander 之前，处理双曲方程奇性传播的主要工具包括：
+
+**（一）参数渐近展开法（Lax, 1957; Ludwig, 1966）。** Lax 在研究双曲方程的参数基本解时，尝试将解算子写为 $E(t)u(x) = \int e^{i\phi(x,\xi,t)} a(x,\xi,t)\,\hat{u}(\xi)\,d\xi$ 的形式，并要求 $a$ 有关于 $|\xi|$ 的渐近展开。然而，Lax 的方法面临两个关键困难：第一，eikonal 方程的解（即相函数 $\phi$）仅在特征面的非特征区域局部存在，在焦散点（caustics）处发生折叠，展开失效；第二，Lax 没有建立完整的符号演算框架，无法系统处理算子的复合与参数依赖。
+
+**（二）Fourier 积分算子的早期版本（Volpert, 1959; Egorov, 1960）。** 苏联学派（以 Volpert 和 Egorov 为代表）已经考虑了更一般的振荡积分 $Au = \int e^{i\phi(x,\xi)} a(x,\xi)\,\hat{u}(\xi)\,d\xi$，其中 $\phi$ 为满足一定条件的实值函数。然而，这些早期工作缺乏以下关键要素：（1）没有建立符号类 $S^m_{\rho,\delta}$ 的系统理论，振幅的正则性与衰减条件不够精确；（2）没有证明 FIO 类在复合运算下的封闭性——这是指标理论与演化方程中最核心的代数性质；（3）没有建立 FIO 与辛几何之间的精确对应，即没有揭示每个 FIO 在正则锥流形上诱导一个 Lagrange 子流形（canonical relation）。
+
+**（三）伪微分算子框架的内在限制。** 具体而言，伪微分算子类 $\Psi^m_{1,0}$ 存在如下结构性缺陷：
+
+- **奇性传播方向受限。** 伪微分算子的 canonical relation 为恒等映射 $\text{Id}: T^*\mathbb{R}^n \setminus 0 \to T^*\mathbb{R}^n \setminus 0$，即 $WF(Pu) \subset WF(u)$。这意味着伪微分算子不能移动奇性的位置——它只能在奇性所在的点改变奇性的"强度"（阶数），但不能将奇性从一个点传播到另一个点。对于波动方程，这显然是不够的：初始奇性必须沿特征线移动到后续时刻的解中。
+
+- **无法表示解算子。** 以波动方程 $\Box u = f$ 为例，其 retarded 解算子 $E_+$ 的波前集满足 $WF(E_+ f) \subset \Lambda_+$，其中 $\Lambda_+$ 是由正向 Hamilton 流生成的 Lagrange 流形。这个 $\Lambda_+$ 不是恒等映射的图像，因此 $E_+$ 不可能是伪微分算子。
+
+- **符号演算不完备。** 即使我们接受伪微分算子框架，其复合公式 $P_1 \circ P_2 \in \Psi^{m_1+m_2}_{1,0}$ 中的符号合成 $p_1 \# p_2$ 的渐近展开在 $\delta > 0$ 时余项控制困难，限制了符号类的适用范围。
+
+<h4>2.1 为什么需要傅里叶积分算子</h4>
+
+Hörmander 在 1971 年的论文中解决的核心问题是：建立一类足够一般的算子，使得（1）它包含伪微分算子作为特例；（2）它在复合与伴随运算下封闭；（3）它的相函数可以是非平凡的，能够描述奇性沿特征面的传播；（4）它有清晰的几何意义——每个算子对应正则锥流形上的一个辛关系。
+
+这一需求的紧迫性来自 20 世纪 60 年代末偏微分方程研究的三个前沿方向：
+
+第一，**Duistermaat–Hörmander 奇性传播计划。** 他们计划证明：对于严格双曲算子 $P$，若 $Pu \in H^s_{\text{scl}}$（soblolev 波前集），则 $u \in H^{s+1-m}_{\text{scl}}$ 在 $WF(u)$ 的每个点沿 Hamilton 流成立。这个定理的证明需要一个算子类，其复合对应于辛映射的合成——这正是 FIO 的代数结构所提供的。
+
+第二，**Atiyah–Singer 指标定理的局部化。** 指标定理的 Atiyah–Singer 证明需要椭圆算子的符号在球丛上的拓扑不变量，而指标定理的流形版本（如 Gauss–Bonnet 定理的推广）需要指标密度的局部计算工具。FIO 理论提供了将全局指标问题局部化的算子论语言。
+
+第三，**散射理论与谱几何。** 在 Riemann 流形上，波动方程解算子的短波渐近行为与底流形的测地线流密切相关。测地线流是辛流形上的 Hamilton 流，其轨道的几何（闭合测地线的存在性、测地线流的遍历性）直接影响谱函数的分布。要精确建立这种对应，需要一种算子类，其符号演算能够反映辛几何的结构。
+
+<h4>2.2 从伪微分算子到 FIO：相函数的推广</h4>
+
+伪微分算子的相函数 $\phi(x,\xi) = \langle x,\xi\rangle$ 满足条件 $\det(\partial^2\phi/\partial x_i\partial x_j) = 0$（因为 $\partial^2\langle x,\xi\rangle/\partial x_i\partial x_j = 0$），这看似是一个退化条件，但实际上它对应的是恒等 canonical 变换。FIO 理论的关键推广是允许相函数 $\phi(x,\xi)$ 满足非退化条件：
+
+$$
+\det\left(\frac{\partial^2 \phi}{\partial x_i \partial \xi_j}\right) \neq 0 \quad \text{在临界点集} \quad \nabla_\xi \phi = 0 \text{ 处}
+$$
+
+更准确地说，Hörmander 要求相函数满足"非聚焦条件"（non-focusing condition）：映射 $(x,\xi) \mapsto (x, \nabla_x \phi(x,\xi))$ 在 $\nabla_\xi\phi = 0$ 的集合上是浸入的。这保证了振荡积分的驻相分析可行，且算子的 canonical relation 是光滑的 Lagrange 流形。
+
+下表对比了伪微分算子与 FIO 的关键结构差异：
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>结构要素</th>
+<th>伪微分算子 $\Psi^m_{1,0}$</th>
+<th>傅里叶积分算子 $I^m$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相函数</td>
+<td>$\phi(x,\xi) = \langle x,\xi\rangle$</td>
+<td>一般实值 $\phi(x,\xi)$，满足非退化条件</td>
+</tr>
+<tr>
+<td>Canonical relation</td>
+<td>恒等映射 $\text{Id}$</td>
+<td>一般 Lagrange 子流形 $\Lambda \subset T^*X \times T^*Y$</td>
+</tr>
+<tr>
+<td>奇性传播</td>
+<td>$WF(Pu) \subset WF(u)$（不移动）</td>
+<td>$WF(Au) \subset R_\Lambda(WF(u))$（沿 $\Lambda$ 移动）</td>
+</tr>
+<tr>
+<td>复合运算</td>
+<td>$\Psi^{m_1} \circ \Psi^{m_2} \subset \Psi^{m_1+m_2}$</td>
+<td>$I^{m_1} \circ I^{m_2} \subset I^{m_1+m_2}$（需 transversality）</td>
+</tr>
+<tr>
+<td>几何对应</td>
+<td>符号 $p(x,\xi)$ 为 $T^*\mathbb{R}^n$ 上的函数</td>
+<td>主符号为 Lagrange 流形上的半形式</td>
+</tr>
+<tr>
+<td>典型应用</td>
+<td>椭圆正则性、Sobolev 空间映射</td>
+<td>双曲方程解算子、Fourier 积分算子表示的参数基本解</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>2.3 具体失效条件：何时伪微分算子框架崩溃</h4>
+
+伪微分算子框架在以下具体情形中失效：
+
+**失效情形一：波动方程的参数解算子。** 设 $n \geq 2$，$\Box = \partial_t^2 - \Delta_x$ 在 $\mathbb{R}^{1+n}$ 上。其 retarded 基本解 $E_+(t,x)$ 的 Fourier 表示为：
+
+$$
+E_+(t,x) = (2\pi)^{-n}\int e^{i(t\tau + \langle x,\xi\rangle)} \delta(\tau^2 - |\xi|^2) \theta(\tau)\,d\xi\,d\tau
+$$
+
+其中 $\theta$ 为 Heaviside 函数。对 $\tau$ 积分后，相函数变为 $\phi(x,\xi) = |x|\,|\xi|$（在 $t > 0$ 的锥内），这不是 $\langle x,\xi\rangle$ 型。更精确地，$E_+$ 作为 $t$ 的参数算子族，其主符号为 $(2|\xi|)^{-1}$，阶数为 $-1$（在 $n+1$ 维时空中），是阶数为 $m-1$ 的 FIO（$m$ 为 $\Box$ 的阶数 2）。其波前集为：
+
+$$
+WF(E_+ f) = \{(t,x,\tau,\xi) : |\xi| = |\tau|, \tau > 0\} \cap \Lambda_{\text{graph}}
+$$
+
+这个集合不是恒等映射的图像，因此 $E_+$ 不是伪微分算子。
+
+**失效情形二：Fourier 积分算子沿子流形的表示。** 设 $S \subset \mathbb{R}^n$ 为光滑超曲面，$u$ 为 $S$ 上的分布。其 Fourier 变换的驻相分析给出 $\hat{u}(\xi)$ 的渐近行为由 $S$ 的几何决定。若 $S$ 有非零 Gauss 曲率，则 $\hat{u}(\xi)$ 的衰减率为 $|\xi|^{-(n-1)/2}$，且振荡由 $S$ 的支撑函数控制。这种振荡不能用伪微分算子的符号来精确描述——需要相函数 $\phi(x,\xi)$ 编码 $S$ 的曲率信息。
+
+**失效情形三：Schur 测试的阶数阈值。** 伪微分算子 $P \in \Psi^m_{1,0}$ 在 $L^2$ 上有界的条件是 $m \leq 0$（Cordoba–Fefferman, 1974 给出了 $S^0_{1,0}$ 类符号的 $L^2$ 有界性的反例方向）。但对于 FIO，$L^2$ 有界性的条件更为精细：当振幅 $a(x,\xi)$ 的阶数 $m < -n/2$ 时，由 Schur 引理（核函数的积分估计）保证有界性；当 $m \geq -n/2$ 时，需要利用 FIO 的辛几何结构（特别是 canonical relation 的 transversality）来建立 $L^2$ 估计。伪微分算子框架无法提供这种精细的几何工具。
+
+<h4>2.4 Hörmander 的解决方案：系统性奠基</h4>
+
+Hörmander (1971) 的核心贡献在于将上述零散的推广统一为一个完整的理论框架。他定义了符号类 $S^m_{\rho,\delta}$（$0 \leq \delta < \rho \leq 1$），其中 $S^m_{1,0}$ 是标准类。相函数 $\phi(x,\xi)$ 被要求满足：
+
+（1）$\phi$ 在 $\xi \neq 0$ 时是 $\xi$ 的齐次函数（或至少满足渐近齐次性）；
+
+（2）$\phi$ 是非退化的：若 $\nabla_\xi \phi(x,\xi) = 0$，则 $\det(\partial^2\phi/\partial x_i\partial\xi_j) \neq 0$；
+
+（3）$\phi$ 满足"振幅条件"：对每个紧集 $K$，存在常数 $C_K$ 使得 $|\text{Im}\,\phi| \leq C_K$（保证振荡积分的收敛性）。
+
+在这些条件下，Hörmander 证明了振荡积分 $Au(x) = \int e^{i\phi(x,\xi)} a(x,\xi)\,\hat{u}(\xi)\,d\xi$ 定义的算子 $A$ 满足：
+
+- **有界性定理：** 若 $a \in S^m_{1,0}$ 且 $m < -n/2$，则 $A: L^2 \to L^2$ 有界。
+- **复合封闭性：** 若 $A_1 \in I^{m_1}$，$A_2 \in I^{m_2}$，且它们的 canonical relations 满足 transversality 条件，则 $A_1 \circ A_2 \in I^{m_1+m_2}$。
+- **伴随封闭性：** $A^* \in I^m$，且 $A^*$ 的 canonical relation 是 $A$ 的 canonical relation 的转置。
+
+这些性质的建立使得 FIO 成为一个真正的"算子代数"，可以像伪微分算子那样进行系统运算，但其几何表达能力远超后者。Hörmander 进一步揭示了 FIO 与辛几何的深层对应：每个 FIO 的主符号定义了正则锥流形上的一个 conic Lagrange 子流形，而算子的复合对应于 Lagrange 流形的辛合成（composition of canonical relations）。这一几何视角后来成为微局部分析的核心范式。
+
+总结而言，Hörmander (1971) 之前的问题是：伪微分算子框架虽然提供了强大的符号演算工具，但其相函数的刚性限制 $\phi = \langle x,\xi\rangle$ 使得它无法描述奇性的方向性传播。波动方程、Schrödinger 方程等演化方程的解算子本质上是 FIO 而非伪微分算子，因为它们的奇性沿特征锥面（而非恒等映射）传播。Hörmander 通过系统引入一般相函数条件，建立了 FIO 的完整理论，为微局部分析奠定了算子论基础。这一理论不仅解决了双曲方程奇性传播的精确刻画问题，还揭示了分析学与辛几何之间的深层结构对应，其影响延续至今。

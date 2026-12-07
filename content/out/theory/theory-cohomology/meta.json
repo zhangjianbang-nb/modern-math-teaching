@@ -1,0 +1,36 @@
+{
+  "id": "theory-cohomology",
+  "title": "层上同调",
+  "direction": "ag",
+  "prereq": [
+    "theory-scheme"
+  ],
+  "plain": "层上同调是一台“缝合失败检测仪”。几何里大多数局部数据都好解：在每个小开集上解方程、取局部截面，几乎总能做到。难的是把这些局部答案拼成一个整体答案。层上同调把“局部能解、整体拼不上”的差额记成一个个群 H^i：H^0 记全局解，H^1 记拼一次就断的障碍，H^2 记连“拼法”本身都拼不上的更高层障碍。它由导出函子 R^i Gamma 严格定义，是代数几何里测量亏格、分类线丛、证明消没定理的通用工具。",
+  "definition": "设 (X, O_X) 是环化空间，F 是 O_X-模层（或阿贝尔群层）。取 F 的内射消解 0 -> F -> I^0 -> I^1 -> I^2 -> ...，对全局截面函子 Gamma(X, -) 作用得到上链复形，第 i 个上同调群 H^i(X, F) := R^i Gamma(X, F) := ker(d^i) / im(d^{i-1})，它与消解选取无关。等价地，用 Godement 的软（flabby）消解或对分离概形用仿射开覆盖的 Cech 复形计算。H^0(X, F) = Gamma(X, F) 恰是全局截面；H^1(X, F) 量度局部截面拼成全局截面的障碍。对 O_X-模层还有 H^i(X, F) = Ext^i_{O_X}(O_X, F)。",
+  "formula": "$$H^i(X,\\mathcal{F}) = R^i\\Gamma(X,\\mathcal{F}) = \\frac{\\ker(d^i:\\Gamma(X,I^i)\\to\\Gamma(X,I^{i+1}))}{\\operatorname{im}(d^{i-1}:\\Gamma(X,I^{i-1})\\to\\Gamma(X,I^i))}$$",
+  "variables": [
+    {"sym": "X", "meaning": "拓扑空间或概形，本卡以概形为主"},
+    {"sym": "\\mathcal{F}", "meaning": "X 上的 O_X-模层或阿贝尔群层"},
+    {"sym": "\\Gamma(X,-)", "meaning": "全局截面函子，只左正合、不正合"},
+    {"sym": "R^i\\Gamma", "meaning": "Gamma 的第 i 个右导出函子"},
+    {"sym": "I^\\bullet", "meaning": "F 的内射消解（或软/非循环消解）"},
+    {"sym": "H^i(X,\\mathcal{F})", "meaning": "第 i 层上同调群，H^0 为全局截面"},
+    {"sym": "\\delta", "meaning": "长正合列中的连接同态，把障碍送到高一阶"},
+    {"sym": "\\check{H}^1(\\mathcal{U},\\mathcal{F})", "meaning": "覆盖 U 的 Cech 上同调，分离概形上常可替代 H^1"},
+    {"sym": "\\mathcal{U}=\\{U_i\\}", "meaning": "X 的开覆盖，仿射覆盖最常用"}
+  ],
+  "derivation": "第一步：确认 Gamma 左正合。若 0 -> F' -> F -> F'' 正合，则 0 -> Gamma(F') -> Gamma(F) -> Gamma(F'') 正合，但最后一箭未必满，因为局部截面未必能拼成全局截面。第二步：环化空间上的层范畴有足够内射对象，任何层都能嵌入内射层；对内射层 I，H^i(X,I) = 0 (i>0)，因为内射层是 Gamma-非循环的。第三步：取内射消解，删去 F 得到复形 0 -> Gamma(I^0) -> Gamma(I^1) -> ...，取上同调。第四步：用比较引理证明换消解只差链同伦，故 H^i 良定义且为函子。第五步：对短正合列 0 -> F' -> F -> F'' -> 0，用马蹄引理取相容消解，得到复形短正合列，蛇形引理给出长正合列 ... -> H^i(F') -> H^i(F) -> H^i(F'') -> H^{i+1}(F') -> ...。第六步：H^0 = Gamma 自动成立；H^1 的障碍解释来自连接同态：F'' 的一个全局截面 s 若能局部提升为 s_i，则 s_i - s_j 落在 F' 里，构成 Cech 1-上链，其类就是 delta(s)，它为零当且仅当 s 有全局提升。",
+  "example": "以 P^1 的 O(-1) 为例，用标准覆盖 U_0={x_0!=0}、U_1={x_1!=0}，坐标 t=x_1/x_0 与 s=1/t。在 U_01 上用基 x_0^{-1} 表示截面：C^0 = k[t] + k[s]，C^1 = k[t,t^{-1}]，差分映射为 (f,g) -> f - t^{-1}g(1/t)。H^0 要求 f = t^{-1}g(1/t) 且 f 是 t 的多项式、g 是 s 的多项式，度条件迫使 f=g=0，故 h^0(O(-1))=0。像集为 k[t] + t^{-1}k[t^{-1}]，由于 k[t] 含所有非负幂、t^{-1}k[t^{-1}] 含所有负幂，像集等于全部 k[t,t^{-1}]，故 h^1(O(-1))=0。于是 O(-1) 两个上同调群都是零，欧拉示性数 chi = 0 - 0 = 0，恰好等于 n+1 = 0。对照 O(-2)：像集为 k[t] + t^{-2}k[t^{-1}]，余维 1，h^1 = 1，这就是 P^1 的亏格。再看 O：h^0=1（常函数），h^1=0，chi=1。",
+  "pseudocode": "def sheaf_cohomology(X, F, cover):\n    # 选覆盖：仿射或好覆盖\n    C0 = [Gamma(U_i, F) for U_i in cover]\n    C1 = [Gamma(U_i & U_j, F) for i<j]\n    C2 = [Gamma(U_i & U_j & U_k, F) for i<j<k]\n    d0 = lambda c: [c[i] - c[j] for i<j]   # 差分\n    d1 = lambda c: [c[i,j] - c[i,k] + c[j,k]]\n    Z1 = ker(d1); B1 = im(d0)\n    H1 = Z1 / B1\n    return H0(ker d0), H1, delta_via_snake_lemma(F)\n",
+  "limits": [
+    "非分离概形：仿射开覆盖的 Cech 复形不再等于导出函子，Cech 上同调与层上同调出现偏差，必须回到内射/Godement 消解",
+    "非诺特概形：结构层未必凝聚，Grothendieck 消没（i>dim X 时 H^i=0）失效，维数论证与有限性定理都不可用",
+    "层不凝聚/仅准凝聚：Serre 有限性（真概形上凝聚层上同调有限维）失效，例如 P^1 上 O(1) 的无穷直和 H^0 无限维",
+    "非真态射：真性丢失后有限维消失，如 A^2 去原点，H^1(O) 无限维",
+    "Cech 只在好覆盖或分离+准凝聚时可靠；一般覆盖需 Leray 谱序列修正"
+  ],
+  "system_note": "本卡与 theory-scheme 配套：先有概形与结构层，再谈 O_X-模层与截面函子；下游接 paper-tohoku-1957 的导出函子公理化、Serre 对偶与指标定理。",
+  "papers": [
+    "paper-tohoku-1957"
+  ]
+}

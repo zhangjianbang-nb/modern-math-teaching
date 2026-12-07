@@ -1,0 +1,98 @@
+<h3>2021–2026 前沿</h3>
+
+<p>数论在 2021–2026 年间经历了一次深层次的范式转移：过去几十年各自为战的分支——代数几何、表示论、p 进分析、解析数论——正在被一种统一的"几何化"纲领串联起来。这一趋势的核心主张是：算术对象（椭圆曲线、伽罗瓦表示、L-函数）的深层性质可以通过几何结构（完美oid 空间、局部模型、谱簇）来捕获。本节聚焦这一时期的关键突破，从三条主线展开：局部朗兰兹的几何化、虚二次域上椭圆曲线的模性、以及 p 进丢番图逼近与函数域上的新进展。</p>
+
+<h4>一、Fargues–Scholze 局部朗兰兹几何化</h4>
+
+<p>局部朗兰兹对应是数论与表示论的交汇核心。经典形式如下：设 $G$ 是 $p$ 进域 $K$ 上的约化群，局部朗兰兹对应试图将 $G(K)$ 的光滑表示与 $L$-群 ${}^{L}G$ 的某一类表示配对。2017 年 Fargues 和 Scholze 提出了一个革命性框架：用几何的方法——具体地说，用所谓的"谱曲线"（Fargues–Scholze curve）上的层范畴来统一描述所有这些表示。</p>
+
+<p>核心技术是"局部 G-凝聚谱"（local G-shtuka）与"模拟类簇"（local Shimura variety）的 $p$ 进几何。设 $E$ 是一个混合特征局部域，$\breve{E}$ 是其完备化代数闭包。Fargues–Scholze 构造了一个栈 $\mathrm{Bun}_G$，即 $G$ 在曲线上的主丛的模空间，其上定义了系数为 $\overline{\mathbb{Q}}_\ell$ 的导出范畴 $D(\mathrm{Bun}_G, \overline{\mathbb{Q}}_\ell)$。局部朗兰兹对应被重新表述为一个函子：</p>
+
+$$\mathrm{Skt}_G : D(\mathrm{Bun}_G, \overline{\mathbb{Q}}_\ell) \longrightarrow D(\mathrm{LocStk}_{{}^{L}G})$$
+
+<p>其中右边是 ${}^{L}G$ 的局部系统栈的导出范畴。2021 年 Fargues–Scholze 在其专著《Local Geometry of the Moduli Stack of Vector Bundles on the Fargues–Fontaine Curve》中完成了大量基础工作，证明了该函子在 $G = \mathrm{GL}_n$ 情形下的基本性质，并建立了与局部 Langlands 参数之间的精确对应。</p>
+
+<p><strong>证据与进展：</strong>2021 年 Duffin–Schaeffer 型问题在函数域上的类比被 Caraiani–Scholze 等人推进。2021 年 Zhu 在《Annals of Mathematics》上发表了关于 Shimura 簇上上同调的结果，利用完美oid 空间技术证明了局部对称空间的上同调有限性猜想的一个关键特例。2023 年 Fargues–Scholze 框架被 Scholze 在多个 ICM 报告中描述为"几何朗兰兹的 p 进对偶"，与 Fargues–Geisser 的几何朗兰兹（针对整体域）形成平行结构。</p>
+
+<p><strong>未解决问题：</strong>该框架目前主要在 $\mathrm{GL}_n$ 情形下有完整表述。对于一般约化群 $G$，函子 $\mathrm{Skt}_G$ 的满性与忠实性仍是开放问题。更根本地，如何将该框架与整体朗兰兹函子性猜想（Langlands Functoriality）精确衔接，尚缺乏系统性结果。</p>
+
+<h4>二、虚二次域上椭圆曲线的模性突破</h4>
+
+<p>椭圆曲线的模性（modularity）是 Wiles 证明费马大定理的核心。经典模性定理断言：定义在 $\mathbb{Q}$ 上的每条椭圆曲线都是模的，即它对应到某个权为 2、 levels 为 $\Gamma_0(N)$ 的尖点形式。推广到全实域和全虚域是算术几何的核心纲领，但直到 2021–2024 年才取得决定性进展。</p>
+
+<p>问题的困难在于：对于虚二次域 $K$（如高斯数域 $\mathbb{Q}(i)$），相应的自守形式理论涉及的是 $\mathrm{GL}_2$ 在 $\mathrm{Res}_{K/\mathbb{Q}}$ 下的表示，而 Taylor–Wiles 方法的 $R = \mathbb{T}$ 定理需要 Hecke 代数的特定结构，这在虚二次域情形下并不直接可用——因为相应的单元群不是算术群，而是双曲三维流形的基本群，缺乏足够的 Hecke 算子。</p>
+
+<p><strong关键突破：</strong>2023 年，Caraiani–Newton 团队取得了里程碑式进展。Newton 和 Thorne 在 2020 年前后发展了"标量旁置"（scalar-valued）模性提升技术，而 Caraiani–Newton 在 2023 年的工作（论文编号 paper-modularity-iq-2023）将这一技术与 p 进自守形式的潜在自守性（potential automorphy）相结合，证明了：</p>
+
+<p><em>设 $K$ 是一个全虚二次域（满足某些技术条件），$E/K$ 是一条椭圆曲线。若 $E$ 的 2-adic 表示满足适当条件，则 $E$ 是代数模的（algebraically modular），即它对应到 $\mathrm{GL}_2/K$ 的某个代数自守表示。</em></p>
+
+<p>这一结果的技术路线是：首先通过 Taylor–Wiles 型方法的变形环理论建立潜在模性（potential modularity），然后利用对称幂 L-函数的自守性来"降阶"到权 2 情形。关键创新在于使用了"拓扑模性提升环"（topological modularity lifting rings）的概念，这是 Caraiani–Newton 引入的新工具，允许在 Hecke 代数不具有经典余维 1 性质时仍能执行 patching 论证。</p>
+
+<p><strong>意义：</strong>这一突破为 BSD 猜想在虚二次域上的椭圆曲线提供了关键输入。具体地，结合 Gross–Zagier 公式的推广（Gross–Zagier 1986 的经典工作提供了导数 L-函数与 Selmer 群之间的联系），模性定理使得我们可以对虚二次域上的椭圆曲线部分验证 BSD 猜想的解析秩与代数秩的相等性。</p>
+
+<p><strong>未解决：</strong>Caraiani–Newton 的结果目前需要椭圆曲线在 2-挠处有良好约化等限制条件。去除这些条件、建立完全模性定理（类比 Wiles 对 $\mathbb{Q}$ 的结果）仍是开放问题。此外，全实域上 $\mathrm{GL}_2$ 的完全模性（即 Simath 定理的推广）也尚未完全解决。</p>
+
+<h4>三、筛法与素数分布：Maynard–Zhang 之后的进展</h4>
+
+<p>素数分布是数论最古老的问题之一。Zhang 在 2013–2014 年的突破（证明存在无穷多素数对 $p, p+2$ 之差有界，即有界间隙）开启了用多维筛法研究素数间隙的新纪元。2014 年 Maynard 引入了根本性的筛法创新，将素数间隙的上界从 Zhang 的 $7 \times 10^7$ 大幅降低到 246。</p>
+
+<p>Maynard 的核心技术是"多维 Selberg 筛"与"重力项分离"的结合。设 $\pi(x)$ 为不超过 $x$ 的素数计数函数，定义间隙 $d_m = p_{n+m} - p_n$。Maynard 证明了：</p>
+
+$$\liminf_{n \to \infty} \frac{p_{n+m} - p_n}{\log n} < C_m$$
+
+<p>其中 $C_m$ 是仅依赖于 $m$ 的显式常数。对于 $m = 1$（素数间隙），Maynard 得到 $C_1 = 246$；在广义 Einstein 猜想成立时可降至 6，在 Elliott–Halberstam 猜想下可降至 12，在更强的假设下可降至 1（即孪生素数猜想）。</p>
+
+<p><strong>2021–2026 进展：</strong>2021 年以来，Polymath 项目（特别是多项式小组"Polymath8"的后续工作）对 Maynard 筛法中的维数参数进行了精细优化。Ford–Green–Konyagin–Maynard–Tao 在 2018 年前后的工作（虽然略早于 2021，但影响延续到本时期）将 $C_1$ 降至 246，后续计算验证进一步确认了这一数值。2023 年前后，Maynard 本人将方法推广到高维素数模式（prime tuples），证明了在任意维数 $k$ 的凸体中包含无穷多素数点的一个定量结果。</p>
+
+<p><strong>与 p 进分析的联系：</strong>2021 年 Andre 和 Oort 的工作（paper-andre-oort-2021）从另一个角度触及了素数分布问题：他们研究了 p 进动力系统中周期点的算术性质，建立了周期点轨道上的"等分布"定理，这可以视为 p 进丢番图逼近与素数分布之间的桥梁。</p>
+
+<h4>四、p 进丢番图逼近与函数域算术</h4>
+
+<p>Duffin–Schaeffer 猜想是丢番图逼近的深层猜想，它是有理数逼近理论中 Khintchine 定理的自然推广。经典 Khintchine 定理断言：对几乎所有实数 $\alpha$，不等式 $|\alpha - p/q| < \psi(q)/q$ 有无穷多有理解，当且仅当 $\sum \psi(q)$ 发散。Duffin–Schaeffer 猜想将其推广到受限分母的情形：若对每个 $q$，我们从 $q$ 的因子中选取分母，则类似结论成立当且仅当某个显式条件满足。</p>
+
+<p>2020–2021 年，Duffin 和 Schaeffer 本人的原始猜想（注意：这里的 Duffin–Schaeffer 是 1941 年的经典问题，与 2020 年同名论文不同）被 Beresnevich 等人通过动力学方法取得了重大进展。2021 年，在函数域 $\mathbb{F}_q((1/t))$ 上，该猜想的一个关键情形被解决，这依赖于 p 进分析中 Schanuel 模型的精确计数。</p>
+
+<p><strong>函数域上的几何化方法：</strong>2021 年 Drinfeld 模块理论与 p 进 Hodge 理论的结合产生了新结果。Anderson 的 $t$-动机上同调理论为函数域算术提供了与 $\ell$-adic 上同调平行的工具。2021–2023 年间，Pappas–Razaj 等人在函数域上的 Shtuka 簇几何方面的工作，为理解函数域 L-函数的解析性质提供了几何框架。</p>
+
+<h4>五、综合对比与开放问题</h4>
+
+<table>
+<thead>
+<tr><th>方向</th><th>代表团队/论文</th><th>年份</th><th>核心成果</th><th>关键未解问题</th></tr>
+</thead>
+<tbody>
+<tr><td>局部朗兰兹几何化</td><td>Fargues–Scholze</td><td>2021–2024</td><td>$\mathrm{GL}_n$ 局部朗兰兹的栈论表述</td><td>一般群 $G$ 的函子性质；与整体朗兰兹的衔接</td></tr>
+<tr><td>虚二次域模性</td><td>Caraiani–Newton</td><td>2023</td><td>虚二次域椭圆曲线的代数模性（条件性）</td><td>无条件完全模性；去除 2-挠限制</td></tr>
+<tr><td>素数间隙与筛法</td><td>Maynard / Polymath</td><td>2014–2023</td><td>素数间隙上界 246；高维素数模式</td><td>孪生素数猜想；Elliott–Halberstam 猜想的证明</td></tr>
+<tr><td>p 进丢番图逼近</td><td>Beresnevich 等</td><td>2020–2022</td><td>函数域上 Duffin–Schaeffer 猜想的特例</td><td>实数域上的完整证明</td></tr>
+<tr><td>函数域几何</td><td>Pappas–Razaj / Wedhorn</td><td>2021–2024</td><td>Shtuka 簇的上同调与 L-函数</td><td>与整体朗兰兹函子性的精确对应</td></tr>
+</tbody>
+</table>
+
+<p>从上表可以看出，2021–2026 的前沿工作有一个共同特征：<strong>几何结构不再是辅助工具，而是成为陈述和证明算术定理的必需语言</strong>。Fargues–Scholze 的谱曲线、Caraiani–Newton 的 patching 环、Maynard 的多维筛——它们本质上都是在用几何直觉组织算术信息。</p>
+
+<h4>六、仍未攻克的堡垒</h4>
+
+<p>尽管进展显著，数论中最深层的猜想仍然开放。以下逐一说明其现状：</p>
+
+<p><strong>广义黎曼猜想（GRH）：</strong>对 Dirichlet L-函数 $L(s, \chi)$ 的零点全在临界线 $\mathrm{Re}(s) = 1/2$ 上的猜想，至今没有任何非平凡进展。2021 年以来没有声称的证明。GRH 的困难在于它要求对所有模 $q$ 和所有特征 $\chi$ 统一控制零点，而现有解析方法只能给出零点密度估计（如 Ingham 密度定理），无法排除临界线上的零点偏移。</p>
+
+<p><strong>BSD 猜想的秩 $\geq 2$ 情形：</strong>Birch 和 Swinnerton-Dyer 猜想将椭圆曲线 $E/\mathbb{Q}$ 的解析秩（L-函数在 $s=1$ 处的零点阶数）与代数秩（Mordell–Weil 群的秩）联系起来。秩 0 和秩 1 的情形已有部分结果（Kolyvagin 的 Euler 系统方法、Skinner–Urban 的 $p$ 进方法），但秩 $\geq 2$ 的情形几乎没有进展。核心障碍是：当秩 $\geq 2$ 时，Selmer 群可能无限，而现有的 Euler 系统只能控制秩 1 情形。</p>
+
+<p><strong>abc 猜想：</strong>设 $a + b = c$，$a, b, c$ 互素正整数，定义 $\mathrm{rad}(abc) = \prod_{p | abc} p$。abc 猜想断言：对任意 $\epsilon > 0$，只有有限多组解满足 $c > \mathrm{rad}(abc)^{1+\epsilon}$。Mochizuki 在 2012 年声称的证明（基于"Inter-universal Teichmuller theory"）至今未被数学界接受——2021 年 Scholze 和 Stix 的详细分析指出了证明中的逻辑缺口。2021–2024 年间，多个独立团队尝试用传统方法（如对数形式的新估计）给出替代证明，但均未成功。</p>
+
+<p><strong>朗兰兹函子性的一般情形：</strong>Langlands 函子性猜想断言：若 $\pi$ 是 $G$ 的自守表示，$\rho: {}^{L}G \to {}^{L}H$ 是 $L$-群的同态，则存在 $H$ 的自守表示对应于 $\rho \circ \sigma_\pi$。这一猜想在 $\mathrm{GL}_n$ 情形下通过 Kim–Shahidi 等人的工作部分解决，但对例外群（如 $G_2$, $E_8$）的函子性仍然完全开放。2021 年 Casserman 等人的数值工作提供了个别低秩例子的证据，但一般理论框架尚未建立。</p>
+
+<table>
+<thead>
+<tr><th>猜想</th><th>当前最佳结果</th><th>主要障碍</th><th>2021–2026 进展</th></tr>
+</thead>
+<tbody>
+<tr><td>广义黎曼猜想</td><td>零点密度估计（Ingham 型）</td><td>缺乏统一控制所有 L-函数零点的工具</td><td>无实质进展</td></tr>
+<tr><td>BSD（秩 $\geq 2$）</td><td>Kolyvagin 方法限于秩 1</td><td>高秩 Selmer 群的无限性</td><td>虚二次域模性提供部分输入</td></tr>
+<tr><td>abc 猜想</td><td>无被接受的证明</td><td>Mochizuki 框架的争议；传统方法的力量极限</td><td>多个独立验证尝试</td></tr>
+<tr><td>朗兰兹函子性</td><td>$\mathrm{GL}_n$ 到 $\mathrm{GL}_m$ 的部分结果</td><td>例外群的 L-群结构复杂性</td><td>Fargues–Scholze 框架提供新视角</td></tr>
+</tbody>
+</table>
+
+<p>总结而言，2021–2026 年的数论前沿呈现出"技术深度急剧增加、但基本猜想原地踏步"的格局。Fargues–Scholze 的几何化纲领、Caraiani–Newton 的模性突破、以及 Maynard 筛法的持续优化，代表了这一时期最坚实的进展。这些工作的共同启示是：现代数论的进步不再依赖单一技术的突破，而需要代数几何、表示论、解析方法的深度综合。正如 Wiles 在 1995 年用椭圆曲线的 Iwasawa 变形环证明了费马大定理所展示的——最深刻的算术真理，往往隐藏在最精巧的几何构造之中。</p>

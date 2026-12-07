@@ -1,0 +1,82 @@
+<h3>二、核心思想与架构：把什么换成了什么</h3>
+
+<p>Deligne 在 Weil II 中的核心策略可以用一句话概括：将韦伊猜想中关于 zeta 函数零点的权重估计问题，从"对具体簇的逐例验证"转化为"对 l-adic 可构造复形的范畴 $D^b_c(X, \overline{\mathbb{Q}}_l$ 上结构性性质的系统证明"。这一转化的关键在于两个新概念——权重过滤（filtration par poids）与单延拓（intermediate extension）——之间的精确对偶关系。在 Weil I 中，Deligne 已经证明了代数闭域上的半单性定理，但整个论证链条中存在两个未闭合的环节。Weil II 的核心任务就是用范畴论的语言重新组织这些环节，使得每一步推导都有明确的函子性质作为支撑。</p>
+
+<p>具体来说，Weil I 中的第一个缺口出现在如下位置：当底域 $k$ 不是代数闭域时，为了对常数层 $\overline{\mathbb{Q}}_l$ 的张量幂 $\overline{\mathbb{Q}}_l^{\otimes n}$ 建立半单性，需要论证几何 Frobenius 作用在这些张量幂的上同调群上的特征值满足特定的权重条件。Weil I 中的论证依赖基变化到代数闭域后的半单性，但从代数闭域拉回到非代数闭域时，算术 Frobenius 与几何 Frobenius 的交互作用引入了额外的 Galois 上同调贡献，使得简单的半单性论证不再充分。第二个缺口涉及"单延拓"的概念：对于开浸入 $j: U \hookrightarrow X$ 与 $U$ 上的复形 $K$，如何精确构造一个 $X$ 上的复形 $j_{!*}K$，使其既保持 $K$ 在 $U$ 上的信息，又在补集 $Z = X \setminus U$ 处施加最小的"支撑条件"？Weil I 对此的处理不够系统，导致在奇异簇的紧化情形下，上同调的权重估计存在逻辑断裂。</p>
+
+<p>Weil II 的解决方案建立在一个关键的范畴论机制之上。设 $X$ 是特征为 $p$ 的有限域 $\mathbb{F}_q$ 上的分离概形，$l$ 为与 $p$ 不同的素数。考虑有界构造复形的导出范畴 $D^b_c(X, \overline{\mathbb{Q}}_l)$。Deligne 在此范畴上定义了权重过滤的概念：对于每个整数 $n$，定义满射</p>
+
+$$\tau_{\leq n}: D^b_c(X, \overline{\mathbb{Q}}_l) \longrightarrow D^b_c(X, \overline{\mathbb{Q}}_l)$$
+
+<p>使得 $\tau_{\leq n}K$ 捕获了 $K$ 中"权重不超过 $n$"的部分，而商 $K / \tau_{\leq n}K$ 则包含"权重大于 $n$"的成分。这个截断函子满足正合性条件，并且与六个标准运算（$f^*, f_*, f_!, f^!, \otimes^{\mathbf{L}}, R\mathcal{H}om$）之间的交互作用被精确刻画。在此基础上，Deligne 定义了"混合复形"（complexe mixte）的概念：一个复形 $K$ 称为权 $\leq w$ 的混合复形，如果对所有几何点 $x: \mathrm{Spec}(\overline{\mathbb{F}}_q) \to X$，几何 Frobenius $F_x$ 在 $H^i(x^*K)$ 上的特征值 $\alpha$ 满足 $|\alpha|_l \leq q^{w/2}$（其中 $|\cdot|_l$ 是 $l$-adic 绝对值，归一化为 $|q|_l = q^{-1}$）。</p>
+
+<p>单延拓的构造则依赖于另一个对偶机制。给定开浸入 $j: U \hookrightarrow X$（拟紧的），以及 $U$ 上的复形 $K \in D^b_c(U, \overline{\mathbb{Q}}_l)$，单延拓定义为</p>
+
+$$j_{!*}K = \mathrm{Im}\left( {}^p j_! K \longrightarrow {}^p j_* K \right)$$
+
+<p>其中 ${}^p j_!$ 和 ${}^p j_*$ 分别是 $j_!$ 和 $j_*$ 在 perversité（ perverse t-结构）下的修正。更精确地说，在 Deligne 的框架中，单延拓通过以下两个条件唯一刻画：(1) $j_{!*}K|_U = K$；(2) $j_{!*}K$ 在补集 $Z = X \setminus U$ 处既没有"上支撑"也没有"下支撑"，即 $i^* j_{!*}K$ 和 $i^! j_{!*}K$ 的余维数条件同时满足，其中 $i: Z \hookrightarrow X$ 是闭浸入。这个"无支撑条件"正是确保权重估计在从 $U$ 传递到 $X$ 时不被破坏的关键。</p>
+
+<p>技术核心在于谱序列退化定理。Deligne 证明了：对于适当定义的权重谱序列，其 $E_2$ 页已经退化，即所有微分 $d_r$（$r \geq 2$）均为零。这一退化的后果是深远的：它意味着权重过滤诱导的谱序列不产生高阶扩展，从而将复杂的"扩张类"问题归结为半单线性代数的基本事实。具体而言，若 $K$ 是权 $\leq w$ 的混合复形，则其权重过滤的 associated graded 对象 $\mathrm{gr}^w K$ 本身就是纯的（pursuivant exactement le poids $w$），而纯复形的张量积与对偶运算保持纯性。这就闭合了 Weil I 中张量幂半单性的缺口：$\overline{\mathbb{Q}}_l^{\otimes n}$ 的权重过滤的 associated graded 是纯的，因此 Frobenius 的特征值行为完全由纯分量决定。</p>
+
+<p>以下表格总结了 Weil II 中引入的核心概念及其在整体论证中的角色：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>核心概念</th>
+<th>精确定义</th>
+<th>在论证中的角色</th>
+<th>Weil I 中的状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>权重过滤 $\tau_{\leq n}$</td>
+<td>$D^b_c(X)$ 上的截断函子，按 Frobenius 特征值的 $l$-adic 绝对值分层</td>
+<td>将混合复形分解为纯分量的扩展</td>
+<td>未系统定义</td>
+</tr>
+<tr>
+<td>混合复形（poids $\leq w$）</td>
+<td>对所有几何点，$F_x$ 在 $H^i$ 上的特征值绝对值 $\leq q^{w/2}$</td>
+<td>韦伊猜想的核心估计条件</td>
+<td>仅在代数闭域上部分建立</td>
+</tr>
+<tr>
+<td>单延拓 $j_{!*}K$</td>
+<td>$\mathrm{Im}({}^p j_! K \to {}^p j_* K)$，满足无支撑条件</td>
+<td>将纯性从开簇传递到紧化空间</td>
+<td>概念存在但未验证函子性质</td>
+</tr>
+<tr>
+<td>谱序列退化</td>
+<td>权重过滤诱导的谱序列在 $E_2$ 页退化</td>
+<td>消除高阶扩展，归结为半单线性代数</td>
+<td>完全缺失</td>
+</tr>
+<tr>
+<td>纯复形的稳定性</td>
+<td>纯复形在 $f^*, f_*, f_!, f^!, \otimes^{\mathbf{L}}$ 下的行为</td>
+<td>保证归纳步骤中纯性不被破坏</td>
+<td>仅对 $f^*$ 和 $f_*$（光滑情形）成立</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>现在来看这些概念如何协同工作以闭合 Weil I 的缺口。考虑一个典型场景：设 $X$ 是 $\mathbb{F}_q$ 上的光滑射影簇，$U \subset X$ 是其光滑开子集，补集 $Z = X \setminus U$ 是法交叉除子。我们要计算 $H^i_c(U, \overline{\mathbb{Q}}_l)$ 的权重。Weil I 的方法是对 $X$ 的上同调进行归纳，然后通过长正合序列传递到 $U$。但问题在于：从 $X$ 到 $Z$ 的限制映射可能破坏权重条件，除非我们能精确控制 $Z$ 处的"修正项"。Weil II 的解决方案是引入单延拓 $j_{!*}\overline{\mathbb{Q}}_l$（其中 $j: U \hookrightarrow X$），使得 $H^*_c(X, j_{!*}\overline{\mathbb{Q}}_l)$ 的权重条件可以直接从纯性定理推导出来，而无需经过可能破坏权重的中间步骤。</p>
+
+<p>更技术性地，Deligne 证明了以下关键命题（Weil II, 2.1 节的核心内容）：设 $f: X \to Y$ 是有限型态射，$K$ 是 $X$ 上权 $\leq w$ 的混合复形，则 $Rf_! K$ 和 $Rf_* K$ 都是 $Y$ 上权 $\leq w$ 的混合复形。这个命题的证明依赖于谱序列退化和基变化定理的推广。其失效条件值得注意：该命题要求 $f$ 是分离的有限型态射，且 $K$ 的构造性条件（cohomologically constructible）必须对所有几何纤维成立。如果 $f$ 不是有限型的（例如，涉及无穷远点的形式完备化），则结论不再适用。</p>
+
+<p>将上述框架应用于 zeta 函数的分析，我们得到韦伊猜想的完整形式。对于 $\mathbb{F}_q$ 上的分离概形 $X$ 的 zeta 函数：</p>
+
+$$Z(X, t) = \exp\left(\sum_{n=1}^{\infty} \#X(\mathbb{F}_{q^n}) \frac{t^n}{n}\right) = \prod_{i=0}^{2\dim X} \det\left(1 - t F, H^i_c(X_{\overline{\mathbb{F}}_q}, \overline{\mathbb{Q}}_l)\right)^{(-1)^{i+1}}$$
+
+<p>韦伊猜想要求：(1) $Z(X,t)$ 是 $t$ 的有理函数；(2) 函数方程成立；(3) 对每个嵌入 $\iota: \overline{\mathbb{Q}}_l \hookrightarrow \mathbb{C}$，行列式中的特征值 $\alpha$ 满足 $|\iota(\alpha)| = q^{w_i/2}$，其中 $w_i$ 是 $H^i_c$ 的权重。条件 (1) 和 (2) 由 Grothendieck 在 1965 年证明；条件 (3) 的"黎曼假设类比"部分正是 Weil I 和 Weil II 联合完成的。Weil II 的贡献在于：它确保了即使 $X$ 是奇异的，或者我们处理的是开簇 $U$ 而非紧簇 $X$，通过单延拓修正后的上同调群仍然满足权重条件。</p>
+
+<p>从架构的角度看，Weil II 的全文可以理解为三层递进结构。第一层是"语法层"：建立 $D^b_c$ 范畴上的符号系统与基本定义，包括六个运算之间的精确关系（如投影公式、基变化定理、Kunneth 公式的推广版本）。第二层是"语义层"：赋予权重过滤与单延拓以精确的数学含义，证明它们与 Frobenius 特征值之间的对应关系。第三层是"定理层"：在前两层的支撑下，给出韦伊猜想的完整证明，包括所有 Weil I 中未闭合的环节。这三层之间的逻辑依赖是单向的：定理层依赖语义层，语义层依赖语法层，反向不存在依赖。这种公理化结构使得 Weil II 不仅是一篇证明论文，更是一部参考手册——后续研究者可以直接引用其中任何一个定义或引理，而无需重新验证其证明。</p>
+
+<p>值得注意的是，Deligne 在建立这些概念时遵循了一个严格的唯一性原则：每个定义都附带唯一性条件。例如，单延拓 $j_{!*}K$ 不是通过构造性公式定义的，而是通过两个刻画条件（限制条件和无支撑条件）唯一确定的。这种"公理化定义"的方法使得证明的健壮性大大增强：只要验证了刻画条件，就可以使用结论，而无需关心具体的构造细节。同样，权重过滤的定义也是通过一组性质（正合性、与 Frobenius 的兼容性、在几何点处的局部行为）唯一刻画的，而非通过显式的公式。这种方法论上的选择反映了 Deligne 对整个算术几何基础的重塑：从"计算驱动"转向"性质驱动"。</p>
+
+<p>最后，我们需要指出 Weil II 框架的失效边界。整个理论建立在 l-adic 上同调的框架内，其中 $l \neq p$（$p$ 为底特征）。当 $l = p$ 时，l-adic 上同调的理论工具（如 Frobenius 的特征值与 $l$-adic 绝对值的关系）不再直接适用，需要转向 $p$-adic Hodge 理论或 crystalline 上同调。此外，本文处理的是特征 $p$ 的有限域上的概形，对于混合特征的情形（如数论环 $\mathbb{Z}$ 上的概形），需要额外的"算术 Frobenius"概念，这超出了 Weil II 的范围。这些失效条件并非技术缺陷，而是反映了 l-adic 方法与 p-adic 方法之间的本质分野——前者处理的是几何 Frobenius 的代数作用，后者处理的是 de Rham 上同调与 Hodge 过滤之间的解析关系。</p>

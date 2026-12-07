@@ -1,0 +1,63 @@
+{
+ "id": "alg-galois-deformation",
+ "name": "伽罗瓦变形环",
+ "name_en": "Galois Deformation Rings",
+ "year": 1995,
+ "direction": "nt",
+ "tier": "classic",
+ "problem": "给定一个不可约的剩余伽罗瓦表示 $\\bar\\rho: \\operatorname{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q}) \\to \\operatorname{GL}_2(\\mathbb{F}_p)$，如何系统地描述并分类所有提升到 $\\mathbb{Z}_p$ 幂的环上、满足特定局部与全局条件的伽罗瓦表示？更根本地，这些变形构成的泛对象——变形环——的结构是什么？能否将该变形环与某个 Hecke 代数的局部环等同，从而建立模性提升（modularity lifting）的桥梁？这是 Wiles 证明费马大定理以及现代数论中朗兰兹对应研究的核心技术框架之一。",
+ "idea": "曼宁（Mazur）、拉蒙杰（Ramakrishna）与怀尔斯（Wiles）等人在 1990 年代发展出变形环理论：将满足一组固定条件（行列式、分支性、可约性限制等）的伽罗瓦表示的提升统一参数化为一个完整的局部 Noether 环 $R$ 上的万有表示。该环的切空间由 Galois 上同调群 $H^1_{\\mathcal{L}}(G_{\\mathbb{Q}}, \\operatorname{ad}\\bar\\rho)$ 控制，阻塞空间由对偶的 $H^2$ 群控制。另一方面，自守形式侧的 Hecke 代数局部环 $\\mathbb{T}$ 同样可以用同余模空间来刻画。通过比较两侧的切空间与阻塞空间，在满足一定条件时证明 $R = \\mathbb{T}$，从而将几何/算术信息从自守侧传递到伽罗瓦侧，实现模性提升。",
+ "how": "具体流程如下：首先取一个模 $p$ 的不可约剩余表示 $\\bar\\rho$，选定一组变形条件 $\\mathcal{D}$（包括行列式条件 $\\det\\rho = \\chi_p^k \\cdot \\epsilon$、在 $p$ 处的半稳定性/分支性条件、以及在有限集 $S$ 外的最小分支条件）。然后构造代表该变形函子的万有变形环 $R_{\\mathcal{D}}$，它是一个 $\\mathcal{O}$-代数（$\\mathcal{O}$ 为 $\\mathbb{Z}_p$ 的有限扩张），其切空间 $\\mathfrak{m}/\\mathfrak{m}^2$ 对偶于连续 Galois 上同调群 $H^1_{\\mathcal{L}^*}(G_{\\mathbb{Q},S}, \\operatorname{ad}^0\\bar\\rho(1))$，阻塞空间对偶于 $H^2_{\\mathcal{L}}(G_{\\mathbb{Q},S}, \\operatorname{ad}^0\\bar\\rho)$。在自守侧，选取与 $\\bar\\rho$ 同余的新形式 $f$，构造对应的 Hecke 代数 $\\mathbb{T}$ 在极大理想 $\\mathfrak{m}_f$ 处的局部化 $\\mathbb{T}_{\\mathfrak{m}_f}$。存在自然的满射 $R_{\\mathcal{D}} \\twoheadrightarrow \\mathbb{T}_{\\mathfrak{m}_f}$。利用 Taylor–Wiles 方法（或其推广，如 Kisin 的方法），通过引入辅助素数集合来消除阻塞空间，建立 $R$ 的正则性或余维数估计，从而证明该满射是同构，即 $R = \\mathbb{T}$。这一等同意味着变形环上的万有表示确实来自自守形式，完成了模性提升。",
+ "flow": [
+  "取剩余表示 rho_bar 并验证其不可约性与模性",
+  "选定变形条件集合 D（行列式、局部条件、分支限制）",
+  "构造变形环 R_D 及其万有变形",
+  "计算切空间与阻塞空间（Galois 上同调）",
+  "构造 Hecke 代数局部环 T_mf",
+  "建立满射 R_D -> T_mf",
+  "利用 Taylor–Wiles 方法证明 R = T"
+ ],
+ "formula": "$$\\operatorname{Def}_{\\bar\\rho} \\cong \\operatorname{Hom}(R, \\mathbb{Z}_p)$$",
+ "variables": [
+  {
+   "sym": "\\bar\\rho",
+   "meaning": "模 p 的剩余伽罗瓦表示，定义在 Galois 群 G_Q 上取值于 GL_n(F_p)"
+  },
+  {
+   "sym": "R",
+   "meaning": "变形环，一个完整的局部 Noether O-代数，其上的万有表示提升所有满足条件的伽罗瓦表示"
+  },
+  {
+   "sym": "\\mathbb{T}",
+   "meaning": "Hecke 代数在极大理想处的局部化环，编码自守形式的同余信息"
+  },
+  {
+   "sym": "\\mathcal{D}",
+   "meaning": "变形条件集合，包含行列式条件、p-adic Hodge 理论条件（如半稳定性）、以及在有限集外的最小分支条件"
+  },
+  {
+   "sym": "H^1_{\\mathcal{L}}(G, \\operatorname{ad}\\bar\\rho)",
+   "meaning": "带局部条件的连续 Galois 上同调群，控制变形环的切空间"
+  },
+  {
+   "sym": "\\mathfrak{m}",
+   "meaning": "变形环 R 的极大理想，商 R/m 对应平凡变形"
+  },
+  {
+   "sym": "\\mathcal{O}",
+   "meaning": "Z_p 的有限扩张环，作为变形环的系数环"
+  }
+ ],
+ "pros": [
+  "将伽罗瓦表示的算术分类问题转化为交换代数的环论问题，使得可以用切空间与阻塞空间的维数比较来证明环的等同，从而建立模性",
+  "框架具有高度灵活性，可通过调整变形条件 D 来适配不同的模性提升问题（如从 GL_2 到 GL_n，从全实域到 totally real field），已被成功应用于费马大定理、西野–怀尔斯猜想、以及法尔廷斯猜想的若干推广"
+ ],
+ "cons": [
+  "Taylor–Wiles 方法要求阻塞空间消失或可控，这通常需要引入辅助素数集合（Taylor–Wiles primes），且残数域需要有足够的范形式（numeraires），对某些小 p 或特殊表示（如 2-adic 或 3-adic 情形）难以直接应用",
+  "变形环 R 的正则性（regularity）证明依赖于深刻的 p-adic Hodge 理论输入（如 Potie 定理、Breuil–Kisin 模），且在高维情形（n >= 4）下 Taylor–Wiles 方法的推广仍不完全，存在理论空白"
+ ],
+ "papers": [
+  "paper-taylor-wiles-1995"
+ ],
+ "successors": []
+}

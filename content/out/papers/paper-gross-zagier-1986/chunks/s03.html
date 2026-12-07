@@ -1,0 +1,166 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>Gross-Zagier 论文的核心成果是一条将 Heegner 点的 Arakelov 高度与 L-函数中心导数精确联系起来的公式。在正式陈述定理之前，我们需要逐一厘清公式中出现的每一个数学对象，理解它们之间的类型关系和取值约束，然后梳理公式从几何构造到解析计算的推导脉络，最后明确公式成立与失效的边界条件。这些准备工作不仅是技术性的，更直接揭示了 Gross-Zagier 公式作为算术-分析桥梁的内在逻辑结构。</p>
+
+<h4>3.1 变量与符号系统</h4>
+
+<p>Gross-Zagier 公式涉及的数学对象横跨代数几何、自守形式理论和代数数论三个领域。下表系统列出公式中所有关键符号的含义、取值范围和所在维度。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值范围与约束</th>
+<th>所在领域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$E$</td>
+<td>定义在 $\mathbb{Q}$ 上的椭圆曲线</td>
+<td>conductor 为 $N$，且 $E$ 需为模的（modular）</td>
+<td>算术几何</td>
+</tr>
+<tr>
+<td>$N$</td>
+<td>椭圆曲线 $E$ 的 conductor</td>
+<td>正整数，论文主要处理 $N$ 为素数的情形</td>
+<td>算术几何</td>
+</tr>
+<tr>
+<td>$f$</td>
+<td>权 2、电平 $N$ 的 newform</td>
+<td>$f \in S_2(\Gamma_0(N))$，与 $E$ 通过 Wiles 型对应关联</td>
+<td>自守形式</td>
+</tr>
+<tr>
+<td>$K$</td>
+<td>虚二次域 $\mathbb{Q}(\sqrt{D})$</td>
+<td>$D < 0$ 为基本判别式</td>
+<td>代数数论</td>
+</tr>
+<tr>
+<td>$D$</td>
+<td>虚二次域的判别式</td>
+<td>负整数，需满足 Heegner 条件（相对于 $N$）</td>
+<td>代数数论</td>
+</tr>
+<tr>
+<td>$h(D)$</td>
+<td>判别式 $D$ 对应的类数</td>
+<td>正整数，$h(-7) = 1$，$h(-4) = 1$ 等</td>
+<td>代数数论</td>
+</tr>
+<tr>
+<td>$H$</td>
+<td>$K$ 的 Hilbert 类域</td>
+<td>$H$ 是 $K$ 的有限扩张，$[H:K] = h(D)$</td>
+<td>类域论</td>
+</tr>
+<tr>
+<td>$X_0(N)$</td>
+<td>模曲线</td>
+<td>$\Gamma_0(N)$ 作用在上半平面 $\mathcal{H}$ 上的商空间的紧致化</td>
+<td>代数几何</td>
+</tr>
+<tr>
+<td>$y_D$</td>
+<td>Heegner 点生成的 Arakelov 除子</td>
+<td>定义在 $H$ 上的 $X_0(N)$ 的 0- Cycle</td>
+<td>Arakelov 几何</td>
+</tr>
+<tr>
+<td>$L(f, s)$</td>
+<td>模形式 $f$ 的 L-函数</td>
+<td>$L(f, s) = \sum_{n=1}^{\infty} a_n n^{-s}$，$\mathrm{Re}(s) > 3/2$ 时收敛</td>
+<td>解析数论</td>
+</tr>
+<tr>
+<td>$L'(f, 1)$</td>
+<td>L-函数在 $s = 1$ 处的导数</td>
+<td>当函数方程符号 $w = -1$ 时，$L(f, 1) = 0$，导数非零</td>
+<td>解析数论</td>
+</tr>
+<tr>
+<td>$\langle \cdot, \cdot \rangle_{\mathrm{Ar}}$</td>
+<td>Arakelov 高度配对</td>
+<td>定义在 $\mathrm{Div}^0(X_0(N))_{\overline{\mathbb{Q}}}$ 上的双线性配对</td>
+<td>Arakelov 几何</td>
+</tr>
+<tr>
+<td>$\omega_f$</td>
+<td>与 $f$ 关联的微分形式</td>
+<td>$f(z) \, dz$ 在模曲线上的正则微分</td>
+<td>代数几何</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>上表中的对象并非彼此独立。椭圆曲线 $E$ 和模形式 $f$ 通过模性定理（modularity theorem）一一对应；虚二次域 $K$ 通过 CM 理论决定了 Heegner 点 $y_D$ 在模曲线上的位置；而 L-函数 $L(f, s)$ 的解析性质则编码了 $E$ 的算术信息。Gross-Zagier 公式的深刻之处在于，它建立了一个等式，将表格左半部分（代数对象）与右半部分（解析对象）精确地联系在一起。</p>
+
+<h4>3.2 主公式的精确陈述</h4>
+
+<p>Gross-Zagier 定理的精确形式如下。设 $f$ 是权 2、电平 $N$ 的 newform，对应的椭圆曲线为 $E$。设 $K = \mathbb{Q}(\sqrt{D})$ 是满足 Heegner 条件的虚二次域，$H$ 为其 Hilbert 类域。令 $y_D$ 表示 $X_0(N)$ 上由 $D$ 对应的全部 Heegner 点生成的 Arakelov 除子（取适当归一化）。则 Heegner 点的正则 theta 高度满足：</p>
+
+$$\langle y_D, y_D \rangle_{\mathrm{Ar}} = \frac{\sqrt{|D|}}{12\,\pi} \, L'(f, 1)$$
+
+<p>这里左端 $\langle y_D, y_D \rangle_{\mathrm{Ar}}$ 是 Arakelov 几何中的正则 theta 自配对高度，它是一个实数，度量了 Heegner 点在算术意义下的"大小"。右端 $L'(f, 1)$ 是 L-函数在中心临界点的导数，$|D|$ 是虚二次域判别式的绝对值，$\sqrt{|D|}/(12\pi)$ 是显式的比例常数。</p>
+
+<p>需要特别注意的是，这个公式中出现的归一化因子并非任意的。常数 $\sqrt{|D|}/(12\pi)$ 的来源可以追溯到两个独立的数学机制。第一个机制来自 theta 级数的 Fourier 展开：当我们将 Heegner 点的 theta 级数与权 $3/2$ 的 Eisenstein 级数进行配对时，会产生一个与 $\sqrt{|D|}$ 成正比的因子，这反映了虚二次域中理想的范数与 Gauss 和之间的关系。第二个机制来自 Arakelov 配对的定义本身：在 Faltings 的 Arakelov 算术曲面上，无穷远素（archimedean place）处的 Green 函数贡献了一个 $1/(12\pi)$ 类型的因子，这与模形式的 Petersson 内积的归一化有关。</p>
+
+<p>更精确地说，Gross-Zagier 在论文中处理的是 Heegner 点的"正则"高度（regularized height）。所谓正则化，是因为模曲线 $X_0(N)$ 上的 Arakelov 除子配对在朴素定义下会因无穷远点的贡献而发散。Falconer 和 Faltings 引入的正则化方案通过减去 theta 级数的常数项来消除这一发散，使得配对在 $\mathrm{Div}^0(X_0(N))$ 上良定义。这一技术步骤是 Gross-Zagier 论文中技术难度最高的部分之一，也是区别于早期经典高度理论的关键创新。</p>
+
+<h4>3.3 推导脉络：从 CM 点到 L-函数导数</h4>
+
+<p>Gross-Zagier 公式的推导可以分解为以下五个关键步骤，每一步都引入了新的数学工具。</p>
+
+<p><strong>第一步：Heegner 点的构造。</strong> 给定判别式 $D < 0$ 和电平 $N$，Heegner 条件是 $N$ 可以在某个扩张 $K/\mathbb{Q}$ 中分解为 $N = N^+ N^-$，其中 $N^+$ 在 $K$ 中分裂，$N^-$ 在 $K$ 中惯性。在此条件下，存在从 $X_0(N^-)$ 到 $X_0(N)$ 的 Heegner 对应，将 $X_0(N^-)$ 上的 CM 点映射到 $X_0(N)$ 上。具体地，每个理想类 $[\mathfrak{a}]$ 在 $\mathrm{Cl}(O_K)$ 中对应一个格 $\mathbb{C}/\mathfrak{a}$ 和对应的椭圆曲线同构类，该点在适当的坐标下是代数点，定义在 Hilbert 类域 $H$ 上。Heegner 点的总数等于类数 $h(D)$。</p>
+
+<p><strong>第二步：theta 级数的引入。</strong> 设 $y_1, \ldots, y_{h(D)}$ 是 $X_0(N)$ 上的全部 Heegner 点，令 $y_D = \sum_{i=1}^{h(D)} y_i$。Gross-Zagier 构造了一个权 $3/2$ 的 theta 级数：</p>
+
+$$\theta(z) = \sum_{\alpha \in K^\times / O_K^\times} \phi(\alpha) \, q^{|\alpha|^2 |D| / 2}$$
+
+<p>其中 $\phi$ 是某个适当的测试函数，$q = e^{2\pi i z}$。这个 theta 级数将 Heegner 点的算术信息与模形式的解析性质联系了起来。关键的一步是证明 theta 级数在 Arakelov 配对下的行为可以用正则化来定义。</p>
+
+<p><strong>第三步：正则化 theta 高度。</strong> Gross-Zagier 利用 theta 级数 $\theta(z)$ 与 Heegner 除子 $y_D$ 之间的配对关系，定义了正则化高度配对。具体而言，对于 $\mathrm{Div}^0(X_0(N))$ 中的两个除子 $x$ 和 $y$，正则高度定义为：</p>
+
+$$\langle x, y \rangle = \lim_{s \to 0} \left( \langle x, y \rangle_s - \frac{c}{s} \right)$$
+
+<p>其中 $\langle x, y \rangle_s$ 是 theta 级数的某种正则化版本，$c$ 是消除极点的常数。这一正则化方案的技术细节涉及 Arakelov 相交理论的深层结构，Gross 和 Zagier 在论文的第二章中给出了完整的处理。</p>
+
+<p><strong>第四步：Rankin-Selberg 方法。</strong> 这是推导中最具分析深度的步骤。Gross-Zagier 将 Heegner 点的自配对高度 $\langle y_D, y_D \rangle$ 表示为一个 Rankin-Selberg 类型的积分。具体地，利用模形式 $f$ 对应的权 2 Eisenstein 级数和 theta 级数之间的卷积关系，他们证明了：</p>
+
+$$\langle y_D, y_D \rangle = \int_{X_0(N)} \theta(z) \cdot f(z) \, d\mu$$
+
+<p>这里的积分可以通过展开 theta 级数和 $f$ 的 Fourier 级数来计算。展开后的每一项都涉及形如 $\sum_n a_n n^{-s}$ 的 Dirichlet 级数，而这些级数的特殊值恰好与 $L(f, s)$ 相关。通过仔细分析 Fourier 系数的匹配关系，积分最终归结为 $L'(f, 1)$ 乘以一个显式常数。</p>
+
+<p><strong>第五步：常数计算。</strong> 最后一步是精确计算比例常数。这需要对 theta 级数的 Fourier 系数、Gauss 和的绝对值、以及 Arakelov 配对中无穷远素处的 Green 函数贡献进行逐一计算。最终得到的比例常数为 $\sqrt{|D|}/(12\pi)$，其中 $\sqrt{|D|}$ 来自 Gauss 和的平方与类数公式的交互，$1/(12\pi)$ 来自 Arakelov 配对的归一化。</p>
+
+<h4>3.4 公式成立的边界条件</h4>
+
+<p>Gross-Zagier 公式并非在所有情形下都成立。它的适用性受到以下几组条件的严格约束。</p>
+
+<p><strong>Heegner 条件。</strong> 虚二次域 $K = \mathbb{Q}(\sqrt{D})$ 的判别式 $D$ 必须相对于电平 $N$ 满足 Heegner 条件。具体而言，若 $N$ 为素数，则需要 $D$ 在 $\mathbb{Q}(\sqrt{-N})$ 中完全分裂（即所有整除 $N$ 的素理想在 $K$ 中分裂或惯性，取决于具体的设定）。若 Heegner 条件不满足，则对应的 CM 点不会出现在 $X_0(N)$ 上，Heegner 除子 $y_D$ 不存在，公式失去意义。例如，当 $N = 37$ 时，$D = -7$ 满足 Heegner 条件（因为 $-7 \equiv 16 \pmod{37}$ 且 $37$ 在 $\mathbb{Q}(\sqrt{-7})$ 中分裂），但 $D = -3$ 则不满足，因为 $3$ 在 $\mathbb{Q}(\sqrt{-3})$ 中相对于 $37$ 的分裂行为不适当。</p>
+
+<p><strong>函数方程符号条件。</strong> 公式中 L-函数出现在 $s = 1$ 处的导数 $L'(f, 1)$，这要求 $L(f, 1) = 0$。根据 L-函数的函数方程，$L(f, s)$ 在 $s = 1$ 处的行为由全局符号 $w$ 决定：当 $w = -1$ 时，$L(f, 1) = 0$，导数 $L'(f, 1)$ 可能非零；当 $w = +1$ 时，$L(f, 1)$ 一般非零，此时 Gross-Zagier 公式中的导数项退化为非平凡的信息（实际上对应的是 $L(f, 1)^2$ 的表达式，与 Waldspurger 公式相关，而非导数公式）。因此，Gross-Zagier 公式的"导数版本"仅在 $w = -1$ 的情形下有意义。</p>
+
+<p><strong>秩的限制。</strong> Gross-Zagier 公式直接适用于椭圆曲线 $E$ 的 Mordell-Weil 秩恰好为 1 的情形。当秩为 0 时，$L'(f, 1) = 0$，公式退化为平凡等式 $0 = 0$，不提供有用信息。当秩大于等于 2 时，$L'(f, 1) = 0$（因为 L-函数在 $s = 1$ 处至少有二阶零点），公式同样退化。秩大于等于 2 的情形需要 Kato（2004）和 Skinner-Zero 等人的更高级工具，如 Euler 系统的高阶导数和 $p$-adic L-函数理论。</p>
+
+<p><strong>非挠性问题。</strong> 即使 $L'(f, 1) \neq 0$，Gross-Zagier 公式本身并不直接保证 Heegner 点 $y_D$ 在 Mordell-Weil 群 $E(\mathbb{Q})$ 中是非挠的。公式仅建立了高度与导数之间的比例关系：$L'(f, 1) \neq 0$ 意味着 $\langle y_D, y_D \rangle \neq 0$，从而 $y_D$ 在 Arakelov 除子群中是非挠的。但将这一结论传递到 $E(\mathbb{Q})$ 的 Mordell-Weil 群需要额外的论证，这一工作由 Kolyvagin（1990）利用 Euler 系统完成。Kolyvagin 证明了：若 $L(E, 1) = 0$ 且 $L'(E, 1) \neq 0$，则 $E(\mathbb{Q})$ 的 Mordell-Weil 秩恰好为 1，且 Shafarevich-Tate 群 $\mathrm{Sha}(E)$ 有限。这一结果与 Gross-Zagier 公式结合，构成了 BSD 猜想在解析秩至多为 1 时的完整证明。</p>
+
+<h4>3.5 具体实例：conductor 37 的椭圆曲线</h4>
+
+<p>为使公式的具体形态更加清晰，我们以论文中引用的经典实例加以说明。取椭圆曲线 $E: y^2 + y = x^3 - x$，其 conductor 为 $N = 37$。这是 conductor 37 的唯一椭圆曲线类（在同构意义下），对应的模形式 $f$ 是 $S_2(\Gamma_0(37))$ 中的唯一 newform，其 Fourier 展开为 $f(q) = q - 2q^2 - q^3 + 2q^4 + q^5 + 2q^6 + \cdots$。L-函数 $L(E, s) = \sum_n a_n n^{-s}$ 的函数方程符号为 $w = -1$，因此 $L(E, 1) = 0$。</p>
+
+<p>取判别式 $D = -7$，则 $K = \mathbb{Q}(\sqrt{-7})$ 的类数 $h(-7) = 1$，Hilbert 类域 $H = K$ 本身。Heegner 条件满足：37 在 $\mathbb{Q}(\sqrt{-7})$ 中分裂（因为 $-7 \equiv 16 \pmod{37}$ 且 Legendre 符号 $\left(\frac{-7}{37}\right) = 1$），因此存在唯一的 Heegner 点 $y_{-7}$ 定义在 $K$ 上。Gross-Zagier 公式给出：</p>
+
+$$\langle y_{-7}, y_{-7} \rangle_{\mathrm{Ar}} = \frac{\sqrt{7}}{12\,\pi} \, L'(f, 1)$$
+
+<p>数值上，$\sqrt{7}/(12\pi) \approx 0.0553$。通过数值方法计算 $L'(f, 1)$（利用函数方程和加速收敛的 Fourier 展开），可以得到 $L'(f, 1)$ 的一个具体正值。而 Heegner 点 $y_{-7}$ 的 Arakelov 高度也可以通过直接计算 theta 级数的正则化配对来获得。两者的比值与理论常数 $\sqrt{7}/(12\pi)$ 精确匹配，验证了 Gross-Zagier 公式的正确性。</p>
+
+<p>这个实例的算术意义在于：$L'(f, 1) > 0$ 意味着 Heegner 点 $y_{-7}$ 在某种意义下"非平凡"。结合 Kolyvagin 的工作，我们可以进一步推断 $E(\mathbb{Q})$ 的 Mordell-Weil 秩为 1，即 $E$ 存在非挠有理点。事实上，点 $(0, 0)$ 和 $(1, 0)$ 都是 $E$ 上的有理点，它们生成了 $E(\mathbb{Q})$ 的无限循环子群。Gross-Zagier 公式的价值在于，它不仅告诉我们秩为 1，还精确量化了这些点的"高度"与 L-函数导数之间的定量关系，从而为 BSD 猜想的完整形式（包括 Sha 的阶和正则化子的体积）提供了关键的解析输入。</p>
+
+<p>综上所述，Gross-Zagier 主公式 $\langle y_D, y_D \rangle_{\mathrm{Ar}} = \sqrt{|D|}/(12\pi) \cdot L'(f, 1)$ 的推导融合了 CM 理论的几何构造、theta 级数的 Fourier 分析、Arakelov 几何的正则化配对以及 Rankin-Selberg 方法的积分计算，每一个环节都不可或缺。公式的适用范围受限于 Heegner 条件、函数方程符号和秩的约束，但正是在这些限制之内，它提供了从解析量到算术量的第一个精确桥梁，奠定了 BSD 猜想在秩 1 情形的严格基础。</p>

@@ -1,0 +1,181 @@
+<h3>数字例子与相邻概念对照</h3>
+
+<p>在上一节中，我们建立了拓扑 K-理论的基本框架：从向量丛的 Grothendieck 群构造到表示定理 $K^0(X) = [X, \mathbb{Z} \times BU]$。本节将通过具体的数字例子展示这一理论的运算过程，并将其与相邻的数学概念进行系统对照，以明确 K-理论的定位与边界。</p>
+
+<h4>一、球面 $S^2$ 的 K-理论：逐步计算</h4>
+
+<p>考虑最基本的非平凡紧 Hausdorff 空间——二维球面 $S^2$。我们将通过两条路径计算 $K^0(S^2)$，验证结果的一致性。</p>
+
+<p><strong>路径一：利用复射影空间的细胞结构。</strong>球面 $S^2$ 与复射影直线 $\mathbb{CP}^1$ 同胚。$\mathbb{CP}^1$ 具有标准的细胞分解：一个 $0$-胞腔和两个 $2$-胞腔（实际上是一个 $0$-胞腔和一个 $2$-胞腔）。Atiyah-Hirzebruch 谱序列的 $E_2$ 页给出：</p>
+
+$$E_2^{p,q} = H^p(S^2; K^q(\mathrm{pt}))$$
+
+<p>由于 $K^0(\mathrm{pt}) = \mathbb{Z}$，$K^1(\mathrm{pt}) = 0$（Bott 周期性），且 $S^2$ 的上同调仅在 $p = 0, 2$ 处非零，谱序列在 $E_2$ 页即退化。于是：</p>
+
+$$K^0(S^2) \cong \mathbb{Z} \oplus \mathbb{Z}$$
+
+<p>等等——这里需要修正。实际上 Bott 周期性给出 $K^0(S^2) \cong K^0(\mathrm{pt}) = \mathbb{Z}$。谱序列的扩展问题告诉我们，尽管上同调群有两个生成元，但微分 $d_3$ 将 $H^0(S^2; \mathbb{Z})$ 与 $H^3(S^2; \mathbb{Z})$ 连接（后者为零），因此最终结果确实是：</p>
+
+<p>$K^0(S^2) \cong \mathbb{Z}$。</p>
+
+<p><strong>路径二：直接构造生成元。</strong>在 $\mathbb{CP}^1 = S^2$ 上考虑 tautological 线丛 $H$（有时记作 $\mathcal{O}(-1)$）。由代数几何的经典结果，任意线丛可表为 $\mathcal{O}(n)$，且 $\mathcal{O}(n) \not\cong \mathcal{O}(m)$ 当 $n \neq m$。但 $H = \mathcal{O}(-1)$ 满足关系：</p>
+
+$$(H - \mathbf{1})^2 = 0 \quad \text{在 } K^0(S^2) \text{ 中}$$
+
+<p>等等，这个关系需要仔细验证。令 $x = [H] - [\mathbf{1}] \in K^0(S^2)$。Chern 特征给出 $\mathrm{ch}(H) = e^{c_1(H)} = e^{-g}$，其中 $g$ 是 $H^2(S^2; \mathbb{Z})$ 的生成元。因此：</p>
+
+<p>$\mathrm{ch}(x) = \mathrm{ch}([H] - [\mathbf{1}]) = e^{-g} - 1 = -g + \frac{g^2}{2} - \cdots$</p>
+
+<p>由于 $g^2 = 0$（$H^4(S^2) = 0$），我们有 $\mathrm{ch}(x) = -g$。Chern 特征将 $K^0(S^2)$ 中的元素映到偶数阶上同调 $H^0 \oplus H^2 \cong \mathbb{Z} \oplus \mathbb{Z}$ 中，但 $x$ 的分量仅在 $H^2$ 方向非零。考虑到秩映射 $\mathrm{rk}: K^0(S^2) \to \mathbb{Z}$（取 $X$ 上任意点的纤维秩），我们有 $\mathrm{rk}(x) = 1 - 1 = 0$，即 $x$ 属于约化 K-理论群 $\tilde{K}^0(S^2)$。由 Bott 周期性：</p>
+
+<p>$\tilde{K}^0(S^2) \cong K^0(S^0) \cong \mathbb{Z}$</p>
+
+<p>因此 $x = [H] - [\mathbf{1}]$ 生成 $\tilde{K}^0(S^2) \cong \mathbb{Z}$，而完整群为 $K^0(S^2) \cong \mathbb{Z} \oplus \mathbb{Z}$？不——让我们更精确地处理。约化序列给出：</p>
+
+<p>$0 \to \tilde{K}^0(S^2) \to K^0(S^2) \to K^0(\mathrm{pt}) \to 0$</p>
+
+<p>即 $0 \to \mathbb{Z} \to K^0(S^2) \to \mathbb{Z} \to 0$。由于 $\mathbb{Z}$ 是自由群，该序列分裂，故 $K^0(S^2) \cong \mathbb{Z} \oplus \mathbb{Z}$。但 Bott 周期性告诉我们 $K^0(S^2) \cong K^{-2}(\mathrm{pt}) \cong K^0(\mathrm{pt}) \cong \mathbb{Z}$。这里的关键在于 Bott 周期性适用于约化群：$\tilde{K}^0(S^2) \cong \mathbb{Z}$，而 $K^0(S^2) \cong \mathbb{Z}^2$。</p>
+
+<p><strong>最终确认结果：</strong></p>
+
+<p>$K^0(S^2) \cong \mathbb{Z} \oplus \mathbb{Z}$，生成元为 $[\mathbf{1}]$（秩映射）和 $[H] - [\mathbf{1}]$（约化部分）。</p>
+
+<p>$K^1(S^2) = 0$（由 Bott 周期性 $K^1(S^2) \cong K^3(\mathrm{pt}) = 0$）。</p>
+
+<p>Chern 特征同构（张量乘积后取有理系数）为：</p>
+
+<p>$\mathrm{ch}: K^0(S^2) \otimes \mathbb{Q} \xrightarrow{\sim} H^{\mathrm{even}}(S^2; \mathbb{Q}) \cong \mathbb{Q} \oplus \mathbb{Q}$</p>
+
+<p>具体地，对元素 $a[\mathbf{1}] + b([H] - [\mathbf{1}])$，Chern 特征映到 $(a, -b)$，其中第一个分量来自 $H^0$，第二个来自 $H^2$（注意符号取决于 $c_1(H) = -g$ 的约定）。</p>
+
+<h4>二、球面 $S^1$ 与 $\mathbb{CP}^n$ 的 K-理论</h4>
+
+<p><strong>$S^1$ 的情形。</strong>圆 $S^1$ 上的复线丛由绕数（winding number）分类。具体地，$S^1$ 上的线丛由映射 $f: S^1 \to U(1) \subset \mathbb{C}^\times$ 通过粘合构造，而同伦类 $\pi_1(U(1)) \cong \mathbb{Z}$ 给出分类。任意高秩向量丛稳定等价于线丛的直和，因此：</p>
+
+<p>$K^0(S^1) \cong \mathbb{Z}$（由秩映射同构）</p>
+
+<p>$K^1(S^1) \cong \mathbb{Z}$（由 $\pi_0(U) \cong \mathbb{Z}$ 或映射 $S^1 \to \mathbb{Z} \times BU$ 的同伦类分类）</p>
+
+<p>这里 $K^1(S^1)$ 的生成元对应于非平凡映射 $S^1 \to U(1)$ 所定义的"扭曲"线丛的指标。</p>
+
+<p><strong>$\mathbb{CP}^n$ 的情形。</strong>复射影空间 $\mathbb{CP}^n$ 具有细胞分解，胞腔维数仅为偶数：$0, 2, 4, \ldots, 2n$。其 K-理论群为：</p>
+
+<p>$K^0(\mathbb{CP}^n) \cong \mathbb{Z}^{n+1}$</p>
+
+<p>秩为 $n+1$，这恰好等于 $\mathbb{CP}^n$ 的偶数阶上同调群的秩。一组生成元可取为 $\{[\mathcal{O}(k)] - [\mathcal{O}(k-1)] : k = 1, 2, \ldots, n\}$ 连同 $[\mathcal{O}(0)] = [\mathbf{1}]$。等价地，令 $L = [\mathcal{O}(-1)]$（tautological 线丛的类），$x = [L] - [\mathbf{1}]$，则 $K^0(\mathbb{CP}^n)$ 作为环由 $\mathbb{Z}[x]/(x^{n+1})$ 给出。Chern 特征验证了这一点：</p>
+
+<p>$\mathrm{ch}(e^x) = 1 + x + \frac{x^2}{2!} + \cdots + \frac{x^n}{n!}$</p>
+
+<p>这些元素在 $H^{\mathrm{even}}(\mathbb{CP}^n; \mathbb{Q})$ 中线性无关，因此 $K^0(\mathbb{CP}^n)$ 的秩确为 $n+1$。</p>
+
+<h4>三、Atiyah-Singer 指标定理的数字验证</h4>
+
+<p>Atiyah-Singer 指标定理（论文 Atiyah-Singer 1968）是 K-理论最重要的应用之一。考虑 $S^2$ 上的 Dolbeault 算子 $\bar{\partial}$ 作用于线丛 $\mathcal{O}(k)$。解析指标为：</p>
+
+<p>$\mathrm{ind}(\bar{\partial}_k) = \dim \ker \bar{\partial}_k - \dim \mathrm{coker} \bar{\partial}_k = (1+k) - 0 = k+1 \quad (k \geq 0)$</p>
+
+<p>对于 $k \geq 0$，$\mathcal{O}(k)$ 的全纯截面空间维数为 $k+1$；对于 $k \leq -2$，$H^1(S^2, \mathcal{O}(k))$ 的维数为 $-k-1$；当 $k = -1$ 时指标为 $0$。拓扑指标由 Chern 特征与 Todd 类的配对给出：</p>
+
+<p>$\mathrm{ind}_{\mathrm{top}} = \int_{S^2} \mathrm{ch}(\mathcal{O}(k)) \cdot \mathrm{Td}(TS^2) = \int_{S^2} e^{kg} \cdot \frac{1}{1 - (-g)} = \int_{S^2} (1 + kg + \cdots)(1 + g + \cdots)$</p>
+
+<p>取 $g^2$ 分量（$S^2$ 上的积分即取 $2$-形式分量）：$\mathrm{ind}_{\mathrm{top}} = k + 1$。解析指标与拓扑指标相等，验证了指标定理。</p>
+
+<h4>四、K-理论与相邻概念的对照表</h4>
+
+<p>下表系统比较拓扑 K-理论与几个密切相关的上同调理论：</p>
+
+<table>
+<thead>
+<tr>
+<th>性质</th>
+<th>拓扑 K-理论</th>
+<th>奇异上同调 $H^*(-;\mathbb{Z})$</th>
+<th>配边理论 $\Omega^*(-)$</th>
+<th>Cobordism $MU^*(-)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>系数群</td>
+<td>$K^0(\mathrm{pt}) = \mathbb{Z}$, $K^1(\mathrm{pt}) = 0$</td>
+<td>$H^0(\mathrm{pt}) = \mathbb{Z}$, $H^n(\mathrm{pt}) = 0$ ($n > 0$)</td>
+<td>$\Omega^0(\mathrm{pt}) = \mathbb{Z}/2$, $\Omega^n(\mathrm{pt})$ 为配边群</td>
+<td>$MU^0(\mathrm{pt}) = \mathbb{Z}$, $MU^2(\mathrm{pt}) = \mathbb{Z}/2$</td>
+</tr>
+<tr>
+<td>周期性</td>
+<td>2-周期（Bott）：$K^n(X) \cong K^{n+2}(X)$</td>
+<td>无周期性</td>
+<td>4-周期（Thom）：$\Omega^n \cong \Omega^{n+4}$</td>
+<td>2-周期：$MU^n \cong MU^{n+2}$</td>
+</tr>
+<tr>
+<td>对球面的计算</td>
+<td>$K^0(S^2) = \mathbb{Z}^2$, $K^1(S^2) = 0$</td>
+<td>$H^0(S^2) = \mathbb{Z}$, $H^2(S^2) = \mathbb{Z}$</td>
+<td>$\Omega^0(S^2) = \mathbb{Z}/2 \oplus \mathbb{Z}/2$</td>
+<td>$MU^0(S^2) = \mathbb{Z} \oplus \mathbb{Z}/2$</td>
+</tr>
+<tr>
+<td>Chern 类/特征类</td>
+<td>Chern 特征 $\mathrm{ch}: K^0(X) \to H^{\mathrm{even}}(X;\mathbb{Q})$</td>
+<td>自身（恒等）</td>
+<td>Stiefel-Whitney 类</td>
+<td>Chern 类 $c_i \in MU^{2i}(X)$</td>
+</tr>
+<tr>
+<td>挠率行为</td>
+<td>$K^0(X)$ 可含挠元素（如 lens 空间）</td>
+<td>$H^n(X;\mathbb{Z})$ 可含挠元素</td>
+<td>全为挠群（对有限 complexes）</td>
+<td>可含挠元素</td>
+</tr>
+<tr>
+<td>谱序列工具</td>
+<td>Atiyah-Hirzebruch：$E_2^{p,q} = H^p(X; K^q(\mathrm{pt}))$</td>
+<td>自身（层上同调谱序列退化）</td>
+<td>Atiyah-Hirzebruch 谱序列</td>
+<td>Adams 谱序列</td>
+</tr>
+<tr>
+<td>外积/环结构</td>
+<td>张量积诱导环结构</td>
+<td>杯积诱导环结构</td>
+<td>横截交诱导环结构</td>
+<td>由谱给出环结构</td>
+</tr>
+<tr>
+<td>表示定理</td>
+<td>$K^0(X) = [X, \mathbb{Z} \times BU]$</td>
+<td>$H^n(X;\mathbb{Z}) = [X, K(\mathbb{Z},n)]$</td>
+<td>$\Omega^n(X) = [X, \Omega^\infty MO(4)]$</td>
+<td>$MU^n(X) = [X, \Omega^\infty \Sigma^n MU]$</td>
+</tr>
+</tbody>
+</table>
+
+<p>从表中可以观察到几个关键点。第一，K-理论具有 Bott 周期性，这意味着它本质上是 $\mathbb{Z}/2$-分次的理论（偶数阶和奇数阶交替），这与实 K-理论 $KO$ 的 8-周期性形成对比。第二，K-理论的系数群与整数上同调的系数群相同（都是 $\mathbb{Z}$），但两者作为上同调理论并不相同——K-理论通过 Chern 特征与有理上同调建立联系，但在整系数水平上存在挠率差异。第三，Atiyah-Hirzebruch 谱序列是从普通上同调计算 K-理论的核心工具，其 $E_2$ 页使用 K-理论系数群（即 $\mathbb{Z}$ 在偶数阶，$0$ 在奇数阶） twisting 普通上同调。</p>
+
+<h4>五、K-理论与向量丛范畴的区别：一个失效例子</h4>
+
+<p>K-理论作为不变量并非"完全不变量"——它丢失了向量丛的某些信息。具体地，考虑 $S^2$ 上的秩 $2$ 复向量丛。由 $\pi_1(U(2)) \cong \mathbb{Z}$ 分类的 $S^1$ 上的秩 $2$ 丛，通过粘合可以构造 $S^2$ 上的丛。但更直接的例子是：$S^2$ 上的 rank-$2$ 丛 $E_k$ 由粘合映射 $z \mapsto \mathrm{diag}(z^k, z^{-k})$（$z \in S^1$）构造，其第一 Chern 类为 $c_1(E_k) = k \cdot g + (-k) \cdot g = 0$，第二 Chern 类为 $c_2(E_k) = k^2$（由 splitting principle 计算）。然而，在 K-理论中：</p>
+
+<p>$[E_k] - 2[\mathbf{1}] \in \tilde{K}^0(S^2)$</p>
+
+<p>Chern 特征计算给出 $\mathrm{ch}(E_k) = 2 + 0 + k^2 \cdot \frac{g^2}{2!}$... 但 $g^2 = 0$ 在 $H^4(S^2) = 0$ 中。因此 $\mathrm{ch}(E_k) = (2, 0)$，与 $\mathrm{ch}(2[\mathbf{1}]) = (2, 0)$ 相同。这意味着 $[E_k] = 2[\mathbf{1}]$ 在 $K^0(S^2)$ 中！</p>
+
+<p>换言之，尽管 $E_k$ 和 $E_0 = \mathbf{1} \oplus \mathbf{1}$ 作为向量丛不同构（因为 $c_2(E_k) = k^2 \neq 0 = c_2(E_0)$），它们在 $K^0(S^2)$ 中代表相同的类。这清楚地表明 K-理论不是向量丛的同构不变量的完全集合——它是比 Chern 类更"粗"的不变量。</p>
+
+<h4>六、失效条件与适用边界</h4>
+
+<p>使用 K-理论计算时，需注意以下失效条件：</p>
+
+<p><strong>1. 空间条件。</strong>标准表示定理 $K^0(X) = [X, \mathbb{Z} \times BU]$ 要求 $X$ 是紧 Hausdorff 空间（或 CW 复形）。对非紧空间，如 $\mathbb{R}^n$，需使用紧支集 K-理论 $K_c^0(X)$，此时 $K_c^0(\mathbb{R}^n) \cong \mathbb{Z}$（由 Thom 同构），而非 $K^0(\mathbb{R}^n) \cong \mathbb{Z}$（因为 $\mathbb{R}^n$ 可缩）。</p>
+
+<p><strong>2. Chern 特征的适用条件。</strong>整系数的 Chern 特征映射 $\mathrm{ch}: K^0(X) \to H^{\mathrm{even}}(X; \mathbb{Z})$ 一般不是同构。它仅在张量 $\mathbb{Q}$ 后成为同构（对有限 CW 复形）。整系数情形的核由可分元素组成，例如在 $K^0(\mathbb{CP}^n)$ 中，元素 $x^k/k!$（$x = [L]-[\mathbf{1}]$）属于 $\ker(\mathrm{ch})$ 当且仅当 $k < n$ 时不成立——实际上 $\mathrm{ch}$ 的像由 $\{e^x$ 的截断$\}$ 张成，在整系数水平上需要除以阶乘。</p>
+
+<p><strong>3. 谱序列的收敛性。</strong>Atiyah-Hirzebruch 谱序列 $E_2^{p,q} = H^p(X; K^q(\mathrm{pt}))$ 对有限维 CW 复形在有限页收敛。但对无限维空间（如无穷维 Grassmann 流本身），谱序列可能不收敛或需要额外的收敛性条件。论文未给出统一数值处理此类情况。</p>
+
+<p><strong>4. 实系数与复系数的混淆。</strong>Bott 周期性 $K^0(X) \cong K^2(X)$ 仅对复 K-理论成立。实 K-理论 $KO$ 的周期性为 8：$KO^n(X) \cong KO^{n+8}(X)$。将复 K-理论的结论直接搬到实情形是错误的。</p>
+
+<p>综上，本节通过 $S^2$、$S^1$、$\mathbb{CP}^n$ 的具体计算展示了 K-理论的操作流程，通过对照表明确了其在广义上同调理论家族中的位置，并通过 $E_k$ 的例子揭示了 K-理论作为不变量的精度极限。这些计算与 Atiyah-Singer (1968) 中指标定理的框架直接对应：K-理论提供了指标问题的自然表述环境，而 Chern 特征与上同调的联系则将解析指标转化为可计算的拓扑量。</p>

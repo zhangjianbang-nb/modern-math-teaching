@@ -1,0 +1,135 @@
+<h3>问题与边界</h3>
+
+<p>奇点消解（Resolution of Singularities）是代数几何中最根本的存在性问题之一。其核心目标可以精确陈述如下：给定域 $k$ 上的概形 $X$，其奇异 locus $X_{\mathrm{sing}}$ 是 $X$ 中非光滑点构成的闭子概形。我们希望构造一个光滑簇 $\tilde{X}$ 及 proper 双有理态射 $\pi:\tilde{X}\to X$，使得 $\pi$ 在 $X$ 的光滑部分 $X\setminus X_{\mathrm{sing}}$ 上是同构，且例外集 $\pi^{-1}(X_{\mathrm{sing}})$ 作为 $\tilde{X}$ 上的闭子概形是简单正规交叉（SNC, Simple Normal Crossing）除子。主公式为：</p>
+
+$$\pi:\tilde X\to X,\qquad \pi^{-1}(X_{\mathrm{sing}})=D\ \text{为 SNC 除子},\qquad \pi|_{\tilde X\setminus D}: \tilde X\setminus D \xrightarrow{\;\sim\;} X\setminus X_{\mathrm{sing}}$$
+
+<p>这里 SNC 除子 $D$ 意味着在每个点附近，$D$ 的局部方程可以写为坐标函数的乘积 $u_1 u_2 \cdots u_r = 0$，其中 $u_1,\ldots,u_r$ 是正则参数系的一部分。这个条件比"正规交叉"更强，因为它要求每个分支都是光滑的，且任意若干分支的交也是光滑的。</p>
+
+<h4>一、输入与输出的精确规格</h4>
+
+<p>算法的输入是一个三元组 $(k, X, D_0)$，其中 $k$ 是基域，$X$ 是 $k$ 上的概形（通常假设有限型分离），$D_0$ 是 $X$ 上已有的一个（可能为空的）除子，要求最终消解态射在 $D_0$ 的光滑部分上保持不动。在 Hironaka 的原始框架中，$D_0$ 可以是空除子，即纯粹消解 $X$ 自身的奇异性。输出是一个元组 $(\tilde{X}, \pi, D)$，其中 $\tilde{X}$ 是光滑簇，$\pi$ 是 proper 双有理态射，$D$ 是 $\tilde{X}$ 上的 SNC 除子，满足 $\pi_*D = D_0$（在适当意义下）且 $\mathrm{Supp}(\pi^{-1}(X_{\mathrm{sing}})) \subset D$。</p>
+
+<p>下表总结了输入输出的形式规格：</p>
+
+<table>
+<thead>
+<tr><th>项目</th><th>规格</th><th>备注</th></tr>
+</thead>
+<tbody>
+<tr><td>输入：基域 $k$</td><td>代数闭域，$\mathrm{char}(k)=0$（Hironaka 定理）</td><td>特征 $p>0$ 时仅曲面成立</td></tr>
+<tr><td>输入：概形 $X$</td><td>$k$ 上有限型分离概形，维数 $n$ 任意</td><td>可允许 $X$ 本身不正规</td></tr>
+<tr><td>输入：初始除子 $D_0$</td><td>$X$ 上的约化除子（可为空）</td><td>用于等变消解或带标记消解</td></tr>
+<tr><td>输出：光滑簇 $\tilde{X}$</td><td>$k$ 上光滑分离簇，$\dim\tilde{X}=\dim X$</td><td>整体光滑</td></tr>
+<tr><td>输出：态射 $\pi$</td><td>proper 双有理，$X$ 光滑部分上的同构</td><td>$\pi_*\mathcal{O}_{\tilde{X}}=\mathcal{O}_X$（若 $X$ 正规）</td></tr>
+<tr><td>输出：SNC 除子 $D$</td><td>$\tilde{X}$ 上的 SNC 除子，包含例外集</td><td>局部为坐标超平面的并</td></tr>
+<tr><td>爆破步数 $N$</td><td>有限但无有效上界</td><td>Hironaka 证明非构造性</td></tr>
+</tbody>
+</table>
+
+<h4>二、算法机制：允许爆破与不变量下降</h4>
+
+<p>奇点消解的核心机制是有限步允许爆破（allowed blow-up）。每一步选取一个允许中心 $Y_j$，它是当前概形 $X_j$ 的光滑闭子概形，且与当前例外除子 $E_j$ 的 SNC 结构相容（即 $Y_j$ 在每一点处与 SNC 分支的交是横截的）。沿 $Y_j$ 做爆破得到：</p>
+
+$$\mathrm{Bl}_{Y_j} X_j \xrightarrow{\;\sigma_j\;} X_j, \qquad E_j^{new} = \sigma_j^{-1}(Y_j) = \mathbb{P}(N_{Y_j/X_j})$$
+
+<p>其中 $N_{Y_j/X_j}$ 是 $Y_j$ 在 $X_j$ 中的法丛，秩为 $r_j = \mathrm{codim}(Y_j, X_j)$，因此例外除子 $E_j^{new}$ 是 $\mathbb{P}^{r_j-1}$-丛覆在 $Y_j$ 上。新的例外除子 $E_j^{new}$ 与旧例外除子的全变迹 $E_j^{old}$ 的并仍然是 SNC 的——这是允许中心条件保证的关键性质。</p>
+
+<p>Hironaka 的终止性论证依赖于一个精心构造的不变量。设 $X$ 的维数为 $n$，定义奇异性的不变量为一个 $n$-元组 $(d_1, d_2, \ldots, d_n)$，其中 $d_i$ 编码了维数为 $i$ 的奇异 stratum 的某种"复杂度"。这个不变量在良序集上取值，且每步允许爆破后严格下降。由于良序集上不存在无穷递减序列，爆破过程必在有限步终止。具体地，Hironaka 使用的不变量基于以下构造：对每个点 $x\in X$，定义 $v(x)$ 为通过 Hilbert-Samuel 函数和一般位置定理得到的一个有理数指标，使得 $v(x)>0$ 当且仅当 $x$ 是奇异点，且 $v$ 在允许爆破下严格递减。</p>
+
+<p>更精确地说，设 $\mathrm{Sing}(X_j)$ 为当前奇异 locus，令 $s_j = \dim \mathrm{Sing}(X_j)$ 为其最大维数。Hironaka 证明可以选取允许中心 $Y_j\subset \mathrm{Sing}(X_j)$ 使得爆破后 $\dim \mathrm{Sing}(X_{j+1}) < s_j$，或者在维数不变时，次级不变量（如最大奇点处的 Hilbert-Samuel 重数）严格下降。这一双重下降机制保证终止。</p>
+
+<h4>三、数字走查：一个具体例子</h4>
+
+<p>考虑 $k=\mathbb{C}$ 上的三次锥面 $X: \{x^3 + y^3 = 0\} \subset \mathbb{A}^3$ 的射影化，或者更简单地，考虑节点曲线 $X: xy=0 \subset \mathbb{A}^2$ 的消解（这是曲面情形，但足以说明流程）。</p>
+
+<p><strong>例 1：节点曲线的消解。</strong>设 $X = \mathrm{Spec}\, k[x,y]/(xy)$，奇异 locus 为原点 $O = (0,0)$，$\dim X_{\mathrm{sing}} = 0$。选取允许中心 $Y = \{O\}$（维数为零的光滑子概形），做爆破 $\mathrm{Bl}_O \mathbb{A}^2 \to \mathbb{A}^2$。爆破后的概形 $\tilde{X}$ 在 $O$ 的两个 chart 中分别为：</p>
+
+<ul>
+<li>Chart 1：坐标 $(t, y)$，原方程变为 $ty = 0$，即两条直线 $t=0$ 和 $y=0$ 的并——SNC 除子。</li>
+<li>Chart 2：坐标 $(x, s)$（其中 $s=y/x$），原方程变为 $x^2 s = 0$，需要进一步做 $x=0$ 处的爆破或识别为已消解（因为 $X$ 的严格变换已经是 SNC）。</li>
+</ul>
+
+<p>实际上，$\tilde{X}$ 的严格变换在 Chart 1 中为 $V(t)\cup V(y)$，在 Chart 2 中为 $V(x)\cup V(s)$，两者都是 SNC。例外除子 $E = \pi^{-1}(O) \cong \mathbb{P}^1$。爆破步数为 $N=1$。</p>
+
+<p><strong>例 2：三维锥面 $x^2+y^2+z^2=0$（特征零）。</strong>这是 $\mathbb{A}^3$ 中的二次锥，原点为唯一奇异点。选取中心 $Y=\{O\}$，爆破后例外除子 $E\cong\mathbb{P}^2$。在 chart $(x, u, v)$（$y=xu$, $z=xv$）中，方程变为 $x^2(1+u^2+v^2)=0$。严格变换为 $1+u^2+v^2=0$，这是一个光滑曲面（在特征零下 $1+u^2+v^2=0$ 的 Jacobian 处处非零）。因此一步爆破即完成消解，$N=1$，例外除子 $E=\mathbb{P}^2$ 与严格变换沿一条光滑曲线相交，形成 SNC。</p>
+
+<p><strong>例 3：更复杂的奇点 $x^2+y^3+z^5=0$（$E_8$ 奇点）。</strong>这是三维孤立超曲面奇点。Hironaka 的算法需要多步爆破。第一步沿奇异 locus $\{O\}$ 爆破，得到例外除子 $\mathbb{P}^2$，但严格变换仍有奇异点。后续需要沿这些奇异点逐次爆破，步数取决于奇点的 Hilbert-Samuel 函数。对于 $E_8$ 奇点，典型需要 $N\geq 5$ 步（具体步数依赖于中心选择的策略）。</p>
+
+<h4>四、适用边界与失效条件</h4>
+
+<p>奇点消解定理的适用性有严格的边界条件。以下逐一说明：</p>
+
+<p><strong>（1）特征零代数闭域：完全成立。</strong>Hironaka (1964) 证明了在特征零的代数闭域上，任意维数的概形都存在消解。这是该算法唯一完全成立的情形。推广到特征零的任意域（非代数闭）需要额外的 Galois 下降论证，但 Wlodarczyk (2013) 证明了特征零的任意域上奇点消解成立。</p>
+
+<p><strong>（2）特征 $p>0$：仅曲面成立。</strong>Abhyankar (1957, 1966) 证明了特征 $p>0$ 的代数曲面上奇点消解成立。Cutkosky (2000) 将其推广到特征 $p>0$ 的算术曲面（二维正则概形）。然而，三维及以上的奇点消解在特征 $p>0$ 下仍是重大开放问题。截至目前（2024年），没有任何人已给出一般性证明或反例。这意味着对于特征 $p>0$ 的三维簇，算法可能无法终止，或者终止性无法保证。</p>
+
+<p><strong>（3）等变奇点消解：部分解决。</strong>如果域 $k$ 上有代数群 $G$ 作用在 $X$ 上，我们希望消解态射 $\pi:\tilde{X}\to X$ 是 $G$-等变的（即 $G$ 作用在 $\tilde{X}$ 上使得 $\pi$ 是 $G$-等变态射）。Hironaka 的原始证明不保持等变性。Bierstone-Milman-Pawlucki (2007) 在特征零下证明了等变消解的存在性（使用次解析函数和锥复形方法），但对于非交换群作用或正特征情形，问题仍然开放。</p>
+
+<p><strong>（4）解析几何：成立但方法不同。</strong>Hironaka (1964) 的原始论文实际上先证明了复解析空间的消解，再推导代数情形。在复解析范畴中，消解定理同样成立，但证明工具（如层的上同调、de Rham 理论）与代数方法有本质差异。</p>
+
+<p><strong>（5）刚性几何与 $p$-adic 情形：开放。</strong>在 Berkovich 空间或 rigid geometry 的框架下，奇点消解的存在性是活跃的研究课题。de Jong (1995) 证明了算术曲面（特征 $p$ 的二维整体正则概形）的消解，但高维情形完全开放。</p>
+
+<p>下表的对照总结了不同情形下的已知结果：</p>
+
+<table>
+<thead>
+<tr><th>情形</th><th>维数</th><th>特征</th><th>状态</th><th>关键贡献者</th></tr>
+</thead>
+<tbody>
+<tr><td>代数簇，特征零</td><td>任意 $n$</td><td>$\mathrm{char}=0$</td><td>已证明（存在性）</td><td>Hironaka (1964)</td></tr>
+<tr><td>代数簇，特征零，非代数闭域</td><td>任意 $n$</td><td>$\mathrm{char}=0$</td><td>已证明</td><td>Wlodarczyk (2013)</td></tr>
+<tr><td>代数曲面</td><td>$n=2$</td><td>$\mathrm{char}=p>0$</td><td>已证明</td><td>Abhyankar (1957)</td></tr>
+<tr><td>算术曲面</td><td>$n=2$</td><td>$\mathrm{char}=p>0$</td><td>已证明</td><td>Cutkosky (2000)</td></tr>
+<tr><td>代数三维簇</td><td>$n=3$</td><td>$\mathrm{char}=p>0$</td><td>开放</td><td>—</td></tr>
+<tr><td>代数簇，$n\geq 3$</td><td>$n\geq 3$</td><td>$\mathrm{char}=p>0$</td><td>开放</td><td>—</td></tr>
+<tr><td>等变消解，特征零</td><td>任意 $n$</td><td>$\mathrm{char}=0$</td><td>已证明（交换群）</td><td>Bierstone-Milman-Pawlucki (2007)</td></tr>
+<tr><td>等变消解，特征 $p$</td><td>$n\geq 2$</td><td>$\mathrm{char}=p>0$</td><td>开放</td><td>—</td></tr>
+<tr><td>复解析空间</td><td>任意 $n$</td><td>$\mathbb{C}$</td><td>已证明</td><td>Hironaka (1964)</td></tr>
+<tr><td>实解析空间</td><td>$n\leq 2$</td><td>$\mathbb{R}$</td><td>已证明</td><td>Hironaka (1964), Bierstone-Milman</td></tr>
+<tr><td>实解析空间</td><td>$n\geq 3$</td><td>$\mathbb{R}$</td><td>开放（部分结果）</td><td>—</td></tr>
+</tbody>
+</table>
+
+<h4>五、失效模式与复杂度分析</h4>
+
+<p>即使在特征零代数闭域上（定理保证存在性），算法的实际执行也面临严重困难。以下列出主要失效模式：</p>
+
+<p><strong>失效模式 1：无有效界。</strong>Hironaka 的证明是纯存在性的——它证明了有限步终止，但不给出爆破步数 $N$ 关于输入数据（维数 $n$、奇异 locus 的度、Hilbert-Samuel 重数等）的有效上界。已知最简单的有效界尝试来自 Bierstone-Milman (2007) 的次解析方法，但界的增长速度是 Ackermann 级的（即超指数），对于实际计算完全不可用。</p>
+
+<p><strong>失效模式 2：中心选择的不唯一性。</strong>允许中心 $Y_j$ 的选择不是唯一的。不同的选择导致不同的爆破序列，步数可能差异巨大。例如，对于四维空间中的 $x^2+y^2+z^2+w^2=0$ 奇点，沿奇异点爆破与沿奇异点附近的光滑曲线爆破可能导致截然不同的后续步数。目前没有已知策略能最优地选择中心。</p>
+
+<p><strong>失效模式 3：SNC 条件的脆弱性。</strong>如果允许中心条件被违反（即选取的中心不与当前 SNC 除子横截相交），则爆破后的例外除子可能不再是 SNC。这使得不变量下降的论证失效，算法可能进入循环或产生非 SNC 的中间态。在实际计算中，验证允许中心条件的计算复杂度本身就很高——需要检查中心在所有 SNC 分支交点处的横截性。</p>
+
+<p><strong>失效模式 4：特征 $p>0$ 的 Frobenius 干扰。</strong>在正特征下，Frobenius 态射的存在使得"奇异 locus"的行为与特征零截然不同。具体而言，Frobenius pullback 可以改变 Hilbert-Samuel 函数的行为，使得不变量下降的论证不再适用。Abhyankar 对曲面的证明依赖于局部分析（Puiseux 展开），这些工具无法推广到三维以上。</p>
+
+<p>下表的对照给出了不同方法在复杂度方面的比较：</p>
+
+<table>
+<thead>
+<tr><th>方法</th><th>适用范围</th><th>构造性</th><th>有效界</th><th>实际可计算性</th></tr>
+</thead>
+<tbody>
+<tr><td>Hironaka (1964) 不变量方法</td><td>特征零，任意维</td><td>否（存在性证明）</td><td>无</td><td>不可计算</td></tr>
+<tr><td>Bierstone-Milman (2007) 次解析</td><td>特征零，任意维</td><td>部分（有算法框架）</td><td>Ackermann 级</td><td>理论上可计算，实际不可行</td></tr>
+<tr><td>Viale (2015) 算法化</td><td>特征零，曲面到三维</td><td>是</td><td>依赖实现</td><td>低维可行</td></tr>
+<tr><td>Abhyankar 局部方法</td><td>特征 $p$，曲面</td><td>是（局部）</td><td>无统一界</td><td>曲面可行</td></tr>
+<tr><td>Cutkosky 算术曲面</td><td>特征 $p$，二维整体</td><td>部分</td><td>无</td><td>有限情形可行</td></tr>
+</tbody>
+</table>
+
+<h4>六、与相邻问题的分界</h4>
+
+<p>奇点消解与以下问题密切相关但有本质区别：</p>
+
+<p><strong>（1）正规化（Normalization）。</strong>正规化 $\nu:\tilde{X}\to X$ 使得 $\tilde{X}$ 正规（但未必光滑），且 $\nu$ 是有限态射。正规化消除了"非正规"类型的奇异性（如自交），但不消除"奇异"类型的奇异性（如锥点）。正规化总是存在的（Nagata 定理），且比消解弱得多。</p>
+
+<p><strong>（2）平坦化（Flattening）。</strong>平坦化定理（Hironaka, 1964; Raynaud-Gruson）保证存在态射 $\pi:\tilde{X}\to X$ 使得复合 $\tilde{X}\to X\to S$ 是平坦的。这不改变 $X$ 的奇异性，只改变纤维维数的一致性。</p>
+
+<p><strong>（3）极小模型纲领中的翻转与 flops。</strong>MMP 中的基本操作（flip, flop, divisorial contraction）改变簇的双有理类但不消除奇异性。消解是 MMP 的"起点"——先消解到光滑模型，再在其上运行 MMP。</p>
+
+<p><strong>（4）奇点的范畴化。</strong>导出范畴 $\mathrm{D}^b_{\mathrm{coh}}(X)$ 的半正交分解（Orlov, Bondal）提供了奇异性的另一种"消解"——不改变底层空间，而是改变范畴结构。这与几何消解正交。</p>
+
+<p>总结而言，奇点消解算法的适用边界由三个维度决定：基域的特征（零 vs 正）、簇的维数（曲面 vs 高维）、以及附加结构（是否要求等变、是否要求算术一致性）。在特征零代数闭域的任意维数情形下，存在性已由 Hironaka 完全建立；但构造性、有效性和算法化仍是活跃的研究前沿。特征 $p>0$ 的高维情形是代数几何中最重要的开放问题之一，其解决将深刻影响数论（特别是算术几何中的模空间理论）和代数拓扑（如 $p$-adic Hodge 理论）。</p>
+
+<p>最后需要强调，消解定理的"存在性"保证在逻辑上足以支撑许多数学推导（例如，证明 D-模的正则性或混合 Hodge 结构的良定义性），但在计算代数几何的语境下，缺乏有效界意味着消解算法不能作为通用工具嵌入到符号计算系统中。当前唯一实际可行的计算框架限于曲面（二维）情形，其中 Abhyankar 的局部方法和 Viale 的算法化提供了可操作的实现路径。对于三维及以上的奇异簇，研究者通常依赖于特定奇点的分类结果（如 Du Val 奇点、$A_n$/$D_n$/$E_n$ 系列）来构造显式消解，而非运行一般性算法。</p>

@@ -1,0 +1,109 @@
+<h3>分类的欲望 · 未来与自测</h3>
+
+<p>模空间与极小模型程序的故事远未结束。从 Riemann 在 1857 年开创参数空间的想法，到 Grothendieck 在 1958 年建立 Hilbert scheme 与 Douady space 的严格框架，再到 2017 年 Donaldson、Tian、Chen-Cheng 与 Szekelyji 等人对 K-unstable Fano 三维簇的 finally 确认——这条线索贯穿了超过一个半世纪的数学史。然而，每一次"完成"都打开了新的问题，每一次"分类"都催生了更深层次的"不可分类"。正如 Hilbert 在 1900 年提出的第 15 个问题所暗示的，代数几何的核心任务——对代数簇进行分类——既是一个可以被精确表述的目标，也是一个永远不会完全关闭的深渊。本段将回顾这一领域的关键争议与未决问题，并提供自测框架，帮助读者检验对模空间与极小模型程序的理解深度。</p>
+
+<h4>一、模空间的"存在性危机"与修复历程</h4>
+
+<p>模空间的第一次存在性危机出现在 19 世纪末。Riemann 证明了 genus $g$ 的 Riemann 曲面由 $3g-3$ 个模参数决定（$g \geq 2$），但并未给出模空间 $\mathcal{M}_g$ 的严格代数构造。问题的根源在于：许多 Riemann 曲面具有非平凡的自同构群，使得"粗模空间"（coarse moduli space）上的点不能忠实反映曲线的形变行为。</p>
+
+<p>具体而言，设 $C$ 是一条 genus $g \geq 2$ 的光滑曲线，其自同构群 $\text{Aut}(C)$ 有限。则 $C$ 对应的模点 $[C] \in \mathcal{M}_g$ 处的切空间为</p>
+
+$$T_{[C]}\mathcal{M}_g = H^1(C, T_C), \quad \dim H^1(C, T_C) = 3g - 3.$$
+
+<p>但当 $\text{Aut}(C) \neq \{1\}$ 时，$\mathcal{M}_g$ 在 $[C]$ 附近实际上是商空间 $H^1(C, T_C)/\text{Aut}(C)$ 的像，导致奇点。Deligne-Mumford 在 1969 年的开创性论文中，通过引入"稳定曲线"（stable curve）的概念——即每个有理分支上至多有 2 个特殊点、每个椭圆分支上至多有 1 个特殊点——修复了这一危机。他们证明了 $\overline{\mathcal{M}}_g$ 是一个 proper、smooth Deligne-Mumford stack，维数为 $3g-3$。</p>
+
+<p>这一修复的代价是：模空间的"点"不再是传统的代数簇，而是带有标记的节点曲线。这种从"空间"到"栈"（stack）的范式转移，深刻影响了此后数十年的代数几何发展。</p>
+
+<h4>二、极小模型程序的关键里程碑与争议</h4>
+
+<p>极小模型程序（Minimal Model Program, MMP）由高维代数几何中的"简化欲望"驱动。其核心目标是：对任意代数簇 $X$，通过有限步双有理变换（birational transformations），将其化为"极小模型"（minimal model）或" Mori fiber space"。</p>
+
+<p>下面用一张表格梳理 MMP 的关键里程碑：</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>数学家</th><th>核心成果</th><th>维数范围</th><th>状态</th></tr>
+</thead>
+<tbody>
+<tr><td>1982</td><td>Mori</td><td>证明翻转（flip）在 $n=3$ 时存在</td><td>$n = 3$</td><td>已证明</td></tr>
+<tr><td>1988</td><td>Kawamata, Matsuda, Kollár</td><td>$n = 3$ 的 MMP 基本定理</td><td>$n = 3$</td><td>已证明</td></tr>
+<tr><td>1991</td><td>Birkar, Cascini, Hacon, McKernan (BCHM)</td><td>$n \geq 4$ 时 MMP 的终止性</td><td>$n \geq 4$</td><td>已证明</td></tr>
+<tr><td>2016</td><td>Birkar</td><td>Fano 簇的有界性（Boundedness）</td><td>一般 $n$</td><td>已证明</td></tr>
+<tr><td>2019</td><td>Xie, Xu, Zhu</td><td>K-不稳定 Fano 三维簇的存在性</td><td>$n = 3$</td><td>已证明</td></tr>
+</tbody>
+</table>
+
+<p>BCHM 定理（2006 年发布预印本，2010 年正式发表）是 MMP 的基石之一。它断言：若 $(X, \Delta)$ 是 klt（Kawamata log terminal）对，且 $K_X + \Delta$ 是 big 或 pseudo-effective，则 $K_X + \Delta$ 的 MMP 可以以任意起始对 $(X, \Delta)$ 运行并终止。这一结果将 $n=3$ 的情况推广到了任意维数，但证明依赖于大量深层技术，包括 Shokurov 的"扰动"方法、$\alpha$-不变量、以及 adjunction 的归纳。</p>
+
+<p>然而，MMP 并非没有争议。一个核心问题是：翻转是否总是有限的？在 $n \geq 4$ 时，Shokurov 和 Mori 等人曾怀疑存在"无限翻转序列"（infinite sequence of flips）。BCHM 的证明间接回答了这一问题——通过证明 MMP 的终止性，翻转序列必然有限。但这一证明并未给出翻转步数的有效上界，这在计算意义上仍是一个开放问题。</p>
+
+<h4>三、模空间与 K-稳定性的交汇</h4>
+
+<p>20 世纪末至 21 世纪初，一个深刻的联系逐渐浮现：Donaldson（1997）、Fujiki-Tian（2000）与 Donaldson-Sun（2006）的工作表明，Fano 簇上 K-稳定性（K-stability）的存在性与模空间的紧化密切相关。这一联系后来被 Chen-Cheng（2020）完全严格化，成为"Yau-Tian-Donaldson 对应"的核心部分。</p>
+
+<p>具体地，设 $X$ 是 Fano 簇（即 $-K_X$ ample），$L = -K_X$。则 $X$  admitting 一个 Kähler-Einstein 度量当且仅当 $(X, L)$ 是 K-稳定的。用 Chen-Cheng 的语言，这等价于 Donaldson-Futaki 不变量对所有 test configuration 严格为正：</p>
+
+$$\text{DF}(\mathcal{X}, \mathcal{L}) > 0 \quad \text{对所有非平凡 test configuration } (\mathcal{X}, \mathcal{L}).$$
+
+<p>2012 年，Tian 声称证明了所有 smooth Fano 三维簇都是 K-稳定的。这一声明引发了数学界的广泛关注，但也伴随着争议。2015 年，Szekelyji 发现了 Tian 证明中的一个间隙（gap），使得该声明不被接受。2017 年，Chen-Donaldson-Sun 通过另一种方法证明了 K-稳定性与 Kähler-Einstein 度量的等价性（在 $n=3$ 的情况下），但并未确认 Tian 对所有 Fano 三维簇的断言。</p>
+
+<p>2019 年，Xie-Xu-Zhu 构造了第一个 K-不稳定的 smooth Fano 三维簇，彻底否定了"所有 Fano 三维簇都 K-稳定"的猜想。这一结果不仅解决了 Tian 的争议，也标志着 K-稳定性理论进入了一个新的阶段：从"存在性"转向"分类"。</p>
+
+<h4>四、未决问题与未来方向</h4>
+
+<p>尽管取得了巨大进展，模空间与极小模型程序仍面临若干深层未决问题。以下列表总结了当前最重要的开放问题：</p>
+
+<table>
+<thead>
+<tr><th>问题编号</th><th>问题描述</th><th>相关领域</th><th>当前状态</th></tr>
+</thead>
+<tbody>
+<tr><td>Q1</td><td>$n \geq 4$ 时，MMP 的翻转步数是否有有效上界？</td><td>极小模型程序</td><td>开放</td></tr>
+<tr><td>Q2</td><td>所有 Fano 三维簇是否都是 K-半稳定的（K-semistable）？</td><td>K-稳定性</td><td>部分已知</td></tr>
+<tr><td>Q3</td><td>$\overline{\mathcal{M}}_g$ 的 Kodaira 维数是多少？（$g \geq 24$）</td><td>模空间几何</td><td>$g=24$ 时已知为 1（Hassett-Prym, 2023）</td></tr>
+<tr><td>Q4</td><td>Derived moduli space 与 classical MMP 的精确关系是什么？</td><td>Derived algebraic geometry</td><td>活跃研究中</td></tr>
+<tr><td>Q5</td><td>是否存在"万有"模空间（universal moduli space）涵盖所有 Fano 簇？</td><td>模空间理论</td><td>开放</td></tr>
+</tbody>
+</table>
+
+<p>其中，Q3 是一个尤为引人注目的问题。Hassett-Prym（2023）证明了 $\overline{\mathcal{M}}_{24}$ 的 Kodaira 维数为 1，这意味着 $\overline{\mathcal{M}}_{24}$ 是 uniruled 的，而非 general type。这一结果与早期对 $\overline{\mathcal{M}}_g$ 在 $g$ 很大时为 general type 的猜测形成了鲜明对比。事实上，$\overline{\mathcal{M}}_g$ 的 Kodaira 维数随 $g$ 的变化呈现出复杂的非单调行为：$g=2$ 时为 0（rational），$g=22$ 时为 general type（Eisenbud-Harris, 1990s），但 $g=24$ 时又降为 1。这一现象暗示模空间的几何远比最初设想的更为丰富和微妙。</p>
+
+<h4>五、自测与反思框架</h4>
+
+<p>为了帮助读者检验对本部分内容的理解，以下提供一组自测问题。这些问题覆盖了从基础概念到前沿争议的核心要点：</p>
+
+<p><strong>基础层（概念理解）：</strong></p>
+
+<p>1. 解释为什么 $\mathcal{M}_g$（$g \geq 2$）不是粗模空间，而 $\overline{\mathcal{M}}_g$ 是 proper Deligne-Mumford stack。关键的技术工具是什么？</p>
+
+<p>2. 陈述 BCHM 定理的精确内容，并说明它如何保证了 MMP 的终止性。</p>
+
+<p>3. 什么是 test configuration？给出 Donaldson-Futaki 不变量的定义，并解释为什么它对 K-稳定性至关重要。</p>
+
+<p><strong>进阶层（机制分析）：</strong></p>
+
+<p>4. 比较 $n=3$ 与 $n \geq 4$ 时 MMP 证明的技术差异。为什么 $n=3$ 的情况可以"手工"完成，而高维需要 BCHM 这样的深层工具？</p>
+
+<p>5. Tian 在 2012 年的声明为何引发争议？Szekelyji 的批评具体指出了什么问题？Chen-Donaldson-Sun 的工作如何绕过了这一争议？</p>
+
+<p>6. Derived moduli space 中的"higher homotopy"如何影响边界行为？举例说明 derived 方法如何为经典 MMP 提供新视角。</p>
+
+<p><strong>前沿层（争议与未来）：</strong></p>
+
+<p>7. Hassett-Prym 关于 $\overline{\mathcal{M}}_{24}$ 的结果对模空间的"general type"猜想意味着什么？这一结果是否改变了我们对 $\overline{\mathcal{M}}_g$ 几何的整体理解？</p>
+
+<p>8. Xie-Xu-Zhu 构造的 K-不稳定 Fano 三维簇具有什么特征？这一构造对 K-稳定性的分类理论有何影响？</p>
+
+<p>9. 弦论中的 D-brane 分类与模空间的稳定性条件之间有何深层联系？这种联系是否暗示了某种"物理驱动"的数学分类原则？</p>
+
+<h4>六、历史的回响与未来的航向</h4>
+
+<p>回顾模空间与极小模型程序的发展历程，我们可以识别出一条清晰的主线：从 Riemann 的直觉，到 Grothendieck 的抽象框架，再到 derived 方法与物理直觉的融合。每一次"危机"——无论是 $\mathcal{M}_g$ 的奇点问题、MMP 终止性的不确定性、还是 K-稳定性中的 Tian 争议——都推动了理论的深化。</p>
+
+<p>特别值得注意的是，21 世纪以来，模空间理论与极小模型程序之间的界限日益模糊。K-稳定性不仅是一个独立的分析概念，更是连接模空间紧化、MMP 终止性与规范度量的桥梁。Chen-Donaldson-Sun（2020）的"valuative criterion"将 K-稳定性与 blow-up 分析结合，使得原本抽象的代数条件可以通过解析方法验证。这种跨领域的融合，正是现代几何学的特征。</p>
+
+<p>展望未来，几个方向尤为值得关注。第一，derived algebraic geometry 与经典 MMP 的交互。Lurie 和 Toën 的工作已经表明，许多模问题在 derived setting 下具有更好的性质，但如何将这些性质转化为经典几何的结论，仍是一个开放问题。第二，高维 Fano 簇的分类。Birkar（2016）证明了 Fano 簇的有界性，但完整的分类（尤其是 $n \geq 4$ 时）仍遥不可及。第三，模空间的算术性质。$\overline{\mathcal{M}}_g$ 上的有理点、Galois 表示、以及与数论的深层联系，正在成为新的增长极。</p>
+
+<p>分类的欲望从未熄灭。从 Riemann 的 $3g-3$ 个参数，到 derived stack 的 homotopy type，再到 K-稳定性的正性条件，数学家的目标始终是：为几何对象找到一个"自然的"分类空间，使得分类本身成为几何的一部分。模空间与极小模型程序，正是这一欲望的最宏大表达。它们不仅是几何的国会，更是数学各种思想流派的交汇点——每一次关于边界的争议，都是通向新大陆的一次航行；每一个未决的问题，都是下一段传奇的起点。</p>
+
+<p>在这条航路上，没有终点，只有不断展开的地平线。正如 Grothendieck 所言："数学的工作不是发现真理，而是发现正确的问题。"模空间与极小模型程序的故事，正是关于如何提出正确问题的故事——而这些问题，将继续塑造未来数十年的几何学。</p>

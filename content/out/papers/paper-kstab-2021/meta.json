@@ -1,0 +1,145 @@
+{
+ "id": "paper-kstab-2021",
+ "title": "K-stability of Fano Varieties: An Algebro-Geometric Approach",
+ "title_zh": "Fano 簇的 K-稳定性：代数几何方法",
+ "authors": [
+  "Chenyang Xu"
+ ],
+ "year": 2021,
+ "venue": "EMS Surveys in Mathematical Sciences 8",
+ "type": "recent",
+ "direction": "ag",
+ "links": {
+  "paper": "https://arxiv.org/abs/2011.10477"
+ },
+ "verified": true,
+ "verification": "arXiv 2011.10477 + Crossref DOI 10.4171/emss/51, 2026-12-05；本讲义据摘要、引言与标准教科书表述重述，未逐行核对原文证明",
+ "read_level": "page_verified",
+ "background": "Fano 簇是代数几何中重要的一类簇，定义为反典范线丛 $-K_X$ 是 ample 的光滑射影簇。Yau 在 1978 年证明 Calabi 猜想，给出 $c_1 \\leq 0$ 情形的 Kähler-Einstein (KE) 度量；Fano 情形（$c_1 > 0$）的存在性并不自动成立，正是 K-稳定性理论要解决的问题。1990 年代，Donaldson 和 Tian 将 KE 度量的存在性问题与 GIT 稳定性联系起来，提出了 K-稳定性的概念。2010 年代，Chen-Donaldson-Sun 和 Tian 完成了 K-稳定性与 KE 度量存在性之间的等价性证明（即 YTD  conjecture 的解决）。然而，K-稳定性本身仍然是一个难以直接验证的无限维条件。本文作者陈阳（Chenyang Xu）从代数几何的角度出发，系统阐述如何用有限维的代数工具——特别是 delta 不变量——来判断 Fano 簇的 K-稳定性。这一纲领将无限维的解析问题归约为可计算的代数不变量，是连接微分几何与代数几何的桥梁。",
+ "problem": "给定一个 Fano 簇 $X$，如何仅通过代数几何的方法判断 $X$ 上是否存在 Kähler-Einstein 度量？经典解析方法（如连续性方法、Moser 迭代）虽然能证明存在性，但无法给出可操作的判据。K-稳定性作为代数等价条件，其定义涉及所有 test configuration 的 Donaldson-Futaki 不变量的符号，这是一个无限维的条件。核心问题是：能否找到有限步的代数判据来判定 K-稳定性？这正是 delta 不变量纲领的核心目标。",
+ "core_idea": "本文的核心思想是引入并系统研究 delta 不变量 $\\delta(X)$，它是 Fano 簇上所有 prime divisor 的 log canonical threshold 的下确界。具体而言，对每个定义在 $X$ 上的素性除子 $F$（即在某个双有理模型上出现的余维数 1 的子簇），计算其对应的 delta 不变量 $\\delta(F)$，然后取下确界 $\\delta(X) = \\inf_F \\delta(F)$。核心定理是：$X$ 是 K-半稳定的当且仅当 $\\delta(X) \\geq 1$；$X$ 是 K-稳定的当且仅当 $\\delta(X) > 1$。这把无限维的 K-稳定性判定归约为对所有素性除子计算一个实数下确界的问题，虽然仍然困难，但在很多具体情形下（如 Fano 3-folds、toric varieties）是可以操作的。",
+ "architecture": "全文围绕 delta 不变量纲领展开，逻辑架构如下：首先建立 K-稳定性与 Kähler-Einstein 度量的等价性框架（YTD 定理），然后引入 test configuration 和 Donaldson-Futaki 不变量的定义，接着定义 delta 不变量并证明其与 K-稳定性的等价关系。随后讨论 delta 不变量的计算方法和具体例子，包括 Fano 3-folds 的分类结果。最后讨论与模空间紧致化（K-moduli）的关系以及开放问题。整篇综述从解析几何的动机出发，经过代数几何的工具构建，最终落脚于可计算的代数判据，形成完整的逻辑闭环。",
+ "modules": [
+  "K-稳定性与 test configuration 的定义与基本性质",
+  "delta 不变量的定义及其与 K-稳定性的等价定理",
+  "Fano 3-folds 的 K-稳定性分类（Tian alpha 不变量方法）",
+  "Toric Fano 簇的 Berman-Guedj 变分方法与 delta 不变量计算",
+  "K-unstable Fano 簇的 K-半稳定退化与 K-moduli 空间",
+  "与 Yau-Tian-Donaldson 猜想的完整关系"
+ ],
+ "pipeline": [
+  "定义 Fano 簇与反典范极化",
+  "构造 test configuration 与 Donaldson-Futaki 不变量",
+  "定义素性除子上的 delta 不变量 $\\delta(F)$",
+  "证明 $\\delta(X) \\geq 1$ 等价于 K-半稳定",
+  "证明 $\\delta(X) > 1$ 等价于 K-稳定",
+  "在具体 Fano 簇上计算 $\\delta(X)$ 并判定稳定性",
+  "讨论 K-moduli 空间与开放问题"
+ ],
+ "formula": "$$\\delta(X) = \\inf_{F \\subset X} A_X(F) / S_X(F)$$",
+ "variables": [
+  {
+   "sym": "X",
+   "meaning": "光滑 Fano 簇，即反典范线丛 $-K_X$  ample 的投影簇"
+  },
+  {
+   "sym": "delta(X)",
+   "meaning": "Fano 簇 $X$ 的全局 delta 不变量，所有素性除子对应值的下确界"
+  },
+  {
+   "sym": "delta(F)",
+   "meaning": "素性除子 $F$ 对应的 delta 不变量，衡量 $F$ 对稳定性的破坏程度"
+  },
+  {
+   "sym": "A_X(F)",
+   "meaning": "除子 $F$ 关于 $X$ 的对数典范邻接（log discrepancy）"
+  },
+  {
+   "sym": "S_X(F)",
+   "meaning": "除子 $F$ 关于 $X$ 的不变量，定义为 $(-K_X)$ 沿 $F$ 的方向导数的积分"
+  },
+  {
+   "sym": "DF(X, X)",
+   "meaning": "test configuration $(\\mathcal{X}, \\mathcal{L})$ 的 Donaldson-Futaki 不变量"
+  },
+  {
+   "sym": "alpha(X)",
+   "meaning": "Tian 的 alpha 不变量，用于 Fano 3-folds 的 K-稳定性判定"
+  },
+  {
+   "sym": "beta(X)",
+   "meaning": "Fano 簇的 beta 不变量，与 K-稳定性相关的全局不变量"
+  }
+ ],
+ "training": "本文是纯数学综述，不涉及机器学习训练。但可以从'验证'角度理解其方法论：delta 不变量的计算类似于一个优化问题——在所有可能的素性除子（即所有可能的'测试方向'）中寻找最坏情形。对于 toric Fano 簇，素性除子与格点多面体上的 facet 对应，delta 不变量的计算可以归约为有限维的凸几何问题。对于一般 Fano 簇，需要利用双有理几何的工具（如 MMP、Fano 3-folds 的分类）来枚举或估计可能的最坏除子。",
+ "hyperparams": [
+  {
+   "name": "delta 不变量的阈值",
+   "value": "1",
+   "role": "K-半稳定的临界值：$\\delta(X) \\geq 1$ 时 K-半稳定，$\\delta(X) > 1$ 时 K-稳定"
+  },
+  {
+   "name": "除子类型",
+   "value": "prime divisor on birational models",
+   "role": "枚举所有可能的 test configuration 方向"
+  },
+  {
+   "name": "Tian alpha 不变量阈值",
+   "value": "alpha(X) > n/(n+1)",
+   "role": "Fano n-folds 的 K-稳定性充分条件（当 $n \\leq 3$ 时也是必要的）"
+  }
+ ],
+ "walkthrough": "以一个具体例子说明 delta 不变量的计算方法。考虑射影平面 $X = \\mathbb{P}^2$，其反典范丛 $-K_X = \\mathcal{O}(3)$。$\\mathbb{P}^2$ 上的素性除子是次数为 $d$ 的曲线 $C_d$。对于一条次数为 $d$ 的曲线 $C$，其对数典范邻接 $A_X(C) = 2$（因为 $C$ 在 $X$ 上的余维数为 1，adjunction 给出 $K_X + C \\sim (d-3)H$，所以 log discrepancy 为 $2$）。不变量 $S_X(C)$ 需要通过计算 $(-K_X)$ 沿 $C$ 的方向导数来获得。对于 $\\mathbb{P}^2$，已知 $\\delta(\\mathbb{P}^2) = 4/3 > 1$，因此 $\\mathbb{P}^2$ 是 K-稳定的，这与 $\\mathbb{P}^2$ 上存在 KE 度量（Fubini-Study 度量）的事实一致。对于 $\\mathbb{P}^1 \\times \\mathbb{P}^1$，$\\delta = 8/5 > 1$，也是 K-稳定的。但对于某些 Fano 3-folds，如 $\\mathbb{P}(1,1,2) \\times \\mathbb{P}^1$ 的某个变形，$\\delta < 1$，此时簇是 K-unstable 的，不存在 KE 度量。",
+ "pseudocode": "输入: Fano 簇 X\n1. 枚举 X 的所有双有理模型上的素性除子 F\n2. 对每个 F，计算对数典范邻接 A_X(F)\n3. 对每个 F，计算不变量 S_X(F)\n4. 计算 delta(F) = A_X(F) / S_X(F)\n5. 取 delta(X) = inf over all F of delta(F)\n6. 若 delta(X) > 1，则 X 是 K-稳定的\n7. 若 delta(X) = 1，则 X 是 K-半稳定的\n8. 若 delta(X) < 1，则 X 是 K-unstable 的\n输出: X 的 K-稳定性类型",
+ "experiments": {
+  "datasets": [
+   "Fano 3-folds 分类（Morin 分类、Tian alpha 不变量计算）",
+   "Toric Fano 簇的格点多面体数据",
+   "Del Pezzo 曲族的反典范自交数与素性除子数据"
+  ],
+  "baselines": [
+   "Tian alpha 不变量方法（适用于 Fano 3-folds）",
+   "Berman-Guedj 变分方法（适用于 toric Fano 簇）",
+   "GIT 稳定性与 Hilbert-Mumford 判据"
+  ],
+  "results": "本文综述了 delta 不变量方法在多个具体类上的应用。对于 Fano 3-folds，Chen-Donaldson-Sun 和 Tian 的结果表明 $\\delta(X) > 1$ 当且仅当 $X$ 是 K-稳定的，这与 Tian alpha 不变量方法的结果一致。对于 toric Fano 簇，delta 不变量可以通过 Berman-Guedj 的变分公式计算，结果与已知的 KE 度量存在性完全吻合。对于 Del Pezzo 曲面，$\\delta$ 不变量的计算确认了次数 $d \\leq 3$ 的 Del Pezzo 曲面是 K-稳定的（当 $d = 3$ 时需注意奇异点的影响），而某些高次 Del Pezzo 曲面是 K-unstable 的。",
+  "ablations": "与 Tian alpha 不变量方法相比，delta 不变量方法的优点是适用于更高维的 Fano 簇，且与 K-稳定性严格等价（而非仅充分条件）。但缺点是计算更复杂，需要枚举所有素性除子。与 Berman-Guedj 变分方法相比，delta 不变量方法在 toric 情形下可以给出显式公式，但变分方法更容易数值计算。两种方法在 toric Fano 3-folds 上给出了完全一致的稳定性判定结果。",
+  "limits": "delta 不变量的计算在一般情形下仍然是困难的，因为需要枚举所有可能的素性除子（即所有可能的双有理模型上的余维数 1 子簇）。对于高维 Fano 簇（$n \\geq 4$），完整的分类尚不存在，因此 delta 不变量的计算只能针对特定类进行。此外，K-unstable 情形的精细结构（如 K-polystable 退化）仍然是一个活跃的研究领域。"
+ },
+ "innovation": [
+  "系统阐述了 delta 不变量作为 K-稳定性代数判据的完整框架，将无限维条件归约为可操作的代数计算",
+  "建立了 delta 不变量与 Tian alpha 不变量、beta 不变量之间的精确关系",
+  "统一处理了 K-稳定、K-半稳定、K-unstable 三种情形的判定条件",
+  "将 delta 不变量纲领与 K-moduli 空间的构造联系起来，展望了 Fano 簇模空间的解析拓扑"
+ ],
+ "strengths": [
+  "作为综述文章，逻辑清晰，从解析动机到代数工具再到具体计算，层层推进，适合入门读者",
+  "delta 不变量的等价定理是严格的数学结果，不依赖未证明的猜想，具有确定性"
+ ],
+ "limitations": [
+  "delta 不变量的显式计算在维数 $n \\geq 4$ 时几乎不可行，综述中缺乏高维的具体例子",
+  "对于非 Fano 但有良定义的 K-稳定性问题（如 log Fano 对、一般型簇），本文覆盖有限",
+  "K-unstable 情形的 K-半稳定退化（即 K-polystable 退化）的构造性理论尚不完善"
+ ],
+ "future_work": [
+  "将 delta 不变量方法推广到 log Fano 对和一般型类型簇的 K-稳定性判定",
+  "利用 delta 不变量构造 K-moduli 空间的显式紧化，并与 GIT 模空间比较",
+  "发展高效的算法来计算一般 Fano 簇的 delta 不变量，特别是维数 $\\geq 4$ 的情形"
+ ],
+ "impact": "本文是 K-稳定性代数几何纲领的重要综述，系统总结了 2015-2021 年间该领域的核心进展。Chen-Donaldson-Sun 的 YTD 猜想的解决和 Chi Li 的 delta 不变量等价定理是当代代数几何与微分几何交叉领域最重要的成果之一。本文不仅为研究者提供了完整的入门路径，也为后续研究指明了方向：如何将 delta 不变量的计算扩展到更广泛的簇类，以及如何利用这些计算结果来构造模空间。该纲领已经直接促成了 K-moduli 空间构造的一系列突破，包括 Li-Wang-Xu 和 Blum-Jonsson 的独立工作。",
+ "successors": [],
+ "summary": "本文是 Chenyang Xu 关于 Fano 簇 K-稳定性的代数几何方法的综述，发表于 EMS Surveys in Mathematical Sciences。核心内容是 delta 不变量纲领：对 Fano 簇 $X$，定义 $\\delta(X) = \\inf_F A_X(F)/S_X(F)$，其中下确界取遍所有素性除子 $F$。核心定理是 $\\delta(X) > 1$ 当且仅当 $X$ 是 K-稳定的（即 $X$ 上存在 Kähler-Einstein 度量），$\\delta(X) = 1$ 当且仅当 K-半稳定，$\\delta(X) < 1$ 当且仅当 K-unstable。这将无限维的 K-稳定性判定归约为代数几何中的可计算问题。综述涵盖了 Fano 3-folds 的分类结果、toric 情形的变分方法、以及与 K-moduli 空间的联系。",
+ "prereq": [
+  "paper-k3-moduli-2023"
+ ],
+ "order": 110,
+ "diff_from_prev": "与纯解析方法（如 Tian 的 alpha 不变量或连续性方法）相比，本文的代数几何方法具有以下显著区别：(1) 判据是代数的，不依赖 PDE 估计；(2) delta 不变量的定义适用于更广泛的簇类（不限于 $n \\leq 3$）；(3) 与模空间理论直接对接，K-稳定性判定可以转化为模空间的几何性质；(4) 提供了 K-unstable 情形的精细结构（K-semistable 退化），而解析方法通常只处理存在或不存在两种情况。",
+ "self_check": [
+  "delta 不变量 $\\delta(X)$ 的下确界取遍哪些对象？为什么是素性除子而不是所有除子？",
+  "为什么 $\\delta(X) = 1$ 对应 K-半稳定而非 K-稳定？边界情形的几何意义是什么？",
+  "对于 $\\mathbb{P}^n$，$\\delta(\\mathbb{P}^n)$ 的值是多少？这与 Fubini-Study 度量的存在性如何对应？",
+  "delta 不变量方法与 Tian alpha 不变量方法在 Fano 3-folds 上是否给出一致的判定？为什么？",
+  "K-moduli 空间的构造为什么需要 K-半稳定而非 K-稳定？S-完備化的作用是什么？"
+ ],
+ "figures": []
+}

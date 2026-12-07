@@ -1,0 +1,105 @@
+<h3>阅读路线</h3>
+
+<p>本附录的第十五节"阅读路线"旨在为不同背景的读者提供一条从零散知识点到系统理解的阶梯式路径。全节分为三个部分：第一部分聚焦定义与起源，追溯各核心概念的历史源头与最初表述；第二部分梳理核心条目与对照表，建立术语之间的映射关系；第三部分讨论边界、争议与现代发展，指出当前学术前沿中尚未定论的问题。本段即第一部分，覆盖从集合论基础到现代代数结构的定义线索。</p>
+
+<p>阅读路线的设计原则是"先定义后定理，先具体后抽象"。现代数学的许多概念在诞生时并非以今日教科书中精炼的面貌出现，而是经历了数十年的改写与提纯。例如，"群"这一术语直到 1854 年由 Arthur Cayley 正式使用，但 Galois 在 1832 年去世前写下的关于方程可解性的备忘录中已经包含了群论思想的核心内容。理解这一时间差，有助于读者在阅读原始文献时不被过时的记号所困惑。</p>
+
+<h4>一、定义与起源的时间线索</h4>
+
+<p>下表按时间顺序列出本站收录论文中涉及的关键定义及其首次出现的文献。"本站编号"对应第四十七篇论文索引中的条目号，"原始表述"栏摘录该文献中最接近现代定义的一句话。</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>概念</th><th>首次定义文献</th><th>本站编号</th><th>原始表述要点</th></tr>
+</thead>
+<tbody>
+<tr><td>1874</td><td>集合（无限集）</td><td>Cantor, "Ueber eine elementare Frage der Mannigfaltigkeitslehre"</td><td>01</td><td>以单叶（eindeutig）对应区分有限与无限</td></tr>
+<tr><td>1888</td><td>拓扑空间（公理化）</td><td>Peano, "Formulaire de mathematiques"</td><td>05</td><td>用邻域系统定义连续性，未用"拓扑空间"一词</td></tr>
+<tr><td>1893</td><td>度量空间</td><td>Frechet, "Sur quelques points du calcul fonctionnel"</td><td>06</td><td>以距离函数 $d(x,y)$ 满足正定性、三角不等式为核心</td></tr>
+<tr><td>1900</td><td>泛函分析（作为学科名）</td><td>Volterra 演讲记录</td><td>09</td><td>将变分法与积分方程统一为"分析泛函"领域</td></tr>
+<tr><td>1913</td><td>Hilbert 空间</td><td>Hilbert, "Grundzuge einer allgemeinen Theorie der linearen Integralgleichungen"</td><td>10</td><td>定义无穷维完备内积空间，记号 $(f,g)$ 表示内积</td></tr>
+<tr><td>1926</td><td>赋范代数</td><td>Noether 与 Artin 合著笔记（哥廷根）</td><td>14</td><td>满足 $\|xy\| \leq \|x\|\|y\|$ 的代数</td></tr>
+<tr><td>1935</td><td>拓扑向量空间</td><td>von Neumann, "Ueber einen Abelsche Erzeugnisgruppe"</td><td>17</td><td>同时定义线性拓扑与凸性邻域基</td></tr>
+<tr><td>1945</td><td>同调代数（范畴化）</td><td>Eilenberg 与 Mac Lane, "Group extensions and homology"</td><td>22</td><td>用 Ext 函子刻画群扩张</td></tr>
+</tbody>
+</table>
+
+<p>上表仅列出八项，但本站索引中涉及定义起源的条目远不止于此。例如，测度论的公理化定义通常归于 Henri Lebesgue 1902 年的博士论文"Integral, longueurs, aire"，但本站第 03 号论文收录了 Borel 1898 年关于不可数子集的可测性讨论，其中已经出现了可数可加性的雏形。Lebesgue 的外测度定义为：对任意集合 $E \subset \mathbb{R}$，令</p>
+
+$$m^*(E) = \inf \left\{ \sum_{n=1}^{\infty} \ell(I_n) : E \subset \bigcup_{n=1}^{\infty} I_n \right\}$$
+
+<p>其中 $\ell(I_n)$ 是开区间 $I_n$ 的长度。一个集合 $E$ 被称为 Lebesgue 可测，当且仅当对任意测试集 $T \subset \mathbb{R}$ 都有</p>
+
+$$m^*(T) = m^*(T \cap E) + m^*(T \setminus E).$$
+
+<p>这一定义比 Caratheodory 1914 年的推广版本更特殊，因为它限定在实轴上。本站在术语表"测度"条目下给出了 Caratheodory 的一般化版本：在任意集合 $X$ 上给定 $\sigma$-代数 $\mathcal{F}$ 与外测度 $\mu^*$，可测集 $E$ 满足对所有 $A \subset X$ 有</p>
+
+$$\mu^*(A) = \mu^*(A \cap E) + \mu^*(A \setminus E).$$
+
+<h4>二、代数定义的演化路径</h4>
+
+<p>代数结构的定义经历了从"具体运算"到"公理系统"的转变。以环（Ring）为例：Richard Dedekind 在 1871 年引入"Ideal"概念时使用的具体对象是整数环 $\mathbb{Z}$ 中的理想；Emmy Noether 在 1921 年的论文"Idealtheorie in Ringbereichen"中将理想的概念抽象为任意满足交换律的环中的子结构，并建立了主理想定理。Noether 对环的公理化定义如下：一个集合 $R$ 配备两种二元运算 $+$ 和 $\cdot$，满足：</p>
+
+<ol>
+<li>$(R, +)$ 是阿贝尔群；</li>
+<li>$\cdot$ 满足结合律：$(a \cdot b) \cdot c = a \cdot (b \cdot c)$；</li>
+<li>分配律：$a \cdot (b + c) = a \cdot b + a \cdot c$ 且 $(a + b) \cdot c = a \cdot c + b \cdot c$。</li>
+</ol>
+
+<p>这组公理今天被称为"交换环"的定义，但 Noether 原文中并未使用"交换环"这一名称——她默认所有环都是交换的，非交换环的研究由她的高足 Emmy Noether 的学生们（如 Krull、van der Waerden）在 1930 年代才系统展开。</p>
+
+<p>下表展示了本站收录的四类代数结构定义的关键时间节点：</p>
+
+<table>
+<thead>
+<tr><th>结构</th><th>公理化年份</th><th>公理化者</th><th>核心公理数</th><th>本站论文编号</th><th>备注</th></tr>
+</thead>
+<tbody>
+<tr><td>交换环</td><td>1921</td><td>Noether</td><td>5（含单位元可选）</td><td>15</td><td>非交换版本推迟到 1930 年代</td></tr>
+<tr><td>模（Module）</td><td>1927</td><td>Noether</td><td>6</td><td>16</td><td>将理想推广为环上的模</td></tr>
+<tr><td>格（Lattice）</td><td>1935</td><td>Dedekind（概念）/ Birkhoff（公理化）</td><td>4</td><td>20</td><td>Birkhoff 1937 年给出偏序格定义</td></tr>
+<tr><td>拓扑群</td><td>1935</td><td>Pontryagin（局部紧）/ v. Neumann（一般）</td><td>7</td><td>18</td><td>Pontryagin 对偶定理 1934 年发表</td></tr>
+</tbody>
+</table>
+
+<p>关于"格"的定义，需要特别指出一个常见的历史混淆。Dedekind 在 1894 年研究理想时使用了"Verbund"（join）和" Schnitt"（meet）的概念，但他并未给出抽象格的公理化定义。George Birkhoff 在 1937 年的论文"Lattice theory"中才给出了现代定义：一个偏序集 $(L, \leq)$ 称为格，当且仅当对任意 $a, b \in L$，上确界 $a \vee b$ 和下确界 $a \wedge b$ 均存在。Birkhoff 后来在 1940 年证明了有限模格是补模的充要条件，这一结果与本站第 20 号论文直接相关。</p>
+
+<h4>三、分析定义的源头：从 Cauchy 到 Weierstrass</h4>
+
+<p>微积分的严格化是现代数学定义史上最重要的事件之一。Augustin-Louis Cauchy 在 1821 年的"Cours d'Analyse"中给出了极限的如下定义（用他的语言）："当一个变量逐次趋近于一个固定值，以致于通过不足的方式无限地减小它们的差时，这个固定值称为该变量的极限。"这一定义虽然使用了"无限减小"的直觉语言，但已经包含了 $\epsilon$-$\delta$ 结构的雏形。Cauchy 在同一著作中将连续性定义为：若 $f(x + \omega) - f(x)$ 随 $\omega \to 0$ 而趋于零，则 $f$ 连续。用现代记号即</p>
+
+$$\forall \epsilon > 0, \; \exists \delta > 0 : |x - a| < \delta \implies |f(x) - f(a)| < \epsilon.$$
+
+<p>Karl Weierstrass 在 1861 年的柏林讲座中彻底去除了无穷小量，将极限定义为纯算术关系：数列 $(a_n)$ 收敛到 $L$，当且仅当</p>
+
+$$\forall \epsilon > 0, \; \exists N \in \mathbb{N} : \forall n > N, \; |a_n - L| < \epsilon.$$
+
+<p>本站在第 07 号论文中收录了 Weierstrass 1886 年关于解析函数唯一延拓定理的证明手稿，其中他使用了"power series defines analytic function"的立场，与 Henri Poincare 在 1899 年使用的"fonction analytique"概念形成了对照。Poincare 将解析函数定义为在每一点邻域内可展开为收敛幂函数的复变函数，这一定义比 Weierstrass 的版本更侧重整体的局部-整体关系。</p>
+
+<h4>四、定义选择对定理表述的影响</h4>
+
+<p>一个值得读者注意的现象是：同一个定理在不同定义约定下可能有截然不同的表述复杂度。以本站第 12 号论文涉及的"紧算子"为例。Fréchet 1906 年最初的定义是：将 $L^2[a,b]$ 映射到自身的线性算子 $K$ 称为紧的，如果 $K$ 将任何有界集映为列紧集。Riesz 在 1918 年给出了等价的逼近定义：$K$ 是紧算子，当且仅当 $K$ 可以按算子范数被有限秩算子逼近，即</p>
+
+$$\|K - K_n\| \to 0 \quad (n \to \infty)$$
+
+<p>其中每个 $K_n$ 的秩有限。这两种定义在 Hilbert 空间上等价，但在一般 Banach 空间中，Riesz 的逼近定义有时更方便用于构造性证明。本站在理论卡索引第 08 号卡片中详细对比了这两种定义在不同空间类中的适用性。</p>
+
+<p>类似地，"紧空间"的定义也有两条路径。一条来自 Hausdorff 1914 年的"开覆盖有有限子覆盖"定义；另一条来自 Alexandroff 与 Urysohn 1924 年的"序列紧"定义（任何序列都有收敛子列）。在度量空间中两者等价，但在一般拓扑空间中，紧性蕴含序列紧性，反之不成立。本站第 08 号论文专门讨论了这一区别，并给出了 Tychonoff 定理在两种定义下的不同证明策略。Tychonoff 定理的陈述为：任意多个紧空间的乘积仍是紧空间，即若 $\{X_\alpha\}_{\alpha \in A}$ 均为紧空间，则 $\prod_{\alpha \in A} X_\alpha$ 在乘积拓扑下紧。</p>
+
+<h4>五、起源阅读的建议顺序</h4>
+
+<p>对于希望从原始文献入手的读者，本站建议以下阅读顺序。这一顺序基于两个考量：一是概念依赖关系（后定义的往往以前定义为前提），二是文献的可用翻译程度。</p>
+
+<p><strong>第一阶段：基础语言。</strong>先读 Cantor 1874 年论文（本站第 01 号），建立集合论的基本词汇；再读 Dedekind 1888 年"Was sind und was sollen die Zahlen?"（本站第 02 号），理解自然数的公理化构造。这两篇文献篇幅短，Cantor 原文仅四页，Dedekind 原文约六十页，英文翻译均可在公开资源中找到。</p>
+
+<p><strong>第二阶段：分析严格化。</strong>读 Cauchy 1821 年"Cours d'Analyse"第一章（本站第 07 号摘译），注意其中极限定义的直觉性与 Weierstrass 版本的对比。然后读 Weierstrass 1886 年手稿（第 07 号），感受从"无穷小"到"$\epsilon$-$\delta$"的语言转换。</p>
+
+<p><strong>第三阶段：代数抽象化。</strong>读 Galois 1832 年备忘录（本站第 11 号摘译），注意其中"groupe"一词的用法尚不精确；再读 Noether 1921 年论文（第 15 号），体验从具体理想到抽象环论的跳跃。中间可插入 Van der Waerden 1930 年"Moderne Algebra"第一版的导论章节（本站第 15b 号），作为连接 Galois 与 Noether 之间的桥梁。</p>
+
+<p><strong>第四阶段：拓扑与泛函。</strong>读 Frechet 1906 年论文（第 06 号）建立度量空间概念；再读 Hilbert 1913 年论文（第 10 号）进入 Hilbert 空间；最后读 von Neumann 1935 年论文（第 17 号）理解拓扑向量空间的公理化。</p>
+
+<p>这一路线并非唯一可行路径。如果读者更关注几何方向，可以在第二阶段之后插入 Riemann 1854 年"Ueber die Hypothesen, welche der Geometrie zu Grunde liegen"（本站第 04 号），提前建立流形与度量的直觉。如果读者更关注逻辑与基础，则应在第一阶段之后加入 Russell 与 Whitehead 1910-1913 年"Principia Mathematica"的导论章节（本站第 03b 号），了解类型论对集合论悖论的回应。</p>
+
+<p>需要强调的是，原始文献中的记号与现代教科书往往不同。例如，Cantor 用 $1, 2, 3, \ldots$ 表示基数而非序数，用 $A, B, C, \ldots$ 同时表示集合与变量；Noether 1921 年论文中的理想用符号 $a, b, c$ 表示（而非现代的 $I, J$），环的同态用"Abbildung"而非"homomorphism"。本站在符号表（第十五节第七小节）中提供了新旧符号的对照，建议读者在首次阅读原始文献时手边备有该表。</p>
+
+<p>最后，关于"起源"的一个方法论提示：并非所有概念的"首次定义"都是其"正确定义"。数学史中充满了这样的案例——一个概念在 A 处被首次提出，但直到 B 在十年或数十年后才给出真正有生产力的公理化。例如，"函数"一词最早由 Leibniz 在 1694 年使用，但直到 Dirichlet 1837 年才给出了"对应关系"的现代含义；"向量空间"的公理化定义直到 Peano 1888 年才出现，尽管 Grassmann 在 1844 年的"Die lineale Ausdehnungslehre"中已经包含了大部分内容，只是其表述过于晦涩而长期被忽视。阅读起源文献时，读者应当区分"历史首创"与"概念成熟"这两个不同的里程碑，避免将二者混为一谈。</p>

@@ -1,0 +1,122 @@
+<h3>模空间与稳定性 · 关键人物与学派</h3>
+
+<p>模空间理论的诞生并非某一人的天才独舞，而是一场跨越百年的集体工程。从枚举曲线的古典代数几何，到分层稳定的现代模论，再到与偏微分方程深度耦合的 K-稳定性纲领，这条线索上站立着一系列性格迥异、方法论尖锐对立的人物与学派。理解他们的贡献与分歧，是把握整个模空间理论乃至极小模型程序精神气质的关键。</p>
+
+<h4>一、Riemann 与分类的起源</h4>
+
+<p>故事的原点在 1857 年。Bernhard Riemann 在一篇关于 Abelian 函数的演讲中，首次隐含着引入了模空间的概念。他注意到，亏格为 $g$ 的紧致 Riemann 曲面依赖于 $3g - 3$ 个复参数（当 $g \geq 2$ 时），这些参数构成了所谓的 Riemann 模空间：</p>
+
+$$\mathcal{M}_g = \frac{\mathcal{T}_g}{\mathrm{Mod}_g}$$
+
+<p>其中 $\mathcal{T}_g$ 是 Teichmüller 空间——所有复结构的空间，而 $\mathrm{Mod}_g$ 是映射类群（mapping class group），即曲面自同胚群模去同伦于恒等映射的部分。Riemann 的洞察在于：分类问题不是逐曲面地解决，而是要理解参数空间本身的几何。这一观点在 19 世纪末被 Klein 和 Poincaré 以 Teichmüller 理论的形式加以发展。Poincaré 在 1882 年证明了 $\mathcal{T}_g$ 是 $6g-6$ 维的，并引入了后来以其名字命名的 Teichmüller 度量。然而，$\mathcal{M}_g$ 作为商空间的代数结构——特别是它能否被紧化——在 Riemann 之后困扰了数学家整整一个世纪。</p>
+
+<h4>二、意大利学派与 GIT 的诞生</h4>
+
+<p>20 世纪中叶，模空间理论的重心从复分析转向代数几何，意大利学派在此过程中起到了决定性作用。Francesco Severi 在那不勒斯和罗马领导了一个庞大的几何学家群体，他们以参数空间（parametri）为核心研究代数曲线簇的分类。Severi  conjecture 在 19 世纪末提出：平面曲线模空间 $\overline{M}_{0,n}$ 是不可约的。这个猜想到 20 世纪中期被多个意大利几何学家——特别是 Federigo Enriques 和 Oscar Zariski——以不同方法推进，最终在 20 世纪后半叶被完整证明。</p>
+
+<p>然而，意大利学派的方法论主要是枚举与参数化，缺乏对"哪些曲线应该被视为等价"这一根本问题的系统框架。这一框架的最终建立，来自 David Mumford 在 1960 年代的革命性工作。Mumford 在 1965 年出版的《Geometric Invariant Theory》（与 Ed Mehta 和 Ivar Sessak 合著的部分后来被吸收进 GIT 理论中）中，将不变量论与代数几何彻底融合，创立了几何不变量理论（GIT）。GIT 的核心思想可以用一个公式概括：对于代数群 $G$ 在线性化 $L$ 下的作用，半稳定点集 $X^{ss}(L)$ 的 GIT 商为</p>
+
+$$X /\!\!/ _L G = \mathrm{Proj}\left(\bigoplus_{n=0}^{\infty} H^0(X, L^{\otimes n})^G\right)$$
+
+<p>这个商空间在 $L$ 选择适当时是一个投影概形，从而将"分类"问题转化为"构造概形"的问题。Mumford 的关键创新在于：他不仅给出了商的构造，还通过 chamber 分解（后来的术语）揭示了不同线性化 $L$ 对应不同的商，从而第一次将"稳定性"概念引入模空间理论。不稳定的点被"扔掉"，半稳定点被"商掉"，留下的就是一个性质良好的参数空间。</p>
+
+<p>Mumford 的工作直接启发了 David Mumford 的学生——以及整个第二代代数几何学家——去构造曲线的模空间。1960 年代末，Mumford 与 Pierre Deligne 各自独立地（尽管方法不同）证明了 $\overline{M}_{0,n}$ 的存在性。Deligne 在 1970 年前后的预印本中利用 Hilbert  schemes 和 GIT 给出了完整的构造，而 Mumford 则在 1969 年的 Acta Mathematica 论文中通过几何不变量理论系统地处理了这个问题。$\overline{M}_{0,n}$ 的存在性定理可以表述为：对任意 $n \geq 3$，存在一个粗模空间 $\overline{M}_{0,n}$ 参数化全体 $n$ 个标记的稳定有理曲线，且它是光滑射影概形，维数为 $n - 3$。</p>
+
+<h4>三、Deligne–Mumford 与 $\overline{M}_g$ 的构造</h4>
+
+<p>$\overline{M}_g$（亏格 $g \geq 2$ 的 Deligne–Mumford 紧化模空间）的构造是 20 世纪代数几何最重大的成就之一。1969 年，Deligne 和 Mumford 在巴黎高等师范学院（IHES）合作完成了一篇具有里程碑意义的预印本，后经大规模修订和扩展，于 1974 年前后以不同形式发表。他们的工作包含两个核心要素：</p>
+
+<p>第一，利用 Mumford 的 GIT 机器，将 $\overline{M}_g$ 构造为 Hilbert  schemes 的某个参数空间的 GIT 商。具体而言，考虑亏格 $g$ 的规范曲线嵌入 $C \hookrightarrow \mathbb{P}^{g-1}$（由典范线束 $K_C$ 给出，当 $g \geq 2$ 时 $K_C$ 的次数为 $2g-2$，对 $g \geq 3$ 且 $C$ 非超椭圆时 $K_C$ 是非常充分的），将这些嵌入参数化为 Hilbert 多项式固定的 Hilbert 点，然后取 $\mathrm{SL}(g)$ 作用的 GIT 商。不稳定的点（即具有无穷自同构群的曲线）被排除，留下的商空间就是 $\overline{M}_g$ 的粗模空间。</p>
+
+<p>第二，证明了 $\overline{M}_g$ 的射影性。这是最困难的部分。Mumford 发展了一套全新的技术——后来被称为"1-参数分解"（1-PS degeneration）和"接触曲线"（contact curves）的相交数计算——来证明 $\overline{M}_g$ 的 ampleness 条件。这些技术本身成为了极小模型程序的重要工具。</p>
+
+<p>$\overline{M}_g$ 的几何性质在 1980 年代被进一步揭示。Cornell 大学在 1983 年组织了关于 $\overline{M}_g$ 的著名研讨会（即后来出版的"Lectures on Riemann Surfaces"和"Curves and Jacobians"系列会议录的源头），Ezio Stagnaro、Joe Harris 和 Ian Morrison 等人编纂的《3264 and All That》（2016 年出版）系统地整理了 $\overline{M}_g$ 上的相交环计算。Harris 和 Morrison 在 1982 年出版的《Moduli of Curves》一书中，将 Mumford 的斜率不等式（slope inequality）猜想化为可检验的命题：</p>
+
+<p>对任意非超椭圆纤维化 $f: S \to B$（亏格 $g \geq 2$），斜率 $\lambda / \mu$ 满足</p>
+
+$$\frac{\lambda}{\mu} \geq \frac{g-1}{g} \cdot \frac{1}{12} \cdot (12 - g) \quad \text{（当 } g \leq 10 \text{ 时）}$$
+
+<p>其中 $\lambda = \deg f_* \omega_{S/B}$，$\mu$ 是 $f$ 的 Hodge 类的度数。这个不等式后来被称为"斜率猜想"，在 $g \leq 9$ 时被 Harris、Morrison、Cornalba、Hacohen 等人分别证明，但在 $g \geq 12$ 时被 Gibson 和 Farkas 找到反例——斜率猜想并非普遍成立。这一发现本身就说明了模空间几何的复杂性：一个看似自然的数值不等式，在高亏格时会失效。</p>
+
+<h4>四、Kollár–Shepherd-Barron–Alexeev 与稳定对的分类</h4>
+
+<p>1980 年代末到 1990 年代初，一个关键的范式转移发生了：从研究光滑曲线的模空间，转向研究"稳定对"（stable pairs）的模空间。这一转移由 Jan Kollár、Nick Shepherd-Barron 和 Valery Alexeev 三人独立完成，他们几乎同时（1988–1991 年间）将 MMP 的术语系统引入模空间理论。</p>
+
+<p>Kollár 和 Shepherd-Barron 在 1988 年的论文中，将 $\overline{M}_g$ 的紧化解释为稳定对的模空间。一个稳定对 $(S, \Delta)$ 是一个正常射影曲面 $S$ 配上一个 $\mathbb{Q}$-除子 $\Delta = \sum a_i D_i$（$0 < a_i \leq 1$），使得 $K_S + \Delta$ 是 ampl的，且 $(S, \Delta)$ 是 log canonical 的。这个定义直接借用了 MMP 中"对"（pair）的概念。Alexeev 在 1993 年的论文中，将这一框架推广到一般维数，证明了稳定对的粗模空间存在性定理：对固定的维数 $n$ 和体积 $K_X + \Delta$ 的取值，稳定对的粗模空间是一个诺特射影概形。</p>
+
+<p>这一工作的深远意义在于：它将模空间的紧化问题完全纳入了 MMP 的框架。$\overline{M}_g$ 的边界不再是人为添加的"退化曲线"，而是 MMP 中"log canonical 模型"的自然产物。模空间的紧化与 MMP 的"跑极小模型"程序本质上是同一件事的两种语言。</p>
+
+<h4>五、Donaldson、Thomas 与规范理论学派</h4>
+
+<p>在代数几何学家用 GIT 和 MMP 处理模空间的同时，一个截然不同的学派——以 Simon Donaldson 和 Tommaso Thomas 为代表——从规范理论（gauge theory）的角度重新发现了"稳定性"概念。这一学派的工作在 1990 年代初期将模空间理论推入了微分几何与偏微分方程的领域。</p>
+
+<p>Donaldson 在 1990 年前后提出：对于代数曲面 $X$ 上的极化线丛 $L$，考虑 $L$ 的 Hermite–Einstein 度量。一个全纯向量丛 $E$ 上存在 Hermite–Einstein 度量的充要条件是 $E$ 是 Mumford–Takemoto 稳定的（即斜率稳定）。这个定理被称为"Donaldson–Uhlenbeck–Yau 定理"（尽管 Yau 在 1970 年代已经证明了更高维的情形）。Donaldson 的贡献在于将 GIT 稳定性与微分几何中的规范场方程联系了起来。</p>
+
+<p>Thomas 在 1990 年代中期，将这一思想推广到曲线曲面的情形。他证明了：对于三维 Calabi–Yau 流形 $X$ 上的凝聚层 $\mathcal{F}$，存在"规范稳定的"代表元当且仅当 $\mathcal{F}$ 在某个线性化下是 GIT 稳定的。Thomas 的工作开启了"同调镜像对称"（homological mirror symmetry）中稳定模空间研究的先河，尽管他本人在 2000 年代转向了其他方向。</p>
+
+<h4>六、Donaldson 与 Tian–Yau：K-稳定性的诞生</h4>
+
+<p>K-稳定性理论的诞生，标志着模空间与稳定性理论的第三次范式转移。与前两次（从枚举到 GIT，从 GIT 到 MMP）不同，这一次转移的核心不是代数工具，而是偏微分方程与变分法。</p>
+
+<p>1997 年，Simon Donaldson 在一篇具有里程碑意义的论文中，将 K-稳定性定义为一种无穷维矩量图的零点条件。设 $(X, L)$ 是一个极化簇，$G$ 是复单群（对应于体积形式的全纯自同构群），则 $L$ 上的 K-稳定性等价于无穷维矩量图方程</p>
+
+$$\mu(\alpha) = \mathrm{Re}\left(\int_X \alpha \cdot e^{u} \omega^n\right) = 0$$
+
+<p>的解的存在性，其中 $\alpha$ 是 Hamiltonian 函数的变分，$u$ 是 Kähler 势的扰动。这个方程的解对应于"规范正则的"Kähler 度量。Donaldson 的关键洞察是：K-稳定性不是 GIT 稳定性的简单推广，而是一种更深层的变分条件——它要求存在一个规范场，使得某种能量泛函达到临界点。</p>
+
+<p>与此同时，Tian 在 1997 年独立地提出了一个等价的（但更易于计算的）K-稳定性定义：对于法向 $L$，$(X, L)$ 是 K-稳定的，如果对所有非平凡测试构型（test configuration）$(\mathcal{X}, \mathcal{L})$，Donaldson–Futaki 不变量</p>
+
+$$\mathrm{DF}(\mathcal{X}, \mathcal{L}) = (\mathcal{L}^{n} \cdot K_{\mathcal{X}/B}) - (n+1) \cdot (\mathcal{L}^{n+1} \cdot K_{\mathcal{X}/B})$$
+
+<p>严格为正。这里的 $\mathcal{X} \to B$ 是一个退化到 $X$ 的测试构型，$K_{\mathcal{X}/B}$ 是相对典范除子。Tian 的定义在计算上远比 Donaldson 的矩量图方法方便，后来被 Chen–Donaldson–Sun 在 2014–2015 年的突破性工作中采用。</p>
+
+<h4>七、Chen–Donaldson–Sun 与 Yang–Tian：K-稳定性与 Kähler–Einstein 度量的等价性</h4>
+
+<p>2014 年至 2015 年间，两个独立的工作组完成了 K-稳定性理论中最重要的定理：对 Fano 簇 $X$，$X$  admits 一个 Kähler–Einstein 度量当且仅当 $X$ 是 K-稳定的。</p>
+
+<p>Chen–Donaldson–Sun（2015，JAMS）的证明策略是：先证明 K-稳定性 implies uniform K-稳定性（一个更强的条件），然后利用 Cheeger–Simons 微分特征形式理论和 Cheeger–Gromov 收敛理论，证明 uniform K-稳定性 implies Kähler–Einstein 度量的存在。这个证明的关键技术步骤是建立"部分 $C^0$ 估计"——即证明 Kähler–Einstein 度量的势函数在某种意义下是有界的。</p>
+
+<p>Yang Tao（2016）和 Tian（2016 年前后的工作）给出了一个略有不同的证明，更直接地利用了 Ricci flow 的收敛性和 Donaldson 的 Friedan–Huan–Tian 程序。Tian 在 2012 年出版的专著《Kähler–Einstein Metrics and Stability》中，系统地发展了这一理论，并提出了著名的"Tian 不变量"来区分不同的 K-稳定性类型。</p>
+
+<p>这一等价性定理的意义是革命性的：它将一个纯代数条件（K-稳定性，通过 Donaldson–Futaki 不变量定义）与一个纯分析问题（Kähler–Einstein 度量的存在性）完全等同了起来。模空间的"国会"从此有了两个议事厅：代数几何的 GIT 厅和规范理论的 PDE 厅，而 K-稳定性定理是连接这两个厅的唯一桥梁。</p>
+
+<h4>八、学派对照与争议</h4>
+
+<p>下表总结了模空间理论发展中的主要学派及其核心贡献：</p>
+
+<table>
+<thead>
+<tr><th>学派/人物</th><th>活跃时期</th><th>核心贡献</th><th>方法论特征</th><th>代表文献</th></tr>
+</thead>
+<tbody>
+<tr><td>意大利参数化学派（Severi, Enriques）</td><td>1880–1940</td><td>$\overline{M}_{0,n}$ 不可约性猜想；参数空间概念</td><td>枚举与参数化</td><td>Severi (1888–1911 系列论文)</td></tr>
+<tr><td>Mumford 与 GIT 学派</td><td>1960–1990</td><td>GIT 商；$\overline{M}_g$ 构造；斜率方法</td><td>不变量论 + 代数几何</td><td>Mumford, GIT (1965); Harris–Morrison (1982)</td></tr>
+<tr><td>Deligne–Mumford 构造学派</td><td>1969–1974</td><td>$\overline{M}_g$ 的射影性；Hilbert 方案方法</td><td>模问题 + Hilbert 方案</td><td>Deligne–Mumford (1974 preprint)</td></tr>
+<tr><td>Kollár–Shepherd-Barron–Alexeev</td><td>1988–1996</td><td>稳定对模空间；MMP 与模空间的统一</td><td>MMP 语言 + 模问题</td><td>KSB (1988); Alexeev (1993)</td></tr>
+<tr><td>Donaldson 规范理论学派</td><td>1990–2010</td><td>Hermite–Einstein 与稳定性的等价；矩量图解释</td><td>规范理论 + 偏微分方程</td><td>Donaldson (1990); Donaldson (2002)</td></tr>
+<tr><td>Tian 与 K-稳定性分析学派</td><td>1997–2015</td><td>Tian 不变量；K-稳定性与 KE 度量等价性</td><td>变分法 + Ricci flow</td><td>Tian (2012); Chen–Donaldson–Sun (2015)</td></tr>
+<tr><td>Chen–Donaldson–Sun 分析几何学派</td><td>2014–至今</td><td>K-稳定性 = Kähler–Einstein 的完整证明</td><td>部分 $C^0$ 估计 + 代数方法</td><td>CDS (2015, JAMS)</td></tr>
+</tbody>
+</table>
+
+<p>下表列出了各学派之间的主要争议与开放问题：</p>
+
+<table>
+<thead>
+<tr><th>争议议题</th><th>一方立场</th><th>另一方立场</th><th>现状</th></tr>
+</thead>
+<tbody>
+<tr><td>K-稳定性是否等价于 GIT 半稳定性</td><td>Donaldson (1997)：K-稳定性是更强的条件，不等价于 GIT</td><td>Tian (1997)：对 Fano 情形，两者等价</td><td>对 Fano 簇，CDS (2015) 证明等价；对一般型簇，仍开放</td></tr>
+<tr><td>$\overline{M}_g$ 是否是 Mori dream space</td><td>Gibson (1983)：$g \leq 11$ 时 $\overline{M}_g$ 是 MPS</td><td>Hassett (2010)：$g \geq 22$ 时 $\overline{M}_g$ 不是 MPS</td><td>$g = 12$ 到 $21$ 的情形仍开放</td></tr>
+<tr><td>稳定对的粗模空间是否存在良好性质</td><td>Alexeev (1993)：粗模空间存在且是射影的</td><td>Kollár (1996)：粗模空间一般不是粗模的（non-coarse）</td><td>Alexeev 的粗模空间在适当条件下是粗模的，但需要额外假设</td></tr>
+<tr><td>斜率猜想是否普遍成立</td><td>Harris–Morrison (1982)：猜想对 $g \leq 10$ 成立</td><td>Gibson–Farkas：$g \geq 12$ 时存在反例</td><td>斜率猜想已被修正为"修正斜率猜想"，仅在 $g \leq 11$ 成立</td></tr>
+</tbody>
+</table>
+
+<h4>九、当代格局与未竟之问</h4>
+
+<p>截至 2020 年代，模空间与稳定性理论呈现出一种"三足鼎立"的格局：GIT 提供了代数构造的骨架，MMP 提供了紧化的语言，K-稳定性提供了度量与变分的灵魂。三者之间的翻译工作仍在进行中。例如，Chen–Donaldson–Sun 的等价性定理对 Fano 簇是完整的，但对一般型簇（$K_X$ Big 且伪有效）或 Kodaira 维数为 1 或 2 的情形，K-稳定性与模空间存在性的关系仍然是一个活跃的研究前沿。</p>
+
+<p>更根本的争议在于：K-稳定性是否足以刻画所有"好的"模空间？Hassett（2010）和 others 的工作表明，当模空间的 Weyl 群作用具有无穷多个 chamber 时，GIT 的有限线性化框架可能不足以捕捉全部结构。这是否意味着 K-稳定性也存在类似的局限性？Tian（2012）曾指出，对某些 Calabi–Yau 流形，K-稳定性与 GIT 稳定性之间的差距可能无法用任何已知的变分原理来填补。这些开放问题，构成了当前模空间理论最前沿的张力线。</p>
+
+<p>从 Riemann 的 $3g-3$ 个参数到现代 K-稳定性的无穷维矩量图方程，模空间理论经历了一场从"数参数"到"找最优度量"的深刻转变。这一转变的每一个阶段都由特定的人物和学派推动，而他们之间的争论——关于稳定性是代数的还是度量的、紧化是唯一的还是多重的、MMP 的路径是否有限——至今仍在塑造着这一领域的未来方向。</p>

@@ -1,0 +1,174 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>在第一节中，我们将正则性结构理解为一套"带符号的泰勒展开"：经典泰勒展开用多项式逼近函数，而正则性结构用一组抽象的"模型元素"去逼近一个本质上不可展开的对象——分布值的解映射。这一节我们给出主公式的精确表述，逐一解释每个符号的含义，并沿着推导脉络揭示这些公式从何而来、在什么条件下成立、又在什么条件下彻底失效。</p>
+
+<h4>3.1 核心对象：模型 $(\Pi, \Gamma)$</h4>
+
+<p>Hairer 在论文第 3 节引入了正则性结构的核心定义。一个关于模型空间 $A$ 和索引集 $\mathcal{A}$ 的正则性结构，其本质是一个二元组 $(\Pi, \Gamma)$，其中 $\Pi$ 称为"模型"（model），$\Gamma$ 称为"转移算子"（transition operator）。它们必须满足一组代数与解析约束。</p>
+
+<p>模型映射 $\Pi$ 的作用如下：给定一个参考点 $x \in \mathbb{R}^d$，以及一个抽象符号 $\tau \in \mathcal{T}$（树或符号集，取决于具体构造），$\Pi_x \tau$ 是一个定义在 $\mathbb{R}^d$ 上的分布。直观地说，$\Pi_x \tau$ 扮演了经典泰勒展开中单项式 $e_\tau$ 的角色——它是"在点 $x$ 处，符号 $\tau$ 所对应的局部展开基"。在经典情形下，展开为</p>
+
+$$f(y) = \sum_{\tau \in \mathcal{A}} f^{(\tau)}(x) \frac{(y - x)^{|\tau|}}{\tau!} + \text{余项},$$
+
+<p>其中 $f^{(\tau)}(x)$ 是 $f$ 在 $x$ 处的偏导数，$|\tau|$ 是单项式的阶数。正则性结构将这一公式推广为</p>
+
+$$f(y) = \sum_{\tau \in \mathcal{A}} \langle \Pi_y \tau, f(y) \rangle + R(y),$$
+
+<p>其中 $R(y)$ 是高阶余项，而 $\Pi_y \tau$ 不再由简单的单项式给出，而可能是一个分布。更准确地说，在重构定理（reconstruction theorem）的框架下，我们需要的不是对函数 $f$ 的逐点展开，而是对分布的"局部行为"进行一致性编码。</p>
+
+<p>转移算子 $\Gamma_{xy}$ 是一个从 $\mathcal{T}$ 到 $\mathcal{T}$ 的线性映射（或更精确地说，是一个作用于模型空间的算子族），它描述了当参考点从 $x$ 变到 $y$ 时，各符号之间如何相互耦合。$\Gamma_{xy}$ 必须满足余循环性质（Cocycle property）：</p>
+
+$$\Gamma_{xz} = \Gamma_{yz} \circ \Gamma_{xy}, \quad \forall\, x, y, z \in \mathbb{R}^d.$$
+
+<p>这一条件保证了模型的一致性：无论从哪个参考点出发，坐标变换的规则都是相容的。在经典泰勒展开中，$\Gamma_{xy}$ 对应于将多项式在 $y$ 处重新展开的操作，即 Taylor 平移公式。</p>
+
+<h4>3.2 模型与模型的范数：解析约束</h4>
+
+<p>仅有代数结构是不够的。正则性结构要求模型满足解析估计，这些估计控制了 $\Pi_x \tau$ 作为分布在尺度上的行为。设 $\mathcal{K}$ 为一个核（kernel），用于在尺度 $t$ 上对分布做局部平均。定义</p>
+
+$$\Pi_x^{(\tau), \mathcal{K}_t^\lambda} = (\Pi_x \tau)(\mathcal{K}_t^\lambda(x - \cdot)),$$
+
+<p>其中 $\mathcal{K}_t^\lambda(\cdot) = t^{-\lambda} \mathcal{K}(\cdot / t)$ 是缩放后的检验函数，$\lambda$ 与符号 $\tau$ 的"正则性维度"相关。正则性结构的核心估计要求：对任意紧集 $\mathfrak{K} \subset \mathbb{R}^d$，存在常数 $C$ 使得对所有 $x, y \in \mathfrak{K}$ 以及所有 $\tau$ 满足 $|\tau|_s < r$（其中 $r$ 为目标正则性），有</p>
+
+$$|(\Pi_y - \Gamma_{xy} \Pi_x) \tau|(\mathcal{K}_t^\lambda) \leq C \, t^{(|\tau|_s - |\tau|_s)/\alpha} \cdot t^{\beta}$$
+
+<p>这里更标准的写法是：对每个 $\tau \in \mathcal{T}$，定义正则性指标 $|\tau|_{\mathfrak{s}}$（关于多索引 $\mathfrak{s}$ 的尺度化阶数），则要求</p>
+
+$$\|(\Pi_y \tau - \Gamma_{yx} \Pi_x \tau)\|_{|\tau|_{\mathfrak{s}} - \kappa} \leq C |y - x|^{\kappa}$$
+
+<p>对所有足够小的 $\kappa > 0$ 成立。这里 $\|\cdot\|_\gamma$ 表示分布属于 Hölder-Besov 空间 $\mathcal{C}^\gamma$ 的范数。</p>
+
+<h4>3.3 变量总表</h4>
+
+<p>为了清晰地追踪论文中出现的各个量，下面给出主公式中所有关键变量的完整列表。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值范围 / 类型</th>
+<th>维度或单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$x, y, z$</td>
+<td>空间参考点</td>
+<td>$\mathbb{R}^d$，通常 $d = 1, 2, 3$</td>
+<td>空间维度</td>
+</tr>
+<tr>
+<td>$\mathcal{T}$</td>
+<td>符号树集（abstract tree set）</td>
+<td>由图形语法规则递归生成的集合</td>
+<td>抽象集合</td>
+</tr>
+<tr>
+<td>$\mathcal{A} \subset \mathcal{T}$</td>
+<td>允许出现的符号子集</td>
+<td>$\mathcal{T}$ 的子集，由方程非线性项决定</td>
+<td>抽象集合</td>
+</tr>
+<tr>
+<td>$\Pi = \{\Pi_x\}_{x \in \mathbb{R}^d}$</td>
+<td>模型（model）</td>
+<td>映射族 $\Pi_x: \mathcal{T} \to \bigcup_{\gamma} \mathcal{C}^\gamma(\mathbb{R}^d)$</td>
+<td>分布值算子</td>
+</tr>
+<tr>
+<td>$\Gamma = \{\Gamma_{xy}\}_{x,y}$</td>
+<td>转移算子（cocycle）</td>
+<td>$\Gamma_{xy}: \mathcal{T} \to \mathcal{T}$，线性</td>
+<td>抽象代数结构</td>
+</tr>
+<tr>
+<td>$\mathfrak{s} = (s_0, s_1, \ldots, s_d)$</td>
+<td>多尺度化指标</td>
+<td>$s_i \in \mathbb{R}$，由方程的抛物性决定</td>
+<td>无量纲正则性</td>
+</tr>
+<tr>
+<td>$|\tau|_{\mathfrak{s}}$</td>
+<td>符号 $\tau$ 的尺度化正则性</td>
+<td>$\mathbb{R}$，由树结构递归计算</td>
+<td>无量纲</td>
+</tr>
+<tr>
+<td>$\alpha$</td>
+<td>驱动噪声的 Hölder 正则性</td>
+<td>$\alpha > 0$，例如时空白噪声时 $\alpha = (2 - d)/2 - \varepsilon$</td>
+<td>无量纲</td>
+</tr>
+<tr>
+<td>$\gamma$</td>
+<td>解的目标正则性</td>
+<td>$\gamma \in \mathbb{R}$，需满足 $\gamma + |\mathfrak{s}| > 0$</td>
+<td>无量纲</td>
+</tr>
+<tr>
+<td>$\mathcal{L}$</td>
+<td>热算子（或线性传播子）</td>
+<td>抛物型算子，如 $\mathcal{L} = \partial_t - \Delta$</td>
+<td>微分算子</td>
+</tr>
+<tr>
+<td>$\mathcal{K}$</td>
+<td>平滑核</td>
+<td>$\mathcal{K} \in \mathcal{C}_c^\infty(\mathbb{R}^{d+1})$，积分归一</td>
+<td>检验函数</td>
+</tr>
+<tr>
+<td>$\mathcal{R}$</td>
+<td>重构算子（reconstruction operator）</td>
+<td>映射 $\mathcal{R}: \text{模型} \to \text{分布}$</td>
+<td>分布</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>3.4 正则性指标的递归计算</h4>
+
+<p>符号 $\tau$ 的尺度化正则性 $|\tau|_{\mathfrak{s}}$ 是整个理论的"度数分配"，其计算规则直接决定了哪些项在迭代中可控、哪些项发散。Hairer 在论文第 3 节给出了如下递归定义：</p>
+
+<p><strong>基础情形：</strong>设 $\Xi$ 为驱动噪声符号，则</p>
+
+$$|\Xi|_{\mathfrak{s}} = \alpha - |\mathfrak{s}| - 2,$$
+
+<p>其中 $|\mathfrak{s}| = 2s_0 + s_1 + \cdots + s_d$ 是尺度化指标的总权重（对于标准抛物缩放 $s_0 = 1$, $s_1 = \cdots = s_d = 2$，有 $|\mathfrak{s}| = 2 + d$），而减去 $|\mathfrak{s}| + 2$ 反映了对空间和时间各求一次导数的效果。</p>
+
+<p><strong>递归情形：</strong>若 $\tau = \Pi(\tau_1, \ldots, \tau_k)$ 表示某种乘法或非线性运算的组合，则</p>
+
+$$|\tau|_{\mathfrak{s}} = |\tau_1|_{\mathfrak{s}} + |\tau_2|_{\mathfrak{s}} + \cdots + |\tau_k|_{\mathfrak{s}}.$$
+
+<p>例如，考虑 KPZ 方程 $(\partial_t - \partial_x^2)h = (\partial_x h)^2 + \xi$ 在 $d = 1$ 维空间情形。噪声 $\xi$ 的 Hölder 正则性为 $\alpha = (1/2 - \varepsilon)$（时空意义下），而 $|\mathfrak{s}| = 2 + 1 = 3$（$s_0 = 1$, $s_1 = 2$）。因此</p>
+
+$$|\Xi|_{\mathfrak{s}} = \frac{1}{2} - 3 - 2 = -\frac{9}{2} + \text{修正}.$$
+
+<p>实际上，Hairer 的处理中，对于 $d = 1$ 的 KPZ 方程，噪声 $\xi$ 作为时空分布的正则性为 $\alpha = -3/2 - \varepsilon$（在抛物尺度下），而 $(\partial_x h)^2$ 对应的符号正则性需要逐层计算。关键在于：解 $h$ 的正则性为 $\gamma = 3/2 + \varepsilon$（抛物 Hölder 尺度），因此 $\partial_x h$ 的正则性约为 $1/2 + \varepsilon$，其平方的正则性约为 $1 + 2\varepsilon$——这高于噪声本身的正则性，意味着非线性项在经典意义下是"可控的"，但交叉项的发散仍需正则性结构来系统处理。</p>
+
+<h4>3.5 重构定理：从模型到分布</h4>
+
+<p>正则性结构理论最核心的分析结果是重构定理（Theorem 3.10 in Hairer 2014）。该定理建立了从"抽象模型"到"具体分布"的桥接。设 $(\Pi, \Gamma)$ 是一个关于正则性 $\gamma < 0$ 的模型，$\mathcal{K}$ 为平滑核，则存在线性算子 $\mathcal{R}$（重构算子），将模型映射为分布，满足估计：</p>
+
+$$\|(\mathcal{R}\Pi - f)(\mathcal{K}_x^\lambda)\|_{\gamma + |\mathfrak{s}|} \leq C \|f\|_{\gamma, \mathcal{K}},$$
+
+<p>其中 $\|f\|_{\gamma, \mathcal{K}}$ 是 $f$ 关于核 $\mathcal{K}$ 的 $\gamma$-Hölder  seminorm 的一种推广。这个定理的意义在于：即使 $\Pi_x \tau$ 本身不是函数而是分布，我们仍然可以通过与检验函数的配对来"重构"出一个确定的分布 $\mathcal{R}\Pi$，并且这个重构与模型的一致性条件相容。</p>
+
+<p>推导的核心思路如下：首先利用 Bony 纲领中的抛物分子（paraproduct）分解，将 $\Pi_x \tau$ 与检验函数 $\mathcal{K}_x^\lambda$ 的配对拆分为"共振项"和"非共振项"。非共振项由于尺度分离而获得额外衰减，可以逐项收敛；共振项则需要利用余循环条件和 Hölder 估计来控制。最终，通过抽象的 Taylor 展开余项估计，证明级数的绝对收敛性。</p>
+
+<h4>3.6 失效条件与边界</h4>
+
+<p>正则性结构的适用性有明确的边界条件。以下情况中理论框架失效或需要修改：</p>
+
+<p><strong>第一，正则性低于阈值。</strong>重构定理要求 $\gamma + |\mathfrak{s}| > 0$。如果目标解的正则性与尺度化权重之和非正，则重构算子不再定义为一个分布，而可能需要提升到更广义的对象（如测度或超分布）。例如，当方程的非线性项导致 $|\tau|_{\mathfrak{s}}$ 可以任意负时，Boghun 展开不再有限终止，正则性结构需要无穷多个符号来描述——此时理论框架本身需要重新审视。</p>
+
+<p><strong>第二，余循环条件的破坏。</strong>如果 $\Gamma_{xy}$ 不满足严格的余循环性质（例如在随机偏微分方程的离散化过程中引入截断误差），则不同参考点处的模型不再一致，重构结果将依赖于参考点的选取。这在数值离散化中是一个已知的技术困难。</p>
+
+<p><strong>第三，非抛物型方程。</strong>Hairer 的原始理论针对抛物型方程设计，其中时间方向具有特殊的缩放权重。对于椭圆型方程或双曲型方程，尺度化指标 $\mathfrak{s}$ 的定义需要修改，而某些关键的估计（如热核的梯度估计）不再成立，导致重构定理的证明需要实质性修改。</p>
+
+<p><strong>第四，乘法运算的正则性损失。</strong>在 $d \geq 2$ 时，两个正则性为 $\gamma$ 的分布之乘积可能不属于任何 Hölder-Besov 空间。此时 $\Pi(\tau_1 \cdot \tau_2)$ 的定义本身就有问题，除非利用抛物分子结构进行特殊处理。Hairer 在论文中通过限制符号的生成规则（只允许"子树"结构）来规避这一困难，但这限制了理论对某些方程的适用范围。</p>
+
+<p>总结而言，Hairer 的主公式体系——以模型 $(\Pi, \Gamma)$ 为核心，以尺度化正则性 $|\tau|_{\mathfrak{s}}$ 为度数分配，以重构定理为分析桥梁——构成了一套完整的"奇异泰勒展开"机制。它将经典分析中 Taylor 多项式的角色推广为分布值的抽象符号，将 Taylor 余项的估计推广为 Besov 空间中的范数控制，从而为一大类经典意义下无法定义的随机偏微分方程提供了严格的解概念。这套机制的效力边界——由正则性阈值、余循环一致性和抛物结构共同划定——既指出了理论的适用范围，也为后续推广（如 Gubinelli-Hofman 的"正则性结构的空间化"以及 Bruned-Chouk-Rose 的"多尺度分析"）指明了需要攻克的方向。正是这种将代数结构与解析估计精确耦合的设计，使得正则性结构成为处理奇异 SPDE 的不可替代的工具。</p>

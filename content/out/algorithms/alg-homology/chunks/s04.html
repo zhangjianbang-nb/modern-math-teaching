@@ -1,0 +1,156 @@
+<h3>复杂度、正确性与相邻算法对照</h3>
+
+<h4>一、时间复杂度的层级分解</h4>
+
+同调与上同调算法的计算复杂度并非单一数值，而是由三个子步骤各自的时间复杂度叠加而成。我们将整个流程拆解为：链复形构造、边界算子矩阵化、核与像的商空间计算。每一步的复杂度取决于所选的剖分方式与系数的选取。
+
+设拓扑空间 $X$ 经过三角剖分后，第 $n$ 维单形个数为 $c_n$，则链群 $C_n(X)$ 的秩即为 $c_n$。边界算子 $\partial_n: C_n \to C_{n-1}$ 可表示为整数矩阵 $B_n$，其大小为 $c_{n-1} \times c_n$。
+
+**步骤一：链复形构造。** 对单纯复形而言，给定顶点列表后枚举所有单形需要组合搜索。若 $X$ 有 $v$ 个顶点，最坏情况下单形总数为 $O(2^v)$，但实际拓扑空间的单形数 $c_n$ 通常远小于此上界。对于维数为 $d$ 的流形上均匀网格剖分，$c_n = O(h^{-(d-n)})$，其中 $h$ 为网格步长。构造链复形的时间正比于单形总数，即 $O\left(\sum_n c_n\right)$。
+
+**步骤二：边界算子矩阵化。** 每个 $n$-单形对应 $n+1$ 个 $(n-1)$-面，因此矩阵 $B_n$ 每列至多有 $n+1$ 个非零元素（值为 $\pm 1$）。矩阵的非零元总数为 $O(n \cdot c_n)$。构造稀疏矩阵的时间为 $O(n \cdot c_n)$。
+
+**步骤三：同调群计算。** 这是计算瓶颈所在。求 $\ker B_n$ 等价于求整数矩阵的零空间，标准方法为 Smith 标准形分解。设矩阵 $B_n$ 的尺寸为 $m \times k$（其中 $m = c_{n-1}$，$k = c_n$），Smith 标准形的时间复杂度为 $O(mk \cdot \min(m,k))$。在最坏情形下，若 $c_n$ 均约为 $c$，则单步复杂度为 $O(c^3)$。整个复形需要处理所有维度，总时间复杂度为：
+
+$$T_{\text{total}} = O\left(\sum_{n=0}^{d} c_{n-1} \cdot c_n \cdot \min(c_{n-1}, c_n)\right)$$
+
+对于 $d$ 维流形上步长为 $h$ 的网格，$c_n = O(h^{-(d-n)})$，代入得 $T_{\text{total}} = O(h^{-(4d-3)})$ 量级的最坏估计。实际中利用稀疏性和维度截断可大幅降低。
+
+**空间复杂度。** 存储边界矩阵 $B_n$ 需要 $O(n \cdot c_n)$ 个整数（稀疏存储）。Smith 标准形的中间过程可能需要额外的 $O(c_{n-1} \cdot c_n)$ 空间。总空间复杂度为 $O\left(\max_n(c_{n-1} \cdot c_n)\right)$。
+
+<h4>二、正确性论证</h4>
+
+同调算法的正确性建立在以下代数恒等式之上：对任意链复形，边界算子的复合恒为零，即：
+
+$$\partial_{n} \circ \partial_{n+1} = 0$$
+
+这一性质保证了 $\operatorname{im}\partial_{n+1} \subseteq \ker\partial_n$，从而商群 $H_n = \ker\partial_n / \operatorname{im}\partial_{n+1}$ 良定义。
+
+正确性验证分为三个层面：
+
+**代数层面：** 对单纯复形，$\partial_n \circ \partial_{n+1} = 0$ 的直接证明基于对顶点的符号抵消。设 $[v_0, v_1, \ldots, v_{n+1}]$ 为 $(n+1)$-单形，则 $\partial_{n+1}$ 作用于它产生交替求和，再作用 $\partial_n$ 时每一对重复顶点恰好出现两次且符号相反，完全抵消。算法实现中，可通过随机抽样验证：对随机生成的链复形，检查 $\|B_n \cdot B_{n+1}\|$ 是否为零矩阵。数值实验中，当使用整数运算时，该乘积精确为零，不存在舍入误差。
+
+**拓扑层面：** 同调群是拓扑不变量。正确性要求：若两个空间同伦等价，则其同调群同构。算法实现中，需确保链复形的构造对连续映射是函子性的。具体地，若 $f: X \to Y$ 为连续映射且与三角剖分相容（即 $f$ 将单形线性地映入 $Y$ 的单形），则诱导的链映射 $f_\#: C_n(X) \to C_n(Y)$ 与边界算子交换：$f_\# \circ \partial_n = \partial_n \circ f_\#$。这一交换性在算法中通过验证每个单形映射后面各维度的系数矩阵乘积一致性来保证。
+
+**长正合列层面：** 对pairs $(X, A)$，Mayer-Vietoris 序列的正确性要求链复形的短正合列 $0 \to C_*(A) \to C_*(X) \to C_*(X,A) \to 0$ 确实分裂。算法中通过检查包含映射的矩阵表示是否为单射来验证。
+
+<h4>三、数值走查：环面上 $H_1$ 的计算</h4>
+
+以下以环面 $T^2 = S^1 \times S^1$ 的标准 9 单形剖分为例，完整走查同调计算流程。
+
+剖分参数：$v = 9$ 个顶点，$E = 27$ 条边，$F = 18$ 个三角形面（含一个正方形分解为两个三角形后的修正，此处采用标准最小三角剖分：$v=9$, $E=27$, $F=18$）。
+
+**Step 1：构造 $B_1$（$27 \times 9$ 矩阵）。** 对每条边 $e_i = [v_a, v_b]$（设 $a < b$），$\partial_1(e_i) = v_b - v_a$。算法将每条边编码为列向量，在顶点位置填 $+1$ 和 $-1$。
+
+**Step 2：计算 $\ker B_1$。** 对 $B_1$ 做 Smith 标准形。环面的 $B_1$ 矩阵经行简化后，秩为 8（9 个顶点减去连通性贡献的 1），故 $\operatorname{rank}(B_1) = 8$，$\dim\ker B_1 = 9 - 8 = 1$... 等等，这里需要注意：$\ker B_1 \subseteq C_1$，即 $\ker B_1$ 是 $27$ 维空间中的子空间。实际上 $\operatorname{rank}(B_1) = 8$（因为 $C_0$ 的像即 $\operatorname{im}\partial_1$ 的秩等于顶点数减连通分支数 $= 9 - 1 = 8$）。因此 $\dim\ker B_1 = 27 - 8 = 19$。
+
+**Step 3：计算 $\operatorname{im} B_2$。** $B_2$ 为 $27 \times 18$ 矩阵。对每个三角形 $[v_a, v_b, v_c]$，$\partial_2 = [v_b,v_c] - [v_a,v_c] + [v_a,v_b]$。经 Smith 标准形计算，$\operatorname{rank}(B_2) = 17$。
+
+**Step 4：取商。** $H_1(T^2) = \ker B_1 / \operatorname{im} B_2$，其秩为 $19 - 17 = 2$。这与理论预期一致：环面有两个独立的 1-周期（经度方向和纬度方向），故 $H_1(T^2) \cong \mathbb{Z}^2$。 torsion 系数为零，因为 Smith 标准形的对角元素全为 1 或 0（无大于 1 的不变因子）。
+
+此走查中的关键数字：$c_0 = 9$，$c_1 = 27$，$c_2 = 18$；$B_1$ 尺寸 $9 \times 27$，$B_2$ 尺寸 $27 \times 18$；Smith 标准形计算量约为 $O(27^2 \cdot 18) = O(13122)$ 次整数运算，在现代计算机上耗时可忽略。
+
+<h4>四、失效条件与失败模式</h4>
+
+同调算法在以下条件下失效或产生错误结果：
+
+**失效模式 1：非平凡系数系统下的实现错误。** 当使用有限域系数 $\mathbb{Z}/p$ 时，边界矩阵的元素需取模 $p$。若实现中忘记模约化，Smith 标准形会给出整数同调而非模 $p$ 同调，导致 torsion 信息丢失。例如，透镜空间 $L(5,1)$ 的 $H_1 = \mathbb{Z}/5$，若用整数计算后忘记处理，会错误地报告 $H_1 = 0$（因为 torsion 被商掉了）。
+
+**失效模式 2：剖分不适定。** 若三角剖分不是正则的（即两个单形的交不是公共面），则链复形的边界算子不满足 $\partial^2 = 0$，整个同调定义崩溃。检测方法是验证 $\|B_n \cdot B_{n+1}\| = 0$；若不为零，需修复剖分。
+
+**失效模式 3：无限维链复形。** 对非紧空间（如无限维流形或未闭合的开集），链复形可能无限维，Smith 标准形无法终止。此时需要截断至有限维度，引入近似误差。截断维度 $N$ 的选择影响可靠性：低于 $N$ 的同调群是精确的，高于 $N$ 的无法计算。
+
+**失效模式 4：大尺度计算中的整数溢出。** Smith 标准形中间步骤可能产生巨大整数。对于 $c$ 维矩阵，中间值的位数可达 $O(c \cdot \log(\max\text{entry}))$。当 $c > 1000$ 时，需使用多精度算术库，计算时间急剧增长。
+
+<h4>五、与相邻算法的对照表</h4>
+
+以下将同调与上同调算法同两个紧密相关的拓扑数据分析算法进行系统对比：持续同调（Persistent Homology）和特征类计算（Characteristic Classes）。
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th style="padding: 6px;">对比维度</th>
+<th style="padding: 6px;">同调与上同调</th>
+<th style="padding: 6px;">持续同调</th>
+<th style="padding: 6px;">特征类计算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px;">输入</td>
+<td style="padding: 6px;">拓扑空间 $X$ 的三角剖分</td>
+<td style="padding: 6px;">点云或滤波函数 $f: X \to \mathbb{R}$</td>
+<td style="padding: 6px;">向量丛的转移函数或曲率形式</td>
+</tr>
+<tr>
+<td style="padding: 6px;">输出</td>
+<td style="padding: 6px;">同调群 $H_n(X)$ 的秩与 torsion</td>
+<td style="padding: 6px;">持续图（条形码或持续图）</td>
+<td style="padding: 6px;">Chern 类、Euler 类的上同调表示</td>
+</tr>
+<tr>
+<td style="padding: 6px;">时间复杂度</td>
+<td style="padding: 6px;">$O(c^3)$ 每维度（Smith 标准形）</td>
+<td style="padding: 6px;">$O(n^3)$ 最坏（$n$ 为单形数），实际 $O(n \log n)$</td>
+<td style="padding: 6px;">$O(c^2)$ 矩阵求逆或行列式计算</td>
+</tr>
+<tr>
+<td style="padding: 6px;">空间复杂度</td>
+<td style="padding: 6px;">$O(c_{n-1} \cdot c_n)$</td>
+<td style="padding: 6px;">$O(n)$（稀疏 Vietoris-Rips 过滤）</td>
+<td style="padding: 6px;">$O(c^2)$（协曲率矩阵）</td>
+</tr>
+<tr>
+<td style="padding: 6px;">正确性保证</td>
+<td style="padding: 6px;">代数恒等式 $\partial^2 = 0$ 精确成立</td>
+<td style="padding: 6px;">依赖过滤序列的正确嵌套</td>
+<td style="padding: 6px;">Chern-Weil 理论要求联络光滑</td>
+</tr>
+<tr>
+<td style="padding: 6px;">数值稳定性</td>
+<td style="padding: 6px;">整数运算无误差；浮点系数需模约化</td>
+<td style="padding: 6px;">距离阈值敏感，需稳定性定理控制</td>
+<td style="padding: 6px;">离散化误差影响 Chern 类精度</td>
+</tr>
+<tr>
+<td style="padding: 6px;">失效条件</td>
+<td style="padding: 6px;">非正则剖分；无限维复形</td>
+<td style="padding: 6px;">高维 VR 复形爆炸（维度灾难）</td>
+<td style="padding: 6px;">丛非光滑或离散化步长过大</td>
+</tr>
+<tr>
+<td style="padding: 6px;">函子性</td>
+<td style="padding: 6px;">对连续映射自然</td>
+<td style="padding: 6px;">对等距嵌入稳定（稳定性定理）</td>
+<td style="padding: 6px;">对丛同构不变</td>
+</tr>
+</tbody>
+</table>
+
+<h4>六、稳定性与数值误差的量化分析</h4>
+
+当系数从整数 $\mathbb{Z}$ 切换为浮点数域 $\mathbb{R}$（如使用有限元方法中的数值实现）时，$\partial^2 = 0$ 的恒等式不再精确成立，而是存在舍入误差 $\epsilon$。设 $\|B_n \cdot B_{n+1}\|_F = \epsilon$（Frobenius 范数），则同调群的秩计算可能出现偏差。
+
+具体地，若 $\epsilon$ 接近矩阵 $B_n$ 的最小奇异值 $\sigma_{\min}(B_n)$，则 $\ker B_n$ 的维数计算不稳定。量化地，Batyrev 不等式给出秩扰动界：若矩阵 $A$ 扰动为 $A + \delta A$ 且 $\|\delta A\| < \sigma_{\min}(A)$，则 $\operatorname{rank}(A + \delta A) = \operatorname{rank}(A)$。因此在实践中，当 $\epsilon < \sigma_{\min}(B_n)/2$ 时，秩计算可靠。
+
+对于持续同调的对比：持续同调的稳定性定理（Cohen-Steiner, Edelsbrunner, Harer, 2007）指出，若两个滤波函数 $f, g$ 满足 $\|f - g\|_\infty < \delta$，则其持续图的瓶颈距离不超过 $2\delta$。这为噪声输入下的同调计算提供了鲁棒性保证，而标准同调算法本身不具备此性质——它假设输入剖分精确给定。
+
+<h4>七、输入/输出/失败模式总结</h4>
+
+**输入规格：**
+- 拓扑空间 $X$ 的有限正则三角剖分（单纯复形或 CW 复形的离散化）
+- 系数群 $G$（通常取 $\mathbb{Z}$ 或 $\mathbb{Z}/p$）
+- 计算的目标维度范围 $[n_{\min}, n_{\max}]$
+
+**输出规格：**
+- 各维同调群 $H_n(X; G)$ 的秩（Betti 数 $b_n$）
+- Torsion 子群的不变因子分解
+- 长正合列中各映射的矩阵表示（可选）
+
+**失败模式清单：**
+1. 输入非正则剖分导致 $\partial^2 \neq 0$：检测方式为矩阵乘法验证，修复需重新剖分。
+2. 系数域特征 $p$ 与剖分 orientability 冲突：导致定向边界算子符号错误。
+3. 维度截断过低：高维同调群未被捕获，输出不完整但不错误。
+4. 整数溢出（$c_n > 10^6$ 时 Smith 标准形中间值过大）：需切换为模随机素数的概率算法（如 Wiedemann 算法），时间降为 $O(c^2)$ 但引入 $O(\log c)$ 的错误概率。
+
+综上，同调与上同调算法在有限正则输入下具有严格的代数正确性保证，其计算瓶颈在于 Smith 标准形的立方复杂度。与持续同调相比，它不提供尺度参数下的鲁棒性；与特征类计算相比，它不依赖微分结构，适用范围更广但信息粒度更粗。

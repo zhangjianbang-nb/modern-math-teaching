@@ -1,0 +1,88 @@
+<h3>三问自测与论文连接</h3>
+
+<p>以下三个自测问题分别覆盖 Strichartz 估计的核心机制、具体数值验证以及适用边界，旨在帮助读者检验对本节内容的理解深度。每个问题均附有详细解答与推理过程。</p>
+
+<h4>自测问题一（机制）：Strichartz 估计的色散本质</h4>
+
+<p><strong>问题：</strong>为什么自由 Schrödinger 演化算子 $e^{it\Delta}$ 能将初始数据从 $L^2_x$ 映射到比能量估计更强的时空范数 $L^q_t L^r_x$（其中 $r > 2$）？请从色散关系和驻相法两个角度解释这一增益可积性的来源。</p>
+
+<p><strong>解答：</strong>从频域角度看，Schrödinger 方程的色散关系为 $\tau = |\xi|^2$，其群速度为 $\nabla_\xi |\xi|^2 = 2\xi$。这意味着不同频率的平面波以不同速度传播，导致波包的扩散。具体地，自由演化核（即 Schrödinger 核）为 $$K_t(x) = \frac{1}{(4\pi i t)^{n/2}} e^{i|x|^2/(4t)},$$ 其色散估计（dispersive estimate）给出 $$\|e^{it\Delta}f\|_{L^\infty_x} \leq \frac{C}{|t|^{n/2}} \|f\|_{L^1_x}.$$ 这说明解在时间演化下从 $L^1$ 向 $L^\infty$ 衰减，衰减率为 $|t|^{-n/2}$。</p>
+
+<p>将此色散估计与能量守恒 $\|e^{it\Delta}f\|_{L^2_x} = \|f\|_{L^2_x}$ 进行复插值（Riesz-Thorin 或 Stein-Weiss 插值），可以 interpolates 到中间指标对 $(q, r)$，其中 $1/r$ 随插值参数在 $0$ 和 $1/2$ 之间变化。驻相法则从物理空间角度解释：当 $t$ 较大时，积分 $\int e^{i\phi(\xi)} a(\xi)\,d\xi$ 中相位 $\phi(\xi) = x \cdot \xi + t|\xi|^2$ 的驻点位于 $\xi_0 = -x/(2t)$，此时波包集中于频率 $|\xi_0| \sim |t|^{-1}$ 附近，高频成分被相位振荡消去。这种频率-空间耦合正是 Strichartz 估计中时空可积性增益的根源。</p>
+
+<h4>自测问题二（数字）：三维 Schrödinger 容许对验证与临界正则性</h4>
+
+<p><strong>问题：</strong>在 $n = 3$ 维空间中，验证以下三组指标对是否为 Schrödinger-admissible：$(q,r) = (2,6)$、$(q,r) = (\infty, 2)$、$(q,r) = (4, 6)$。对每组容许对，计算对应的 Sobolev 正则性指标 $s$，并说明哪组对应能量临界 NLS 的自然函数空间。</p>
+
+<p><strong>解答：</strong>容许性条件为 $2/q + 3/r = 3/2$。</p>
+
+<p>对于 $(q,r) = (2,6)$：$2/2 + 3/6 = 1 + 1/2 = 3/2$，满足条件。对应 $s = 3/2 - 3/2 = 0$，即 $\dot{H}^0 = L^2$。这给出估计 $\|e^{it\Delta}u_0\|_{L^2_t L^6_x} \lesssim \|u_0\|_{L^2}$。</p>
+
+<p>对于 $(q,r) = (\infty, 2)$：$2/\infty + 3/2 = 0 + 3/2 = 3/2$，满足条件。对应 $s = 3/2 - 3/2 = 0$，即能量估计 $\|u\|_{L^\infty_t L^2_x} \lesssim \|u_0\|_{L^2}$。</p>
+
+<p>对于 $(q,r) = (4, 6)$：$2/4 + 3/6 = 1/2 + 1/2 = 1 \neq 3/2$，不满足容许条件。该对不可用。</p>
+
+<p>三维立方 NLS（即非线性项为 $|u|^2 u$）的标度对称性为 $u_\lambda(x,t) = \lambda u(\lambda x, \lambda^2 t)$，对应的临界 Sobolev 正则性为 $s_c = n/2 - 2/(p-1)$，其中 $p = 3$（立方非线性），故 $s_c = 3/2 - 2/2 = 0$。因此 $(q,r) = (2,6)$ 对应的 $\dot{H}^0 = L^2$ 空间正是能量临界 NLS 的自然适定空间，Strichartz 估计在此空间中提供了控制非线性项的关键时空范数。</p>
+
+<h4>自测问题三（边界）：端点失效与 Christ-Kiselev 限制</h4>
+
+<p><strong>问题：</strong>Strichartz 估计的非齐次形式中，Christ-Kiselev 引理对共轭指标施加了什么限制？为什么这一限制在端点情形下导致失效？请给出一个具体的失效场景。</p>
+
+<p><strong>解答：</strong>Christ-Kiselev 引理指出，若算子 $T$ 满足 $T: L^{\tilde{q}'}_t L^{\tilde{r}'}_x \to L^q_t L^r_x$ 有界，且时间方向的积分算子具有因果结构（即积分上限严格小于积分变量），则截断算子 $T_+$（仅积分 $[0,t]$）也从 $L^{\tilde{q}'}_t L^{\tilde{r}'}_x$ 到 $L^q_t L^r_x$ 有界，<strong>前提是</strong> $\tilde{q} < q$（严格不等式）。</p>
+
+<p>当 $\tilde{q} = q$ 时（即端点情形），Christ-Kiselev 引理的条件不满足，非齐次估计不能自动从齐次估计推出。具体失效场景：取 $n = 3$，考虑端点对 $(q, r) = (2, 6)$ 和其对偶 $(\tilde{q}, \tilde{r}) = (2, 6/5)$。此时 $\tilde{q} = q = 2$，Christ-Kiselev 条件要求 $\tilde{q} < q$ 被违反。因此，虽然齐次估计 $\|e^{it\Delta}u_0\|_{L^2_t L^6_x} \lesssim \|u_0\|_{L^2}$ 成立，但非齐次估计 $\|\int_0^t e^{i(t-\tau)\Delta}f(\tau)\,d\tau\|_{L^2_t L^6_x} \lesssim \|f\|_{L^2_t L^{6/5}_x}$ 在端点处不能仅通过 Christ-Kiselev 引理保证。这一端点问题需要 Tao 的端点多线性方法或 Kenig-Ponce-Vega 的精细分析来处理。</p>
+
+<h4>与论文的连接</h4>
+
+<p>本节理论卡涉及的两篇论文分别从不同角度推进了 Strichartz 估计的理论边界。以下表格总结其与本节内容的具体关联：</p>
+
+<table>
+<thead>
+<tr>
+<th>论文</th>
+<th>核心贡献</th>
+<th>与本节理论卡的连接</th>
+<th>关键技术</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>paper-decoupling-2015</td>
+<td>建立了 $L^2$ 解耦不等式（decoupling inequality），将频率局部化函数的时空范数控制分解为各频率片上的独立估计</td>
+<td>本节推导部分提到的频域局部化策略（Littlewood-Paley 分解后逐块估计）正是解耦方法的直接应用场景。解耦不等式提供了比传统 Strichartz 估计更精细的频率-尺度控制，尤其在端点情形下改进了常数依赖</td>
+<td>频率立方体分解、双线性限制估计、算术组合（Bourgain-Dembo 方法）</td>
+</tr>
+<tr>
+<td>paper-kakeya-2025</td>
+<td>在 Kakeya 猜想框架下建立了新的 Fourier 限制定理（restriction theorem）变体，改进了抛物面上的 $L^p$-$L^q$ 估计</td>
+<td>本节主公式中的 Strichartz 估计本质上等价于 Fourier 限制定理（通过 Taobao 原理），Kakeya 型不等式的改进直接转化为 Strichartz 估计中指标范围的扩展或常数的改进</td>
+<td>多项式分割、宽度约化、黏性 Kakeya 集合分析</td>
+</tr>
+</tbody>
+</table>
+
+<p>具体而言，paper-decoupling-2015 中建立的解耦不等式可以表述为：对于抛物面 $\mathbb{S} = \{(\xi, |\xi|^2) : \xi \in [0,1]^n\}$ 上的频率局部化函数 $f$，将其分解为 $\delta$-尺度的频率帽 $\theta$ 后，有 $$\|f\|_{L^p(B_R)} \lesssim_\epsilon \delta^{-\epsilon} \left(\sum_\theta \|f_\theta\|_{L^p(B_R)}^2\right)^{1/2},$$ 其中 $p = 2(n+2)/n$ 对应 Stein-Tomas 限制定理的指标。这一不等式与本节推导中"对块指标应用 $\ell^2$ 求和"的步骤直接对应：传统的 Littlewood-Paley 方法对块指标使用 Minkowski 不等式（即三角不等式的 $l^2$ 版本），而解耦方法将这一求和替换为更精细的平方函数估计，从而在端点情形下获得改进。</p>
+
+<p>paper-kakeya-2025 的结果则从 Kakeya 集合测度估计的角度切入。Fourier 限制猜想（以及由此等价的 Strichartz 估计）与 Kakeya 猜想之间存在深层联系：限制定理的最优指标范围受控于 Kakeya 极大函数的 $L^p$ 有界性。当 Kakeya 猜想在某维数下被证明（或改进），对应的限制估计和 Strichartz 估计的指标范围也会随之扩展。该论文通过引入黏性 Kakeya 集合的组合结构，在抛物面限制问题中获得了部分端点情形的改进，这直接关联到本节边界条件中提到的"端点情形需要额外对数修正"这一结论。</p>
+
+<h4>与本方向 pa 的整体连接</h4>
+
+<p>在偏微分方程（pa 方向）的研究中，Strichartz 估计是连接线性色散理论与非线性适定性理论的桥梁。本节先修课程 theory-sobolev 中建立的 Sobolev 嵌入定理为 Strichartz 估计中的 $\dot{H}^s$ 空间提供了基础框架。具体而言，Sobolev 嵌入 $\dot{H}^s \hookrightarrow L^r$（其中 $1/r = 1/2 - s/n$）与 Strichartz 容许性条件 $2/q + n/r = n/2$ 结合，给出了时空范数 $L^q_t \dot{H}^s_x$ 的自然指标范围。</p>
+
+<p>在临界正则性理论中，Strichartz 估计的作用尤为关键。对于非线性 Schrödinger 方程 $$i\partial_t u + \Delta u = \mu |u|^{p-1}u, \quad \mu = \pm 1,$$ 解的局部适定性需要在某个函数空间 $X$ 中建立压缩映射。Strichartz 估计提供了控制 Duhamel 项 $\int_0^t e^{i(t-\tau)\Delta}(|u|^{p-1}u)(\tau)\,d\tau$ 的工具，而 Christ-Kiselev 引理（或其替代方法）则确保该 Duhamel 积分算子在所选的时空范数下有界。当初始数据的正则性恰好等于临界正则性 $s_c = n/2 - 2/(p-1)$ 时，问题称为能量临界（或质量临界、$H^{s_c}$-临界，视具体指标而定），此时 Strichartz 估计的精细版本（包括端点情形）是建立全局适定性或散射理论的必要条件。</p>
+
+<h4>一句话总结</h4>
+
+<p>Strichartz 估计的本质是：色散方程的频散效应（不同频率以不同群速度传播）使得自由演化算子 $e^{it\Delta}$ 在时空混合范数下获得超出能量守恒的额外可积性增益，这种增益由维数相容条件 $2/q + n/r = n/2$ 精确刻画，其证明依赖频域局部化与插值两大支柱，而非齐次形式的端点情形和几何推广仍是当前研究的活跃前沿。</p>
+
+<h4>补充自测：数值验证练习</h4>
+
+<p>为了巩固对容许性条件的理解，请手动验证以下维数中的指标对：</p>
+
+<p><strong>练习 1：</strong>在 $n = 1$ 维中，验证 $(q,r) = (4, \infty)$ 是否容许。解：$2/4 + 1/\infty = 1/2 + 0 = 1/2 = n/2$，满足条件。对应 $s = 1/2 - 0 = 1/2$，即 $\dot{H}^{1/2}$ 到 $L^4_t L^\infty_x$ 的估计。这正是 Airy 方程（$n=1$ 时的 Schrödinger 方程变体）的经典 Strichartz 估计。</p>
+
+<p><strong>练习 2：</strong>在 $n = 5$ 维中，取 $r = 10/3$，求 $q$ 使得容许条件成立。解：$2/q + 5/(10/3) = 2/q + 3/2 = 5/2$，故 $2/q = 1$，$q = 2$。对应 $s = 5/2 - 3/2 = 1$，即 $\dot{H}^1$ 到 $L^2_t L^{10/3}_x$ 的估计。</p>
+
+<p><strong>练习 3：</strong>验证 $(q,r) = (4, 12)$ 在 $n = 3$ 中不可用（已在例子中出现），并找出 $n = 3$ 中满足 $q = 4$ 的唯一容许 $r$。解：$2/4 + 3/r = 3/2$，故 $3/r = 1$，$r = 3$。对应 $s = 3/2 - 1 = 1/2$。因此 $(4, 3)$ 是 $n = 3$ 中 $q = 4$ 时的唯一容许对，而非 $(4, 12)$。</p>
+
+<p>这些数值练习帮助读者内化容许性条件作为"维数约束"的几何意义：在 $(1/q, 1/r)$ 平面上，容许条件定义了一条直线，Sobolev 正则性 $s$ 沿此直线变化，而 Strichartz 估计恰好在这条直线上成立。</p>

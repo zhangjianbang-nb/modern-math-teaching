@@ -1,0 +1,138 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>本节聚焦 Deligne 在 Weil II 中建立的核心公式体系。理解这些公式的关键在于把握其内在机制：韦伊猜想的本质是关于 Frobenius 特征值的绝对值估计，而 Deligne 通过引入"权重"（poids）这一概念，将特征值的估计转化为上同调群的过滤结构问题。我们首先建立完整的符号体系，然后逐步展开主公式的推导脉络，最后给出公式失效的边界条件。</p>
+
+<p>设 $X$ 是有限域 $\mathbb{F}_q$ 上的分离概形，其中 $q = p^r$，$p$ 为特征，$r$ 为正整数。取素数 $l \neq p$，考虑 $l$-adic étale 上同调。对于有界可构造复形 $K \in D^b_c(X, \overline{\mathbb{Q}}_l)$，几何 Frobenius 自同态 $F: X \to X$ 在每个上同调群 $H^i_c(X_{\overline{\mathbb{F}}_q}, K)$ 上诱导线性作用。韦伊猜想的核心断言是：这些线性作用的特征值的绝对值受到权重的严格控制。</p>
+
+<p>具体而言，若 $K$ 是纯的（pur de poids $w$），则对于每个闭点 $x \in X$，几何 Frobenius 在 $H^i_c(X_{\overline{\mathbb{F}}_q}, K)$ 上的特征值 $\alpha$ 满足权重条件：</p>
+
+$$|\iota(\alpha)|_l \leq q^{(w-i)/2}$$
+
+<p>其中 $\iota: \overline{\mathbb{Q}}_l \hookrightarrow \mathbb{C}$ 是嵌入，$|\cdot|_l$ 是归一化的绝对值，使得 $|\iota(l)|_l = q^{-1}$。这个不等式是韦伊猜想 II 的主公式，它将 Frobenius 特征值的上界与上同调次数 $i$ 和权重 $w$ 精确关联。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值范围</th>
+<th>维度/类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$X$</td>
+<td>有限域 $\mathbb{F}_q$ 上的分离概形</td>
+<td>有限型 $\mathbb{F}_q$-概形</td>
+<td>几何对象</td>
+</tr>
+<tr>
+<td>$q$</td>
+<td>有限域 $\mathbb{F}_q$ 的基数</td>
+<td>$q = p^r$，$p$ 素数，$r \geq 1$</td>
+<td>正整数</td>
+</tr>
+<tr>
+<td>$l$</td>
+<td>$l$-adic 上同调的辅助素数</td>
+<td>$l \neq p$，$l$ 素数</td>
+<td>素数</td>
+</tr>
+<tr>
+<td>$K$</td>
+<td>有界可构造复形</td>
+<td>$K \in D^b_c(X, \overline{\mathbb{Q}}_l)$</td>
+<td>导出范畴对象</td>
+</tr>
+<tr>
+<td>$F$</td>
+<td>几何 Frobenius 自同态</td>
+<td>$F: X_{\overline{\mathbb{F}}_q} \to X_{\overline{\mathbb{F}}_q}$</td>
+<td>$q$-幂 Frobenius</td>
+</tr>
+<tr>
+<td>$w$</td>
+<td>纯复形的权重</td>
+<td>$w \in \mathbb{Z}$</td>
+<td>整数</td>
+</tr>
+<tr>
+<td>$i$</td>
+<td>上同调次数</td>
+<td>$i \in \mathbb{Z}$</td>
+<td>整数</td>
+</tr>
+<tr>
+<td>$\alpha$</td>
+<td>Frobenius 特征值</td>
+<td>$\alpha \in \overline{\mathbb{Q}}_l^*$</td>
+<td>代数数</td>
+</tr>
+<tr>
+<td>$H^i_c$</td>
+<td>紧支撑 étale 上同调群</td>
+<td>$H^i_c(X_{\overline{\mathbb{F}}_q}, K)$</td>
+<td>$\overline{\mathbb{Q}}_l$-向量空间</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>上述表格列出了主公式中所有关键变量的精确含义。需要特别注意的是，权重 $w$ 的定义依赖于复形 $K$ 的具体结构。对于常数层 $\overline{\mathbb{Q}}_l$，其权重定义为 $w = 0$；对于光滑紧簇的基本群层，权重与自然几何维度相关。Deligne 在 Weil II 中建立了权重过滤的精确理论，使得任意可构造复形都可以分解为不同权重的纯成分。</p>
+
+<p>主公式的推导基于以下机制：首先，利用 $l$-adic 上同调的六运算形式体系（$f^*, f_*, f_!, f^!, \otimes^L, \mathrm{RH}\mathrm{om}$），将复杂几何情形归结为基本情形。其次，通过谱序列退化定理，证明与权重过滤相关的谱序列在 $E_2$ 页退化，从而消除高阶扩展的障碍。最后，利用半单线性代数的基本事实，建立 Frobenius 特征值的上界估计。</p>
+
+<p>具体推导步骤如下。设 $j: U \hookrightarrow X$ 是开浸入，$i: Z \hookrightarrow X$ 是闭补集。对于 $K \in D^b_c(U, \overline{\mathbb{Q}}_l)$，单延拓 $j_{!*}K$ 定义为：</p>
+
+$$j_{!*}K = \mathrm{Im}(j_!K \to j_*K)$$
+
+<p>这个定义的精髓在于：单延拓既不是简单的 $j_!K$（过度压缩），也不是 $j_*K$（过度扩展），而是通过取像来精确控制边界行为。Deligne 证明了：若 $K$ 是纯的（权重 $w$），则 $j_{!*}K$ 保持纯性，且权重不变。</p>
+
+<p>权重过滤的构造依赖于以下关键引理。对于复形 $K \in D^b_c(X, \overline{\mathbb{Q}}_l)$，存在唯一的过滤：</p>
+
+$$\cdots \subset W_{n-1}K \subset W_n K \subset W_{n+1}K \subset \cdots$$
+
+<p>使得商 $W_n K / W_{n-1} K$ 是纯的（权重 $\leq n$）。这个过滤与 Frobenius 作用可交换，即 $F(W_n K) = W_n K$。主公式中的权重条件正是通过这个过滤来表述的：若 $K$ 是纯的（权重 $w$），则 $W_w K = K$ 且 $W_{w-1} K = 0$。</p>
+
+<p>现在给出一个具体验证。取 $X = \mathbb{P}^1_{\mathbb{F}_q}$，即射影直线。其 étale 上同调群为：</p>
+
+$$H^0_c(\mathbb{P}^1_{\overline{\mathbb{F}}_q}, \overline{\mathbb{Q}}_l) = \overline{\mathbb{Q}}_l, \quad H^2_c(\mathbb{P}^1_{\overline{\mathbb{F}}_q}, \overline{\mathbb{Q}}_l) = \overline{\mathbb{Q}}_l(-1)$$
+
+<p>其中 $\overline{\mathbb{Q}}_l(-1)$ 表示 Tate twist，Frobenius 作用为乘以 $q$。对于 $H^0$，Frobenius 特征值为 $\alpha = 1$，权重 $w = 0$，上同调次数 $i = 0$，主公式给出 $|1|_l = 1 \leq q^{(0-0)/2} = 1$，等号成立。对于 $H^2$，Frobenius 特征值为 $\alpha = q$，权重 $w = 2$（因为 $\mathbb{P}^1$ 是二维光滑簇，对偶层移位的贡献），上同调次数 $i = 2$，主公式给出 $|q|_l = q^{-1} \cdot q = 1 \leq q^{(2-2)/2} = 1$，同样等号成立。</p>
+
+<p>更复杂的例子是椭圆曲线 $E/\mathbb{F}_q$。其 zeta 函数为：</p>
+
+$$Z(E, t) = \exp\left(\sum_{n=1}^{\infty} \#E(\mathbb{F}_{q^n}) \frac{t^n}{n}\right) = \frac{1 - at + qt^2}{(1-t)(1-qt)}$$
+
+<p>其中 $a = q + 1 - \#E(\mathbb{F}_q)$。分子 $1 - at + qt^2$ 的零点为 Frobenius 特征值的倒数，设为 $\alpha_1, \alpha_2$。韦伊猜想要求 $|\alpha_j| = \sqrt{q}$，等价于 $|a| \leq 2\sqrt{q}$，这就是 Hasse 定理。在 Weil II 的框架中，这对应于 $H^1_c(E, \overline{\mathbb{Q}}_l)$ 的权重 $w = 1$，上同调次数 $i = 1$，主公式给出 $|\alpha_j|_l = q^{-1/2} \cdot q^{1/2} = 1$，与预期一致。</p>
+
+<p>主公式的失效条件需要仔细辨析。首先，公式要求 $K$ 是可构造复形，即上同调群在某种意义下是"有限性的"。对于非可构造的层（如某些形式完备化），权重过滤可能不存在，主公式失效。其次，公式依赖于 $l \neq p$ 的条件。当 $l = p$ 时，$p$-adic Hodge 理论提供了不同的框架，权重条件需要重新表述。第三，对于奇异簇，单延拓的构造需要额外的条件：闭补集 $Z$ 必须是闭概形，且开浸入 $j$ 必须是分离的。若这些条件不满足，权重过滤可能与 Frobenius 作用不兼容。</p>
+
+<p>特别值得注意的是，主公式给出的是上界估计，而非精确值。对于一般的可构造复形，Frobenius 特征值的绝对值可能严格小于上界。只有对于"最优"的情形（如光滑紧簇的基本群层），上界才被达到。Deligne 在 Weil II 中证明了：对于纯复形 $K$（权重 $w$），上同调群 $H^i_c(X_{\overline{\mathbb{F}}_q}, K)$ 的 Frobenius 特征值的绝对值恰好为 $q^{(w-i)/2}$，当且仅当 $K$ 是交错的（perverse）且单的（simple）。这个精确刻画使得主公式不仅是估计工具，更是分类工具。</p>
+
+<p>推导的技术核心在于谱序列退化定理。设 $f: X \to Y$ 是分离态射，$K \in D^b_c(X, \overline{\mathbb{Q}}_l)$。则存在 Leray 谱序列：</p>
+
+$$E_2^{p,q} = H^p_c(Y, R^q f_! K) \Rightarrow H^{p+q}_c(X, K)$$
+
+<p>Deligne 证明了：若 $K$ 是纯的（权重 $w$），且 $f$ 是仿射态射，则这个谱序列在 $E_2$ 页退化。退化的含义是：所有高阶微分 $d_r$（$r \geq 2$）都为零，因此 $E_2^{p,q} = E_{\infty}^{p,q}$。这个结果将复杂的谱序列计算归结为简单的上同调群计算，是 Weil II 的关键技术突破。</p>
+
+<p>退化的证明依赖于半单性论证。具体而言，对于常数层 $\overline{\mathbb{Q}}_l$ 的张量幂 $\overline{\mathbb{Q}}_l^{\otimes n}$，Deligne 证明了其分解为单成分的直和，且每个成分都是纯的。这个结果填补了 Weil I 中的技术缺口：在 Weil I 中，半单性的论证依赖于基变化到代数闭域，但在一般情形下并不完全严格。Weil II 通过引入权重过滤的精确理论，建立了在任意域上半单性的完整证明。</p>
+
+<p>让我们回到主公式的精确表述。对于纯复形 $K$（权重 $w$），Frobenius $F$ 在 $H^i_c(X_{\overline{\mathbb{F}}_q}, K)$ 上的特征值 $\alpha$ 满足：</p>
+
+$$|\iota(\alpha)|_l \leq q^{(w-i)/2}$$
+
+<p>这个不等式的几何意义是：权重 $w$ 控制了 Frobenius 特征值的"增长速率"，而上同调次数 $i$ 则反映了空间的拓扑复杂度。权重越大，特征值可以越大；上同调次数越高，特征值的上界越小。这种对偶关系是算术几何中"上同调与算术"深层联系的精确体现。</p>
+
+<p>在实际应用中，主公式主要用于两个方面。第一，zeta 函数的解析性质。概形 $X/\mathbb{F}_q$ 的 zeta 函数定义为：</p>
+
+$$Z(X, t) = \prod_{x \in |X|} \frac{1}{1 - t^{\deg(x)}}$$
+
+<p>其中乘积遍历 $X$ 的所有闭点。利用 étale 上同调，可以证明 $Z(X, t)$ 是有理函数，且其零点与极点由 Frobenius 特征值决定。主公式保证了这些零点的绝对值满足预期的权重条件，从而建立了 zeta 函数的解析延拓与函数方程。</p>
+
+<p>第二，L-函数的自守性。设 $\pi$ 是自守表示，$L(s, \pi)$ 是其 L-函数。通过几何 Langlands 对应，$\pi$ 可以关联到某个 $l$-adic 表示 $\rho$，使得 $L(s, \pi) = L(s, \rho)$。主公式保证了 $L(s, \rho)$ 的零点位于临界线上，这与广义黎曼假设一致。Weil II 的这个应用直接支撑了后续大量关于自守形式的深层定理。</p>
+
+<p>需要强调的是，主公式的适用范围有明确的边界。首先，它仅适用于特征 $p$ 的代数几何，即有限域或有限域上的概形。对于算术概形（如 $\mathrm{Spec}(\mathbb{Z})$），需要引入 Archimedean places 的贡献，这超出了 Weil II 的处理范围。其次，公式依赖于 $l$-adic étale 上同调框架。对于 $p$-adic Hodge 理论中的问题（如 Fontaine-Mazur 猜想），需要不同的工具，权重条件需要重新表述为 Hodge-Tate 权重的语言。</p>
+
+<p>最后，主公式的推导链条中，每个环节都不可或缺。若移除谱序列退化定理，则无法建立半单性，权重过滤可能与 Frobenius 作用不兼容。若移除单延拓的构造，则奇异簇或开簇情形下的权重估计存在逻辑缺口。若移除常数层张量幂的半单性论证，则归纳步骤可能中断，整个证明链条崩溃。Deligne 在 Weil II 中通过精确的技术处理，确保了每个环节都严格成立，从而完成了韦伊猜想的完整证明。这个证明不仅是数学上的里程碑，更是现代算术几何标准语言的奠基之作，其影响远超韦伊猜想本身。</p>

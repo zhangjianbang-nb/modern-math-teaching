@@ -1,0 +1,87 @@
+<h3>紧化与 K-稳定性 · 争议与边界</h3>
+
+<p>国会大厦落成之后，争论并未停止。正如任何一次伟大的立法工程一样，模空间与 K-稳定性的理论大厦也面临着结构性的质疑、边界条件的追问、以及来自不同学派的竞争。本节将梳理这些争议的核心线索，展示数学共同体如何在争论中推进理解，以及哪些根本性问题至今仍未解决。</p>
+
+<p><strong>K-稳定性的竞争定义</strong></p>
+
+<p>第一个重大争议围绕 K-稳定性本身的定义展开。Donaldson 在 2002 年提出的定义基于 Hamiltonian 无穷小形变（HI 度量的存在性），而 Tian 在 1997 年引入的 K-半稳定性概念则通过 Futaki 不变量的消失条件来表述。两者之间的关系长期模糊。直到 2014 年，Chen-Donaldson-Sun 在一系列奠基性论文中证明了如下核心定理：</p>
+
+<p>一个光滑 Fano 簇 $X$  admits 一个 Kähler-Einstein 度量，当且仅当 $X$ 是 K-稳定的。</p>
+
+<p>这一定理（通常称为 CSK 定理或 YTD-CSC 对应）将分析问题（CSC 度量的存在性）与代数问题（K-稳定性）彻底打通。然而，证明中引入了一个全新概念——$\mathcal{K}$-polystability，它与原始的 K-稳定性在技术细节上存在微妙差别。具体而言，Chen-Donaldson-Sun 实际证明的等价关系是：</p>
+
+$$X \text{ admits CSC metric} \Longleftrightarrow X \text{ is K-polystable} \Longleftrightarrow (X, -K_X) \text{ is uniformly K-stable}$$
+
+<p>这里"uniformly K-stable"与"K-stable"之间的差距，由 Stoppels（2021）和 Li（2017, 2018）的工作进行了精确刻画。Stoppels 证明了 uniform Yau 稳定性等价于一致 $\delta$-不变量大于零，从而给出了一个 purely algebro-geometric 的判据。但这一系列定义之间的精确逻辑关系——哪些蕴含哪些、反例在哪里——仍然是活跃的研究前沿。</p>
+
+<p><strong>模空间的紧化：GIT 与 KSB 的分歧</strong></p>
+
+<p>第二个核心争议涉及模空间紧化的不同方案。对于极化流形 $(X, L)$ 的模空间，存在两条主要的紧化路径：Gieseker-PLi 紧化（通过 GIT 商实现）和 KSBA（Kollár-Shepherd-Barron-Alexeev）紧化（通过稳定对的模空间实现）。这两者在一般情况下给出不同的紧化对象。</p>
+
+<p>下表总结了两种紧化方案的关键特征对比：</p>
+
+<table>
+<thead>
+<tr><th>特征</th><th>GIT / Gieseker 紧化</th><th>KSBA 紧化</th></tr>
+<tr><td>构造方法</td><td>不变量理论商 $\mathbb{P}^{N}{}^{ss}/\!/G$</td><td>稳定对 $(X, D)$ 的有界性</td></tr>
+<tr><td>边界点的几何</td><td>可能奇异、非正规</td><td>Q-Fano，log canonical 奇点</td></tr>
+<tr><td>与 K-稳定性的关系</td><td>不直接对应</td><td>边界点恰好对应 K-半稳定退化</td></tr>
+<tr><td>维数适用范围</td><td>任意维数（但计算困难）</td><td>主要限于维数 2-3 的完整结果</td></tr>
+<tr><td>光滑性</td><td>一般点光滑，边界奇异</td><td>$A_{n-1}$ 奇点可控</td></tr>
+<tr><td>代表人物</td><td>Mumford, Gieseker, Kirwan</td><td>Alexeev, Kollár, Shepherd-Barron</td></tr>
+</table>
+
+<p>关键的分歧点在于：GIT 紧化中的闭轨道可能不对应任何 K-稳定退化，而 KSBA 紧化虽然几何上更自然，但其与 K-稳定性的精确对应关系仅在低维情形得到完整验证。Hacking 在 2001 年对三次曲面的工作表明，KSBA 紧化 $\overline{\mathcal{M}}^{\text{KSBA}}_{d}$ 的边界参数化恰好是 K-半稳定极限。但这一结果能否推广到高维，仍然是未解问题。</p>
+
+<p><strong>开放性问题与已知反例</strong></p>
+
+<p>第三个争议焦点是：K-稳定性与射影正规性（projective normality）之间是否存在直接联系？以及更根本地——模空间 $\overline{M}_{K}$（K-稳定 Fano 簇的紧化模空间）是否存在自然的代数结构？</p>
+
+<p>Odaka 在 2013 年构造了一个重要反例：存在光滑 Fano 三维簇，其 $\delta$-不变量等于零但并非 K-半稳定。更精确地说，他找到了一个簇使得 $\alpha$-不变量严格大于零（因此 K-半稳定），但 $\delta$-不变量恰好为零。这一例子表明 $\delta$-不变量的"有限性"虽然成立，但其几何解释比最初预想的更为复杂。</p>
+
+<p>下表列出了当前已知的关键未解问题及其进展状态：</p>
+
+<table>
+<thead>
+<tr><th>问题</th><th>陈述</th><th>当前状态</th><th>关键贡献者</th></tr>
+<tr><td>维数 4 的 K-稳定分类</td><td>分类所有光滑四维 Fano 簇的 K-稳定性</td><td>部分完成（约 60\%）</td><td>Abban, Larsson, White</td></tr>
+<tr><td>KSBA 与 K-模的等价性</td><td>$\overline{M}^{\text{KSBA}} = \overline{M}^{K}$ 是否总成立</td><td>维数 2 成立，高维未证</td><td>Hacking, Prokhorov</td></tr>
+<tr><td>非 Fano 的 K-稳定性</td><td>一般型或 log Fano 情形的完整理论</td><td>框架已建立，计算有限</td><td>Sun-Zhang, Dervan-McCarthy</td></tr>
+<tr><td>模空间的算术性</td><td>$\overline{M}_{n}$ 是否为有理簇或 Fano</td><td>维数 1-2 已知，一般情形未知</td><td>ACHE 问题 (2023 预印本)</td></tr>
+</table>
+
+<p><strong>Donaldson-Fujita-Odaka 三角：统一与张力</strong></p>
+
+<p>2019 年前后，一场关于"谁先证明了什么"的优先权争论在几何分析社区和代数几何社区之间展开。Fujita 在 2016 年的论文中引入了 $\delta$-不变量作为 K-稳定性的数值判据，并证明了：</p>
+
+$$\delta(X, -K_X) = \inf_{E} \frac{A_X(E)}{S_X(E)}$$
+
+<p>其中下确界取遍所有素性除子 $E$ on $X$，$A_X(E)$ 是 log canonical 阈值相关的量，$S_X(E)$ 是包络函数。Fujita 随后证明了 $\delta > 1$ 等价于一致 K-稳定性。这一结果的美妙之处在于将无穷维的测试构型问题归约为余维一退化问题。</p>
+
+<p>然而，Fujita 的结果与 Donaldson-Friedman 的解析框架之间的关系，以及它与 Tian 的 $\alpha$-不变量之间的精确比较，引发了大量讨论。Tian 在 1997 年定义的 $\alpha$-不变量满足：</p>
+
+$$\alpha(X) \leq \frac{n}{n+1} \cdot \delta(X)$$
+
+<p>这个不等式表明 $\delta$-不变量是 $\alpha$-不变量的"加强版"——它捕捉了更多的不稳定性信息。但反过来，$\alpha$-不变量在某些情形下更容易计算（例如通过 $L^2$ 方法的奇点分析），因此两种工具各有优势。Fujita 本人在 2022 年的 ICM 报告中明确指出，这两种方法应当被视为互补而非竞争关系。</p>
+
+<p><strong>模空间的几何性质：Fano 还是坏？</strong></p>
+
+<p>一个令人惊讶的发现是：Fano 簇的模空间本身往往不是 Fano 簇。这一现象在维数 2 就已经显现。考虑次数 $d \geq 5$ 的光滑三次曲面的模空间 $\overline{M}_3$——它是有理簇但不是 Fano。对于一般维数的 Fano 模空间问题，Achinger-Brown-Fujita 等人在 2023 年的大规模计算项目（有时称为"ACHE 问题"）中系统研究了这一问题，发现模空间的 Fano 性极其罕见。</p>
+
+<p>具体而言，对于次数 $d$ 的 Fano 超曲面 $X_d \subset \mathbb{P}^{n+1}$（其中 $\deg = n+1$），其模空间的 anticanonical 类可以计算为：</p>
+
+$$-K_{\overline{M}} = (n+2) \lambda - \sum_{i} a_i D_i$$
+
+<p>其中 $\lambda$ 是 Hodge 线丛，$D_i$ 是边界除子，$a_i$ 由奇点类型决定。当 $n \geq 3$ 时，边界除子的系数 $a_i$ 通常过大，使得 anticanonical 类不再是 ample 的。这一观察暗示了一个深层原则：模空间的"复杂度"随着维数增长而急剧增加，K-稳定性在模空间层面可能不再是一个有用的概念。</p>
+
+<p><strong>物理对偶与数学严格性的张力</strong></p>
+
+<p>最后一个争议领域涉及物理学的入侵。在字符串理论中，K-稳定性对应于某个物理系统的真空稳定性——具体地说，它等价于世界体积上的 sigma 模型的世界面理论的稳定性。这一"物理直觉"在 2014-2015 年间为 YTD-CSC 猜想的证明提供了重要灵感（Tian 曾在多次演讲中提及这一点）。</p>
+
+<p>但物理直觉也带来了误导。最著名的例子是所谓"K-半稳定等价于 K-稳定"的物理论断——在某些物理文献中，半稳定与稳定之间的差别被忽略，理由是"量子修正会自动消除严格半稳定的情形"。这一论断在数学上并不成立：Sanna（2014）和 Othermme（2015）独立构造了严格 K-半稳定但非 K-稳定的例子（虽然这些例子不是 Fano 簇，而是 log Fano 对）。物理学家对此的回应是：这些边界情形在"一般位置"下不会出现，但数学家不能接受这种"一般性"论证作为严格证明。</p>
+
+<p><strong>展望：国会中的宪法危机？</strong></p>
+
+<p>模空间与 K-稳定性理论的现状，可以用一个比喻来总结：我们已经建成了宏伟的国会大厦，其核心议会厅（YTD-CSC 定理）已经稳固运行，各委员会（$\delta$-不变量、Donaldson 算法、有限性定理）各司其职。但大厦的边界——哪些边界点属于这座建筑、它们以何种拓扑粘合——仍然存在争议。不同学派的"建筑师"（分析几何学家、代数几何学家、奇点理论专家）对蓝图的理解不完全一致。</p>
+
+<p>最具深远意义的未决问题或许是：K-稳定性理论能否被推广到非投影情形？在紧 Hermite 对称流形上，K-稳定性与 GIT 的对应关系是经典的（Wang 1954, Borel-Weil 定理的推广）。但在非投影的紧复流形上，既没有自然的嵌入，也没有标准的模空间构造。Donaldson（2020）和 Shi-Yau-Zhang 等人在这方面做了初步探索，但完整的理论框架远未建立。这或许是我们这个时代代数几何与复微分几何面临的最深刻的开放问题之一——模空间的"宪法"能否超越投影几何的疆域，还有待下一代数学家的裁决。</p>

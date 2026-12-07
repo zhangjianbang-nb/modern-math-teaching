@@ -1,0 +1,65 @@
+{
+ "id": "alg-langlands",
+ "name": "局部朗兰兹对应",
+ "name_en": "Local Langlands Correspondence",
+ "year": 2021,
+ "direction": "nt",
+ "tier": "recent",
+ "problem": "局部朗兰兹对应的核心问题是：给定一个局部域 $F$（特征零时为 $p$ 进域，如 $\\mathbb{Q}_p$ 的有限扩张；正特征时为 $\\mathbb{F}_q((t))$），建立该域上连通重约代数群 $G$ 的 $p$ 进表示（即 $G(F)$ 的光滑表示）与 Weil 群 $W_F$ 到 $G$ 的对偶群 $\\hat{G}$ 的连续同态之间的自然双射。这一对应需要将分析对象（群表示）与算术对象（Galois 表示）统一起来，其困难在于局部域的表示范畴极其复杂，包含超尖表示、主系列表示等多种类型，而 Langlands 参数侧则涉及几何与拓扑方法。Bhatt–Scholze 等人的 Fargues–Fontaine 曲线几何化方法旨在从根本上重构这一对应的框架。",
+ "idea": "Fargues–Scholze 几何化方法的根本思想是：将局部朗兰兹对应视为一个几何对应（几何朗兰兹对应的 $p$ 进类比），而非单纯的表示论双射。具体地，利用 Fargues–Fontaine 曲线 $X_F$（一个定义在 $\\breve{F}$ 上的完美拟稳曲线），将 $G$ 在 $F$ 上的主齐性丛的模栈 $\\operatorname{Bun}_G(X_F)$ 作为表示侧的几何载体，将 Weil 群 $W_F$ 到 $\\hat{G}$ 的参数的模空间作为算术侧的几何载体。在该几何框架下，局部朗兰兹对应被提升为两个栈之间的谱理论对应，Hecke 算子作为几何对象自然出现，从而可以用余弦层（cosheaf）和谱论（spectral theory）的工具统一处理所有表示类型，避免经典方法中对表示逐类分析的繁琐。",
+ "how": "整体流程分为五步。第一步，取局部域 $F$，确定其绝对 Galois 群 $\\Gamma_F = \\operatorname{Gal}(\\bar{F}/F)$ 及 Weil 群 $W_F$，同时选定连通重约 $F$ 群 $G$ 及其对偶群 $\\hat{G}$。第二步，构造 Fargues–Fontaine 曲线 $X_F$：它是定义在 $\\breve{F}$（$F$ 的完备化代数闭包）上的完美拟稳形式模曲线，其解析商 $Y_F = X_F / \\varphi^{\\mathbb{Z}}$（其中 $\\varphi$ 为 Frobenius）是一个完美空间，承载了 $p$ 进 Hodge–Tate 对应的几何信息。第三步，参数化 $G$ 丛：构造模栈 $\\operatorname{Bun}_G(X_F)$，其 $\\breve{F}$ 上一点为 $X_F$ 上的 $G$ 扭等变层（即 $G$ 主齐性丛），该栈是一个完美栈（v-stack），其余切复形与局部域的算术不变量相关。第四步，建立 Langlands 参数的对应：在谱侧，考虑 $W_F \\times \\operatorname{SL}_2$ 到 $\\hat{G}$ 的连续同态的模空间 $Z^1(W_F, \\hat{G})$，通过几何谱论将其与 $\\operatorname{Bun}_G(X_F)$ 上的导出范畴建立函子对应。第五步，验证 Hecke 特征：证明 Hecke 算子代数 $\\mathcal{H}(G(F), G(\\mathcal{O}_F))$ 在对应下作用为谱侧函数，即对每个不可容许表示 $\\pi$，其 Hecke 特征标 $\\Theta_\\pi$ 与对应的 Langlands 参数 $\\phi_\\pi$ 的轨道函数匹配，从而确认对应的容许性与兼容性。",
+ "flow": [
+  "取局部域 F",
+  "构造 Fargues-Fontaine 曲线",
+  "参数化 G-丛",
+  "对应 Langlands 参数",
+  "验证 Hecke 特征"
+ ],
+ "formula": "$$\\operatorname{Bun}_G(X_F)\\ \\leftrightarrow\\ \\operatorname{Rep}(W_F\\times \\mathrm{SL}_2)$$",
+ "variables": [
+  {
+   "sym": "F",
+   "meaning": "局部域，特征零时为 p 进域（如 $\\mathbb{Q}_p$ 的有限扩张），正特征时为 $\\mathbb{F}_q((t))$"
+  },
+  {
+   "sym": "G",
+   "meaning": "定义在局部域 $F$ 上的连通重约代数群"
+  },
+  {
+   "sym": "\\hat{G}",
+   "meaning": "$G$ 的 Langlands 对偶群（复约代数群，根数据互偶）"
+  },
+  {
+   "sym": "W_F",
+   "meaning": "局部域 $F$ 的 Weil 群，包含绝对 Galois 群 $\\Gamma_F$ 作为商"
+  },
+  {
+   "sym": "X_F",
+   "meaning": "Fargues–Fontaine 曲线，定义在 $\\breve{F}$ 上的完美拟稳形式模曲线"
+  },
+  {
+   "sym": "\\operatorname{Bun}_G(X_F)",
+   "meaning": "$X_F$ 上 $G$ 主齐性丛的模栈（完美 v-栈），承载局部朗兰兹对应的表示侧几何"
+  },
+  {
+   "sym": "\\varphi",
+   "meaning": "Fargues–Fontaine 曲线上的 Frobenius 自同构，用于构造商空间 $Y_F = X_F/\\varphi^{\\mathbb{Z}}$"
+  },
+  {
+   "sym": "\\mathrm{SL}_2",
+   "meaning": "Weil–Deligne 群 $W_F' = W_F \\times \\mathrm{SL}_2(\\mathbb{C})$ 中的 $\\mathrm{SL}_2$ 因子，编码单值（monodromy）信息"
+  }
+ ],
+ "pros": [
+  "几何化框架统一处理所有表示类型（超尖、主系列、离散系列等），避免了经典方法中逐类构造和验证的繁琐，且天然适用于任意连通重约群 $G$，不依赖于 $G$ 的具体类型。",
+  "Hecke 算子作为几何对象（Hecke 栈上的对应）自然出现，使得局部朗兰兹对应与全局几何朗兰兹对应（Frenkel–Gaitsgory–Nguyen 等）之间的桥梁更加清晰，为 $p$ 进自守形式与 Galois 表示的联系提供了结构性基础。"
+ ],
+ "cons": [
+  "Fargues–Scholze 的几何化框架虽然概念优美，但技术门槛极高，涉及凝聚态数学（condensed mathematics）、解析栈（analytic stacks）、v-拓扑下 descent 等高度发展的现代几何工具，目前尚缺乏完整的系统性教材，限制了广泛采用。",
+  "对于特征零局部域，局部朗兰兹对应的完整证明（特别是超尖表示部分）仍依赖 Harris–Taylor、Scholze 等人的全局方法（Taylor–Waldspurger 型势），几何化方法目前主要在系数层面建立了等价性，完全独立于全局方法的纯局部证明仍在积极发展中。"
+ ],
+ "papers": [
+  "paper-geometrization-2021"
+ ],
+ "successors": []
+}

@@ -1,0 +1,115 @@
+<h3>失效条件、调参与三问自测</h3>
+
+<p>在前四节中，我们建立了变形环 $R_{\mathcal{D}}$ 的基本理论框架，给出了切空间与阻塞空间的上同调描述，并通过 Taylor–Wiles 方法完成了 $R = \mathbb{T}$ 的证明。然而，这一系列结论并非无条件成立。本节将系统梳理 Taylor–Wiles 方法及其推广在实际应用中的失效条件，给出关键参数的调参建议，并通过三问自测帮助读者检验对核心机制的理解。我们首先从方法本身的结构性限制谈起，然后进入具体数值走查，最后以表格总结输入、输出与失败模式的对照关系。</p>
+
+<h4>一、失效条件的系统梳理</h4>
+
+<p>Taylor–Wiles 方法的核心思路是：在伽罗瓦变形环侧与 Hecke 代数侧之间建立同构，其关键步骤是通过引入辅助素数集合 $Q$（称为 Taylor–Wiles primes）来"扩大"变形问题，使得扩大后的变形环与 Hecke 代数在维数上匹配，然后利用模 $p$ 交换代数的比较定理将匹配"降"回原始问题。这一策略在以下三类情形中会遭遇根本性障碍。</p>
+
+<p><strong>失效条件一：辅助素数不存在或不足。</strong> Taylor–Wiles 方法需要一个辅助集合 $Q = \{q_1, \ldots, q_q\}$，其中每个 $q_i$ 满足 $\bar\rho(\operatorname{Frob}_{q_i})$ 的特征值为 1（即 $q_i \equiv 1 \pmod{p}$），且 $q_i - 1$ 在 $\mathbb{F}_p$ 中不被 $\bar\rho$ 的某些特征值整除。具体而言，对于 $\operatorname{GL}_2/\mathbb{Q}$ 的经典情形，需要 $\mathbb{F}_p$ 中至少有 $q$ 个不同的元素作为 $\operatorname{Frob}_{q_i}$ 的特征值比。当 $p = 2$ 或 $p = 3$ 时，$\mathbb{F}_p^*$ 群本身太小（分别只有 1 个或 2 个元素），导致可用的辅助素数极为有限。更精确地，Taylor–Wiles 原始方法要求条件：</p>
+
+$$|\mathbb{F}_p^*| \geq q$$
+
+<p>其中 $q$ 是辅助素数的个数。当 $p = 2$ 时，$|\mathbb{F}_2^*| = 1$，因此 $q = 0$，方法完全失效。当 $p = 3$ 时，$|\mathbb{F}_3^*| = 2$，最多只能引入 2 个辅助素数，这在许多应用中不够。Taylor–Wiles 在 1995 年原文中通过引入"square-full"条件部分规避了这一限制，但对于 $p = 2$ 的完全一般情形，直到 Taylor 等人的后续工作才给出了部分结果，且仍需要对剩余表示施加额外限制。</p>
+
+<p><strong>失效条件二：阻塞空间不可控。</strong> 变形环 $R_{\mathcal{D}}$ 的 Krull 维数由切空间维数减去阻塞空间维数给出。设 $\operatorname{ad}^0\bar\rho$ 为 $\bar\rho$ 的伴随表示（迹零部分 twist by cyclotomic character），则切空间维数为 $\dim H^1_{\mathcal{L}^*}(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho(1))$，阻塞空间维数为 $\dim H^2_{\mathcal{L}}(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho)$。Taylor–Wiles 方法要求阻塞空间 $H^2$ 在引入辅助素数后消失，或至少其维数可以被精确控制。对于全实域 $F$ 上的情形，Wiles 在证明西野–怀尔斯猜想时证明了在适当条件下 $H^2$ 消失。但对于全复域（totally complex field）或含有非实复嵌入的域，$H^2$ 一般不为零，此时需要引入 RACM（Ramakrishna）的"cosmetic smoothing"技巧或 Taylor 等人的"level raising"技术，这些方法增加了额外的技术复杂性。</p>
+
+<p><strong>失效条件三：高维情形下 Hecke 代数结构失控。</strong> 当从 $\operatorname{GL}_2$ 推广到 $\operatorname{GL}_n$（$n \geq 3$）时，自守侧的 Hecke 代数 $\mathbb{T}$ 的结构变得更加复杂。对于 $\operatorname{GL}_3$，Garland 等人发展了基于 $p$-adic 群上同调的方法，但对于 $\operatorname{GL}_n$（$n \geq 4$）的一般情形，Taylor–Wiles 方法的推广仍然不完全。主要困难在于：(a) 自守形式侧的 $R = \mathbb{T}$ 需要更强的局部信息（如局部模型或 Breuer–Kisin 模的存在性），这些在高维情形下尚未完全建立；(b) Taylor–Wiles 素数集合的构造在高维情形下对剩余表示的不可约性要求更强。</p>
+
+<h4>二、调参建议与数值走查</h4>
+
+<p>在实际应用中，正确选择变形条件 $\mathcal{D}$ 和系数环 $\mathcal{O}$ 是成功应用 Taylor–Wiles 方法的前提。以下给出三个关键调参维度的建议。</p>
+
+<p><strong>行列式条件的选择。</strong> 变形条件中的行列式条件 $\det\rho = \chi_{\text{cyc}}^k \cdot \epsilon$ 直接影响切空间与阻塞空间的维数计算。以 $\mathbb{Q}$ 上 $\operatorname{GL}_2$ 的经典情形为例，设 $\bar\rho$ 不可约、奇（odd），行列式为 $\chi_{\text{cyc}}^{-1}$（即 $k = -1$），则对于 $S = \{p, \infty\}$，切空间维数可以精确计算为：</p>
+
+$$\dim H^1_{\mathcal{L}^*}(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho(1)) = 1 + [F:\mathbb{Q}] \cdot \frac{d(d+1)}{2} \cdot \delta$$
+
+<p>其中具体公式依赖于 $\bar\rho$ 在 $p$ 处的局部行为。在 Wiles 1995 年证明费马大定理的论文中，他处理的是半稳定（semistable）情形，此时在 $p$ 处的局部条件 $\mathcal{L}_p$ 限定了变形必须是有限（finite）的，即 Kisin 意义下的"crystalline with bounded Hodge–Tate weights"。这一选择使得切空间维数恰好等于 Hecke 代数局部环的 Krull 维数，从而为 $R = \mathbb{T}$ 的证明铺平了道路。</p>
+
+<p><strong>系数环 $\mathcal{O}$ 的选取。</strong> 系数环 $\mathcal{O}$ 通常取为 $\mathbb{Z}_p$ 在某个特征值 $\alpha$ 处的局部化，即 $\mathcal{O} = \mathbb{Z}_p[\alpha]/(\text{minimal polynomial})$。$\mathcal{O}$ 的选取影响变形环的维数和正则性。一个常见的错误是取 $\mathcal{O}$ 过大，使得变形函子的表示性问题变得平凡化。建议：在 $\operatorname{GL}_2/\mathbb{Q}$ 情形下，若剩余表示 $\bar\rho$ 的伴随表示 $\operatorname{ad}^0\bar\rho$ 在 $\operatorname{Gal}(\overline{\mathbb{Q}}/\mathbb{Q})$ 下不可约，则取 $\mathcal{O} = \mathbb{Z}_p$ 即可；若 $\operatorname{ad}^0\bar\rho$ 可约（例如 $\bar\rho$ 是上三角但不可约），则需要取 $\mathcal{O}$ 为某个二次扩张 $\mathbb{Z}_p[\sqrt{d}]$ 的局部化。</p>
+
+<p><strong>数值走查：$p = 5$ 的具体例子。</strong> 考虑 $\bar\rho: \operatorname{Gal}(\overline{\mathbb{Q}}/\mathbb{Q}) \to \operatorname{GL}_2(\mathbb{F}_5)$，其中 $\bar\rho$ 是某个权 12、级别 $\Gamma_0(11)$ 的新形式 $f = q \prod_{n=1}^{\infty}(1-q^{11n})^{24}$ 模 5 的剩余表示。此形式对应的 Hecke 多项式为 $T_{11} \equiv -1 \pmod{5}$，因此 $\bar\rho$ 的迹在 $\operatorname{Frob}_{11}$ 处为 $-1$。此时 $\mathbb{F}_5^* $ 有 4 个元素，可以引入最多 4 个辅助素数 $q_i \equiv 1 \pmod{5}$。取 $Q = \{31, 41\}$（注意 $31 \equiv 1 \pmod{5}$，$41 \equiv 1 \pmod{5}$），则扩大后的变形环 $R_Q$ 的 Krull 维数为 $2 + 2|Q| = 6$，而对应的 Hecke 代数 $\mathbb{T}_Q$ 的 Krull 维数同样为 6（因为级别从 11 提升到了 $11 \cdot 31 \cdot 41$ 的某个整除）。维数匹配后，通过模 $p$ 的交换代数比较定理（利用 $R_Q$ 和 $\mathbb{T}_Q$ 都是完全交或近似完全交），可以降回原始问题，证明 $R_{\mathcal{D}} \cong \mathbb{T}_{\mathfrak{m}_f}$ 的局部化同构。</p>
+
+<h4>三、输入/输出/失败模式对照表</h4>
+
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入</th>
+<th>输出</th>
+<th>失败模式</th>
+<th>补救措施</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>取剩余表示 $\bar\rho$</td>
+<td>模 $p$ 连续同态 $\bar\rho: G_{\mathbb{Q}} \to \operatorname{GL}_2(\mathbb{F}_p)$</td>
+<td>不可约、奇、模 $p$ 的剩余表示</td>
+<td>$\bar\rho$ 可约或非奇（even），导致变形函子不表示或切空间维数不匹配</td>
+<td>限制到不可约奇表示；若 $\bar\rho$ 可约，需先做 Langlands–Tunnell 或 Khare–Wintenberger 型论证证明模性</td>
+</tr>
+<tr>
+<td>选定变形条件 $\mathcal{D}$</td>
+<td>$\bar\rho$、行列式 $\det\bar\rho$、局部条件集合 $\{v_i\}$</td>
+<td>变形函子 $\operatorname{Def}_{\bar\rho}^{\mathcal{D}}$ 的定义</td>
+<td>局部条件在 $p$ 处过松（如不要求半稳定性），导致 $R$ 的维数超过 $\mathbb{T}$ 的维数</td>
+<td>采用 Kisin 的局部条件或 Breuil 的有限平坦条件，确保 $R$ 与 $\mathbb{T}$ 维数匹配</td>
+</tr>
+<tr>
+<td>构造变形环 $R_{\mathcal{D}}$</td>
+<td>变形函子 $\operatorname{Def}_{\bar\rho}^{\mathcal{D}}$，系数环 $\mathcal{O}$</td>
+<td>完整的局部 Noether 环 $R_{\mathcal{D}}$ 及其万有表示 $\rho^{\text{univ}}$</td>
+<td>$\mathcal{O}$ 选取不当，万有表示不存在或 $R$ 非 Noether</td>
+<td>验证 $\mathcal{O}$ 是 $\mathbb{Z}_p$ 的完整局部环；利用 Mazur 的控制定理确认表示性</td>
+</tr>
+<tr>
+<td>计算切空间与阻塞空间</td>
+<td>$\operatorname{ad}^0\bar\rho$、局部条件 $\mathcal{L} = \{\mathcal{L}_v\}_{v \in S}$</td>
+<td>$\dim H^1_{\mathcal{L}^*}$ 与 $\dim H^2_{\mathcal{L}}$ 的精确值或上界</td>
+<td>$H^2$ 不为零且维数不可控，Taylor–Wiles 的"消阻塞"步骤失败</td>
+<td>引入 RACM 的 cosmetic 条件或 Taylor 的 level-raising 技巧</td>
+</tr>
+<tr>
+<td>构造 Hecke 代数 $\mathbb{T}_{\mathfrak{m}_f}$</td>
+<td>与 $\bar\rho$ 同余的新形式 $f$，级别 $N$，权 $k$</td>
+<td>局部 Hecke 代数 $\mathbb{T}_{\mathfrak{m}_f}$，自然的满射 $R \to \mathbb{T}$</td>
+<td>$f$ 不存在（即 $\bar\rho$ 非模），或 $\mathbb{T}_{\mathfrak{m}_f}$ 非 Gorenstein</td>
+<td>先用模性提升定理证明 $\bar\rho$ 模；利用 Hida 理论或 $p$-adic 族保证 Gorenstein 性</td>
+</tr>
+<tr>
+<td>Taylor–Wiles 证明 $R = \mathbb{T}$</td>
+<td>$R$、$\mathbb{T}$、辅助素数集合 $Q$</td>
+<td>同构 $R_{\mathcal{D}} \cong \mathbb{T}_{\mathfrak{m}_f}$</td>
+<td>$p = 2$ 或 $p = 3$ 时辅助素数不足；$n \geq 4$ 时 Hecke 侧结构不明</td>
+<td>$p = 2$：使用 Taylor 的 2-adic 方法；$n \geq 4$：需要新的自守侧输入（目前开放）</td>
+</tr>
+</tbody>
+</table>
+
+<h4>四、常见误用</h4>
+
+<p>在实际研究和教学中，以下是三种最常见的误用模式。</p>
+
+<p><strong>误用一：混淆"变形环存在"与"$R = \mathbb{T}$"。</strong> 变形环 $R_{\mathcal{D}}$ 的存在性由变形函子的表示性定理保证（在适当条件下由 Mazur 的理论给出），这是一个纯伽罗瓦侧的结论。而 $R = \mathbb{T}$ 是一个深层的自守–伽罗瓦对应结果，需要 Taylor–Wiles 方法的完整输入。将两者混为一谈是初学者的常见错误。变形环存在只说明所有满足条件的提升可以被一个环统一参数化，但并不保证这个环上的万有表示来自自守形式。</p>
+
+<p><strong>误用二：忽视 $p$-adic Hodge 理论条件的一致性。</strong> 变形条件 $\mathcal{D}$ 中的局部条件必须与自守侧的 $p$-adic Hodge 理论性质一致。例如，若 $f$ 是权 $k$ 的半稳定形式，则伽罗瓦侧在 $p$ 处的变形条件必须是"半稳定"（或 Kisin 意义下的"crystalline"），而不是"任意有限平坦"。条件不匹配会导致 $R$ 过大或过小，使得 $R = \mathbb{T}$ 不可能成立。具体而言，半稳定变形环的维数与一般变形环的维数之差等于 $[F_v : \mathbb{Q}_p] \cdot \dim(\operatorname{ad}^0)$ 的某个倍数，这一差异足以破坏维数匹配。</p>
+
+<p><strong>误用三：在高维情形下直接套用 $\operatorname{GL}_2$ 的 Taylor–Wiles 论证。</strong> 许多初学者在看到 $\operatorname{GL}_2$ 情形的完整证明后，误以为同样的论证可以逐字推广到 $\operatorname{GL}_n$。事实上，$\operatorname{GL}_n$（$n \geq 3$）情形的关键困难在于：(a) 自守形式侧的局部模型（local model）理论尚不完善；(b) Hecke 代数的 Gorenstein 性质在高维情形下不再自动成立；(c) Taylor–Wiles 素数集合的构造需要更强的不可约性假设。因此，$\operatorname{GL}_n$ 情形的 $R = \mathbb{T}$ 定理（如 Allen 等人 2019 年的工作）需要全新的技术输入，而非简单推广。</p>
+
+<h4>五、三问自测</h4>
+
+<p><strong>问题一（机制）：Taylor–Wiles 方法中引入辅助素数集合 $Q$ 的根本动机是什么？为什么不能直接在原始变形问题上应用模 $p$ 交换代数比较定理？</strong></p>
+
+<p>回答要点：原始变形环 $R$ 与 Hecke 代数 $\mathbb{T}$ 的 Krull 维数可能不匹配（通常 $\dim R > \dim \mathbb{T}$，因为 $R$ 有阻塞空间），因此无法直接应用交换代数比较定理（该定理要求两个环维数相同且都是完全交）。引入辅助素数集合 $Q$ 后，扩大后的变形环 $R_Q$ 的维数增加 $|Q|$（每个辅助素数贡献一个自由方向），同时 Hecke 代数 $\mathbb{T}_Q$ 的维数也相应增加。在适当选择 $Q$ 后，$\dim R_Q = \dim \mathbb{T}_Q$，且两者都是完全交（或近似完全交），此时模 $p$ 比较定理可以应用。最后通过"消去"辅助素数（利用 $R_Q$ 关于 $Q$ 的结构的特殊性质），将同构降回原始问题。</p>
+
+<p><strong>问题二（数字）：在 Wiles 1995 年证明费马大定理的论文中，他处理的变形条件具体是什么？切空间维数的计算公式是什么？</strong></p>
+
+<p>回答要点：Wiles 考虑的剩余表示 $\bar\rho$ 是模 $p$（$p \geq 5$ 为正则素数）的不可约、奇、半简单的二维伽罗瓦表示，行列式为 $\chi_{\text{cyc}}^{-1}$。变形条件 $\mathcal{D}$ 包括：(a) 行列式条件 $\det\rho = \chi_{\text{cyc}}^{-1}$；(b) 在 $p$ 处的半稳定性条件（即限制到 $\operatorname{Gal}(\overline{\mathbb{Q}}_p/\mathbb{Q}_p)$ 上是半稳定表示）；(c) 在有限集 $S \setminus \{p\}$ 外的最小分支条件。对于这一条件集，切空间维数由 Euler 特征公式给出：$\dim H^1_{\mathcal{L}^*} - \dim H^2_{\mathcal{L}} = [F:\mathbb{Q}] \cdot \dim(\operatorname{ad}^0) \cdot (1 - [F:\mathbb{Q}]/2) + \text{修正项}$，其中修正项来自无穷位和 $p$ 处的局部条件。具体数值依赖于 $\bar\rho$ 的判别式和 $p$ 处的 Hodge–Tate 权重。</p>
+
+<p><strong>问题三（边界）：当 $p = 2$ 时，Taylor–Wiles 方法的哪些具体步骤会失效？目前有哪些部分结果？</strong></p>
+
+<p>回答要点：当 $p = 2$ 时，$\mathbb{F}_2^* = \{1\}$ 是平凡群，因此无法找到满足 $\bar\rho(\operatorname{Frob}_{q}) $ 特征值比为 1 的辅助素数（因为特征值比必须是 $\mathbb{F}_2^*$ 中的非平凡元素）。这意味着 Taylor–Wiles 的"消阻塞"步骤完全失效。部分结果包括：(a) Taylor 等人证明了在某些特殊条件下（如 $\bar\rho$ 的像群是 $S_3$ 或更大的对称群时），$R = \mathbb{T}$ 可以通过其他方法（如 level-raising 和 2-adic 变形理论）证明；(b) 对于全实域上的 $\operatorname{GL}_2$ 情形，当 $\bar\rho$ 的射影像不是 2 阶循环群时，$R = \mathbb{T}$ 的某些弱形式已被证明。但完全一般情形下 $p = 2$ 的 $R = \mathbb{T}$ 定理仍然是一个开放问题，这是当前模性提升理论中最重要的未解决问题之一。</p>
+
+<p>以上三问覆盖了 Taylor–Wiles 方法的机制理解、数值计算和理论边界三个维度。读者应当能够独立回答这些问题，并在遇到新的变形问题时判断 Taylor–Wiles 方法是否适用。若对某个维度的回答不够清晰，建议回到第 3 节的切空间计算公式和第 4 节的 Taylor–Wiles 比较定理进行复习。</p>

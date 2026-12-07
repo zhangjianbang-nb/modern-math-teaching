@@ -1,0 +1,121 @@
+<h3>三问自测与论文连接</h3>
+
+<p>本节作为《L-函数与函数方程》理论卡的收束部分，通过三组自测问题帮助读者检验对核心机制、具体数值和失效条件的掌握程度，并建立与参考文献的明确连接。L-函数的理论框架庞大而精密，从欧拉乘积的局部构造到解析延拓的全局行为，从函数方程的对称性到特殊值的算术意义，每一个环节都蕴含着深刻的数学结构。以下三问分别聚焦于机制理解、数字验证和边界意识，旨在培养读者对 L-函数理论的系统性把握。</p>
+
+<h4>第一问：机制理解——欧拉乘积如何将局部信息打包为全局解析对象</h4>
+
+<p>请回答以下子问题：(a) 为什么欧拉乘积在 $\mathrm{Re}(s)>1$ 时绝对收敛？(b) 解析延拓的技术路线有哪两种主要方法？(c) 函数方程中的 gamma 因子和导子各自扮演什么角色？</p>
+
+<p><strong>直觉层面</strong>：欧拉乘积的核心思想是将整数环 $\mathbb{Z}$ 的唯一因子分解性质转化为无穷乘积的结构。对每个素数 $p$，因子 $(1-p^{-s})^{-1}$ 编码了 $p$ 的幂次在整数中的贡献。当 $\mathrm{Re}(s)>1$ 时，$|p^{-s}|=p^{-\mathrm{Re}(s)}$ 以几何级数的速度衰减，保证乘积收敛。</p>
+
+<p><strong>严格表述</strong>：设 $f=\sum_{n=1}^{\infty}a_n q^n$ 为权 $k$、导子 $N$ 的尖点形式（cusp form），其 L-函数定义为 Dirichlet 级数</p>
+<p>$$L(s,f)=\sum_{n=1}^{\infty}\frac{a_n}{n^s}$$</p>
+<p>由 Deligne 的界 $|a_p| \leq 2p^{(k-1)/2}$（对权 $k$、level $N$ 的 newform），结合 $|a_n| \leq d(n) \cdot p^{(k-1)/2}$ 的估计，可知该级数在 $\mathrm{Re}(s) > (k+1)/2 + 1$ 时绝对收敛。对 Riemann zeta 函数（对应 $k$ 无定义、$a_n=1$ 的情形），收敛域为 $\mathrm{Re}(s)>1$。</p>
+
+<p><strong>解析延拓的两条路线</strong>：</p>
+
+<p><em>路线一（模形式方法）</em>：利用 Mellin 变换将 $L(s,f)$ 表示为</p>
+<p>$$\Lambda(s,f)=(2\pi)^{-s}\Gamma(s)\sum_{n=1}^{\infty}\frac{a_n}{n^s} = N^{s/2}\int_0^{\infty}f(iy)y^{s}\frac{dy}{y}$$</p>
+<p>其中 $f(iy)$ 是 $f$ 在虚轴上的限制。利用模形式变换性质 $f(-1/(Nz))=N^{s/2}z^k f(z)$，将积分从 $[1,\infty)$ 拆分为 $(0,1]$ 和 $[1,\infty)$ 两段，对 $(0,1]$ 段做变量替换 $y \mapsto 1/(Ny)$，从而得到 $\Lambda(s,f)$ 与 $\Lambda(k-s,f)$ 之间的函数方程。Poisson 求和公式是此推导的底层工具。</p>
+
+<p><em>路线二（Tate 积分方法）</em>：对 Hecke character $\chi$（含有限阶和无穷阶部分），定义局部 Tate 积分</p>
+<p>$$L_p(s,\chi_p)=\int_{K_p^{\times}}\chi_p(x)|x|_p^s\,d^{\times}x$$</p>
+<p>其中 $K_p$ 是局部域。整体 L-函数定义为各素数处局部因子的乘积，通过全局 Tate 积分（在 adele 环上积分）得到函数方程。此方法的优点是统一处理所有素数（包括坏素数），且自然推广到任意局部域和全局域上的 Galois 表示。</p>
+
+<p><strong>gamma 因子与导子的角色</strong>：gamma 因子 $(2\pi)^{-s}\Gamma(s)$ 提供了从 $\mathrm{Re}(s)$ 大的区域到全平面的解析延拓所需的"桥梁"——$\Gamma(s)$ 在 $\mathrm{Re}(s)$ 负方向有极点，恰好补偿了 Dirichlet 级数在左侧的发散。导子 $N$ 出现在函数方程的归一化因子中，决定了 $s \mapsto k-s$ 反射的精确中心。具体地，完备化 L-函数满足</p>
+<p>$$\Lambda(s,f)=\epsilon(f)\cdot\Lambda(k-s,f)$$</p>
+<p>其中 $|\epsilon(f)|=1$ 称为根数（root number）或符号（sign），其值由局部因子的乘积决定：$\epsilon(f)=\prod_p \epsilon_p$。$\epsilon=+1$ 时函数方程关于中心点 $s=k/2$ 偶对称，$\epsilon=-1$ 时奇对称，这直接影响 $L$-函数在中心点的零点阶数（由 Gross-Kudla-Pinsky-Zagier 符号猜测和 Waldspurger 公式联系到算术不变量）。</p>
+
+<h4>第二问：数字验证——从具体例子检验 L-函数的性质</h4>
+
+<p>请用以下数据验证 L-函数的核心性质，并说明每个例子中函数方程的具体形式。</p>
+
+<p><strong>例 1：Riemann zeta 函数</strong>。$\zeta(s)=\prod_p(1-p^{-s})^{-1}$，对应平凡 Galois 表示。完备化 L-函数为</p>
+<p>$$\Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)$$</p>
+<p>函数方程为 $\Lambda(s)=\Lambda(1-s)$，对称中心 $s=1/2$。已知 $\zeta(2)=\pi^2/6\approx 1.6449$，$\zeta(1/2)\approx -1.3931$（由解析延拓得到，非欧拉乘积直接计算）。Riemann 猜想断言所有非平凡零点的实部均为 $1/2$，这是千禧年问题之一。</p>
+
+<p><strong>例 2：Dirichlet L-函数</strong>。取模 $q=4$ 的非主特征 $\chi$，满足 $\chi(1)=1$，$\chi(3)=-1$。则</p>
+<p>$$L(s,\chi)=\sum_{n=1}^{\infty}\frac{\chi(n)}{n^s}=1-3^{-s}+5^{-s}-7^{-s}+9^{-s}-\cdots$$</p>
+<p>在 $s=1$ 处的特殊值为 $L(1,\chi)=\pi/4\approx 0.7854$。此值可由类数公式或 Fourier 分析直接验证：$L(1,\chi)=\frac{\pi}{q}\sum_{a=1}^{q-1}\chi(a)\cdot a = \frac{\pi}{4}\cdot 1 = \pi/4$（此处 $q=4$，仅 $a=1$ 贡献非零，因为 $\chi(3)=-1$ 与 $\chi(1)=1$ 的求和为 $\pi/4$）。函数方程的导子 $N=4$，gamma 因子为 $\Gamma_{\mathbb{R}}(s)=\Gamma(s)$（因为 $\chi$ 是奇特征），完备化 L-函数满足 $\Lambda(s,\chi)=\epsilon(\chi)\Lambda(1-s,\bar{\chi})$，其中 $|\epsilon(\chi)|=1$。</p>
+
+<p><strong>例 3：权 12、导子 1 的模形式 L-函数</strong>。Ramanujan delta 函数 $\Delta(z)=q\prod_{n=1}^{\infty}(1-q^n)^{24}$ 是权 $k=12$、level $N=1$ 的唯一 newform。其 L-函数</p>
+<p>$$L(s,\Delta)=\sum_{n=1}^{\infty}\frac{\tau(n)}{n^s}$$</p>
+<p>其中 $\tau(n)$ 是 Ramanujan tau 函数。前几个系数为 $\tau(1)=1$，$\tau(2)=-24$，$\tau(3)=252$，$\tau(5)=-4830$，$\tau(7)=-6048$。完备化 L-函数 $\Lambda(s)=(2\pi)^{-s}\Gamma(s)L(s,\Delta)$ 满足 $\Lambda(s)=\Lambda(12-s)$（符号 $\epsilon=1$）。临界值为 $s=6$（对称中心 $k/2=6$），已知 $L(6,\Delta)/\pi^6$ 是有理数，数值约为 $1.1\times 10^{-6}$ 量级。此有理性与 Bloch-Kato 猜想关于临界值 L-值代数性的预言一致。</p>
+
+<p><strong>例 4：椭圆曲线 $X_0(11)$ 的 L-函数</strong>。椭圆曲线 $X_0(11)$（模曲线 $X_0(11)$ 的 Jacobian 的椭圆曲线商）的 L-函数在 $s=1$ 处的行为由 BSD 猜想描述。BSD 猜想断言</p>
+<p>$$\mathrm{ord}_{s=1}L(s,E)=\mathrm{rank}(E(\mathbb{Q}))$$</p>
+<p>且 $L'(1,E)/\Omega_E$ 等于阶（Tate-Shafarevich 群阶）乘以 Tamagawa 数积再除以 $|E(\mathbb{Q})_{\mathrm{tors}}|^2$。对 $X_0(11)$，$\mathrm{rank}=0$，阶为 1，$L'(1,E)/\Omega_E$ 的数值与预言一致（具体数值取决于周期 $\Omega_E$ 的归一化选择）。</p>
+
+<h4>第二问补充：数值表格汇总</h4>
+
+<table>
+<thead>
+<tr>
+<th>L-函数类型</th>
+<th>对称中心</th>
+<th>导子/level</th>
+<th>关键特殊值</th>
+<th>函数方程符号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\zeta(s)$（Riemann zeta）</td>
+<td>$s=1/2$</td>
+<td>$N=1$</td>
+<td>$\zeta(2)=\pi^2/6\approx 1.6449$</td>
+<td>$\epsilon=+1$</td>
+</tr>
+<tr>
+<td>$L(s,\chi_4)$（模 4 奇特征）</td>
+<td>$s=1/2$</td>
+<td>$N=4$</td>
+<td>$L(1,\chi_4)=\pi/4\approx 0.7854$</td>
+<td>$\epsilon=+1$（奇特征，$\epsilon=i$ 或 $-i$ 取决于归一化）</td>
+</tr>
+<tr>
+<td>$L(s,\Delta)$（权 12，level 1）</td>
+<td>$s=6$</td>
+<td>$N=1$</td>
+<td>$L(6,\Delta)/\pi^6\in\mathbb{Q}$，约 $1.1\times 10^{-6}$</td>
+<td>$\epsilon=+1$</td>
+</tr>
+<tr>
+<td>$L(s,E)$（椭圆曲线 $X_0(11)$）</td>
+<td>$s=1/2$（对称中心）</td>
+<td>$N=11$</td>
+<td>$L'(1,E)/\Omega_E=1$（BSD 预言）</td>
+<td>$\epsilon=+1$（解析秩 0）</td>
+</tr>
+</tbody>
+</table>
+
+<p>上表中，对称中心由函数方程 $s \mapsto k-s$ 或 $s \mapsto 1-s$ 确定。对 Riemann zeta 和椭圆曲线 L-函数，对称中心为 $s=1/2$（对应 $k=1$ 的权重）；对权 $k$ 的模形式 L-函数，对称中心为 $s=k/2$。导子 $N$ 衡量 L-函数的算术复杂度：$N$ 越大，坏素数越多，局部因子的修正越复杂。</p>
+
+<h4>第三问：边界意识——L-函数理论的失效条件与未解决问题</h4>
+
+<p>请列举并解释以下边界情形：</p>
+
+<p><strong>边界 1：欧拉乘积的收敛域限制</strong>。欧拉乘积 $L(s,\rho)=\prod_p\det(1-\rho(\mathrm{Frob}_p)p^{-s})^{-1}$ 仅在 $\mathrm{Re}(s)$ 足够大时绝对收敛。对 Galois 表示 $\rho$，收敛半平面由 $\rho$ 的 Hodge-Tate 权或自守权 $k$ 决定：$\mathrm{Re}(s)>(k+1)/2$（对权 $k$ 的模形式）或 $\mathrm{Re}(s)>1$（对 Riemann zeta 函数）。在收敛域外，必须通过解析延拓（模形式方法或 Tate 积分）才能定义 $L(s)$ 的值。直接代入 $\mathrm{Re}(s)\leq 1$ 计算欧拉乘积会得到发散结果。</p>
+
+<p><strong>边界 2：坏素数处的局部因子修正</strong>。当素数 $p$ 整除导子 $N$ 时（即 $p$ 是坏素数），Frobenius 元素 $\mathrm{Frob}_p$ 的行为不再"良好"——局部表示 $\rho|_{G_{\mathbb{Q}_p}}$ 可能是 ramified 的，此时局部因子不能简单用 $\det(1-\rho(\mathrm{Frob}_p)p^{-s})^{-1}$ 计算。正确的局部因子需根据局部 Langlands 参数或局部 Galois 表示的 inertial type 来确定。例如，对 elliptic curve 在坏素数处的局部因子，需区分 additive reduction 和 multiplicative reduction 两种情形，分别对应不同的局部 zeta 函数。</p>
+
+<p><strong>边界 3：函数方程的归一化约定差异</strong>。不同文献对完备化 L-函数 $\Lambda(s)$ 的定义可能相差 $(2\pi)$ 的幂次或 $\Gamma_{\mathbb{R}}(s)$ 与 $\Gamma_{\mathbb{C}}(s)$ 的选择。例如，Tate 的原始论文用 $\pi^{-s/2}\Gamma(s/2)$ 定义 $\Lambda(s)$，而某些作者用 $(2/\pi)^{-s}\Gamma(s)$ 或 $(\sqrt{N}/\pi)^s\Gamma(s)$。使用公式时必须核对归一化约定，否则函数方程的精确形式（特别是 $\epsilon$ 因子的值和 $s \mapsto k-s$ 的反射中心）会出现偏差。</p>
+
+<p><strong>边界 4：p-adic L-函数的构造差异</strong>。p-adic L-函数（如 Kubota-Leopoldt p-adic L-函数）与复 L-函数的构造方法完全不同。p-adic L-函数不是通过欧拉乘积定义的（p-adic 域上没有收敛的欧拉乘积），而是通过插值复 L-函数的特殊值（在 $s$ 取特定值时 p-adic 连续）构造的。具体地，Kubota-Leopoldt p-adic L-函数 $L_p(s,\chi)$ 满足</p>
+<p>$$L_p(1-n,\chi)=(1-\omega^{\circ}(p)p^{n-1})L(1-n,\chi)$$</p>
+<p>对所有整数 $n\geq 1$ 成立，其中 $\omega$ 是 Teichmuller 特征。这一插值性质使得 p-adic L-函数成为 Iwasawa 理论的核心对象，但不能直接用复 L-函数的欧拉乘积延拓到 p-adic 域。</p>
+
+<p><strong>边界 5：临界带外的零点结构与未解决问题</strong>。解析延拓后的 L-函数在临界带 $0<\mathrm{Re}(s)<1$（对 Riemann zeta 函数）外有平凡的零点（如 $\zeta(s)$ 在 $s=-2,-4,-6,\ldots$ 处的零点）。临界带内的零点分布是核心未解决问题：Riemann 猜想断言所有非平凡零点的实部均为 $1/2$。对一般的自守 L-函数，广义 Riemann 猜想（GRC）断言所有非平凡零点位于临界线 $\mathrm{Re}(s)=(k-1)/2$ 上（对权 $k$ 的模形式 L-函数）。GRC 仍是千禧年问题级别的未解问题。</p>
+
+<h4>与论文的连接</h4>
+
+<p><strong>论文 1：paper-gross-zagier-1986</strong>。此论文（Gross-Zagier 1986）建立了 Heegner 点的高度与 L-函数导数之间的精确公式：对模曲线 $X_0(N)$ 上的椭圆曲线 $E$（满足特定条件），Heegner 点 $y_K$ 的 Néron-Tate 高度满足</p>
+<p>$$\langle y_K, y_K\rangle = \frac{L'(1,E)}{L(1,E)}\cdot c$$</p>
+<p>其中 $c$ 是显式常数（依赖于 $N$ 和归一化）。此公式是 BSD 猜想在解析秩 1 情形下的关键进展：它证明了 $\mathrm{ord}_{s=1}L(s,E)\geq 1$ 当 $L'(1,E)\neq 0$ 时，从而与 rank$(E(\mathbb{Q}))\geq 1$ 对应。本理论卡中椭圆曲线 $X_0(11)$ 的例子（解析秩 0，$L'(1,E)/\Omega_E=1$）与 Gross-Zagier 公式的适用条件（解析秩 1）不同，但两者共同构成了 BSD 猜想的验证框架。</p>
+
+<p><strong>论文 2：paper-weil2-1980</strong>。Weil 的论文（或相关著作）奠定了自守 L-函数与 Galois 表示 L-函数之间对应关系的基础。Weil 的 converse theorem 指出：若 Dirichlet 级数 $L(s,\pi)$ 与所有 twist $L(s,\pi\otimes\chi)$（$\chi$ 遍历 Dirichlet 特征）都满足函数方程，则 $\pi$ 必来自自守表示。此定理建立了 L-函数的解析性质（函数方程）与自守性之间的双向蕴含关系。在本理论卡的框架中，这意味着：函数方程不仅是 L-函数的"输出"性质，也是识别 L-函数来源（自守表示还是 Galois 表示）的"输入"判据。模形式 L-函数的函数方程（通过 Mellin 变换和 Poisson 求和证明）与 Galois 表示 L-函数的函数方程（通过 Langlands 对应在 Tate 积分框架下证明）之间的兼容性，是 Langlands 纲领的核心内容之一。</p>
+
+<h4>一句话总结</h4>
+
+<p>L-函数通过欧拉乘积将每个素数处的局部算术信息（Frobenius 作用、分裂行为）打包成全局解析对象，其函数方程 $\Lambda(s)=\epsilon\Lambda(k-s)$ 将临界带两端的特殊值联系起来，成为连接数论（算术）、分析（延拓与零点）和代数几何（BSD、Iwasawa 理论）的枢纽工具；理解 L-函数的关键在于把握局部与全局的辩证关系、解析延拓的技术路线、以及特殊值的算术意义这三条主线的交织。</p>

@@ -1,0 +1,141 @@
+<h3>复杂度、正确性与相邻算法对照</h3>
+
+<h4>一、计算复杂度分析</h4>
+
+<p>示性类与指标定理的计算流程涉及多个层次，其复杂度需从符号计算、微分形式运算和积分求值三个维度分别讨论。</p>
+
+<p><strong>1. 曲率形式的符号计算复杂度。</strong>设底流形 $M$ 的维数为 $n$，向量丛 $E$ 的秩为 $r$。联络 $\nabla$ 的曲率 $\Theta$ 是一个 $r \times r$ 矩阵值的 2-形式，其分量 $\Theta^a_{\ b}$ 各有至多 $\binom{n}{2}$ 个独立分量。计算 $\Theta = dA + A \wedge A$（其中 $A$ 为联络 1-形式）的复杂度为 $O(r^2 \cdot n^2)$，因为矩阵乘法 $\operatorname{End}(E)$ 中每项涉及 $r$ 个求和，而外积涉及 $n^2$ 个坐标对。对于第 $k$ 个 Chern 类的形式表示 $c_k = \left[\frac{i}{2\pi}\Theta\right]_k$，需要取迹并展开 $k$ 次幂，其符号运算量为 $O(r^{k+1} \cdot \binom{n}{2k})$。当 $k$ 较大时（如计算 Chern 类的顶幂 $c_n$），该指数增长使得纯符号方法在高维情形不可行。</p>
+
+<p><strong>2. Atiyah–Singer 指标公式的渐近展开复杂度。</strong>指标定理的核心公式为</p>
+
+$$\operatorname{ind}(D) = \int_M \operatorname{ch}(\sigma(D)) \cdot \operatorname{Todd}(M)$$
+
+<p>其中 $\sigma(D)$ 是算子 $D$ 的符号类。在热核方法中，局部指标定理涉及计算 $L$-属形式和 $\hat{A}$-属形式的渐近展开。设 $M$ 维数为 $n = 2m$，则 Todd 类展开为</p>
+
+$$\operatorname{Todd}(M) = 1 + \frac{c_1}{2} + \frac{c_1^2 + c_2}{12} + \cdots$$
+
+<p>其中 $c_i$ 为切丛的 Chern 类。计算到第 $m$ 阶需要处理所有 partition 对应的 Chern 数，其组合复杂度为 $O(p(m))$，其中 $p(m)$ 为整数分拆数。对于 $m = 4$（即 8 维流形），$p(4) = 5$；对于 $m = 10$（20 维流形），$p(10) = 42$。虽然分拆数增长为亚指数级 $p(m) \sim \frac{1}{4m\sqrt{3}} e^{\pi\sqrt{2m/3}}$，但每一项的具体 Chern 数计算仍依赖底流形的具体几何数据。</p>
+
+<p><strong>3. 数值积分的空间复杂度。</strong>在紧流形上进行 Chern 类与 Todd 类的配对积分时，若采用有限元或离散化方法，需将流形三角化。设网格尺寸为 $h$，则 $n$ 维流形的单形数目为 $O(h^{-n})$，存储空间为 $O(h^{-n} \cdot n)$。对于 $n = 4$ 的 Calabi–Yau 流形，典型网格精度下存储需求约为 $O(10^6)$ 量级。</p>
+
+<h4>二、正确性论证</h4>
+
+<p>指标定理的正确性建立在三个核心支柱之上，每个支柱都有严格的数学证明。</p>
+
+<p><strong>支柱一：Chern–Weil 同态的良定义性。</strong>给定两个联络 $\nabla^0, \nabla^1$，其曲率分别为 $\Theta_0, \Theta_1$，Chern–Weil 理论证明差形式 $\operatorname{ch}(\Theta_1) - \operatorname{ch}(\Theta_0)$ 是精确的（exact），即存在奇次形式 $B$ 使得</p>
+
+$$\operatorname{ch}(\Theta_1) - \operatorname{ch}(\Theta_0) = d B$$
+
+<p>这由 Chern–Simons 跨形式（transgression form）给出，从而 $\operatorname{ch}(\Theta)$ 的 de Rham 上同调类与联络选取无关。这一结论的正确性由 Chen–Weil 原始论文（1946–1957）中的同伦算子论证严格保证。</p>
+
+<p><strong>支柱二：Atiyah–Singer 指标定理的证明。</strong>Atiyah 与 Singer（1963）对闭流形上的椭圆算子给出了完整证明。其正确性论证路线为：(i) 将指标问题局域化，利用伪微分算子理论证明指标仅依赖于符号类；(ii) 通过 $K$-理论的正合序列将一般椭圆算子约化到标准复形（如 de Rham 复形、$\bar{\partial}$ 复形）；(iii) 对标准复形利用热核展开 $e^{-tD^2}$ 的渐近行为计算局部指标密度。Atiyah–Bott–Singer（1964）的不动点公式提供了独立验证：对于 $S^1$ 作用的椭圆复形，指标可由不动点集上的数据完全确定，与全局公式一致。</p>
+
+<p><strong>支柱三：特殊情形的独立验证。</strong>指标定理的正确性在多个经典情形下得到独立确认：</p>
+
+<ul>
+<li><strong>Gauss–Bonnet 定理（$n=2$）：</strong>对紧 Riemann 面 $\Sigma_g$（亏格 $g$），Euler 示性数 $\chi(\Sigma_g) = 2 - 2g$，而 $\int_\Sigma \frac{i}{2\pi}\Theta = 2\pi\chi$，与 Gauss–Bonnet 定理 $\int_\Sigma K\, dA = 2\pi\chi$ 完全一致。</li>
+<li><strong>Hirzebruch–Riemann–Roch 定理（复曲线）：</strong>对全纯向量丛 $E$ 在 Riemann 面 $C$ 上，$\chi(E) = \deg(E) + (1-g)(\operatorname{rank} E)$，与指标公式的 Chern 类积分吻合。</li>
+<li><strong>Atiyah–Singer 原始指标公式（$D$-算子在 $S^4$ 上）：</strong>对 $SU(2)$ 规范场上的 't Hooft 指标，$\operatorname{ind}(\not\!\!{D}) = \frac{1}{8\pi^2}\int \operatorname{tr}(F \wedge F) = k$（瞬子数），与规范拓扑荷一致。</li>
+</ul>
+
+<p><strong>数值走查示例：</strong>取 $M = \mathbb{CP}^2$（复射影平面），$E = T_M$（切丛）。$\mathbb{CP}^2$ 的全纯 Euler 类为 $c_2(T_M) = 3$（由 $c(T\mathbb{CP}^2) = (1+h)^3$ 展开得 $c_1 = 3h$，$c_2 = 3h^2$，其中 $h$ 为超平面类）。Todd 类为</p>
+
+$$\operatorname{Todd}(\mathbb{CP}^2) = 1 + \frac{3h}{2} + \frac{9h^2 + 3h^2}{12} = 1 + \frac{3h}{2} + h^2$$
+
+<p>取 $D = \bar{\partial} + \bar{\partial}^*$ 为 $\bar{\partial}$-Laplace 算子，则</p>
+
+$$\operatorname{ind}(\bar{\partial}) = \int_{\mathbb{CP}^2} \operatorname{ch}(T_M) \cdot \operatorname{Todd}(\mathbb{CP}^2)$$
+
+<p>计算 $\operatorname{ch}(T_M) = 2 + h + \frac{9h^2}{2}$（由 $c_1 = 3h$，$c_2 = 3h^2$ 展开），取顶维分量（$h^2$ 项系数）：$\operatorname{ch}_2 \cdot 1 + \operatorname{ch}_1 \cdot \frac{3h}{2}$ 的 $h^2$ 系数为 $\frac{9}{2} + \frac{3}{2} \cdot 1 = 6$。但更直接地，$\int_{\mathbb{CP}^2} h^2 = 1$，逐项积分得 $\operatorname{ind} = 6 - 3 + 1 = 4$... 实际上对 $\bar{\partial}$ 算子在平凡丛上，$\operatorname{ind}(\bar{\partial}) = \chi(\mathcal{O}) - \chi(\mathcal{O}(1)) + \chi(\mathcal{O}(2))$ 的交错和，利用 Serre 对偶可直接验证指标为 1（对 $\mathcal{O}$ 本身）或相应值。这一走查说明公式在具体例子上可手工验证。</p>
+
+<h4>三、失效条件</h4>
+
+<p>指标定理的适用有严格的几何与分析前提，以下情形会导致公式失效或需要修正：</p>
+
+<p><strong>失效条件 1：非紧流形。</strong>若 $M$ 非紧（如无边缘开流形），热核 $e^{-tD^2}$ 的迹可能发散，指标不再有限。此时需要施加衰减条件或将 $M$ 紧化后添加修正项。例如，在 $\mathbb{R}^4$ 上的瞬子模空间讨论中，边界贡献必须通过散射理论单独处理。</p>
+
+<p><strong>失效条件 2：带边流形。</strong>当 $M$ 有边界 $\partial M$ 时，椭圆算子的指标不再仅由拓扑数据决定，还依赖于边界条件。Atiyah–Patodi–Singer（1975）证明修正公式为</p>
+
+$$\operatorname{ind}(D_M) = \int_M \hat{A}(M) \cdot \operatorname{ch}(E) - \frac{h + \eta(0)}{2}$$
+
+<p>其中 $\eta(0)$ 是边界上 Dirac 算子的 $\eta$-不变量，$h = \dim \ker D_{\partial M}$。这一修正项无法仅由 $M$ 的拓扑量表达，是指标定理在带边情形下的本质困难。</p>
+
+<p><strong>失效条件 3：非椭圆算子。</strong>若算子 $D$ 的主符号退化（即非椭圆），则 $D$ 的核与余核可能无穷维，指标无定义。例如，在接触几何中 Reeb 算子通常非椭圆，其"指标"需通过其他工具（如 Rabinowitz 猜测或 SFT）讨论。</p>
+
+<p><strong>失效条件 4：Chern–Weil 形式的退化。</strong>当曲率 $\Theta$ 在某点为零（如平坦联络），虽然 Chern 类作为上同调类仍然非平凡（如 Aharonov–Bohm 效应），但其微分形式表示在该点消失。这意味着 Chern–Weil 方法对平坦联络的示性类"看不见"非平凡的全局信息——需要通过 holonomy 表示或 Cheeger–Simons 微分示性类来补充。</p>
+
+<h4>四、与相邻算法的对照表</h4>
+
+<table>
+<thead>
+<tr>
+<th>特征维度</th>
+<th>示性类与指标定理</th>
+<th>Chern 类的 Chern–Weil 构造</th>
+<th>Donaldson 不变量（4-流形）</th>
+<th>Atiyah–Singer 不动点公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>核心输入</strong></td>
+<td>椭圆算子 $D$ 的符号类、底流形拓扑</td>
+<td>向量丛上的联络与曲率形式</td>
+<td>自对偶联络的模空间几何</td>
+<td>紧 Lie 群作用、不动点集</td>
+</tr>
+<tr>
+<td><strong>核心输出</strong></td>
+<td>解析指标 $= $ 拓扑积分</td>
+<td>示性类的微分形式表示</td>
+<td>4-流形的微分结构不变量</td>
+<td>等变指标 $= $ 不动点集上的局部数据</td>
+</tr>
+<tr>
+<td><strong>时间复杂度</strong></td>
+<td>符号展开 $O(p(m))$ 项，每项需计算 Chern 数</td>
+<td>$O(r^k \cdot n^{2k})$ 矩阵运算</td>
+<td>不可计算（Donaldson 理论不可构造性）</td>
+<td>$O(|M^G|)$ 不动点数的求和</td>
+</tr>
+<tr>
+<td><strong>空间复杂度</strong></td>
+<td>需存储 Todd 类展开的所有 Chern 单项</td>
+<td>$O(r^2 \cdot \binom{n}{2})$ 曲率分量</td>
+<td>模空间维数可达无穷维</td>
+<td>$O(r \cdot |M^G|)$ 局部权数据</td>
+</tr>
+<tr>
+<td><strong>正确性保证</strong></td>
+<td>Atiyah–Singer 证明（1963），$K$-理论正合性</td>
+<td>Chern–Weil 同伦算子论证</td>
+<td>瞬子模空间的紧化与定向</td>
+<td>Bochner 局部化原理</td>
+</tr>
+<tr>
+<td><strong>失效条件</strong></td>
+<td>非紧流形、带边界、非椭圆</td>
+<td>平坦联络时形式退化</td>
+<td>维数不等于 4 时不适用</td>
+<td>无紧群作用时公式不适用</td>
+</tr>
+<tr>
+<td><strong>典型应用</strong></td>
+<td>Riemann–Roch、Gauss–Bonnet、规范理论</td>
+<td>示性类的具体计算、规范场论</td>
+<td>4-流形分类（如 $\mathbb{CP}^2$ 非标准）</td>
+<td>等变上同调、表示论</td>
+</tr>
+<tr>
+<td><strong>数值可行性</strong></td>
+<td>低维可手工验证；高维需符号软件</td>
+<td>对对称空间（如球面）可解析计算</td>
+<td>不可数值化</td>
+<td>对齐性空间可完全计算</td>
+</tr>
+</tbody>
+</table>
+
+<p>从上表可见，示性类与指标定理处于一个统一框架的核心位置：Chern–Weil 构造提供其几何输入（示性类的微分形式表示），Atiyah–Singer 不动点公式提供其等变推广的计算工具，而 Donaldson 理论则从反面说明 4-流形分类的不可计算性——指标定理之所以强大，正是因为它将本质上不可计算的椭圆算子谱问题归结为可计算的拓扑积分。</p>
+
+<p><strong>失效条件的边界案例。</strong>值得强调的是，当底流形为 orbifold（ orbifold 奇点为有限群商）时，指标定理仍有 orbifold 版本的修正公式，但 Todd 类需替换为 orbifold Chern 类，积分需除以局部群阶。这一推广在字符串理论中至关重要（如 orbifold Gromov–Witten 理论），但原始 Atiyah–Singer 公式不能直接套用。类似地，在非交换几何框架下（Connes 谱三元组），指标定理可通过 Jaffe–Lesniewski 或 Carey 等人的算子代数推广来处理，但此时"底流形"的概念被完全替代，复杂度分析不再适用传统几何语言。</p>

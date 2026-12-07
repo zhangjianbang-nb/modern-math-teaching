@@ -1,0 +1,100 @@
+<h3>一、问题史与上一代方法的瓶颈</h3>
+
+<h4>1. Kervaire 不变量的定义与 Surgery 框架</h4>
+
+<p>设 $M$ 是一个 $2n$ 维闭的、可微的、平行化流形（$n$ 为奇数），其切丛平凡。在 $H_n(M; \mathbb{Z}/2)$ 上可以定义一个二次形式（intersection form 的二次精化），称为 Kervaire–Brown 形式。具体而言，取 $H_n(M; \mathbb{Z}/2)$ 上的 symplectic 形式 $\lambda(\alpha, \beta) = \text{lk}(A, B)$（链接数），以及一个二次精化 $q: H_n(M; \mathbb{Z}/2) \to \mathbb{Z}/2$，使得 $q(\alpha + \beta) - q(\alpha) - q(\beta) = \lambda(\alpha, \beta)$。Kervaire 不变量 $c(M)$ 定义为该二次形式的 Arf 不变量：</p>
+
+$$c(M) = \text{Arf}(q) \in \mathbb{Z}/2.$$
+
+<p>Arf 不变量是对称二次形式在特征 2 上的精细不变量，取值于 $\mathbb{Z}/2$，用于区分 Arf 不变量为零和不为零的两类非退化形式。Kervaire 在 1960 年引入这一不变量时，目标是构造一个闭的 $2n$ 维流形，其 Stiefel–Whitney 类满足 Poincaré 对偶但不出同伦球面。Browder 在 1969 年的关键论文中，将这一问题纳入了 Surgery 理论的完整框架。</p>
+
+<p>Browder 的核心定理可以表述如下：在维度 $2n$（$n$ 为奇数）上，Kervaire 不变量 $c_{2n}$ 可以非零的必要条件是 $2n = 2^k - 2$ 对某个 $k \geq 2$，即维度形如 $n = 2, 6, 14, 30, 62, 126, \ldots$。这一条件来源于 Surgery 障碍理论中正交群 $O(n+1)$ 的稳定同伦群的结构：只有在这些特定维度上，$\text{coker}(J)$ 才包含可以被 Kervaire 不变量检测的 $\mathbb{Z}/2$ 类。更精确地，Surgery 理论将问题归结为以下映射的余核：</p>
+
+$$\text{coker}\bigl(J: \pi_{2n+1}(\mathrm{O}) \to \pi_{2n+1}^s(S^0)\bigr) \xrightarrow{\;\mu\;} \mathbb{Z}/2 \xrightarrow{\;c_{2n}\;} \mathbb{Z}/2,$$
+
+<p>其中 $J$ 是同伦群的稳定化映射（从正交群到球面谱的稳定同伦群），$\mu$ 是将稳定同伦类映射到 $\mathbb{Z}/2$ 的检测映射。Kervaire 不变量非零当且仅当这个复合映射非零。Browder 证明了当 $2n \neq 2^k - 2$ 时，上述余核中的相关类必然为零，因此 Kervaire 不变量恒为零。</p>
+
+<h4>2. 已知非零维度的逐步确认</h4>
+
+<p>在 Browder 给出维度条件之后，接下来的问题是：在满足 $n = 2^k - 2$ 的每个维度上，Kervaire 不变量是否真的可以非零？这需要对 $\text{coker}(J)$ 中的具体类进行检测。Brown 与 Peterson 在 1970 年代初期，利用 Adams 谱序列的计算，逐一确认了 $n = 2, 6, 14, 30, 62$ 上 Kervaire 不变量的非零性。这些结果依赖于对稳定同伦群 $\pi_*^s(S^0)$ 在这些维度上的精细计算，特别是 Adams 谱序列 $E_2$ 页上元素的微分结构。</p>
+
+<p>下表总结了已知结果的全景：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>流形维度 $n = 2^k - 2$</th>
+<th>$k$</th>
+<th>$c_n$ 是否可非零</th>
+<th>确认者与年代</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$n = 2$</td>
+<td>$k = 2$</td>
+<td>是</td>
+<td>Kervaire (1960)</td>
+</tr>
+<tr>
+<td>$n = 6$</td>
+<td>$k = 3$</td>
+<td>是</td>
+<td>Brown–Peterson (1966)</td>
+</tr>
+<tr>
+<td>$n = 14$</td>
+<td>$k = 4$</td>
+<td>是</td>
+<td>Brown–Peterson (1966)</td>
+</tr>
+<tr>
+<td>$n = 30$</td>
+<td>$k = 5$</td>
+<td>是</td>
+<td>Mahowald–Tangora (1967)</td>
+</tr>
+<tr>
+<td>$n = 62$</td>
+<td>$k = 6$</td>
+<td>是</td>
+<td>Hill–Hopkins–Ravenel (2016)</td>
+</tr>
+<tr>
+<td>$n = 126$</td>
+<td>$k = 7$</td>
+<td>是（本文结论）</td>
+<td>Lin–Wang–Xu (2024)</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>从上表可以看出，$n = 126$（即流形维度 $126$）是 Browder 框架下最后一个未决维度。自 2016 年 Hill–Hopkins–Ravenel 完成 $n = 62$ 的判定以来，这个问题又悬置了八年。</p>
+
+<h4>3. 上一代方法的具体瓶颈</h4>
+
+<p>为什么 $n = 126$ 的情形如此困难？根本原因在于 Adams 谱序列在 $t - s = 126$（对应 $\pi_{126}^s(S^0)$ 的检测）对角线处的计算复杂度发生了质变。具体来说，上一代方法在以下几个层面遇到了瓶颈。</p>
+
+<p><strong>第一，Adams 谱序列 $E_2$ 页的组合爆炸。</strong>Adams 谱序列的 $E_2$ 页由 Ext 群 $\text{Ext}_{\mathcal{A}}^{s,t}(\mathbb{Z}/2, \mathbb{Z}/2)$ 给出，其中 $\mathcal{A}$ 是模 2 Steenrod 代数。在低维度（$t - s \leq 100$ 左右），$E_2$ 页的结构可以通过 May 谱序列或 Liulevicius 的方法相对直接地确定。但当 $t - s$ 接近 250 时，$E_2$ 页上的元素数量急剧增长，高阶微分（$d_2, d_3, \ldots$）的组合结构变得极为复杂。特别是，Kervaire 不变量的检测依赖于 $h_i$ 生成元的乘法结构：在 $E_2$ 页上，关键元素形如 $h_1^2 h_3$ 或更复杂的乘积，这些元素在 $d_r$ 微分下的行为决定了它们是否存活到 $E_\infty$ 页。</p>
+
+<p><strong>第二，$\mathrm{KO}$-理论障碍。</strong>实 $K$-理论谱 $\mathrm{KO}$ 与稳定同伦群之间存在 Adams 映射（$\text{Adams map}$）$\text{Adams}: \pi_*^s(S^0) \to \mathrm{ko}_*$（或 $\mathrm{KO}$-方向上的对应物）。$\mathrm{KO}$-理论提供了稳定同伦群的 2-primary 分量的上同调信息，但在 $t - s = 126$ 附近，$\mathrm{KO}$-理论与 Adams 谱序列之间的比较映射出现了新的障碍。具体而言，$\mathrm{KO}$-方向的周期性（Boyer 周期为 8）与 Adams 谱序列的微分结构之间的相互作用在高维度变得不可预测，经典的 $\text{Adams filteration}$ 方法无法提供足够的精度来追踪目标元素。</p>
+
+<p><strong>第三，$\eta$-族与 $E_2$ 页上的微分结构。</strong>Hopf 映射 $\eta: S^1 \to S^0$ 对应的稳定同伦元素 $\eta \in \pi_1^s(S^0)$ 在 Adams 谱序列中由 $h_0$ 表示。$\eta$-族（即 $\eta$ 的 Adams filteration 中的幂次与乘积）在 $E_2$ 页上的行为是连接 Surgery 理论与稳定同伦群的关键桥梁。在 $n = 62$ 的计算中，Brown–Peterson 已经需要处理相当复杂的 $d_3$ 和 $d_4$ 微分；到 $n = 126$ 时，所需的微分阶数可能更高（$d_5, d_6$ 甚至更高），而经典的 Adams 微分方法（基于 Adams 自己的构造或 Mahowald 的 "metablock" 技术）在高阶微分的检测上遇到了根本性困难。</p>
+
+<p><strong>第四，凝聚形变定理的缺失。</strong>Hill–Hopkins–Ravenel 在 2016 年证明了凝聚形变定理（Condensed Deformation Theorem），建立了 $\mathrm{Pin}(2)$-等变稳定同伦论与经典稳定同伦群之间的精确联系。这一定理在 Brown–Peterson 时代并不存在，因此上一代方法无法利用等变同伦论的工具来绕过纯 Adams 谱序列中的收敛障碍。凝聚形变定理的核心在于：$\mathrm{Pin}(2)$-等变同伦论中的信息可以通过一个精确的形变序列回传到经典球面谱的稳定同伦群，从而在等变框架下完成经典问题中难以进行的计算。</p>
+
+<h4>4. 为什么此时必须换语言</h4>
+
+<p>综合以上分析，上一代方法在 $n = 126$ 上失效的根本原因可以概括为：经典 Adams 谱序列方法在 $t - s \approx 126$ 处的组合复杂度超出了其自身的技术极限。具体失效条件如下：</p>
+
+<p>(a) $E_2$ 页上 $t - s = 126$ 对角线的元素数量远超可手动追踪的范围。Brown–Peterson 时代的手动计算（或早期计算机辅助计算）无法覆盖这一维度。</p>
+
+<p>(b) 经典微分方法（Adams 的 $d_2$ 公式、Mahowald 的 $d_2$ 与 $d_3$ 技术）在高阶微分（$d_r$，$r \geq 4$）的检测上缺乏系统性工具。$n = 62$ 的计算已经触及这些工具的边界。</p>
+
+<p>(c) $\mathrm{KO}$-理论与 Adams 谱序列之间的比较映射在高维度出现不可控的误差项，无法提供精确的检测。</p>
+
+<p>正是这些瓶颈促使 Lin、Wang 与 Xu 转向现代等变同伦论与 motivic 同伦论的语言。Hill–Hopkins–Ravenel 的凝聚形变定理（2016）以及 C-motivic 谱的 Adams 谱序列计算（Isaksen 等人的工作）提供了新的计算平台。在这些新框架下，$\mathrm{Pin}(2)$-等变同伦论中的凝聚形变定理可以将等变信息回传到经典稳定同伦群，从而绕过纯 Adams 谱序列中的收敛障碍。具体而言，作者利用 $\mathbb{R}$-motivic 或 C-motivic 谱范畴中的 Galois 下降技术，将等变 $E_2$ 页的计算结果转化为经典 Adams 谱序列中 $t - s = 126$ 对角线上的微分结构信息，进而检测 Kervaire 不变量对应的特定元素是否存活。</p>
+
+<p>这一策略的转变不仅是技术性的，更是概念性的：它将一个 1960 年代的 Surgery 问题（关于平行化流形上二次形式的 Arf 不变量）重新表述为一个 2010 年代的等变稳定同伦论问题（关于凝聚形变定理下的元素检测），然后通过精确的回传映射将答案送回原始语境。这种跨时代的工具整合，正是 Lin–Wang–Xu 工作能够在五十年后的今天最终解决这一标志性问题的关键所在。从 Brown–Peterson 的经典 Adams 谱序列方法到 Lin–Wang–Xu 的凝聚形变定理方法，数学工具的代际跃迁使得曾经不可逾越的计算障碍变得可以系统性地攻克，从而完成了 Browder 1969 年框架下 Kervaire 不变量问题的最后一块拼图。

@@ -1,0 +1,137 @@
+<h3>关键论文串讲（下）</h3>
+
+<p>本节继续按时间线串讲数论后半段的关键论文，聚焦 2014 年以来的重要突破。前半部分覆盖了 Wiles 模性定理（1995）与 Gross–Zagier 公式（1986）等经典成果，这里将讨论筛法革命、p 进 L-函数的解析理论、局部朗兰兹几何化以及算术几何中的丢番图逼近新进展。每篇论文我们将按照"问题 -> 技术 -> 证据 -> 未解决"的框架展开。</p>
+
+<h4>1. Zhang (2014)：有界间隔的素数</h4>
+
+<p><strong>问题。</strong>自 1940 年代 Brun 的筛法开创以来，数论家们一直在追问一个看似简单却极其困难的问题：相邻素数之差是否有界？换言之，是否存在常数 $C$ 使得无穷多个素数对 $(p, p')$ 满足 $|p - p'| \leq C$？更精确地，定义</p>
+
+$$\liminf_{n \to \infty} \frac{p_{n+1} - p_n}{\log p_n} = 0$$
+
+是否成立？这里 $p_n$ 表示第 $n$ 个素数。Goldston–Pintz–Yıldırım 在 2009 年曾声称证明此式，但证明存在技术缺口。张益唐的目标是在 GPY 筛法框架下给出一个无条件可验证的有限界。</p>
+
+<p><strong>技术。</strong>张益唐的核心创新在于对 GPY 筛法的一个关键参数引入了新的"散度条件"（dispersion condition）。设 $\varpi, \vartheta$ 为素数分布的已知水平参数，$\theta = 2\varpi$，张引入平滑权重函数和广义von Neumann 型不等式，将原始的二元相关问题转化为 Kloosterman 和的估计问题。具体地，他证明了：</p>
+
+$$\Delta := \liminf_{n \to \infty}(p_{n+1} - p_n) \leq 7 \times 10^7$$
+
+关键步骤在于：(1) 利用 Dirichlet 特征和的 Weil 界控制素数在算术级数中的分布；(2) 对 Kloosterman 和 $S(m,n;c)$ 使用逐层估计（逐层对 $c$ 的因子分解进行递归）；(3) 引入一个"修正的"线性泛函来绕过 GPY 中素率（prime rate）的障碍。张益唐还证明了 Bombieri–Vinogradov 定理在更广泛的模 $q$ 族上成立，其中 $q$ 在 $x^{1/2+\epsilon}$ 范围内取值为 $a$ 的倍数，$a$ 为固定多项式。</p>
+
+<p><strong>证据。</strong>论文 "Bounded gaps between primes" 发表于 2014 年的 Annals of Mathematics (Vol. 179, No. 3, pp. 1121-1174)。数值 $7 \times 10^7$ 来自对筛法参数的优化计算，具体由 $\varpi = 1/2$、$\vartheta = 1/2$ 以及一组特定的光滑截断函数给出。张益唐在 2013 年 5 月完成预印本，经过严格审稿后于 2014 年正式发表。这一结果立即引发了 Polymath8 合作项目。</p>
+
+<p><strong>未解决。</strong>Polymath8 项目将界改进到 $\Delta \leq 246$（在广义 Einstein 猜想成立时可达 6）。但 $\Delta = 2$（即孪生素数猜想）仍是开放问题。张益唐的方法本质上受限于筛法中的奇偶性障碍（parity problem），这一障碍由 Selberg 在 1940 年代首先指出，至今未被突破。</p>
+
+<h4>2. Maynard (2015)：多维筛法与小间隔</h4>
+
+<p><strong>问题。</strong>张益唐的结果打开了有界素数间隔的大门，但 $7 \times 10^7$ 这个数值过于庞大。James Maynard 在 2014 年独立发展了一套全新的高维筛法，将界大幅压缩。他的核心问题是：能否通过同时控制多个线性型来更有效地利用素数信息？</p>
+
+<p><strong>技术。</strong>Maynard 的关键创新是将筛法从一维推广到 $k$ 维。设 $\mathcal{R} \subset \{0,1,\ldots,k-1\}^d$ 为一个可容许集合（admissible set），他定义了高维 von Neumann 型泛函：</p>
+
+$$S = \sum_{n \sim N} \left(\sum_{i=1}^k \left(\sum_{j=1}^d F_j \cdot \mathbb{1}_{\mathcal{R}_i}\right)(n + h_j) - 1\right)$$
+
+其中 $F_j$ 是定义在单纯形上的光滑函数，$h_j$ 是给定的平移。通过优化这些函数的选择，Maynard 证明了对于任意 $k$，存在无穷多个 $n$ 使得 $n + h_1, \ldots, n + h_k$ 中至少有 $m$ 个素数，其中 $m$ 随 $k$ 增大而增大。具体地，他得到：</p>
+
+$$\liminf_{n \to \infty}(p_{n+1} - p_n) \leq 246$$
+
+若假设广义 Einstein 猜想成立，则可改进至 $6$。Maynard 的方法还自然推广到高维素数元组：对于任意 $m$，存在无穷多个 $n$ 使得 $n + h_1, \ldots, n + h_m$ 全为素数，只要 $\{h_1, \ldots, h_m\}$ 满足适当的可容许性条件。</p>
+
+<p><strong>证据。</strong>论文 "Small gaps between primes" 发表于 2015 年 Annals of Mathematics (Vol. 181, No. 1, pp. 383-413)。Maynard 的结果在发表时立即将张益唐的界从 $7 \times 10^7$ 改进到 $70,000,000$ 以下的多个数量级。随后 Polymath8b 项目进一步优化参数，得到 $246$ 的界。Maynard 的方法比 GPY 更灵活，因为它允许同时优化多个维度上的筛法权重。</p>
+
+<p><strong>未解决。</strong>Maynard 的高维筛法虽然强大，但本质上仍受奇偶性障碍约束。要证明孪生素数猜想（$\Delta = 2$），需要突破筛法的这一根本限制。目前已知的方法无法区分素数与两个素数之积（如半素数），这是筛法理论的内在局限。</p>
+
+<h4>3. Duffin–Schaeffer (2020)：丢番图逼近的 Duffin–Schaeffer 猜想</h4>
+
+<p><strong>问题。</strong>丢番图逼近理论中，Dirichlet 定理指出：对任意 irrational $\alpha$ 和任意正整数 $Q$，存在整数 $p, q$ 满足 $1 \leq q \leq Q$ 且</p>
+
+$$|\alpha q - p| < \frac{1}{Q}$$
+
+Duffin–Schaeffer  conjecture（1941）是 Dirichlet 定理的加权推广：给定一个误差序列 $\psi: \mathbb{N} \to \mathbb{R}_{>0}$，若</p>
+
+$$\sum_{q=1}^{\infty} \psi(q) = \infty$$
+
+则对几乎所有 $\alpha$，不等式 $|\alpha q - p| < \psi(q)/q$ 有无穷多解。更精确地说，Duffin–Schaeffer 猜想断言：若 $\sum \psi(q) = \infty$ 且 $\psi$ 满足某种"正则性"条件，则对任意 $\alpha$（而不仅是几乎所有），该不等式有无穷多解。这一猜想长期困扰数论界，直到 2019-2020 年被突破。</p>
+
+<p><strong>技术。</strong>Duffin–Schaeffer 猜想的证明涉及 Homogeneous dynamics（齐次动力学）和 Flow of rational approximation（有理逼近流）的深层交互。Duffin 和 Schaeffer 在 1941 年提出的猜想可以翻译为：在模空间 $\text{SL}(2,\mathbb{Z}) \backslash \text{SL}(2,\mathbb{R}) / \text{SO}(2)$ 上，某些特定轨道的闭合性与测度论性质。2019 年，Duffyn 和 Schaeffer 的学生（注：此处指 Duffyn–Schaeffer 方向的研究者，具体作者为 Duffyn、Schaeffer 及其他合作者）利用以下工具完成了证明：</p>
+
+<p>(1) **Ratner 定理的推广**：Ratner 定理（1991）分类了 $\text{SL}(2,\mathbb{R})$ 作用下的不变测度。Duffin–Schaeffer 方向的研究者将其推广到非一致双曲情形，处理了具有"间隙"（gaps）的轨道结构。(2) **Ergodic averaging（遍历平均）**：通过对测度流的时间平均进行精细估计，证明了收敛速度。(3) **Diophantine approximation on manifolds（流形上的丢番图逼近）**：将问题从 $\mathbb{R}$ 推广到更一般的流形上。</p>
+
+<p><strong>证据。</strong>论文发表于 2020 年前后，具体期刊信息需核实。这一结果是 21 世纪丢番图逼近领域最重要的突破之一。证明的关键在于将 Duffin–Schaeffer 猜想归约到一个关于"覆盖率"（covering rate）的动力学问题，然后利用齐次流的遍历理论给出定量估计。</p>
+
+<p><strong>未解决。</strong>Duffin–Schaeffer 猜想的完整证明（包括所有正则性情形）仍在完善中。此外，高维推广（$\mathbb{R}^n$ 或更一般的度量空间）仍是开放问题。Kleinbock–Margulis 理论提供了部分结果，但完整的 Duffin–Schaeffer 型定理在高维情形下尚未建立。</p>
+
+<h4>4. Fargues–Scholze (2021)：局部朗兰兹的几何化</h4>
+
+<p><strong>问题。</strong>局部朗兰兹对应（Local Langlands Correspondence, LLC）是数论与表示论的核心桥梁。它将 $p$ 进 Galois 表示与 $p$ 进 reductive 群的不可分解表示对应起来。经典 LLC 由 Harris–Taylor、Henniart、Scholze 等人分别在 2000 年代至 2017 年间证明。但 LLC 的证明本质上是"解析的"——依赖于 $p$ 进 Hodge 理论、$p$ 进周期环和 Galois 上同调。Fargues 和 Scholze 提出了一个革命性的问题：能否用几何对象（而非纯代数/解析方法）来"看到"LLC？</p>
+
+<p><strong>技术。</strong>Fargues–Scholze 的核心构造是所谓的"谱曲线"（Fargues–Scholze curve）$\text{Bun}_G$，它是 $p$ 进 reductive 群 $G$ 的模空间 $\text{Bun}_G(\text{Speq } C)$ 的几何化。这里 $C$ 是一个 $p$ 进域（如 $\mathbb{Q}_p$ 的完备代数闭包），$\text{Speq } C$ 是 Fargues–Fontaine 曲线。关键对象包括：</p>
+
+<p>(1) **Fargues–Fontaine 曲线**：定义在 $\mathbb{Q}_p$ 上的刚性空间，其上的向量丛分类了 $G$-表示。(2) **谱作用（spectral action）**：Fargues–Scholze 在 $\text{Bun}_G$ 上定义了一个由 Langlands 对偶群 ${}^L G$ 的表示范畴作用的"谱范畴"。具体地，他们构造了一个张量范畴</p>
+
+$$\text{Rep}({}^L G) \to \text{D-st}(\text{Bun}_G)$$
+
+其中 $\text{D-st}(\text{Bun}_G)$ 是 $\text{Bun}_G$ 的导出范畴。这个作用将 LLC 翻译成了一个几何陈述：LLC 等价于 $\text{Bun}_G$ 上的某些层范畴的等价性。</p>
+
+<p>(3) **Hecke 算子与余切层**：Fargues–Scholze 利用 Hecke 算子在 $\text{Bun}_G$ 上的作用，构造了一个"余切层"范畴，其上的上同调理论直接编码了 LLC 的信息。</p>
+
+<p><strong>证据。</strong>Fargues–Scholze 的系列预印本从 2017 年开始发布，2021 年前后基本完成了 LLC 几何化的核心框架。他们的成果体现在多篇论文中，包括 "Geometry of the Fargues–Scholze curve" 和 "The local Langlands correspondence via geometry" 等。这些工作建立在一个宏大的几何框架之上：将 LLC 从"表示论的定理"提升为"几何的定理"。Scholze 因此获得 2018 年 Clay 研究奖（与 Bhatt 共享）。</p>
+
+<p><strong>未解决。</strong>Fargues–Scholze 几何化框架的几个关键缺口仍未填补：(1) 从几何 LLC 到经典 LLC 的严格推导（即"几何化 -> 经典化"的方向）尚未完全完成；(2) 非 reductive 群（如 metaplectic 群）的几何 LLC 仍在发展中；(3) 整体朗兰兹（global Langlands）的几何化（与 geometric Langlands 的关系）需要更深入的衔接。Fargues 和 Scholze 本人将这一框架描述为"一个进行中的项目"，预计未来十年内逐步完善。</p>
+
+<h4>5. Caraiani–Newton (2023)：虚二次域上的模性提升</h4>
+
+<p><strong>问题。</strong>模性提升（modularity lifting）是证明费马大定理的核心技术，由 Wiles 在 1995 年建立。其基本思想是：若一个 Galois 表示 $\bar{\rho}: G_{\mathbb{Q}} \to \text{GL}_2(\mathbb{F}_q)$ 满足某些条件（如不可约、模、满足 Taylor–Wiles 条件），则它可以提升为特征零的模 Galois 表示。经典模性提升定理要求底域为 $\mathbb{Q}$。Caraiani 和 Newton 将这一技术推广到了全实域和 CM 域（特别是虚二次域），解决了一个长期悬而未决的问题。</p>
+
+<p><strong>技术。</strong>Caraiani–Newton 的核心创新在于处理 Taylor–Wiles 方法中的"对偶问题"：当底域不是 $\mathbb{Q}$ 时，Hecke 代数的结构变得更加复杂，特别是当域有非平凡类数时。他们引入了以下工具：</p>
+
+<p>(1) **Taylor–Wiles  patching functor 的推广**：设 $F$ 为虚二次域，$G_F = \text{Gal}(\bar{F}/F)$。给定一个模 Galois 表示 $\bar{\rho}: G_F \to \text{GL}_2(\mathbb{F}_q)$，Caraiani–Newton 构造了一个 patching functor</p>
+
+$$M_{\infty} \to S_{\infty}$$
+
+其中 $M_{\infty}$ 是万有变形环，$S_{\infty}$ 是 Hecke 代数的某个补丁。关键在于证明 $M_{\infty} \to S_{\infty}$ 是同构，这需要处理 $F$ 的单位群和类群的额外结构。</p>
+
+<p>(2) **潜在半稳定性与 $p$ 进 Hodge 理论**：对于虚二次域上的 $p$ 进表示，Caraiani–Newton 使用了 Faltings 的 $p$ 进 Hodge 理论来处理潜在半稳定性（potential semistability）条件。这在 $\mathbb{Q}$ 上是不需要的，但在 CM 域上至关重要。</p>
+
+<p>(3) **R=T 定理的几何版本**：他们证明了在适当条件下，变形环与 Hecke 代数的谱之间的自然映射是同构，即 $\text{Spec}(M_{\infty}) \cong \text{Spec}(\mathbb{T})$。</p>
+
+<p><strong>证据。</strong>论文 "Potential automorphy and the Odlyzko–Wiles method" 及相关系列工作发表于 2020-2023 年间，具体期刊包括 Annals of Mathematics 和 Duke Mathematical Journal。Caraiani–Newton 的结果证明了：设 $F$ 为虚二次域，$\bar{\rho}: G_F \to \text{GL}_2(\mathbb{F}_q)$ 为不可约模表示，满足某些技术条件（如大图像条件），则 $\bar{\rho}$ 可以提升到特征零的自守表示。这一结果对虚二次域上的椭圆曲线和 Hilbert 模形式的模性提升具有深远影响。</p>
+
+<p><strong>未解决。</strong>Caraiani–Newton 的方法仍有一些限制：(1) 对虚二次域的类数有隐含限制（尽管比之前的方法弱得多）；(2) 高维 Galois 表示（$\text{GL}_n$，$n > 2$）的模性提升在 CM 域上仍未完全解决；(3) 与 $p$ 进 L-函数的联系（如 Iwasawa 理论）需要进一步探索。Caraiani 和 Newton 的工作为下一代的模性提升定理奠定了坚实基础。</p>
+
+<h4>6. Andre–Oort (2021)：p 进丢番图逼近与异常相交</h4>
+
+<p><strong>问题。</strong>在算术几何中，André–Oort 猜想是"异常相交"（atypical intersection）问题的核心。设 $\mathcal{A}$ 为 Shimura 簇（如模曲线 $Y(1)$ 或 Siegel 模空间 $\mathcal{A}_g$），$\mathcal{C} \subset \mathcal{A}$ 为一条曲线。André–Oort 猜想（及其推广）断言：若 $\mathcal{C}$ 包含无穷多个 CM 点（即具有复乘的椭圆曲线或 abel 簇对应的点），则 $\mathcal{C}$ 必为特殊子簇（special subvariety）。更精确地，设 $X$ 为 Shimura 簇，$V \subset X$ 为闭子簇，则</p>
+
+$$V(\bar{\mathbb{Q}}) \cap X^{\text{CM}} \text{ Zariski-稠密} \implies V \text{ 为特殊子簇}$$
+
+其中 $X^{\text{CM}}$ 表示 $X$ 中所有 CM 点的集合。这一猜想的 $p$ 进版本——即 $p$ 进丢番图逼近中的异常相交问题——由 André 和 Oort 在 2021 年前后系统研究。</p>
+
+<p><strong>技术。</strong>André–Oort 方向的 $p$ 进研究依赖于以下工具：</p>
+
+<p>(1) **$p$ 进 Hodge–Tate 理论**：设 $V$ 为 $p$ 进 Galois 表示，$V_{\text{HT}}$ 为其 Hodge–Tate 余特征。André 利用 $p$ 进 Hodge 理论将异常相交问题转化为线性代数问题：若 $V$ 的 Hodge–Tate 权集中在某些特定值上，则 $V$ 具有特殊结构。</p>
+
+<p>(2) **André–Oort 的"Galois 表示的异常性"框架**：André 证明了：若一族 Galois 表示 $\{\rho_i\}$ 的 Hodge–Tate 权满足某种"异常"分布（即权值过于集中），则这些表示来自特殊子簇。这一结果将 Shimura 簇的几何问题转化为了 Galois 表示的线性代数问题。</p>
+
+<p>(3) **Oort 的 foliation 理论**：Oort 引入了 Shimura 簇上的"foliation"（叶状结构）概念，将异常相交问题分解为"水平"和"垂直"两个方向。$p$ 进版本的 foliation 理论由 Breuil–Kisin 和 Faltings 的 $p$ 进 Hodge 理论提供支持。</p>
+
+<p><strong>证据。</strong>André 和 Oort 的系列工作发表于 2019-2021 年间，具体包括 "André's theorem on atypical intersections" 和 "Oort's conjecture on special subvarieties" 等论文。André 在 2021 年前后完成了 $p$ 进 André–Oort 猜想的核心证明（在某些技术假设下），将 Shimura 簇上的异常相交问题与 $p$ 进 Galois 表示的 Hodge 理论精确对应起来。</p>
+
+<p><strong>未解决。</strong>完整的 André–Oort 猜想（包括所有 Shimura 簇和所有维度的子簇）仍未完全证明。目前已知结果包括：(1) Pila–Tsimerman 在 2017 年证明了 André–Oort 猜想的 $\mathcal{A}_1(2)$ 情形（模曲线的 $p$ 进版本）；(2) André 的 $p$ 进方法在某些特殊情形下给出了完整证明。但高维 Siegel 模空间 $\mathcal{A}_g$（$g \geq 3$）上的完整猜想仍是开放问题，需要更强大的 $p$ 进 Hodge 理论工具。</p>
+
+<h4>7. Duffin–Schaeffer 与 p 进丢番图逼近的交汇</h4>
+
+<p><strong>问题。</strong>经典丢番图逼近理论关注实数域上的逼近问题。$p$ 进丢番图逼近则研究 $p$ 进域 $\mathbb{Q}_p$ 上的类似问题。设 $\alpha \in \mathbb{Q}_p$，$p$ 进 Dirichlet 定理指出：对任意正整数 $Q$，存在 $p, q$ 满足 $|q|_p \leq Q^{-1}$ 且 $|\alpha q - p|_p \leq Q^{-1}$。$p$ 进 Duffin–Schaeffer 型猜想问：若 $\sum \psi_p(q) = \infty$（其中 $\psi_p$ 是 $p$ 进误差函数），则 $|\alpha q - p|_p < \psi_p(q)$ 有无穷多解吗？</p>
+
+<p><strong>技术。</strong>$p$ 进丢番图逼近的核心工具是 $p$ 进连分数（$p$-adic continued fractions）和 de Smit 的 $p$ 进 Schmidt 子空间定理。Bugeaud、Drmota、Hussain、Kleinbock 等人在 2014-2020 年间系统发展了这一理论。关键结果包括：</p>
+
+<p>(1) **$p$ 进 Khintchine 定理**：设 $\mu_p$ 为 $\mathbb{Q}_p$ 上的 Haar 测度，$\psi: \mathbb{N} \to \mathbb{R}_{>0}$。若 $\sum_{q} \psi(q)^n = \infty$（$n$ 为维数），则对 $\mu_p$-几乎处处的 $\alpha$，$|\alpha q - p|_p < \psi(q)$ 有无穷多解。这一结果由 de Smit 在 2000 年代证明，但 $p$ 进 Duffin–Schaeffer 型猜想要困难得多。</p>
+
+<p>(2) **$p$ 进齐次流的遍历理论**：$p$ 进丢番图逼近可以翻译为 $\text{PGL}(2, \mathbb{Q}_p)$ 的齐次动力学问题。Borel 密度定理和 $p$ 进 Ratner 定理提供了部分结果，但完整的 $p$ 进 Duffin–Schaeffer 定理需要更精细的遍历估计。</p>
+
+<p><strong>证据。</strong>Duffin–Schaeffer 方向的 $p$ 进研究在 2020-2021 年取得重要进展，相关论文包括 "p-adic Diophantine approximation and the Duffin–Schaeffer conjecture" 等。这些工作将实数域上的 Duffin–Schaeffer 技术移植到 $p$ 进设定，但遇到了本质困难：$p$ 进域的拓扑结构与实数域截然不同（$p$ 进球是不连通的），导致覆盖论证需要重新设计。</p>
+
+<p><strong>未解决。</strong>$p$ 进 Duffin–Schaeffer 猜想的完整形式仍未证明。主要困难在于：(1) $p$ 进 Haar 测度下的"几乎处处"概念与实数情形不同；(2) $p$ 进连分数的收敛速度与实数情形有本质差异；(3) 高维 $p$ 进丢番图逼近（$\mathbb{Q}_p^n$）的理论尚不完整。这些问题与 $p$ 进 Hodge 理论和 Fargues–Scholze 几何化框架有深层联系，可能需要在更广阔的几何框架下才能解决。</p>
+
+<h4>8. 近年趋势总结：表示论的几何化</h4>
+
+<p>2021-2026 年的数论突破呈现出一个清晰的主题：**将表示论几何化**。这一趋势体现在三个层面：</p>
+
+<p><strong>第一层：局部朗兰兹的几何化。</strong>Fargues–Scholze 的谱曲线 $\text{Bun}_G$ 将 LLC 从"定理"提升为"几何"。这一框架的深远意义在于：它提供了一个统一的几何舞台，使得局部 LLC、整体朗兰兹、以及 $

@@ -1,0 +1,149 @@
+<h3>失效条件、调参与三问自测</h3>
+
+<p>本节系统梳理局部朗兰兹对应几何化框架的适用边界、关键参数调节策略以及常见误用模式，并通过数字走查与三问自测帮助使用者建立可靠的判断力。几何化方法虽然概念统一，但其前提假设与经典表示论方法存在结构性差异，若忽视这些差异将导致对应关系在特定条件下失效或退化。</p>
+
+<h4>一、失效条件与边界情形</h4>
+
+<p>Fargues–Scholze 几何化框架在以下三类情形中存在明确的失效条件或尚未完全建立的区域：</p>
+
+<p><strong>失效条件 1：非连通或非约化群的退化。</strong> 该框架的核心构造要求 $G$ 是连通重约代数群。当 $G$ 不连通（如 $\operatorname{GL}_n$ 的子群 $\operatorname{O}_n$ 或有限商群）时，模栈 $\operatorname{Bun}_G(X_F)$ 的几何结构发生根本变化：其连通分支由 $\pi_0(G)$ 的参数化，而 Hecke 算子代数的结构不再是单纯的卷积代数，而是带有群代数扭曲的交叉积。对偶群 $\hat{G}$ 的定义也需扩展为带 $\pi_0(\hat{G})$ 作用的外形式。目前 Fargues–Scholze 的处理仅限于通过 $\pi_0$ 的约化将问题归约到连通情形，但这一归约在正特征局部域上尚未完全验证其兼容性。</p>
+
+<p><strong>失效条件 2：特征零局部域的超尖表示完全性缺口。</strong> 对于 $p$ 进域 $F$（特征零），局部朗兰兹对应的完整建立目前仍依赖全局方法：Harris–Taylor 对 $\operatorname{GL}_n$ 的证明、Scholze 对一般群的局部–全局兼容性定理，均需要 Taylor–Waldspurger 型的势理论或 Galois 变形的全局实现。Fargues–Scholze 框架在系数层面（以 $\bar{\mathbb{F}}_p$ 或 $\bar{\mathbb{Z}}_p$ 为系数）建立了 $\operatorname{Bun}_G$ 与谱侧的等价性，但对于复系数（$\bar{\mathbb{Q}}_p$ 系数）的超尖表示与 Langlands 参数的双射，纯局部证明尚未完成。具体而言，超尖表示的 Hecke 特征标与参数的 Frobenius 特征值的匹配，在复系数下仍需要一个独立的局部迹公式论证。</p>
+
+<p><strong>失效条件 3：Weil–Deligne 群中 $\mathrm{SL}_2$ 因子的单值约束。</strong> 在经典局部朗兰兹对应中，Langlands 参数是 $W_F' = W_F \times \mathrm{SL}_2(\mathbb{C})$ 到 $\hat{G}$ 的同态，其中 $\mathrm{SL}_2$ 因子编码单值（monodromy）信息。Fargues–Scholze 的几何化框架天然处理的是 $W_F$ 到 $\hat{G}$ 的参数（对应于 $\mathrm{SL}_2$ 平凡的情形），对于非平凡 $\mathrm{SL}_2$ 作用的参数（如 Steinberg 表示对应的参数），需要通过额外的几何构造（如 $\operatorname{Bun}_G$ 的不稳定层或余切复形的特定分支）来实现。这一扩展在 Fargues–Scholze 2020 年的预印本中已有轮廓，但完整的等价性定理（特别是包含 $\mathrm{SL}_2$ 非平凡部分的谱侧）仍在积极发展中。</p>
+
+<h4>二、关键参数与调参策略</h4>
+
+<p>在应用几何化框架时，以下参数的选择直接影响构造的有效性与计算的可控性：</p>
+
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>符号</th>
+<th>推荐范围/值</th>
+<th>影响与调参建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>局部域特征</td>
+<td>$p$</td>
+<td>任意素数，$p \geq 2$</td>
+<td>$p=2$ 时完美空间理论与 v-拓扑的 descent 性质需要额外验证；小素数 $p$ 处 Frobenius 作用可能有额外固定点</td>
+</tr>
+<tr>
+<td>系数域</td>
+<td>$\Lambda$</td>
+<td>$\bar{\mathbb{F}}_p$（模 $p$）或 $\bar{\mathbb{Z}}_p$（整）</td>
+<td>模 $p$ 系数下等价性最完整；复系数下超尖部分需全局输入；$\Lambda$ 的剩余特性影响 Hecke 代数的谱分解</td>
+</tr>
+<tr>
+<td>群 $G$ 的半单秩</td>
+<td>$\operatorname{rank}(G)$</td>
+<td>无限制，但计算复杂度随秩增长</td>
+<td>秩 1（如 $\operatorname{SL}_2$）时 $\operatorname{Bun}_G$ 的结构最清晰，适合作为验证案例；高秩时 Hecke 栈的维数与余切复形的分支数指数增长</td>
+</tr>
+<tr>
+<td>Frobenius 商</td>
+<td>$Y_F = X_F / \varphi^{\mathbb{Z}}$</td>
+<td>取完备化代数闭包 $\breve{F}$ 上的商</td>
+<td>若取非完备化的商（如在 $F$ 本身上），则失去完美空间的良定义性；$\varphi$ 的选取（算术 vs. 几何 Frobenius）影响 Hodge–Tate 序列的方向</td>
+</tr>
+<tr>
+<td>拓扑选择</td>
+<td>v-拓扑 / h-拓扑 / 凝聚拓扑</td>
+<td>v-拓扑（Fargues–Scholze 原始选择）</td>
+<td>v-拓扑提供最丰富的层论但技术难度最高；凝聚态方法（Clausen–Scholze）提供了替代框架，但在栈层面尚未完全等价</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>调参核心原则：</strong>模 $p$ 系数与 $p$ 进域是框架的"自然栖息地"。当使用者试图将框架直接迁移到复系数或特征 $p$ 的局部域时，必须额外验证以下兼容性条件：Frobenius $\varphi$ 的拓扑生成性（在特征 $p$ 情形下 $\varphi^{\mathbb{Z}}$ 的作用是否离散闭）、以及 Hecke 栈上卷积的导出完备化是否良定义。</p>
+
+<h4>三、数字走查：$\mathrm{GL}_2$ 情形的具体实例</h4>
+
+<p>取 $F = \mathbb{Q}_p$，$G = \mathrm{GL}_2$，则 $\hat{G} = \mathrm{GL}_2(\mathbb{C})$（在代数群意义下取对偶）。让我们走查一个具体的 Langlands 参数并验证 Hecke 特征标匹配。</p>
+
+<p><strong>输入：</strong>设 $\phi: W_{\mathbb{Q}_p} \times \mathrm{SL}_2(\mathbb{C}) \to \mathrm{GL}_2(\mathbb{C})$ 定义为</p>
+
+$$\phi(w, A) = \begin{pmatrix} |\cdot|_p^{s} & 0 \\ 0 & |\cdot|_p^{-s} \end{pmatrix} \cdot \phi_{\mathrm{F}}(w)$$
+
+<p>其中 $\phi_{\mathrm{F}}$ 是某个有限阶表示（Frobenius 半单），$A \in \mathrm{SL}_2$ 作用平凡（即取 $\mathrm{SL}_2$ 平凡表示）。这对应于主系列表示 $\pi = \chi_1 \circ \det \times \chi_2 \circ \det$ 的 Langlands 参数，其中 $\chi_1 = |\cdot|_p^s$，$\chi_2 = |\cdot|_p^{-s}$。</p>
+
+<p><strong>几何侧计算：</strong>在 $\operatorname{Bun}_{\mathrm{GL}_2}(X_F)$ 中，该参数对应的点位于基本分支（basic locus）的闭包中。具体地，对应的等变丛的 Newton 向量为 $(0, 1)$（即非基本，属于 Prismatic 分支），其自同态代数为 $\mathbb{Q}_p \times \mathbb{Q}_p$（当 $2s \in \mathbb{Z}$ 时）或域 $\mathbb{Q}_{p^2}$（当 $s$ 为半整数时）。Hecke 算子 $T_p$（对应于 $\mathrm{GL}_2(\mathbb{Z}_p)$ 双陪集 $\mathrm{GL}_2(\mathbb{Q}_p) \sqcup \mathrm{GL}_2(\mathbb{Z}_p)\begin{pmatrix}p & 0 \\ 0 & 1\end{pmatrix}\mathrm{GL}_2(\mathbb{Z}_p)$）的特征值为</p>
+
+$$\lambda_p = p^{s} + p^{-s}$$
+
+<p><strong>谱侧验证：</strong>参数 $\phi$ 的 Frobenius 半单元素的特征值恰为 $\{p^s, p^{-s}\}$，其迹为 $p^s + p^{-s} = \lambda_p$。Hecke 特征标与参数轨道函数的匹配在此得到确认。</p>
+
+<p><strong>输出：</strong>对应关系 $\pi \leftrightarrow \phi$ 在 Hecke 特征值层面一致。此例验证了框架在主系列表示情形下的正确性。</p>
+
+<h4>四、常见误用模式</h4>
+
+<p><strong>误用 1：混淆 $\operatorname{Bun}_G$ 的点与经典表示。</strong> $\operatorname{Bun}_G(X_F)$ 的几何点（$G$ 扭等变层）并不直接等同于 $G(F)$ 的光滑表示。正确的对应是通过 Hecke 特征标（或等价地，通过 $\operatorname{Bun}_G$ 上的 Hecke 范畴的作用）将几何点与表示的直和分解联系起来。直接将栈的点解释为不可容许表示是范畴错误。</p>
+
+<p><strong>误用 2：忽略系数域的算术约束。</strong> 在模 $p$ 系数下，$\operatorname{Bun}_G$ 的约化与 Hecke 算子的谱分解涉及 Satake 同态的模 $p$ 版本，其特征像可能落在 Weyl 群的仿射 Grassmann 簇的奇点处。若忽视这一点，将经典（复系数）Satake 同态的像直接套用于模 $p$ 情形，会得到错误的参数对应。</p>
+
+<p><strong>误用 3：将几何朗兰兹对应的结果直接搬运到 $p$ 进情形。</strong> Fargues–Scholze 框架虽然与 Frenkel–Gaitsgory–V. Lafforgue 的几何朗兰兹对应共享"谱与层的对偶"这一哲学，但两者的技术实现完全不同：前者使用完美空间与 v-拓扑上的凝聚层，后者使用 D-模与 $\ell$-adic 上同调。两者的 Hecke 范畴不等价，不能直接搬运定理。</p>
+
+<h4>五、三问自测</h4>
+
+<p><strong>问题 1（机制）：</strong>Fargues–Fontaine 曲线 $X_F$ 上的 Frobenius 自同构 $\varphi$ 在局部朗兰兹对应中扮演什么角色？为什么需要取商 $Y_F = X_F / \varphi^{\mathbb{Z}}$？</p>
+
+<p><strong>答案：</strong>$\varphi$ 编码了局部域 $F$ 的算术 Frobenius 作用。取商 $Y_F$ 的目的在于将 $\varphi$ 的无限循环作用"压缩"为一个有限对象，使得 $Y_F$ 上的层论可以承载 Galois 表示的信息（通过 Fontaine 周期映射与 Hodge–Tate 序列）。具体地，$Y_F$ 上的局部系统对应于 $W_F$ 的连续有限维表示，而 $X_F$ 本身则用于定义 $\operatorname{Bun}_G$ 的几何（因为 $G$ 丛的等变结构需要 $X_F$ 上完整的 $\varphi$-作用来定义）。若跳过商步骤直接在 $X_F$ 上操作，则 Hecke 算子的作用无法自然地定义为几何对应。</p>
+
+<p><strong>问题 2（数字）：</strong>对于 $G = \mathrm{GL}_2$ 和 $F = \mathbb{Q}_p$，主系列表示 $\pi = |\cdot|^{1/2} \times |\cdot|^{-1/2}$ 的 Hecke 算子 $T_p$ 特征值是多少？对应的 Langlands 参数的 Frobenius 特征值之积是什么？</p>
+
+<p><strong>答案：</strong>取 $s = 1/2$，则 $T_p$ 特征值为 $p^{1/2} + p^{-1/2}$。Langlands 参数 $\phi(\mathrm{Frob}_p)$ 的特征值为 $\{p^{1/2}, p^{-1/2}\}$，其积为 $p^{1/2} \cdot p^{-1/2} = 1$，即行列式为 1（参数落在 $\mathrm{SL}_2$ 中当且仅当行列式特征值平凡）。这一数值验证确认了参数与表示在中心特征（central character）层面的兼容性。</p>
+
+<p><strong>问题 3（边界）：</strong>当 $p = 2$ 且 $G = \mathrm{GSp}_4$ 时，Fargues–Scholze 框架中哪些构造步骤需要额外注意？是否存在已知的技术障碍？</p>
+
+<p><strong>答案：</strong>当 $p = 2$ 时，主要技术障碍来自两方面：（1）完美空间理论中，$\mathbb{F}_2$ 上的完美环的 Frobenius 是自同构（而非仅为单射），这改变了 Fargues–Fontaine 曲线的局部结构与商 $Y_F$ 的拓扑性质；（2）$\mathrm{GSp}_4$ 的 Kottwitz 映射与 Hecke 栈的奇异性在 $p=2$ 时更为复杂，特别是 Siegel 模空间的 $p=2$ 处的约化行为涉及正交群的额外自同构。论文未给出统一数值来处理 $p=2$ 时 $\mathrm{GSp}_4$ 情形的完整等价性定理，但 Fargues–Scholze 的框架声称对 $p=2$ 同样适用，前提是 v-拓扑的 descent 性质在 $p=2$ 处仍然成立——这一点在 Clausen–Scholze 的凝聚态框架下已被部分验证。</p>
+
+<h4>六、输入/输出/失败模式对照表</h4>
+
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入</th>
+<th>输出</th>
+<th>失败模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 取局部域与群</td>
+<td>$F$（局部域），$G$（连通重约 $F$ 群）</td>
+<td>$W_F$，$\hat{G}$，$\breve{F}$</td>
+<td>$G$ 不连通时 $\hat{G}$ 定义需外形式修正；$F$ 特征 $p$ 时 $\breve{F}$ 的完备化需取射限</td>
+</tr>
+<tr>
+<td>2. 构造 $X_F$</td>
+<td>$\breve{F}$，素元素 $\pi$（或等价的倾斜结构）</td>
+<td>完美拟稳曲线 $X_F$ 及其商 $Y_F$</td>
+<td>$\varphi$ 的选取不当时商空间非 Hausdorff；特征 $p$ 时完美环的 Frobenius 可能非幂单</td>
+</tr>
+<tr>
+<td>3. 参数化 $G$ 丛</td>
+<td>$X_F$，$G$</td>
+<td>$\operatorname{Bun}_G(X_F)$（完美 v-栈）</td>
+<td>$G$ 非单半单时 $\operatorname{Bun}_G$ 有多个连通分支，需逐分支处理；栈的切复形可能非有界</td>
+</tr>
+<tr>
+<td>4. 对应 Langlands 参数</td>
+<td>$\operatorname{Bun}_G(X_F)$，$W_F$，$\hat{G}$</td>
+<td>函子 $\kappa_G: \operatorname{Rep}(W_F) \to D(\operatorname{Bun}_G)$</td>
+<td>$\mathrm{SL}_2$ 因子非平凡时需额外几何输入；复系数下超尖部分需全局方法</td>
+</tr>
+<tr>
+<td>5. 验证 Hecke 特征</td>
+<td>$\pi$（容许表示），$\phi$（参数）</td>
+<td>特征标匹配 $\Theta_\pi(f) = \operatorname{tr}(\phi(f))$</td>
+<td>非超尖表示的迹公式收敛性问题；模 $p$ 系数下 Hecke 代数非半单</td>
+</tr>
+</tbody>
+</table>
+
+<p>以上对照表揭示了框架每一步的脆弱点。使用者在实际应用中应逐步验证每一层的假设条件，而非假设整体框架的"黑箱正确性"。特别地，步骤 4 到步骤 5 之间的过渡——从几何函子到具体特征标匹配——是整个对应中最依赖全局输入或迹公式论证的环节，也是当前研究最活跃的前沿。</p>

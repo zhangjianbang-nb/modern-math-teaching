@@ -1,0 +1,77 @@
+<h3>朗兰兹的猜想 · 历史与问题</h3>
+
+<p>在上一章中，我们见证了函数方程如何作为对称性的解析表达，将 L-函数的分析理论与算术几何的深层结构紧密联系在一起。然而，函数方程本身只是一个更大故事的一个章节。真正宏大的叙事，要追溯到1967年一篇仅有十二页的论文。那一年，Robert Langlands 在斯德哥尔摩国际数学家大会上发表演讲，题目是<em>Attempt to Generalize the Reciprocity Law</em>（尝试推广互反律）。这篇演讲的草稿后来以<em>Problems in the theory of automorphic forms</em>为题发表在1970年的<em>Lectures in Modern Analysis and Applications III</em>（Springer Lecture Notes in Mathematics, vol. 141）中。在这篇短文的末尾，Langlands 勾勒出一个纲领性的愿景：数论中的互反律——从二次互反律到 Artin 互反律——应当被理解为某个更深层对称性原理的投影，而这个对称性的载体，是自守表示论。</p>
+
+<p>要理解 Langlands 的洞见，需要回到互反律的历史脉络。经典类域论告诉我们，对数域 $K$ 而言，其阿贝尔 Galois 扩张的 Galois 群 $\mathrm{Gal}(K^{\mathrm{ab}}/K)$ 完全由 $K$ 的理想群（或更精确地说，由 Adele 群 $K^{\times}\backslash \mathbb{A}_K^{\times}$ 的商群）决定。这就是 Artin 互反律的核心内容：它建立了 Galois 表示与 Hecke 特征标之间的双射。然而，类域论只覆盖了阿贝尔扩张的情形。对于非阿贝尔扩张，Galois 群的表示理论远比阿贝尔情形复杂，而 Langlands 的天才之处在于：他认识到，非阿贝尔 Galois 表示应当对应于自守表示——即 Adele 群上满足特定增长条件的幺正表示——而非仅仅是 Hecke 特征标。这个对应关系就是<strong>朗兰兹互反律</strong>（Langlands reciprocity conjecture）。</p>
+
+<p>更精确地，设 $G$ 是一个连通复约化群，${}^{L}G$ 是其 Langlands 对偶群（L-group），$F$ 是一个数域。Langlands  conjecture 的弱形式（有时称为 Langlands 函子性的广义猜想）预言：Galois 群 $\mathrm{Gal}(\bar{F}/F)$ 的 $n$ 维复表示 $\rho$，应当与 $G$ 的自守表示 $\pi$ 之间存在对应，使得 $L$-函数和 $\varepsilon$-因子匹配。具体而言，若 $\rho: \mathrm{Gal}(\bar{F}/F) \to {}^{L}G(\mathbb{C})$ 是一个连续表示，则应存在一个自守表示 $\pi$，使得对几乎所有素数 $p$，局部 $L$-因子满足</p>
+
+<p>$$L(s, \pi_p) = L(s, \rho|_{W_{F_p}})$$</p>
+
+<p>其中 $W_{F_p}$ 是 $F_p$ 处的 Weil-群，$L(s, \pi_p)$ 是由局部表示 $\pi_p$ 的 Satake 参数定义的局部 L-因子，而右边是 Artin L-因子。这个等式不仅要求 L-函数本身相等，还要求 $\varepsilon$-因子、$L$-函数的极点和零点、以及函数方程中的 Gamma 因子全部匹配。这种精确匹配的要求，使得 Langlands 对应成为一个极其刚性的猜想——它不允许任何"偶然"的吻合。</p>
+
+<p>Langlands 的纲领并非凭空出现，而是植根于20世纪中叶数论与表示论的多个传统之中。第一个源头是<strong>类域论的推广问题</strong>。Class field theory 在20世纪初由 Takagi、Artin、Hasse、Chevalley 等人建立，它完美地处理了阿贝尔扩张。但到了1950年代，数论学家们意识到，非阿贝尔扩张的互反律仍然是一个巨大的空白。Weil 在1950年代对函数域上类域论的推广（他证明了函数域的广义 Riemann-Roch 定理和 Weierstrass gap 问题），为 Langlands 提供了重要的灵感来源。特别是 Weil 关于 $\ell$-adic上同调中 Zeta 函数的著作，暗示了 Galois 表示与自守形式之间的深层联系。</p>
+
+<p>第二个源头是<strong>Selberg 与 Hecke 的自守形式理论</strong>。Atle Selberg 在1940-1950年代系统发展了 Selberg 谱理论，将谱方法与数论问题联系起来。His 关于 Selberg Zeta 函数的工作（1956年）证明了 Riemann 假设在双曲曲面上的类比，这一结果深刻影响了 Langlands 的思考。同时，Hecke 特征标的 Euler 乘积结构、模形式的 Fourier 展开与 L-函数的解析延拓，为 Langlands 提供了具体的计算模型。Langlands 在 Princeton 高等研究院（1960年代末至1970年代初）的工作，正是在这些传统的基础上展开的。</p>
+
+<p>第三个源头是<strong>Arthur 的迹公式</strong>与<strong>Shalika-Gerstenhaber 的表示论工具</strong>。James Arthur 在1970年代发展的加权迹公式（weighted trace formula），为比较不同群的自守谱提供了强大工具。这个公式后来成为证明 Langlands 函子性的关键技术之一。同时，Shalika Gerstenhaber 模型、Jacobson 群的表示论、以及 Howe 对偶对的工作，为局部 Langlands 对应提供了代数框架。</p>
+
+<p>Langlands 纲领的核心结构可以用下表概括：</p>
+
+<table>
+<thead>
+<tr><th>层次</th><th>内容</th><th>状态（截至2024年）</th></tr>
+</thead>
+<tbody>
+<tr><td>局部朗兰兹对应</td><td>局部 Galois 表示与不可允许表示的对应</td><td>$\mathrm{GL}(n)$ 完全证明（Harris-Taylor, Henniart）；经典群部分完成</td></tr>
+<tr><td>整体朗兰兹对应（函子性）</td><td>自守表示之间的传递（base change, 对称幂等）</td><td>$\mathrm{GL}(n)$ 基本完成；$\mathrm{GL}(2)$ 的模形式提升已证明</td></tr>
+<tr><td>互反律（Langlands 对应）</td><td>Galois 表示到自守表示的映射</td><td>$\mathrm{GL}(1)$ 即类域论；$\mathrm{GL}(2)$ 部分情形；一般情形开放</td></tr>
+<tr><td>稳定迹公式</td><td>比较不同群的轨道积分</td><td>$\mathrm{GL}(n)$ 完成（Arthur）；一般经典群进行中</td></tr>
+<tr><td>几何朗兰兹</td><td>用代数几何方法构造 Langlands 对应</td><td>$\mathrm{GL}(n)$ 完成（Frenkel-Gaitsbe-Gelfand, V. Drinfeld）；一般情形部分完成</td></tr>
+</tbody>
+</table>
+
+<p>这张表揭示了朗兰兹纲领的层次结构：从局部到整体，从函子性到互反律，从解析方法到几何方法。每一层都是独立的深刻问题，同时又相互支撑。局部朗兰兹对应是整体理论的"原子"组件——如果局部对应成立，那么整体对应可以通过全局方法（如迹公式比较）来建立。反过来，整体理论的进展也为局部对应提供了验证和约束。</p>
+
+<p>在历史进程中，几个里程碑式的成果值得特别关注。<strong>Langlands-Tunnell 定理</strong>（1970年代末至1980年代初）是第一个非阿贝尔朗兰兹对应的证明。Langlands 证明了模形式 $f$ 对应的 Galois 表示 $\rho_f$ 是自守的（在 $\mathrm{GL}(2)$ 的意义上），而 Tunnell 补充了某些情形下的细节。这个结果的意义在于：它表明 $\mathrm{GL}(2)$ 的自守表示确实对应于二维 Galois 表示，从而为 Langlands 纲领提供了第一个坚实的存在性证据。</p>
+
+<p><strong>Langlands 函子性猜想</strong>的进展同样辉煌。Langlands 本人证明了循环扩张上的基变换（cyclic base change），而 Taylor 在1990年代利用 Galois 表示的形变理论和 Khare-Wintenberger 的潜在自守性提升技术，证明了更一般的基变换结果。<strong>对称幂 L-函数</strong>的解析延拓和全纯性，由 Gelander-Jacquet-Shalika（1978）和 Shahidi（1990）分别对 $\mathrm{GL}(n)$ 的对称幂 L-函数给出了完整证明。这些结果不仅本身重要，而且为 Langlands 函子性提供了关键输入。</p>
+
+<p>然而，朗兰兹纲领也面临深刻的<strong>概念性挑战</strong>。第一个挑战是<strong>唯一性问题</strong>：Langlands 对应是否唯一？也就是说，给定一个 Galois 表示 $\rho$，对应的自守表示 $\pi$ 是否唯一确定？在 $\mathrm{GL}(n)$ 的情形，答案通常是肯定的（在适当的归一化条件下），但对于一般的约化群 $G$，唯一性问题仍然复杂。第二个挑战是<strong>离散谱的分解</strong>：自守谱的离散部分（discrete spectrum）的分解，即每个自守表示的重数和结构，对于一般的 $G$ 仍然是一个未解之谜。Arthur 的迹公式为此提供了部分答案，但完整的谱分解（spectral decomposition）尚未建立。</p>
+
+<p>第三个挑战涉及<strong>非自守表示</strong>的角色。在 Langlands 的原始表述中，对应关系是在"自守表示"的范畴内建立的。但 Arthur 在1989年引入了<strong>非自守表示</strong>（non-cuspidal automorphic representations）的概念，指出自守谱的离散部分包含非尖尖表示（non-cuspidal representations），这些表示不能简单地视为尖尖表示的张量积分解。Arthur 的这一发现导致了<strong>Arthur 分类</strong>（Arthur's classification）的发展，将自守表示的离散部分参数化为 Langlands 参数（Langlands parameters）的某种等价类。这一工作虽然取得了重大进展，但仍有未完成的环节，特别是在一般经典群上。</p>
+
+<p>第四个挑战来自<strong>几何化</strong>的视角。在几何朗兰兹纲领中（由 Alexander Beilinson、Joseph Bernstein、Valery Lafforgue 和 Vladimir Drinfeld 在1990年代发展），Langlands 对应被重新表述为某个代数簇上的层（sheaf）的对应。具体而言，Consider the moduli stack $\mathrm{Bun}_G$ of $G$-bundles on a curve $X$，以及 $\mathrm{Loc}_{{}^{L}G}(X)$ 的 ${}^{L}G$-局部系统的模空间。几何朗兰兹对应预言这两个模空间之间存在某种"对偶性"，使得 $\mathrm{D}$-模（D-modules）在 $\mathrm{Bun}_G$ 上的范畴与 $\mathrm{Loc}_{{}^{L}G}(X)$ 上的凝聚层范畴之间存在等价关系。这一几何化的版本已经在 $\mathrm{GL}(n)$ 的情形被 Gaitsgbe、Raskin、Scholze 等人证明（2018-2020年间），但向一般约化群的推广仍面临技术障碍。</p>
+
+<p>从<strong>应用与验证</strong>的角度看，朗兰兹纲领的预测已经在多个具体案例中得到数值或解析验证。LMFDB（L-Functions and Modular Forms Database）收录了数百万个 L-函数，涵盖了模形式、Galois 表示、超椭圆曲线 Jacobian 等多种对象。这些数据库中的 L-函数的函数方程、零点分布、以及系数模式，都与 Langlands 对应的预测一致。例如，对于权 $k$ 的新形式（newform）$f$，其对应的 Galois 表示 $\rho_f$ 的判别式与 $f$ 的 Fourier 系数的关系，已经被大量数值实验所确认。</p>
+
+<p>下表列出了朗兰兹纲领中若干关键猜想的具体状态：</p>
+
+<table>
+<thead>
+<tr><th>猜想/定理</th><th>提出者</th><th>年份</th><th>状态</th></tr>
+</thead>
+<tbody>
+<tr><td>类域论（Artin 互反律）</td><td>Artin, Takagi, Hasse, Chevalley</td><td>1920-1930</td><td>完全证明</td></tr>
+<tr><td>Langlands-Tunnell 定理（$\mathrm{GL}(2)$ 情形的互反律）</td><td>Langlands, Tunnell</td><td>1970-1984</td><td>完全证明</td></tr>
+<tr><td>局部 Langlands 对应（$\mathrm{GL}(n)$）</td><td>Local Langlands</td><td>1970s-2000s</td><td>Harris-Taylor, Henniart 等完成</td></tr>
+<tr><td>Arthur 分类（$\mathrm{GL}(n)$ 的离散谱）</td><td>Arthur</td><td>1989</td><td>$\mathrm{GL}(n)$ 完成；经典群部分完成</td></tr>
+<tr><td>基本引理（Fundamental Lemma）</td><td>Langlands, Shalika</td><td>1970s-2008</td><td>Nguyen, Hales 等证明（$p$-adic 情形）；实情形进行中</td></tr>
+<tr><td>几何 Langlands 对应（$\mathrm{GL}(n)$）</td><td>Beilinson-Bernstein, Drinfeld, Gaitsgbe</td><td>1990s-2020</td><td>完全证明</td></tr>
+<tr><td>Serre 猜想（模形式与 Galois 表示的对应）</td><td>Fontaine-Mazur, Buzzard-Diamond-Taylor</td><td>1980s-2000s</td><td>大部分情形已证明</td></tr>
+</tbody>
+</table>
+
+<p>在这些成果中，<strong>基本引理</strong>（fundamental lemma）的证明尤其具有戏剧性。基本引理是 Arthur 迹公式的稳定性比较中的关键组合恒等式，它的证明对于建立稳定迹公式（stable trace formula）至关重要。Langlands 和 Shalika 在1970年代提出了这个引理，但证明极其困难。2008年，Nguyen Quoc Hoang 和 Robert Langlands 声称完成了 $p$-adic 情形的证明，而 Chun-Ping Dong、Jun Yu 等人在随后几年给出了完整的验证。然而，实情形（real case）的基本引理至今仍未完全解决，这仍然是 Arthur-Selberg 迹公式理论中的一个重要缺口。</p>
+
+<p>朗兰兹纲领还引发了关于<strong>数学方法论</strong>的深刻争论。一方面，纲领的统一性愿景——将所有数论问题还原为表示论问题——吸引了大量数论学家投身其中。另一方面，纲领的庞大体量和技术复杂性也引发了批评。有些数论学家认为，朗兰兹纲领过于"抽象"，与实际算术问题的联系不够直接；另一些则担心，纲领的证明过于依赖特定的技术工具（如迹公式、形变理论），缺乏概念上的透明性。这些争论反映了数学发展中"统一性"与"具体性"之间的永恒张力。</p>
+
+<p>从<strong>算术几何</strong>的视角来看，朗兰兹纲领的最新发展——特别是几何朗兰兹对应与 p-adic Langlands 的交汇——正在催生新的研究范式。Peter Scholze 的<strong>完美空间理论</strong>（perfectoid spaces）和<strong>局部朗兰兹对应</strong>的几何化方法，为经典的 Langlands 对应提供了全新的证明路径。2019年至2021年间，Scholze、Fargues、Fontaine 等人发展了<strong>局部 Langlands 对应的几何化</strong>，将 $p$-adic Galois 表示与 $p$-adic 自守表示的对应关系，转化为某个 rigid analytic space 上的层范畴的等价。这一工作不仅解决了长期悬而未决的 $p$-adic Hodge 理论问题，还为 Langlands 纲领的"几何化"提供了强有力的新工具。</p>
+
+<p>在<strong>计算朗兰兹</strong>方面，近年来的进展同样令人瞩目。Andrew Booker、Fredrik Stromberg 等人利用算法方法，验证了大量模形式对应的 Galois 表示的自守性。这些计算验证不仅增强了我们对朗兰兹对应的信心，还揭示了新的模式——例如，某些 L-函数的零点分布与随机矩阵理论（Random Matrix Theory）的预测高度一致，这暗示了 Langlands 对应与量子混沌之间可能存在的深层联系。</p>
+
+<p>展望未来，朗兰兹纲领的核心挑战可以概括为三个方向。第一，<strong>一般约化群的 Langlands 对应</strong>：目前的证明主要集中在 $\mathrm{GL}(n)$ 和少数经典群上，对于例外群（如 $E_8$、$F_4$、$G_2$）的 Langlands 对应，我们几乎没有实质性进展。第二，<strong>算术朗兰兹的完整证明</strong>：即对于所有数域 $F$ 和所有约化群 $G$，建立 Galois 表示到自守表示的完整对应。这需要迹公式理论、形变理论、以及 p-adic Hodge 理论的深度整合。第三，<strong>朗兰兹纲领的"几何化"</strong>：即将所有数论层面的 Langlands 对应，提升为代数几何层面的范畴等价。这一方向的目标是实现 Langlands 纲领的"完全几何化"，使得所有数论信息都可以从几何结构中推导出来。</p>
+
+<p>在这些方向中，几何朗兰兹对应已经取得了令人瞩目的成就。2018年，Dennis Gaitsgbe 和 Sam Raskin 宣布证明了几何 Langlands 对应在 $\mathrm{GL}(n)$ 情形的完整版本。这一证明综合了 Beilinson-Bernstein 的 D-模方法、Drinfeld 的几何 Langlands 对应、以及 Frenkel-Gaitsbe-Gelfand 的 Whittaker 范畴理论，标志着几何朗兰兹纲领的一个里程碑。然而，将这一结果推广到一般约化群，仍然需要解决大量的技术问题——特别是关于 Whittaker 范畴的定义和性质，以及几何 Casselman 定理的推广。</p>
+
+<p>从更广阔的视角来看，朗兰兹纲领不仅是一个数学理论，更是一种<strong>数学哲学</strong>。它告诉我们：数论中的各种现象——L-函数的解析性质、Galois 表示的算术结构、自守形式的谱理论——都不是孤立存在的，而是某个更深层对称性的不同投影。这种"对称性优先"的思维方式，深刻改变了20世纪后半叶以来数论的发展面貌。正如 Langlands 本人所言："数学的目标是理解，而理解意味着发现隐藏的统一性。"朗兰兹纲领，正是这一信念的最宏大体现。在接下来的段落中，我们将深入探讨朗兰兹猜想的各个组成部分——从局部朗兰兹对应到整体函子性，从 Arthur 分类到几何朗兰兹——逐步揭示这一纲领的完整结构。</p>

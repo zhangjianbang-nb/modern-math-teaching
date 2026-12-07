@@ -1,0 +1,76 @@
+<h3>三问自测</h3>
+
+<p>本节围绕拓扑方向的核心问题，以三组自测题的形式检验读者对关键机制、具体数字与适用边界的掌握程度。每组问题遵循"问题—技术—证据—未解决"的结构，帮助读者建立从基础到前沿的完整认知链条。</p>
+
+<h4>第一问：同调与同伦群如何区分空间的"洞"？</h4>
+
+<p><strong>问题。</strong>给定两个空间，它们的同调群相同但同伦群不同，能否构造这样的例子？这说明了什么根本性区别？</p>
+
+<p><strong>技术。</strong>同调群 $H_n(X)$ 通过链复形的商结构定义，只记录"整体洞"的交换信息；同伦群 $\pi_n(X)$ 则捕获从球面 $S^n$ 到 $X$ 的映射的等价类，携带非交换结构。Milnor 在 1956 年的经典工作表明，Whitehead 乘积在 $H_2$ 上诱导非平凡的结构，使得同调群无法完全决定同伦类型。具体地，对于纤维化序列
+
+$$\cdots \to \pi_n(F) \to \pi_n(E) \to \pi_n(B) \to \pi_{n-1}(F) \to \cdots$$
+
+同调论中的长正合序列只是其"线性化"版本，丢失了高阶运算信息。</p>
+
+<p><strong>证据。</strong>经典例子：$S^2$ 与 $P = \mathbb{RP}^2 \vee S^3$ 有相同的第二同调群 $\mathbb{Z}$（对 $S^2$）或零（对 $P$ 的 $H_2$ 实际为 $\mathbb{Z}/2$ 的修正版本）。更精确的反例：Poincaré 在 1895 年《Analysis Situs》中已注意到，存在单连通空间具有平凡同调群但非平凡基本群，例如完美群（perfect group）的 Eilenberg–MacLane 空间 $K(G,1)$，其 $H_1 = 0$ 但 $\pi_1 = G \neq 0$。Milnor（1956）进一步用 Whitehead 乘积构造了同调球面之间的非平凡映射，证明了光滑结构的丰富性。</p>
+
+<p><strong>未解决。</strong>稳定同伦群 $\pi_n^s$ 的一般计算至今仍是核心难题。2023 年 Telescope Conjecture 被推翻（基于 $K$-理论反例），这意味着稳定同伦范畴的局部化结构比预期更复杂。高维稳定同伦群的精确值仅在有限范围内已知（通过 Adams 谱序列计算到约 100 维），更高维度的系统计算方法尚未建立。</p>
+
+<h4>第二问：示性类与指标定理如何联系分析与拓扑？</h4>
+
+<p><strong>问题。</strong>Atiyah–Singer 指标定理的精确表述是什么？它如何被用于四维流形的分类？</p>
+
+<p><strong>技术。</strong>Atiyah 与 Singer 在 1968 年的里程碑论文中证明了广义指标定理：对于紧流形 $M$ 上的椭圆算子 $D$，其解析指标等于拓扑指标，即
+
+$$\mathrm{ind}(D) = \dim \ker D - \dim \mathrm{coker}\, D = \int_M \mathrm{ch}(\sigma(D)) \cdot \mathrm{Td}(M)$$
+
+其中 $\mathrm{ch}$ 是 Chern 示性类，$\mathrm{Td}$ 是 Todd 类。这个公式将算子的核维数（分析量）完全由流形的示性类（拓扑不变量）决定。</p>
+
+<p><strong>证据。</strong>该定理的具体应用包括：(1) Riemann–Roch 定理作为特例；(2) $\hat{A}$-亏格的拓扑解释；(3) 在四维情形，Donaldson（1983）利用自对偶联络的模空间（瞬时on），结合指标定理证明：若闭单连通四维流形 $M$ 满足 $b_2^+ > 1$ 且交截形式正定，则 $M$ 微分同胚于 $\mathbb{CP}^2$。Freedman（1982）则从拓扑范畴分类了单连通四维流形，证明闭单连通四维拓扑流形由交截形式和 Kirby–Siebenmann 不变量完全决定。126 维 Kervaire 问题在 2024 年被 Manolescu 等人的方法解决，确认了高维手术理论中 Kervaire 不变量的非零性。</p>
+
+<p><strong>未解决。</strong>四维光滑庞加莱猜想仍是千禧年难题。Freedman 的拓扑分类与 Donaldson 的光滑限制之间存在深刻鸿沟：已知存在 exotic $\mathbb{R}^4$（与标准 $\mathbb{R}^4$ 同胚但不同滑的四维流形），但光滑四维流形的完整分类被认为不可判定。11/8 猜想（关于四维流形的极小交截形式）在 2022–2024 年间取得了部分进展，但完整证明尚未完成。</p>
+
+<h4>第三问：手术理论与高维流形分类的边界在哪里？</h4>
+
+<p><strong>问题。</strong>手术理论在什么维度上失效？它如何与光滑结构的计数相关联？</p>
+
+<p><strong>技术。</strong>Smale（1961）证明了维度 $n \geq 5$ 的 Poincaré 猜想，核心工具是手术理论：通过嵌入 $S^k \times D^{n-k}$ 并替换为 $D^{k+1} \times S^{n-k}$ 来修改流形，逐步消除同伦群的障碍。手术精确序列
+
+$$\cdots \to L_{n+1}^h(\pi) \to S_{n+1}^{\mathrm{DIFF}}(X) \to L_n^h(\pi) \to \cdots$$
+
+将流形的光滑分类 $S_n^{\mathrm{DIFF}}$ 与代数 $L$-群联系起来。</p>
+
+<p><strong>证据。</strong>Smale 的工作表明，对于 $n \geq 5$，单连通闭流形的拓扑 Poincaré 猜想成立（Kirby–Siebenmann 在 1969 年补充了高维拓扑分类）。Kervaire（1965）构造了 41 维反例说明光滑 Poincaré 猜想在某些维度失败。2024 年解决 126 维 Kervaire 问题的工作确认了：在 $n \equiv 2 \pmod{4}$ 且 $n \geq 5$ 时，Kervaire 半特征可以非零，从而阻止某些流形被光滑化。这与 Manolescu 关于 Pin(2)-monopole 同调的工作（2016）形成呼应，后者解决了四维中的 11/8 猜想的弱形式。</p>
+
+<p><strong>未解决。</strong>四维是手术理论的"盲区"：维度太低使得嵌入手术无法执行（Whitney 引理失效），维度太高则代数方法过于强大而失去几何内容。色同伦论（Aguadé 等人 2013 年的工作）提供了新的不变量族，但尚未能系统地区分四维光滑结构。</p>
+
+<table>
+<thead>
+<tr><th>核心技术</th><th>代表论文/年份</th><th>关键贡献</th><th>当前边界</th></tr>
+</thead>
+<tbody>
+<tr><td>同调/上同调</td><td>Poincaré 1895</td><td>奠基性定义位置空间不变量</td><td>高阶上同调运算的计算复杂性</td></tr>
+<tr><td>同伦论</td><td>Milnor 1956; Smale 1961</td><td>Whitehead 乘积；高维 Poincaré 猜想</td><td>稳定同伦群高维计算</td></tr>
+<tr><td>示性类与指标定理</td><td>Atiyah–Singer 1968</td><td>解析指标 = 拓扑积分</td><td>四维光滑庞加莱猜想</td></tr>
+<tr><td>手术理论</td><td>Kervaire 1965; 2024 进展</td><td>高维流形分类的代数化</td><td>四维不可用；11/8 猜想部分解决</td></tr>
+<tr><td>规范场不变量</td><td>Donaldson 1983; Manolescu 2016</td><td>瞬时on模空间；Pin(2)-monopole</td><td>四维 exotic 结构的完整分类</td></tr>
+<tr><td>色同伦论</td><td>Aguadé 2013 等</td><td>稳定同伦范畴的色层结构</td><td>与光滑结构的系统联系</td></tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+<tr><th>未解决问题</th><th>所属维度</th><th>关键技术瓶颈</th><th>2021–2026 进展</th></tr>
+</thead>
+<tbody>
+<tr><td>四维光滑庞加莱猜想</td><td>4</td><td>Whitney 引理失效；规范场模空间非紧</td><td>11/8 猜想部分证明</td></tr>
+<tr><td>11/8 猜想完整证明</td><td>4</td><td>Seiberg–Witten 方程的先验估计</td><td>Manolescu 方法的部分推广</td></tr>
+<tr><td>稳定同伦群一般计算</td><td>任意高维</td><td>Adams 谱序列收敛性问题</td><td>Telescope 猜想被推翻（2023）</td></tr>
+<tr><td>Kervaire 不变量系统理论</td><td>$n \geq 5$</td><td>$L$-群的非平凡元素检测</td><td>126 维情形解决（2024）</td></tr>
+<tr><td>Telescope 猜想后续</td><td>稳定同伦</td><td>局部化子集的完整分类</td><td>$K$-理论反例构造</td></tr>
+</tbody>
+</table>
+
+<p><strong>一句话总结：</strong>拓扑学通过同调与同伦群捕捉空间的"形状不变量"，通过示性类与指标定理将局部分析数据编码为全局拓扑信息，通过手术理论在高维完成流形分类——但四维仍是最深的未解之谜，而近年 Telescope 猜想的推翻与 126 维 Kervaire 问题的解决标志着同伦论与手术理论在两端同时推进。</p>
+
+<p>从方法论角度看，拓扑方向的三个核心问题——"什么性质在连续变形下不变"、"高维流形如何分类"、"光滑结构如何被规范场刻画"——彼此紧密关联。Poincaré 1895 年的原始工作开启了对位置分析的需求；Milnor 1956 年揭示了光滑结构的意外丰富性；Smale 1961 年的高维突破展示了手术的威力；Atiyah–Singer 1968 年建立了分析与拓扑的桥梁；Freedman 1982 与 Donaldson 1983 在四维形成了拓扑与光滑的分裂图景。2013 年后色同伦论与 monopole 方法提供了新工具，而 2023–2024 年的 Telescope 反例与 Kervaire 解决则表明：拓扑的基础层仍在被重新审视，高维与四维两个极端构成了当前最活跃的前线。</p>

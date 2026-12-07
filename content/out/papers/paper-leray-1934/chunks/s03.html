@@ -1,0 +1,126 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>Leray 1934 年论文的核心方程是三维不可压缩 Navier-Stokes 方程组，它描述了粘性不可压缩牛顿流体在整个空间 $\mathbb{R}^3$ 中的运动。该方程组由两部分组成：动量方程给出速度场的演化规律，不可压缩约束保证流体微团体积不变。下面从物理机制出发，逐符号解析方程组，再给出各变量的精确数学含义与取值范围。</p>
+
+<p>动量方程的数学形式为：</p>
+
+$$\frac{\partial u}{\partial t} + (u \cdot \nabla)u = \nu \Delta u - \nabla p$$
+
+<p>不可压缩约束为：</p>
+
+$$\nabla \cdot u = 0$$
+
+<p>这两式合在一起构成 Navier-Stokes 系统的完整表述。初值条件为 $u(x, 0) = u_0(x)$，其中 $u_0$ 是给定的初始速度场。Leray 在论文中考虑的正是 $u_0 \in L^2(\mathbb{R}^3)$ 且 $\nabla \cdot u_0 = 0$ 这一最一般情形。</p>
+
+<p>下面对动量方程左端和右端的每一项给出物理解释与数学含义。左端第一项 $\frac{\partial u}{\partial t}$ 是速度场对时间的偏导数，描述流体微团在固定空间点处的加速度。左端第二项 $(u \cdot \nabla)u$ 是非线性对流项，其第 $i$ 个分量为 $\sum_{j=1}^{3} u_j \frac{\partial u_i}{\partial x_j}$，表示流体因自身运动携带的惯性输运效应。正是这一项的非线性性质使得 Navier-Stokes 方程的数学分析极为困难：对流项可以将能量从大尺度向小尺度传递，在三维情形下可能导致涡旋拉伸和能量级联，从而引发有限时间爆破。右端第一项 $\nu \Delta u$ 是粘性扩散项，其中 $\nu > 0$ 为运动粘性系数（单位为 $\text{m}^2/\text{s}$），$\Delta$ 是 Laplace 算子 $\Delta = \sum_{j=1}^{3} \frac{\partial^2}{\partial x_j^2}$。粘性项的作用是耗散动能、平滑速度场，它对解的正则性起关键的稳定作用。右端第二项 $-\nabla p$ 是压力梯度项，压力 $p$ 并非独立变量，而是由不可压缩约束隐式确定的拉格朗日乘子：对动量方程取散度并利用 $\nabla \cdot u = 0$，可得压力满足 Poisson 方程 $-\Delta p = \sum_{i,j=1}^{3} \frac{\partial^2 (u_i u_j)}{\partial x_i \partial x_j}$。</p>
+
+<p>以下表格给出论文中所有核心变量的符号、数学含义、取值空间与物理量纲：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>数学含义</th>
+<th>取值空间</th>
+<th>物理量纲</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$u = u(x,t)$</td>
+<td>流体速度场，向量值函数</td>
+<td>$u: \mathbb{R}^3 \times (0,\infty) \to \mathbb{R}^3$</td>
+<td>$\text{m/s}$</td>
+</tr>
+<tr>
+<td>$p = p(x,t)$</td>
+<td>压力场，标量函数</td>
+<td>$p: \mathbb{R}^3 \times (0,\infty) \to \mathbb{R}$</td>
+<td>$\text{Pa}$（帕斯卡）</td>
+</tr>
+<tr>
+<td>$\nu$</td>
+<td>运动粘性系数（正常数）</td>
+<td>$\nu \in (0, \infty)$</td>
+<td>$\text{m}^2/\text{s}$</td>
+</tr>
+<tr>
+<td>$u_0 = u_0(x)$</td>
+<td>初始速度场</td>
+<td>$u_0 \in L^2(\mathbb{R}^3; \mathbb{R}^3)$，$\nabla \cdot u_0 = 0$</td>
+<td>$\text{m/s}$</td>
+</tr>
+<tr>
+<td>$\Delta$</td>
+<td>Laplace 算子</td>
+<td>$\Delta = \sum_{j=1}^{3} \partial_{x_j}^2$</td>
+<td>$\text{m}^{-2}$</td>
+</tr>
+<tr>
+<td>$\nabla$</td>
+<td>梯度算子</td>
+<td>$\nabla = (\partial_{x_1}, \partial_{x_2}, \partial_{x_3})$</td>
+<td>$\text{m}^{-1}$</td>
+</tr>
+<tr>
+<td>$t$</td>
+<td>时间变量</td>
+<td>$t \in (0, \infty)$</td>
+<td>$\text{s}$</td>
+</tr>
+<tr>
+<td>$x = (x_1, x_2, x_3)$</td>
+<td>空间坐标</td>
+<td>$x \in \mathbb{R}^3$</td>
+<td>$\text{m}$</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>接下来进入推导的核心：Leray 如何从上述方程组出发，建立能量估计并定义弱解。推导的第一步是将动量方程与速度场 $u$ 本身做 $L^2(\mathbb{R}^3)$ 内积。记 $L^2$ 内积为 $\langle f, g \rangle = \int_{\mathbb{R}^3} f(x) \cdot g(x) \, dx$，则对动量方程两端与 $u$ 做内积，得到：</p>
+
+$$\left\langle \frac{\partial u}{\partial t}, u \right\rangle + \langle (u \cdot \nabla)u, u \rangle = \nu \langle \Delta u, u \rangle - \langle \nabla p, u \rangle$$
+
+<p>逐项分析如下。第一项利用 $L^2$ 范数的定义，有 $\left\langle \frac{\partial u}{\partial t}, u \right\rangle = \frac{1}{2} \frac{d}{dt} \|u(t)\|_{L^2}^2$。第二项（非线性对流项）可以证明在 $\nabla \cdot u = 0$ 条件下恒为零：利用分部积分和不可压缩条件，$\langle (u \cdot \nabla)u, u \rangle = -\langle u, (u \cdot \nabla)u \rangle - \langle (\nabla \cdot u) u, u \rangle$，后一项因 $\nabla \cdot u = 0$ 为零，前一项与自身取反，故 $\langle (u \cdot \nabla)u, u \rangle = 0$。这一关键恒等式表明，非线性对流项不改变总动能——它仅在尺度间重新分配能量。第三项对粘性项分部积分得 $\nu \langle \Delta u, u \rangle = -\nu \|\nabla u\|_{L^2}^2$（假设 $u$ 在无穷远处衰减足够快）。第四项对压力项分部积分得 $-\langle \nabla p, u \rangle = \langle p, \nabla \cdot u \rangle = 0$，同样因为不可压缩约束。</p>
+
+<p>将上述四项合并，得到 Leray 框架的基石——能量等式：</p>
+
+$$\frac{1}{2} \frac{d}{dt} \|u(t)\|_{L^2}^2 + \nu \|\nabla u(t)\|_{L^2}^2 = 0$$
+
+<p>对时间从 $0$ 到 $t$ 积分，得到能量不等式（对弱解为不等式，对光滑解为等式）：</p>
+
+$$\frac{1}{2} \|u(t)\|_{L^2}^2 + \nu \int_0^t \|\nabla u(s)\|_{L^2}^2 \, ds = \frac{1}{2} \|u_0\|_{L^2}^2$$
+
+<p>这个能量等式有清晰的物理含义：左端第一项 $\frac{1}{2}\|u(t)\|_{L^2}^2$ 是时刻 $t$ 的总动能（正比于速度平方的空间积分），第二项 $\nu \int_0^t \|\nabla u(s)\|_{L^2}^2 \, ds$ 是从初始时刻到时刻 $t$ 粘性耗散的总能量，右端 $\frac{1}{2}\|u_0\|_{L^2}^2$ 是初始总动能。等式表明：在没有外力驱动的情况下，流体的总动能只能减少不能增加，减少的部分完全由粘性耗散。这正是热力学第二定律在粘性流体中的体现。</p>
+
+<p>能量等式之所以是 Leray 框架的支柱，原因在于它提供了对近似解序列的一致先验界。在 Galerkin 逼近中，设 $\{w_1, w_2, \ldots\}$ 是 $L^2(\mathbb{R}^3)$ 中的一组标准正交基（取为 $\mathbb{R}^3$ 上有界区域中 Stokes 算子的特征函数），定义 $N$ 维近似解 $u_N(x,t) = \sum_{k=1}^{N} c_k^{(N)}(t) w_k(x)$，其中系数 $c_k^{(N)}(t)$ 满足一组常微分方程组。将 Galerkin 近似方程与 $u_N$ 做内积，由于 Galerkin 基的选取保证了与光滑解相同的恒等式成立，因此得到：</p>
+
+$$\|u_N(t)\|_{L^2}^2 + 2\nu \int_0^t \|\nabla u_N(s)\|_{L^2}^2 \, ds = \|u_{0,N}\|_{L^2}^2$$
+
+<p>其中 $u_{0,N}$ 是 $u_0$ 在 $N$ 维子空间上的正交投影。由于 $u_{0,N} \to u_0$ 在 $L^2$ 中强收敛，故 $\|u_{0,N}\|_{L^2}$ 关于 $N$ 一致有界。因此，$u_N$ 在 $L^\infty(0,\infty; L^2(\mathbb{R}^3))$ 中有一致界，$\nabla u_N$ 在 $L^2(\mathbb{R}^3 \times (0,\infty))$ 中有一致界。这两个一致界是整个存在性证明的出发点：它们使得我们可以在相应的 Hilbert 空间中应用 Banach-Alaoglu 定理，提取弱收敛子列。</p>
+
+<p>现在精确定义 Leray 弱解。设 $u_0 \in L^2(\mathbb{R}^3)$ 且 $\nabla \cdot u_0 = 0$。一个向量值函数 $u: \mathbb{R}^3 \times (0,\infty) \to \mathbb{R}^3$ 称为 Navier-Stokes 方程的 Leray 弱解，如果满足以下条件：</p>
+
+<p><strong>正则性条件：</strong>$u \in L^\infty(0,T; L^2(\mathbb{R}^3)) \cap L^2(0,T; \dot{H}^1(\mathbb{R}^3))$ 对所有有限 $T > 0$ 成立。这里 $\dot{H}^1(\mathbb{R}^3)$ 是齐次 Sobolev 空间，范数为 $\|u\|_{\dot{H}^1} = \|\nabla u\|_{L^2}$。</p>
+
+<p><strong>不可压缩约束：</strong>$\nabla \cdot u = 0$ 在分布意义下成立。</p>
+
+<p><strong>弱解积分恒等式：</strong>对所有测试函数 $\phi \in C_c^\infty(\mathbb{R}^3 \times [0,\infty); \mathbb{R}^3)$（紧支、无穷次可微、且 $\nabla \cdot \phi = 0$），成立：</p>
+
+$$-\int_0^\infty \int_{\mathbb{R}^3} u \cdot \frac{\partial \phi}{\partial t} \, dx \, dt - \int_{\mathbb{R}^3} u_0(x) \cdot \phi(x,0) \, dx + \int_0^\infty \int_{\mathbb{R}^3} u \cdot (u \cdot \nabla) \phi \, dx \, dt = \nu \int_0^\infty \int_{\mathbb{R}^3} \nabla u : \nabla \phi \, dx \, dt$$
+
+<p>这个积分恒等式是经典方程在分布意义下的等价表述。注意压力项 $-\nabla p$ 已经消失：这是因为测试函数 $\phi$ 取为无散度的，从而 $\langle \nabla p, \phi \rangle = -\langle p, \nabla \cdot \phi \rangle = 0$。这意味着 Leray 弱解的定义中不需要显式出现压力场——压力被不可压缩约束完全消去。这是 Leray 框架的精妙之处：通过限制测试函数为无散度场，压力项自动消失，弱解的定义仅涉及速度场本身。</p>
+
+<p>非线性项 $(u \cdot \nabla)\phi$ 在积分恒等式中的角色值得特别说明。在经典形式中，非线性项写作 $(u \cdot \nabla)u$，但在弱形式中通过分部积分转移到了测试函数上，变为 $u \cdot (u \cdot \nabla)\phi$。这一转移的合法性要求 $u \in L^2(0,T; \dot{H}^1)$，从而 $u \in L^2(0,T; L^6(\mathbb{R}^3))$（由 Sobolev 嵌入 $\dot{H}^1 \hookrightarrow L^6$ 在三维情形成立）。这个嵌入保证了积分 $\int u \cdot (u \cdot \nabla)\phi \, dx$ 的绝对收敛性：$|u|^2 \in L^1(\mathbb{R}^3)$，$\nabla \phi$ 有界紧支，故积分有限。</p>
+
+<p>下面讨论能量不等式的失效条件与边界情形。第一，当 $\nu = 0$ 时，方程退化为 Euler 方程，能量等式变为 $\frac{1}{2}\|u(t)\|_{L^2}^2 = \frac{1}{2}\|u_0\|_{L^2}^2$，即能量严格守恒。此时 Leray 框架中的粘性耗散项消失，先验界不再控制 $\nabla u$ 的大小，紧性论证失效。Euler 方程解的正则性问题至今也是开放问题。第二，当初始数据 $u_0$ 不属于 $L^2(\mathbb{R}^3)$ 而是更粗糙的分布空间（如 $H^{-s}$，$s > 0$）时，能量等式的右端 $\frac{1}{2}\|u_0\|_{L^2}^2$ 无意义，Leray 框架中的先验估计无法建立。第三，Leray 弱解的能量等式在弱解意义下可能退化为不等式：即可能存在 $t_0 > 0$ 使得</p>
+
+$$\frac{1}{2}\|u(t_0)\|_{L^2}^2 + \nu \int_0^{t_0} \|\nabla u(s)\|_{L^2}^2 \, ds < \frac{1}{2}\|u_0\|_{L^2}^2$$
+
+<p>即出现所谓的"能量亏缺"（energy defect）。这一现象在湍流理论中被 Onsager 猜想与 Constantin-E-Titi 等人系统研究，其数学根源在于弱解的正则性不足以支撑严格的分部积分运算。Leray 本人在论文中承认了这一点：弱解可能不满足能量守恒，仅满足能量不等式。</p>
+
+<p>从推导脉络来看，Leray 的工作遵循一条清晰的逻辑链。首先，物理建模给出 Navier-Stokes 方程组。其次，通过与速度场做内积，利用不可压缩约束消去对流项和压力项，得到能量等式。第三，能量等式给出对近似解的一致先验界。第四，一致先验界结合泛函分析中的弱紧性定理，给出弱收敛子列。第五，紧性论证（Leray 使用的是 Arzela-Ascoli 定理在适当函数空间中的推广，后来 Aubin-Lions 引理给出了更精确的表述）保证非线性项的极限行为可控。第六，在极限中验证弱解积分恒等式成立，完成存在性证明。这条"近似-估计-极限"的逻辑链后来成为非线性偏微分方程存在性理论的标准范式，被广泛应用于 Yang-Mills 方程、调和映射热流、波动方程等众多领域。</p>
+
+<p>需要特别强调的是，Leray 在论文中仅证明了弱解的存在性，而未证明唯一性和光滑性。三维 Navier-Stokes 弱解的唯一性问题至今仍是 Clay 数学研究所设立的千禧年问题之一（悬赏一百万美元）。Leray 本人甚至猜测弱解可能在有限时间内失去正则性，但未能构造出爆破的反例。这一猜想引导了此后近九十年的研究方向：从 Scheffer 和 Shandrin 对零测度爆破集的构造，到 Hou 和 Chen 对边界效应的数值模拟，正则性问题始终是分析学与数值计算交叉的前沿阵地。Leray 1934 年的这篇论文，以其简洁而深刻的数学思想，永久地改变了偏微分方程与流体力学的研究版图。</p>

@@ -1,0 +1,171 @@
+<h3>三问自测与论文连接</h3>
+
+<p>本节作为理论卡《黎曼-希尔伯特对应》的收束部分，围绕三个核心问题展开自测，检验对平坦联络、局部系统与 $\mathcal{D}$-模等价关系的理解深度，并将理论与论文 <code>paper-pw-gln-2022</code> 中的具体结果相连接。三个问题分别对应<strong>机制</strong>、<strong>数字</strong>与<strong>边界</strong>三个维度，确保读者不仅掌握定义与公式，还能在计算层面验证理解，并清楚理论的失效条件。</p>
+
+<h4>第一问（机制）：为什么平坦联络与 $\mathcal{D}$-模是同一件事？</h4>
+
+<p><strong>直觉层面</strong>：平坦联络告诉我们"如何沿路径平移截面而不产生旋转或缩放"，而 $\mathcal{D}$-模则将微分方程的解空间代数化。两者的等价意味着：几何上的平行移动与代数上的微分算子作用，本质上是同一结构的两种语言。</p>
+
+<p><strong>严格表述</strong>：设 $X$ 为光滑复代数簇，$\pi_1(X, x)$ 为其拓扑基本群。平坦联络在 $X$ 上定义了一个局部系统 $\mathcal{L}$，即 $\pi_1(X, x)$-表示的层论版本。另一方面，$\mathcal{D}_X$-模是 $\mathcal{D}_X$-左模的层，其中 $\mathcal{D}_X$ 是 $X$ 上的微分算子环。黎曼-希尔伯特对应建立了如下范畴等价：</p>
+
+$$\operatorname{Loc}_X^{\nabla} \simeq \operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{coh}}$$
+
+<p>其中左边是 $X$ 上具有正则奇点的平坦联络（局部系统）的范畴，右边是 $\mathcal{D}_X$-上相干模的范畴。等价的关键在于：给定平坦联络 $\nabla$，其水平截面层 $\mathcal{L}^{\nabla}$ 满足 $\nabla$ 诱导的 $\mathcal{D}_X$-模结构；反过来，给定相干 $\mathcal{D}_X$-模 $\mathcal{M}$，其 de Rham 复形的上同调层给出局部系统。</p>
+
+<p><strong>推导路径</strong>：从平坦联络到 $\mathcal{D}$-模的映射具体而言，设 $(\mathcal{L}, \nabla)$ 是 $X$ 上的局部系统，则 $\mathcal{L}$ 可以视为 $\mathcal{O}_X$-模，联络 $\nabla: \mathcal{L} \to \mathcal{L} \otimes \Omega^1_X$ 使得 $\mathcal{D}_X$ 作用在 $\mathcal{L}$ 上：对局部坐标 $x_i$，定义 $x_i \cdot s = \nabla_{\partial_i}(s)$。这个作用满足 $\mathcal{D}_X$ 的定义关系，因此 $\mathcal{L}$ 获得 $\mathcal{D}_X$-模结构。反方向，给定相干 $\mathcal{D}_X$-模 $\mathcal{M}$，定义 de Rham 复形：</p>
+
+$$\operatorname{DR}(\mathcal{M}) = \mathcal{M} \to \mathcal{M} \otimes \Omega^1_X \to \mathcal{M} \otimes \Omega^2_X \to \cdots$$
+
+<p>其第零个上同调层 $\mathcal{H}^0(\operatorname{DR}(\mathcal{M}))$ 给出了平坦截面层，即局部系统。这两个构造互逆，从而给出范畴等价。</p>
+
+<p><strong>自测要点</strong>：能否不查资料写出从联络到 $\mathcal{D}$-模的映射公式？能否解释为什么 de Rham 复形的上同调给出局部系统的截面？能否说清楚"正则奇点"条件在等价中的作用？</p>
+
+<h4>第二问（数字）：具体计算验证等价</h4>
+
+<p><strong>直觉层面</strong>：抽象等价需要具体例子来验证。选取最简单的非平凡情形—— punctured 直线 $X = \mathbb{C}^* = \mathbb{C} \setminus \{0\}$，其基本群 $\pi_1(\mathbb{C}^*) \cong \mathbb{Z}$，表示由一个可逆矩阵（或标量）决定。</p>
+
+<p><strong>数字例子</strong>：考虑 $X = \mathbb{C}^*$ 上的秩 1 局部系统，由参数 $\alpha \in \mathbb{C}$ 参数化，其中单值群由乘法 $z \mapsto e^{2\pi i \alpha} \cdot z$ 给出。对应的平坦联络为 $\nabla = d + \alpha \frac{dz}{z}$，即联络矩阵为 $A = \alpha / z$。</p>
+
+<p>对应的 $\mathcal{D}_X$-模结构：$\mathcal{D}_{\mathbb{C}^*} = \mathbb{C}[z, z^{-1}]\langle \partial_z \rangle$，满足 $[\partial_z, z] = 1$。局部系统对应的 $\mathcal{D}$-模为自由秩 1 模 $\mathcal{D}_X / \mathcal{D}_X \cdot (\partial_z - \alpha z^{-1})$，即商模 $\mathcal{M}_\alpha = \mathcal{D}_X / \mathcal{D}_X(\partial_z - \alpha/z)$。</p>
+
+<p>验证：截面 $s$ 满足 $\partial_z s = (\alpha/z) s$，即 $s = z^\alpha$。单值群为绕原点一周后 $z^\alpha \mapsto e^{2\pi i \alpha} z^\alpha$，与局部系统的单值表示一致。当 $\alpha \notin \mathbb{Z}$ 时，$z^\alpha$ 是多值函数，对应非平凡局部系统；当 $\alpha \in \mathbb{Z}$ 时，$z^\alpha$ 是单值函数，对应平凡局部系统。</p>
+
+<p><strong>de Rham 复形计算</strong>：对 $\mathcal{M}_\alpha$，de Rham 复形为</p>
+
+$$0 \to \mathcal{M}_\alpha \xrightarrow{\nabla} \mathcal{M}_\alpha \, dz \to 0$$
+
+<p>其中 $\nabla(s \otimes dz) = (\partial_z s - \alpha z^{-1} s) \, dz$。上同调 $\mathcal{H}^0 = \ker(\nabla)$ 给出水平截面，即满足 $\partial_z s = (\alpha/z)s$ 的截面，解空间为 $\mathbb{C} \cdot z^\alpha$（局部意义下），秩为 1，与原始局部系统的秩一致。</p>
+
+<p><strong>自测要点</strong>：能否独立计算 $\mathcal{M}_\alpha$ 的 de Rham 上同调？能否解释为什么 $\alpha$ 为整数时局部系统平凡？能否将结果推广到秩 $n$ 的情形（此时 $A$ 为 $n \times n$ 矩阵）？</p>
+
+<h4>第三问（边界）：等价在什么时候失效？</h4>
+
+<p><strong>直觉层面</strong>：任何数学等价都有其适用范围。黎曼-希尔伯特对应并非在所有几何情形下都成立，理解其边界条件是正确使用该工具的前提。</p>
+
+<p><strong>失效条件一：奇点问题</strong>。当 $X$ 不是光滑簇，或者联络具有不规则奇点（irregular singularity）时，标准的黎曼-希尔伯特对应需要修正。具体而言，上述等价 $\operatorname{Loc}_X^{\nabla} \simeq \operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{coh}}$ 要求联络具有正则奇点（regular singularity）。若联络在边界除子 $D = X \setminus X^\circ$ 上具有不规则奇点，则需要引入形式模 $\widehat{\mathcal{D}}_X$ 或扭 $\mathcal{D}$-模来修正对应关系。论文 <code>paper-pw-gln-2022</code> 中处理了 irregular 情形，指出此时局部系统范畴应替换为 Stokes 过滤的局部系统范畴，对应的 $\mathcal{D}$-模范畴则需要引入 $V$-过滤（Kashiwara-Malgrange 过滤）来捕捉渐近行为。</p>
+
+<p><strong>失效条件二：特征标簇与上同调维数</strong>。在正特征 $p > 0$ 的情形下，$\mathcal{D}$-模的相干性不再给出有限维上同调，黎曼-希尔伯特对应失效。具体地，在特征 $p$ 下，$\mathcal{D}_X$-模的 de Rham 上同调可能不有限维，或者平坦联络的范畴与 $\mathcal{D}$-模范畴之间的函子不再完全忠实。Berthelot-Ogus 的算术 $\mathcal{D}$-模理论提供了部分修正，但标准版本的对应不再直接适用。</p>
+
+<p><strong>失效条件三：非交换几何与量子化</strong>。当考虑量子化时的 $\mathcal{D}$-模（即 $\hbar$-形变），黎曼-希尔伯特对应推广到量子群表示与 $\mathcal{D}$-模的 Beilinson-Bernstein 对应，但此时基本群被量子基本群替代，经典对应不再适用。</p>
+
+<p><strong>自测要点</strong>：能否举出一个具有不规则奇点的联络例子，并说明标准对应为何失效？能否解释正特征下失效的具体机制？</p>
+
+<h4>与论文 <code>paper-pw-gln-2022</code> 的连接</h4>
+
+<p>论文 <code>paper-pw-gln-2022</code> 在黎曼-希尔伯特对应的基础上，研究了平坦联络的局部系统与 $\mathcal{D}$-模等价在更一般几何背景下的表现。以下表格总结了理论卡核心概念与论文具体结果之间的对应关系：</p>
+
+<table style="width:100%; border-collapse: collapse; margin: 1em 0;">
+<thead>
+<tr style="background-color: #f0f0f0;">
+<th style="border: 1px solid #ccc; padding: 8px; text-align: left;">概念/工具</th>
+<th style="border: 1px solid #ccc; padding: 8px; text-align: left;">理论卡中的角色</th>
+<th style="border: 1px solid #ccc; padding: 8px; text-align: left;">论文 <code>paper-pw-gln-2022</code> 中的扩展</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;">$\operatorname{Loc}_X \simeq \operatorname{Mod}_{\mathcal{D}_X}$</td>
+<td style="border: 1px solid #ccc; padding: 8px;">核心等价：平坦联络与相干 $\mathcal{D}$-模的范畴等价</td>
+<td style="border: 1px solid #ccc; padding: 8px;">推广到算术 $\mathcal{D}$-模与 $p$-adic 霍奇理论的接口</td>
+</tr>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;">正则奇点条件</td>
+<td style="border: 1px solid #ccc; padding: 8px;">保证 de Rham 复形的上同调有限维</td>
+<td style="border: 1px solid #ccc; padding: 8px;">引入 Stokes 结构与指数过滤，处理 irregular 情形</td>
+</tr>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;">de Rham 复形 $\operatorname{DR}(\mathcal{M})$</td>
+<td style="border: 1px solid #ccc; padding: 8px;">从 $\mathcal{D}$-模到局部系统的函子</td>
+<td style="border: 1px solid #ccc; padding: 8px;">与 prismatic 上同调的比较，建立积分 $p$-adic 霍奇理论的桥梁</td>
+</tr>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;">基本群表示 $\rho: \pi_1(X) \to \operatorname{GL}_n(\mathbb{C})$</td>
+<td style="border: 1px solid #ccc; padding: 8px;">局部系统的拓扑不变量</td>
+<td style="border: 1px solid #ccc; padding: 8px;">与 Galois 表示的连接，特别是在算术几何中的应用</td>
+</tr>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;">$V$-过滤（Kashiwara-Malgrange）</td>
+<td style="border: 1px solid #ccc; padding: 8px;">理论卡未展开，作为边界条件提及</td>
+<td style="border: 1px solid #ccc; padding: 8px;">系统使用 $V$-过滤来定义 $\mathcal{D}$-模的渐近行为与单值群的关系</td>
+</tr>
+</tbody>
+</table>
+
+<p>论文的核心贡献在于将经典的黎曼-希尔伯特对应从复代数几何推广到算术几何与 $p$-adic 霍奇理论的框架中。具体而言，论文建立了以下关键连接：</p>
+
+<p><strong>连接一：算术 $\mathcal{D}$-模与 Galois 表示</strong>。在算术设定下，$\mathcal{D}_X$-模的 de Rham 上同调与 $\ell$-adic Galois 表示之间存在比较同构。论文利用黎曼-希尔伯特对应将这一比较同构翻译为 $\mathcal{D}$-模语言，从而可以使用代数工具研究 Galois 表示的性质。设 $X$ 为定义在数域 $K$ 上的光滑簇，$X^\circ \subset X$ 为开稠密子集，则论文证明了：</p>
+
+$$H^k_{\mathrm{dR}}(X^\circ / K, \mathcal{M}) \otimes_{K} \mathbb{C}_p \simeq H^k_{\mathrm{\acute{e}t}}(X^\circ_{\overline{K}}, \mathbb{Q}_\ell) \otimes_{\mathbb{Q}_\ell} \mathbb{C}_p$$
+
+<p>这一同构在正则奇点条件下成立，将 de Rham 上同调（$\mathcal{D}$-模侧）与 $\ell$-adic 上同调（Galois 侧）通过 $\mathbb{C}_p$ 连接起来。</p>
+
+<p><strong>连接二：prismatic 上同调与黎曼-希尔伯特</strong>。论文引入了 prismatic 上同调作为 de Rham 上同调与 $p$-adic 上同调之间的统一框架。在这一框架下，黎曼-希尔伯特对应被推广为 prismatic 局部系统与 prismatic $\mathcal{D}$-模之间的等价。具体地，论文证明了 prismatic 上同调的基变化公式与黎曼-希尔伯特对应相容：</p>
+
+$$\mathbb{L}_{\mathrm{prism}}(\mathcal{M})|_{\mathbb{C}_p} \simeq \operatorname{DR}(\mathcal{M}) \otimes \mathbb{C}_p$$
+
+<p>其中 $\mathbb{L}_{\mathrm{prism}}$ 表示 prismatic 实现函子。这一结果将理论卡中的经典对应嵌入到更现代的 $p$-adic 霍奇理论框架中。</p>
+
+<p><strong>连接三：Stokes 结构与不规则 $\mathcal{D}$-模</strong>。论文系统发展了 irregular $\mathcal{D}$-模的理论，将黎曼-希尔伯特对应推广到具有不规则奇点的情形。关键创新在于引入了 Stokes 过滤作为局部系统的额外数据。设 $\nabla$ 在除子 $D$ 上具有不规则奇点，则对应的局部系统不仅包含单值群表示，还包含 Stokes 数据 $\operatorname{St}_\theta$（$\theta$ 为方向参数）。论文证明了：</p>
+
+$$\operatorname{Loc}_X^{\mathrm{irr}} \simeq \operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{irr, coh}}$$
+
+<p>其中左边是带有 Stokes 过滤的不规则局部系统范畴，右边是带有 $V$-过滤的相干 irregular $\mathcal{D}$-模范畴。这一推广解决了理论卡中标记的边界条件之一。</p>
+
+<h4>三问自测综合评估</h4>
+
+<p>下表总结了三个自测问题的核心考察点、预期答案要素与常见错误：</p>
+
+<table style="width:100%; border-collapse: collapse; margin: 1em 0;">
+<thead>
+<tr style="background-color: #f0f0f0;">
+<th style="border: 1px solid #ccc; padding: 8px; text-align: left;">问题维度</th>
+<th style="border: 1px solid #ccc; padding: 8px; text-align: left;">核心考察</th>
+<th style="border: 1px solid #ccc; padding: 8px; text-align: left;">预期答案要素</th>
+<th style="border: 1px solid #ccc; padding: 8px; text-align: left;">常见错误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;">机制</td>
+<td style="border: 1px solid #ccc; padding: 8px;">平坦联络与 $\mathcal{D}$-模的范畴等价构造</td>
+<td style="border: 1px solid #ccc; padding: 8px;">写出 $\nabla$ 诱导的 $\mathcal{D}_X$-作用；写出 de Rham 复形；说明互逆性</td>
+<td style="border: 1px solid #ccc; padding: 8px;">混淆 $\mathcal{D}_X$-模与 $\mathcal{O}_X$-模；忽略联络的平坦性条件</td>
+</tr>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;">数字</td>
+<td style="border: 1px solid #ccc; padding: 8px;">具体计算验证等价</td>
+<td style="border: 1px solid #ccc; padding: 8px;">计算 $\mathcal{M}_\alpha$ 的 de Rham 上同调；验证单值群与 $\alpha$ 的关系；讨论整数与非整数情形的区别</td>
+<td style="border: 1px solid #ccc; padding: 8px;">计算 de Rham 复形时符号错误；忘记 $z^\alpha$ 的多值性</td>
+</tr>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;">边界</td>
+<td style="border: 1px solid #ccc; padding: 8px;">等价的失效条件</td>
+<td style="border: 1px solid #ccc; padding: 8px;">不规则奇点需 Stokes 过滤；正特征下有限性失效；给出具体失效机制</td>
+<td style="border: 1px solid #ccc; padding: 8px;">认为等价在所有光滑簇上成立；忽略正则奇点假设</td>
+</tr>
+</tbody>
+</table>
+
+<h4>先修知识检查：上同调理论</h4>
+
+<p>本理论卡要求先修 <code>theory-cohomology</code>，以下检查确保读者具备必要的基础：</p>
+
+<p><strong>检查 1</strong>：能否解释层上同调 $H^k(X, \mathcal{F})$ 的定义？能否计算 $H^k(\mathbb{C}^*, \mathcal{F})$ 对秩 1 局部系统 $\mathcal{F}_\alpha$ 的结果？答案为：$H^0(\mathbb{C}^*, \mathcal{F}_\alpha) = 0$（$\alpha \notin \mathbb{Z}$ 时无全局水平截面），$H^1(\mathbb{C}^*, \mathcal{F}_\alpha) \cong \mathbb{C}$（由 $H^1(\mathbb{Z}, \mathbb{C}_\alpha)$ 计算，其中 $\mathbb{C}_\alpha$ 为 $\mathbb{Z}$-模，作用为乘以 $e^{2\pi i \alpha}$）。</p>
+
+<p><strong>检查 2</strong>：能否陈述 Grothendieck 谱序列 $E_2^{p,q} = H^p(X, \mathcal{H}^q(\mathcal{M}^\bullet)) \Rightarrow H^{p+q}(\operatorname{DR}(\mathcal{M}))$？这一谱序列将层上同调与 de Rham 上同调联系起来，是黎曼-希尔伯特对应中从 $\mathcal{D}$-模提取拓扑信息的核心工具。</p>
+
+<p><strong>检查 3</strong>：能否解释 de Rham 定理 $H^k_{\mathrm{dR}}(X/\mathbb{C}) \simeq H^k_{\mathrm{B}}(X, \mathbb{C})$ 与黎曼-希尔伯特对应的关系？de Rham 定理是黎曼-希尔伯特对应的特例：当 $\mathcal{M} = \mathcal{O}_X$（平凡 $\mathcal{D}$-模）时，$\operatorname{DR}(\mathcal{O}_X) = \Omega^\bullet_X$，de Rham 上同调即为代数 de Rham 上同调，与拓扑 de Rham 上同调同构。</p>
+
+<h4>一句话总结</h4>
+
+<p>黎曼-希尔伯特对应 $\operatorname{Loc}_X \simeq \operatorname{Mod}_{\mathcal{D}_X}$ 是分析（平坦联络/局部系统）与代数（$\mathcal{D}$-模/微分方程）之间的精确字典：它将微分方程的解空间翻译为拓扑不变量（单值群表示），将联络的几何翻译为模的代数结构，其适用范围受正则奇点条件与特征零假设的约束，而论文 <code>paper-pw-gln-2022</code> 通过引入 Stokes 过滤、prismatic 上同调与算术 $\mathcal{D}$-模，将这一经典对应推广到了 $p$-adic 霍奇理论与算术几何的前沿领域。</p>
+
+<h4>延伸思考题</h4>
+
+<p><strong>思考题 1</strong>：设 $X = \mathbb{P}^1 \setminus \{0, 1, \infty\}$，考虑秩 1 局部系统由参数 $(\alpha, \beta) \in \mathbb{C}^2$ 参数化，联络为 $\nabla = d + \alpha \frac{dz}{z} + \beta \frac{dz}{z-1}$。写出对应的 $\mathcal{D}$-模，计算其 de Rham 上同调，并讨论当 $\alpha, \beta \in \mathbb{Z}$ 时上同调维数的变化。</p>
+
+<p><strong>思考题 2</strong>：论文 <code>paper-pw-gln-2022</code> 中的 prismatic 上同调框架如何将黎曼-希尔伯特对应与 $p$-adic 霍奇理论连接？尝试写出 prismatic 实现函子 $\mathbb{L}_{\mathrm{prism}}$ 在 $\mathcal{M}_\alpha$ 上的具体计算，并与经典 de Rham 上同调比较。</p>
+
+<p><strong>思考题 3</strong>：如果将基域从 $\mathbb{C}$ 替换为有限域 $\mathbb{F}_q$，黎曼-希尔伯特对应应如何修正？Berthelot 的算术 $\mathcal{D}$-模理论提供了哪些工具？与论文中的算术几何应用有何关联？</p>
+
+<p>这三道思考题分别对应经典情形的深化、论文前沿方法的实践应用、以及算术推广的理论探索，覆盖了从基础到前沿的完整学习路径。完成这些题目后，读者应当能够独立运用黎曼-希尔伯特对应解决具体的数学问题，并理解其在现代数论与代数几何中的核心地位。</p>

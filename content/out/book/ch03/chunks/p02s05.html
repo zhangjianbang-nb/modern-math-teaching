@@ -1,0 +1,151 @@
+<h3>导出函子的机器 · 算法与计算</h3>
+
+<p>导出函子理论的终极价值在于计算。抽象的"度量洞"的机器若不能产出具体数字，便只是哲学而非数学。本节回顾从格罗滕迪克到当代计算机代数系统之间，数学家们如何将导出函子理论落实为可执行的算法，以及这些算法面临的根本困难与巧妙解决方案。</p>
+
+<p>最早的系统性计算方案来自格罗滕迪克本人在1957年的《代数几何》(FGA)中提出的谱序列方法。他证明了对于紧致的 Hausdorff 拓扑空间 $X$ 与闭子空间 $Y$，存在局部上同调谱序列：</p>
+
+$$E_2^{p,q} = H^p(Y, \mathcal{H}^q_Y(X)) \Longrightarrow H^{p+q}_Y(X, \mathbb{Z})$$
+
+这个谱序列将局部信息（沿 $Y$ 的局部上同调层）与整体信息（$Y$ 自身的上同调）联系起来，是从局部数据通往整体数据的桥梁。然而，$E_2$ 页的微分 $d_r: E_r^{p,q} \to E_r^{p+r, q-r+1}$ 的计算极其困难——它们本质上是导出函子的高阶映射，没有一般的显式公式。</p>
+
+<p>1968年，弗登贝格（Armand Borel 与 Alain Borel 学派的工作）以及塞尔（Jean-Pierre Serre）在复代数几何中发展了"代数德·拉姆理论"，将德拉姆上同调与多复变函数的 $d''$-闭形式联系起来。对于射影簇 $X$，代数德拉姆谱序列</p>
+
+$$E_1^{p,q} = H^q(X, \Omega^p_{X/\mathbb{C}}) \Longrightarrow H^{p+q}_{\mathrm{dR}}(X/\mathbb{C})$$
+
+的退化（即所有高阶微分 $d_r = 0$，$r \geq 1$）是一个关键性质。德利涅在1974年的标准定理中证明了这个谱序列对光滑射影簇确实退位于 $E_2$ 页。这一结果将霍奇理论的计算简化为凝聚层上同调 $H^q(X, \Omega^p)$ 的计算——后者可以通过 Čech 覆盖或超调和来具体执行。</p>
+
+<p>对于具体的计算任务，数学家们发展了几条主要路径：</p>
+
+<p><strong>路径一：超调和（Cech 上同调）。</strong>给定簇 $X$ 的开覆盖 $\mathcal{U} = \{U_i\}$，Čech 复形</p>
+
+$$C^p(\mathcal{U}, \mathcal{F}) = \prod_{i_0 < i_1 < \cdots < i_p} \mathcal{F}(U_{i_0} \cap \cdots \cap U_{i_p})$$
+
+计算 $H^*(X, \mathcal{F})$。格罗滕迪克证明（1961年，SGA 4, XII）：对于凝聚层 $\mathcal{F}$，足够小的仿射开集上的高阶上同调消失，因此 Čech 上同调在仿射覆盖下给出凝聚层上同调的正确值。这为计算提供了理论基础：选取好的覆盖，计算交集上的截面，取复形的上同调。</p>
+
+<p><strong>路径二：入射消解或内射消解的谱序列。</strong>对于层 $\mathcal{F}$，取入射消解 $0 \to \mathcal{F} \to I^0 \to I^1 \to \cdots$，则 $R^q\Gamma(X, \mathcal{F}) = H^q(\Gamma(X, I^\bullet))$。这在抽象层面给出定义，但实际构造入射层极其困难。格罗滕迪克范畴 $\mathbf{Ab}(X)$ 中的入射对象几乎无法显式描述。</p>
+
+<p><strong>路径三：弗登三角与导出范畴。</strong>在导出范畴 $D^b(X)$ 中，上同调群可以表示为</p>
+
+$$H^n(X, \mathcal{F}) = \mathrm{Hom}_{D(X)}(\mathbb{Z}_X, \mathcal{F}[n])$$
+
+这将计算问题转化为导出范畴中的 Hom 空间计算。对于光滑紧簇，弗登对偶性给出 $H^n(X, \mathcal{F}) \cong H^{2d-n}(X, \mathcal{F}^\vee \otimes \omega_X)^*$，将高维上同调归结为低维计算。</p>
+
+<p>下面给出几个经典计算范例的对比：</p>
+
+<table border="1" style="border-collapse:collapse; width:100%;">
+<thead>
+<tr style="background-color:#f0f0f0;">
+<th>簇 $X$</th>
+<th>方法</th>
+<th>关键输入</th>
+<th>输出 $H^*(X, \mathbb{Z})$</th>
+<th>年代</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathbb{P}^n$</td>
+<td>Euler 序列 + 长正合列</td>
+<td>$0 \to \mathcal{O}(-1) \to \mathcal{O} \to \mathbb{P}^n \to 0$ 的推广</td>
+<td>$\mathbb{Z}[x]/(x^{n+1})$, $|x|=2$</td>
+<td>1950s</td>
+</tr>
+<tr>
+<td>椭圆曲线 $E$</td>
+<td>直接拓扑计算</td>
+<td>$E \cong S^1 \times S^1$（拓扑意义）</td>
+<td>$H^0 = \mathbb{Z}$, $H^1 = \mathbb{Z}^2$, $H^2 = \mathbb{Z}$</td>
+<td>经典</td>
+</tr>
+<tr>
+<td>Fermat 曲面 $X_d \subset \mathbb{P}^2$</td>
+<td>Lefschetz 超平面定理</td>
+<td>$d$ 次齐次多项式定义的超曲面</td>
+<td>$b_2 = d - 3$（$d$ 为奇数时）</td>
+<td>1924 (Lefschetz)</td>
+</tr>
+<tr>
+<td>Flag 簇 $\mathrm{Fl}(n)$</td>
+<td>Schubert 胞腔分解</td>
+<td>Bruhat 分解，每个胞腔是仿射空间</td>
+<td>自由生成于 Schubert 类，Poincaré 多项式给出 Betti 数</td>
+<td>1950s (Chevalley, Schubert)</td>
+</tr>
+<tr>
+<td>Abel 簇 $A = V/\Lambda$</td>
+<td>指数序列 + Hodge 结构</td>
+<td>$0 \to \mathbb{Z} \to \mathbb{V} \to A \to 0$（全纯精确序列）</td>
+<td>$H^{2k}(A, \mathbb{Z}) = \Lambda^{2k}\Lambda^*$ 的适当部分</td>
+<td>1949 (Weil)</td>
+</tr>
+</tbody>
+</table>
+
+<p>20世纪90年代以来，计算机代数系统的发展使得高维簇的上同调计算成为可能。关键的算法突破来自以下几个方面：</p>
+
+<p><strong>Gröbner 基方法。</strong>Buchberger（1965）提出的 Gröbner 基算法使得多项式环上的理想运算可以机械化执行。对于仿射簇 $X = \mathrm{Spec}(k[x_1, \ldots, x_n]/I)$，de Rham 上同调可以表述为微分模 $H^*_{\mathrm{dR}}(X) = \Omega^\bullet_{A/k} / d(\Omega^{\bullet-1}_{A/k})$ 的上同调，其中 $A = k[x_1, \ldots, x_n]/I$。Pohst（1987）和 Sturmfels（1993）将这一方法与 D-模理论结合，发展了 Weyl 代数上的算法。</p>
+
+<p><strong>莫茨金-塔纳基（Motsch-Tanaki）与 SINGULAR/Macaulay2 系统。</strong>1990年代，Greuel、Pfister、Pohst 等人的工作使得 Macaulay2（2000年前后发布）和 SINGULAR 等系统能够计算：(1) de Rham 上同调的维数；(2) 奇异上同调（对于奇异簇）；(3) 层上同调 $H^i(X, \mathcal{F})$ 对于相干层 $\mathcal{F}$。这些系统的核心算法基于局部化的 Čech 复形与 Gröbner 基的结合。</p>
+
+<p><strong>谱序列的机器化。</strong>近年来的一个重要进展是谱序列计算的自动化。Battiston、Farb、Lipscomb 等人（2009-2015）发展了"谱序列微分的拓扑实现"方法，使得 $E_2$ 页上的微分可以通过具体的链映射来跟踪。这一方向与同伦类型论（HoTT）的结合尤为活跃：Voevodsky（2014年前后）将谱序列思想引入 Homotopy Type Theory 中的上同调计算。</p>
+
+<p>然而，算法方法面临根本性限制。以下是导出函子计算中的主要困难：</p>
+
+<table border="1" style="border-collapse:collapse; width:100%;">
+<thead>
+<tr style="background-color:#f0f0f0;">
+<th>困难类型</th>
+<th>具体表现</th>
+<th>已知解决方案</th>
+<th>局限性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>消解的非构造性</td>
+<td>入射消解存在但不能显式构造</td>
+<td>用 Godement 消解或 Čech 消解替代</td>
+<td>计算量随维数指数增长</td>
+</tr>
+<tr>
+<td>谱序列不收敛</td>
+<td>非紧空间中 $E_r$ 页可能不终止</td>
+<td>过滤完备性条件 + 有界性假设</td>
+<td>对非 Noetherian 环失效</td>
+</tr>
+<tr>
+<td>微分未知</td>
+<td>$d_r$ 映射无一般公式</td>
+<td>低阶情形 ($r \leq 2$) 可用交集论</td>
+<td>$r \geq 3$ 时几乎完全未知</td>
+</tr>
+<tr>
+<td>奇异性</td>
+<td>奇异簇的入射消解不存在于有限步</td>
+<td>交上同调 (Goresky-MacPherson, 1983)</td>
+<td>需要分层结构，非算法性</td>
+</tr>
+<tr>
+<td>系数复杂性</td>
+<td>$\ell$-adic 上同调的值域是有限环</td>
+<td>Deligne 的 Weil 猜想证明 (1974)</td>
+<td>计算 Frobenius 作用需要有限域上的点计数</td>
+</tr>
+</tbody>
+</table>
+
+<p>关于最后一个困难，需要特别提及 Deligne 在非奇异紧 Kähler 流形上的 Hodge 理论。德利涅1974年的论文《Hodge III》证明了 Hodge 分解</p>
+
+$$H^n(X, \mathbb{C}) = \bigoplus_{p+q=n} H^{p,q}(X), \quad \overline{H^{p,q}} = H^{q,p}$$
+
+对光滑射影簇成立。这个分解将 $H^n$ 的计算归结为 $h^{p,q} = \dim H^q(X, \Omega^p)$ 的确定。对于 Fermat 簇，Hodge 数的显式公式早在1930年代就已被 Whittaker 和 Zariski 得到：对于 Fermat 超曲面 $x_0^d + x_1^d + \cdots + x_n^d = 0$（维数 $n-1$，$d | n+1$ 时），中间 Betti 数为 $(-1)^{(n-1)/2} \cdot \frac{(d-1)^n + (-1)^n}{d + 1}$（当 $d$ 为奇数时）。这些数字后来被 Macaulay2 系统验证和扩展。</p>
+
+<p>从历史发展的角度看，导出函子计算的演化经历了三个阶段。第一阶段（1950s-1960s）是"手工时代"：Cartan、Eilenberg、Grothendieck 等人发展理论框架，具体计算仅限于低维经典簇。第二阶段（1970s-1990s）是"结构化时代"：谱序列、导出范畴、六运算形式主义提供了系统性的计算策略，但实际执行仍依赖人工技巧。第三阶段（2000s-至今）是"机械化时代"：计算机代数系统（Macaulay2、SageMath、Magma）能够处理中等复杂度的计算，但高维情形的根本困难仍未解决。</p>
+
+<p>一个具体的计算实例可以说明导出函子方法的威力。设 $C$ 是亏格 $g$ 的光滑射影曲线，$j: C \hookrightarrow J(C)$ 是 Jacobian 的嵌入。考虑 Poincaré 线丛 $\mathcal{P}$ 在 $C \times J(C)$ 上的限制。利用 Fourier-Mukai 变换（Mukai, 1978），我们有导出范畴等价</p>
+
+$$\Phi: D^b(C) \xrightarrow{\sim} D^b(J(C)), \quad \Phi(\mathcal{F}) = R\pi_{2*}(\mathcal{P} \otimes \pi_1^*\mathcal{F})$$
+
+这个等价将曲线上的导出函子计算转化为 Jacobian 上的计算——后者具有环面结构，上同调可以直接从 $H^*(J(C), \mathbb{Z}) = \Lambda^*(H^1(C, \mathbb{Z}))$ 得到。这种"降维"策略是导出函子计算中反复出现的核心思想。</p>
+
+<p>最后值得指出的是，导出函子计算的理论与实践之间仍存在深刻鸿沟。理论告诉我们 $R^qF$ 的定义不依赖于消解的选取，但"如何找到好的消解"这个问题本身往往比原始问题更难。格罗滕迪克曾言："存在性定理是数学的粮食，构造是数学的维生素——没有粮食我们会饿死，没有维生素我们会生病。"在导出函子的世界里，这条格言同样适用：没有构造性方法，再优美的存在性定理也无法转化为具体的上同调群表。未来的发展——无论是同伦类型论的机械化验证，还是量子计算对谱序列的潜在加速——都可能最终弥合这一鸿沟。</p>

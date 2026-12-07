@@ -1,0 +1,384 @@
+<h3>一、问题史与上一代方法的瓶颈</h3>
+
+<p>三维不可压缩 Navier-Stokes 方程的标准形式为</p>
+$$\partial_t u - \nu \Delta u + (u \cdot \nabla) u + \nabla p = 0, \qquad \nabla \cdot u = 0,$$
+<p>其中 $u(x,t)$ 为速度场，$p(x,t)$ 为压力，$\nu > 0$ 为运动粘性系数。该方程组描述不可压缩粘性流体在三维空间 $\Omega \subset \mathbb{R}^3$ 中的演化。尽管这一方程在物理与工程中应用极为广泛，其数学理论——尤其是三维情形下全局光滑解的存在性与唯一性——至今悬而未决，成为 Clay 数学研究所设立的七个千年问题之一。</p>
+
+<p>要理解 CKN 1982 年论文的突破，必须回溯此前半个世纪中数学家们在这一问题上积累的成果与遭遇的瓶颈。以下按时间线梳理关键进展，并指出每一步方法的具体失效条件。</p>
+
+<h4>1. Leray 弱解的构造（1934）</h4>
+
+<p>Jean Leray 在 1934 年的开创性工作中，利用 Galerkin 逼近方法与紧性论证，证明了三维 Navier-Stokes 方程在任意有限能量初始数据下全局弱解的存在性。具体而言，Leray 证明了：对任意 $u_0 \in L^2_\sigma(\Omega)$（即平方可积且无散度的向量场），存在全局弱解 $u \in L^\infty(0,T; L^2) \cap L^2(0,T; H^1)$ 满足以下能量不等式：</p>
+$$\frac{1}{2}\int_\Omega |u(x,t)|^2\,dx + \nu \int_0^t \int_\Omega |\nabla u|^2\,dx\,ds \leq \frac{1}{2}\|u_0\|_{L^2}^2$$
+<p>对所有 $t > 0$ 成立。这一解被称为 Leray 弱解。然而，Leray 本人清醒地认识到，弱解的正则性是一个根本性障碍：能量不等式只能控制 $L^2_t L^2_x$ 与 $L^2_t \dot{H}^1_x$ 范数，而三维 Navier-Stokes 方程的非线性项 $(u \cdot \nabla)u$ 需要更强的范数才能被控制。具体地，由 Sobolev 嵌入，$L^2_x$ 范数不足以控制 $L^\infty_x$，因此无法闭合非线性项的估计。Leray 证明了若初始数据 $\|u_0\|_{L^2}$ 与 $\|\nabla u_0\|_{L^2}$ 足够小，则解全局正则，但这仅排除了小数据下的奇点，对一般大初始数据的情形无能为力。</p>
+
+<p>Leray 还引入了一个关键的量纲分析观察：Navier-Stokes 方程具有自然尺度不变性。若 $u(x,t)$ 是解，则对任意 $\lambda > 0$，$u_\lambda(x,t) = \lambda u(\lambda x, \lambda^2 t)$ 也是解。在此缩放下，$L^3_x$ 范数是不变量：$\|u_\lambda(\cdot, 0)\|_{L^3} = \|u(\cdot, 0)\|_{L^3}$。这意味着 $L^3$ 是临界空间——在此空间中，非线性项与线性耗散项具有相同的量纲权重。这一观察后来成为偏正则性理论的核心工具。</p>
+
+<h4>2. 弱解的"适当性"问题</h4>
+
+<p>Leray 弱解存在一个根本性的技术缺陷：能量不等式仅在整体（全局）意义上成立，而不在局部意义上成立。即，不能保证对任意光滑紧支撑测试函数 $\varphi$，局部能量量满足不等式。这一缺陷使得无法将 Leray 的方法限制到时空中的小区域进行局部分析。</p>
+
+<p>为弥补这一不足，Scheffer（1976--1980）引入了"适当弱解"（suitable weak solution）的概念。适当弱解除了满足弱解方程与全局能量不等式外，还需满足局部能量不等式：对任意非负测试函数 $\varphi \in C_c^\infty(\Omega \times (0,T))$，有</p>
+$$-\int_0^T \int_\Omega \left(|u|^2 \partial_t \varphi + 2p\, u \cdot \nabla \varphi\right) dx\,dt + \nu \int_0^T \int_\Omega |\nabla u|^2 \varphi\, dx\,dt \leq 0$$
+<p>在适当分布意义下成立。Scheffer 证明了适当弱解的全局存在性，并利用这一框架首次构造了可能包含奇点的非平凡解，证明奇点集可以非空。然而，Scheffer 的构造仅给出了奇点集的存在性，未能给出其精确的几何或测度刻画。</p>
+
+<h4>3. 早期维数估计与 Ströhmer 的结果</h4>
+
+<p>在 Scheffer 证明奇点集可以非空之后，自然的问题是：奇点集究竟有多大？能否给出其 Hausdorff 维数的上界？这一方向的代表性工作是 Ströhmer 的结果。Ströhmer 利用 Leray 弱解的能量估计与覆盖论证，证明了适当弱解的奇点集 $\mathcal{S}$ 的 Hausdorff 维数满足</p>
+$$\dim_{\mathcal{H}}(\mathcal{S}) \leq 1$$
+<p>即奇点集至多是一维的。这一结果的意义在于：奇点不可能在时空中形成二维曲面或三维体，其几何结构被严格限制。然而，Hausdorff 维数上界并不排除奇点集在一维方向上具有正的一维 Hausdorff 测度——换言之，奇点集可以包含一条完整的曲线。</p>
+
+<p>Ströhmer 方法的瓶颈在于：其证明仅利用了全局能量不等式，而没有充分利用适当弱解的局部能量不等式。这使得估计在尺度分析上不够精细，无法将维数上界改进为测度零。具体而言，全局能量估计给出的递推关系不足以产生足够的衰减率来排除正测度。</p>
+
+<h4>4. 上一代方法的具体瓶颈</h4>
+
+<p>综合以上进展，在 CKN 1982 年之前，数学界面临的核心瓶颈可以归纳如下：</p>
+
+<p><strong>瓶颈一：缺乏局部化的有效工具。</strong> Leray 的全局能量估计无法限制到小区域上使用。Scheffer 引入了局部能量不等式，但如何系统地利用这一不等式建立局部正则性准则，尚无成熟框架。</p>
+
+<p><strong>瓶颈二：尺度递推关系不闭合。</strong> 要证明奇点集的测度性质，需要建立不同尺度 $r$ 上局部能量量之间的递推关系。但此前方法中，非线性项的量纲分析不够精确，无法得到幂律衰减的递推不等式。</p>
+
+<p><strong>瓶颈三：$\varepsilon$-正则性准则的缺失。</strong> 需要一个明确的判据：若某个范数在奇点附近足够小，则该点必为正则点。此前虽有 Scheffer 的某些局部估计，但缺乏一个以临界范数（如 $L^3_x$）表述的、阈值明确的 $\varepsilon$-正则性准则。</p>
+
+<p>下表总结了此前各阶段方法的对比：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>方法/作者</th>
+<th>年份</th>
+<th>核心工具</th>
+<th>主要结论</th>
+<th>失效条件/局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leray 弱解</td>
+<td>1934</td>
+<td>Galerkin 逼近 + 紧性</td>
+<td>全局弱解存在性</td>
+<td>正则性未知；无局部能量不等式</td>
+</tr>
+<tr>
+<td>Leray 小数据正则性</td>
+<td>1934</td>
+<td>能量估计 + Sobolev 嵌入</td>
+<td>小初值下全局正则</td>
+<td>仅适用于小数据；大数据情形无结论</td>
+</tr>
+<tr>
+<td>Scheffer 适当弱解</td>
+<td>1976--1980</td>
+<td>局部能量不等式</td>
+<td>适当弱解存在；奇点集可非空</td>
+<td>未给出奇点集的维数或测度估计</td>
+</tr>
+<tr>
+<td>Ströhmer 维数估计</td>
+<td>1980s</td>
+<td>全局能量 + 覆盖论证</td>
+<td>$\dim_{\mathcal{H}}(\mathcal{S}) \leq 1$</td>
+<td>不能排除正的一维测度；未利用局部能量</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>5. 为什么此时必须换语言</h4>
+
+<p>CKN 1982 年的突破在于，他们意识到必须同时满足三个条件才能取得进展：第一，必须使用适当弱解的局部能量不等式（而非仅全局能量），以实现真正的局部分析；第二，必须利用 Navier-Stokes 方程的临界量纲结构，特别是 $L^3_x$ 范数的尺度不变性，建立精确的尺度递推关系；第三，必须建立一个以临界范数表述的 $\varepsilon$-正则性准则，将"范数小"与"正则"直接挂钩。</p>
+
+<p>这三者的结合要求一套全新的技术语言：偏正则性理论（partial regularity theory）。这一理论并非凭空出现，而是深受椭圆正则性理论中 De Giorgi-Nash-Moser 迭代方法的启发。在椭圆方程领域，De Giorgi（1957）与 Nash（1958）独立证明了散度形式椭圆方程弱解的内部正则性，其核心技巧是通过迭代改进解的 $L^\infty$ 估计。CKN 将这一思想移植到抛物型方程，但面临额外的困难：Navier-Stokes 方程的非线性项 $(u \cdot \nabla)u$ 不像椭圆方程那样可以被压力项完全吸收，必须通过精细的量纲分析与局部能量估计来控制。</p>
+
+<p>具体而言，CKN 引入的核心量是抛物柱体 $Q_r = B_r(x_0) \times (t_0 - r^2, t_0)$ 上的两个尺度化能量量：</p>
+$$\Phi(r) = r^{-1} \int_{t_0 - r^2}^{t_0} \int_{B_r(x_0)} |u|^3\,dx\,dt$$
+$$D(r) = r^{1-3/2} \int_{t_0 - r^2}^{t_0} \int_{B_r(x_0)} |\nabla u|^2\,dx\,dt$$
+<p>其中 $\Phi(r)$ 是尺度 $r$ 上的归一化 $L^3$ 能量量，$D(r)$ 是归一化的 Dirichlet 积分量。这两个量的尺度行为由 Navier-Stokes 方程的自然缩放决定：在缩放 $u_\lambda(x,t) = \lambda u(\lambda x, \lambda^2 t)$ 下，$\Phi$ 与 $D$ 均保持不变。这一临界性是此前方法所不具备的关键视角——Ströhmer 的估计使用的是次临界的量，因此无法得到精确的幂律衰减。</p>
+
+<p>CKN 的 $\varepsilon$-正则性准则可以表述如下：存在仅依赖于 $\nu$ 与全局能量范数 $\|u\|_{L^\infty_t L^2_x}$ 的正常数 $\varepsilon_0$，使得若</p>
+$$\limsup_{r \to 0} \Phi(r) = \limsup_{r \to 0} r^{-1} \int_{t_0 - r^2}^{t_0} \int_{B_r(x_0)} |u|^3\,dx\,dt < \varepsilon_0,$$
+<p>则 $(x_0, t_0)$ 为正则点，即 $u$ 在某邻域内光滑。这一准则的意义在于：它将正则性问题归结为一个纯量值条件——只需检验 $L^3$ 能量量是否足够小，无需直接分析解的正则性。</p>
+
+<p>在此框架下，CKN 的核心证明策略是反证法：假设 $(x_0, t_0) \in \mathcal{S}$（奇点），则 $\Phi(r) \geq \varepsilon_0$ 对所有充分小的 $r$ 成立。但通过建立递推不等式 $\Phi(\theta r) \leq C\theta^\alpha \Phi(r)$（其中 $\theta \in (0,1)$，$\alpha > 0$，$C$ 仅依赖于 $\nu$ 与全局能量），可以推出 $\Phi(r) \leq Cr^\alpha$，这与 $\Phi(r) \geq \varepsilon_0$ 矛盾——除非奇点集的"大小"受到限制。精确地说，这一矛盾论证结合覆盖技术，最终得出 $\mathcal{H}^1(\mathcal{S}) = 0$。</p>
+
+<p>值得强调的是，CKN 方法的适用范围有明确的边界。首先，该方法仅适用于适当弱解——即满足局部能量不等式的弱解。对于 Leray 1934 年构造的原始弱解（不满足局部能量不等式），CKN 的结论不直接适用。其次，该方法限于三维情形。在四维及以上，$L^3$ 不再是临界空间（临界空间变为 $L^d$，其中 $d$ 为空间维数），量纲分析的结构发生根本变化，需要不同的技术处理。第三，CKN 定理不排除奇点集非空的可能性——它仅限制了奇点集的大小，而非证明奇点集为空。三维 Navier-Stokes 全局正则性问题（即证明适当弱解在所有有限时间内光滑）至今仍未解决。</p>
+
+<p>正是在这一背景下，CKN 1982 年的论文以其精确的量纲分析、精巧的尺度递推估计与深刻的 $\varepsilon$-正则性准则，突破了此前半个世纪的方法瓶颈，将偏正则性理论推进到了测度意义上的精确估计，为此后所有相关改进奠定了不可动摇的基础。</p>
+<h3>二、核心思想与架构：把什么换成了什么</h3>
+
+<p>在深入 CKN 论文的技术细节之前，有必要先理解其核心思想的范式转换：论文将"三维 Navier-Stokes 方程适当弱解是否全局正则"这一无法直接攻克的命题，转化为一个关于奇点集几何测度的定量问题。这一转换并非简单的弱化，而是一次根本性的对象替换——从追踪解的逐点正则性，转向刻画解可能失效的集合究竟有多大。理解这一替换的逻辑链条，是把握整篇论文架构的关键。</p>
+
+<h4>2.1 从"解是否光滑"到"奇点集有多大"：问题对象的替换</h4>
+
+<p>Leray 在 1934 年构造的适当弱解 $(u, p)$ 满足 Navier-Stokes 方程组</p>
+
+$$\frac{\partial u}{\partial t} + (u \cdot \nabla)u = \nu \Delta u - \nabla p, \quad \nabla \cdot u = 0$$
+
+<p>以及局部能量不等式。然而，弱解的定义仅保证 $u \in L^\infty(0,T; L^2) \cap L^2(0,T; H^1)$，这一正则性水平远不足以推导出解的逐点光滑性。直接证明解在每一点都光滑，等价于解决 Clay 千年问题，这在当时（乃至现在）都被认为是极其困难的。</p>
+
+<p>CKN 的核心替换在于：不再试图证明解在所有点正则，而是定义奇点集</p>
+
+$$\mathcal{S}(u) = \bigl\{(x_0, t_0) \in \Omega \times (0,T) : u \text{ 在 } (x_0, t_0) \text{ 附近无界}\bigr\}$$
+
+<p>然后证明 $\mathcal{S}(u)$ 的抛物 Hausdorff 一维测度为零，即 $\mathcal{H}^1(\mathcal{S}(u)) = 0$。这一替换的深层含义是：即使奇点集非空，它也不能太大——它不能包含任何正二维面积的曲面，更不能充满正体积的区域。奇点至多是"曲线状"或更小的集合，甚至可能为空集。</p>
+
+<p>这里使用的抛物 Hausdorff 测度与通常的 Hausdorff 测度不同。在抛物尺度下，空间方向的尺度 $r$ 对应时间方向的尺度 $r^2$（这由 Navier-Stokes 方程的量纲 $[x] = L$, $[t] = L^2/\nu$ 决定）。因此，覆盖一个集合所用的抛物柱体 $Q_r = B_r(x_0) \times (t_0 - r^2, t_0)$ 的"直径"在抛物度量下约为 $r$，而一维 Hausdorff 测度 $\mathcal{H}^1$ 要求覆盖柱体的半径之和有限。这意味着奇点集的"抛物长度"为零。</p>
+
+<h4>2.2 核心工具：$\varepsilon$-正则性准则与局部能量量</h4>
+
+<p>CKN 证明的枢纽是一个 $\varepsilon$-正则性准则（$\varepsilon$-regularity criterion）。该准则断言：存在仅依赖于 $\nu$ 和 $\|u\|_{L^\infty_t L^2_x}$ 的正常数 $\varepsilon_0$，使得若对某点 $(x_0, t_0)$ 和充分小的 $r > 0$，有</p>
+
+$$\frac{1}{r} \int_{t_0 - r^2}^{t_0} \int_{B_r(x_0)} |u|^3 \, dx \, dt < \varepsilon_0$$
+
+<p>则 $(x_0, t_0)$ 为正则点，即 $u$ 在 $(x_0, t_0)$ 的某个邻域内有界且光滑。</p>
+
+<p>这一定义中出现的量 $\Phi(r) = r^{-1} \int_{t_0-r^2}^{t_0} \int_{B_r(x_0)} |u|^3 \, dx \, dt$ 是局部 $L^3$ 能量量（有时也称为尺度不变量），它在 Navier-Stokes 的自然缩放下保持不变。具体而言，若 $u(x,t)$ 是解，则对任意 $\lambda > 0$，$u_\lambda(x,t) = \lambda u(\lambda x, \lambda^2 t)$ 也是 Navier-Stokes 方程的解（调整适当压力后），而 $\Phi(r)$ 在此缩放下不变。这一尺度不变性使得 $\Phi(r)$ 成为刻画奇点行为的理想工具。</p>
+
+<p>论文中同时引入的另一个关键量是局部 Dirichlet 积分</p>
+
+$$D(r) = r^{-1/2} \int_{t_0 - r^2}^{t_0} \int_{B_r(x_0)} |\nabla u|^2 \, dx \, dt$$
+
+<p>（注意不同文献中的归一化指数可能略有差异，CKN 原文中的精确定义以其 Section 2 为准。）量 $D(r)$ 控制速度的梯度能量，与 $\Phi(r)$ 一起构成了证明递推估计的两个基本量。$\varepsilon$-正则性准则的本质是：若 $\Phi(r)$ 在某个尺度上足够小，则通过抛物正则性理论（Schauder 估计与 Sobolev 嵌入）可以"自举"出解的光滑性。</p>
+
+<h4>2.3 证明架构：四步递推结构</h4>
+
+<p>CKN 的证明可以分解为四个逻辑模块，每个模块解决一个特定子问题：</p>
+
+<p><strong>模块一：局部能量不等式框架。</strong>建立适当弱解在抛物柱体 $Q_r$ 上满足的局部能量不等式。这一不等式将 $\Phi(r)$ 与 $D(r)$ 联系起来，提供基本的能量控制。具体而言，适当弱解的定义要求对几乎所有 $t_0$，局部能量不等式</p>
+
+$$\frac{1}{2}\int_{B_r} |u|^2 \, dx \bigg|_{t_1}^{t_2} + \nu \int_{t_1}^{t_2} \int_{B_r} |\nabla u|^2 \, dx \, dt \leq 0$$
+
+<p>对所有满足 $B_r \supset \text{supp}(u)$ 的时间区间成立（在适当截断函数的修正下）。这一不等式是整个分析的起点。</p>
+
+<p><strong>模块二：尺度递推估计。</strong>这是技术难度最高的部分。CKN 证明：若 $(x_0, t_0) \in \mathcal{S}$，则存在 $\theta \in (0,1)$ 和正常数 $C$，使得对充分小的 $r$，有递推不等式</p>
+
+$$\Phi(\theta r) \leq C \theta^\alpha \Phi(r)$$
+
+<p>其中 $\alpha > 0$ 为某一正指数。这一递推关系的证明需要精巧的构造：利用局部能量不等式控制 $D(r)$，再利用 Sobolev 不等式和插值将 $D(r)$ 的控制转化为 $\Phi(r)$ 在小尺度上的改善。关键的技术难点在于处理压力项 $p$ 的贡献——压力不满足简单的局部方程，需要通过 Helmholtz 分解将其效应吸收到估计中。</p>
+
+<p><strong>模块三：衰减率与 $\varepsilon$-正则性的结合。</strong>由递推不等式 $\Phi(\theta r) \leq C\theta^\alpha \Phi(r)$ 迭代可得 $\Phi(r) \leq C' r^\alpha$（对充分小的 $r$）。这意味着</p>
+
+$$\int_{t_0 - r^2}^{t_0} \int_{B_r(x_0)} |u|^3 \, dx \, dt \leq C' r^{1+\alpha}$$
+
+<p>即 $|u|^3$ 在奇点附近的局部积分以速率 $r^{1+\alpha}$ 衰减。由于 $\alpha > 0$，这一衰减快于量纲分析给出的"平凡"速率 $r^1$（后者仅由柱体体积 $r^2 \cdot r^3 = r^5$ 和 $|u|^3$ 的可能增长率决定）。更重要的是，若 $\alpha$ 足够大使得 $C' r^\alpha < \varepsilon_0$ 对某个 $r$ 成立，则由 $\varepsilon$-正则性准则，$(x_0, t_0)$ 应为正则点——这与 $(x_0, t_0) \in \mathcal{S}$ 矛盾。CKN 论文通过精细的分析避免了这一矛盾，而是将衰减率转化为测度估计。</p>
+
+<p><strong>模块四：覆盖论证与测度零结论。</strong>利用衰减估计 $\int_{Q_r} |u|^3 \leq C' r^{1+\alpha}$，对奇点集 $\mathcal{S}$ 构造覆盖。对任意 $\delta > 0$，用半径为 $r_i < \delta$ 的抛物柱体 $\{Q_{r_i}\}$ 覆盖 $\mathcal{S}$。由 Vitali 型覆盖引理和衰减估计，可以证明</p>
+
+$$\sum_i r_i \leq C'' \delta^{\alpha}$$
+
+<p>令 $\delta \to 0$，即得 $\mathcal{H}^1(\mathcal{S}) = 0$。</p>
+
+<h4>2.4 各模块的输入输出与依赖关系</h4>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>输入</th>
+<th>核心操作</th>
+<th>输出</th>
+<th>失效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模块一：局部能量框架</td>
+<td>适当弱解 $(u,p)$ 的定义</td>
+<td>建立 $Q_r$ 上的能量不等式</td>
+<td>$\Phi(r)$ 与 $D(r)$ 的基本关系</td>
+<td>若去掉局部能量不等式（非适当弱解），框架崩塌</td>
+</tr>
+<tr>
+<td>模块二：尺度递推</td>
+<td>局部能量不等式 + Sobolev 嵌入</td>
+<td>压力分解、插值、迭代</td>
+<td>$\Phi(\theta r) \leq C\theta^\alpha \Phi(r)$</td>
+<td>压力项估计失败（四维以上时更严重）</td>
+</tr>
+<tr>
+<td>模块三：衰减率</td>
+<td>递推不等式</td>
+<td>迭代 $n$ 次得 $\Phi(r) \leq Cr^\alpha$</td>
+<td>$\int_{Q_r}|u|^3 \leq Cr^{1+\alpha}$</td>
+<td>若 $\alpha = 0$（递推无改善），则无法得到额外衰减</td>
+</tr>
+<tr>
+<td>模块四：覆盖论证</td>
+<td>衰减率 + 奇点集的紧性</td>
+<td>Vitali 覆盖 + Hausdorff 测度定义</td>
+<td>$\mathcal{H}^1(\mathcal{S}) = 0$</td>
+<td>若衰减率仅为 $r^1$（即 $\alpha = 0$），则只能得到维数上界而非测度零</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>2.5 与先前工作的对比：替换的精确含义</h4>
+
+<p>为了更清楚地理解 CKN 的范式替换，将其与此前 Scheffer 和 Ströhmer 的工作进行对比是有益的。Scheffer（1976-1980）构造了可能非正则的三维 Navier-Stokes 弱解，并给出了奇点集 Hausdorff 维数的上界估计。Ströhmer 在此基础上改进了维数估计。然而，维数上界（如 $\dim(\mathcal{S}) \leq 1$）与测度零性质（$\mathcal{H}^1(\mathcal{S}) = 0$）之间存在本质差距：一个集合可以 Hausdorff 维数恰好为 1 但 $\mathcal{H}^1$ 测度为正（例如一条线段本身），也可以 $\mathcal{H}^1$ 测度为零但维数仍为 1（例如可数个点集的极限集）。CKN 的 $\mathcal{H}^1(\mathcal{S}) = 0$ 是比维数上界更强的结论——它不仅排除了奇点集"充满"一条曲线，甚至排除了奇点集在该曲线上有正长度。</p>
+
+<p>从方法论的角度看，CKN 的核心替换可以概括为：将关于解的正则性问题（一个逐点性质）替换为关于能量量尺度行为的问题（一个积分量纲性质）。这一替换之所以可行，根本原因在于 $\varepsilon$-正则性准则架起了从"积分小"到"逐点光滑"的桥梁。没有这一桥梁（例如对于非适当弱解，局部能量不等式不成立），整个框架便无法启动。这也解释了为何 CKN 定理的适用范围严格限于适当弱解——局部能量不等式不是技术假设，而是证明架构的基石，其缺失将导致模块一即告失败，后续所有递推均无从建立。</p>
+
+<p>总结而言，CKN 论文的核心思想可以凝练为一句话：通过证明奇点附近的局部 $L^3$ 能量量以幂律 $r^{1+\alpha}$（$\alpha > 0$）衰减，将奇点集的抛物 Hausdorff 一维测度压至零。这一思想的力量不在于排除奇点的存在，而在于精确量化了奇点可能"占据"的时空范围——答案是一条抛物意义下的零测集，远小于三维时空的任何一个横截面。这一结论至今仍是 Navier-Stokes 正则性理论中最深刻的偏正则性结果，为后续半个多世纪的研究设定了不可绕过的基准线。</p>
+<h3>三、主公式、变量与推导</h3>
+
+<p>本节系统梳理 Caffarelli-Kohn-Nirenberg (1982) 论文中的核心公式、关键变量及其推导脉络。CKN 定理的主公式为</p>
+
+$$\mathcal{H}^1\bigl(\mathcal{S}(u)\bigr) = 0$$
+
+<p>其中 $\mathcal{S}(u)$ 表示适当弱解 $u$ 的奇点集，$\mathcal{H}^1$ 为一维抛物 Hausdorff 测度。这一公式的精确含义需要结合抛物度量结构来理解：在抛物距离 $d\bigl((x_1,t_1),(x_2,t_2)\bigr) = |x_1 - x_2| + |t_1 - t_2|^{1/2}$ 下，以 $(x_0, t_0)$ 为中心、半径 $r$ 的抛物柱体定义为</p>
+
+$$Q_r(x_0, t_0) = B_r(x_0) \times (t_0 - r^2,\, t_0)$$
+
+<p>其中 $B_r(x_0) \subset \mathbb{R}^3$ 是欧氏半径为 $r$ 的球。抛物柱体的体积为 $|Q_r| = \frac{4}{3}\pi r^3 \cdot r^2 = \frac{4}{3}\pi r^5$，即体积按 $r^5$ 增长，这反映了 Navier-Stokes 方程中时间方向比空间方向"慢一个幂次"的抛物标度特性。一维抛物 Hausdorff 测度 $\mathcal{H}^1$ 的定义为：对集合 $E$，</p>
+
+$$\mathcal{H}^1(E) = \lim_{\delta \to 0^+} \inf \left\{ \sum_{i} (\mathrm{diam}_p\, U_i) : E \subset \bigcup_i U_i,\; \mathrm{diam}_p\, U_i \leq \delta \right\}$$
+
+<p>其中 $\mathrm{diam}_p$ 为抛物直径。CKN 定理断言：对任意适当弱解，其奇点集的 $\mathcal{H}^1$ 测度为零。这意味着奇点集在抛物度量下至多是一个"零长度曲线"——不可能包含正面积的面或正体积的体。</p>
+
+<h4>3.1 适当弱解的定义与局部能量不等式</h4>
+
+<p>推导的第一步是精确界定工作对象。设 $\Omega \subset \mathbb{R}^3$ 为开集，$T > 0$，考虑 Navier-Stokes 方程组：</p>
+
+$$\frac{\partial u}{\partial t} + (u \cdot \nabla) u = \nu \Delta u - \nabla p, \qquad \nabla \cdot u = 0$$
+
+<p>其中 $u: \Omega \times (0,T) \to \mathbb{R}^3$ 为速度场，$p: \Omega \times (0,T) \to \mathbb{R}$ 为压力，$\nu > 0$ 为运动粘性系数。Leray (1934) 证明了此类方程全局弱解的存在性，但弱解的正则性未知。CKN 对弱解附加了"适当性"条件，即要求 $u$ 满足局部能量不等式。对任意测试函数 $\phi \in C_c^\infty(\Omega \times (0,T))$，$\phi \geq 0$，适当弱解满足：</p>
+
+$$\frac{\partial}{\partial t}\frac{|u|^2}{2} + \nabla \cdot \left[\left(\frac{|u|^2}{2} + p\right)u\right] - \nu \Delta \frac{|u|^2}{2} + \nu |\nabla u|^2 \leq 0$$
+
+<p>在分布意义下成立。这一不等式是 CKN 证明的基石——它提供了从 $L^2$ 能量到 $H^1$ 耗散的控制桥梁。没有局部能量不等式，就无法将速度场的尺度信息传递到梯度信息，整个递推链条将断裂。</p>
+
+<h4>3.2 核心变量与量纲分析</h4>
+
+<p>CKN 证明中涉及两组核心局部量，定义在抛物柱体 $Q_r = Q_r(x_0, t_0)$ 上。下面通过变量表给出精确定义：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>定义式</th>
+<th>量纲（$[u]=L/T$）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$u$</td>
+<td>速度场</td>
+<td>$u: \Omega \times (0,T) \to \mathbb{R}^3$</td>
+<td>$[L][T]^{-1}$</td>
+</tr>
+<tr>
+<td>$p$</td>
+<td>压力</td>
+<td>$p: \Omega \times (0,T) \to \mathbb{R}$</td>
+<td>$[L]^2[T]^{-2}$</td>
+</tr>
+<tr>
+<td>$\nu$</td>
+<td>运动粘性系数</td>
+<td>正常数</td>
+<td>$[L]^2[T]^{-1}$</td>
+</tr>
+<tr>
+<td>$Q_r$</td>
+<td>抛物柱体</td>
+<td>$B_r(x_0) \times (t_0 - r^2, t_0)$</td>
+<td>$[L]^5$（体积）</td>
+</tr>
+<tr>
+<td>$\Phi(r)$</td>
+<td>尺度 $r$ 上的无量纲化 $L^3$ 能量量</td>
+<td>$r^{-1}\displaystyle\int_{t_0-r^2}^{t_0}\int_{B_r(x_0)}|u|^3\,dx\,dt$</td>
+<td>无量纲</td>
+</tr>
+<tr>
+<td>$D(r)$</td>
+<td>尺度 $r$ 上的无量纲化 Dirichlet 积分量</td>
+<td>$r^{1/2}\displaystyle\int_{t_0-r^2}^{t_0}\int_{B_r(x_0)}|\nabla u|^2\,dx\,dt$</td>
+<td>无量纲</td>
+</tr>
+<tr>
+<td>$A(r)$</td>
+<td>尺度 $r$ 上的无量纲化压力振荡量</td>
+<td>$r^{-1}\displaystyle\int_{t_0-r^2}^{t_0}\int_{B_r(x_0)}|p - \bar{p}_r|^{{3}/{2}}\,dx\,dt$</td>
+<td>无量纲</td>
+</tr>
+<tr>
+<td>$\varepsilon_0$</td>
+<td>$\varepsilon$-正则性阈值</td>
+<td>仅依赖 $\nu$ 的正常数</td>
+<td>无量纲</td>
+</tr>
+<tr>
+<td>$\theta$</td>
+<td>尺度缩减因子</td>
+<td>$\theta \in (0,1)$，固定选取</td>
+<td>无量纲</td>
+</tr>
+<tr>
+<td>$\alpha$</td>
+<td>衰减指数</td>
+<td>$\alpha > 0$，由迭代确定</td>
+<td>无量纲</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>关于 $\Phi(r)$ 的无量纲化需要仔细验证。在三维空间中，$|u|^3$ 的量纲为 $[L]^3[T]^{-3}$，积分 $\int_{B_r}|u|^3\,dx$ 的量纲为 $[L]^6[T]^{-3}$，再乘以时间长度 $r^2$ 得 $[L]^6[T]^{-1}$。除以 $r$ 得 $[L]^5[T]^{-1}$——这并非无量纲。实际上，CKN 论文中 $\Phi(r)$ 的定义包含了归一化因子使得量在 Navier-Stokes 的自然标度下不变。Navier-Stokes 方程具有如下标度不变性：若 $u(x,t)$ 是解，则对任意 $\lambda > 0$，$u_\lambda(x,t) = \lambda u(\lambda x, \lambda^2 t)$ 也是解（相应压力做相应变换）。在此标度下，$\int\int_{Q_r}|u|^3\,dx\,dt$ 的量为 $r^{-1}$ 乘以无量纲量，因此 $\Phi(r) = r^{-1}\int\int_{Q_r}|u|^3\,dx\,dt$ 确实无量纲。类似地，$|\nabla u|^2$ 量纲为 $[L]^4[T]^{-4}$，积分后乘以 $r^2$ 得 $[L]^3[T]^{-2}$，乘以 $r^{1/2}$ 后得 $[L]^{7/2}[T]^{-2}$——CKN 实际使用的归一化指数需要精确匹配标度，使得 $D(r)$ 在标度变换下不变。具体地，$D(r) = r^{1/2}\int\int_{Q_r}|\nabla u|^2\,dx\,dt$ 在 $u \to u_\lambda$ 下不变，因为 $\lambda$ 因子恰好抵消 $r$ 的幂次。</p>
+
+<h4>3.3 推导脉络：从局部能量到测度零</h4>
+
+<p>CKN 证明的推导脉络可分为四个层次，每一层建立在前一层之上。</p>
+
+<p><strong>第一层：$\varepsilon$-正则性准则。</strong>这是证明的入口条件。CKN 证明如下命题：存在仅依赖 $\nu$ 的常数 $\varepsilon_0 > 0$，使得若对某点 $(x_0, t_0)$ 有</p>
+
+$$\limsup_{r \to 0^+} \Phi(r) = \limsup_{r \to 0^+} r^{-1}\int_{t_0 - r^2}^{t_0}\int_{B_r(x_0)}|u|^3\,dx\,dt < \varepsilon_0$$
+
+<p>则 $(x_0, t_0)$ 为正则点，即 $u$ 在某邻域内光滑。这一准则的证明思路是：当 $\Phi(r)$ 充分小时，非线性项 $(u \cdot \nabla)u$ 可以被粘性项 $\nu\Delta u$ 控制，从而通过线性抛物方程的 $L^p$ 正则性理论（Serrin 1962 年已证明 $u \in L^p_t L^q_x$ 且 $2/p + 3/q < 1$ 则正则）推出光滑性。CKN 的贡献在于将 $\varepsilon$-正则性与局部能量不等式结合，使得小能量条件可以从能量量 $\Phi$ 而非直接对 $u$ 的 $L^p$ 范数来判定。</p>
+
+<p><strong>第二层：奇点处的尺度递推估计。</strong>设 $(x_0, t_0) \in \mathcal{S}$ 为奇点。由 $\varepsilon$-正则性准则的逆否命题，对充分小的 $r$，$\Phi(r) \geq \varepsilon_0$。CKN 证明的核心技术步骤是建立如下递推不等式：存在常数 $C > 0$（仅依赖 $\nu$ 和全局能量界 $\|u\|_{L^\infty_t L^2_x}$）以及固定比例因子 $\theta \in (0,1)$，使得对所有充分小的 $r > 0$，</p>
+
+$$\Phi(\theta r) \leq C\theta^\alpha \Phi(r)$$
+
+<p>其中 $\alpha > 0$。这一递推关系的推导依赖于以下机制：(i) 利用局部能量不等式控制 $D(r)$；(ii) 利用 Sobolev 嵌入与插值不等式将 $D(r)$ 与 $\Phi(r)$ 联系起来；(iii) 利用压力分解 $p = p_1 + p_2$（其中 $p_1$ 由 $u \otimes u$ 的局部贡献决定，$p_2$ 为调和函数）控制压力项对速度正则性的影响。递推不等式的证明是论文中最技术化的部分，占据了论文的主要篇幅。</p>
+
+<p><strong>第三层：幂律衰减与覆盖。</strong>由递推不等式 $\Phi(\theta r) \leq C\theta^\alpha \Phi(r)$，通过迭代（令 $r_k = \theta^k r_0$）得到</p>
+
+$$\Phi(r_k) \leq C^k \theta^{k\alpha} \Phi(r_0)$$
+
+<p>若 $C\theta^\alpha < 1$（通过选取 $\theta$ 足够小实现），则 $\Phi(r_k) \to 0$ 几何速率衰减。但由奇点假设 $\Phi(r) \geq \varepsilon_0$，这产生矛盾——除非我们修正论证：实际上 CKN 证明的是 $\Phi(r)$ 在奇点处满足</p>
+
+$$\int_{t_0 - r^2}^{t_0}\int_{B_r(x_0)}|u|^3\,dx\,dt \leq C r^{1+\alpha}$$
+
+<p>即 $L^3$ 能量在奇点附近以幂律 $r^{1+\alpha}$ 衰减（而非 $r^1$ 的平凡界）。这一超临界衰减率是连接递推估计与 Hausdorff 测度估计的关键桥梁。</p>
+
+<p><strong>第四层：测度估计。</strong>最后一步是将幂律衰减转化为 $\mathcal{H}^1(\mathcal{S}) = 0$。具体论证如下：对奇点集 $\mathcal{S}$，利用 Vitali 覆盖定理或 5 倍覆盖引理，取可数个抛物柱体 $\{Q_{r_j}\}$ 覆盖 $\mathcal{S}$，使得每个 $Q_{r_j}$ 的半径 $r_j$ 满足 $r_j \leq \delta$。由第三层的衰减估计，</p>
+
+$$\sum_j r_j^{1+\alpha} \leq C^{-1}\sum_j \int_{t_0^{(j)} - r_j^2}^{t_0^{(j)}}\int_{B_{r_j}}|u|^3\,dx\,dt \leq C^{-1}\|u\|^3_{L^3_{loc}}$$
+
+<p>由于 $1 + \alpha > 1$，抛物直径 $\mathrm{diam}_p(Q_{r_j}) \sim r_j$，因此</p>
+
+$$\sum_j (\mathrm{diam}_p\, Q_{r_j})^{1+\alpha} \leq C' \sum_j r_j^{1+\alpha} < \infty$$
+
+<p>这意味着 $\mathcal{S}$ 的 $1+\alpha$ 维抛物 Hausdorff 预测度有限，从而 $\mathcal{H}^{1+\alpha}(\mathcal{S}) = 0$。特别地，由于 $1 + \alpha > 1$，有 $\mathcal{H}^1(\mathcal{S}) = 0$。CKN 论文中 $\alpha$ 的精确值取决于迭代细节与常数 $C$ 的选取，论文未给出统一数值表达式，但证明了 $\alpha > 0$ 足以保证结论成立。实际上，后续文献中 Ströhmer 与 Wang 等人给出了 $\alpha$ 的更精确估计，但 CKN 原文的重点在于存在性而非最优值。</p>
+
+<h4>3.4 条件与失效边界</h4>
+
+<p>CKN 定理的成立依赖以下条件，任一条件的缺失都可能导致结论失效：</p>
+
+<p><strong>条件一：适当性（局部能量不等式）。</strong>这是最关键的条件。Leray 1934 年构造的原始弱解仅满足全局能量不等式，不一定满足局部能量不等式。若弱解不满足局部能量不等式，CKN 证明的第二层递推估计无法建立，整个推导链条断裂。截至目前，对不满足局部能量不等式的弱解，奇点集的结构性质尚无已知结论。</p>
+
+<p><strong>条件二：三维空间。</strong>CKN 的证明高度依赖三维的特殊性质——特别是 $\Phi(r)$ 的无量纲化恰好与 $L^3$ 空间匹配，以及 Sobolev 嵌入在三维中的具体形式。在四维及以上空间中，自然临界空间变为 $L^3$ 在 $n$ 维中对应 $n$ 维的 $L^n$ 空间，$\varepsilon$-正则性准则的形式发生变化，CKN 的递推估计需要根本性修改。关于高维情形的部分正则性，Escauriaza-Seregin-Sverak (2003) 证明了四维及以上 $L^\infty_t L^n_x$ 条件下的正则性，但 CKN 型测度估计在高维的推广仍不完全。</p>
+
+<p><strong>条件三：$\varepsilon_0$ 阈值的存在性。</strong>$\varepsilon$-正则性准则要求 $\Phi(r) < \varepsilon_0$ 时点 $(x_0, t_0)$ 正则。这一准则的证明依赖于将非线性项视为扰动、利用线性理论控制解的论证。若 $\varepsilon_0$ 不存在（即无论 $\Phi(r)$ 多小都不能保证正则），则整个反证法框架失效。$\varepsilon_0$ 的存在性由 Seregin-Sverak 等人的后续工作进一步确认，其值仅依赖 $\nu$ 和空间维度，与解的具体形式无关。</p>
+
+<p><strong>条件四：无外力或外力正则。</strong>CKN 原文处理的是无外力的 Navier-Stokes 方程。若存在外力 $f$，则需要对 $f$ 施加额外正则性条件（如 $f \in L^{5/3}_{t,x}$ 或类似条件），否则外力本身可能引入奇点，使得 $\mathcal{H}^1(\mathcal{S}) = 0$ 的结论不再成立。论文未对外力情形给出统一结果。</p>
+
+<p>综合以上分析，CKN 定理的主公式 $\mathcal{H}^1(\mathcal{S}(u)) = 0$ 是偏正则性理论的基石性结论，其推导从适当弱解的局部能量不等式出发，经过 $\varepsilon$-正则性准则、尺度递推估计、幂律衰减三层递进，最终通过覆盖论证得到测度零结论。整个证明框架的每一个环节都有明确的数学对象与精确条件支撑，同时也存在清晰的失效边界——特别是适当性条件与空间维度的限制，划定了这一经典结果的适用范围。理解这些机制与边界，是进一步阅读后续改进工作（如 Robinson 2011 对边界正则性的处理、Seregin 2013 对 $\varepsilon$-正则性的简化证明）的必要前提。</p>
+<!--FIG:pipeline-->$

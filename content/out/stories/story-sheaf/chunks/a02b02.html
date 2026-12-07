@@ -1,0 +1,186 @@
+<h4>瓶颈与代价</h4>
+
+<p>石板路走了大约半个时辰，空气变了。 cathedral 里那种石灰与蜡的气味被一种更尖锐的东西取代——铁锈，还有某种类似烧焦树脂的甜腻。小层加快了脚步。</p>
+
+<p>海关大楼是一座灰黑色的方塔，表面嵌满了铜牌，每块铜牌上刻着一个素数：$2, 3, 5, 7, 11, 13, \ldots$ 铜牌被氧化成深浅不一的绿色，像是某种年轮。塔楼正面的入口是一道半圆拱门，拱门上方刻着一行字：</p>
+
+<p style="text-align:center; font-style:italic;">"凡局部数据入整体者，先验障碍，后放行。"</p>
+
+<p>门内是一个狭长的厅堂，两侧排列着柜台，每个柜台后面坐着一个戴圆眼镜的检查员。柜台上方各挂着一块牌子，写着不同的上同调次数：$H^0$，$H^1$，$H^2$，$\ldots$ 大多数柜台前空无一人，只有 $H^1$ 柜台前排着三四个等待检查的凝聚层。它们的形态各异——有的像一捆缠绕的线，有的像一块折叠的纸——但每个都携带着一叠局部片段，边角参差不齐。</p>
+
+<p>小层走到 $H^1$ 柜台前。柜台后面的检查员比她想象的要年轻，穿一件深蓝色制服，袖口磨出了毛边。他的面前放着一台天平，天平左边是一个空托盘，右边放着一叠写着数字的小铜片。</p>
+
+<p>"片段。"检查员说，声音很平，像在重复一句已经说过一万遍的话。</p>
+
+<p>小层从背包里取出她的局部数据。在 cathedral 里，它们已经被粘合成了 56 个开集上的截面——每个开集 $U_i$ 上都有一个截面 $s_i \in \mathcal{F}(U_i)$，相邻开集的交叠处满足粘合条件：</p>
+
+<p>$$s_i|_{U_i \cap U_j} = s_j|_{U_i \cap U_j}, \quad \forall\, i,j \in \{1, 2, \ldots, 56\}$$</p>
+
+<p>但 cathedral 的长老在最后一刻告诉了她一件事：这个粘合条件只在二重交叠处成立。在三重交叠 $U_i \cap U_j \cap U_k$ 上，cocycle 条件并不自动满足。具体来说，定义</p>
+
+<p>$$c_{ijk} = s_i|_{U_{ijk}} - s_j|_{U_{ijk}} + s_k|_{U_{ijk}}$$</p>
+
+<p>如果 $c_{ijk} = 0$ 对所有三重交叠都成立，那么这些片段确实来自一个整体截面。但小层的片段不是这样的。</p>
+
+<p>检查员接过数据，翻看了几页，然后抬起头。</p>
+
+<p>"你的 cocycle 是 Čech 1-上链吗？"</p>
+
+<p>"长老说是的。在二重交叠上，差是内射的——也就是说，存在 $g_{ij} \in \mathcal{F}(U_{ij})$ 使得 $s_i - s_j = g_{ij}|_{U_{ij}}$。但三重交叠上——"</p>
+
+<p>"三重交叠上，$g_{ij} - g_{ik} + g_{jk}$ 不一定为零。"检查员把数据放回台面，"这是标准的 Čech 复形。让我算一下。"</p>
+
+<p>他打开一本厚厚的登记簿，翻到某一页，开始用笔计算。小层看到他在纸上写：</p>
+
+<p>$$\delta: C^1(\mathcal{U}, \mathcal{F}) \to C^2(\mathcal{U}, \mathcal{F})$$</p>
+
+<p>$$\delta(\{g_{ij}\})_{ijk} = g_{ij} - g_{ik} + g_{jk}$$</p>
+
+<p>计算持续了大约一刻钟。检查员的笔尖在纸面上沙沙作响，偶尔停下来，用圆眼镜的边缘反射光线，似乎在确认某个数字。最后，他把纸转向小层。</p>
+
+<p>"你的 cocycle $\{g_{ij}\}$ 的 Coboundary $\delta(\{g_{ij}\})$ 不为零。"他用手指点了点纸上的一个表达式，"但它是 2-上链——也就是说 $\delta^2 = 0$，所以 $\delta(\{g_{ij}\})$ 定义了一个 2-上同调类。等一下——不对。"</p>
+
+<p>他皱起眉头，重新检查了一遍计算。</p>
+
+<p>"你的情况是：$\{g_{ij}\}$ 本身是一个 1-上链，它的 Coboundary $\delta(\{g_{ij}\})$ 是 2-上链。但你的障碍类不是这个——你的障碍类是 $\{g_{ij}\}$ 在上同调群 $H^1(X, \mathcal{F})$ 中的等价类。"</p>
+
+<p>他放下笔，认真地看着小层。</p>
+
+<p>"让我解释。你的片段 $\{s_i\}$ 在二重交叠上满足粘合条件，所以它们定义了一个 1-上链 $\{g_{ij}\} = \{s_i - s_j\}$。这个上链是闭链吗？"</p>
+
+<p>"长老说——"</p>
+
+<p>"长老说的是对的。在一维覆盖的情况下，任何 1-上链自动是闭链，因为 $C^2$ 的 Coboundary 映射的源是 $C^1$，而 $\delta: C^1 \to C^2$ 的核就是闭链。但关键问题是：这个闭链是不是某个 0-上链的 Coboundary？"</p>
+
+<p>小层摇头。</p>
+
+<p>"如果不是，"检查员说，"那么 $[\{g_{ij}\}]$ 就是 $H^1(X, \mathcal{F})$ 中的一个非零元素。你的片段不能拼成整体截面——不是差一点点，而是在同调代数意义下，根本不存在这样的拼合。"</p>
+
+<p>他停顿了一下，然后补充："除非——你接受一个更大的空间。"</p>
+
+<p>"什么意思？"</p>
+
+<p>"$H^1$ 非零意味着什么？意味着你的层 $\mathcal{F}$ 在 $X$ 上不是'零维的'——它有一个一维的'洞'。这个洞的存在，使得局部数据无法全局化。但如果你把 $X$ 替换成一个更大的空间 $\tilde{X}$，使得这个洞被填上——也就是说 $H^1(\tilde{X}, \mathcal{F}) = 0$——那么你的片段就可以拼合了。"</p>
+
+<p>小层想了想："代价是什么？"</p>
+
+<p>检查员苦笑了一下。"你总是问代价。好，让我给你算。"</p>
+
+<p>他从柜台下面拿出一个算盘——是的，算盘——开始拨珠子。小层注意到算盘上的珠子不是通常的黑白两色，而是分成 $p$ 种颜色，每种颜色对应一个素数。</p>
+
+<p>"你的层 $\mathcal{F}$ 是 $X = \mathbb{P}^1_k$ 上的凝聚层，"检查员说，"具体来说，从你的片段来看，你的纤维秩是 2。所以 $\mathcal{F}$ 大致是 $\mathcal{O}(-1) \oplus \mathcal{O}(-1)$ 或者某种扭曲。让我确认——你的整体截面空间 $H^0(X, \mathcal{F})$ 的维数是多少？"</p>
+
+<p>"长老说——应该是 0。"</p>
+
+<p>"果然。$H^0 = 0$，$H^1 \neq 0$。这是典型的非平凡类的特征。让我算一下你的障碍类的阶数。"</p>
+
+<p>他又算了大约半刻钟，然后写下了一个数字：</p>
+
+<p>$$\mathrm{ord}([\{g_{ij}\}]) = p$$</p>
+
+<p>"你的障碍类的阶是 $p$。也就是说，把它加自身 $p$ 次，结果为零——你的片段可以在 $p$ 重覆盖下拼合。但单次不行。"</p>
+
+<p>小层感到一阵眩晕。$p$ 次。这意味着她需要走 $p$ 遍同样的路，把 $p$ 个副本的片段叠在一起，才能让障碍消失。或者——</p>
+
+<p>"或者，"检查员仿佛读出了她的想法，"你可以找一个 $p$ 次的覆盖 $\pi: \tilde{X} \to X$，在 $\tilde{X}$ 上拉回你的层。拉回后的层 $\pi^*\mathcal{F}$ 的上同调可能会消失。但代价是——"</p>
+
+<p>"空间变大了。"</p>
+
+<p>"空间变大了 $p$ 倍。而且你的对称性也变了。原来 $X$ 上的自同构群 $\mathrm{Aut}(X)$ 作用在 $\mathcal{F}$ 上，现在变成了 $\tilde{X}$ 上的覆盖自同构群 $\mathbb{Z}/p\mathbb{Z}$ 作用在 $\pi^*\mathcal{F}$ 上。你的数据被'散布'到了 $p$ 个副本上，每个副本只携带原来 $1/p$ 的信息。"</p>
+
+<p>小层沉默了一会儿。她看着天平——右边的铜片已经堆了一小叠，每一片上都刻着一个数字：56，56，56，$\ldots$ 那是她经过的每个开集的成本。</p>
+
+<p>"所以我的总成本是——"</p>
+
+<p>检查员从柜台下面抽出一张纸，开始列账：</p>
+
+<table style="width:100%; border-collapse:collapse; margin:1em 0;">
+<thead>
+<tr style="background-color:#f0f0f0;">
+<th style="border:1px solid #ccc; padding:8px; text-align:left;">项目</th>
+<th style="border:1px solid #ccc; padding:8px; text-align:left;">数量</th>
+<th style="border:1px solid #ccc; padding:8px; text-align:left;">单位</th>
+<th style="border:1px solid #ccc; padding:8px; text-align:left;">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #ccc; padding:8px;">开集覆盖数</td>
+<td style="border:1px solid #ccc; padding:8px;">56</td>
+<td style="border:1px solid #ccc; padding:8px;">个</td>
+<td style="border:1px solid #ccc; padding:8px;">cathedral 提供的标准覆盖 $\mathcal{U}$</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc; padding:8px;">二重交叠粘合检查</td>
+<td style="border:1px solid #ccc; padding:8px;">$\binom{56}{2} = 1540$</td>
+<td style="border:1px solid #ccc; padding:8px;">次</td>
+<td style="border:1px solid #ccc; padding:8px;">每次检查 $g_{ij}$ 的一致性</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc; padding:8px;">三重交叠 cocycle 验证</td>
+<td style="border:1px solid #ccc; padding:8px;">$\binom{56}{3} = 26336$</td>
+<td style="border:1px solid #ccc; padding:8px;">次</td>
+<td style="border:1px solid #ccc; padding:8px;">验证 $\delta(\{g_{ij}\})$ 是否为 2-上链</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc; padding:8px;">上同调群计算</td>
+<td style="border:1px solid #ccc; padding:8px;">1</td>
+<td style="border:1px solid #ccc; padding:8px;">次</td>
+<td style="border:1px solid #ccc; padding:8px;">$H^1(X, \mathcal{F})$ 的结构分析</td>
+</tr>
+<tr>
+<td style="border:1px solid #ccc; padding:8px;">障碍类阶数</td>
+<td style="border:1px solid #ccc; padding:8px;">$p$</td>
+<td style="border:1px solid #ccc; padding:8px;">—</td>
+<td style="border:1px solid #ccc; padding:8px;">$[\{g_{ij}\}]$ 的阶</td>
+</tr>
+<tr style="background-color:#fff8e0;">
+<td style="border:1px solid #ccc; padding:8px; font-weight:bold;">总时间成本</td>
+<td style="border:1px solid #ccc; padding:8px; font-weight:bold;">$\sim 26336 \cdot p$</td>
+<td style="border:1px solid #ccc; padding:8px; font-weight:bold;">操作单元</td>
+<td style="border:1px solid #ccc; padding:8px; font-weight:bold;">若需 $p$ 重覆盖则乘以 $p$</td>
+</tr>
+</tbody>
+</table>
+
+<p>小层盯着最后一行看了很久。$26336 \cdot p$。如果 $p = 7$，那就是将近十八万四千次操作。她一个凝聚层，携带着有限的局部数据，要走这么多步？</p>
+
+<p>"有没有捷径？"她问。</p>
+
+<p>检查员想了想，然后从柜台下面拿出另一张纸。</p>
+
+<p>"有。但不是免费的。"</p>
+
+<p>他指着纸上的一个公式：</p>
+
+<p>$$\dim_k H^1(\mathbb{P}^1_k, \mathcal{O}(n)) = \begin{cases} 0 & n \geq -1 \\ -n-1 & n \leq -2 \end{cases}$$</p>
+
+<p>"如果你的层可以分解为线丛的直和——比如 $\mathcal{F} = \bigoplus_{i=1}^r \mathcal{O}(n_i)$——那么 $H^1$ 的计算就简化为每个线丛的 $H^1$ 的直和。你的障碍类就可以分解为各分量的障碍类之和。每个分量的阶数可能更小。"</p>
+
+<p>"但我的层不是线丛的直和。"</p>
+
+<p>"那就更麻烦了。"检查员把纸收回去，"非分裂的层，上同调不能分解。你的障碍是一个整体——不能拆成更小的部分分别处理。"</p>
+
+<p>他停顿了一下，然后说了一句小层后来才完全理解的话：</p>
+
+<p>"这就是瓶颈。局部到整体的路，不是被一堵墙截断的——是被一个'维度'截断的。$H^1$ 非零意味着你的数据 lives in 一个一维的'空间'里，这个空间的'体积'就是障碍的'重量'。你不能绕过它，只能带着它走。"</p>
+
+<p>小层把账本塞进背包。纸页比她想象的要重——不是因为物理重量，而是因为每一个数字都代表一次计算、一次检查、一次不可逆的操作。她付出了 26336 次三重交叠验证的代价，才得到了一个结论：她的障碍类阶数为 $p$，不能被消解，只能被携带。</p>
+
+<p>"下一站？"检查员问，语气里有一丝几乎不可察觉的同情。</p>
+
+<p>"模空间集市？"</p>
+
+<p>"那里可以给你一个分类。也许在某个模空间里，你的层有一个更好的'位置'——一个使得上同调消失的位置。但那是另一笔账了。"</p>
+
+<p>小层点了点头，转身走向海关的大门。门外，石板路继续延伸，通向远处一座更明亮的建筑——集市帐篷的尖顶在阳光下闪闪发光，像是无数小镜子的集合。</p>
+
+<p>她走了几步，然后停下来，回头看了一眼海关大楼。铜牌上的素数在阳光下反射出暗红色的光，像是无数只眼睛在注视着她离去的背影。</p>
+
+<p>她想起了 cathedral 长老的话：障碍不是随机噪声，它是 $H^1(X, \mathcal{F})$ 中的一个确定元素。现在她知道了更多：这个元素是确定的，但它是有重量的。它的重量是 $p$，它的体积是一维的，它的存在意味着她的局部数据永远不能完美地拼合成一个整体截面——除非她改变空间本身。</p>
+
+<p>或者，除非她找到一个更好的分类。</p>
+
+<p>这就是概形大教堂和上同调海关共同教给她的第二课：粘合不是自动的，障碍不是偶然的，代价不是可以谈判的。但代价本身，就是下一步的路标——就像海关大楼铜牌上的素数，每一个都指向一个方向，每一个都是一扇门。</p>
+
+<p>她走向集市。那里的空气闻起来像定价——墨水和新纸的味道。</p>

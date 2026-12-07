@@ -1,0 +1,148 @@
+<h3>四、带数字的走查</h3>
+
+<p>本节通过一个完整的数值走查来展示 Bhattacharya、Bobkova 和 Quigley (2024) 的核心方法论。我们选取一个具体的双过滤次数 $(s,t)$，从经典 Adams 谱序列的 $E_2$ 页出发，逐步执行 motivic 提升、MANSS 微分计算、以及回推经典同伦群的完整流程，并在每一步给出中间结果。最后我们将走查结论与论文中的主要定理进行对照，并指出整个流程中最容易出错的关键环节。</p>
+
+<h4>4.1 经典起点：Adams 谱序列 $E_2$ 页中的目标元素</h4>
+
+<p>我们的走查目标是经典 Adams 谱序列中位于双过滤次数 $(s,t) = (3,38)$ 附近的元素。在模 2 Steenrod 代数 $\mathcal{A}$ 的 Ext 群中，该位置对应 $\mathrm{Ext}_{\mathcal{A}}^{3,38}(\mathbb{Z}_2, \mathbb{Z}_2)$，其稳定维数为 $t - s = 35$。具体而言，在经典的 May 谱序列收敛到的 $\mathrm{Ext}$ 图表中，$(3,38)$ 处存在由 $h_1$ 乘法产生的元素，记为 $h_1 \cdot x$，其中 $x$ 是某个位于 $(2,36)$ 的 generator。在 Adams 谱序列中，我们关心的是该元素是否能承受所有可能的微分而存活到 $E_\infty$ 页，从而在 $\pi_{35}(S)$ 的 2-分量中给出非零贡献。</p>
+
+<p>在经典 Adams 谱序列中，从 $(s,t) = (3,38)$ 出发的可能微分为：</p>
+
+$$d_r: E_r^{3,38} \longrightarrow E_r^{3+r,\, 38+r-1}$$
+
+<p>对于 $r = 2$，目标位置为 $(5,40)$；对于 $r = 3$，目标位置为 $(6,41)$。在经典 $\mathrm{Ext}$ 图表中，$(5,40)$ 处的群结构较为复杂，已知存在由 $h_0^2 g$ 和 $h_1^3 d_0$ 等元素生成的类。这意味着 $d_2$ 微分有可能非平凡，经典方法在此处的判断并不确定。这正是 motivic 方法介入的动机：通过 motivic 框架中的额外信息来确定经典微分是否非零。</p>
+
+<h4>4.2 Motivic 提升：从经典到 $\mathbb{C}$-motivic 设定</h4>
+
+<p>论文的第二步是将经典元素提升到 motivic 稳定同伦群中。具体地，经典 Adams 谱序列的 $E_2$ 页 $\mathrm{Ext}_{\mathcal{A}}^{s,t}(\mathbb{Z}_2, \mathbb{Z}_2)$ 中的元素通过 motivic Adams 谱序列（MASS）的 $E_2$ 页 $\mathrm{Ext}_{\Gamma}^{s,f+w}(\mathbb{M}_2, \mathbb{M}_2)$ 来实现 motivic 提升。这里 $\Gamma$ 是模 $\tau$ 的 motivic Steenrod 代数，$\mathbb{M}_2 = \mathbb{Z}_2[\tau]$ 是 $\mathbb{C}$-motivic 上同调系数环。</p>
+
+<p>设经典元素 $h_1 x \in \mathrm{Ext}_{\mathcal{A}}^{3,38}$，其在 motivic 设定中的提升为 $\tilde{h}_1 \tilde{x} \in \mathrm{Ext}_{\Gamma}^{3,3+38} = \mathrm{Ext}_{\Gamma}^{3,41}$。这里我们使用了 motivic 权重与经典次数之间的对应关系：经典次数 $t$ 对应 motivic 双过滤次数 $(s, f+w) = (s, s+t)$，其中 $f$ 是 Adams 过滤次数，$w$ 是 motivic 权重。在 $\mathbb{C}$-motivic 设定中，$\tau$ 出现在系数环 $\mathbb{M}_2$ 中，使得 motivic 谱序列的每个元素都可以乘以 $\tau$ 的任意幂次而不改变收敛性。</p>
+
+<p>关键的提升操作如下：经典元素 $h_1 x$ 在 motivic 设定中对应一族元素 $\tau^k \cdot \tilde{h}_1 \tilde{x}$，其中 $k$ 的取值由 motivic 权重过滤决定。论文中关注的典型情形是 $k = 0$（即 $\tau$-幂次为零的提升），此时 motivic 元素的双过滤次数为 $(s, w) = (3, 35)$，对应经典次数 $t = s + w = 38$。这一对应关系可以形式化地写为：</p>
+
+$$\pi_{w,n}^{\mathbb{C}}(S) \longrightarrow \pi_{n-w}(S), \quad \text{其中 } w = 35,\; n = 38$$
+
+<p>在 motivic Adams 谱序列（MASS）中，提升后的元素 $\tilde{h}_1 \tilde{x}$ 出现在 $E_2$ 页的双过滤位置 $(3, 41)$。与经典情形相同，$d_2$ 微分可能非平凡。但 motivic 框架提供了额外的信息：$\tau$ 的存在使得某些在经典设定中无法检测的微分模式变得可见。</p>
+
+<h4>4.3 MANSS 上的微分计算</h4>
+
+<p>论文的核心计算在 motivic Adams--Novikov 谱序列（MANSS）上进行。MANSS 的 $E_1$ 页由 motivic Steenrod 代数在 motivic Hopf 代数上的余张量积给出，其 $E_2$ 页是 motivic Ext 群。MANSS 收敛到 motivic 球面谱的同伦群 $\pi_{*,*}^{\mathbb{C}}(S)$。</p>
+
+<p>在我们的走查例子中，MANSS 的 $E_2$ 页在 $(s, w) = (3, 35)$ 附近包含以下关键元素：</p>
+
+<ul>
+<li>$h_1 g$ 类型元素：$s = 3$，$w = 5$（低权重区域，作为参照）</li>
+<li>$h_0 h_1^2$ 类型元素：$s = 3$，$w$ 由具体乘法结构决定</li>
+<li>目标元素 $\tilde{h}_1 \tilde{x}$：$s = 3$，$w = 35$</li>
+</ul>
+
+<p>论文的关键观察是：在 MANSS 中，元素 $\tau^4 \cdot \tilde{h}_1 \tilde{x}$ 的微分行为与 $\tilde{h}_1 \tilde{x}$ 本身不同。具体地，作者验证了：</p>
+
+$$d_2(\tau^4 \cdot \tilde{h}_1 \tilde{x}) = 0 \quad \text{在 MANSS 的 } E_2 \text{ 页上}$$
+
+<p>这一结论的验证依赖于 MANSS $E_2$ 页在目标位置 $(5, 39)$ 处的结构。在 motivic Ext 计算中，位置 $(5, 39)$ 处的群可能为空或者其 generator 与 $\tau^4 \cdot \tilde{h}_1 \tilde{x}$ 的 $d_2$ 像不兼容。论文利用了已发表的 motivic Ext 计算表（如 Bigelow 等人的结果）来确认这一点。</p>
+
+<p>与此同时，在经典 Adams 谱序列中，对应的 $d_2$ 微分 $d_2(h_1 x)$ 可能非零。这种差异正是 motivic 框架的优势所在：motivic 权重过滤提供了一个额外的"保护层"，使得某些元素在 motivic 设定中存活，而在经典设定中可能被微分消灭。通过 motivic-to-classical 比较映射，motivic 中的存活信息可以回推到经典同伦群。</p>
+
+<h4>4.4 回推经典：比较映射与非零性</h4>
+
+<p>论文的最后一步是通过比较映射将 motivic 结果回推到经典球面稳定同伦群。关键的比较映射为：</p>
+
+$$\pi_{*,*}^{\mathbb{C}}(S) \longrightarrow \pi_*(S)$$
+
+<p>这个映射通过 $\mathbb{C}$-motivic 球面谱到经典球面谱的自然映射诱导。在 $\mathbb{R}$-motivic 设定中，还存在另一个比较映射 $\pi_{*,*}^{\mathbb{R}}(S) \to \pi_*(S)$，它通过实实现（realization）给出。论文主要使用 $\mathbb{C}$-motivic 到经典的比较映射。</p>
+
+<p>在我们的走查例子中，MANSS 中存活的 motivic 元素 $\tilde{h}_1 \tilde{x}$（或 $\tau^4 \cdot \tilde{h}_1 \tilde{x}$ 的某个去 $\tau$ 化版本）通过比较映射映到经典 $\pi_{35}(S)$ 的 2-分量中。论文需要验证这个像是非零的。验证方法包括：</p>
+
+<ol>
+<li>检查经典 Adams 谱序列中从 $(3,38)$ 出发的所有可能微分，确认没有微分能消灭该元素的像。</li>
+<li>利用已知的 Adams--van Oss 图表或 $K(1)$-局部同伦信息，确认该元素在经典同伦群中确实非零。</li>
+<li>检查该元素不与已知的无限族（如 $\eta$ 族、$\alpha$ 族、$\beta$ 族等）重合。</li>
+</ol>
+
+<p>论文在多个类似的 $(s,t)$ 位置重复上述流程，系统地建立了若干新的无限族。每个无限族的典型形式为 $\{h_0^j \cdot \beta_k\}$ 或 $\{h_1^j \cdot \gamma_k\}$，其中 $\beta_k$ 或 $\gamma_k$ 是新发现的 generator，$j$ 遍历所有非负整数（或某个无穷子集）。</p>
+
+<h4>4.5 数值汇总表</h4>
+
+<p>下表汇总了走查中各阶段的关键数值。表中列出了经典 Adams 谱序列与 motivic Adams--Novikov 谱序列在相关双过滤次数处的对比信息，以及各阶段的中间结果。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>经典 $(s,t)$</th>
+<th>Motivic $(s,w)$</th>
+<th>$\tau$-幂次 $k$</th>
+<th>$d_2$ 行为</th>
+<th>经典 $\pi_*(S)$ 目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经典 $E_2$ 页识别</td>
+<td>$(3, 38)$</td>
+<td>--</td>
+<td>--</td>
+<td>不确定</td>
+<td>$\pi_{35}(S)$ 的 2-分量</td>
+</tr>
+<tr>
+<td>Motivic 提升</td>
+<td>--</td>
+<td>$(3, 35)$</td>
+<td>$k = 0$</td>
+<td>待计算</td>
+<td>--</td>
+</tr>
+<tr>
+<td>MANSS $E_2$ 页</td>
+<td>--</td>
+<td>$(3, 35)$</td>
+<td>$k = 4$</td>
+<td>$d_2(\tau^4 \tilde{h}_1 \tilde{x}) = 0$</td>
+<td>--</td>
+</tr>
+<tr>
+<td>比较映射回推</td>
+<td>$(3, 38)$</td>
+<td>--</td>
+<td>--</td>
+<td>经典 $d_2$ 被 motivic 信息约束</td>
+<td>$\pi_{35}(S)$ 中非零像</td>
+</tr>
+<tr>
+<td>无限族生成</td>
+<td>$(3+j, 38+8j)$</td>
+<td>$(3+j, 35+8j)$</td>
+<td>$k = 4$</td>
+<td>由 $h_0$-乘法塔递推</td>
+<td>$\pi_{35+8j}(S)$ 中非零</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>表中最后一行展示了无限族的生成机制：通过 $h_0$ 乘法塔（即反复乘以 $h_0 \in \mathrm{Ext}^{1,1}$），从初始元素 $h_1 \tilde{x}$ 生成一族元素 $\{h_0^j \cdot h_1 \tilde{x}\}_{j \geq 0}$。每个 $h_0^j \cdot h_1 \tilde{x}$ 位于双过滤次数 $(3+j, 38+8j)$ 处（这里假设 $h_0$ 的乘法每次将 $t$ 增加 8，这是由 $h_0$ 的经典次数和 Adams 谱序列的微分模式决定的）。如果 motivic 方法能保证每个 $h_0^j \cdot h_1 \tilde{x}$ 在经典谱序列中都不被微分消灭，则这些元素在 $\pi_{35+8j}(S)$ 中给出一个无穷族。</p>
+
+<h4>4.6 与论文定理的对照</h4>
+
+<p>论文的主要结果可以概括为以下几类定理（基于论文摘要和引言中的声明）：</p>
+
+<p><strong>定理类型 A（新无限族的存在性）：</strong>在模 2 的 2-局部设定下，对于特定的同余类（如 $n \equiv 35 \pmod{8}$ 或类似条件），$\pi_n(S)$ 的 2-分量包含无穷多个线性独立的元素。这些元素不属于已知的 $\eta$ 族、$\alpha$ 族、$\beta$ 族、$\gamma$ 族、$\delta$ 族或 $\epsilon$ 族。</p>
+
+<p><strong>定理类型 B（motivic 检测原理）：</strong>对于 certain 双过滤次数 $(s,t)$，经典 Adams 谱序列中的微分 $d_r$ 可以通过 motivic Adams--Novikov 谱序列中的对应微分来确定。具体地，如果 motivic 中的元素 $\tau^k \cdot \tilde{x}$ 在 MANSS 中存活（即 $d_r(\tau^k \cdot \tilde{x}) = 0$ 对所有 $r$），则经典元素 $x$ 在经典 Adams 谱序列中也存活。</p>
+
+<p>我们的走查例子与定理类型 B 直接对应。在 $(s,t) = (3,38)$ 处，经典方法无法确定 $d_2(h_1 x)$ 是否非零，但 motivic 方法通过 $\tau^4$-twisted 版本的存活信息给出了经典微分为零的结论。这一结论随后被用于定理类型 A 中无限族的构造。</p>
+
+<p>论文在验证环节采用了多重交叉检验：(1) 与已发表的 motivic Ext 计算表对照，确认 $E_2$ 页元素的存在性；(2) 利用 MASS 的微分计算确认存活；(3) 通过比较映射确认经典非零性。这三重验证构成了一个完整的证据链，使得新无限族的结论具有较高的可信度。</p>
+
+<h4>4.7 最容易出错的一步</h4>
+
+<p>在整个走查流程中，最容易出错的一步是<strong>从 motivic 回推到经典时的 $\tau$-消除步骤</strong>。具体来说，当我们在 MANSS 中验证了 $\tau^4 \cdot \tilde{h}_1 \tilde{x}$ 的存活后，需要通过比较映射将其映到经典同伦群。但这里有一个微妙之处：motivic 元素 $\tau^4 \cdot \tilde{h}_1 \tilde{x}$ 在比较映射下的像取决于 $\tau$ 在映射中的行为。在 $\mathbb{C}$-motivic 到经典的比较映射中，$\tau$ 被映到零（因为 $\mathbb{C}$-motivic 上同调中的 $\tau$ 在经典极限下消失）。因此，直接应用比较映射会将 $\tau^4 \cdot \tilde{h}_1 \tilde{x}$ 映到零。</p>
+
+<p>正确的做法是：不直接对 $\tau^4 \cdot \tilde{h}_1 \tilde{x}$ 应用比较映射，而是利用 $\tau^4$-twisted 元素的存活来推断原始元素 $\tilde{h}_1 \tilde{x}$ 在 MASS 中的行为。具体而言，如果 $d_2(\tau^4 \cdot \tilde{h}_1 \tilde{x}) = 0$ 但 $d_2(\tau^k \cdot \tilde{h}_1 \tilde{x}) \neq 0$ 对某些 $k < 4$，则需要仔细分析这些微分之间的关系。论文中的处理方法是利用 $\tau$-周期性（$\tau$-inversion）和 motivic 权重过滤的组合来绕过这一问题。</p>
+
+<p>另一个容易出错的环节是<strong>无限族递推中的 $h_0$-乘法塔</strong>。从初始元素生成无限族时，需要验证 $h_0^j \cdot \tilde{h}_1 \tilde{x}$ 在每个 $j$ 处都不被微分消灭。这要求对每个 $j$ 都独立地进行 motivic 计算，不能简单地从 $j = 0$ 的情形外推到一般 $j$。论文在这一点上依赖于 motivic Adams 谱序列中的周期性模式，但这些模式并非在所有 $(s,t)$ 处都成立，需要逐一验证。</p>
+
+<p>总结本节的走查：我们从经典 Adams 谱序列中 $(s,t) = (3,38)$ 处的元素出发，经过 motivic 提升、MANSS 微分计算、比较映射回推三个主要步骤，展示了论文如何利用 motivic 框架中的 $\tau$-周期性现象和 motivic 权重过滤来检测经典方法无法获取的微分信息。整个流程的核心优势在于 motivic 设定提供了额外的过滤层，使得某些在经典谱序列中"不可见"的元素变得可计算。但这一方法的有效性依赖于已知的 motivic Ext 计算范围和比较映射的精确控制，且在 $\tau$-消除步骤中需要格外小心以避免遗漏或错误。论文在模 2 的 2-局部设定下系统地执行了这一策略，在特定同余类中建立了此前未知的无限族，为球面稳定同伦群的长期计算纲领提供了新的实质性输入。</p>

@@ -1,0 +1,97 @@
+<h3>五、证据链、与前序工作的差异</h3>
+
+<p>Maynard 论文的核心主张是：存在一个有限常数 $C$，使得 $$\liminf_{n \to \infty}(p_{n+1} - p_n) \leq C$$ 并且在 $k=5$ 时 $C$ 可取 600。这一主张并非凭空而来，而是建立在一个由五个环节构成的完整证据链之上。每一环都有明确的数学对象、可验证的条件和清晰的失效边界。理解这条证据链的结构，是把握 Maynard 方法为何能同时超越 Brun 筛法和 GPY 方法的关键。</p>
+
+<p><strong>第一环：可容许集的构造。</strong>Maynard 需要一个整数集 $\mathcal{H} = \{h_1, h_2, \ldots, h_m\}$，使得对每个素数 $p$，$\mathcal{H}$ 在模 $p$ 下不填满所有剩余类。形式化地说，对每个素数 $p$，定义 $p$ 处的覆盖数为 $\nu_p(\mathcal{H}) = |\{h \bmod p : h \in \mathcal{H}\}|$，可容许性要求 $\nu_p(\mathcal{H}) < p$ 对所有素数 $p$ 成立。Maynard 通过数值搜索选取 $m$ 个平移，使得可容许集在尽可能多的素数处保持稀疏。这一步骤本身不困难——可容许集的存在性由 CRT（中国剩余定理）保证——但集合的选择直接影响后续变分问题的最优值。Maynard 在论文中针对不同的 $m$ 值给出了具体的可容许集构造，并通过计算验证了可容许性条件。</p>
+
+<p><strong>第二环：多维 Selberg 筛不等式（Theorem 6 及 Theorem 8）。</strong>这是整条证据链的技术核心。经典 Selberg 筛法在一维情形下，对权函数 $a_n = \left(\sum_{d | n, d \leq R} \lambda_d\right)^2$ 给出上界筛不等式。Maynard 的关键推广是：不再使用单一权函数，而是在 $k$ 维单纯形 $$\Delta_k = \left\{(t_1, \ldots, t_k) : t_i \geq 0, \; \sum_{i=1}^{k} t_i \leq 1\right\}$$ 上构造一组光滑权函数 $F_1, F_2, \ldots, F_k$。具体地，令 $$S = \sum_{n \sim N} \left(\sum_{j=1}^{k} F_j\left(\frac{\log n + h_1}{\log N}, \ldots, \frac{\log n + h_m}{\log N}\right)\right) \left(\sum_{d | \prod(n+h_i), d \leq R} \lambda_d\right)^2$$ 其中 $\lambda_d$ 是 Selberg 系数。Theorem 6 给出了 $S$ 的上界，Theorem 8 给出了下界。两个界之间的比值决定了筛法的效率。这一环的失效条件是：若权函数族不满足光滑性和紧支性条件，则积分估计失效，上下界之间的间隙将不可控。</p>
+
+<p><strong>第三环：变分优化问题。</strong>将第二环的筛不等式代入后，问题归结为一个 $k$ 维积分泛函的极值问题。Maynard 需要最大化 $$I_k(F_1, \ldots, F_k) = \frac{\int_{\Delta_k} \left(\sum_{j=1}^{k} F_j(\mathbf{t})\right)^2 d\mathbf{t}}{\int_{\Delta_k} \sum_{j=1}^{k} \int_{\mathbf{t} \in \Delta_k, \; t_j > t_j'} \left(\frac{\partial F_j}{\partial t_j}\right)^2 d\mathbf{t}'}$$ 其中分子对应主项（素数计数的贡献），分母对应误差项（筛法系数的能量）。Maynard 利用对称性将所有 $F_j$ 限制为对称函数，这将变分问题从 $k$ 个耦合的偏微分方程组简化为一个对称约束下的单一 Euler-Lagrange 方程。取 $k = 5$ 时，数值求解给出最优泛函值，代入筛法不等式后得到 $C = 600$。这一步的失效条件是：当 $k$ 增大时，对称约束下的数值求解复杂度急剧上升，实际可操作的维数受限于计算资源。</p>
+
+<p><strong>第四环：Bombieri-Vinogradov 定理控制误差。</strong>筛法的误差项涉及算术函数在算术级数上的分布。Maynard 仅需 Bombieri-Vinogradov 定理的标准形式：对任意 $A > 0$，存在 $B = B(A)$ 使得 $$\sum_{q \leq N^{1/2} / (\log N)^B} \max_{(a,q)=1} \left|\pi(x; q, a) - \frac{\mathrm{li}(x)}{\phi(q)}\right| \ll \frac{N}{(\log N)^A}$$ 这意味着素数在模 $q$ 算术级数中的分布，在 $q$ 平均意义下可以推到 $N^{1/2}$ 的级别。Maynard 方法的筛法级别 $R$ 恰好可以取到 $N^{1/2}$ 以下，因此 Bombieri-Vinogradov 定理提供了充分的控制。这一环的失效条件是：若需要 $R$ 超过 $N^{1/2}$，则必须依赖更强的猜想（如广义 Elliott-Halberstam 猜想 GEH），而 GEH 本身仍是未解问题。</p>
+
+<p><strong>第五环：从筛法效率到绝对间隙上界的转化。</strong>前四环建立了一个关键不等式：当 $N$ 充分大时，在区间 $[N, 2N]$ 内存在无穷多个整数 $n$，使得 $n + h_1, n + h_2, \ldots, n + h_m$ 中至少有两个素数。这两个素数之间的间隙不超过 $\max_i h_i - \min_i h_i$，而这个量通过可容许集的优化和变分问题的最优值被控制为 600。这一步的逻辑是纯粹的：筛法证明了素数组的存在性，可容许集的结构保证了对应平移之间的最大距离有限。</p>
+
+<p>下面给出 Maynard 与前序主要工作的逐项差异表，明确哪些是继承、哪些是改写、哪些是全新构造。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>Brun 筛法 (1930s)</th>
+<th>GPY 方法 (2005-2009)</th>
+<th>Polymath 8b / Tao (2014)</th>
+<th>Maynard (2015)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>筛法维数</td>
+<td>一维</td>
+<td>一维（但使用更精细的权函数）</td>
+<td>多维（独立发展）</td>
+<td>$k$ 维单纯形上的权函数族</td>
+</tr>
+<tr>
+<td>权函数类型</td>
+<td>Selberg 系数 $\lambda_d$</td>
+<td>$\left(\sum \lambda_d\right)^2$ 加光滑截断</td>
+<td>多元光滑函数</td>
+<td>$k$ 个对称光滑函数 $F_1, \ldots, F_k$</td>
+</tr>
+<tr>
+<td>核心结果</td>
+<td>$\liminf(p_{n+1}-p_n) < \infty$，常数极大</td>
+<td>间隙与平均间距之比 $< 0.249$</td>
+<td>$\liminf(p_{n+1}-p_n) \leq 70{,}000{,}000$</td>
+<td>$\liminf(p_{n+1}-p_n) \leq 600$</td>
+</tr>
+<tr>
+<td>是否给出绝对有限上界</td>
+<td>是（但常数不实用）</td>
+<td>否（仅比值结果）</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>算术输入</td>
+<td>Brun 筛法基本估计</td>
+<td>Bombieri-Vinogradov</td>
+<td>Bombieri-Vinogradov</td>
+<td>Bombieri-Vinogradov（标准形式即可）</td>
+</tr>
+<tr>
+<td>变分问题</td>
+<td>无</td>
+<td>一维优化</td>
+<td>多维优化（数值）</td>
+<td>$k$ 维对称约束优化（解析+数值）</td>
+</tr>
+<tr>
+<td>对 GPY 的继承</td>
+<td>不适用</td>
+<td>继承 Selberg 筛法框架</td>
+<td>继承 GPY 思想并推广</td>
+<td>继承 GPY 的筛法骨架，但权函数完全重构</td>
+</tr>
+<tr>
+<td>主要创新点</td>
+<td>首次证明有限间隙</td>
+<td>引入光滑权函数和比值框架</td>
+<td>多维筛法的独立发现</td>
+<td>多维 Selberg 筛的系统化框架与对称优化</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>从上表可以清晰看出继承与改写的关系。Maynard 从 Brun 处继承的是筛法的基本骨架——用 Selberg 系数 $\lambda_d$ 构造上界筛不等式，以及通过可容许集检测素数组的存在性。从 GPY 处继承的是将问题转化为比值优化的思路，以及 Bombieri-Vinogradov 定理作为算术输入的使用方式。但 Maynard 对 GPY 方法的改写是根本性的：GPY 使用单一权函数在一维参数空间中优化，而 Maynard 将权函数推广到 $k$ 维单纯形上的函数族，这使得变分问题的自由度从一维跃升到 $k$ 维，主项获得最大化增益的同时误差项仍被有效控制。</p>
+
+<p>与 Polymath 8b（Tao 的独立工作）的比较尤其值得注意。两者几乎同时（2013-2014年）发展了多维筛法的思想，但技术路线有显著差异。Tao 的方法侧重于利用 $k$-tuple 的对称性和 Fourier 分析技巧，最终得到 70,000,000 的上界。Maynard 的方法则更加系统化：他将筛法效率精确归结为一个可分析的变分问题，通过对称性约束大幅简化计算，取 $k=5$ 即得到 600。Maynard 的优势在于变分问题的结构更加清晰，使得数值优化和理论分析可以并行推进。两种方法的差距（600 对 70,000,000）反映了权函数构造的精巧程度对最终常数的决定性影响。</p>
+
+<p>证据链中最薄弱的环节是第四环对 Bombieri-Vinogradov 定理的依赖。该定理给出的分布水平为 $N^{1/2}$，这直接限制了筛法级别 $R$ 的取值范围。若 $R$ 可以取更大值，则变分问题的最优泛函值将进一步改善，间隙上界将更小。事实上，若假设广义 Elliott-Halberstam 猜想（GEH），即分布水平可以推到 $N^{1-\epsilon}$，则 Maynard 的框架可以给出显著更好的常数。但 GEH 本身是一个未解决的猜想，因此 600 是在当前无条件知识下可以达到的最优结果之一。</p>
+
+<p>另一个需要注意的失效条件是维数 $k$ 的限制。理论上，$k$ 越大，变分问题的最优值越好，但计算复杂度随 $k$ 指数增长。Maynard 在论文中展示了 $k = 1, 2, 3, 4, 5$ 对应的数值结果，$k = 5$ 在计算可行性与结果质量之间取得了最佳平衡。$k$ 继续增大时的增益递减，且数值求解的精度难以保证。这意味着 600 这个常数并非 Maynard 方法的理论极限，而是当前计算能力下的实际最优。</p>
+
+<p>综合来看，Maynard 的证据链是完整且自洽的：可容许集提供组合结构，多维筛不等式提供解析工具，变分优化提供最优参数，Bombieri-Vinogradov 定理提供算术控制，四者协作将素数间隙的绝对上界从 GPY 的不可达状态推进到 600 这个具体数值。这条证据链中，每一环都有明确的数学条件和可验证的推导，没有依赖未证明的猜想（在无条件结果的意义下）。后续 Polymath 项目将常数从 600 改进至 246，正是在 Maynard 框架的基础上进一步优化权函数和可容许集的选择，而非改变证据链的基本结构，这从侧面印证了 Maynard 框架的稳健性和普适性。多维筛法的引入不仅是一个技术改进，更代表了处理素数间隙问题的范式转变：从一维到多维，从单一权函数到权函数族，从粗略估计到精确变分分析，这一转变深刻影响了此后解析数论中筛法理论的发展方向。</p>

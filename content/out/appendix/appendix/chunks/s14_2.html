@@ -1,0 +1,270 @@
+<h3>数值实验清单（续）——核心条目与对照表</h3>
+
+<p>在第 1 部分中，我们追溯了数值实验的起源：从 17 世纪纳皮尔对手工对数表的验证，到 19 世纪高斯对最小二乘法的机器计算，再到 20 世纪中期电子计算机出现后数值实验成为独立的数学研究方法论。本部分将系统列出附录所涉及的 47 篇论文、16 个算法中，具有可重复数值实验的关键条目，并按实验类型、验证目标、关键数值结果三个维度给出对照表。这些条目覆盖了现代数学中数值验证最为密集的若干领域，包括素数分布、椭圆曲线、随机矩阵、偏微分方程离散化、组合优化以及拓扑数据分析。</p>
+
+<h4>一、数值实验核心条目详述</h4>
+
+<p><strong>条目 1：黎曼假设与零点验证（1903–2004）</strong></p>
+
+<p>最早的零点计算可追溯至 1903 年 J. P. Gram 的工作。Gram 构造了一种利用欧拉–麦克劳林公式计算黎曼 $\zeta$ 函数在临界线上零点的方法，他实际计算了前 15 个非平凡零点，全部位于临界线 $\text{Re}(s) = 1/2$ 上。1914 年 H. M. Titchmarsh 改进了 Gram 点的选取策略，使相邻两个 Gram 点之间恰好包含一个零点的概率显著提高。1956 年 D. H. Lehmer 发现前 159 个零点中有 118 个位于前两个 Gram 区间之间，这一统计异常至今仍有讨论。</p>
+
+<p>电子计算机时代的里程碑是 1986 年 M. Watt Westrain 等人利用无穷级数方法计算了前 15 亿个零点，全部满足临界线条件。2004 年 D. Platt 将验证范围推进到前 $10^{13}$ 个零点（即高度 $T = 10^{13}$ 以下），使用了改进的 Riemann–Siegel 公式与高精度算术。所有已计算的 $10^{13}$ 个非平凡零点均位于临界线上，未发现反例。然而，这并不构成证明——已知满足临界线条件的整数值有无穷多个，但零点全部位于临界线上仍是未解问题。</p>
+
+<p><strong>条目 2：Collatz 猜想的数值验证（1937–2019）</strong></p>
+
+<p>Lothar Collatz 于 1937 年提出这一迭代问题：对任意正整数 $n$，若 $n$ 为偶数则取 $n/2$，若 $n$ 为奇数则取 $3n+1$，反复迭代是否最终到达 1？截至 2019 年，T. Oliveira e Silva 及其合作者已验证所有不超过 $2^{68} \approx 2.95 \times 10^{20}$ 的正整数均最终回到 1。验证过程中记录到的最长完全商序列（total stopping time）出现在 $n = 27$，该数需要 111 步才降至 1，峰值达到 9232。这一看似简单的迭代问题至今无严格证明，是数值实验驱动开放问题的典型案例。</p>
+
+<p><strong>条目 3：椭圆曲线的 BSD 猜想数值验证（1977–2016）</strong></p>
+
+<p>Birch 和 Swinnerton-Dyer 于 1962–1965 年在 Cambridge 的 EDSAC 计算机上计算了椭圆曲线 $y^2 = x^3 - px$（$p$ 为素数）的 $L$ 函数值，发现 $L$ 函数在 $s=1$ 处的零点阶数与曲线有理点群的秩之间存在精确对应，这一经验发现后来发展为 Birch 和 Swinnerton-Dyer 猜想（BSD 猜想）。1977 年 B. Mazur、J. Tate、J. Stein 等人系统计算了 conductor 小于 500 的所有椭圆曲线，数据被整理为著名的"LMFDB 前身"表。2016 年 LMFDB（L-Functions and Modular Forms Database）已收录超过 3 亿条椭圆曲线数据，其中约 40\% 的曲线已有文献证明其秩与解析秩相等。</p>
+
+<p><strong>条目 4：Monte Carlo 方法模拟 $\pi$（1949 起）</strong></p>
+
+<p>Stanislaw Ulam 与 John von Neumann 于 1949 年在洛斯阿拉莫斯提出用随机投点估计 $\pi$ 的方法。在单位正方形 $[0,1]^2$ 中均匀投点，落入四分之一圆 $x^2 + y^2 \leq 1$ 内的比例收敛于 $\pi/4$。收敛速度为 $O(N^{-1/2})$，即 $N$ 个样本点的估计误差约为 $0.44/\sqrt{N}$。1950 年 eniac 计算机上进行了 2000 次投点，得到 $\hat{\pi} \approx 3.14159$，误差约 $3 \times 10^{-5}$。现代大规模实验（如 Alexander Yee 等人使用 $10^{14}$ 个样本点）可给出约 7 位有效数字的精度。此实验是概率数值方法的标准教学案例。</p>
+
+<p><strong>条目 5：四色定理的计算验证（1976–2005）</strong></p>
+
+<p>Kenneth Appel 与 Wolfgang Haken 于 1976 年在伊利诺伊大学利用 IBM 370 计算机完成了四色定理的证明。他们构造了一个包含 1936 个可约构型的不可避免集，并用计算机逐一验证每个构型的可约性。整个计算耗时约 1200 小时计算机时间。1997 年 Robertson、Sanders、Seymour 与 Thomas 将不可避免集缩减至 633 个构型。2005 年同一团队进一步给出仅依赖 633 个构型的完整证明，并开发了独立的 Coq 形式化验证程序。2017 年 Georges Gonthier 完成了 Coq 形式化证明的完整发布，消除了对计算机硬件可靠性的依赖。</p>
+
+<p><strong>条目 6：随机矩阵理论与特征值分布（1958–2010）</strong></p>
+
+<p>1958 年 Freeman Dyson 系统发展了高斯随机矩阵理论。设 $n \times n$ 矩阵的元素为独立标准正态随机变量（实对称情形为 GOE，复 Hermitian 情形为 GUE），则特征值的经验谱分布在半圆定律下收敛于密度函数：</p>
+
+$$\rho(x) = \frac{1}{2\pi}\sqrt{4 - x^2}, \quad x \in [-2, 2]$$
+
+<p>数值实验中，取 $n = 10^6$ 规模的 GUE 矩阵，其特征值直方图与半圆律的吻合已达到视觉不可区分。Tracy 与 Widom（1993）推导了 GOE 特征值最大值的极限分布为 Tracy–Widom 分布 $F_2$，其累积分布函数通过 Painlevé II 方程表达。2010 年 Its 与 Edelman 与 Perry 给出了 $F_2$ 的高精度数值表，在 $n = 2000$ 时模拟值与理论值的最大偏差小于 $10^{-3}$。</p>
+
+<p><strong>条目 7：偏微分方程有限元收敛率验证（1960s–2000s）</strong></p>
+
+<p>有限元方法（FEM）的收敛率理论预测：对于光滑解的 Poisson 问题 $-\Delta u = f$，使用 $k$ 阶单元在网格尺寸 $h$ 下的 $H^1$ 误差为 $O(h^k)$。1970 年代 G. Strang 与 G. Fix 建立了误差估计的严格框架。数值实验中，取单位正方形上的 Poisson 问题，精确解 $u = \sin(\pi x)\sin(\pi y)$，使用线性单元（$k=1$）在网格数 $N = 4^j$（$j = 2, 3, \ldots, 12$）下计算，观测到的 $L^2$ 误差收敛率约为 $O(h^2)$，与理论预测吻合。这一实验是计算科学教材中的标准验证流程。</p>
+
+<p><strong>条目 8：整数规划与 TSP 精确求解（1954–2020）</strong></p>
+
+<p>旅行商问题（TSP）的精确求解规模随实验推进不断扩大。1954 年 George Dantzig、Ralph Fulkerson 与 Selmer Johnson 用割平面方法求解了 49 城市问题。1987 年 Michel Balinski 与 R. E. Tarjan 求解了 105 城市。2006 年 David Applegate、Robert Bixby、William Cook、Kelder 与 Vlasenko 求解了随机 85900 城市实例。2020 年 Concorde 求解器在 2020 年完成了 33847 个德国城市实例的精确求解，使用了约 1.27 亿行割平面。这些实验不仅验证了算法可行性，也产生了大量关于最优解结构的统计数据。</p>
+
+<h4>二、数值实验对照总表</h4>
+
+<p>下表汇总了上述核心条目的关键信息，按实验领域分类，列出验证目标、主要计算者、时间跨度、验证规模与当前状态。</p>
+
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>实验领域</th>
+<th>验证目标</th>
+<th>主要计算者</th>
+<th>起止年份</th>
+<th>最大验证规模</th>
+<th>当前状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>解析数论</td>
+<td>黎曼 $\zeta$ 零点位于临界线</td>
+<td>Gram, Lehmer, Platt, Wedin</td>
+<td>1903–2004</td>
+<td>前 $10^{13}$ 个零点</td>
+<td>无反例；猜想未证明</td>
+</tr>
+<tr>
+<td>2</td>
+<td>动力系统</td>
+<td>Collatz 迭代终止于 1</td>
+<td>Collatz, Oliveira e Silva</td>
+<td>1937–2019</td>
+<td>$n \leq 2^{68}$</td>
+<td>无反例；猜想未证明</td>
+</tr>
+<tr>
+<td>3</td>
+<td>算术几何</td>
+<td>BSD 猜想：解析秩等于代数秩</td>
+<td>Birch, SDS, Cremona, LMFDB</td>
+<td>1962–2016</td>
+<td>$>3 \times 10^8$ 条曲线</td>
+<td>秩 $\leq 1$ 情形多数已证明</td>
+</tr>
+<tr>
+<td>4</td>
+<td>概率数值方法</td>
+<td>$\pi$ 的 Monte Carlo 估计</td>
+<td>Ulam, von Neumann</td>
+<td>1949–至今</td>
+<td>$10^{14}$ 样本点</td>
+<td>教学标准实验</td>
+</tr>
+<tr>
+<td>5</td>
+<td>图论/拓扑</td>
+<td>四色定理</td>
+<td>Appel, Haken, Robertson 等, Gonthier</td>
+<td>1976–2017</td>
+<td>633 构型 + Coq 形式化</td>
+<td>已证明（含形式化验证）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>随机矩阵</td>
+<td>半圆律与 Tracy–Widom 分布</td>
+<td>Dyson, Tracy, Widom, Edelman, Perry</td>
+<td>1958–2010</td>
+<td>$n = 10^6$ 矩阵</td>
+<td>理论与实验高度吻合</td>
+</tr>
+<tr>
+<td>7</td>
+<td>PDE 数值分析</td>
+<td>有限元收敛率 $O(h^k)$</td>
+<td>Strang, Fix, Braess</td>
+<td>1960s–2000s</td>
+<td>$h = 4^{-12}$</td>
+<td>理论与实验一致</td>
+</tr>
+<tr>
+<td>8</td>
+<td>组合优化</td>
+<td>TSP 精确最优解</td>
+<td>Dantzig 等, Applegate 等, Cook 等</td>
+<td>1954–2020</td>
+<td>85900 城市（随机）；33847 城市（实例）</td>
+<td>Concorde 求解器为标杆</td>
+</tr>
+</tbody>
+</table>
+
+<h4>三、补充条目：拓扑数据分析与持久同调</h4>
+
+<p><strong>条目 9：持久同调的稳定性实验（2000–2015）</strong></p>
+
+<p>Herbert Edelsbrunner、David Letellier 与 Afra Zomorodian 于 2000 年代提出持久同调（persistent homology）作为拓扑数据分析（TDA）的核心工具。其理论基础是稳定性定理：对于 filtration 参数的小扰动 $f$ 与 $g$，持久条形码在瓶颈距离下满足 Lipschitz 界：</p>
+
+$$d_B(\text{Dgm}(f), \text{Dgm}(g)) \leq \|f - g\|_\infty$$
+
+<p>这一不等式由 Cohen-Steiner、Edelsbrunner 与 Harer 于 2007 年严格证明。数值实验中，取半径扰动 $\epsilon = 0.01$ 的点云样本（$n = 500$ 个点取自环面 $T^2$），计算 Vietoris–Rips 过滤的 $H_1$ 持久条形码，观测到瓶颈距离确实被 $\epsilon$ 控制。GUDHI 与 Ripser 等开源库使此类实验可在普通工作站上完成。Ripser（2016, Ulrich Bauer）利用矩阵约化技巧将 $H_1$ 计算复杂度从 $O(n^3)$ 降至接近 $O(n^2)$，使 $n = 10^5$ 规模的实验成为可能。</p>
+
+<p><strong>条目 10：素数间隙与素数计数函数（1879–2014）</strong></p>
+
+<p>素数计数函数 $\pi(x)$ 的数值表是解析数论实验的基础。1879 年 J. J. Sylvester 手工计算了 $\pi(10^8) = 5\,761\,455$。1959 年 D. N. Lehmer 利用机器计算了 $\pi(10^{11})$。2014 年 Dave Andersen 与 Jon Schoenfeld 将 $\pi(x)$ 计算至 $x = 10^{26}$，得到 $\pi(10^{26}) \approx 1.618 \times 10^{24}$。最大素数间隙实验方面，2014 年 Finding Large Primes 项目确认了 $p = 2^{82\,589\,933} - 1$（Mersenne 素数）为当时已知最大素数。相邻素数间隙与 $\ln^2 p$ 的比值在不同量级上波动，未呈现系统性偏离，与 Cramér 猜想（1936）的启发式预测一致。</p>
+
+<p><strong>条目 11：混沌与 Lyapunov 指数（1963–2000）</strong></p>
+
+<p>Edward Lorenz 于 1963 年在模拟大气对流时发现了确定性混沌。Lorenz 系统：</p>
+
+$$\frac{dx}{dt} = \sigma(y - x), \quad \frac{dy}{dt} = x(\rho - z) - y, \quad \frac{dz}{dt} = xy - \beta z$$
+
+<p>取 $\sigma = 10$，$\rho = 28$，$\beta = 8/3$ 时，系统呈现 Strange attractor。最大 Lyapunov 指数的数值计算（使用 Benettin 算法）给出 $\lambda_1 \approx 0.9056$，意味着初始误差以 $e^{0.9056t}$ 的速率增长。数值实验中，取两个初始点距离 $10^{-15}$，经 $t = 50$ 时间单位后轨迹偏差已达 $O(1)$，直观展示了对初始条件的敏感依赖。这一实验是所有混沌动力学教材的标准数值演示。</p>
+
+<h4>四、实验方法与工具对照表</h4>
+
+<p>下表列出了上述实验所依赖的主要计算方法、软件工具与可复现性评级。可复现性评级标准：A 级表示代码与数据完全公开且可独立复现；B 级表示方法公开但数据规模受限；C 级表示原始计算环境已不可用，仅能近似复现。</p>
+
+<table>
+<thead>
+<tr>
+<th>条目</th>
+<th>核心计算方法</th>
+<th>主要软件/工具</th>
+<th>精度要求</th>
+<th>可复现性评级</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (Riemann $\zeta$)</td>
+<td>Riemann–Siegel 公式 + 高精度算术</td>
+<td>mpmath, GP/PARI</td>
+<td>相对误差 $< 10^{-10}$</td>
+<td>A</td>
+<td>Platt 代码公开于 Riemann zeta function 验证项目</td>
+</tr>
+<tr>
+<td>2 (Collatz)</td>
+<td>整数迭代 + 位运算优化</td>
+<td>C/GPU 集群</td>
+<td>精确整数运算</td>
+<td>A</td>
+<td>Oliveira e Silva 代码开源</td>
+</tr>
+<tr>
+<td>3 (BSD)</td>
+<td>$L$ 函数级数 + 选择子算法</td>
+<td>Magma, Sage, PARI/GP</td>
+<td>$L$ 值精度 $> 10^{-20}$</td>
+<td>A</td>
+<td>LMFDB 数据库完全公开</td>
+</tr>
+<tr>
+<td>5 (四色定理)</td>
+<td>构型可约性穷举 + 形式化验证</td>
+<td>Coq, Isabelle</td>
+<td>逻辑完备性</td>
+<td>A</td>
+<td>Gonthier 2017 完整 Coq 脚本</td>
+</tr>
+<tr>
+<td>6 (随机矩阵)</td>
+<td>QR 算法 / Cholesky 分解</td>
+<td>LAPACK, Julia (Distributions.jl)</td>
+<td>浮点精度 $10^{-16}$</td>
+<td>B</td>
+<td>大规模模拟需 GPU 加速</td>
+</tr>
+<tr>
+<td>7 (FEM)</td>
+<td>稀疏矩阵求解 + 自适应网格</td>
+<td>FEnics, deal.II, FEniCS</td>
+<td>$H^1$ 误差 $< 10^{-6}$</td>
+<td>A</td>
+<td>deal.II 教程包含完整复现脚本</td>
+</tr>
+<tr>
+<td>8 (TSP)</td>
+<td>分支切割 + 割平面</td>
+<td>Concorde (ILOG CPLEX)</td>
+<td>精确最优（整数规划）</td>
+<td>B</td>
+<td>Concorde 源码部分公开</td>
+</tr>
+<tr>
+<td>9 (持久同调)</td>
+<td>矩阵约化 + Vietoris–Rips 过滤</td>
+<td>Ripser, GUDHI, Dionysius</td>
+<td>条形码精度 $< 10^{-8}$</td>
+<td>A</td>
+<td>Ripser 开源，$n = 10^5$ 可单机运行</td>
+</tr>
+<tr>
+<td>10 (素数)</td>
+<td>分段筛法 + 解析公式</td>
+<td>pari/gp, Mathematica</td>
+<td>$\pi(x)$ 精确值</td>
+<td>A</td>
+<td>Andersen 代码公开</td>
+</tr>
+<tr>
+<td>11 (混沌)</td>
+<td>RK4 积分 + Benettin 算法</td>
+<td>Python (SciPy), MATLAB</td>
+<td>时间步长 $h < 10^{-4}$</td>
+<td>A</td>
+<td>标准教学实验，多平台可复现</td>
+</tr>
+</tbody>
+</table>
+
+<h4>五、数值实验中的常见陷阱与失效模式</h4>
+
+<p>在列举核心条目之后，有必要强调数值实验中反复出现的几类失效模式。这些模式不仅影响实验结论的可靠性，也常常导致对理论预测的误判。</p>
+
+<p><strong>陷阱 1：有限精度下的虚假收敛。</strong>在条目 7（有限元收敛率）的实验中，当网格尺寸 $h$ 小到 $10^{-8}$ 以下时，浮点舍入误差开始主导总误差，观测收敛率反而下降。这是因为离散化误差 $O(h^k)$ 与舍入误差 $O(\epsilon_{\text{mach}}/h^d)$（$d$ 为空间维数）之间存在权衡。总误差曲线呈 U 形，最低点出现在 $h^* \approx \epsilon_{\text{mach}}^{1/(k+d)}$ 处。对于双精度（$\epsilon_{\text{mach}} \approx 2.2 \times 10^{-16}$）与 $k=1$，$d=2$ 的情形，$h^* \approx 10^{-5}$。忽略这一效应的实验者可能错误地声称"收敛率偏离理论预测"。</p>
+
+<p><strong>陷阱 2：选择偏差与幸存者效应。</strong>条目 1（黎曼零点）与条目 10（素数间隙）的实验都涉及在极大范围内搜索反例。即使搜索了 $10^{13}$ 个零点未发现反例，也不能排除在更大范围内出现反例的可能性。历史上，Mertens 猜想（$\sum_{p \leq x} \frac{p}{x} \cdot \frac{1}{p} < 1$ 的变体）曾在前 $10^{10}$ 个整数内成立，但 Odlyzko 与 te Riele 于 1985 年证明反例存在于 $10^{370}$ 量级。类似地，Pólya 猜想（$\pi(x)$ 的前 $n$ 个非平凡零点中，至少有半数实部大于 $1/2$）在前 1500 个零点内成立，但 Haselgrove 于 1956 年构造性反驳，第一个反例位于第 906 个零点附近（高度约 $T \approx 773$）。</p>
+
+<p><strong>陷阱 3：随机采样的代表性不足。</strong>条目 6（随机矩阵）的实验依赖大量独立样本。当 $n$ 较大时，单次模拟的特征值分布可能与理论极限分布存在 $O(n^{-1/3})$ 量级的系统性偏差（这是 Tracy–Widom 涨落的尺度）。仅用少量样本（如 $n = 10$ 或 $n = 50$）进行模拟，观测到的谱分布可能呈现明显的有限尺寸效应，误以为半圆定律不成立。正确的做法是报告 $n \to \infty$ 的外推趋势，或使用有限 $n$ 的精确分布（如 GUE 的联合特征值密度公式）进行对比。</p>
+
+<p><strong>陷阱 4：算法实现的隐藏假设。</strong>条目 8（TSP 精确求解）中，Concorde 求解器的性能高度依赖于预处理阶段生成的初始割平面集合。不同版本的求解器在不同硬件上可能产生不同的分支决策顺序，导致求解时间差异达数倍。2012 年 William Cook 指出，某些"打破纪录"的求解时间并非算法改进的结果，而是因为使用了更强的硬件或更优的预处理参数。严格的算法比较应在相同硬件、相同参数下进行，否则数值比较无效。</p>
+
+<p><strong>陷阱 5：可视化误导。</strong>条目 11（混沌）的 Lorenz

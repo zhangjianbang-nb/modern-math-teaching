@@ -1,0 +1,88 @@
+<h3>一、问题史与上一代方法的瓶颈</h3>
+
+<p>费马大定理的陈述——不存在正整数 $a, b, c$ 与 $n \geq 3$ 使得 $a^n + b^n = c^n$——困扰数学界超过三个半世纪。进入二十世纪后半叶，数论学家逐渐认识到一个深刻的结构性联系：若费马方程存在反例，则可由此构造一条特殊的椭圆曲线（称为 Frey 曲线），其 Galois 表示具有极为反常的性质。具体而言，设 $p \geq 5$ 为素数，Frey 曲线 $E: y^2 = x(x - a^p)(x + b^p)$ 对应的 $p$-adic Galois 表示
+
+$$\bar{\rho}_{E,p}: \mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q}) \to \mathrm{GL}_2(\mathbb{F}_p)$$
+
+在某种意义上是"极不可行的"（irremediable），即它不可能来自权 2、水平较低的模形式。这一观察将费马大定理的证明归约为一个关于 Galois 表示的模性问题：证明所有半稳定椭圆曲线的 $p$-adic 表示都是模的（modular）。</p>
+
+<p>将费马问题归约为模性问题的第一步由 Frey、Serre 和 Ribet 在 1986 年前后完成。Serre 提出了著名的 $\epsilon$-猜想（后称 Serre 猜想），精确刻画了来自模形式的二维奇不可分解 Galois 表示的模、权与水平。Ribet 在 1986 年证明了该猜想的弱形式（称为 Serre 的模性提升猜想或 Ribet 下降定理），从而证明：若所有半稳定椭圆曲线的 Galois 表示都是模的，则费马大定理成立。问题于是被精确地转化为：证明半稳定 Galois 表示 $\bar{\rho}$ 的模性。</p>
+
+<p>在 Wiles 之前，已知的模性结果主要依赖两条路径。第一条是 Langlands-Tunnell 定理：若 $\bar{\rho}$ 的像可解（solvable），则 $\bar{\rho}$ 是模的。该定理通过 Artin 互反律与自守形式之间的 Langlands 对应（在可解情形下由 Tunnell 在 1980 年完成）给出。然而，对于来自椭圆曲线的典型剩余表示，其像通常包含 $\mathrm{SL}_2(\mathbb{F}_p)$，是不可解的，因此 Langlands-Tunnell 定理的适用范围极为有限。第二条路径是利用 Hecke 代数与 Galois 变形环之间的比较，即所谓的"$R = T$ 策略"。这一策略的核心思想可以追溯到 1970 年代，由 Tate、Ogg、Shafarevich 以及 Mazur 等人逐步发展。</p>
+
+<p>Mazur 在 1970 年代末至 1980 年代初建立了变形环理论的基本框架。给定剩余表示 $\bar{\rho}: G_{\mathbb{Q}} \to \mathrm{GL}_2(\mathbb{F}_p)$（其中 $G_{\mathbb{Q}} = \mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q})$），定义万有变形环 $R$ 为如下泛对象的表示函数：对每个 Artin 局部环 $\Lambda$（余核为 nilpotent），$R(\Lambda)$ 分类 $\bar{\rho}$ 的所有形变 $\rho: G_{\mathbb{Q}} \to \mathrm{GL}_2(\Lambda)$，满足固定的行列式条件与指定的局部条件（如在 $p$ 处半稳定、在无穷远处某种 Hodge-Tate 类型）。与此同时，对每个权重 $k$ 与水平 $N$，可以构造 Hecke 代数
+
+$$\mathbb{T} = \text{由 } T_n \text{（} n \text{ 与 } Np \text{ 互素）在 } S_k(\Gamma_1(Np)) \text{ 上的作用生成的 } \mathbb{Z}_p\text{-代数}$$
+
+自然映射 $\phi: R \to \mathbb{T}$ 由 Hecke 对应的 Galois 表示给出：每个 Hecke 特征值对应一个 Galois 表示的迹。若能证明 $\phi$ 是同构，则 $\bar{\rho}$ 的所有变形都来自模形式，即 $\bar{\rho}$ 的模性被"自动提升"。</p>
+
+<p>然而，在 Wiles 1995 年第一篇文章之前，$R = T$ 策略面临三个根本性瓶颈。</p>
+
+<p><strong>瓶颈一：变形环 $R$ 的结构过于复杂。</strong> 万有变形环 $R$ 通常不是正则环（regular ring），甚至不是整环。Mazur 证明了 $R$ 的 Krull 维数在"最小情形"（minimal deformation problem）下等于
+
+$$\dim R = 1 + \dim_{\mathbb{F}_p} H^1_{\mathcal{L}}(G_{\mathbb{Q},S}, \mathrm{ad}^0 \bar{\rho})$$
+
+其中 $H^1_{\mathcal{L}}$ 是带特定局部条件的 Selmer 群，$\mathrm{ad}^0 \bar{\rho}$ 是 $\bar{\rho}$ 的迹零伴随表示。但该维数公式仅给出上界，无法确定 $R$ 的精确结构。更严重的是，$R$ 可能含有 nilpotent 元素，使得 $R$ 的几何意义模糊不清。</p>
+
+<p><strong>瓶颈二：Hecke 代数 $\mathbb{T}$ 的非约化性。</strong> 赫克代数 $\mathbb{T}$ 通常不是整环——它可能含有零因子，对应于同一 Hecke 特征值被多个 Galois 表示共享（即 Hecke 特征值的重数问题）。Wiles 1993 年宣布证明后暴露的错误正源于此处：他试图证明 $R$ 是正则的（从而 $\dim R = 1$），但 Mazur 指出这一论证有缺陷。修正后的策略必须绕开对 $R$ 的正则性假设，转而直接比较 $R$ 与 $\mathbb{T}$ 的"大小"。</p>
+
+<p><strong>瓶颈三：经典情形与非经典情形的区分。</strong> 在 Wiles 1995 年第一篇文章中，他仅对"经典情形"（classical case）证明了 $R = T$。所谓经典情形，是指 Hecke 代数的每个极大理想对应的 Galois 表示都来自经典模形式（而非 $p$-adic 极限中的非经典形式）。这一限制排除了许多重要的变形问题，特别是那些涉及 $\bar{\rho}$ 在 $p$ 处的 Hodge–Tate 权（Hodge–Tate weights）与局部条件不兼容的情形。</p>
+
+<p>下面以表格形式总结上一代方法的关键要素与失效条件：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>方法/定理</th>
+<th>适用范围</th>
+<th>核心工具</th>
+<th>失效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Langlands-Tunnell 定理</td>
+<td>$\bar{\rho}$ 的像可解</td>
+<td>Artin 互反律 + 自守形式对应</td>
+<td>像包含 $\mathrm{SL}_2(\mathbb{F}_p)$ 时不可用（$p \geq 5$ 的椭圆曲线几乎总是如此）</td>
+</tr>
+<tr>
+<td>Ribet 下降定理 (1990)</td>
+<td>半稳定椭圆曲线的 Galois 表示</td>
+<td>Hecke 代数 + 同余模形式</td>
+<td>仅将费马问题归约为模性问题，不提供模性本身的证明</td>
+</tr>
+<tr>
+<td>Mazur 变形环理论 (1970s-80s)</td>
+<td>一般剩余表示 $\bar{\rho}$</td>
+<td>万有变形环的切空间计算</td>
+<td>仅给出 $\dim R$ 的上界，无法确定 $R$ 的精确结构；Selmer 群可能非零导致 $R$ 非正则</td>
+</tr>
+<tr>
+<td>Wiles 1995 第一篇文章</td>
+<td>"经典情形"下的 $R = T$</td>
+<td>数值准则 + Hecke 代数同余</td>
+<td>要求 Hecke 特征值对应的 Galois 表示来自经典模形式；非经典情形无法处理</td>
+</tr>
+<tr>
+<td>Wiles-Taylor 1995 本文</td>
+<td>一般不可约剩余表示</td>
+<td>Taylor-Wiles 素数 + Poitou-Tate 对偶</td>
+<td>要求 $\bar{\rho}|_{G_{\mathbb{Q}(\zeta_p)}}$ 不可约；$p = 2, 3$ 时辅助素数存在性困难</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>具体来看，Wiles 1995 年第一篇文章（"Modular elliptic curves and Fermat's Last Theorem"）证明了以下数值准则：设 $\mathbb{T}$ 是权 $k$、水平 $\Gamma_1(N)$ 的 Hecke 代数的 $p$-约化，$\mathbf{t}$ 是其中每个 Hecke 特征值对应的极大理想。若对每个这样的 $\mathbf{t}$，变形环 $R_{\mathbf{t}}$（参数化与 $\bar{\rho}_{\mathbf{t}}$ 同剩余类的变形）满足 $\dim_{\mathbb{F}_p} H^1_{\mathcal{L}}(\mathbb{Q}, \mathrm{ad}^0 \bar{\rho}) \leq 1$，则 $R_{\mathbf{t}} \cong \mathbb{T}_{\mathbf{t}}$。这一准则的局限在于：它要求 $\dim H^1_{\mathcal{L}} \leq 1$，而这一条件在一般情形下并不成立。例如，对于来自权 2、水平 $N = 11$ 的椭圆曲线的 $p = 5$ 表示，Selmer 群的维数可能为 2，此时第一篇文章的准则失效。</p>
+
+<p>此外，第一篇文章中的 $R = T$ 证明依赖于一个关键的"3-adjointness"技术：通过对伴随表示 $\mathrm{ad}^0 \bar{\rho}$ 的对称三次幂 $\mathrm{Sym}^3 \bar{\rho}$ 的分析，将问题归约到可解情形。这一技术虽然强大，但仅适用于特定的剩余表示类，无法覆盖所有不可约情形。</p>
+
+<p>Taylor-Wiles 1995 年的本文正是为了突破上述瓶颈而写。其核心创新在于引入了辅助素数集合 $Q$（后来以两位发明者命名的 Taylor-Wiles 素数），通过选取满足特定条件的素数 $q \in Q$——具体地，要求 $\bar{\rho}(\mathrm{Frob}_q)$ 的特征值为 $\{1, q\}$（即 $\det \bar{\rho}(\mathrm{Frob}_q) = q$ 且迹为 $1 + q$）——同时修改变形环与 Hecke 代数。这一技巧的关键效果是：引入 $Q$ 后，变形环的 Selmer 群维数被"压低"到 0，而 Hecke 代数则获得额外的 Hecke 算子 $U_q$，使得 $R$ 与 $\mathbb{T}$ 在引入 $Q$ 后的版本 $R_Q$ 与 $\mathbb{T}_Q$ 之间可以建立精确的数值比较。通过令 $|Q| \to \infty$ 并利用 Poitou-Tate 全局对偶控制误差项，最终证明了原始映射 $\phi: R \to \mathbb{T}$ 是同构。</p>
+
+<p>这一策略的成功依赖于几个精确的技术条件。首先，$\bar{\rho}|_{G_{\mathbb{Q}(\zeta_p)}}$ 必须不可约——这是保证 Taylor-Wiles 素数集合存在性的关键（需要利用类域论中的 Chebotarev 密度定理）。其次，$p \geq 5$——小素数情形下，$\mathrm{GL}_2(\mathbb{F}_p)$ 的结构过于简单，无法提供足够的自由度来选取满足条件的辅助素数。第三，变形条件必须是"变形的"（deformation condition），即在 $p$ 处半稳定且 Hodge-Tate 类型固定——这保证了变形环的局部结构可控。</p>
+
+<p>从更宏观的视角看，本文解决的是朗兰兹纲领在 $p$-adic 情形下的一个具体实例：建立 Galois 表示与自守形式之间的精确对应。变形环 $R$ 代表了 Galois 表示的"模空间"，而 Hecke 代数 $\mathbb{T}$ 代表了自守形式的"谱"。$R = T$ 定理告诉我们这两个空间在特定条件下完全重合，从而将两个看似不同的数学对象统一起来。这一思想后来被推广到更高维的情形（Barnet-Lamb-Gee-Geraghty-Taylor 的工作）、全实域上的情形（Thorne 的工作），以及 $p$-adic Iwasawa 理论中的特征标理想问题，成为现代算术几何的标准工具。</p>
+
+<p>总结而言，Wiles-Taylor 1995 年本文所解决的问题，是在最一般的不可约剩余表示条件下，证明变形环与 Hecke 代数的同构。上一代方法——无论是 Langlands-Tunnell 定理、Ribet 下降定理、还是 Wiles 第一篇文章的经典情形处理——都因各自的技术限制而无法覆盖这一一般情形。Taylor-Wiles 素数集合的引入，配合 Poitou-Tate 全局对偶的精细数值比较，最终突破了这一瓶颈，使得模性提升策略得以完整闭合，从而完成了费马大定理的证明。这一结果不仅是费马大定理的两大支柱之一，更开创了 $p$-adic 自守形式与 Galois 变形理论深度交互的新范式，深刻影响了此后三十年算术数论的发展方向。</p>

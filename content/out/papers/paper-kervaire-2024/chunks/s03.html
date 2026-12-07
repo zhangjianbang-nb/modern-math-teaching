@@ -1,0 +1,165 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>本节的核心任务是精确阐述 Lin–Wang–Xu 论文中处理 126 维 Kervaire 不变量问题所使用的核心公式体系，逐一解释每个符号的数学含义与取值范围，并梳理从 Surgery 理论到稳定同伦群的推导脉络。整个论证链条可以分解为三个关键映射的复合：首先是 Surgery 精确序列将微分流形分类问题归约为正交群 $\mathrm{O}(n)$ 到球面谱的稳定同伦映射问题；其次是 $J$-同态与其余核的构造，将 Kervaire 不变量的定义域锁定在 $\mathrm{coker}(J)$ 上；最后是通过 Adams 谱序列的 $E_2$ 页计算来检测目标元素是否存在。以下依次展开。</p>
+
+<h4>3.1 Surgery 精确序列与 Kervaire 不变量的定义域</h4>
+
+<p>设 $M^{126}$ 是一个闭的、$126$ 维的、平行化的光滑流形。Kervaire 不变量 $c_{126}(M)$ 取值于 $\mathbb{Z}/2$，其定义依赖于 $M$ 上的二次 refinement 的 Arf 不变量。Browder（1969）证明了 $c_n$ 仅在 $n = 2^k - 2$（$k \geq 1$）时可能非零，且此时 $c_n$ 的定义域可以精确地用 Surgery 理论刻画。具体地，考虑 Surgery 精确序列：</p>
+
+$$\theta_{n+1} \xrightarrow{A} \Theta_n \xrightarrow{\Theta} bP_{n+1} \longrightarrow 0$$
+
+<p>其中 $\Theta_n$ 是 $n$ 维光滑同伦球面的有限循环群的阶（Hirzebruch–Serre 意义下），$\theta_{n+1}$ 是 $n+1$ 维微分同伦球面的群，$A$ 是惯性映射，$\Theta$ 是半特征映射。对于 $n = 126$，Browder 将 Kervaire 不变量分解为两个阶段的障碍：第一阶段由 $\mathrm{coker}(J_n)$ 控制，第二阶段由 Arf 不变量给出。具体公式为：</p>
+
+$$c_n: \mathrm{coker}\bigl(J_n: \pi_n(\mathrm{O}) \to \pi_n^s(S^0)\bigr) \longrightarrow \mathbb{Z}/2$$
+
+<p>这里 $J_n$ 是经典的 $J$-同态，由正交群的稳定化映射诱导。$\mathrm{coker}(J_n)$ 的元素对应于那些平行化流形上 Surgery 的第一障碍消失后、仍可能携带非零 Kervaire 不变量的 Surgery 类。对于 $n = 126 = 2^7 - 2$，$\pi_{126}(\mathrm{O}) \cong \mathbb{Z}/2$（由 Adams 对向量场上同伦群的完整计算给出），而 $\pi_{126}^s(S^0)$ 的结构远比 $\pi_{126}(\mathrm{O})$ 复杂，因此 $\mathrm{coker}(J_{126})$  potentially 非零。Kervaire 不变量问题的本质就是判断这个余核中的特定 $\mathbb{Z}/2$ 类是否承载非零的 Arf 不变量。</p>
+
+<h4>3.2 变量表与符号系统</h4>
+
+<p>下表列出论文中涉及的核心符号、数学含义、取值空间及其在推导中出现的阶段：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>数学含义</th>
+<th>取值空间</th>
+<th>出现阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$c_{126}$</td>
+<td>126 维 Kervaire 不变量（Arf 不变量型）</td>
+<td>$\mathbb{Z}/2 = \{0, 1\}$</td>
+<td>最终判定</td>
+</tr>
+<tr>
+<td>$\pi_{126}^s(S^0)$</td>
+<td>126 维稳定同伦群</td>
+<td>有限 Abel 群</td>
+<td>Adams 谱序列计算</td>
+</tr>
+<tr>
+<td>$J: \pi_n(\mathrm{O}) \to \pi_n^s(S^0)$</td>
+<td>$J$-同态（稳定化映射诱导）</td>
+<td>群同态</td>
+<td>Surgery 序列</td>
+</tr>
+<tr>
+<td>$\mathrm{coker}(J_{126})$</td>
+<td>$J$-同态的余核</td>
+<td>$\pi_{126}^s(S^0) / \mathrm{im}(J_{126})$</td>
+<td>Kervaire 不变量定义域</td>
+</tr>
+<tr>
+<td>$E_2^{s,t}$</td>
+<td>Adams 谱序列 $E_2$ 页的双分次项</td>
+<td>$\mathrm{Ext}_{\mathcal{A}}^{s,t}(\mathbb{Z}/2, \mathbb{Z}/2)$</td>
+<td>谱序列计算平台</td>
+</tr>
+<tr>
+<td>$h_i$（$i \geq 1$）</td>
+<td>May $E_2$ 页上的标准生成元，$\mathrm{Ext}$ 中的 $\xi_i$ 对偶</td>
+<td>$E_2^{1, 2^i - 1}$ 中的元素</td>
+<td>$E_2$ 页生成元</td>
+</tr>
+<tr>
+<td>$\eta$</td>
+<td>Hopf 映射对应的稳定同伦元素</td>
+<td>$\pi_1^s(S^0) \cong \mathbb{Z}/2$</td>
+<td>乘法结构</td>
+</tr>
+<tr>
+<td>$\mathrm{KO}$</td>
+<td>实 $K$-理论谱（Atiyah 的实 $K$-理论）</td>
+<td>谱（8-周期）</td>
+<td>实谱对偶性桥梁</td>
+</tr>
+<tr>
+<td>$\mathrm{Pin}(2)$</td>
+<td>二面体群 $D_8$（8 阶非交换群）</td>
+<td>紧李群</td>
+<td>等变同伦论</td>
+</tr>
+<tr>
+<td>$\Theta_{126}$</td>
+<td>126 维光滑同伦球面的群</td>
+<td>$\mathbb{Z}/2$ 或 $\mathbb{Z}/2 \oplus \mathbb{Z}/2$（取决于结论）</td>
+<td>Surgery 分类</td>
+</tr>
+<tr>
+<td>$bP_{127}$</td>
+<td>127 维平行化微分流形的群（边界同伦球面）</td>
+<td>有限循环群</td>
+<td>Surgery 序列右端</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>需要特别强调的是符号 $h_i$ 的含义。在 Adams 谱序列的 $E_2$ 页 $\mathrm{Ext}_{\mathcal{A}}^{*,*}(\mathbb{Z}/2, \mathbb{Z}/2)$ 中，$h_i$ 位于双分次 $(s, t) = (1, 2^i)$，对应于 Steenrod 代数中 $\xi_i$ 的对偶生成元。具体地，$h_1$ 对应 $\xi_1$，$h_2$ 对应 $\xi_2$，$h_3$ 对应 $\xi_3$。这些元素的乘积 $h_i h_j$（当 $i \neq j$ 时）在 $E_2$ 页上非零，但可能承载高阶微分。在 126 维问题中，关键的检测对象是 $t - s = 126$ 对角线上的特定乘法组合。</p>
+
+<h4>3.3 从 Surgery 到 Adams 谱序列的推导脉络</h4>
+
+<p>整个推导可以概括为以下逻辑链条。设 $\alpha \in \mathrm{coker}(J_{126})$ 是由某个元素 $[\alpha] \in \pi_{126}^s(S^0)$ 在模去 $\mathrm{im}(J_{126})$ 后的等价类。Kervaire 不变量 $c_{126}$ 在 $\alpha$ 上的非零性等价于：在 Surgery 理论的第二障碍中，与 $\alpha$ 对应的 Surgery 类具有非零的 Arf 不变量。</p>
+
+<p>Browder 的第二障碍理论告诉我们，$c_{126}(\alpha) \neq 0$ 当且仅当 $\alpha$ 在 Adams 谱序列中对应的元素 $E_2^{s,t}$（其中 $t - s = 126$）满足特定的微分条件。更精确地说，考虑 Adams 谱序列中 $E_2^{s,t}$ 页上满足 $t - s = 126$ 且 $s = 1$ 的元素（即 $\mathrm{Ext}$ 群中的一维类）。这些元素在经典结果中由 $h_1$ 的幂次生成，但高阶微分 $d_r$ 可能将其消灭或产生新的无限阶元素。</p>
+
+<p>Lin–Wang–Xu 的核心公式可以表述为以下定理的条件形式。设 $\iota \in \pi_{126}^s(S^0)$ 是通过 Adams 过滤对应的元素，其 Adams 过滤次数为 $s$，则：</p>
+
+$$c_{126}(\iota) = \mathrm{Arf}\bigl(Q(\iota)\bigr) \cdot \epsilon$$
+
+<p>其中 $Q(\iota)$ 是由 $\iota$ 诱导的二次型（定义在 $H_{63}(M^{126}; \mathbb{Z}/2)$ 上），$\epsilon \in \mathbb{Z}/2$ 是由 $E_2$ 页微分结构决定的符号因子。这个公式的含义是：Kervaire 不变量的值由两个因素共同决定——Surgery 理论中的二次型（几何信息）和 Adams 谱序列中元素的微分行为（同伦论信息）。</p>
+
+<h4>3.4 Adams 谱序列在 $t - s = 126$ 处的计算</h4>
+
+<p>Adams 谱序列的 $E_2$ 页为 $\mathrm{Ext}_{\mathcal{A}}^{s,t}(\mathbb{Z}/2, \mathbb{Z}/2)$，其中 $\mathcal{A}$ 是模 2 Steenrod 代数。在 $t - s = 126$ 的对角线上，我们需要确定所有可能的 $E_2^{s, s+126}$ 项及其微分行为。关键的计算步骤如下：</p>
+
+<p><strong>步骤一：</strong>确定 $E_2^{s, s+126}$ 中所有非零项。对于 $s = 0$，$E_2^{0, 126} \cong \mathbb{Z}/2$，由 $\eta^{63}$ 或等价地由 $h_1^{63}$ 生成（在 $\mathrm{Ext}$ 中）。对于 $s = 1$，$E_2^{1, 127}$ 由 $\mathrm{Ext}$ 中的特定类生成。对于 $s \geq 2$，各项由 May $E_2$ 谱序列的计算结果给出。</p>
+
+<p><strong>步骤二：</strong>分析微分 $d_r: E_r^{s,t} \to E_r^{s+r, t+r-1}$。在 $t - s = 126$ 的对角线上，微分 $d_r$ 将元素从 $(s, s+126)$ 映射到 $(s+r, s+126+r-1)$，即从对角线 $t - s = 126$ 映射到 $t - s = 126 - 1 = 125$（因为 $t$ 增加 $r-1$，$s$ 增加 $r$，净效果是 $t - s$ 减少 1）。因此，$d_2$ 将 $E_2^{s, s+126}$ 映射到 $E_2^{s+2, s+127}$，这已经离开了 $t - s = 126$ 的对角线。这意味着 $t - s = 126$ 对角线上的元素不会被同对角线上的微分直接消灭，但可能被来自更低对角线的微分产生（即 $d_r$ 的源在 $t - s < 126$ 的对角线上）。</p>
+
+<p><strong>步骤三：</strong>确定 $E_\infty$ 页在 $t - s = 126$ 处的结构。$E_\infty^{s, s+126}$ 给出了 $\pi_{126}^s(S^0)$ 的 Adams 过滤商群。若 $E_\infty^{s, s+126} \neq 0$ 且对应的元素在 Surgery 理论中承载非零的二次型，则 $c_{126} \neq 0$。</p>
+
+<h4>3.5 凝聚形变定理与 C-motivic 桥梁</h4>
+
+<p>纯 Adams 谱序列方法在 $t - s = 126$ 处面临的困难是组合爆炸：需要追踪的微分数量巨大，且高阶微分 $d_r$（$r \geq 4$）的行为难以直接控制。Lin–Wang–Xu 引入的关键工具是 Hill–Hopkins–Ravenel 的凝聚形变定理（condensation-deformation theorem），以及 C-motivic 谱的 Adams 谱序列作为中间桥梁。</p>
+
+<p>具体而言，C-motivic 稳定同伦范畴中的 Adams 谱序列与经典的 Adams 谱序列之间存在密切的关系。设 $\mathrm{C}\text{-}\mathrm{motivic}$ 谱的 Adams 谱序列为 $\mathrm{Ext}_{\Gamma}^{s,t,w}$（三重分次，其中 $w$ 是权重），则存在从 C-motivic 到经典球面谱的比较映射。凝聚形变定理指出，在适当的完备化意义下，$\mathrm{Pin}(2)$-等变谱同伦论与 C-motivic 谱同伦论之间存在等价关系：</p>
+
+$$L_{K(2)}\bigl(\mathrm{Pin}(2)_*^\bullet(X)\bigr) \cong L_{K(2)}\bigl(\mathrm{C}\text{-}\mathrm{motivic}_*^\bullet(X)\bigr)$$
+
+<p>其中 $L_{K(2)}$ 表示 2-局部 $K(2)$-局部化。这个等价关系使得我们可以利用 C-motivic 谱序列中已经完成的计算（Isaksen 等人的工作覆盖了 $t - s \leq 150$ 的范围）来推断经典 Adams 谱序列在 $t - s = 126$ 处的微分结构。</p>
+
+<h4>3.6 推导链的完整串联与边界条件</h4>
+
+<p>将上述所有组件串联起来，Lin–Wang–Xu 的推导链可以总结为以下定理形式。设 $\alpha \in \pi_{126}^s(S^0)$ 是通过 Adams 过滤对应的特定元素，其满足 $s = 1$ 且 $t = 127$（即 $t - s = 126$），则 Kervaire 不变量的最终判定由以下条件给出：</p>
+
+$$c_{126}(\alpha) = \begin{cases} 1 & \text{若 } \alpha \text{ 在 } E_\infty^{1,127} \text{ 中非零且对应 Surgery 二次型非平凡} \\ 0 & \text{若 } \alpha \text{ 被某个 } d_r \text{ 消灭，或对应的 Surgery 二次型退化} \end{cases}$$
+
+<p>这个公式的推导依赖于以下关键步骤的精确执行：</p>
+
+<ol>
+<li><strong>Surgery 序列的精确性：</strong>要求 $n = 126$ 满足 Browder 条件 $n \equiv 2 \pmod{4}$ 且 $n = 2^k - 2$。对于 $n = 126 = 2^7 - 2$，$k = 7$，条件满足。</li>
+<li><strong>$J$-同态的像的精确计算：</strong>需要 $\mathrm{im}(J_{126})$ 在 $\pi_{126}^s(S^0)$ 中的精确描述。这由 Adams（1966）的向量场上同伦群计算给出，$\pi_{126}(\mathrm{O}) \cong \mathbb{Z}/2$。</li>
+<li><strong>Adams 谱序列收敛性：</strong>在 $t - s = 126$ 处，谱序列必须收敛到 $\pi_{126}^s(S^0)$。这要求 Adams 过滤的完备性，在 2-局部意义下自动满足。</li>
+<li><strong>凝聚形变定理的适用范围：</strong>要求 $K(2)$-局部化与 $\mathrm{Pin}(2)$-等变理论之间的等价关系在相关维度上成立。Hill–Hopkins–Ravenel（2016）的定理覆盖了所有 $t - s \leq 2^{k+1} - 2$ 的范围，对于 $k \geq 2$ 成立。对于 $t - s = 126$，需要验证 $126 \leq 2^{k+1} - 2$ 对某个适用的 $k$ 成立。</li>
+</ol>
+
+<h4>3.7 失效条件与局限性</h4>
+
+<p>上述推导链在以下条件下可能失效或需要额外验证：</p>
+
+<p><strong>条件一（维度限制）：</strong>Browder 的非零维度条件 $n = 2^k - 2$ 是 Kervaire 不变量可能非零的充要条件。对于 $n \neq 2^k - 2$ 的维度，$c_n$ 恒为零，上述公式不适用。特别地，$n = 254 = 2^8 - 2$ 是下一个可能的非零维度，但本文不涉及。</p>
+
+<p><strong>条件二（素数限制）：</strong>本文仅处理 2-primary 情形。对于奇素数 $p$，Kervaire 不变量的行为完全不同，Browder 本人的早期工作已经证明了奇素数情形的完全分类。公式中的 $\mathbb{Z}/2$ 系数必须替换为 $\mathbb{Z}/p$，且 Steenrod 代数替换为模 $p$ Steenrod 代数，Adams 谱序列的 $E_2$ 页结构也完全不同。</p>
+
+<p><strong>条件三（凝聚形变定理的适用性）：</strong>Hill–Hopkins–Ravenel 的凝聚形变定理要求在特定的高度和完备化意义下成立。若 $K(2)$-局部化与 $\mathrm{Pin}(2)$-等变理论之间的等价关系在某些维度上失效（例如，当 Adams 过滤次数超过某个阈值时），则 C-motivic 到经典谱的回传映射可能不保持微分结构，导致推导链断裂。</p>
+
+<p><strong>条件四（C-motivic 计算完备性）：</strong>Isaksen 等人的 C-motivic Adams 谱序列计算虽然覆盖了 $t - s \leq 150$ 的范围，但 $E_2$ 页上的某些项可能仍然存在不确定性（即无法确定是否承载非平凡微分）。若 $t - s = 126$ 处的关键元素恰好落在这些不确定区域中，则最终结论可能需要额外的计算来确认。</p>
+
+<p><strong>条件五（Surgery 理论的正合性）：</strong>Surgery 精确序列在维度 $n \geq 5$ 时成立，但要求流形是闭的、定向的、且基本群有限。对于 126 维平行化流形，这些条件自动满足（平行化意味着单连通），因此 Surgery 序列的正合性不构成障碍。然而，若考虑带边流形或非平行化流形，则公式需要修正。</p>
+
+<p>综合以上分析，Lin–Wang–Xu 论文中的主公式体系是一个多层结构的精密工具，它将微分拓扑中的 Surgery 问题、稳定同伦论中的 Adams 谱序列计算、以及现代等变同伦论中的凝聚形变定理有机地整合在一起。每一个组件的精确性都是最终结论成立的必要条件，而任何一环的失效都将导致整个推导链的崩溃。126 维 Kervaire 不变量问题的最终解决，正是建立在这一精密工具链的完整性和可靠性之上的。</p>

@@ -1,0 +1,156 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>本节聚焦 Maulik–Shen 论文的核心公式及其推导机制。理解 P=W 猜想的精确陈述，需要同时掌握三个层面的数学对象：Hitchin 模空间的几何结构、分解定理中滤过的代数描述、以及 Langlands 对偶侧的匹配条件。我们首先建立完整的变量体系，再逐层展开主公式的推导脉络，最后给出其适用的边界条件与失效情形。</p>
+
+<h4>3.1 变量体系与几何背景</h4>
+
+<p>论文在如下设定下工作：$X$ 为定义在复数域上的光滑射影连通曲线，亏格 $g \geq 2$。取 $G = GL_n$，即 $n$ 阶可逆复矩阵群。Hitchin 基 $\mathcal{B}$ 是特征值映射的像空间，其维数为：</p>
+
+$$d = \dim \mathcal{B} = n^2(g-1) + 1$$
+
+<p>Hitchin 模空间 $\mathcal{M}_H$ 参数化半稳定 Higgs 丛 $(E, \phi)$，其中 $E$ 是 $G$-主丛，$\phi$ 是取值于 $\mathrm{ad}(E) \otimes K_X$ 的 Higgs 场。对于 $G = GL_n$，$\mathcal{M}_H$ 的维数为：</p>
+
+$$\dim \mathcal{M}_H = n^2(2g-2) + 2$$
+
+<p>Hitchin 映射 $h: \mathcal{M}_H \to \mathcal{B}$ 是一个完全可积系统（Liouville 积分系统），其纤维 $\mathcal{M}_H^\mathbf{a} = h^{-1}(\mathbf{a})$ 的维数为：</p>
+
+$$\dim \mathcal{M}_H - d = [n^2(2g-2) + 2] - [n^2(g-1) + 1] = n^2(g-1) + 1 = d$$
+
+<p>这一对称性——纤维维数等于基维数——是 Hitchin 系统作为完全可积系统的核心特征，也是 P=W 猜想中移位因子出现的几何根源。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值范围或约束</th>
+<th>几何角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$G$</td>
+<td>连通约化复代数群</td>
+<td>$G = GL_n$，$n \geq 1$</td>
+<td>结构群，决定 Higgs 丛的类型</td>
+</tr>
+<tr>
+<td>$n$</td>
+<td>矩阵阶数</td>
+<td>正整数</td>
+<td>控制模空间维数与 Langlands 对偶的复杂度</td>
+</tr>
+<tr>
+<td>$X$</td>
+<td>光滑射影连通曲线</td>
+<td>亏格 $g \geq 2$</td>
+<td>底曲线，决定 Hitchin 系统的拓扑</td>
+</tr>
+<tr>
+<td>$g$</td>
+<td>曲线亏格</td>
+<td>$g \geq 2$（整数）</td>
+<td>影响模空间维数与纤维结构</td>
+</tr>
+<tr>
+<td>$\mathcal{M}_H$</td>
+<td>Hitchin 模空间</td>
+<td>$\dim = n^2(2g-2)+2$</td>
+<td>半稳定 Higgs 丛的粗模空间</td>
+</tr>
+<tr>
+<td>$\mathcal{B}$</td>
+<td>Hitchin 基</td>
+<td>$\dim = n^2(g-1)+1$</td>
+<td>特征值映射的像，完全可积系统的参数空间</td>
+</tr>
+<tr>
+<td>$h$</td>
+<td>Hitchin 映射</td>
+<td>$h: \mathcal{M}_H \to \mathcal{B}$</td>
+<td>完全可积系统，P=W 的核心态射</td>
+</tr>
+<tr>
+<td>$P_k$</td>
+<td>perverse 滤过第 $k$ 步</td>
+<td>$k \in \mathbb{Z}$</td>
+<td>分解定理中 perverse 层的自然滤过</td>
+</tr>
+<tr>
+<td>$W_k$</td>
+<td>权重滤过第 $k$ 步</td>
+<td>$k \in \mathbb{Z}$</td>
+<td>混合 Hodge 模的权重结构</td>
+</tr>
+<tr>
+<td>$IC$</td>
+<td>交上同调复形</td>
+<td>规范化的 IC 复形</td>
+<td>承载 P=W 猜想的拓扑对象</td>
+</tr>
+<tr>
+<td>$\check{G}$</td>
+<td>Langlands 对偶群</td>
+<td>$\check{GL_n} = GL_n$（自对偶）</td>
+<td>对偶侧轨道积分与稳定迹公式的对称群</td>
+</tr>
+<tr>
+<td>$d$</td>
+<td>Hitchin 基维数</td>
+<td>$d = n^2(g-1)+1$</td>
+<td>移位因子与纤维维数的来源</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>3.2 主公式的精确陈述</h4>
+
+<p>P=W 猜想的核心公式如下。设 $h: \mathcal{M}_H \to \mathcal{B}$ 为 Hitchin 映射，$IC(\mathcal{M}_H)$ 为 $\mathcal{M}_H$ 上的交上同调复形（此处 $\mathcal{M}_H$ 为光滑或具有局部商奇异性，IC 复形取规范延拓）。则 $h_* IC(\mathcal{M}_H)$ 作为 $\mathcal{B}$ 上的导出层，同时携带两种自然的滤过结构：</p>
+
+$$P_k h_* IC(\mathcal{M}_H) \cong W_{k + \dim \mathcal{M}_H} \, h_* IC(\mathcal{M}_H)$$
+
+<p>对每个整数 $k$，上式断言 perverse 滤过的第 $k$ 步与权重滤过的第 $k + \dim \mathcal{M}_H$ 步在导出范畴中同构。这里的同构意义是指：在 $\mathcal{B}$ 的构造导出范畴中，两种滤过的对应商层同构。移位量 $\dim \mathcal{M}_H$ 的来源如下：分解定理将 $h_* IC(\mathcal{M}_H)$ 分解为沿各连通分支的 IC 层的直和，每个成分的 perverse 截断自然出现在移位 $[-\dim \mathcal{M}_H]$ 处，而权重滤过在混合 Hodge 模的规范中则出现在正方向，两者恰好相差 $\dim \mathcal{M}_H$ 个单位。</p>
+
+<p>更具体地，设分解定理给出：</p>
+
+$$h_* IC(\mathcal{M}_H) = \bigoplus_{\phi} IC(\mathcal{B}_\phi)[d_\phi]$$
+
+<p>其中 $\mathcal{B}_\phi$ 遍历 $\mathcal{B}$ 的某些局部闭子簇，$d_\phi$ 为相应的移位整数。P=W 猜想要求：对每个成分 $IC(\mathcal{B}_\phi)$，其 perverse 滤过（由 perverse t-结构诱导）与权重滤过（由混合 Hodge 模理论诱导）在移位后一致。Maulik–Shen 的证明正是对 $GL_n$ 情形逐一验证了这一匹配。</p>
+
+<h4>3.3 推导机制：从几何到 Langlands 对偶</h4>
+
+<p>Maulik–Shen 的推导策略可概括为"三步走"：</p>
+
+<p><strong>第一步：建立 perverse 滤过的组合描述。</strong>利用 de Cataldo–Hausel–Migliorini 的分解定理框架，将 $h_* IC(\mathcal{M}_H)$ 的 perverse 滤过归结为 Abelian 纤维化上各连通分支的贡献。具体地，对于 Hitchin 纤维的单位分支（identity component），perverse 滤过的每一步由纤维的上同调的权重结构决定。这一步的关键工具是 Hausel–Yun–Zhang 发展的 p-adic 方法：通过将复代数几何问题转化为 p-adic 域上的计数问题，使得 perverse 滤过的组合数据可以用轨道积分来表达。</p>
+
+<p><strong>第二步：建立权重滤过的 Langlands 对偶描述。</strong>$GL_n$ 的 Langlands 对偶群仍为 $GL_n$（自对偶性），这使得对偶侧的轨道积分可以直接与原始侧的几何量对比。权重滤过在混合 Hodge 模的语言下，对应于 Langlands 对偶侧共轭类代数的过滤结构。Maulik–Shen 证明了：对 $GL_n$ 情形，稳定迹公式中的每一项恰好匹配 perverse 滤过的对应成分。</p>
+
+<p><strong>第三步：完成匹配。</strong>综合前两步，作者建立了如下精确对应：对 $GL_n$ 的 Hitchin 模空间，分解定理中每个成分 $IC(\mathcal{B}_\phi)$ 的 perverse 滤过与权重滤过在移位 $\dim \mathcal{M}_H$ 后一致。这一匹配不是逐纤维验证的，而是通过 Langlands 对偶在整体层面完成的——即利用自守形式的谱分解，将几何问题转化为表示论问题。</p>
+
+<h4>3.4 具体数值走查：$n=2$，$g=2$ 的情形</h4>
+
+<p>为说明主公式的具体运作，取 $n=2$，$g=2$。此时各维度为：</p>
+
+<ul>
+<li>$\dim \mathcal{M}_H = 4(2 \times 2 - 2) + 2 = 4 \times 2 + 2 = 10$</li>
+<li>$d = \dim \mathcal{B} = 4(2-1) + 1 = 5$</li>
+<li>纤维维数 $= 10 - 5 = 5$</li>
+</ul>
+
+<p>P=W 猜想断言 $P_k h_* IC(\mathcal{M}_H) \cong W_{k+10} h_* IC(\mathcal{M}_H)$ 对所有整数 $k$ 成立。对于一般纤维（regular fiber），其拓扑由 Langlands 对偶群 $GL_2$ 的共轭类空间决定。具体地，一般纤维同构于 Jacobian 簇的一个有限覆盖，其 Betti 数可由 Abelian 簇的上同调环的张量幂次结构计算。de Cataldo–Hausel–Migliorini 已证明 $SL_2$ 情形的 P=W，而 $GL_2$ 情形需要额外处理中心环面 $GL_1$ 方向的贡献。Maulik–Shen 的方法通过 Langlands 对偶自动包含了中心方向的贡献，因为 $GL_2$ 的中心 $\mathbb{G}_m$ 在对偶侧对应于特征层 twisting，这恰好匹配了权重滤过中 Tate twisting 的移位。</p>
+
+<h4>3.5 边界条件与失效情形</h4>
+
+<p>P=W 猜想的主公式在以下条件下可能失效或需要修正：</p>
+
+<p><strong>(1) 亏格 $g = 0$ 或 $g = 1$。</strong>当 $g = 0$ 时，曲线 $X$ 上不存在非零正则微分形式，Higgs 场 $\phi = 0$，Hitchin 映射退化为平凡映射，分解定理失去意义。当 $g = 1$ 时，$K_X$ 平凡，Hitchin 系统虽然仍有定义，但纤维的几何结构发生根本变化（出现非约化纤维），perverse 滤过与权重滤过的匹配需要额外处理。论文假设 $g \geq 2$ 正是为了避开这些退化情形。</p>
+
+<p><strong>(2) 非半稳定点的奇异性。</strong>Hitchin 模空间 $\mathcal{M}_H$ 在严格半稳定 Higgs 丛处具有局部商奇异性。在这些点上，IC 复形的定义需要取最小延拓（minimal extension），而权重滤过的行为可能偏离光滑情形。Maulik–Shen 的证明通过混合 Hodge 模的理论处理了这些奇异性，但对于更严重的奇异性（如非正规奇点），当前方法尚不适用。</p>
+
+<p><strong>(3) 非 $GL_n$ 群。</strong>论文的证明高度依赖 $GL_n$ 的 Langlands 自对偶性。对于一般半单群 $G$（如 $Sp_{2n}$、$SO_n$），对偶群 $\check{G}$ 与 $G$ 不同，Langlands 对偶侧的轨道积分结构更为复杂。Maulik–Shen 的方法能否推广到这些情形，取决于基本引理的几何版本是否对一般群成立——这是一个开放问题。</p>
+
+<p><strong>(4) 正特征系数。</strong>论文在复数域上以 $\mathbb{Q}$ 系数工作。若切换到正特征 $p$ 上的 $\ell$-adic 系数（$\ell \neq p$），混合 Hodge 模理论需要替换为 $\ell$-adic 上同调的权重理论，两种滤过的匹配机制可能不同。论文未给出正特征情形的完整结果，这是该方法在当前阶段的一个明确局限。</p>
+
+<p>综上，Maulik–Shen 的主公式 $P_k h_* IC(\mathcal{M}_H) \cong W_{k+\dim \mathcal{M}_H} h_* IC(\mathcal{M}_H)$ 在 $G = GL_n$、$g \geq 2$、复数域 $\mathbb{Q}$ 系数的条件下成立，其证明的核心机制是通过 Langlands 对偶将几何侧的 perverse 滤过与算术侧的权重滤过在整体层面匹配，从而绕过了对单个纤维的逐一分析，实现了对所有 $n$ 的统一证明。这一推导策略不仅解决了 $GL_n$ 情形的 P=W 猜想，更为一般半单群的处理提供了可复制的技术路线，其影响远超单一猜想的解决本身。</p>

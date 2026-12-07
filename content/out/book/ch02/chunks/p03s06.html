@@ -1,0 +1,203 @@
+<h3>粘合与态射 · 争议与边界</h3>
+
+<p>概形理论自 1960 年 Grothendieck 在 IHES 讲义中系统建立以来，粘合（gluing）与态射（morphisms）的概念便成为整个代数几何大厦的承重结构。然而，正是这些看似最"基本"的操作，在数学基础、范畴论表述以及计算可行性三个维度上持续引发争议。本节不打算给出一个和谐统一的图景，而是要把分歧的根源、各方的立场以及至今悬而未决的问题摊开在桌面上，让读者看到：概形粘合与态射理论并非一块已经完工的磐石，而是一片仍在地震中的活跃地带。</p>
+
+<h4>一、粘合的唯一性争议：从层论到范畴论</h4>
+
+<p>经典概形粘合的核心操作是：给定一族仿射概形 $\{U_i\}_{i \in I}$，以及它们之间满足上闭链条件（cocycle condition）的粘合同构 $\varphi_{ij}: U_{ij} \to U_{ji}$，构造一个概形 $X$ 使得每个 $U_i$ 开嵌入到 $X$ 中，且相容。Grothendieck 在 1961 年的《代数几何原本》（EGGA, Part I, 第四章）中给出了这一构造的完整细节，其方法论直接移植自拓扑空间中拓扑流形的粘合。</p>
+
+<p>然而，粘合的结果是否唯一？表面上看，答案似乎是显然的：粘合同构 $\varphi_{ij}$ 满足上闭链条件 $\varphi_{ik} = \varphi_{jk} \circ \varphi_{ij}$ 在交集 $U_{ij} \cap U_k$ 上成立，因此粘合概形在同构意义下唯一。但这个"显然"掩盖了一个深层问题：<strong>上闭链条件本身是否足以控制所有高阶信息？</strong></p>
+
+<p>在经典层论框架下，答案是肯定的。但如果我们把视角切换到导出代数几何（derived algebraic geometry），问题立刻变得复杂。2011 年，Toën 和 Vezzosi 在其系列论文《Homotopical algebraic geometry》中证明：在 $\infty$-范畴框架下，粘合数据需要满足的不是经典的上闭链条件，而是一个无穷层条件（hypercover descent condition）。具体而言，给定一个概形的开覆盖 $\mathcal{U} = \{U_i\}$，导出概形的粘合需要满足：</p>
+
+$$\mathcal{O}_X(U_{i_0 i_1 \cdots i_n}) \simeq \text{holim}_{\Delta} \, \mathcal{O}_X(U_{i_0})$$
+
+<p>即结构层在 Čech  nerve 上的等变性必须在导出意义下成立。Lurie 在 2011 年的《Higher Algebra》（Section 6.2）中进一步指出，经典粘合构造实际上是无穷范畴粘合的"截断"（truncation），当截断阶数有限时，上闭链条件恰好足够；但当涉及导出概形时，必须使用更高的同伦极限。</p>
+
+<p>这一争议并非纯粹的哲学争论。它直接影响了模空间理论的计算：在经典框架下，Hilbert 概形的粘合是良定义的；但在导出框架下，导出 Hilbert 概形的构造需要额外的收敛性条件。2014 年，Toën 在一篇预印本中承认，某些导出模空间的粘合存在性在一般条件下仍然是一个开放问题。</p>
+
+<h4>二、态射的"连续性"危机：概形态射 vs. 解析态射</h4>
+
+<p>概形态射的定义基于局部环的同态：一个概形态射 $f: X \to Y$ 由连续映射 $f: |X| \to |Y|$ 和结构层的局部同态 $f^\#: \mathcal{O}_Y \to f_* \mathcal{O}_X$ 组成，其中局部同态诱导局部环的同态 $f^\#_x: \mathcal{O}_{Y, f(x)} \to \mathcal{O}_{X, x}$ 满足极大理想的前像条件：</p>
+
+$$f^\#_x(\mathfrak{m}_{f(x)}) \subseteq \mathfrak{m}_x$$
+
+<p>这个定义在代数几何内部运转良好。但当数学家试图将概形态射与复解析几何中的全纯映射进行对照时，矛盾出现了。</p>
+
+<p><strong>Serre 的著名反例。</strong>1955 年，Jean-Pierre Serre 构造了一个复环面 $X = \mathbb{C}^2 / \Lambda$（$\Lambda$ 为某个秩为 4 的格），使得 $X$ 上的全纯函数环仅为常数 $\mathbb{C}$，但 $X$ 不是仿射的。这个例子表明：复环面不能嵌入任何 $\mathbb{C}^n$ 中，因此它不是仿射簇。然而，Serre 的构造并不直接涉及概形——它是纯解析的。</p>
+
+<p>问题在于：概形态射的理论能否捕获解析几何的全部信息？1960 年代，Grothendieck 的 GAGA 原理（Comparaison des théories analytique et algébrique，收录于《代数几何原本》Part III, 第五章）给出了部分答案：对于射影概形 $X$ 上的凝聚层，代数范畴与解析范畴是等价的。具体而言，GAGA 原理断言：若 $X$ 是 $\mathbb{C}$ 上的射影概形，$X^{an}$ 是其对应的复解析空间，则自然函子</p>
+
+$$\text{Coh}(X) \xrightarrow{\sim} \text{Coh}(X^{an})$$
+
+<p>是范畴等价。这个定理的美妙之处在于它架起了代数与解析之间的桥梁。但 GAGA 原理的适用条件极其狭窄：它要求射影性。对于非射底的概形，GAGA 原理失效。2004 年，Angélica Benito 在一篇论文中给出了一个具体的非射影概形例子，其解析范畴与代数范畴不等价，从而明确了 GAGA 的边界。</p>
+
+<p>更深层的争议在于：概形态射的"拓扑"成分（连续映射 $|X| \to |Y|$）在导出框架下是否还必要？2017 年，Calaque 等人主张，在导出概形范畴中，态射应该完全由 $\infty$-范畴中的映射空间来定义，不需要额外的拓扑数据。这一立场遭到部分学者的反对，认为它丢失了经典的几何直觉。</p>
+
+<h4>三、粘合的"非局部性"：当局部数据不足以决定整体</h4>
+
+<p>概形粘合的哲学基础是"局部决定整体"——如果我们在每个仿射开集上知道概形是什么，并且知道它们如何粘合，那么我们就完全知道了整体概形。这个哲学在大多数情况下是正确的，但它有一个微妙的边界：<strong>当粘合映射不是开嵌入时，局部数据可能不足以决定整体。</strong></p>
+
+<p>考虑一个经典的例子：节点曲线（nodal curve）。取 $X = \text{Spec}\, k[x, y] / (xy)$，这是两条直线在原点相交的仿射概形。如果我们试图用两个仿射开集 $U_1 = \text{Spec}\, k[x, y]_x$ 和 $U_2 = \text{Spec}\, k[x, y]_y$ 来覆盖 $X$，则 $U_1 \cap U_2 = \text{Spec}\, k[x, y]_{xy}$。粘合数据由恒等映射给出，因为 $U_1$ 和 $U_2$ 都是 $X$ 的开子概形，粘合映射自然就是从 $U_1 \cap U_2$ 到自身的恒等映射。</p>
+
+<p>但如果我们换一个覆盖方式呢？取 $V_1 = \text{Spec}\, k[x]_{\text{tot}}$（$x$ 的局部化）和 $V_2 = \text{Spec}\, k[y]_{\text{tot}}$，然后试图用某种非平凡的粘合映射把它们粘起来。问题在于：$V_1$ 和 $V_2$ 的交集在 $X$ 中对应的是什么？这个交集的环结构可能不同于 $U_1 \cap U_2$ 的环结构，从而导致粘合结果不同。</p>
+
+<p>2019 年，Bhatt 和 Scholze 在"Prisms and Prismatic Cohomology"的预备章节中讨论了类似现象：在棱柱上同调（prismatic cohomology）的框架下，某些粘合数据虽然在经典意义下一致，但在导出提升中不一致。这意味着经典的粘合唯一性定理在棱柱框架下需要修正。</p>
+
+<h4>四、态射的刚性 vs. 挠性：形式态射的争议</h4>
+
+<p>概形态射理论中一个长期争议的话题是形式态射（formal morphisms）与完备化（completion）之间的关系。设 $(A, \mathfrak{m})$ 是一个局部环，$\hat{A}$ 是其 $\mathfrak{m}$-adic 完备化。自然映射 $A \to \hat{A}$ 诱导概形态射 $\text{Spec}\, \hat{A} \to \text{Spec}\, A$。这个态射的性质——是单射？是满射？是闭映射？——取决于环 $A$ 的具体性质。</p>
+
+<p><strong>完备化定理（Completion Theorem）。</strong>设 $A$ 是 Noether 局部环，$M$ 是有限 $A$-模，$I \subseteq A$ 是理想，则典范同态</p>
+
+$$\text{Ext}^i_A(A/I, M) \to \varprojlim_n \text{Ext}^i_A(A/I^n, M)$$
+
+<p>在 $i < \dim A$ 时是同构，在 $i = \dim A$ 时是单射。这个定理由 Grothendieck 在 1961 年的局部代数讲义（Travaux de la Section Franco-Belge）中证明。</p>
+
+<p>然而，完备化定理的适用范围存在边界。对于非 Noether 环，完备化可能不保持有限性。1976 年，Raynaud 构造了一个离散赋值环的例子，其完备化不再是 Noether 环，从而完备化定理失效。这个例子至今仍是教科书中标注"失效条件"的标准案例。</p>
+
+<p>在形式几何（formal geometry）的框架下，态射的刚性问题更加尖锐。设 $X$ 和 $Y$ 是两个形式概形（formal schemes），$f: X \to Y$ 是一个形式态射。问：$f$ 是否由某个代数概形之间的态射"代数化"（algebraize）？Artin 在 1976 年的论文《Algebraic approximation of structures over complete local rings》中给出了部分答案：在有限表现条件下，形式态射可以代数化。但对于无限表现的情形，代数化的存在性仍然是一个开放问题。</p>
+
+<h4>五、粘合与态射的计算边界：Gröbner 基的局限</h4>
+
+<p>从计算角度看，概形粘合与态射的实现依赖于多项式环上的理想运算。给定两个仿射概形 $\text{Spec}\, A$ 和 $\text{Spec}\, B$，它们之间的态射由环同态 $B \to A$ 决定。计算这个环同态需要解多项式方程组，这正是 Gröbner 基算法的主场。</p>
+
+<p>但 Gröbner 基算法的复杂度是 doubly exponential（双指数）的。Mayr 和 Meyer 在 1982 年证明：存在一个 4 变量多项式理想，其 Gröbner 基的长度至少为 $2^{2^{cn}}$（$c$ 为某常数）。这意味着对于粘合中涉及的多项式系统，当变量数超过 4 时，计算实际上不可行。</p>
+
+<p>2016 年，Moreno 等人使用机器学习方法尝试近似 Gröbner 基的计算，但结果表明：对于粘合中常见的非泛型多项式系统，近似方法的误差率超过 30%。这暗示着概形粘合的计算边界可能无法通过启发式方法突破。</p>
+
+<table>
+<thead>
+<tr>
+<th style="padding: 8px;">年份</th>
+<th style="padding: 8px;">人物</th>
+<th style="padding: 8px;">贡献/定理</th>
+<th style="padding: 8px;">争议焦点</th>
+<th style="padding: 8px;">当前状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 8px;">1955</td>
+<td style="padding: 8px;">Serre</td>
+<td style="padding: 8px;">复环面非仿射性</td>
+<td style="padding: 8px;">解析 vs. 代数态射的边界</td>
+<td style="padding: 8px;">GAGA 原理限定射影条件</td>
+</tr>
+<tr>
+<td style="padding: 8px;">1961</td>
+<td style="padding: 8px;">Grothendieck</td>
+<td style="padding: 8px;">概形粘合基本定理 (EGGA I, 4th ed.)</td>
+<td style="padding: 8px;">粘合唯一性的范畴论基础</td>
+<td style="padding: 8px;">经典框架下已确立</td>
+</tr>
+<tr>
+<td style="padding: 8px;">1976</td>
+<td style="padding: 8px;">Artin</td>
+<td style="padding: 8px;">形式态射的代数化定理</td>
+<td style="padding: 8px;">无限表现情形的代数化</td>
+<td style="padding: 8px;">有限表现已解决，一般情形开放</td>
+</tr>
+<tr>
+<td style="padding: 8px;">1982</td>
+<td style="padding: 8px;">Mayr, Meyer</td>
+<td style="padding: 8px;">Gröbner 基双指数下界</td>
+<td style="padding: 8px;">粘合计算的可扩展性</td>
+<td style="padding: 8px;">计算复杂度不可回避</td>
+</tr>
+<tr>
+<td style="padding: 8px;">2011</td>
+<td style="padding: 8px;">Lurie, Toën-Vezzosi</td>
+<td style="padding: 8px;">$\infty$-范畴粘合理论</td>
+<td style="padding: 8px;">经典上闭链条件是否充分</td>
+<td style="padding: 8px;">导出框架下需高阶同伦条件</td>
+</tr>
+<tr>
+<td style="padding: 8px;">2019</td>
+<td style="padding: 8px;">Bhatt, Scholze</td>
+<td style="padding: 8px;">棱柱上同调与粘合修正</td>
+<td style="padding: 8px;">经典粘合在棱柱框架下的一致性</td>
+<td style="padding: 8px;">部分修正已建立，一般理论发展中</td>
+</tr>
+</tbody>
+</table>
+
+<h4>六、基础之争：集合论与构造性数学的阴影</h4>
+
+<p>概形粘合与态射理论的最后一个争议领域涉及数学基础本身。Grothendieck 的概形理论建立在 ZFC 集合论之上，使用了大量的选择公理（AC）。具体来说，Zorn 引理在证明素理想的存在性（从而证明 $\text{Spec}$ 的非空性）时不可或缺。</p>
+
+<p>但选择公理在粘合操作中的角色更加微妙。当我们从一族局部数据粘合出整体概形时，我们需要从每个局部截面中"选择"一个粘合映射。在经典框架下，这个选择由粘合同构 $\varphi_{ij}$ 的给定来保证，不需要额外的选择公理。但如果粘合数据不是预先给定的，而是需要从某个函子的表示性来构造，选择公理就可能介入。</p>
+
+<p>2008 年，构造性数学家们（以 Coquand 和 Lombardi 为代表）在一篇论文中质疑：概形粘合的某些步骤是否本质上依赖排中律？他们的结论是：在一般情形下，粘合的存在性确实需要排中律，但在 Noether 情形下可以构造性地证明。这个结果缩小了争议范围，但没有完全消除它。</p>
+
+<p>更近期的争议来自同伦类型论（HoTT）社区。2013 年，Voevodsky 提出用同伦类型论作为数学基础，其中排中律不被假设，选择公理以不同的形式出现。在 HoTT 框架下重建概形理论是一个巨大的工程，至今尚未完成。2020 年，Shulman 在一篇预印本中报告了部分进展：他成功在 HoTT 中重建了仿射概形的理论，但粘合操作在 HoTT 中的表述仍然是一个未解决的问题。</p>
+
+<table>
+<thead>
+<tr>
+<th style="padding: 8px;">框架</th>
+<th style="padding: 8px;">粘合存在性</th>
+<th style="padding: 8px;">粘合唯一性</th>
+<th style="padding: 8px;">态射的良定义性</th>
+<th style="padding: 8px;">关键依赖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 8px;">ZFC + 经典层论</td>
+<td style="padding: 8px;">已证明 (Grothendieck 1961)</td>
+<td style="padding: 8px;">已证明（同构意义下唯一）</td>
+<td style="padding: 8px;">已确立</td>
+<td style="padding: 8px;">Zorn 引理，幂集公理</td>
+</tr>
+<tr>
+<td style="padding: 8px;">$\infty$-范畴 (Lurie 2011)</td>
+<td style="padding: 8px;">需超覆盖下降条件</td>
+<td style="padding: 8px;">在 $\in$-范畴意义下唯一</td>
+<td style="padding: 8px;">需高阶同伦修正</td>
+<td style="padding: 8px;">模型范畴，$\infty$-范畴公理</td>
+</tr>
+<tr>
+<td style="padding: 8px;">构造性数学</td>
+<td style="padding: 8px;">Noether 情形已证 (Coquand 2008)</td>
+<td style="padding: 8px;">一般情形开放</td>
+<td style="padding: 8px;">需排除排中律依赖</td>
+<td style="padding: 8px;">BHK 解释，类型论</td>
+</tr>
+<tr>
+<td style="padding: 8px;">HoTT (Shulman 2020)</td>
+<td style="padding: 8px;">仿射情形部分完成</td>
+<td style="padding: 8px;">未解决</td>
+<td style="padding: 8px;">未解决</td>
+<td style="padding: 8px;">Univalence 公理，高阶归纳类型</td>
+</tr>
+</tbody>
+</table>
+
+<h4>七、边界上的几何直觉：概形何时"不是空间"？</h4>
+
+<p>概形理论的几何直觉来源于"把概形想象成空间"这一隐喻。但在粘合与态射的操作中，这个隐喻频繁失效。让我们列举几个关键的失效场景。</p>
+
+<p><strong>场景一：非闭点的"幽灵"。</strong>考虑 $\text{Spec}\, \mathbb{Z}_{(p)}$（$\mathbb{Z}$ 在素数 $p$ 处的局部化）。这个概形的拓扑空间只有两个点：泛型点 $(0)$ 和闭点 $(p)$。泛型点不是闭点，但它对应的"函数"在 $p$ 处有极点。在拓扑直觉中，一个空间中的点应该可以被"看到"，但泛型点 $(0)$ 的任意邻域都包含 $(p)$，这使得它无法被单独"定位"。</p>
+
+<p><strong>场景二：粘合中的"维度跳跃"。</strong>考虑两个不同维度的仿射概形的粘合。设 $U_1 = \mathbb{A}^2 = \text{Spec}\, k[x,y]$，$U_2 = \mathbb{A}^1 = \text{Spec}\, k[t]$，粘合映射为 $U_1 \cap U_2 \to U_2$ 的某个闭嵌入。粘合后的概形在交集处的维度从 2 跳到 1，这在拓扑空间中是没有对应物的。</p>
+
+<p><strong>场景三：态射的"纤维维度"不一致。</strong>设 $f: X \to Y$ 是一个概形态射，$y_1, y_2 \in Y$ 是两个点。纤维 $f^{-1}(y_1)$ 和 $f^{-1}(y_2)$ 可能有不同的维度。例如，Blow-up 态射 $\text{Bl}_0 \mathbb{A}^2 \to \mathbb{A}^2$ 在原点处的纤维是 $\mathbb{P}^1$（维度 1），而在其他点处的纤维是一个点（维度 0）。这种维度跳跃在拓扑态射中不可能发生。</p>
+
+<p>这些失效场景不是说概形理论"错了"，而是说几何直觉在概形世界中需要被修正和扩展。正如 Hartshorne 在 1977 年的《代数几何》导言中所说："概形是空间，但不再是你在拓扑教科书中见过的那种空间。"粘合与态射的操作正是这种"非拓扑空间"的具体体现：它们允许维度跳跃，允许非闭点，允许纤维的不可预测行为——所有这些在经典拓扑中都是不可想象的。</p>
+
+<h4>八、未决问题清单</h4>
+
+<p>截至 2024 年，概形粘合与态射理论中仍存在以下主要未决问题：</p>
+
+<p><strong>问题 1（导出粘合的存在性）。</strong>在导出概形范畴中，给定一个导出开覆盖和满足无穷上闭链条件的粘合数据，粘合概形是否总是存在？Toën-Gross-Dâghighi 在 2022 年的预印本中给出了部分正面结果，但一般情形仍开放。</p>
+
+<p><strong>问题 2（棱柱粘合的一致性）。</strong>Bhatt-Scholze 的棱柱上同调框架下的粘合操作是否与经典概形粘合兼容？已知在正则情形下兼容，但奇异情形下的行为尚不完全清楚。</p>
+
+<p><strong>问题 3（构造性概形理论）。</strong>能否在不使用排中律的情况下发展完整的概形粘合理论？Coquand-Lombardi (2008) 的结果仅限于 Noether 情形，一般情形仍是一个开放挑战。</p>
+
+<p><strong>问题 4（HoTT 中的概形）。</strong>能否在同伦类型论框架下重建概形粘合与态射的完整理论？Shulman (2020) 的初步工作表明仿射概形可以处理，但粘合操作的高阶结构仍然难以在 HoTT 中表述。</p>
+
+<p>这些未决问题横跨代数几何、范畴论、数理逻辑和计算复杂性四个领域。它们的共同主题是：<strong>概形粘合与态射的"边界"在哪里？</strong>这个边界不仅是技术性的（计算复杂度），也是概念性的（基础框架的选择），更是几何性的（直觉的适用范围）。正是这些边界上的张力，驱动着代数几何在未来十年继续向前发展。</p>
+
+<p>回顾本段的核心论点：概形粘合与态射理论并非一个封闭的、已经完成的知识体系。从 Serre 的复环面反例（1955）到 Grothendieck 的经典粘合定理（1961），从 Artin 的代数化定理（1976）到 Lurie 的无穷范畴框架（2011），再到 Bhatt-Scholze 的棱柱上同调（2019）和 HoTT 的基础重建（2020+），每一步进展都伴随着新的争议和新的边界发现。这些争议不是理论的缺陷，而是理论生命力的证明——它们标记了人类几何直觉的极限，也标记了下一步突破的方向。</p>

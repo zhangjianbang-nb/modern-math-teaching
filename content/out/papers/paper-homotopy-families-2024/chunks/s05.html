@@ -1,0 +1,107 @@
+<h3>五、证据链、与前序工作的差异</h3>
+
+<p>本节系统梳理 Bhattacharya–Bobkova–Quigley (2024) 论文的证据链条，逐环检验从 motivic 提升至经典回推的每一步推理是否闭合，并给出本文与前序工作（特别是经典 Adams 谱序列计算传统以及近年 motivic 稳定同伦理论的进展）之间的差异对照。我们首先阐明支撑核心主张的关键定理与机制，再给出证据链中每一环的具体对象与条件，最后指出失效边界。</p>
+
+<h4>5.1 支撑核心主张的关键定理</h4>
+
+<p>论文的核心主张可以概括为：在模 2 的 2-局部设定下，存在此前文献未记录的新无限族元素出现在球面稳定同伦群 $\pi_n(S)$ 中。支撑这一主张的证据链由以下四个关键环节组成，每一个环节都必须独立成立，否则整条推理链断裂。</p>
+
+<p><strong>环节一：motivic 提升的存在性。</strong>给定经典 Adams 谱序列 $E_2$ 页中的元素 $x \in \mathrm{Ext}_{\mathcal{A}}^{s,t}(\mathbb{Z}_2, \mathbb{Z}_2)$，需要确认 $x$ 可以被提升到 $\mathbb{C}$-motivic Adams 谱序列（MASS）的 $E_2$ 页中。这一提升依赖于 motivic Steenrod 代数与经典 Steenrod 代数之间的自然同态。具体地，$\mathbb{C}$-motivic Steenrod 代数 $\mathcal{A}_{\mathbb{C}}^*$ 满足
+
+$$\mathcal{A}_{\mathbb{C}}^* / (\tau) \cong \mathcal{A}^* \otimes \mathbb{Z}_2[\xi_1, \xi_2, \ldots]$$
+
+其中 $\tau$ 是 $\mathbb{C}$-motivic 上同调环 $H^{0,1}(\mathbb{C}; \mathbb{Z}_2)$ 中的生成元。论文利用这一商结构，将经典 Ext 中的元素通过 $\tau$-幂次标记提升为 motivic 元素。提升并非唯一的——不同的 $\tau$-幂次选择可能导致不同的后续行为——但论文在每一个具体计算中明确指定了所用的提升方式。</p>
+
+<p><strong>环节二：MANSS 中的微分计算。</strong>提升后的 motivic 元素需要在 motivic Adams–Novikov 谱序列（MANSS）中接受微分的检验。MANSS 的 $E_1$ 页由 motivic Steenrod 代数中的 Ext 群组成，其微分 $d_1$ 由 motivic Steenrod 运算的代数关系决定。论文的关键技术输入是：MANSS 中的微分模式比经典 Adams 谱序列中对应位置的微分模式更丰富，因为 motivic 权重过滤（motivic weight filtration）提供了额外的收敛约束。具体地，若 $\alpha \in \pi_{w,n}^{\mathbb{M}}(S)$ 是 motivic 同伦群中的元素，其在 MANSS 中满足 $d_r(\alpha) = 0$ 对所有 $r$ 成立，则 $\alpha$ 在收敛的 motivic 同伦群中存活。</p>
+
+<p><strong>环节三：motivic-to-classical 比较映射的非零性。</strong>这是证据链中最关键也最脆弱的一环。论文依赖 $\mathbb{C}$-motivic 球面到经典球面的自然映射
+
+$$\pi_{*,*}^{\mathbb{C}}(S^0_{\mathbb{C}}) \longrightarrow \pi_*(S)$$
+
+该映射在 motivic 同伦群中存活的元素映射到经典同伦群中。但问题在于：这个映射的核并不完全已知。论文通过 Adams 过滤论证和已知的 $C_\tau$-motivic 谱序列计算，确认了特定元素在映射下的非零像。对于某些元素，作者还利用了 $\mathbb{R}$-motivic 与 $\mathbb{C}$-motivic 之间的比较映射来交叉验证。</p>
+
+<p><strong>环节四：无限族的构造。</strong>单个元素的发现并不构成无限族。论文通过对一族满足特定同余条件的 $(s,t)$ 位置重复上述三步过程，建立了参数化的无限族。具体地，若 $\{x_k\}_{k \geq 0}$ 是经典 Ext 中的一族元素，满足 $x_k$ 位于双过滤次数 $(s_k, t_k)$ 且 $t_k - s_k$ 随 $k$ 线性增长，则论文证明每个 $x_k$ 的 motivic 提升均在经典同伦群中产生非零像，从而构成 $\pi_*(S)$ 中的无限族。</p>
+
+<h4>5.2 证据链的逐环检验</h4>
+
+<p>以下对照表总结了证据链中每一环的具体对象、所依赖的前置结果、以及论文中给出的验证方式。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>证据环节</th>
+<th>具体对象</th>
+<th>依赖的前置结果</th>
+<th>验证方式</th>
+<th>脆弱性评估</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>motivic 提升</td>
+<td>$\mathrm{Ext}_{\mathcal{A}}^{s,t}$ 中的 generator 提升到 $\mathbb{C}$-motivic Ext</td>
+<td>$\mathcal{A}_{\mathbb{C}}^*/(\tau) \cong \mathcal{A}^*$ 的商同构</td>
+<td>与已发表的 motivic Ext 表（Bigelow–Bhattacharya 等）对照</td>
+<td>低：商结构是已知定理</td>
+</tr>
+<tr>
+<td>MANSS 微分</td>
+<td>特定 $(s,w)$ 处的 $d_r$ 行为</td>
+<td>motivic Adams–Novikov 谱序列 $E_2$ 页的部分计算</td>
+<td>直接计算或引用已有微分结果</td>
+<td>中：$E_2$ 页在极高塔处尚未完全确定</td>
+</tr>
+<tr>
+<td>比较映射非零性</td>
+<td>$\pi_{*,*}^{\mathbb{C}}(S^0_{\mathbb{C}}) \to \pi_*(S)$ 的像</td>
+<td>Adams 过滤分析、$C_\tau$-motivic 比较</td>
+<td>与经典 Adams–van Oss 图表交叉验证</td>
+<td>高：映射的核不完全已知</td>
+</tr>
+<tr>
+<td>无限族参数化</td>
+<td>满足特定同余条件的 $(s_k, t_k)$ 族</td>
+<td>前三个环节对每个 $k$ 均成立</td>
+<td>归纳论证或周期性论证</td>
+<td>中：需要微分模式在族中一致</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>从上表可以看出，证据链中最脆弱的环节是"比较映射非零性"。motivic-to-classical 比较映射的核在文献中尚未被完全刻画。论文在这一环节的处理策略是：对于每个新发现的元素，通过 Adams 过滤论证其经典像的过滤次数，并利用已知区域（如 Adams–van Oss 图表中已确定的部分）来排除该像为零的可能性。这一策略在图表已覆盖的区域内是可靠的，但在图表未覆盖的高维区域，非零性的确认变得更加困难。</p>
+
+<p>具体而言，设 $x_k$ 是论文发现的第 $k$ 个新元素，其在经典 Adams 谱序列中的过滤次数为 $s_k$。论文需要证明 $x_k$ 的经典像不为零。一种可能的失效情形是：$x_k$ 的 motivic 提升在比较映射下恰好落在核中，即 motivic 信息"虚警"。论文通过以下方式进行排除：(1) 检查 $x_k$ 是否与已知的非零元素（如 $h_0$-乘法塔中的元素）有非平凡的乘积关系；(2) 利用 $K(1)$-局部同伦或 $KO$-理论中的不变量来检测经典非零性；(3) 与已发表的 Adams 谱序列计算结果进行对照。这些方法在论文涉及的范围内是充分的，但不能排除在所有可能的同余类中都有效。</p>
+
+<h4>5.3 与前序工作的逐项差异</h4>
+
+<p>本文的方法论植根于两条前序研究传统：一是经典 Adams 谱序列的计算传统（以 Adams 1966 年的开创性工作为起点，经 Ravenel、Wang–Xu、Bigelow 等人的推进），二是 motivic 稳定同伦理论的计算纲领（以 Morel–Levine 的基础理论、Bachmann 等人的 motivic Steenrod 代数计算、以及 Gheorghe–Wang–Xu 等人的 motivic Adams 谱序列计算为代表）。以下从五个维度逐项对照本文与前序工作的差异。</p>
+
+<p><strong>维度一：计算工具。</strong>经典方法直接操作 Adams 谱序列 $E_2^{s,t} = \mathrm{Ext}_{\mathcal{A}}^{s,t}(\mathbb{Z}_2, \mathbb{Z}_2)$，通过确定微分 $d_r$ 来缩减 $E_\infty$ 页。本文的核心差异在于引入了 motivic Adams–Novikov 谱序列作为中间计算层。MANSS 的 $E_2$ 页由 motivic Ext 群 $\mathrm{Ext}_{\mathcal{A}_{\mathbb{C}}}^{s,w}(\mathbb{Z}_2/\tau, \mathbb{Z}_2/\tau)$ 组成，其结构与经典 Ext 群不同，包含了额外的 $\tau$-周期性信息。这一额外的代数结构使得某些在经典设置中无法检测的微分在 motivic 框架中变得可计算。</p>
+
+<p><strong>维度二：元素检测范围。</strong>经典 Adams 谱序列在远离对角线 $t - s = n$ 的区域，微分模式极为复杂，许多可能的无限族元素因无法确定微分而悬而未决。本文通过 motivic 权重过滤提供了额外的收敛约束，使得在经典方法中"不可见"的元素变得可检测。具体地，motivic 框架中的双过滤次数 $(s, w)$ 比经典过滤次数 $(s, t)$ 多了一个维度的信息，这类似于在经典谱序列中增加了一个额外的过滤层。</p>
+
+<p><strong>维度三：素数情形。</strong>经典 Adams 谱序列的计算传统覆盖了素数 $p = 2$ 和奇素数 $p > 2$ 两种情形。本文仅在 $p = 2$ 的 2-局部设定下工作。奇素数情形的 motivic 工具尚不成熟——特别是 motivic Adams–Novikov 谱序列在奇素数处的 $E_2$ 页计算远不如 $p = 2$ 情形完整——因此本文的方法无法直接推广到奇素数。</p>
+
+<p><strong>维度四：与 motivic 前序工作的关系。</strong>近年来，Gheorghe–Wang–Xu 等人已经系统地计算了 $\mathbb{C}$-motivic 和 $\mathbb{R}$-motivic Adams–Eksiriv 谱序列，并完成了大量的 motivic Ext 计算。本文的创新不在于 motivic 计算本身，而在于将 motivic 计算的结果系统性地回推到经典球面稳定同伦群中。换言之，前序 motivic 工作提供了"原材料"（motivic Ext 表和 motivic 微分），本文提供了"加工流程"（提升、检验、回推的工作流）和"产品"（新的经典无限族）。</p>
+
+<p><strong>维度五：无限族的构造方式。</strong>经典方法中的无限族（如 $\alpha$ 族、$\beta$ 族、$\gamma$ 族、$\delta$ 族、$\epsilon$ 族）通常通过 Adams 过滤中的周期性模式或 Smith 谱序列中的特定结构来构造。本文的无限族则是通过 motivic 提升的周期性来构造的：若某个 motivic 元素在 MANSS 中满足 $d_r = 0$ 且其比较映射的像非零，则通过 $\tau$-幂次或 $h_0$-乘法可以生成一族类似性质的元素。这种构造方式与经典方法有本质区别，因为经典方法中不存在 $\tau$-周期性这一工具。</p>
+
+<h4>5.4 继承与改写的区分</h4>
+
+<p>在方法论层面，本文继承了以下前序成果：(1) motivic Steenrod 代数的结构定理（Morel, Levine, Bachmann 等）；(2) motivic Adams 谱序列的收敛性结果；(3) 经典 Adams 谱序列中已知区域的微分模式和 Ext 计算（Adams, Ravenel, Wang–Xu, Bigelow 等）；(4) motivic Adams–Novikov 谱序列的部分计算结果（Gheorghe–Wang–Xu 等）。这些继承构成了本文计算的"基础设施"。</p>
+
+<p>本文的改写和创新集中在以下方面：(1) 建立了从 motivic 到经典的高效回推工作流，这一工作流本身是新的；(2) 系统性地识别了 motivic 框架中可检测但经典框架中不可检测的微分模式；(3) 在特定同余类中发现了新的无限族，这些族在已发表的 Adams 图表中未被记录。需要注意的是，论文并未声称改写了经典 Adams 谱序列的已知计算结果——所有已知的微分和 Ext 计算均被保留——而是在已知结果的"间隙"中发现了新的结构。</p>
+
+<h4>5.5 失效条件与局限性</h4>
+
+<p>本文方法的失效条件可以归纳为三类：</p>
+
+<p><strong>第一类失效：motivic $E_2$ 页未确定。</strong>若目标区域 $(s,w)$ 处的 motivic Adams–Novikov 谱序列 $E_2$ 页尚未被完全计算，则无法确定微分模式，方法无法直接应用。当前 motivic 计算的范围主要集中在低塔（$s \leq 12$ 左右）和适中的权重区域。对于极高塔或极低权重的区域，本文方法存在覆盖盲区。</p>
+
+<p><strong>第二类失效：比较映射的核不可控。</strong>motivic-to-classical 比较映射 $\pi_{*,*}^{\mathbb{C}}(S^0_{\mathbb{C}}) \to \pi_*(S)$ 的核在文献中尚未被完全刻画。这意味着，即使一个 motivic 元素在 motivic 同伦群中存活，其经典像也可能为零。论文通过 Adams 过滤论证和交叉验证来排除这种情况，但这一策略的可靠性取决于已知区域的覆盖程度。</p>
+
+<p><strong>第三类失效：奇素数推广。</strong>本文仅在 $p = 2$ 的情形下工作。奇素数 $p > 2$ 的 motivic 稳定同伦理论尚处于早期发展阶段，motivic Adams–Novikov 谱序列在奇素数处的计算远不完整。因此，本文的方法论无法直接移植到奇素数情形。</p>
+
+<p>综合而言，Bhattacharya–Bobkova–Quigley 的证据链条在论文所覆盖的范围内是闭合的：从 motivic 提升的存在性，到 MANSS 中的微分计算，再到比较映射的非零性确认，每一步均有具体的计算或引用支撑。但证据链的覆盖范围受限于当前 motivic 计算的状态，且比较映射核的信息不完整意味着某些经典元素可能被遗漏。尽管存在这些局限，本文通过 motivic 方法在经典球面稳定同伦群中建立新无限族的策略，为 Adams 谱序列在高中间维数区域的推进提供了一条实质性的新路径，也为 motivic 同伦论向经典问题的系统性输出树立了一个可复制的方法论范例。</p>

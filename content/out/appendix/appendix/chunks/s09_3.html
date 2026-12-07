@@ -1,0 +1,82 @@
+<h3>开放问题清单</h3>
+
+<h4>3. 边界、争议与现代发展</h4>
+
+<p>在前两部分中，我们梳理了若干核心开放问题的定义、起源与主要进展。本部分将聚焦于这些问题的边界条件——即在何种假设下已知结果成立、在何种条件下论证失效——以及围绕这些问题产生的学术争议和近年的现代发展。理解这些边界与争议，对于判断一个开放问题"究竟难在哪里"至关重要。</p>
+
+<p>我们以数论中的 Collatz 猜想（又称 $3n+1$ 问题）为例说明"失效条件"这一概念。该猜想断言：对任意正整数 $n$，重复执行"奇数则乘三加一，偶数则除以二"的操作，最终必到达 $1$。形式化地，定义映射</p>
+
+$$T(n) = \begin{cases} n/2, & \text{if } n \text{ is even}, \\ 3n+1, & \text{if } n \text{ is odd}. \end{cases}$$
+
+<p>猜想等价于：对一切 $n \geq 1$，存在某个 $k$ 使得 $T^k(n) = 1$。Terras（1976）证明了"几乎处处"收敛，即密度为一的正整数集合中，轨道最终会下降；更精确地，满足 $T^k(n) < n$ 的正整数 $n$ 的自然密度为 $1$。然而这一结果并不排除存在零密度例外集的可能性。Terras 的论证依赖于对同余类的统计计数：若 $n$ 在模 $2^k$ 下落在"好的"剩余类中，则平均而言轨道下降。但当 $n$ 恰好落在某些特殊同余类时，轨道可能先上升再下降，Terras 的方法对此无能为力。</p>
+
+<p>Contejee、Everett 与 Ulam 在 1978 年给出了一个相关的定量估计：定义总停时（total stopping time）为使得 $T^k(n) < n$ 成立的最小 $k$，则对所有 $n$，总停时关于 $\log n$ 的增长是有界的这一假设（称为停时猜想）至今未被证明。若停时猜想成立，则 Collatz 猜想立即得证。但停时猜想本身被认为至少同样困难。2019 年，Terence Tao 发表了一篇重要预印本，标题为"Everything naturally converges to infinity faster than any prescribed function"，他证明了：对任意发散至无穷的函数 $f: \mathbb{N} \to \mathbb{R}$，Collatz 轨道（经对数尺度变换后）在某种对数密度意义下最终增长快于 $f$。这一结果被广泛视为迄今最强的部分进展，但它并未解决猜想本身，因为它允许一个零密度的例外集存在。</p>
+
+<p>下表汇总了 Collatz 猜想及相关问题的关键边界结果：</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>研究者</th><th>结果</th><th>方法/工具</th><th>局限</th></tr>
+</thead>
+<tbody>
+<tr><td>1976</td><td>Terras</td><td>几乎处处收敛（密度 1）</td><td>同余类统计</td><td>不排除零密度例外</td></tr>
+<tr><td>1985</td><td>Wirsching</td><td>计算验证至 $2^{68}$</td><td>计算机穷举</td><td>有限验证不等于证明</td></tr>
+<tr><td>2019</td><td>Tao</td><td>对数密度意义下的发散性</td><td>熵梯度与对数密度</td><td>未排除零密度反例</td></tr>
+<tr><td>至今</td><td>——</td><td>停时猜想未解决</td><td>——</td><td>若成立则推出 Collatz</td></tr>
+</tbody>
+</table>
+
+<p>第二个重要的边界案例来自组合几何中的 Hadwiger–Nelson 问题。该问题询问：平面 $\mathbb{R}^2$ 的欧几里得色数 $\chi(\mathbb{R}^2)$ 的最小值是多少？这里"色数"是指将平面着色使得同色点之间距离恰好为 $1$ 的点对不存在时所需的最少颜色数。Wood（1991）证明了 $4 \leq \chi(\mathbb{R}^2) \leq 7$。下界的构造基于单位距离图的有限子图，需要证明该子图包含 $K_4$ 或存在色数为 $4$ 的性质；上界则来自平面的七色着色方案（将平面划分为直径小于 $1$ 的正六边形网格）。争议集中在下界：是否存在一个单位距离图，其色数严格大于 $4$？2018 年，Exoo 通过计算机搜索找到了一个 $382$ 个顶点的单位距离图，其色数至少为 $5$，这将下界提升至 $5$。但上界 $7$ 自 1961 年以来未被改进，也没有已知的理由表明 $6$ 或更少的颜色不够。</p>
+
+<p>第三个边界案例涉及解析数论中的黎曼猜想（Riemann Hypothesis, RH）。RH 断言 Riemann zeta 函数</p>
+
+$$\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$$
+
+<p>的所有非平凡零点的实部均为 $1/2$。这里需要明确"失效条件"：若 RH 不成立，则存在某个零点 $s_0 = \sigma_0 + it_0$ 满足 $\sigma_0 \neq 1/2$，这将导致素数计数函数 $\pi(x)$ 的误差项</p>
+
+$$|\pi(x) - \mathrm{li}(x)| \geq C \cdot x^{\sigma_0 - 1/2} / \log x$$
+
+<p>对某个正常数 $C$ 和无穷多个 $x$ 成立，从而打破素数分布的最佳正则性。换言之，RH 的"边界"在于：它精确地刻画了素数分布的最优误差界。任何关于 $\zeta(s)$ 零点分布的改进结果——例如证明"足够多的零点"位于临界线上——都会给出关于 $\pi(x)$ 的新信息。Iwaniec 与 Saks 在 2000 年代的工作表明，临界线上零点的比例至少为 $2/5$；后续改进至约 $5/12$（Pratt, Robles, Zeé, Zaharescu 等，2019–2020），但距离 $100\%$ 仍遥不可及。</p>
+
+<p>下表列出了与 RH 相关的几个"条件性结果"——即假设 RH 成立才能证明的定理，或假设 RH 不成立会产生矛盾的结果：</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>研究者</th><th>条件性结果</th><th>与 RH 的关系</th></tr>
+</thead>
+<tbody>
+<tr><td>1896</td><td>Hadwiger, de la Vallée Poussin</td><td>素数定理</td><td>等价于 RH 的一个方向（无零点区域推出 PNT）</td></tr>
+<tr><td>1901</td><td>von Koch</td><td>$|\pi(x) - \mathrm{li}(x)| = O(\sqrt{x} \log x)$</td><td>RH 成立的充要条件</td></tr>
+<tr><td>1976</td><td>Lehman</td><td>计算验证前 $2.5 \times 10^9$ 个零点在临界线上</td><td>数值证据，非证明</td></tr>
+<tr><td>2000</td><td>Iwaniec, Saks</td><td>临界线上零点比例 $\geq 2/5$</td><td>部分偏向 RH 的证据</td></tr>
+<tr><td>2019</td><td>Pratt 等</td><td>临界线上零点比例 $\geq 5/12$</td><td>改进了比例下界</td></tr>
+</tbody>
+</table>
+
+<p>接下来讨论几个存在重大争议的开放问题。第一个是 Continuum Hypothesis（CH，连续统假设）。CH 由 Cantor 在 1878 年提出，断言不存在基数严格介于自然数集的基数 $\aleph_0$ 与实数集的基数 $2^{\aleph_0}$ 之间的集合。Gödel（1940）证明了 CH 与 ZFC 公理系统的一致性（即 CH 不可被否证），Cohen（1963）发明了力迫法（forcing）并证明了 CH 的独立性（即 CH 不可被证明）。从现代集合论的视角看，CH 的"真"与否取决于我们选择哪组公理。Woodin 在 2010 年代提出了"最终真"（ultimately true）的概念，试图通过内模型理论和大基数公理来确定 CH 的真值。他的"终极-$L$ 猜想"若成立，将蕴含 CH 的一个特定答案。但这一纲领尚未获得数学界的广泛接受，争议的核心在于：大基数公理是否具有足够的"直观确定性"来裁决 CH。</p>
+
+<p>第二个争议性问题是关于 Langlands 纲领的适用范围与极限。Langlands 纲领试图将数论与表示论统一在一个广泛的互反性猜想框架之下。具体而言，对于数域 $F$ 上的 Galois 表示 $\rho: \mathrm{Gal}(\bar{F}/F) \to {}^L G$（其中 ${}^L G$ 是对偶群），纲领预言存在一个对应的自守表示 $\pi$，使得 $L$ 函数和 $\epsilon$ 因子相匹配。V. Lafforgue 在 2002 年证明了几何 Langlands 猜想的函数域情形，而 Ngô Bao Châu 在 2010 年代通过"基本引理"（fundamental lemma）的完整证明，为数域上的 Langlands 对应中的迹公式方法扫清了关键障碍。然而，一个根本性的争议在于：Langlands 纲领是否能被"完全证明"，还是说其中某些部分本质上不可判定？例如，对于一般的 Reductive 群 $G$，局部 Langlands 对应（local Langlands correspondence）仅在 $G = \mathrm{GL}_n$ 时被完全建立（通过 Harris–Taylor, Henniart 等人的工作）。对于经典的例外群如 $G_2$、$F_4$、$E_8$，局部 Langlands 对应仍然是一个完全开放的领域。</p>
+
+<p>第三个争议涉及计算复杂性理论中的 P vs NP 问题。该问题询问：是否存在多项式时间算法能够解决所有 NP 问题？形式化地，若 $\mathbf{P} = \mathbf{NP}$，则对任意语言 $L \in \mathbf{NP}$，存在图灵机 $M$ 在多项式时间内判定 $L$。Gödel 在 1956 年致 von Neumann 的信中已意识到这一问题的重要性。Cobham（1965）与 Edmonds（1965）独立确立了"多项式时间"作为有效计算的正确定义。尽管存在大量部分结果（如 IP = PSPACE 由 Shamir 在 1992 年证明，MIP = NEXP 由 Babai, Fortnow, Lund 在 1991 年证明），P vs NP 本身至今悬而未决。</p>
+
+<p>争议的焦点之一是：P vs NP 是否是一个"独立于 ZFC"的命题？Ben-David 与 Halevi（2008）论证了这种可能性，指出存在某些相对化的障碍（relativization barriers）——即 Baker、Gill 与 Solovay（1975）的经典结果——表明纯对角化方法无法解决 P vs NP。这意味着任何证明都必须使用"非相对化"技术，而目前已知的所有非相对化技术（如代数化方法，由 Aaronson 与 Wigderson 在 2008 年系统阐述）尚不足以突破现有壁垒。另一个争议是关于"自然证明障碍"（naturalization barrier）：Razborov 与 Rudich（1997）证明，任何"自然"的组合证明方法都不能将 P vs NP 与电路下界分离，除非密码学单向函数不存在。这一结果暗示，证明 $\mathbf{P} \neq \mathbf{NP}$ 可能需要本质上新的数学思想。</p>
+
+<p>下表总结了 P vs NP 问题中的关键障碍及其含义：</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>研究者</th><th>障碍类型</th><th>内容</th><th>影响</th></tr>
+</thead>
+<tbody>
+<tr><td>1975</td><td>Baker, Gill, Solovay</td><td>相对化障碍</td><td>存在预言机 $A$ 使 $\mathbf{P}^A = \mathbf{NP}^A$，也存在 $B$ 使 $\mathbf{P}^B \neq \mathbf{NP}^B$</td><td>排除对角化方法</td></tr>
+<tr><td>1997</td><td>Razborov, Rudich</td><td>自然化障碍</td><td>自然证明不能分离 P 与 NP，除非单向函数不存在</td><td>排除组合/自然证明</td></tr>
+<tr><td>2008</td><td>Aaronson, Wigderson</td><td>代数化障碍</td><td>将自然化推广为代数化，覆盖更广的证明技术</td><td>进一步限制方法</td></tr>
+<tr><td>2010</td><td>Gasarch</td><td>算术化</td><td>提出算术化框架，证明其可绕过自然化障碍</td><td>指明可能方向</td></tr>
+</tbody>
+</table>
+
+<p>现代发展方面，值得特别提及的是"几何化"方法对多个开放问题的影响。在数论领域，Scholze 与 Fargues 在 2020 年代发展的"几何 Langlands 纲领"（又称 Fargues–Scholze 纲领）利用局部 Shimura 簇的 $p$-adic 几何（具体地，是 perfectoid 空间与弹道栈的层论）来构造局部 Langlands 对应。这一方法已经在某些情形下给出了全新的证明路径，但其完整范围仍在活跃发展中。在组合学领域，Ellenberg 与 Gijswijt（2017）利用 Croot–Lev–Ulam 多项式方法，给出了 cap set 问题的指数界改进，这一技术后来被 Blasiak 等人扩展到无三项算术级数问题的上界改进。这些发展表明，跨领域的技术迁移往往是解决长期开放问题的关键突破口。</p>
+
+<p>最后，我们列出当前开放问题清单中若干条目的"现代状态"总结。对于每个问题，我们标注其当前的最佳已知结果、主要障碍的类型以及近期的关键进展年份。这一总结旨在为读者提供一个实用的"问题地图"，帮助判断哪些方向可能近期取得突破，哪些方向仍需要根本性的新概念。</p>
+
+<p>具体而言，Collatz 猜想的现代状态可概括为：计算验证已达 $2^{68}$ 以上（Barina, 2019），理论上的最佳部分结果来自 Tao（2019）的对数密度定理，主要障碍是缺乏对轨道行为的结构性控制。Hadwiger–Nelson 问题的状态为：界为 $5 \leq \chi(\mathbb{R}^2) \leq 7$（下界由 Exoo 2018 更新），主要障碍是上界的几何构造缺乏灵活性。黎曼猜想的状态为：零点验证已达高度 $3 \times 10^{12}$（Gourdon, 2004），临界线上零点比例约 $5/12$，主要障碍是缺乏对 $L$ 函数族的谱理论控制。P vs NP 的状态为：三大障碍（相对化、自然化、代数化）均未被绕过，算术化方法（Gasarch 2010）被认为是最有希望的方向之一，但目前尚无实质性突破。这些问题的共同特征是：它们都"差一个关键想法"——而这个想法，可能需要等待新的数学语言或新的几何直觉的诞生。</p>

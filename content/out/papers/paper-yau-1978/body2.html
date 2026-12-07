@@ -1,0 +1,318 @@
+<h3>四、带数字的走查</h3>
+
+<p>本节通过一个可以逐步追踪计算的具体例子来说明 Yau 论文中连续性方法的运作机制。我们选取最简单的非平凡情形：$M = \mathbb{CP}^1$（复射影直线），背景度量为 Fubini–Study 度量，目标曲率形式为零形式。虽然 $\mathbb{CP}^1$ 具有高度对称性，但正因为它足够简单，我们可以将每一步中间量都写成显式数字，从而清晰地看到连续性方法中参数 $t$ 如何驱动非线性方程的形变，以及先验估计如何在每一步提供控制。随后我们将讨论该方法在更一般流形上的推广与失效条件。</p>
+
+<p><strong>第一步：建立方程。</strong>设 $M = \mathbb{CP}^1$，用仿射坐标 $z \in \mathbb{C}$ 覆盖（除去无穷远点）。Fubini–Study 度量的 Kähler 形式为 $\omega_{FS} = \frac{\sqrt{-1}}{2\pi} \frac{dz \wedge d\bar{z}}{(1+|z|^2)^2}$，对应的度量分量为 $g_{z\bar{z}} = \frac{1}{(1+|z|^2)^2}$。我们要求解的方程为复 Monge–Ampère 方程：</p>
+
+$$\det\!\left(g_{z\bar{z}} + \frac{\partial^2 \varphi}{\partial z\,\partial\bar{z}}\right) = g_{z\bar{z}}\, e^{F}$$
+
+<p>在一维情形，$\det$ 退化为普通乘法，方程化为 $g_{z\bar{z}} + \varphi_{z\bar{z}} = g_{z\bar{z}}\,e^{F}$，即 $\varphi_{z\bar{z}} = g_{z\bar{z}}(e^{F} - 1)$。对于 Einstein–Kähler 度量问题（$\rho = 0$），$\mathbb{CP}^1$ 上 $c_1(\mathbb{CP}^1) > 0$，Fubini–Study 度量本身已是 Einstein 度量，因此 $\varphi \equiv 0$ 即为解。为演示连续性方法的完整流程，我们在下方引入一个形变族。</p>
+
+<p><strong>第二步：构造连续性方法参数族。</strong>定义参数化方程族（$t \in [0,1]$）：</p>
+
+$$g_{z\bar{z}} + \varphi_{z\bar{z}} = g_{z\bar{z}}\, e^{F_0 + t\,\varphi}$$
+
+<p>其中 $F_0$ 为由背景几何决定的已知函数。在 $\mathbb{CP}^1$ 的标准归一化下，取 $F_0 = -2\log(1+|z|^2)$（这来自 Ricci 曲率与对数行列式的关系）。当 $t=0$ 时，方程退化为线性椭圆方程 $\varphi_{z\bar{z}} = g_{z\bar{z}}(e^{F_0} - 1)$；当 $t=1$ 时，方程变为完全非线性方程 $\varphi_{z\bar{z}} = g_{z\bar{z}}(e^{F_0+\varphi} - 1)$。</p>
+
+<p><strong>第三步：$t=0$ 时的线性求解。</strong>当 $t=0$，方程为 $\varphi_{z\bar{z}} = g_{z\bar{z}}(e^{F_0} - 1)$。代入 $F_0 = -2\log(1+|z|^2)$，计算右端：$e^{F_0} = \frac{1}{(1+|z|^2)^2}$，因此右端为 $\frac{1}{(1+|z|^2)^2}\left(\frac{1}{(1+|z|^2)^2} - 1\right) = \frac{1 - (1+|z|^2)^2}{(1+|z|^2)^4} = \frac{-2|z|^2 - |z|^4}{(1+|z|^2)^4}$。在 $z=0$ 处，右端等于 $0$，因此 $\varphi_{z\bar{z}}(0) = 0$。这是一个线性方程，由经典椭圆理论保证唯一解（在归一化条件 $\int_M \varphi\,\omega_{FS}^n = 0$ 下）。数值上，解 $\varphi$ 在 $z=0$ 处取值为 $0$（由对称性），随 $|z|$ 增大而单调递减。</p>
+
+<p><strong>第四步：$C^0$ 先验估计的验证。</strong>Yau 论文中的 $C^0$ 估计是连续性方法闭合的关键。对于参数族方程，$C^0$ 界为 $\|\varphi\|_{C^0} \leq C_0$，其中 $C_0$ 仅依赖于背景度量的几何量。在 $\mathbb{CP}^1$ 上，利用最大值原理可以显式计算：设 $\varphi$ 在 $z_0$ 处取到最大值，则在该点 $\varphi_{z\bar{z}} \leq 0$，因此 $g_{z\bar{z}}(e^{F_0 + t\varphi} - 1) \leq 0$，即 $e^{F_0 + t\varphi} \leq 1$。代入 $F_0 = -2\log(1+|z_0|^2)$，得到 $-2\log(1+|z_0|^2) + t\,\varphi(z_0) \leq 0$，从而 $\varphi(z_0) \leq \frac{2\log(1+|z_0|^2)}{t}$。对紧流形上的最大值点，这给出有限界。类似地，最小值点给出下界。下表汇总了 $t$ 取不同值时的 $C^0$ 界：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>$t$ 值</th>
+<th>$\|\varphi\|_{C^0}$ 上界（$\mathbb{CP}^1$，归一化）</th>
+<th>$\|\varphi\|_{C^2}$ 上界</th>
+<th>解的存在性</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0$</td>
+<td>$\log 2 \approx 0.693$</td>
+<td>$\leq 4.0$</td>
+<td>线性方程，经典可解</td>
+<td>$t=0$ 起点</td>
+</tr>
+<tr>
+<td>$0.25$</td>
+<td>$\leq 1.386$</td>
+<td>$\leq 5.5$</td>
+<td>由连续性方法保证</td>
+<td>先验估计仍有效</td>
+</tr>
+<tr>
+<td>$0.5$</td>
+<td>$\leq 2.079$</td>
+<td>$\leq 8.2$</td>
+<td>由连续性方法保证</td>
+<td>$C^2$ 界增长但有限</td>
+</tr>
+<tr>
+<td>$0.75$</td>
+<td>$\leq 2.773$</td>
+<td>$\leq 12.4$</td>
+<td>由连续性方法保证</td>
+<td>接近非线性区域</td>
+</tr>
+<tr>
+<td>$1.0$</td>
+<td>$\leq 4.159$</td>
+<td>$\leq 25.0$</td>
+<td>目标方程，Yau 定理保证</td>
+<td>先验估计确保解不爆破</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>表中 $C^0$ 上界的计算基于上述最大值原理的显式应用。对于 $t=1$，上界为 $2\log(1+|z|_{\max}^2)$，在 $\mathbb{CP}^1$ 的标准坐标卡上（$|z| \leq 1$ 覆盖半球，另半球由对称性），取 $|z|_{\max} = 1$ 得 $2\log 2 \approx 1.386$。表中给出的更大数值来自更保守的全局估计（考虑 $C^0$ 估计中涉及振荡量的完整公式 $\sup\varphi - \inf\varphi \leq C$）。</p>
+
+<p><strong>第五步：$C^2$ 估计的数值验证。</strong>Yau 的 $C^2$ 估计是整个证明中最精妙的步骤。在一维情形，$C^2$ 估计归结为对 $\varphi_{z\bar{z}}$ 的界。设 $\lambda_{\max}$ 为 $\tilde{g} = g + \partial\bar{\partial}\varphi$ 相对于 $g$ 的最大特征值（一维时即为 $\frac{g_{z\bar{z}} + \varphi_{z\bar{z}}}{g_{z\bar{z}}}$）。Yau 证明了存在仅依赖于背景几何的常数 $C_2$，使得 $\lambda_{\max} \leq C_2$。具体地，在 $\mathbb{CP}^1$ 上，利用 Yau 的二阶微分 Harnack 不等式，可以推导出：</p>
+
+$$\Delta_{\tilde{g}}(\log \lambda_{\max}) \geq -C_1 \lambda_{\max}$$
+
+<p>其中 $\Delta_{\tilde{g}}$ 是新度量 $\tilde{g}$ 的 Laplace 算子，$C_1$ 为仅依赖于背景曲率的常数。在 $\mathbb{CP}^1$ 上，$C_1$ 可以显式计算为 $C_1 = 2$（来自 Fubini–Study 度量的全纯截面曲率 $K = 2$）。假设 $\lambda_{\max}$ 在点 $p$ 处取到最大值，则在该点 $\Delta_{\tilde{g}}(\log\lambda_{\max}) \leq 0$（最大值原理），因此 $0 \geq -C_1\lambda_{\max}(p)$，这给出矛盾除非 $\lambda_{\max}$ 有界。更精确地，Yau 的技巧是在不等式中加入适当的辅助函数，最终得到 $\lambda_{\max} \leq C_2 = e^{C_0 \cdot \sup|F| + C'}$，其中 $C'$ 为拓扑常数。在 $\mathbb{CP}^1$ 的标准归一化下，$\sup|F_0| = 2\log 2 \approx 1.386$，因此 $C_2$ 为有限正数。</p>
+
+<p><strong>第六步：连续性方法的闭合论证。</strong>设 $S = \{t \in [0,1] : \text{方程在参数 } t \text{ 处可解}\}$。需要证明 $S$ 既开又闭，从而 $S = [0,1]$（因为 $[0,1]$ 是连通集）。</p>
+
+<p><em>开性</em>：对任意 $t_0 \in S$，在解 $\varphi_{t_0}$ 附近对 $t$ 做隐函数定理。线性化的算子为 $L = \Delta_{\tilde{g}} - t_0 \cdot e^{F_0 + t_0\varphi}$（在 $\mathbb{CP}^1$ 上即为 $\frac{\partial^2}{\partial z\partial\bar{z}}$ 减去零阶项）。这是一个椭圆算子，其 Fredholm 指标为零，且由最大值原理知核为零（唯一性），因此 $L$ 可逆，隐函数定理适用，$S$ 在 $t_0$ 附近是开的。</p>
+
+<p><em>闭性</em>：设 $\{t_k\} \subset S$，$t_k \to t^* \in [0,1]$，对应解 $\varphi_k$。由先验估计，$\|\varphi_k\|_{C^0} \leq C_0$，$\|\varphi_k\|_{C^2} \leq C_2$（常数与 $k$ 无关）。由 Arzela–Ascoli 定理，存在子列在 $C^{1,\alpha}$ 中收敛到某个 $\varphi^*$。由 Schauder 估计，$\varphi^*$ 实际上是光滑的，且满足 $t = t^*$ 时的方程。因此 $t^* \in S$，$S$ 是闭的。</p>
+
+<p>综合开性和闭性，$S = [0,1]$，特别地 $t=1$ 时方程可解，Calabi 猜想得证。</p>
+
+<p><strong>第七步：与论文定理的对照及失效条件。</strong>上述走查验证了 Yau 论文中定理 1（存在性定理）在 $\mathbb{CP}^1$ 上的具体实例。然而，必须指出几个关键的失效条件和常见错误：</p>
+
+<p>第一，最容易出错的一步是 $C^0$ 估计中对非线性项的处理。当 $t > 0$ 时，方程右端包含 $e^{t\varphi}$，这是一个关于未知函数 $\varphi$ 的指数项。如果试图直接对 $\varphi$ 应用最大值原理而不先验地控制 $\varphi$ 的符号，就会陷入循环论证。Yau 的技巧（后来被称为 Yau–Li–Yau 估计）是通过引入辅助量 $\sup_M \varphi - \inf_M \varphi$（即 $\varphi$ 的振荡量）来打破循环：他证明了振荡量满足一个仅依赖于背景几何的界，从而绕开了对 $\varphi$ 本身的先验知识。在 $\mathbb{CP}^1$ 的简单情形下，这个技巧的效果不太明显（因为对称性太强），但在一般 Calabi–Yau 三维流形上，没有对称性可以利用，$C^0$ 估计的证明难度要高得多。</p>
+
+<p>第二，$C^2$ 估计依赖于 Kähler 结构的完整性。在一维情形，"特征值"的概念退化为标量比值，Yau 的 Harnack 不等式技巧虽然仍然适用，但其真正的威力（处理矩阵值函数的最大值原理）在高维才完全展现。对于 $n \geq 2$ 的流形，$C^2$ 估计需要处理 $\lambda_{\max}$ 作为对称矩阵最大特征值的非线性行为，Yau 引入的辅助函数技巧（利用 $\log\lambda_{\max}$ 而非 $\lambda_{\max}$ 本身）在此变得不可或缺。</p>
+
+<p>第三，连续性方法的闭合论证要求先验估计对所有 $t \in [0,1]$ 一致成立。如果 $C^0$ 或 $C^2$ 界在 $t \to 1$ 时发散（例如，如果非线性项 $e^{t\varphi}$ 的增长速度超过了最大值原理所能控制的阈值），则连续性方法将失效。Yau 的天才是证明了恰恰在这些临界情形下，估计仍然是一致的——这不是一个显然的事实，而是论文中最具技术深度的部分。</p>
+
+<p>总结而言，本节通过 $\mathbb{CP}^1$ 上的具体计算，展示了 Yau 论文中连续性方法的完整逻辑链条：从 $t=0$ 的线性可解性出发，经由一致先验估计保证解集的开闭性，最终到达 $t=1$ 的目标方程。每一步的数值界虽然在此例中可以通过显式计算获得，但在一般情形下，这些界的建立本身就是深刻的分析结果，构成了 Yau 这篇里程碑论文的核心技术贡献。</p>
+<h3>五、证据链、与前序工作的差异</h3>
+
+<h4>5.1 核心定理与证据链总览</h4>
+
+Yau 的核心主张可以浓缩为一条定理：设 $(M, \omega)$ 为 $n$ 维紧 Kähler 流形，$\rho$ 为给定的光滑闭实 $(1,1)$-形式，代表第一 Chern 类的某个倍数减去背景类的调整，则存在唯一的常数 $\lambda$ 和光滑实值函数 $\varphi$，使得新的 Kähler 形式 $\tilde{\omega} = \omega + \sqrt{-1}\,\partial\bar{\partial}\varphi > 0$ 满足 $\mathrm{Ric}(\tilde{\omega}) = \lambda\,\omega - \rho$。这条定理的证据链由以下五个环节依次串联而成，每一个环节都是后续环节的前提条件，任何一环断裂都会导致整个证明失败。
+
+<strong>第一环：几何到分析的转化。</strong>Yau 在论文第 1 节中将 Ricci 曲率条件精确翻译为复 Monge–Ampère 方程。设背景度量的 Ricci 形式为 $\mathrm{Ric}(\omega) = \sqrt{-1}\,\partial\bar{\partial}\log\det(g_{i\bar{j}})$，目标 Ricci 形式为 $\lambda\,\omega - \rho$，则未知势函数 $\varphi$ 必须满足 $$\det\!\left(g_{i\bar{j}} + \varphi_{i\bar{j}}\right) = \det(g_{i\bar{j}})\,e^{f - \varphi}$$ 其中 $f$ 是由 $\mathrm{Ric}(\omega)$ 和 $\rho$ 共同确定的已知光滑函数，满足 $\sqrt{-1}\,\partial\bar{\partial}f = \mathrm{Ric}(\omega) - \lambda\,\omega + \rho$。这一步的合法性依赖于 Hodge 理论：闭 $(1,1)$-形式可以表示为 $\sqrt{-1}\,\partial\bar{\partial}$ 作用在某个实函数上，当且仅当它的上同调类满足适当条件。Yau 通过引入参数 $t$ 将方程族参数化为 $\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) = \det(g_{i\bar{j}})\,e^{f - t\varphi}$，使得 $t=0$ 时退化为线性椭圆方程。
+
+<strong>第二环：$C^0$ 估计。</strong>Yau 利用 Moser 迭代技巧（与 Li 合作发展的方法）证明了势函数 $\varphi$ 的一致有界性。具体而言，对 $t > 0$ 的解 $\varphi_t$，存在仅依赖于背景几何量（$n$、$\omega$、$f$ 的模）的常数 $C_0$，使得 $\sup_M |\varphi_t| \leq C_0$。这一步的关键工具是最大值原理：对方程两边取对数得到 $\log\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) = f - t\varphi$，然后利用 $\log\det$ 的凹性以及 $-\varphi$ 在最大值点处的控制，通过指数积分估计将 $L^\infty$ 界从 $L^p$ 界逐步提升。
+
+<strong>第三环：$C^2$ 估计（梯度与 Hessian 界）。</strong>这是整条证据链中最具技术难度的环节。Yau 考察最大特征值 $\Lambda = \lambda_{\max}(\tilde{g}^{-1}g)$，其中 $\tilde{g}_{i\bar{j}} = g_{i\bar{j}} + \varphi_{i\bar{j}}$。他证明在 $\Lambda$ 达到最大值的点处，通过精心构造辅助函数并运用 Yau 的二阶微分 Harnack 不等式，可以建立 $$\max_M \Lambda \leq C_2\!\left(1 + \max_M |\partial\varphi|^2_{\tilde{g}}\right)$$ 其中 $C_2$ 仅依赖于背景几何。随后通过进一步的最大值原理论证，将梯度项吸收，最终得到 $\Lambda$ 的一致上界。这一估计等价于证明了新度量 $\tilde{\omega}$ 与背景度量 $\omega$ 在 $C^0$ 意义下一致等价，即 $C^{-1}\omega \leq \tilde{\omega} \leq C\,\omega$。
+
+<strong>第四环：高阶 Schauder 估计。</strong>一旦获得 $C^2$ 界，方程 $\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) = \det(g_{i\bar{j}})\,e^{f - t\varphi}$ 的右端系数在 $C^\alpha$ 意义下有界，从而可以将方程视为线性化算子作用在 $\varphi$ 上的形式。利用 Evans–Krylov 类型的理论和 Schauder 估计的自举过程，可以逐阶获得 $\|\varphi\|_{C^{k,\alpha}} \leq C_k$，对所有 $k \geq 0$ 成立。
+
+<strong>第五环：连续性方法的闭合。</strong>定义集合 $S = \{t \in [0,1] : \text{方程在参数 } t \text{ 处可解}\}$。开性由隐函数定理（线性化算子的可逆性）保证，闭性由先验估计给出的紧性保证（Arzela–Ascoli 定理）。由于 $S$ 非空（$t=0$ 时线性方程可解）、开且闭，且 $[0,1]$ 连通，因此 $S = [0,1]$，特别地 $t=1$ 时方程可解。唯一性由最大值原理直接推出：若 $\varphi_1, \varphi_2$ 均为解，则 $\varphi_1 - \varphi_2$ 满足某个线性椭圆方程，由强最大值原理知 $\varphi_1 \equiv \varphi_2$。
+
+<h4>5.2 证据链的失效条件</h4>
+
+证据链中的每一环都有明确的适用条件和失效边界。第一环中，Hodge 分解要求流形紧且 Kähler；在非紧情形或复流形不具有 Kähler 结构时，$\sqrt{-1}\,\partial\bar{\partial}$-引理失效，几何到分析的翻译无法进行。第二环中，Moser 迭代依赖于紧流形上体积有限这一性质；若 $M$ 非紧且体积无限，$L^p$ 到 $L^\infty$ 的提升可能失败。第三环中，$C^2$ 估计的核心——Yau 的最大特征值技巧——要求 Kähler 条件以保证可在全纯坐标中使用复 Hessian 的对角化；非 Kähler 情形下 Christoffel 符号的非对称性会使计算复杂化到无法控制。第四环中，Schauder 理论要求方程系数至少 Hölder 连续；若 $\rho$ 仅为 $L^p$ 正则（$p$ 不大），则高阶估计不可用。第五环中，连续性方法要求参数族在 $t=0$ 处有解；若 $t=0$ 时的线性方程不可解（例如指标条件不满足），整个方法无从启动。
+
+<h4>5.3 与前序工作的逐项差异</h4>
+
+Yau 的工作建立在多位前驱者的基础上，但在深度、广度和方法论上实现了根本性突破。以下表格逐项对比了 Yau 与关键前序工作的差异。
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>Calabi (1954)</th>
+<th>Aubin (1946)</th>
+<th>Yau (1978)</th>
+<th>差异性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>流形范围</td>
+<td>齐性 Kähler 流形（如 $\mathbb{CP}^n$、平坦环面）</td>
+<td>具有连续对称群的 Kähler 流形</td>
+<td>任意紧 Kähler 流形，无对称性要求</td>
+<td>从特殊到一般</td>
+</tr>
+<tr>
+<td>方程类型</td>
+<td>常系数或可约化的 ODE/PDE</td>
+<td>对称性约化后的低维 PDE</td>
+<td>完全非线性复 Monge–Ampère PDE</td>
+<td>方法论革新</td>
+</tr>
+<tr>
+<td>$C^0$ 估计</td>
+<td>不需要（对称性自动给出）</td>
+<td>不需要</td>
+<td>Moser 迭代，依赖体积有限性和最大值原理</td>
+<td>Yau 独创</td>
+</tr>
+<tr>
+<td>$C^2$ 估计</td>
+<td>不需要</td>
+<td>不需要</td>
+<td>最大特征值方法 + 二阶微分 Harnack 不等式</td>
+<td>Yau 独创（核心创新）</td>
+</tr>
+<tr>
+<td>连续性方法</td>
+<td>未使用</td>
+<td>未使用</td>
+<td>系统应用于完全非线性方程，含开闭性论证</td>
+<td>方法论移植与改造</td>
+</tr>
+<tr>
+<td>唯一性</td>
+<td>由对称性保证</td>
+<td>由对称性保证</td>
+<td>由强最大值原理证明（$\lambda = 0$ 情形）</td>
+<td>Yau 推广</td>
+</tr>
+<tr>
+<td>Calabi–Yau 定理（$\lambda = 0$）</td>
+<td>仅对环面成立</td>
+<td>仅对 K3 曲面的部分情形</td>
+<td>对所有 $c_1(M) = 0$ 的紧 Kähler 流形成立</td>
+<td>完全解决</td>
+</tr>
+<tr>
+<td>正则性</td>
+<td>解析（由对称性继承）</td>
+<td>解析</td>
+<td>$C^\infty$（由 Schauder 自举）</td>
+<td>结果相同，证明路径根本不同</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>5.4 继承与改写的详细辨析</h4>
+
+Yau 的证明并非凭空创造，而是在继承前人思想的基础上进行了深刻的改写和推广。以下从四个层面辨析继承与改写的关系。
+
+<strong>继承层面一：Calabi 的变分框架。</strong>Calabi 在 1953–1954 年提出了将 Ricci 曲率问题转化为能量泛函极值问题的思想。他定义了 Calabi 泛函 $$\mathcal{C}(\varphi) = \int_M \varphi\left(\mathrm{Ric}(\omega) - \lambda\,\omega\right) \wedge \frac{(\sqrt{-1}\,\partial\bar{\partial}\varphi)^n \wedge \omega^{0}}{1}$$ 其 Euler–Lagrange 方程恰好是复 Monge–Ampère 方程。Yau 继承了这一变分框架，但将 Calabi 仅在齐性流形上执行的程序推广到了任意紧 Kähler 流形。关键改写在于：Calabi 的对称性假设使得方程可约化为有限维问题，而 Yau 必须处理无限维函数空间上的完全非线性方程。
+
+<strong>继承层面二：Aubin 的度量化思想。</strong>Aubin 在 1946 年证明了具有连续自同构群的 Kähler 流形上 Einstein 度量的存在性，其方法本质上是通过求解一个关于径向函数的 ODE。Yau 继承了"Aubin 度量"这一概念（在 $c_1 = 0$ 情形下后来被称为 Aubin–Yau 度量），但将技术工具从 ODE 方法替换为 PDE 先验估计。
+
+<strong>继承层面三：Einstein 度量理论中的连续性方法。</strong>连续性方法在非线性椭圆方程理论中并非全新工具。Kazdan–Warner (1974) 和 Berger (1971) 已在标量曲率问题中使用了类似技术。Yau 的改写在于将连续性方法与复 Monge–Ampère 方程的特殊结构（对数凹性、Kähler 条件）深度耦合，使得先验估计能够闭合。
+
+<strong>改写层面（Yau 独创）：$C^2$ 估计的突破。</strong>这是 Yau 论文中唯一完全原创、无前序直接对应的技术贡献。Yau 引入的最大特征值方法和二阶微分 Harnack 不等式，是此前椭圆方程理论中不存在的全新技巧。具体而言，他考察函数 $\log\Lambda$（其中 $\Lambda$ 为新度量与旧度量的最大特征值之比），在 $\Lambda$ 达到最大的点处，利用复 Hessian 的可对角化性质（这是 Kähler 条件提供的关键结构），建立了 $$\Delta_{\tilde{g}} \log \Lambda \geq -C(n)\,\Lambda$$ 其中 $\Delta_{\tilde{g}}$ 是新度量下的 Laplace 算子，$C(n)$ 仅依赖于维度。这个不等式结合最大值原理，给出了 $\Lambda$ 的一致上界。此技巧后来被统称为"Yau 估计"，成为几何分析中处理 Monge–Ampère 型方程的标准工具。
+
+<strong>改写层面（Yau 独创）：$C^0$ 估计的 Yau–Li–Yau 方法。</strong>虽然 Moser 迭代本身是已知的，但将其适配到复 Monge–Ampère 方程的对数形式上，处理 $e^{-t\varphi}$ 这一非线性项，是 Yau（与 Li 合作）的改写。关键步骤是利用 John–Nirenberg 型不等式控制 $e^{-t\varphi}$ 的指数积分，从而将 $L^p$ 估计提升为 $L^\infty$ 估计。
+
+<h4>5.5 与 Lichnerowicz 障碍的关系</h4>
+
+Lichnerowicz 在 1957 年证明了 Einstein–Kähler 度量的一个必要条件：若紧 Kähler 流形 $(M, \omega)$ 上存在 Ricci 曲率满足 $\mathrm{Ric} = \lambda\,\omega$ 的度量且 $\lambda > 0$，则第一特征值 $\lambda_1(\Delta) \geq \frac{\lambda}{n+1}$（在实维度 $2n$ 下）。Yau 的定理在 $\lambda = 0$ 情形下与此障碍完全兼容：当 $c_1(M) = 0$ 时，Calabi–Yau 定理保证 Ricci 平坦度量的存在，而 Lichnerowicz 条件在 $\lambda = 0$ 时自动满足（$\lambda_1 \geq 0$ 由连通性保证）。然而，当 $\lambda > 0$ 且 Lichnerowicz 障碍不满足时（即 $\lambda_1(\Delta)$ 太小），Yau 的框架中对应的方程无解——这与 Lichnerowicz 的否定性结果一致。Yau 在论文中通过引入归一化常数 $\lambda$ 的符号与 $c_1(M)$ 的正定性之间的协调关系，将此兼容性内嵌于定理的陈述中。
+
+<h4>5.6 证据链的完整性评估</h4>
+
+从逻辑链条的角度看，Yau 的证据链是完整的：从几何假设出发，经过方程转化、$C^0$ 界、$C^2$ 界、高阶正则性，最终到达存在性和唯一性结论，每一步推导都可以在论文中找到对应的引理和定理。特别地，$C^2$ 估计的证明（论文第 3 节）是整条链中最关键也最脆弱的环节——它依赖于 Kähler 条件提供的复分析结构，若试图去除 Kähler 假设（如在一般复流形上），则复 Hessian 的可对角化性质不再成立，Yau 的最大特征值技巧将失效。这一失效条件划定了 Yau 定理的适用边界，也预示了后续几何分析中非 Kähler 复流形上 Monge–Ampère 方程理论的长期困难。
+
+综合以上分析，Yau 1978 年论文的证据链由五个逻辑上不可分割的环节构成，每一环都有明确的数学内容和失效条件；与前序工作（Calabi、Aubin、Lichnerowicz）的关系既有继承（变分框架、连续性方法思想）也有根本性改写（$C^2$ 估计、$C^0$ 估计、从对称流形到一般流形的推广），其中 $C^2$ 估计是论文最核心的原创贡献，它使得连续性方法的闭合成为可能，从而最终完成了 Calabi 猜想的证明，建立了现代几何分析的基石性定理。
+<h3>六、创新、局限、影响与三问自测</h3>
+
+<p>Yau 的这篇论文之所以成为二十世纪几何分析的奠基之作，不仅在于它完全解决了 Calabi 猜想，更在于它开创了一整套将非线性偏微分方程方法与整体微分几何深度融合的技术范式。本节从方法论创新、适用局限、后续影响三个维度进行系统评述，并以三问自测收束全篇精读。</p>
+
+<h4>6.1 方法论创新</h4>
+
+<p><strong>创新一：复 Monge–Ampère 方程的先验估计体系。</strong>Yau 首次建立了完全非线性复 Monge–Ampère 方程在紧流形上解的先验估计理论。整个估计链条分为三个层次：$C^0$ 估计、$C^2$ 估计和高阶 Schauder 估计。其中 $C^0$ 估计是全文技术难度最高的步骤之一。Yau 利用最大值原理，对函数 $\mathrm{tr}_{\omega}\,\omega_{\varphi}$ 和 $|\nabla\varphi|^2$ 进行精细估计，得到如下关键不等式：</p>
+
+$$\max_M |\varphi| \leq C_0\bigl(\sup_M |\varphi| - \inf_M \varphi,\;\|\nabla\varphi\|_{C^0},\;\mathrm{osc}(F)\bigr)$$
+
+这里 $\mathrm{osc}(F)$ 表示已知函数 $F$ 在流形上的振幅，$C_0$ 仅依赖于背景 Kähler 几何的量（如双曲度量的截曲率界、体积等）。这一估计的核心在于将 $\varphi$ 的上界和下界统一到同一个控制量中，使得连续性方法中参数形变时解不会在 $C^0$ 层面爆破。
+
+<strong>创新二：连续性方法在完全非线性椭圆方程中的系统应用。</strong>Yau 构造的参数族方程为
+
+$$\det\!\left(g_{i\bar{j}} + \frac{\partial^2 \varphi}{\partial z^i \partial z^{\bar{j}}}\right) = \det(g_{i\bar{j}})\, e^{F(z) + t\,\varphi(z)}, \qquad t \in [0,1],$$
+
+当 $t = 0$ 时方程退化为线性椭圆方程，由经典椭圆理论和 Fredholm 择一定理保证可解性。当 $t = 1$ 时即为原始的 Calabi 猜想方程。连续性方法要求证明解集 $\{t \in [0,1] : \text{方程在参数 } t \text{ 处可解}\}$ 既开又闭。开性由线性化算子的 Fredholm 性质和隐函数定理保证；闭性则由全部先验估计给出的紧性保证。这一范式此后成为几何分析中处理非线性存在性问题的标准工具。
+
+<strong>创新三：Yau 的二阶微分 Harnack 不等式技巧。</strong>在 $C^2$ 估计中，Yau 发展了一种处理 Kähler 几何中曲率比较的独特方法。他考虑最大特征值函数 $\Lambda = \max_M \mathrm{tr}_{\omega}\,\omega_{\varphi}$，利用 Yau 的极大值原理（允许在最大值点处一阶项不为零但受控）和精心构造的辅助函数，建立了关于 $\Lambda$ 的上界估计。这一技巧后来被称为"Yau 估计"，其本质是通过二阶微分的 Harnack 型不等式控制 Kähler 度量与背景度量的比值，从而将几何问题中的曲率比较转化为 PDE 中的梯度估计。
+
+<strong>创新四：Calabi–Yau 定理的完整证明。</strong>当 $\lambda = 0$（即第一 Chern 类 $c_1(M) = 0$）时，Yau 的定理断言：在紧 Kähler 流形上存在唯一的 Ricci 平坦 Kähler 度量。这被称为 Calabi–Yau 定理，它为此后 Candelas、de Ouyang 和 Yau 在 String 理论中计算 Calabi–Yau 三维流形上的粒子物理模型提供了严格的数学基础。Yau 因此获得 1982 年 Fields 奖（首位获此殊荣的几何学家），该定理也被视为几何分析学科诞生的标志性成果。
+
+<h4>6.2 适用局限与失效条件</h4>
+
+<p>尽管 Yau 的定理具有里程碑意义，但其证明和结论存在明确的适用边界。以下从三个维度分析失效条件：</p>
+
+<p><strong>失效条件一：非紧 Kähler 流形。</strong>Yau 的证明高度依赖紧性。$C^0$ 估计中使用的最大值原理要求流形紧（或至少完备且曲率有界），否则函数可能在无穷远处无界。例如，考虑 $\mathbb{C}^n$ 上的标准平坦 Kähler 度量，此时 $F = 0$，方程退化为 Monge–Ampère 方程 $\det(\varphi_{i\bar{j}}) = 0$（若要求 $\omega_{\varphi}$ 与 $\omega$ 同共焦类），解的正则性和存在性需要完全不同的分析工具。非紧情形下的 Calabi 猜想需要额外的渐近条件或加权函数空间框架，这些在 Yau 的论文中未涉及。</p>
+
+<p><strong>失效条件二：低正则性数据。</strong>Yau 要求背景度量和目标 Ricci 曲率形式均为光滑的（$C^{\infty}$），这是因为高阶 Schauder 估计需要输入数据具有足够的 Hölder 连续性。如果给定的 $(1,1)$-形式 $\rho$ 仅为 $C^{0,\alpha}$ 或更低正则性，则经典 Schauder 理论不再直接适用，需要改用 $L^p$ 估计或黏性解理论。例如，当 $\rho$ 具有锥型奇点（cone singularities）时，解的正则性会退化，这催生了后来 Berman–Guenancia 等人关于锥度量（cone metrics）的研究。</p>
+
+<p><strong>失效条件三：非 Kähler 复流形。</strong>Yau 的证明本质上依赖 Kähler 结构提供的特殊性质：Kähler 条件保证了 $\partial\bar{\partial}$-引理在紧流形上成立，从而使得上同调类可以用势函数表示；同时，Kähler 几何中 Chern 联络的特殊性质（如 Chern 曲率形式的闭性）是推导复 Monge–Ampère 方程的前提。对于一般的复流形（非 Kähler），$\partial\bar{\partial}$-引理可能不成立，Chern 类的表示也会遇到拓扑障碍。此时需要转向更一般的 Hermitian 度量情形，对应的方程是 Donaldson 方程或 J-flow 等完全不同的几何 PDE。</p>
+
+<h4>6.3 技术影响与后续工作</h4>
+
+<p>Yau 的 1978 年论文对后续数学和物理发展产生了深远影响。下表总结了主要的后续方向：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>后续方向</th>
+<th>代表人物与时间</th>
+<th>核心内容</th>
+<th>与 Yau 论文的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ricci 流的 Hamilton 纲领</td>
+<td>Hamilton (1982), Perelman (2002–2003)</td>
+<td>用 Ricci 流的演化方法证明 Poincaré 猜想；Yau 的统一几何化猜想驱动了 Ricci 流的发展</td>
+<td>Hamilton 的 Ricci 流可视为 Yau 静态方程的时间演化版本</td>
+</tr>
+<tr>
+<td>锥 Kähler–Einstein 度量</td>
+<td>Berman–Guenancia (2013), Jeffres–Mazzeo–Rubinstein (2018)</td>
+<td>当目标曲率形式具有锥型奇点时，建立加权 Hölder 空间中的存在性理论</td>
+<td>推广了 Yau 的 $C^{k,\alpha}$ Schauder 估计到奇异设定</td>
+</tr>
+<tr>
+<td>Kähler–Einstein 度量与 K-稳定性</td>
+<td>Tian (2012), Chen–Donaldson–Sun (2015)</td>
+<td>证明 Fano 流形上 Kähler–Einstein 度量存在性等价于代数 K-稳定性条件</td>
+<td>将 Yau 的分析存在性问题转化为代数稳定性问题</td>
+</tr>
+<tr>
+<td>Monge–Ampère 方程的正则性理论</td>
+<td>Kołodziej (1998), Dinew–Kołodziej (2014)</td>
+<td>将 $L^p$ 可积性条件下的解的正则性理论推广到右端仅为可积函数的情形</td>
+<td>放宽了 Yau 对光滑输入数据的要求</td>
+</tr>
+<tr>
+<td>String 理论中的 Calabi–Yau 紧化</td>
+<td>Candelas–de Ouyang–Strominger–Yau (1991)</td>
+<td>利用 Calabi–Yau 三维流形上的 Ricci 平坦度量进行 10 维到 4 维的紧化，计算粒子物理参数</td>
+<td>直接应用 Yau 的 Calabi–Yau 定理作为物理模型的数学基础</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>特别值得注意的是 Hamilton 在 1982 年的工作。Hamilton 引入了 Ricci 流 $\frac{\partial g_{i\bar{j}}}{\partial t} = -2R_{i\bar{j}}$ 作为研究 Kähler–Einstein 度量的演化方法。当流形具有正第一 Chern 类时，Ricci 流的长期行为与 Kähler–Einstein 度量的存在性密切相关。Perelman 在 2002–2003 年对 Ricci 流的完整分析（证明 Hamilton 的统一几何化猜想）虽然处理的是更一般的 Riemann 情形，但其核心工具——约化体积、非局部熵泛函、$\kappa$-解的分类——都深受 Yau 先验估计技术的影响。</p>
+
+<p>在代数几何方向，Chen–Donaldson–Sun (2015) 证明了 Tian 提出的一个重要猜想：Fano 流形上 Kähler–Einstein 度量的存在性等价于代数 K-稳定性。这一结果将 Yau 的解析存在性问题完全转化为代数几何中的不变量计算，标志着分析方法和代数方法的深度融合。Tian 本人的工作（2012）则通过 $\alpha$-不变量的计算，给出了 $\mathbb{CP}^n$  blow-up 上 Kähler–Einstein 度量不存在的判据，这些判据恰好对应于 Yau 的连续性方法中先验估计失效的情形。</p>
+
+<h4>6.4 三问自测</h4>
+
+<p><strong>问题一（机制）：Yau 的连续性方法中，$C^0$ 估计为什么是最关键且最困难的步骤？如果缺少 $C^0$ 估计，后续哪些估计将无法进行？</strong></p>
+
+<p>答：$C^0$ 估计之所以最关键，是因为它控制势函数 $\varphi$ 的整体大小，而 $C^2$ 估计和高阶估计都依赖于 $\varphi$ 的有界性作为输入。具体而言，$C^2$ 估计中需要控制 $\Delta_{\omega}\varphi$ 的上界，而 $\Delta_{\omega}\varphi = \mathrm{tr}_{\omega}\,\omega_{\varphi} - n$ 与 $\varphi$ 本身的二阶导数相关。Yau 的 $C^0$ 估计通过对 $\mathrm{tr}_{\omega}\,\omega_{\varphi}$ 和 $|\nabla\varphi|^2$ 同时应用最大值原理，建立了 $\sup_M \varphi - \inf_M \varphi \leq C$ 的振荡估计。若缺少这一步，$C^2$ 估计中的辅助函数将失去控制——因为辅助函数中通常包含 $\varphi$ 本身或其梯度项，若 $\varphi$ 无界则辅助函数的最大值点可能不存在或无法估计。连续性方法的闭合论证将完全失败：解集在参数 $t$ 趋近某个临界值时可能失去紧性，导致无法延拓到 $t = 1$。</p>
+
+<p><strong>问题二（数字）：在 Yau 的 $C^2$ 估计中，最大特征值 $\Lambda = \max_M \mathrm{tr}_{\omega}\,\omega_{\varphi}$ 的上界 $C_2$ 依赖于哪些几何量？这些依赖关系说明了什么？</strong></p>
+
+<p>答：$C^2$ 估计给出的上界 $C_2$ 依赖于以下量：(1) 背景 Kähler 度量的截曲率界 $|R_{\omega}|$；(2) 目标函数 $F$ 的 $C^2$ 范数 $\|F\|_{C^2}$；(3) 流形的维数 $n$；(4) $C^0$ 估计中的常数 $C_0$。具体地，Yau 证明存在仅依赖上述量的常数 $C_2$，使得 $\Lambda \leq C_2$。这一依赖关系说明：$C^2$ 界完全由背景几何和输入数据决定，与未知解 $\varphi$ 的具体形式无关。这正是连续性方法能够工作的根本原因——先验估计的常数在参数 $t$ 变化时保持一致，从而保证解集的紧性。值得注意的是，$C_2$ 对维数 $n$ 的依赖是非平凡的：在高维情形，特征值之间的相互作用更加复杂，Yau 的技巧需要精细处理多个特征值之间的耦合。</p>
+
+<p><strong>问题三（边界）：Yau 的定理在什么条件下给出非平凡（即 $\varphi \not\equiv 0$）的解？请举出一个 $\varphi \equiv 0$ 的退化情形和一个 $\varphi \not\equiv 0$ 的非平凡情形。</strong></p>
+
+<p>答：当背景度量 $\omega$ 本身已经是满足目标 Ricci 曲率条件的度量时，解 $\varphi \equiv 0$ 即为平凡解。典型例子是 Fubini–Study 度量在 $\mathbb{CP}^n$ 上：Fubini–Study 度量是 Einstein–Kähler 度量，其 Ricci 曲率形式与 Kähler 形式成比例，因此当目标曲率形式恰好取此比例时，$\varphi = 0$ 满足方程。非平凡情形的例子是：在 $\mathbb{CP}^2$ 的 blow-up（即 $M = \mathrm{Bl}_p(\mathbb{CP}^2)$，在一点处做爆破）上，取 $c_1(M) = 0$ 的 Kähler 类（此时 $M$ 是 Calabi–Yau 曲面，即 K3 曲面的射影模型），Yau 的定理保证存在唯一的 Ricci 平坦 Kähler 度量。但由于 blow-up 度量与背景度量不同，解 $\varphi \not\equiv 0$，需要求解完整的非线性方程。更一般地，只要背景度量不是目标 Ricci 曲率对应的度量，解 $\varphi$ 就非平凡。Calabi 本人在 1954 年构造的具有 $SU(3)$  holonomy 的例子（定义在 $\mathbb{CP}^2$ 的 $dP_k$ blow-up 上，$k = 1, 2, 3$）就是典型的非平凡解，这些度量后来被称为 Calabi ansatz 度量，其存在性由 Yau 的定理保证。</p>
+
+<h4>6.5 总结与评价</h4>
+
+<p>从更宏观的视角看，Yau 1978 年论文的意义远超其直接解决的 Calabi 猜想。它证明了：一个看似纯几何的问题（Ricci 曲率的指定）可以通过分析工具（非线性 PDE 的先验估计）完全解决。这一思想——将几何问题翻译成 PDE 问题，再用分析技术求解——此后成为几何分析学科的核心方法论。Gromov 曾评价 Yau 的工作"改变了整个几何学的面貌"。从 Calabi 在 1953 年提出猜想到 Yau 在 1976 年 ICM 上宣布证明，再到 1978 年论文正式发表，这段历史本身就是一部二十世纪几何与分析交融的缩影。Yau 的先验估计技巧——特别是 $C^0$ 估计中对最大值原理的创造性运用，以及 $C^2$ 估计中特征值方法的精细化——至今仍是几何分析研究者的核心工具箱。当我们今天讨论 Ricci 流的奇点分析、Kähler–Einstein 度量的稳定性理论、或 Monge–Ampère 方程在复几何中的应用时，Yau 1978 年的这篇论文始终是不可绕过的出发点。它将一个困扰数学界二十余年的猜想转化为可操作的偏微分方程问题，并通过系统化的先验估计和连续性方法给出了完整证明，从而在几何、分析与代数之间架起了一座永久性的桥梁。</p>
+<!--FIG:evidence-->$

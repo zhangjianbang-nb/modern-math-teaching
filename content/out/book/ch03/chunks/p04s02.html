@@ -1,0 +1,126 @@
+<h3>谱序列与高阶障碍 · 核心机制</h3>
+
+<p>上一段我们回顾了谱序列的历史脉络与面临的挑战。现在让我们深入到谱序列的构造核心——从双复形出发，建立谱序列的存在性，理解微分的几何意义，并掌握收敛性的判据。这一整套机制，是理解"局部数据如何被高阶障碍阻止拼合成整体"这一根本问题的技术基础。</p>
+
+<h4>一、双复形与滤过：谱序列的诞生</h4>
+
+<p>谱序列的最自然来源是<strong>滤过的复形</strong>（filtered complex）。设 $(K^\bullet, d)$ 是一个复形，配备一个有限滤过</p>
+
+$$F^p K^n \subset F^{p-1} K^n \subset \cdots \subset F^0 K^n = K^n, \quad n \in \mathbb{Z},$$
+
+<p>满足 $d(F^p K^n) \subset F^p K^{n+1}$。从这个滤过出发，Grothendieck 在 1957 年的 Tohoku 论文中系统地引入了谱序列的概念。其核心思想是：滤过在 $E_0$ 页上给出关联的翻格（associated graded）$Gr^p K^n = F^p K^n / F^{p+1} K^n$，而商映射 $d_0: Gr^p K^n \to Gr^p K^{n+1}$ 诱导了第一页上同调。</p>
+
+<p>更具体地，设我们有一个<strong>双复形</strong>（double complex）$(C^{p,q})$，配备两个反交换的微分 $d': C^{p,q} \to C^{p+1,q}$（水平方向）和 $d'': C^{p,q} \to C^{p,q+1}$（垂直方向），满足 $d'd'' + d''d' = 0$。令总复形 $\text{Tot}(C)^n = \bigoplus_{p+q=n} C^{p,q}$，则全微分为 $D = d' + d''$。利用两种不同的滤过方式——按列滤过（第一滤过）和按行滤过（第二滤过）——我们可以从同一个双复形得到两个不同的谱序列，它们最终都收敛到总复形的上同调 $H^n(\text{Tot}(C))$。</p>
+
+<p>第一滤过 $F^p = \bigoplus_{p' \geq p, q} C^{p',q}$ 产生的谱序列从 $E_1$ 页开始：</p>
+
+$$E_1^{p,q} = H^q(C^{p,\bullet}, d'') \Longrightarrow H^{p+q}(\text{Tot}(C)).$$
+
+<p>这意味着：我们先沿垂直方向取上同调（固定列），得到 $E_1$ 页；然后水平微分 $d_1: E_1^{p,q} \to E_1^{p+1,q}$ 给出第二页 $E_2^{p,q} = H^p(E_1^{\bullet,q}, d_1)$。如此反复，每一页都是前一页的上同调。</p>
+
+<h4>二、$E_r$ 页的严格构造</h4>
+
+<p>为了严格构造 $E_r$ 页，我们需要在滤过的复形上定义一个递减的滤过族。对于 $r \geq 0$，定义</p>
+
+$$Z_r^{p,q} = \{x \in F^p K^{p+q} : dx \in F^{p+r} K^{p+q+1}\},$$
+
+$$B_r^{p,q} = d(Z_{r-1}^{p-r+1, q+r}) + F^{p+1} K^{p+q}.$$
+
+<p>于是 $E_r$ 页定义为商 $E_r^{p,q} = Z_r^{p,q} / (Z_r^{p,q} \cap (Z_{r-1}^{p+r, q-r+1} + B_r^{p,q}))$，而微分 $d_r: E_r^{p,q} \to E_r^{p+r, q-r+1}$ 由代表元的像给出。这一构造的关键在于：$d_r$ 的"跳跃距离"恰好是 $r$，即它从双指标 $(p,q)$ 跳到 $(p+r, q-r+1)$。当 $r$ 增大时，微分的跳跃越来越远，这反映了更深层的几何约束。</p>
+
+<p>让我们用一个具体的表格来展示谱序列各页的结构。考虑一个双复形，其 $E_2$ 页的非零项仅出现在 $q = 0$ 和 $q = 1$ 两行：</p>
+
+<table>
+<thead>
+<tr><th>双指标 $(p,q)$</th><th>$E_2$ 页</th><th>$E_3$ 页</th><th>$E_\infty$ 页</th><th>几何解释</th></tr>
+</thead>
+<tbody>
+<tr><td>$(0,0)$</td><td>$\mathbb{Z}$</td><td>$\mathbb{Z}$</td><td>$\mathbb{Z}$</td><td>$H^0$：全局截面</td></tr>
+<tr><td>$(1,0)$</td><td>$\mathbb{Z}^2$</td><td>$\mathbb{Z}^2$</td><td>$\mathbb{Z}^2$</td><td>Picard 群的贡献</td></tr>
+<tr><td>$(2,0)$</td><td>$\mathbb{Z}$</td><td>$\mathbb{Z}$</td><td>$\mathbb{Z}$</td><td>曲线类群</td></tr>
+<tr><td>$(0,1)$</td><td>$A$</td><td>$A/K$</td><td>$A/K$</td><td>$H^1$ 中的障碍类</td></tr>
+<tr><td>$(1,1)$</td><td>$B$</td><td>$B'$</td><td>$0$</td><td>被 $d_2$ 消灭</td></tr>
+<tr><td>$(2,1)$</td><td>$C$</td><td>$0$</td><td>$0$</td><td>被 $d_3$ 消灭</td></tr>
+</tbody>
+</table>
+
+<p>在这个例子中，$d_2: E_2^{0,1} \to E_2^{2,0}$ 是一个从 $A$ 到 $\mathbb{Z}$ 的映射，其核 $K$ 在 $E_3$ 页存活。同时 $d_2: E_2^{1,1} \to E_2^{3,0}$ 可能将 $B$ 的一部分映射到零（假设 $E_2^{3,0} = 0$），使得 $B$ 在 $E_3$ 页缩小为 $B'$。随后 $d_3$ 进一步消灭 $B'$ 和 $C$。最终在 $E_\infty$ 页，我们得到 $H^n(\text{Tot})$ 的关联翻格的各层。</p>
+
+<h4>三、收敛性的条件</h4>
+
+<p>谱序列的<strong>收敛性</strong>是使用的关键前提。一个谱序列 $\{E_r^{p,q}\}$ 称为收敛到 $H^{p+q}$（记作 $E_r \Longrightarrow H^{p+q}$），需要满足以下条件：</p>
+
+<p><strong>正则性条件</strong>：对于每个固定的 $n$，滤过 $F^p H^n$ 是有限的且haustive的，即存在 $N$ 使得当 $p > N$ 时 $F^p H^n = 0$，当 $p < -N$ 时 $F^p H^n = H^n$。</p>
+
+<p><strong>有界性条件</strong>：如果双复形在每行或每列上只有有限多个非零项（即对每个 $p$，只有有限多个 $q$ 使得 $C^{p,q} \neq 0$；或对每个 $q$，只有有限多个 $p$ 使得 $C^{p,q} \neq 0$），则谱序列自动强收敛。这是 Boardman (1964) 和 Deligne 给出的充分条件。</p>
+
+<p>更实用的判据来自 <strong>第一象限谱序列</strong>（first quadrant spectral sequence）：如果 $E_2^{p,q} = 0$ 对所有 $p < 0$ 或 $q < 0$ 成立，则谱序列必然收敛。这是因为对于固定的总指标 $n$，只有有限多个格子 $(p, n-p)$ 可能非零，所以经过有限步后所有微分都消失，谱序列终止。</p>
+
+<h4>四、退化判据与 Hodge 分解</h4>
+
+<p>谱序列最强大的应用之一是<strong>退化定理</strong>：如果在某页 $E_r$（$r \geq 2$）之后所有微分 $d_r = 0$，则谱序列在该页已经稳定，$E_r = E_{r+1} = \cdots = E_\infty$。这意味着从 $E_2$ 页就可以直接读出极限信息，无需计算更高阶的微分。</p>
+
+<p>最重要的退化结果是 <strong>Hodge-to-de Rham 退化</strong>（Deligne, Griffiths, Morgan, Sullivan, 1974）。设 $X$ 是光滑射影簇上的 $K(\pi,1)$ 空间（即 $X$ 的万有覆盖是弱可缩的），则 Hodge 谱序列</p>
+
+$$E_1^{p,q} = H^q(X, \Omega_X^p) \Longrightarrow H_{\text{dR}}^{p+q}(X/\mathbb{C})$$
+
+<p>在 $E_1$ 页退化。这意味着 de Rham 上同调分解为 Hodge 分量：</p>
+
+$$H^n_{\text{dR}}(X) = \bigoplus_{p+q=n} H^q(X, \Omega_X^p).$$
+
+<p>对于一般的 Kähler 流形，退化发生在 $E_1$ 页，这是 Hodge 理论的核心定理（Deligne, Griffiths, Morgan, Sullivan, 1974; Deligne et al., "Hodge Theory", 1974）。但对于非 Kähler 的复流形，退化可能失败。例如，Hopf 面 $H = (\mathbb{C}^2 \setminus \{0\})/\langle z \mapsto 2z \rangle$ 的 Hodge 分解在 $E_2$ 页就不退化，这反映了非 Kähler 几何中"洞"的代数计数更加复杂。</p>
+
+<h4>五、层上同调谱序列：从局部到整体的精确机制</h4>
+
+<p>回到全书的核心主线——层上同调的谱序列构造。设 $f: X \to Y$ 是一个连续映射，$\mathcal{F}$ 是 $X$ 上的层。则 Grothendieck 谱序列（Leray 谱序列）</p>
+
+$$E_2^{p,q} = H^p(Y, R^q f_* \mathcal{F}) \Longrightarrow H^{p+q}(X, \mathcal{F})$$
+
+<p>将底空间 $Y$ 上的上同调与纤维上的上同调通过<strong>直接像层</strong> $R^q f_* \mathcal{F}$ 联系起来。这里的机制是精确的：</p>
+
+<p>第一步，$R^q f_* \mathcal{F}$ 是在 $Y$ 的每个开集 $U$ 上取 $H^q(f^{-1}(U), \mathcal{F})$ 得到的预层，再取其 associated sheaf。这编码了"纤维 $f^{-1}(y)$ 上的 $q$ 阶上同调如何随 $y$ 变化"的信息。第二步，$H^p(Y, R^q f_* \mathcal{F})$ 度量的是这些纤维上同调在底空间上"拼合"时的 $p$ 阶障碍。</p>
+
+<p>让我们用一个具体例子说明。设 $f: X \to Y$ 是纤维丛，纤维为 $F$。如果纤维是连通的且 $H^1(F, \mathcal{F}) = 0$，则 $E_2$ 页只有 $q = 0$ 一行非零，谱序列退化，给出 $H^n(X, \mathcal{F}) = H^n(Y, f_* \mathcal{F})$。这意味着所有上同调都来自底空间，没有来自纤维的"额外洞"。但当 $H^1(F, \mathcal{F}) \neq 0$ 时，$d_2$ 微分可能非零，产生真正的障碍。</p>
+
+<h4>六、低阶障碍类的几何意义</h4>
+
+<p>在层上同调的语境中，低阶微分 $d_2$ 具有明确的几何解释。考虑一个纤维化 $f: X \to Y$，截面问题可以归结为：是否存在 $\sigma: Y \to X$ 使得 $f \circ \sigma = \text{id}_Y$？利用 Leray 谱序列，截面问题的第一阶障碍属于 $H^2(Y, R^1 f_* \mathcal{F})$，高阶障碍依次属于 $H^{i+1}(Y, R^i f_* \mathcal{F})$。</p>
+
+<p>具体地，设 $\mathcal{F}$ 是纤维 $F$ 上的局部系数系统。如果 $F$ 是 $K(A, n)$ 空间（Eilenberg-MacLane 空间），则 $R^q f_* \mathcal{F}$ 是非零的仅当 $q = n$，Leray 谱序列在 $E_2$ 页退化为单行谱序列，截面问题简化为 $H^{n+1}(Y, A)$ 中的障碍类。这一结果由 Eilenberg 和 MacLane (1945) 在更初等的框架中首先建立，后来被谱序列语言完美地重新表述。</p>
+
+<table>
+<thead>
+<tr><th>障碍阶数</th><th>所在群</th><th>几何含义</th><th>消失条件</th></tr>
+</thead>
+<tbody>
+<tr><td>第一障碍 $d_2$</td><td>$H^2(Y, R^1 f_* \mathcal{F})$</td><td>局部截面能否拼成整体截面</td><td>$R^1 f_* \mathcal{F} = 0$ 或 $H^2(Y, \cdot) = 0$</td></tr>
+<tr><td>第二障碍 $d_3$</td><td>$H^3(Y, R^2 f_* \mathcal{F})$</td><td>截面选取的一致性约束</td><td>$R^2 f_* \mathcal{F} = 0$</td></tr>
+<tr><td>高阶障碍 $d_r$</td><td>$H^{r+1}(Y, R^r f_* \mathcal{F})$</td><td>更高阶的协调条件</td><td>$R^r f_* \mathcal{F} = 0$ 对所有 $r \geq 3$</td></tr>
+</tbody>
+</table>
+
+<h4>七、收敛性的精细分析：条件与反例</h4>
+
+<p>尽管第一象限条件保证了收敛，但在更一般的情形下，收敛性可能需要仔细验证。以下是三个关键的失效情形：</p>
+
+<p><strong>情形一：无界滤过</strong>。当滤过不是有限的（即对每个 $n$，$\bigcap_p F^p H^n \neq 0$ 或 $\bigcup_p F^p H^n \neq H^n$），谱序列可能收敛到"不完全"的信息。此时需要引入条件收敛（conditional convergence）的概念。Fredholm 模上的谱序列尤其复杂，因为算子的核和余核都可能是无穷维的。</p>
+
+<p><strong>情形二：非第一象限谱序列</strong>。如果 $E_2$ 页在某些方向上无限延伸（例如 $p \to -\infty$），则可能存在"逃逸到无穷"的现象。此时谱序列虽然形式上存在，但不一定收敛到目标上同调群。Deligne (1974) 给出了关于退化谱序列的唯一性结果：如果谱序列在 $E_2$ 页退化且所有列有限，则它由 $E_2$ 页唯一确定（不计扩张问题）。</p>
+
+<p><strong>情形三：扩张问题</strong>。即使我们知道 $E_\infty^{p,q}$ 的所有项，从 $E_\infty$ 页恢复到 $H^n$ 的精确结构仍然涉及<strong>扩张问题</strong>（extension problem）。具体地，$H^n$ 有一个滤过，其关联翻格为 $Gr^p = E_\infty^{p, n-p}$，但从这些商群恢复 $H^n$ 本身需要知道扩张类，这属于 $\text{Ext}^1$ 群的信息。在大多数实际计算中，如果所有 $E_\infty^{p,q}$ 都是自由阿贝尔群或域上的向量空间，则扩张是平凡的（split），问题自动解决。但在挠群出现时，扩张可能非平凡，需要额外的分析。</p>
+
+<p>让我们给出一个完整的计算例子来展示上述机制。设 $X = \mathbb{P}^1_{\mathbb{C}}$（射影直线），$\mathcal{F} = \mathcal{O}(-2)$。我们想计算 $H^*(X, \mathcal{F})$。利用 Serre 对偶或标准结果，$H^0(\mathbb{P}^1, \mathcal{O}(-2)) = 0$（没有非零的全局截面），而 $H^1(\mathbb{P}^1, \mathcal{O}(-2)) \cong \mathbb{C}$（由 Serre 对偶 $H^1(X, \mathcal{O}(-2)) \cong H^0(X, \mathcal{O}(0))^* = \mathbb{C}^*$）。这个一维的 $H^1$ 正是"代数数洞"——它度量了 $\mathcal{O}(-2)$ 这个层在整体拼合时的一个非平凡障碍。</p>
+
+<p>现在考虑投影 $f: \mathbb{P}^1 \times \mathbb{P}^1 \to \mathbb{P}^1$（沿第二个因子），取 $\mathcal{G} = \mathcal{O}(-2, -2)$。Leray 谱序列给出：</p>
+
+$$E_2^{p,q} = H^p(\mathbb{P}^1, R^q f_* \mathcal{O}(-2,-2)) \Longrightarrow H^{p+q}(\mathbb{P}^1 \times \mathbb{P}^1, \mathcal{O}(-2,-2)).$$
+
+<p>由于纤维是 $\mathbb{P}^1$，$R^0 f_* \mathcal{O}(-2,-2) = 0$（纤维上没有全局截面），$R^1 f_* \mathcal{O}(-2,-2) = \mathbb{C}$（一维），$R^q f_* = 0$ 对 $q \geq 2$。因此 $E_2$ 页只有 $q = 1$ 一行非零：$E_2^{p,1} = H^p(\mathbb{P}^1, \mathbb{C})$。这在 $p = 0$ 和 $p = 1$ 处非零（均为 $\mathbb{C}$），其余为零。谱序列在 $E_2$ 页退化（因为只有一行），给出 $H^1(\mathbb{P}^1 \times \mathbb{P}^1, \mathcal{O}(-2,-2)) = \mathbb{C}$ 和 $H^2(\mathbb{P}^1 \times \mathbb{P}^1, \mathcal{O}(-2,-2)) = \mathbb{C}$。</p>
+
+<h4>八、谱序列作为"代数数洞"的精确语言</h4>
+
+<p>回到全书的核心隐喻——"用代数数洞"。谱序列正是将"洞"分层计数的精确工具。$E_2$ 页上的每一项 $E_2^{p,q}$ 都可以理解为：底空间上 $p$ 阶的"拼合障碍"与纤维上 $q$ 阶的"内部洞"的张量积。当这些障碍相互作用时（通过高阶微分 $d_r$），某些洞被"抵消"（被微分消灭），某些洞被"产生"（从低页的微分核中存活）。最终的 $E_\infty$ 页告诉我们：在所有的局部数据和拼合过程都考虑完毕后，真正属于整体的"洞"有多少。</p>
+
+<p>这一机制的深层哲学是：<strong>整体不是局部的简单求和，而是局部数据经过一系列代数操作（取上同调、计算障碍类、解扩张问题）后的剩余</strong>。谱序列将这一过程分解为可管理的步骤，每一步都揭示了"局部到整体"的某个特定层面的信息。从 Grothendieck (1957) 的谱序列公理化，到 Deligne (1974) 的退化定理，再到现代导出代数几何中谱序列的导出范畴表述（Bhatt, 2010s），这一工具不断被精炼和扩展，但其核心精神始终不变——用代数的精确性来度量几何中的"洞"。</p>
+
+<p>在下一段中，我们将讨论谱序列在具体的算术几何问题中的应用，特别是 Galois 上同调中的谱序列（如 Hochschild-Serre 谱序列）如何揭示数论中的深层结构，以及 Blecher、Neeman 等人的工作如何将谱序列推广到更一般的导出代数几何框架中。</p>

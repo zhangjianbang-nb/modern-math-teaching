@@ -1,0 +1,54 @@
+{
+ "id": "theory-ktheory",
+ "title": "拓扑 K-理论",
+ "direction": "top",
+ "prereq": [
+  "theory-homotopy"
+ ],
+ "plain": "拓扑 K-理论是一种用向量丛的稳定等价类来构造上同调理论的数学分支。其核心思想是：给定拓扑空间 $X$，考虑 $X$ 上所有复向量丛，在直和运算下形成交换幺半群，再通过 Grothendieck 群完备化得到 $K^0(X)$。该理论满足如同调理论的一般公理（带余积理论），同时在拓扑学、几何学和算子代数中具有广泛应用。关键表示定理将 $K^0(X)$ 等同于连续映射空间 $[X, \\mathbb{Z} \\times BU]$ 的同伦类集合，其中 $BU$ 是无穷维 Grassmann 流的极限空间。",
+ "definition": "设 $X$ 为紧 Hausdorff 空间。$\\mathrm{Vect}_{\\mathbb{C}}(X)$ 表示 $X$ 上所有有限维复向量丛在同构意义下的集合，赋予直和运算 $\\oplus$ 后构成交换幺半群。定义 $K^0(X)$ 为该幺半群的 Grothendieck 群完备化：形式差 $[E] - [F]$ 的等价类集合，其中 $(E,F) \\sim (E',F')$ 当且仅当存在向量丛 $W$ 使得 $E \\oplus F' \\oplus W \\cong E' \\oplus F \\oplus W$。加法由 $[E] + [F] = [E \\oplus F]$ 诱导。对任意紧子空间对 $(X,A)$，定义相对群 $K^0(X,A)$ 为包含映射诱导的商群。",
+ "formula": "$$K^0(X) = [X, \\mathbb{Z} \\times BU]$$",
+ "variables": [
+  {
+   "sym": "X",
+   "meaning": "紧 Hausdorff 拓扑空间，K-理论的定义域"
+  },
+  {
+   "sym": "K^0(X)",
+   "meaning": "空间 X 的第零阶拓扑 K-理论群，由复向量丛的稳定等价类生成"
+  },
+  {
+   "sym": "Vect_C(X)",
+   "meaning": "X 上复向量丛在同构下的集合，配备直和运算"
+  },
+  {
+   "sym": "BU",
+   "meaning": "复 Grassmann 流 $Gr_n(\\mathbb{C}^\\infty)$ 当 $n \\to \\infty$ 时的极限空间，即分类空间"
+  },
+  {
+   "sym": "[X, Y]",
+   "meaning": "从 X 到 Y 的连续映射的同伦等价类集合"
+  },
+  {
+   "sym": "E, F",
+   "meaning": "定义在 X 上的有限维复向量丛"
+  },
+  {
+   "sym": "[E] - [F]",
+   "meaning": "Grothendieck 群中的形式差元素"
+  }
+ ],
+ "derivation": "从向量丛的直和运算出发，$\\mathrm{Vect}_{\\mathbb{C}}(X)$ 形成交换幺半群但不构成群（缺少逆元）。通过 Grothendieck 构造，引入形式差 $[E] - [F]$ 并施加等价关系：$(E,F) \\sim (E',F')$ 当存在 $W$ 使 $E \\oplus F' \\oplus W \\cong E' \\oplus F \\oplus W$。这得到交换群 $K^0(X)$。关键定理（Swan 定理与 Atiyah-Jänich 定理）建立 $K^0(X) \\cong [X, \\mathbb{Z} \\times BU]$：由 Grassmann 流的分类性质，任意秩 $n$ 复向量丛对应映射 $X \\to Gr_n(\\mathbb{C}^\\infty) \\subset BU$，稳定化后直和对应 $\\mathbb{Z} \\times BU$ 上的 H-空间结构。该同构保持加法结构，使 K-理论成为可表函子。",
+ "example": "计算球面 $S^2$ 的 $K^0(S^2)$。由 Bott 周期性，$K^0(S^2) \\cong K^0(\\mathrm{pt}) \\cong \\mathbb{Z}$，其中 $\\mathrm{pt}$ 为单点空间。具体地，$S^2 = \\mathbb{CP}^1$ 上的 tautological 线丛 $H$ 满足 $[H] - [\\mathbf{1}]$ 生成 $K^0(S^2)$ 的无限循环群（这里 $\\mathbf{1}$ 为平凡线丛）。Chern 特征同构 $\\mathrm{ch}: K^0(S^2) \\to H^{\\mathrm{even}}(S^2; \\mathbb{Z}) \\cong \\mathbb{Z} \\oplus \\mathbb{Z}$ 将生成元映到 $-1$（第二 Chern 类）。类似地，$K^0(S^1) \\cong \\mathbb{Z}$，由 line bundle 的 winding number 分类。对于 $\\mathbb{CP}^n$，$K^0(\\mathbb{CP}^n) \\cong \\mathbb{Z}^{n+1}$，秩为 $n+1$。",
+ "pseudocode": "def ktheory_sphere(n):\n    # 计算 S^n 的 K-理论群\n    # 由 Bott 周期性: K^0(S^{2k}) = Z, K^0(S^{2k+1}) = 0\n    # K^1(S^{2k}) = 0, K^1(S^{2k+1}) = Z\n    if n % 2 == 0:\n        K0 = \"Z\"\n        K1 = \"0\"\n    else:\n        K0 = \"0\"\n        K1 = \"Z\"\n    return {\"K^0\": K0, \"K^1\": K1}\n\ndef chern_character(rank, c1, c2):\n    # Chern 特征: ch(E) = rank + c1 + (c1^2/2 - c2) + ...\n    return rank + c1 + (c1**2 / 2 - c2)",
+ "limits": [
+  "K-理论仅对紧 Hausdorff 空间（或适当范畴中的空间）有良好定义；对非紧空间需使用带紧支集的 K-理论或 C*-代数 K-理论",
+  "Grothendieck 群构造丢失了向量丛的部分信息：不同构的向量丛可能代表相同的 K-理论类，即 K-理论不是完全不变量",
+  "计算一般空间的 K-理论群通常需要谱序列工具（如 Atiyah-Hirzebruch 谱序列），直接计算可能非常困难",
+  "从 K-理论到上同调的 Chern 特征同构仅在张量乘积与有理系数下成立，整系数情形存在挠率问题"
+ ],
+ "system_note": "K-理论是连接拓扑学、代数几何和算子代数的桥梁理论；Atiyah-Singer 指标定理是其最深刻的分析应用。",
+ "papers": [
+  "paper-atiyah-singer-1968"
+ ]
+}

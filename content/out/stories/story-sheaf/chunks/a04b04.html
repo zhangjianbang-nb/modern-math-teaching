@@ -1,0 +1,225 @@
+<h4>收束与类比边界</h4>
+
+<p>分类官合上账簿，集市里的空气凝固了一瞬。小层站在摊位前，口袋里的碎片不再震动，但也没有消散。她低头看着自己的双手——或者说，看着那些被拟人化为双手的局部截面——它们微微透明，像被光照穿的玻璃。</p>
+
+<p>"$h^0(\mathcal{L}_1) = h^0(\mathcal{O}(1)) = 2$，"分类官继续念道，语速很快，像在赶一份必须送到的清单，"$h^0(\mathcal{Q}_2) = 0$，$h^0(\mathcal{Q}_3) = 0$。所以直接和的整体截面维度是 $2 + 0 + 0 = 2$。但这不是你的截面。这是别人的。"</p>
+
+<p>小层听到自己的声音从某个遥远的地方传来："那有什么区别？"</p>
+
+<p>"区别在于不可约性。"分类官从摊位底下抽出一块石板，上面刻着 Hilbert 多项式的定义。他用手指划过那些字符，粉笔灰在集市的灯光中飘浮。</p>
+
+<p>$$P_{\mathcal{F}}(n) = \chi(\mathcal{F}(n)) = \chi(\mathcal{O}_{\mathbb{P}^2}(n)) \cdot r + \text{修正项}$$</p>
+
+<p>"你的 Hilbert 多项式，"分类官指着石板上的一行，"$P_{\mathcal{F}}(n) = 3\binom{n+2}{2} - \binom{n+1}{2}$。展开来就是 $P_{\mathcal{F}}(n) = 3 \cdot \frac{(n+2)(n+1)}{2} - \frac{(n+1)n}{2}$。当 $n$ 足够大时，这是关于 $n$ 的二次多项式，首项系数是 $\frac{3-1}{2} = 1$。所以你的层的次数是 $1$，秩是 $3$。"</p>
+
+<p>小层试着理解这些数字。秩 $3$ 意味着她在每个点上都是三维的——在每个开集 $U$ 中，$\mathcal{F}_U$ 是 $\mathcal{O}_U$-模，局部自由，秩为 $3$。次数 $1$ 意味着她的增长速度是线性的，不是常数，也不是二次。</p>
+
+<p>"但你的 $h^0(\mathcal{F}) = 0$，"分类官强调，"这意味着你没有任何整体截面。你的所有局部数据都无法粘合成一个全局的、处处定义的映射 $\mathcal{O} \to \mathcal{F}$。你是一团幽灵，小层。你有局部，但没有整体。"</p>
+
+<p>小层沉默了很久。集市的背景噪音——其他商人讨价还价的声音、模空间里不同摊位之间等价关系的争吵——都变得模糊。她只听见自己的心跳，或者是某个更抽象的、属于层上同调的心跳。</p>
+
+<p>"那我来这里干什么？"她终于问，"如果我没有整体截面，如果我只是局部数据的碎片——"</p>
+
+<p>"你来这里，"分类官打断她，"是因为你需要一个位置。不是整体截面的位置，而是你在模空间中的位置。"</p>
+
+<p>他站起来，走到摊位后面的一面墙前。墙上挂着一张巨大的图表，画着 $\mathbb{P}^2$ 上所有秩为 $3$、次数为 $1$ 的凝聚层的分类。图表上有无数个点，每个点代表一个同构类。有些点聚在一起，形成簇；有些点孤立地散布着。</p>
+
+<p>"Grothendieck 在 1958 年引入了 Hilbert  schemes 的概念，"分类官开始讲课，声音恢复了商人的职业性，"他证明了，对于固定的 Hilbert 多项式 $P(n)$，所有商层 $\mathcal{F} \hookrightarrow \mathcal{O}_{\mathbb{P}^N}$ 的同构类可以被参数化，参数空间是一个概形，叫做 Hilbert scheme。"</p>
+
+<p>$$\text{Hilb}^{P}_{N} = \{ Z \subset \mathbb{P}^N : Z \text{ 是闭子概形}, P_Z(n) = P(n) \}$$</p>
+
+<p>"但你的层不是商层，"分类官纠正自己，"你是 torsion-free 的凝聚层。所以你需要的是另一个模空间——Gieseker-Maruyama 模空间。"</p>
+
+<p>他从墙上取下一块新的石板，上面写着稳定性的定义。</p>
+
+<p>$$\mu(\mathcal{E}) = \frac{\deg(\mathcal{E})}{\operatorname{rank}(\mathcal{E})}$$</p>
+
+<p>"对于你的层 $\mathcal{F}$，秩是 $3$，次数是 $1$，所以斜率是 $\mu(\mathcal{F}) = \frac{1}{3}$。但这是不准确的，因为 $\mathcal{F}$ 可能不是稳定的。"</p>
+
+<p>"什么是不稳定？"小层问。</p>
+
+<p>"存在一个真子层 $\mathcal{E} \subset \mathcal{F}$，使得 $\mu(\mathcal{E}) > \mu(\mathcal{F}/\mathcal{E})$。或者更准确地说，存在一个子层使得 $\mu(\mathcal{E}) > \mu(\mathcal{F})$。那样的话，$\mathcal{F}$ 就不是稳定的，它有一个'优先'的子结构，整个层的行为会被那个子层主导。"</p>
+
+<p>小层想起自己在概形大教堂的经历。她的三个过滤层 $\mathcal{L}_1, \mathcal{Q}_2, \mathcal{Q}_3$——它们不是独立的，它们有斜率关系。</p>
+
+<p>"$\mu(\mathcal{L}_1) = \frac{\deg(\mathcal{O}(1))}{1} = 1$，"分类官计算着，"$\mu(\mathcal{Q}_2) = \frac{\deg(\mathcal{Q}_2)}{2}$。如果 $\mathcal{Q}_2$ 的次数是 $-1$，那么 $\mu(\mathcal{Q}_2) = -\frac{1}{2}$。类似地，$\mu(\mathcal{Q}_3) = ?$"</p>
+
+<p>"$\mathcal{Q}_3$ 的次数是 $1$，"小层说，"因为 $\deg(\mathcal{F}) = \deg(\mathcal{L}_1) + \deg(\mathcal{Q}_2) + \deg(\mathcal{Q}_3) = 1 + (-1) + 1 = 1$。"</p>
+
+<p>"所以 $\mu(\mathcal{Q}_3) = \frac{1}{1} = 1$。"分类官在石板上写下这些数字，然后画了一个箭头，"$\mu(\mathcal{L}_1) = 1 > \mu(\mathcal{F}) = \frac{1}{3}$。所以 $\mathcal{L}_1$ 是一个不稳定子层。你不是稳定的。"</p>
+
+<p>小层感到一阵眩晕。不稳定——这个词在她听来像是某种缺陷，某种需要修复的错误。但分类官的表情很平静，仿佛在说今天的天气。</p>
+
+<p>"但不稳定不意味着无价值，"他说，"它意味着你需要一个不同的分类框架。"</p>
+
+<p>他带她来到集市的另一个区域。这里的摊位更小，更密集，每个摊位前都排着长队。小层看到各种各样的层在这里排队——有些是向量丛，有些是扭结层，有些是她从未见过的奇怪对象。</p>
+
+<p>"这是半稳定层的市场，"分类官介绍道，"在这里，我们不要求层是稳定的。我们要求的是半稳定性——即对于所有真子层 $\mathcal{E} \subset \mathcal{F}$，有 $\mu(\mathcal{E}) \leq \mu(\mathcal{F})$。"</p>
+
+<p>$$\mathcal{F} \text{ 是半稳定的} \iff \forall \mathcal{E} \subsetneq \mathcal{F}, \quad \mu(\mathcal{E}) \leq \mu(\mathcal{F}).$$</p>
+
+<p>"但半稳定还不够，"分类官继续，"因为半稳定层可以有'JSJ-过滤'——Jordan-Hölder-Serre 过滤。任何半稳定层都可以被过滤成一列稳定层，它们的斜率都等于原层的斜率。"</p>
+
+<p>$$0 = \mathcal{F}_0 \subset \mathcal{F}_1 \subset \cdots \subset \mathcal{F}_n = \mathcal{F}$$</p>
+
+<p>$$\mathcal{G}_i = \mathcal{F}_i / \mathcal{F}_{i-1} \text{ 是稳定的}, \quad \mu(\mathcal{G}_i) = \mu(\mathcal{F}).$$</p>
+
+<p>"但你的过滤不是这样的，"分类官指出，"你的 $\mathcal{L}_1$ 的斜率是 $1$，$\mathcal{Q}_2$ 的斜率是 $-\frac{1}{2}$，$\mathcal{Q}_3$ 的斜率是 $1$。这些斜率不相等。所以你的过滤不是 Harder-Narasimhan 过滤。"</p>
+
+<p>"那什么是 Harder-Narasimhan 过滤？"小层问。</p>
+
+<p>分类官从摊位下搬出一块巨大的石板，上面刻着 HN 过滤的定义和性质。他用袖子擦去灰尘，露出下面的文字。</p>
+
+<p>$$0 = \mathcal{F}_0 \subset \mathcal{F}_1 \subset \cdots \subset \mathcal{F}_n = \mathcal{F}$$</p>
+
+<p>$$\mathcal{G}_i = \mathcal{F}_i / \mathcal{F}_{i-1} \text{ 是半稳定的}$$</p>
+
+<p>$$\mu(\mathcal{G}_1) > \mu(\mathcal{G}_2) > \cdots > \mu(\mathcal{G}_n)$$</p>
+
+<p>"这是唯一的，"分类官强调，"任何凝聚层都有唯一的 Harder-Narasimhan 过滤。它不是任意的选择，而是由层本身决定的。你的层——"</p>
+
+<p>他在石板上快速计算。</p>
+
+<p>"$\mu(\mathcal{L}_1) = 1$，$\mu(\mathcal{Q}_2 \oplus \mathcal{Q}_3)$ 需要重新计算。$\mathcal{Q}_2$ 的次数是 $-1$，秩是 $2$；$\mathcal{Q}_3$ 的次数是 $1$，秩是 $1$。所以 $\deg(\mathcal{Q}_2 \oplus \mathcal{Q}_3) = -1 + 1 = 0$，$\operatorname{rank}(\mathcal{Q}_2 \oplus \mathcal{Q}_3) = 2 + 1 = 3$。因此 $\mu(\mathcal{Q}_2 \oplus \mathcal{Q}_3) = 0$。"</p>
+
+<p>"所以你的 HN 过滤是 $0 \subset \mathcal{L}_1 \subset \mathcal{L}_1 \oplus (\mathcal{Q}_2 \oplus \mathcal{Q}_3) = \mathcal{F}$，对应的半稳定商层的斜率是 $1$ 和 $0$。$1 > 0$，符合 HN 过滤的递减条件。"</p>
+
+<p>小层听着这些数字，感到一种奇异的安慰。她的层不是混乱的，不是随机拼凑的碎片。它有一个结构，一个由斜率决定的层级，一个数学上唯一确定的分解。</p>
+
+<p>"但这还没有回答我的问题，"她说，"我来模空间集市是为了找到我的位置。如果我不是稳定的，如果我只是半稳定，甚至只是有 HN 过滤的普通层——我在模空间的哪里？"</p>
+
+<p>分类官带她来到集市的中心。那里有一个巨大的圆形剧场，剧场的台阶上坐满了各种各样的数学对象——概形、层、复形、导出范畴的对象。剧场中央有一个讲台，讲台上放着一台机器，机器发出低沉的嗡嗡声。</p>
+
+<p>"这是模空间的'分类机'，"分类官介绍道，"它把每个层送到它在模空间中的正确位置。"</p>
+
+<p>他操作机器，小层感到自己被扫描——不是物理扫描，而是某种代数扫描。机器读取她的秩、次数、Hilbert 多项式、上同调维度、稳定性条件。然后，机器打印出一张标签，上面写着她的模空间坐标。</p>
+
+<p>$$[\mathcal{F}] \in M(3, 1)$$</p>
+
+<p>"$M(3, 1)$ 是秩为 $3$、次数为 $1$ 的半稳定层的模空间，"分类官解释，"但这个模空间不是 Hausdorff 的。有些点无法被分开——不同的层可能'退化'到同一个点。"</p>
+
+<p>"退化？"小层问。</p>
+
+<p>"想象一个族 $\{\mathcal{F}_t\}_{t \in \Delta}$，其中 $\Delta$ 是单位圆盘。当 $t \neq 0$ 时，$\mathcal{F}_t$ 是稳定的；当 $t = 0$ 时，$\mathcal{F}_0$ 是半稳定的，但不是稳定的。那么 $\mathcal{F}_0$ 是 $\{\mathcal{F}_t\}$ 的极限点，但它在模空间中的位置与 $\mathcal{F}_t$ 的位置相同——或者说，它'退化'到了 $\mathcal{F}_t$ 的位置。"</p>
+
+<p>小层想起自己在概形大教堂的经历。她的层是从某个族中来的吗？她的局部数据是从某个整体中切片的吗？</p>
+
+<p>"但这里有一个问题，"分类官说，声音变得严肃，"Gieseker-Maruyama 模空间对于半稳定层来说太大了。它包含了太多'坏'的点——那些不是稳定的、但有相同数值不变量的层。所以人们引入了'S-等价'的概念来识别这些点。"</p>
+
+<p>$$\mathcal{F} \sim_S \mathcal{G} \iff \text{它们的 S-等价类相同}$$</p>
+
+<p>"S-等价是什么意思？"小层问。</p>
+
+<p>"意思是，$\mathcal{F}$ 和 $\mathcal{G}$ 有相同的 associated graded，即它们的 HN 商层（按斜率排序后）是同构的。更准确地说，如果 $\mathcal{F}$ 和 $\mathcal{G}$ 的 HN 过滤给出的稳定商层的多重集相同，那么它们 S-等价。"</p>
+
+<p>分类官在石板上写下 S-等价的具体条件。</p>
+
+<p>$$\operatorname{gr}(\mathcal{F}) \cong \operatorname{gr}(\mathcal{G})$$</p>
+
+<p>$$\text{其中 } \operatorname{gr}(\mathcal{F}) = \bigoplus_i \mathcal{G}_i, \quad \mathcal{G}_i = \operatorname{HN}_i(\mathcal{F}) / \operatorname{HN}_{i-1}(\mathcal{F})$$</p>
+
+<p>"所以，"分类官总结，"你在模空间中的位置不是由你的具体结构决定的，而是由你的 associated graded 决定的。你的 $\operatorname{gr}(\mathcal{F}) = \mathcal{L}_1 \oplus \mathcal{Q}_2 \oplus \mathcal{Q}_3$，但等等——这需要重新排序，按斜率递减。"</p>
+
+<p>他重新计算。</p>
+
+<p>"$\mu(\mathcal{L}_1) = 1$，$\mu(\mathcal{Q}_3) = 1$，$\mu(\mathcal{Q}_2) = -\frac{1}{2}$。所以按斜率排序，你的 associated graded 是 $\mathcal{L}_1 \oplus \mathcal{Q}_3 \oplus \mathcal{Q}_2$。但 $\mathcal{L}_1$ 和 $\mathcal{Q}_3$ 的斜率相同，都是 $1$，所以它们可以交换。"</p>
+
+<p>"这重要吗？"小层问。</p>
+
+<p>"非常重要，"分类官说，"因为这意味着你的模空间坐标不是唯一的。$\mathcal{L}_1 \oplus \mathcal{Q}_3 \oplus \mathcal{Q}_2$ 和 $\mathcal{Q}_3 \oplus \mathcal{L}_1 \oplus \mathcal{Q}_2$ 在模空间中是同一个点，但它们作为层是不同的——除非 $\mathcal{L}_1 \cong \mathcal{Q}_3$。"</p>
+
+<p>小层检查自己的碎片。$\mathcal{L}_1$ 是 $\mathcal{O}(1)$，秩 $1$，次数 $1$。$\mathcal{Q}_3$ 是什么？她记得它的次数是 $1$，秩也是 $1$。在 $\mathbb{P}^2$ 上，秩 $1$、次数 $1$ 的 torsion-free 层只能是 $\mathcal{O}(1)$ 或它的扭曲。所以 $\mathcal{Q}_3 \cong \mathcal{O}(1) \cong \mathcal{L}_1$。</p>
+
+<p>"所以 $\mathcal{L}_1 \cong \mathcal{Q}_3$，"她说，"它们是同构的。"</p>
+
+<p>"那么你的 associated graded 是 $\mathcal{O}(1) \oplus \mathcal{O}(1) \oplus \mathcal{Q}_2$，其中 $\mathcal{Q}_2$ 的斜率是 $-\frac{1}{2}$。这个对象在模空间 $M(3, 1)$ 中有一个确定的位置。"</p>
+
+<p>分类官把标签贴在机器上。标签上写着：</p>
+
+<p>$$[\mathcal{F}] = [\mathcal{O}(1) \oplus \mathcal{O}(1) \oplus \mathcal{Q}_2] \in M(3, 1)^{ss}$$</p>
+
+<p>"但这是 S-等价类，"他补充道，"不是同构类。在真正的模空间中，你可能与其他有相同 associated graded 的层混在一起。"</p>
+
+<p>小层看着那个标签。她找到了自己的位置——不是作为唯一的点，而是作为一个等价类的一部分。这让她感到既释然又困惑。</p>
+
+<p>"所以我永远不能成为'那个'层，"她说，"我只能成为'那类'层中的一个。"</p>
+
+<p>"这正是模空间的本质，"分类官说，"它不关心个体，它关心类型。它把无限多个具体的层压缩成有限多个点，每个点代表一种'行为模式'。"</p>
+
+<p>他带她走到剧场边缘，那里有一块屏幕，屏幕上显示着模空间的几何结构。</p>
+
+<p>"看，"他指着屏幕，"$M(3, 1)$ 的维数是多少？"</p>
+
+<p>小层计算。对于 $\mathbb{P}^2$ 上秩为 $r$、次数为 $d$ 的半稳定层，模空间的期望维数是</p>
+
+<p>$$\dim M(r, d) = r^2 \cdot g + 1$$</p>
+
+<p>其中 $g$ 是曲线的亏格。但这里是曲面，不是曲线。对于曲面，公式更复杂。</p>
+
+<p>"在 $\mathbb{P}^2$ 上，"分类官提示，"$\dim M(r, d) = r^2 \cdot \binom{3}{2} + \text{修正}$。更准确地说，$\dim M(r, d) = r^2 \cdot 3 - r^2 + 1$？不对，让我想想。"</p>
+
+<p>他在石板上写下正确的公式。</p>
+
+<p>$$\dim M(r, d) = r^2 \cdot \chi(\mathcal{O}_{\mathbb{P}^2}) + \text{其他项}$$</p>
+
+<p>"实际上，对于 $\mathbb{P}^2$ 上秩 $r$、次数 $d$ 的稳定层，模空间的维数是</p>
+
+<p>$$\dim M(r, d) = r^2 - r + 1 + d \cdot r - \frac{r(r-1)}{2}$$</p>
+
+<p>"等等，这不对。让我用标准公式。对于光滑射影曲面 $X$ 上的稳定层，模空间的维数由 Riemann-Roch 定理给出：</p>
+
+<p>$$\dim M = \operatorname{ext}^1(\mathcal{F}, \mathcal{F}) - \operatorname{ext}^0(\mathcal{F}, \mathcal{F}) + \operatorname{ext}^2(\mathcal{F}, \mathcal{F})$$</p>
+
+<p>$$= -\chi(\mathcal{F}^\vee \otimes \mathcal{F}) + \text{修正}$$</p>
+
+<p>"对于 $\mathbb{P}^2$ 上秩 $3$、次数 $1$ 的稳定层，$\dim M(3, 1) = ?$"分类官计算，"$\chi(\mathcal{F}^\vee \otimes \mathcal{F}) = \int_{\mathbb{P}^2} \operatorname{ch}(\mathcal{F}^\vee) \cdot \operatorname{ch}(\mathcal{F}) \cdot \operatorname{td}(\mathbb{P}^2)$。这很复杂，但有一个简化公式："</p>
+
+<p>$$\dim M(r, d) = r^2 \cdot (g-1) + 1$$</p>
+
+<p>"其中 $g$ 是亏格。对于 $\mathbb{P}^2$，这不是曲线，所以这个公式不适用。对于曲面，维数公式是</p>
+
+<p>$$\dim M = 4c_2 - c_1^2 - 3c_1 \cdot K - 2K^2$$</p>
+
+<p>"其中 $c_1, c_2$ 是 Chern 类，$K$ 是典范类。对于 $\mathbb{P}^2$，$K = -3H$，$c_1(\mathcal{F}) = H$（因为次数是 $1$），$c_2(\mathcal{F}) = ?$"分类官皱起眉头，"我需要知道你的第二 Chern 类。"</p>
+
+<p>小层回忆自己的数据。她有 $c_1$ 和 $c_2$ 吗？她检查碎片，发现她只有秩和次数，没有 $c_2$ 的信息。</p>
+
+<p>"我不知道我的 $c_2$，"她说。</p>
+
+<p>"那就没有办法计算模空间的精确维数，"分类官承认，"但我们可以给出一个范围。对于秩 $3$、次数 $1$ 的层，$c_2$ 可以取很多值，每个值对应模空间的不同分支。"</p>
+
+<p>他打开一本厚厚的书——那是 Huybrechts-Lehn 的《The Geometry of Moduli Spaces of Sheaves》。他翻到关于 $\mathbb{P}^2$ 上模空间的章节。</p>
+
+<p>"看这里，"他指着一段文字，"对于 $\mathbb{P}^2$ 上秩 $r$、$c_1 = dH$、$c_2 = n$ 的稳定层，模空间 $M(r, d, n)$ 的维数是</p>
+
+<p>$$\dim M(r, d, n) = 4n - r^2 + 1$$</p>
+
+<p>"等等，这也不对。让我查正确的公式。"</p>
+
+<p>他继续翻书，找到正确的公式：</p>
+
+<p>$$\dim M(r, d, n) = r^2 + d^2 - r^2 + \text{?}$$</p>
+
+<p>"实际上，标准公式是</p>
+
+<p>$$\dim M = \operatorname{ext}^1(\mathcal{F}, \mathcal{F}) = 4n - 2rd + r^2 + 3r^2 - r^2 - 1$$</p>
+
+<p>"我不记得了。让我用另一种方法。"</p>
+
+<p>分类官承认自己记不清精确公式，但他可以给出定性信息：</p>
+
+<p>"模空间 $M(3, 1)$ 的维数至少是 $1$，最多可能是 $8$ 或更大，取决于 $c_2$。但关键是，它是一个不可约概形，有一个自然的拟投影结构。"</p>
+
+<p>小层看着那个标签，看着 $M(3, 1)^{ss}$ 这几个字符。她找到了自己的位置——不是精确的坐标，而是一个区域，一个等价类，一个"行为模式"。</p>
+
+<p>"但这还不是终点，"分类官说，"模空间只是起点。真正有趣的是模空间上的几何——它的切丛、它的余切丛、它的层结构。"</p>
+
+<p>他带她来到集市的另一个区域，那里有无数的小摊位，每个摊位上都摆着不同的几何对象——切向量、余向量、微分形式、联络。</p>
+
+<p>"Tanaka-Drinfeld 理论说，模空间的切空间由 $\operatorname{Ext}^1(\mathcal{F}, \mathcal{F})$ 给出，余切空间由 $\operatorname{Ext}^1(\mathcal{F}, \mathcal{O})$ 给出，"分类官解释，"这让你可以把模空间上的几何问题转化为层上同调的问题。"</p>
+
+<p>$$T_{[\mathcal{F}]} M \cong \operatorname{Ext}^1(\mathcal{F}, \mathcal{F})$$</p>
+
+<p>$$T^*_{[\mathcal{F}]} M \cong \operatorname{Ext}^1(\mathcal{F}, \mathcal{O})^\vee$$</p>
+
+<p>"但等等，"分类官突然停下，"

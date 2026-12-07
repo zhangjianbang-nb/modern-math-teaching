@@ -1,0 +1,79 @@
+<h3>一、问题史与上一代方法的瓶颈</h3>
+
+<p>1915 年 Einstein 发表场方程，1916 年 Schwarzschild 给出了第一个精确解，描述了静态球对称黑洞的时空几何。这一解在数学上优美，但物理上真正关键的问题是：当 Schwarzschild 初始数据受到微小扰动后，Einstein 真空方程的演化是否仍然趋近于某个 Schwarzschild 解？换言之，Schwarzschild 解在非线性动力学意义下是否稳定？这一问题构成了数学广义相对论的核心挑战，其历史跨越了六十余年，经历了从线性到非线性、从外部区域到内部动力学的层层递进。</p>
+
+<p><strong>线性化扰动阶段（1970 年代前期）。</strong>最早的尝试是将 Einstein 方程在 Schwarzschild 背景上线性化，研究微扰度规 $h_{\mu\nu}$ 满足的线性偏微分方程。Regge 和 Wheeler 在 1984 年的专著中系统研究了自旋 $s = 0, 1, 2$ 扰动的 Regge–Wheeler 方程：</p>
+
+$$\frac{\partial^2 \psi}{\partial t^2} - \frac{\partial^2 \psi}{\partial r^{*2}} + V(r)\psi = 0$$
+
+<p>其中 $r^*$ 为 tortoise 坐标，$V(r)$ 为有效势。对于 $s = 2$ 的引力扰动，位垒势为 $V(r) = 2(1 - 2M/r)/r^3$。Moncrief（1974–1981 系列工作）证明了在球对称扰动下，Regge–Wheeler 场的能量沿时间方向有界且最终衰减。然而，这些结果仅限于线性化层面：度规扰动 $h_{\mu\nu}$ 被视为 Schwarzschild 背景上的"测试场"，其反作用对背景几何的影响被完全忽略。线性化方程的有效性前提是 $\|h\|_{\text{small}}$ 足够小，使得 Einstein 方程中 $h$ 的二次及更高阶项可以忽略。这一前提本身需要非线性估计来验证，因此线性稳定性并不自动蕴含非线性稳定性。</p>
+
+<p><strong>能量估计与衰减的突破（1990 年代至 2000 年代）。</strong>Blue 和 Soffer（2004）在球对称情形下建立了 Regge–Wheeler 方程的一致衰减估计，证明了局部能量沿未来事件视界 $\mathcal{H}^+$ 和类时超曲面的积分有限。这一工作引入了关键的物理直觉：黑洞的色散效应使得扰动向外辐射至零无穷远（null infinity），而向内的部分被视界吸收，从而在外部区域产生净衰减。Dafermos 和 Rodnianski（2009）进一步将这一结果推广到更一般的设置，利用物理空间方法（physical space method）建立了 $r^*$ 加权能量的一致有界性和 $v$（Eddington–Finkelstein 时间坐标）上的点态衰减：</p>
+
+$$\int_{\Sigma_\tau} J_\mu^N[\psi] n^\mu_{\Sigma_\tau} \, d\text{Vol} \leq E_0, \quad |\psi| \leq C E_0^{1/2} \cdot v^{-1} \cdot u^{-1}$$
+
+<p>其中 $J_\mu^N$ 为由当前向量场 $N$ 构造的能量流，$\Sigma_\tau$ 为时间切片。这些估计建立了线性层面的完整图像：扰动场在外部区域以多项式速率衰减，且衰减率与初始能量成正比。但线性估计的根本局限在于，它们无法控制 Einstein 方程中度规分量之间的非线性耦合。当扰动幅度增大时，二次项 $\Gamma \cdot \partial g \cdot \partial g$（其中 $\Gamma$ 为 Christoffel 符号）不再可积，线性化近似失效。</p>
+
+<p><strong>Christodoulou–Klainerman 的里程碑（2003）。</strong>Christodoulou 和 Klainerman 在 1993 年的专著《The Global Nonlinear Stability of the Minkowski Space》中证明了 Minkowski 度规 $\eta_{\mu\nu}$ 在渐近平坦小扰动下的全局非线性稳定性。他们的核心工具是 Klainerman 向量场方法：利用 Minkowski 时空的 10 个 Killing 场和共形 Killing 场生成的交换向量场集合 $\{Z_I\}$，对度规扰动 $h_{\mu\nu} = g_{\mu\nu} - \eta_{\mu\nu}$ 的高阶导数建立加权能量估计。关键不等式形如：</p>
+
+$$\sum_{|I| \leq N} \int_{\Sigma_t} \left(|\partial Z_I h|^2 + \frac{|Z_I h|^2}{(1+t+r)^2}\right) dx \leq C \epsilon^2 (1+t)^{\delta}$$
+
+<p>其中 $N$ 为足够大的整数，$\epsilon$ 为初始数据的小量范数，$\delta > 0$ 为小指数。这一框架的成功依赖于 Minkowski 背景的特殊性：(1) 背景具有最大对称性（Poincaré 群），交换向量场封闭；(2) 不存在 trapped surface，色散估计可以直接应用；(3) 没有事件视界带来的因果结构复杂性。然而，Schwarzschild 时空不具备这些优势：其对称群仅为 $SO(3) \times \mathbb{R}$，交换向量场集合不封闭；事件视界附近存在 trapped surface，导致 null 锥的几何与 Minkowski 情形根本不同。</p>
+
+<p><strong>上一代方法的具体瓶颈。</strong>将 Christodoulou–Klainerman 框架移植到 Schwarzschild 稳定性问题时，遇到了三重结构性障碍。以下表格总结了每一代方法的核心能力与失效条件：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>方法阶段</th>
+<th>代表工作</th>
+<th>处理范围</th>
+<th>核心工具</th>
+<th>关键失效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>线性化扰动</td>
+<td>Moncrief (1980), Regge–Wheeler (1984)</td>
+<td> Schwarzschild 背景上的线性场方程</td>
+<td>Regge–Wheeler 方程分离变量</td>
+<td>忽略 $h_{\mu\nu}$ 自引力耦合；无法验证线性化近似自洽</td>
+</tr>
+<tr>
+<td>线性衰减估计</td>
+<td>Blue–Soffer (2004), Dafermos–Rodnianski (2009)</td>
+<td>球对称线性扰动的一致衰减</td>
+<td>物理空间能量方法，$r^*$ 加权估计</td>
+<td>仅适用于线性方程；非线性项不可积时 Gronwall 闭合失败</td>
+</tr>
+<tr>
+<td>Minkowski 非线性稳定性</td>
+<td>Christodoulou–Klainerman (1993/2003)</td>
+<td>渐近平坦 Minkowski 背景</td>
+<td>Klainerman 向量场交换，null 框架</td>
+<td>依赖 Poincaré 对称性；无 trapped surface；不适用于 Schwarzschild 背景</td>
+</tr>
+<tr>
+<td>外部区域非线性</td>
+<td>Klainerman–Nicolaou (2003–2005 系列)</td>
+<td>Schwarzschild 外部区域 $r > 2M$</td>
+<td>双曲坐标条件，null 分解</td>
+<td>未处理视界内部；事件视界处坐标奇异性需特殊处理</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>第一重障碍是<strong>坐标奇异性</strong>。标准 Schwarzschild 坐标 $(t, r)$ 在 $r = 2M$ 处退化：度规分量 $g_{tt} = -(1-2M/r)$ 和 $g_{rr} = (1-2M/r)^{-1}$ 在视界处分别消失和发散。这一奇异性并非物理的，而是坐标选择的伪影，但在分析层面，它使得在视界附近直接应用标准 PDE 能量方法变得不可能。Eddington–Finkelstein 坐标和双曲坐标可以消除这一坐标奇异性，但引入新的技术复杂性：双曲坐标下的 Einstein 方程失去了静态对称性的便利，且度规分量的渐近行为需要精细估计。</p>
+
+<p>第二重障碍是<strong>trapped surface 导致的色散退化</strong>。在事件视界附近，未来指向的 null 测地线族既不向外也不向内发散，而是保持有限截面。这意味着标准 Klainerman 向量场方法中的色散估计（依赖 null 锥的展宽性质）在视界附近失效。具体而言，在 Minkowski 空间中，Klainerman–Sobolev 不等式提供了 $t^{-1}$ 级别的点态衰减，其证明依赖于 null 锥的"好"几何。在 Schwarzschild 外部区域，Klainerman–Nicolaou 通过引入 $r$ 加权的向量场集合绕过了这一困难，但在视界内部，trapped surface 的存在使得任何已知的向量场方法都无法直接给出所需的衰减估计。</p>
+
+<p>第三重障碍是<strong>BKL 不稳定性的潜在威胁</strong>。Belinski、Khalatnikov 和 Lifshitz（1970 年代）通过数值和渐近分析预言，在黑洞内部靠近中心奇点处，度规的动力学表现出复杂的振荡行为（Mixmaster 振荡），Gauss–Curvature 项 $|Riem|^2$ 以 $1/(v_{\text{H}} - v)$ 的速率发散，其中 $v_{\text{H}}$ 为事件视界对应的时间坐标。这意味着在非线性演化中，黑洞内部可能出现新的奇点，事件视界的稳定性并非理所当然。Dafermos（2003）在球对称 Einstein–Maxwell–scalar field 模型中证明了事件视界可以保持稳定（Carnegie 稳定性），但这一结果依赖于高度对称的模型设置，无法直接推广到纯 Einstein 真空方程。</p>
+
+<p><strong>为什么此时必须换语言。</strong>DHRT（2021）的核心创新在于将外部区域和内部区域的估计统一在一个双曲坐标框架下，从而绕过了标准 Schwarzschild 坐标的视界奇异性。他们引入的坐标系统使得 Einstein 方程在事件视界内外均保持严格双曲性，同时利用球对称性（或近球对称性）压制 BKL 不稳定性。具体而言，论文证明了在球对称扰动下，非线性项的积分</p>
+
+$$\int_v^\infty \epsilon^2 s^{-3} \, ds < \infty$$
+
+<p>收敛，从而通过 Gronwall 不等式可以闭合能量估计，得到全局解的一致界。这一收敛性的物理含义是：非线性耦合的累积效应在时间趋于无穷时有限，因此小扰动不会在有限时间内被放大到破坏线性化近似的程度。然而，这一论证高度依赖球对称性来压制 angular 方向的耦合非线性项；若去掉球对称假设，BKL 不稳定性可能导致视界处奇点形成，当前技术无法控制这一情形。这正是 DHRT 工作的边界所在：它证明了 Schwarzschild 族在球对称（及近球对称）非线性扰动下的稳定性，但一般扰动的稳定性仍是开放问题，需要全新的分析工具来应对 trapped surface 附近更复杂的动力学。</p>

@@ -1,0 +1,214 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>Atiyah–Singer 指标定理的核心公式将椭圆算子的解析指标表达为一个纯拓扑量。在本文（系列 I）的框架下，这一公式的成立需要三个层次的数学对象协同工作：椭圆算子的分析结构、K-理论的拓扑框架、以及特征类的示性计算。本节将逐一展开这些对象的定义、它们之间的逻辑推导关系，以及公式成立的精确条件与失效边界。</p>
+
+<h4>3.1 解析指标的定义与有限性机制</h4>
+
+<p>设 $M$ 是紧光滑流形，维度为 $n$，$E$ 和 $F$ 是 $M$ 上的复向量丛，秩分别为 $r_E$ 和 $r_F$。考虑椭圆微分算子 $D: \Gamma(E) \to \Gamma(F)$，其中 $\Gamma(E)$ 表示 $E$ 的光滑截面空间。椭圆性的定义要求算子的主符号 $\sigma(D)(x, \xi)$ 对所有 $x \in M$ 和非零余切向量 $\xi \in T_x^*M \setminus \{0\}$ 都是可逆线性映射。这一条件保证了 $D$ 作为 Sobolev 空间之间的映射是 Fredholm 算子。</p>
+
+<p>具体而言，$D$ 诱导有界线性算子 $D_s: H^s(E) \to H^{s-m}(F)$，其中 $H^s$ 是 $s$ 阶 Sobolev 空间，$m$ 是算子的阶。Fredholm 性的关键在于存在参数族算子（parametrix）：对每个椭圆算子 $D$，都存在椭圆算子 $P: \Gamma(F) \to \Gamma(E)$ 使得 $PD = I + G_1$ 和 $DP = I + G_2$，其中 $G_1$ 和 $G_2$ 是光滑化算子（紧算子）。由此可知 $\ker D_s$ 和 $\mathrm{coker}\, D_s$ 均为有限维，解析指标</p>
+
+$$\mathrm{ind}(D) = \dim \ker D - \dim \mathrm{coker}\, D$$
+
+<p>是一个确定的整数。这里 $\ker D = \{u \in \Gamma(E) : Du = 0\}$ 是 $D$ 的核空间，$\mathrm{coker}\, D = \Gamma(F) / \mathrm{im}\, D$ 是余核空间。值得注意的是，指标的有限性完全依赖于椭圆性和流形的紧性两个条件，缺一不可。</p>
+
+<h4>3.2 主符号与 K-理论类</h4>
+
+<p>椭圆算子 $D$ 的主符号 $\sigma(D)$ 是定义在余切丛 $T^*M$ 上的向量丛同态。更精确地说，设 $\pi: T^*M \to M$ 是余切丛投影，令 $T^*M \setminus 0$ 表示去掉零截面的余切丛。主符号给出丛同态 $\sigma(D): \pi^*E \to \pi^*F$，在每一点 $(x, \xi) \in T^*M \setminus 0$ 处是可逆的。由于可逆性，$\sigma(D)$ 定义了约化 K-理论群 $\tilde{K}^0(T^*M)$ 中的一个类 $[\sigma(D)]$。</p>
+
+<p>这里使用了一个关键的拓扑工具——Thom 同构。设 $p: E \to M$ 是秩为 $n$ 的实向量丛，其 Thom 空间记为 $E^p$（将每个纤维单点紧化）。Thom 同构建立了等式</p>
+
+$$K^0(E^p) \cong \tilde{K}^0(E)$$
+
+<p>其中右边是约化 K-理论。将 Thom 同构应用于 $T^*M$（或等价地，切丛 $TM$，通过黎曼度量识别），主符号类 $[\sigma(D)] \in \tilde{K}^0(T^*M)$ 可以被推回到流形 $M$ 上的 K-理论群 $K^0(M)$。这一推回过程通过指标映射（index map）$i!$ 实现：</p>
+
+$$\mathrm{ind}_{\mathrm{top}}(D) = i![\sigma(D)] \in K^0(M)$$
+
+<p>指标映射 $i!$ 的定义依赖于 $M$ 的定向和 $T^*M$ 的丛结构。具体地，对于零截面 $i: M \hookrightarrow T^*M$，存在正合序列</p>
+
+$$\cdots \to K^0(T^*M) \xrightarrow{\pi^*} K^0(M) \xrightarrow{i!} \tilde{K}^0(T^*M) \xrightarrow{j^*} K^0(T^*M \setminus 0) \to \cdots$$
+
+<p>指标映射 $i!$ 正是这一正合序列中的连接同态。通过这一机制，椭圆算子的符号数据被转化为流形上 K-理论中的一个确定元素。</p>
+
+<h4>3.3 核心定理：解析指标等于拓扑指标</h4>
+
+<p>Atiyah–Singer 指标定理的精确陈述如下。设 $D: \Gamma(E) \to \Gamma(F)$ 是紧流形 $M$ 上的椭圆算子，则解析指标与拓扑指标相等：</p>
+
+$$\mathrm{ind}(D) = \mathrm{ind}_{\mathrm{top}}(D)$$
+
+<p>更具体地，若 $M$ 是 $n$ 维闭流形，$D$ 的阶为 $m$，则拓扑指标通过指标映射与特征类计算相关。在 de Rham 复形的特殊情形下，取 $E = \Lambda^{\mathrm{even}}(T^*M)$（偶外代数丛），$F = \Lambda^{\mathrm{odd}}(T^*M)$（奇外代数丛），$D = d + d^*$，此时指标定理退化为 Gauss–Bonnet 定理的推广形式：</p>
+
+$$\mathrm{ind}(d + d^*) = \sum_{k=0}^{n} (-1)^k \dim H^k_{\mathrm{dR}}(M) = \chi(M)$$
+
+<p>其中 $\chi(M)$ 是流形的 Euler 示性数，$H^k_{\mathrm{dR}}(M)$ 是第 $k$ 阶 de Rham 上同调群。在偶维流形上，这一指标还可以表达为 Pontryagin 类与 Euler 类的配对：</p>
+
+$$\chi(M) = \int_M e(TM)$$
+
+<p>其中 $e(TM)$ 是切丛的 Euler 类。对于 $4k$ 维流形上的签名算子，指标定理给出 Hirzebruch 符号差公式：</p>
+
+$$\mathrm{ind}(D_{\mathrm{sig}}) = \mathrm{sign}(M) = \int_M L(M)$$
+
+<p>其中 $L(M)$ 是 Hirzebruch L-类，由 Pontryagin 类的多项式表达给出。对于复流形上的 Dolbeault 算子 $\bar{\partial} + \bar{\partial}^*$，指标定理给出 Hirzebruch–Riemann–Roch 公式：</p>
+
+$$\mathrm{ind}(\bar{\partial}_E) = \int_M \mathrm{ch}(E) \cdot \mathrm{Td}(M)$$
+
+<p>其中 $\mathrm{ch}(E)$ 是向量丛 $E$ 的 Chern 示性字，$\mathrm{Td}(M)$ 是 Todd 类。</p>
+
+<h4>3.4 变量总表</h4>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>数学含义</th>
+<th>取值范围/维度</th>
+<th>出现位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$D$</td>
+<td>紧流形 $M$ 上的椭圆微分算子</td>
+<td>$\Gamma(E) \to \Gamma(F)$，阶为 $m$</td>
+<td>全文核心对象</td>
+</tr>
+<tr>
+<td>$M$</td>
+<td>紧光滑流形（本文假设无边界）</td>
+<td>$\dim M = n$</td>
+<td>全文</td>
+</tr>
+<tr>
+<td>$E, F$</td>
+<td>$M$ 上的复向量丛</td>
+<td>秩分别为 $r_E, r_F$</td>
+<td>算子定义域与值域</td>
+</tr>
+<tr>
+<td>$\sigma(D)$</td>
+<td>$D$ 的主符号</td>
+<td>$T^*M \setminus 0$ 上的可逆丛同态</td>
+<td>拓扑指标定义</td>
+</tr>
+<tr>
+<td>$\mathrm{ind}(D)$</td>
+<td>解析指标</td>
+<td>$\mathbb{Z}$</td>
+<td>核心定理左端</td>
+</tr>
+<tr>
+<td>$\mathrm{ind}_{\mathrm{top}}(D)$</td>
+<td>拓扑指标</td>
+<td>$K^0(M)$ 经指标映射后的整数</td>
+<td>核心定理右端</td>
+</tr>
+<tr>
+<td>$K^0(M)$</td>
+<td>流形 $M$ 上的拓扑 K-理论群</td>
+<td>Abel 群</td>
+<td>拓扑指标框架</td>
+</tr>
+<tr>
+<td>$\tilde{K}^0(T^*M)$</td>
+<td>余切丛的约化 K-理论</td>
+<td>Abel 群</td>
+<td>符号类的栖息空间</td>
+</tr>
+<tr>
+<td>$i!$</td>
+<td>指标映射（Gysin 同态）</td>
+<td>$\tilde{K}^0(T^*M) \to K^0(M)$</td>
+<td>连接解析与拓扑</td>
+</tr>
+<tr>
+<td>$\chi(M)$</td>
+<td>Euler 示性数</td>
+<td>$\mathbb{Z}$，等于 $\sum (-1)^k b_k$</td>
+<td>de Rham 情形</td>
+</tr>
+<tr>
+<td>$e(TM)$</td>
+<td>切丛 Euler 类</td>
+<td>$H^n(M; \mathbb{Z})$</td>
+<td>Gauss–Bonnet 公式</td>
+</tr>
+<tr>
+<td>$\mathrm{ch}(E)$</td>
+<td>向量丛 $E$ 的 Chern 示性字</td>
+<td>$H^{2*}(M; \mathbb{Z})$ 中的元素</td>
+<td>Riemann–Roch 公式</td>
+</tr>
+<tr>
+<td>$\mathrm{Td}(M)$</td>
+<td>Todd 类</td>
+<td>$H^{2*}(M; \mathbb{Z})$ 中的元素</td>
+<td>Riemann–Roch 公式</td>
+</tr>
+<tr>
+<td>$L(M)$</td>
+<td>Hirzebruch L-类</td>
+<td>$H^{4*}(M; \mathbb{Q})$ 中的元素</td>
+<td>符号差公式</td>
+</tr>
+<tr>
+<td>$\mathrm{sign}(M)$</td>
+<td>流形签名</td>
+<td>$\mathbb{Z}$（$4k$ 维流形）</td>
+<td>符号差公式</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>3.5 推导脉络：从分析到拓扑的三步走</h4>
+
+<p>指标定理的证明策略可以分解为三个关键步骤，每一步解决一个核心困难。</p>
+
+<p><strong>第一步：同伦不变性。</strong>解析指标 $\mathrm{ind}(D)$ 仅依赖于主符号 $\sigma(D)$ 的同伦类，而非算子 $D$ 本身。这一结论的证明利用热核方法：设 $D_t$ 是一族以 $\sigma(D)$ 为公共主符号的椭圆算子（参数 $t \in [0,1]$），则函数 $t \mapsto \mathrm{ind}(D_t)$ 是局部常值的。其证明思路是考察热算子 $e^{-tD^*D}$ 的迹，利用 Atiyah–Singer–Seeley 渐近展开，证明指标的全局谱不变量在连续形变下不变。具体地，对于 Laplace 型算子 $D^*D$，热核迹</p>
+
+$$\mathrm{Tr}(e^{-tD^*D}) = \sum_{\lambda > 0} e^{-t\lambda}$$
+
+<p>在 $t \to 0^+$ 时有渐近展开，其常数项（$t^0$ 项）恰好等于 $\mathrm{ind}(D)$，而这一项仅由主符号的局部几何决定。因此指标的连续形变不变性得到保证。</p>
+
+<p><strong>第二步：约化到符号。</strong>利用伪微分算子理论，将问题从微分算子约化到其主符号。关键观察是：任何椭圆符号都可以被实现为某个椭圆算子的主符号（存在性定理），且两个具有相同符号类的椭圆算子之间的差是光滑化算子（不改变指标）。因此，指标定理的证明可以归约为：对符号类 $[\sigma(D)] \in \tilde{K}^0(T^*M)$ 构造拓扑指标映射，使其与解析指标一致。</p>
+
+<p><strong>第三步：K-理论框架下的计算。</strong>在 K-理论的语言中，指标映射 $i!: \tilde{K}^0(T^*M) \to K^0(M)$ 是正合序列自然给出的拓扑同态。Atiyah–Singer 证明的核心技术是验证这一映射在解析侧的对应物恰好是解析指标。这通过以下策略完成：(1) 证明指标定理对球面成立（利用球的对称性直接计算）；(2) 利用频域分解（frequency splitting）将一般流形上的问题局部化；(3) 通过 K-理论的正合序列和 Mayer–Vietoris 论证将局部结果粘合为全局定理。</p>
+
+<h4>3.6 公式成立的精确条件</h4>
+
+<p>指标定理 $\mathrm{ind}(D) = \mathrm{ind}_{\mathrm{top}}(D)$ 的成立需要以下全部条件同时满足：</p>
+
+<p><strong>条件一：椭圆性。</strong>算子 $D$ 的主符号必须在所有非零余切方向上可逆。若椭圆性在某一点或某一方向失效，则 $D$ 不再是 Fredholm 算子，核或余核可能无限维，指标无定义。典型反例：波动算子 $\Box = \partial_t^2 - \Delta_x$ 是双曲型的，不满足椭圆性条件，其指标无意义。</p>
+
+<p><strong>条件二：紧性。</strong>流形 $M$ 必须是紧的（本文假设无边界）。在非紧流形上，Sobolev 嵌入不再紧，椭圆算子的核或余核可能无限维。例如，$\mathbb{R}^n$ 上的 Laplace 算子 $\Delta$ 有无限维核（所有调和函数），指标无法定义。修复此问题需要施加衰减条件或引入加权 Sobolev 空间，但这超出了本文的范围。</p>
+
+<p><strong>条件三：光滑性。</strong>流形和向量丛必须是光滑的，算子的系数必须是光滑函数。若系数仅有有限正则性，主符号的概念可能不适定，伪微分算子理论中的参数族构造也会失效。</p>
+
+<p><strong>条件四：无边界（本文）。</strong>本文（系列 I）处理的是闭流形上的情形。对于带边流形，需要引入适当的边界条件（如 Atiyah–Bott 投影条件或局部边界条件），完整的指标公式将包含一个边界修正项。这一推广在后续的 Atiyah–Bott–Patodi 工作中完成，本文未完全处理。</p>
+
+<h4>3.7 具体数值验证：$S^2$ 上的 de Rham 算子</h4>
+
+<p>以二维球面 $S^2$ 为例进行完整计算。$S^2$ 的 Betti 数为 $b_0 = 1$，$b_1 = 0$，$b_2 = 1$，故 Euler 示性数 $\chi(S^2) = 1 - 0 + 1 = 2$。取 de Rham 算子 $D = d + d^*$，作用在偶形式丛 $E = \Lambda^0 \oplus \Lambda^2$ 到奇形式丛 $F = \Lambda^1$ 上。由 Hodge 定理，$\ker D$ 的维数等于 Betti 数之和：偶形式的调和维数为 $b_0 + b_2 = 2$，奇形式的调和维数为 $b_1 = 0$。因此</p>
+
+$$\mathrm{ind}(d + d^*) = (b_0 + b_2) - b_1 = 2 - 0 = 2$$
+
+<p>在拓扑指标一侧，$S^2$ 的 Euler 类 $e(TS^2) \in H^2(S^2; \mathbb{Z})$ 在基本类 $[S^2]$ 上的配对值为</p>
+
+$$\langle e(TS^2), [S^2] \rangle = \chi(S^2) = 2$$
+
+<p>解析指标与拓扑指标完全一致，验证了定理在最简单非平凡情形下的正确性。</p>
+
+<h4>3.8 公式失效的边界情形</h4>
+
+<p>指标定理在以下情形下不适用或需要修改：</p>
+
+<p><strong>奇维流形上的 Euler 示性数。</strong>当 $\dim M$ 为奇数时，$\chi(M) = 0$（因为 Poincare 对偶给出 $b_k = b_{n-k}$，交错和自动为零）。此时 de Rham 算子的指标恒为零，指标定理虽然形式上成立，但给出的信息是平凡的。</p>
+
+<p><strong>非椭圆算子。</strong>若算子 $D$ 不是椭圆型的（例如超定或欠定系统），则 Fredholm 性不成立。Atiyah–Bott–Patodi 对椭圆边界值问题建立了推广的指标公式，但对非椭圆系统（如超定椭圆系统），指标通常为负无穷或无定义。</p>
+
+<p><strong>仅知道主符号不足以确定指标。</strong>虽然指标是同伦不变量，但同一符号类可以对应不同的算子（差一个光滑化算子），它们的指标相同。然而，逆命题不成立：指标相等不意味着符号同伦等价。指标是一个远弱于符号同伦类的不变量。</p>
+
+<p><strong>非紧流形上的局部指标。</strong>本文的定理是全局性的，给出的是流形上指标的整数值。对于非紧流形上的局部指标问题（即指标密度的逐点表达），需要不同的技术框架，这由 Fedosov、Gilkey 型公式以及非交换几何中的局部指标定理处理。</p>
+
+<p>综合以上分析，Atiyah–Singer 指标定理的主公式 $\mathrm{ind}(D) = \mathrm{ind}_{\mathrm{top}}(D)$ 在椭圆性、紧性、光滑性与无边界四个条件下成立，将椭圆算子的谱理论（核与余核的有限维性）与流形的拓扑不变量（示性类的配对值）精确地等同起来，构成了连接分析、拓扑与几何三个数学分支的枢纽等式。</p>

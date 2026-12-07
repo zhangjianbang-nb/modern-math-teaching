@@ -1,0 +1,88 @@
+<h3>同伦与同调 · 未来与自测</h3>
+
+<p>同伦与同调的故事并非一部已经完成的史诗。从 Poincaré 在 1895 年提出基本群的概念，到今天色同伦代数在稳定同伦论中的核心地位，拓扑学的代数化经历了将近一个世纪的深化。然而，这个领域仍然充满了未解的问题、活跃的研究方向和尚未弥合的鸿沟。理解这些开放前沿，不仅有助于我们把握同伦与同调理论的未来走向，也能帮助我们更深刻地检验自身对已有知识的掌握程度。</p>
+
+<p><strong>未解之谜与猜想前沿</strong></p>
+
+<p>在同伦论的版图中，若干重大猜想仍然悬而未决。首先是<strong>Kervaire-Laudenbach 猜想</strong>：给定一个群 $G$ 和一个元素 $g \in G$，是否存在一个带标记的曲面使得基本群为 $G$ 且标记曲线映射到 $g$？这个 1969 年由 Kervaire 提出的问题至今未被完全解决。它与二维复形的同伦分类密切相关，也揭示了同伦不变量与几何实现之间的深刻张力。</p>
+
+<p>更为人熟知的是<strong>Whitehead 猜想</strong>的推广问题。Whitehead 在 1949 年证明了一个简单连通 CW 复形之间的弱同伦等价实际上是同伦等价，但对于非简单连通的情形，问题远为复杂。具体而言：一个诱导同调同构的连续映射 $f: X \to Y$（其中 $X, Y$ 为闭流形）是否一定是同伦等价？这个问题的部分情形由 surgery theory 给出，但在高维（$n \geq 5$）之外的完整图景仍然模糊。</p>
+
+<p>在稳定同伦论中，<strong>chromatic 塔猜想</strong>（由 Hopkins、Mahowald、Ravenel 在 1998 年正式提出）处于核心地位。该猜想断言，对于素数 $p$ 和高度 $n$，稳定同伦范畴中存在 $K(n)$-局部有限谱，其拓扑复杂度恰好为 $n$。这一猜想将 Adams 谱序列中的收敛问题与有限群的上同调联系了起来，是当代代数拓扑最重要的开放问题之一。</p>
+
+<p><strong>计算同调的算法化进程</strong></p>
+
+<p>尽管 Markov 不可判定性为同调计算的复杂性设置了理论天花板，但数学家和计算机科学家从未停止过寻找有效算法的努力。下表总结了同调计算中几个关键算法问题的当前状态：</p>
+
+<table>
+<thead>
+<tr><th>问题</th><th>维度/条件</th><th>复杂度</th><th>状态</th></tr>
+</thead>
+<tbody>
+<tr><td>单纯复形的同调群计算</td><td>固定维数 $d$</td><td>多项式时间（$d$ 固定）</td><td>已解决（Edelsbrunner-Harer 2014）</td></tr>
+<tr><td>有限呈现群的同调群计算</td><td>一般情形</td><td>不可判定</td><td>开放（Markov 性质）</td></tr>
+<tr><td>流形的 Euler 示性数</td><td>三角化流形</td><td>NP-困难（$n \geq 4$）</td><td>已证明（Czene et al. 2019）</td></tr>
+<tr><td>持续同调条形码</td><td>有限点云</td><td>$O(n^2 \log n)$ 标准算法</td><td>已实现（GUDHI, Ripser）</td></tr>
+<tr><td>$\infty$-范畴中的同调</td><td>稳定 $\infty$-范畴</td><td>理论框架</td><td>活跃研究（Lurie, 2017）</td></tr>
+</tbody>
+</table>
+
+<p>值得特别提及的是 Ripser 算法的成功。Ulrich Bauer 在 2016 年至 2021 年间的系列工作表明，通过利用 Morse 理论和 cohomology 的对偶性（而非直接计算同调），持续同调的计算可以在实践中处理包含数十万个单形的复形。这一进展将理论上的 $O(n^3)$ 复杂度在实际中大幅降低，但最坏情形的指数增长仍然是不可回避的。</p>
+
+<p><strong>同伦类型论：从拓扑到基础</strong></p>
+
+<p>2013 年前后，Vladimir Voevodsky 发展的<strong>同伦类型论</strong>（Homotopy Type Theory, HoTT）将同伦论的思想提升为数学基础的一个替代方案。在 HoTT 中，命题被解释为类型，命题的证明被解释为类型的元素，而类型的相等性则由路径空间（即同伦类型）来刻画。其核心公理——<strong>univalence axiom</strong>——可以表述为：</p>
+
+$$\text{univ} : \prod_{A, B : \mathcal{U}} (A \simeq B) \simeq (A = B)$$
+
+<p>其中 $\simeq$ 表示等价（同伦等价），$=$ 表示类型论中的恒等类型。这个公理的直觉是：等价的类型应当不可区分。Voevodsky 在 2014 年因这一工作获得了 Clay 研究奖（追授），而 HoTT 的进一步发展（由 The Univalent Foundations Program 在 2013 年的书中系统化）正在深刻影响构造性数学和计算机辅助证明。</p>
+
+<p>HoTT 与经典同伦论的关系是双向的：一方面，它为同伦论提供了新的语义模型（如 simplicial sets 和 cubical sets）；另一方面，它也对经典结果提出了重新审视的要求。例如，在 HoTT 框架下，Whitehead 定理的证明需要额外的条件（如 Kan 复形的结构），这与经典拓扑中的处理方式有微妙差异。</p>
+
+<p><strong>几何表示与谱的同伦论</strong></p>
+
+<p>稳定同伦论中一个深刻的趋势是<strong>谱的几何化</strong>。Lurie 在 2007 年至 2017 年间发展的 derived algebraic geometry 和 derived symplectic geometry 将谱的概念从纯粹的代数拓扑对象扩展为几何对象。在这一框架下，一个光滑流形的余切丛可以被理解为某个导出叠，而其上的 Fukaya 范畴则与某个谱的模块范畴相关联。</p>
+
+<p>这一方向的物理根源可以追溯到 Edward Witten 在 1989 年对 Morse theory 的量子场论解释。Witten 表明，超对称量子力学的相关函数恰好计算流形的 Euler 示性数，从而将 Morse 上同调（de Rham 复形的同调）与路径积分联系起来。这一"物理直觉"后来被严格化为<strong>Atiyah-Floer 猜想</strong>（1989-1990 年间提出），该猜想试图将 gauge theory 的 Floer 同调与 Chern-Simons 理论中的共形场论联系起来。尽管完整形式仍在发展中，其特殊情形已在 2019 年前后被 Dostoglou-Salamon 和 Wehrheim-Woodward 的部分工作所验证。</p>
+
+<p><strong>自测题</strong></p>
+
+<p>以下问题旨在检验对本部分核心概念的掌握，从基础到前沿逐步递进：</p>
+
+<p><strong>问题 1（基础）</strong>：设 $X = S^1 \vee S^2$（圆与二维球面的楔和）。计算 $H_n(X; \mathbb{Z})$ 对所有 $n \geq 0$ 的值，并说明 Mayer-Vietoris 序列如何给出这一结果。</p>
+
+<p><strong>问题 2（中等）</strong>：考虑 $K(\mathbb{Z}, 2) = \mathbb{CP}^\infty$。利用万有覆盖和长正合序列，证明 $\pi_n(\mathbb{CP}^\infty) = 0$ 对所有 $n \geq 2$ 成立，并解释这与 $\pi_1(\mathbb{CP}^\infty) \cong \mathbb{Z}$ 的一致性。</p>
+
+<p><strong>问题 3（中等偏难）</strong>：设 $f: S^2 \to S^2$ 是度数为 $d$ 的映射。利用 Hopf 定理和诱导的 homology 映射，证明 $f^*: H^*(S^2; \mathbb{Z}) \to H^*(S^2; \mathbb{Z})$ 在 $H^2$ 上乘以 $d$，并由此推出：若 $d \neq 0$，则 $f$ 不是零映射。</p>
+
+<p><strong>问题 4（进阶）</strong>：简述 Serre 谱序列 $E_2^{p,q} = H^p(BG; \pi_q(F)) \Rightarrow \pi_{p+q}(E)$ 中，当 $G = S^1$，$F = S^3$，$E = S^2$（Hopf 纤维化）时，$E_2$ 页的非零项及其可能的微分。</p>
+
+<p><strong>问题 5（前沿）</strong>：解释持续同调中"稳定性定理"（Cohen-Steiner, Edelsbrunner, Harer, 2007）的精确陈述：对于 filtration 参数化函数 $f, g: X \to \mathbb{R}$，持续条形码的 bottleneck 距离如何被 $\|f - g\|_\infty$ 控制？这一结果对噪声数据的意义是什么？</p>
+
+<p><strong>问题 6（开放性问题）</strong>：Chromatic 塔猜想断言 $K(n)$-有限谱的存在性对每个 $n$ 成立。目前已知的最小例子是什么？$n = 1$ 时对应哪个谱？$n = 2$ 时的构造依赖于什么工具？</p>
+
+<p><strong>历史线索的总结</strong></p>
+
+<p>回顾同伦与同调的发展史，我们可以辨认出几个清晰的范式转换节点：</p>
+
+<table>
+<thead>
+<tr><th>时期</th><th>核心人物</th><th>关键突破</th><th>方法论转变</th></tr>
+</thead>
+<tbody>
+<tr><td>1895-1904</td><td>Poincaré, Betti</td><td>基本群与 Betti 数的引入</td><td>从组合到代数</td></tr>
+<tr><td>1935-1940</td><td>Eilenberg, Steenrod</td><td>同调的公理化与 Eilenberg-MacLane 空间</td><td>从具体到抽象</td></tr>
+<tr><td>1945-1955</td><td>Serre, Cartan</td><td>谱序列与局部化方法</td><td>从全局到局部</td></tr>
+<tr><td>1960-1975</td><td>Adams, Boardman, Vogt</td><td>稳定同伦论的公理化</td><td>从范畴到模型范畴</td></tr>
+<tr><td>1990-2010</td><td>Lurie, Lafforgue, Voevodsky</td><td>$\infty$-范畴与 HoTT</td><td>从模型到同伦类型</td></tr>
+<tr><td>2010-至今</td><td>Bauer, Carlsson, Ghrist</td><td>持续同调与拓扑数据分析</td><td>从理论到应用</td></tr>
+</tbody>
+</table>
+
+<p>每一次范式转换都不是对前者的简单否定，而是将其作为特殊情形纳入更广阔的框架。Poincaré 的基本群是 $\pi_1$  functor 的原型；Eilenberg 的公理化将 Betti 数推广为导出函子的 Euler 示性；Serre 的谱序列统一了各种模糊的"逐步逼近"技巧；而 $\infty$-范畴则试图为所有这些结构提供一个单一的、无损耗的容器。</p>
+
+<p><strong>面向未来的结构性问题</strong></p>
+
+<p>同伦与同调的未来发展面临三个结构性挑战。第一是<strong>可计算性</strong>：如何在不牺牲理论深度的前提下，发展出对高维、大规模数据有效的拓扑算法？第二是<strong>几何化</strong>：如何将纯代数同伦论的结果翻译为可验证的几何命题（如 Gromov 的双曲几何与拓扑约束的交互）？第三是<strong>基础重审</strong>：HoTT 等替代基础是否会改变数学家对"同调不变量"之本体论地位的理解？</p>
+
+<p>这些问题没有统一的答案，但它们共同指向一个事实：同伦与同调仍然是一个活生生的、不断自我更新的数学分支。它的历史告诉我们，最深刻的计算工具往往诞生于最抽象的公理化动机之中，而最出人意料的应用则常常来自看似无关的领域。从 Poincaré 的图纸到今天的持久条形码，拓扑的代数化从未停止其扩展边界的步伐。</p>

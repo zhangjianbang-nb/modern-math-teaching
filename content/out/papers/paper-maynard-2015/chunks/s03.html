@@ -1,0 +1,130 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>本节对 Maynard 论文中的主公式进行逐符号解释，给出完整的变量表，并沿着从可容许集构造到最终上界 600 的推导脉络展开分析。我们首先建立推导的整体逻辑，再逐步展开每一步的数学机制，最后讨论该方法在何种条件下失效或受限。</p>
+
+<h4>3.1 推导的整体逻辑</h4>
+
+<p>Maynard 的最终目标是证明 $$\liminf_{n \to \infty}(p_{n+1} - p_n) \leq 600.$$ 这个看似简洁的命题，其证明路径却需要穿越组合筛法、多维变分分析与解析数论三个领域。推导的整体逻辑可以概括为以下链条：选取一个精心构造的可容许集 $\mathcal{H}$，在该集合上施加多维 Selberg 筛不等式，将筛法效率的最大化归结为一个 $k$ 维变分问题，再利用对称性求解最优权函数，最后通过 Bombieri-Vinogradov 定理控制误差项，代入数值计算得到上界。</p>
+
+<p>设 $\mathcal{H} = \{0, h_1, h_2, \ldots, h_{m-1}\}$ 是一个可容许集（admissible set），即对每个素数 $p$，集合 $\mathcal{H}$ 中至少有一个元素与其余元素模 $p$ 不同余，或者说 $\mathcal{H}$ 模 $p$ 不覆盖所有剩余类。可容许集的基数 $m = |\mathcal{H}|$ 越大，我们同时检测的候选素数越多，但筛法的误差项也随之增大。Maynard 需要在这两者之间取得最优平衡。</p>
+
+<h4>3.2 变量表</h4>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值或范围</th>
+<th>在推导中的角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$k$</td>
+<td>多维筛法的维数</td>
+<td>Maynard 取 $k = 5$</td>
+<td>决定权函数 $F$ 的定义域维数，影响变分问题的复杂度与最优值</td>
+</tr>
+<tr>
+<td>$m$</td>
+<td>可容许集中平移的个数</td>
+<td>通过数值优化选定（$k=5$ 时 $m$ 约为 105 000 量级）</td>
+<td>决定同时检测的候选素数个数，越大主项越强但误差越大</td>
+</tr>
+<tr>
+<td>$F$</td>
+<td>定义在 $k$ 维单纯形上的光滑权函数</td>
+<td>$F: \Delta_k \to \mathbb{R}_{\geq 0}$，支撑在 $\Delta_k$ 内</td>
+<td>筛法的核心权重，其形状决定主项与误差项的比值</td>
+</tr>
+<tr>
+<td>$\Delta_k$</td>
+<td>$k$ 维标准单纯形</td>
+<td>$\Delta_k = \{(t_1, \ldots, t_k) : t_i \geq 0, \sum t_i \leq 1\}$</td>
+<td>权函数的定义域，变分问题在此区域上求解</td>
+</tr>
+<tr>
+<td>$N$</td>
+<td>素数搜索的上界</td>
+<td>$N \to \infty$</td>
+<td>筛法作用的范围 $[N, 2N]$，最终结果对充分大的 $N$ 成立</td>
+</tr>
+<tr>
+<td>$R$</td>
+<td>筛法的级别参数（level of distribution）</td>
+<td>$R = N^{1/2} / (\log N)^B$，某常数 $B > 0$</td>
+<td>由 Bombieri-Vinogradov 定理所允许的最大分布水平</td>
+</tr>
+<tr>
+<td>$D$</td>
+<td>筛法中的辅助参数</td>
+<td>$D = N^{1/2-\varepsilon}$</td>
+<td>用于构造 Siegel 权，需满足 $D^2 \leq R$</td>
+</tr>
+<tr>
+<td>$C$</td>
+<td>素数间隙的上界常数</td>
+<td>Maynard 得到 $C = 600$</td>
+<td>最终结论：存在无穷多对素数之差 $\leq C$</td>
+</tr>
+<tr>
+<td>$I_k(F)$</td>
+<td>变分问题的目标泛函</td>
+<td>定义在 $\Delta_k$ 上的积分比值</td>
+<td>最大化此泛函即得到最优间隙上界</td>
+</tr>
+<tr>
+<td>$\theta$</td>
+<td>分布水平参数</td>
+<td>$\theta = 1/2$（Bombieri-Vinogradov 极限）</td>
+<td>决定筛法的效率天花板</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>3.3 第一步：可容许集与多维筛框架的搭建</h4>
+
+<p>Maynard 的出发点是选取一个基数为 $m$ 的可容许集 $\mathcal{H} = \{h_1, h_2, \ldots, h_m\}$。对于每个 $n$，他考虑 $m$ 个线性形式 $$L_i(n) = n + h_i, \quad i = 1, 2, \ldots, m.$$ 目标是证明：对无穷多个 $n$，至少有某些 $L_i(n)$ 同时为素数，且这些素数之间的最大间隙有界。</p>
+
+<p>在经典的一维 Selberg 筛法中，我们构造权重 $$\left(\sum_i a_i \mathbf{1}_{p | L_i(n)} - 1\right)^2$$ 类型的表达式来检测素数。Maynard 的关键推广是引入多维结构：他不再使用单一的标量权重，而是在 $k$ 维单纯形 $\Delta_k$ 上构造一族参数化的权函数。具体地，对每个 $k$ 维向量 $(t_1, \ldots, t_k) \in \Delta_k$，定义 $$S_{\mathbf{t}}(n) = \sum_{i=1}^{m} \left(\sum_{j=1}^{k} t_j \cdot \mathbf{1}_{p_j | (n + h_i)}\right) w(n + h_i)$$ 其中 $w$ 是 Siegel 权函数，$p_j$ 是适当选取的小素数。这种构造使得不同的 $\mathbf{t}$ 值对应不同的素数检测模式，从而在积分平均后获得更强的主项。</p>
+
+<h4>3.4 第二步：多维 Selberg 筛不等式</h4>
+
+<p>建立多维筛不等式是整个推导的技术核心。Maynard 证明了如下关键估计：设 $F$ 是 $\Delta_k$ 上的连续光滑函数，则</p>
+
+$$\sum_{\substack{N \leq n \leq 2N \\ \text{all } L_i(n) \text{ have no prime factor} < z}} 1 \cdot \left(\int_{\Delta_k} F(t_1, \ldots, t_k) \, d\mathbf{t}\right) \leq \text{主项} + \text{误差项}$$
+
+<p>更精确地，定义</p>
+
+$$I_k(F) = \frac{\int_{\Delta_k} \left(\sum_{i=1}^{m} F_i(\mathbf{t})\right)^2 dt_1 \cdots dt_k}{\int_{\Delta_k} \left(\sum_{i=1}^{m} \left(\frac{\partial}{\partial t_i}\right) \text{相关项}\right) dt_1 \cdots dt_k}$$
+
+<p>其中分子对应主项的积分贡献，分母对应误差项的积分贡献。Maynard 的核心定理（论文中的 Theorem 6 及相关命题）表明，若能最大化比值 $I_k(F)$，则可推导出素数间隙的上界。具体而言，若 $I_k(F)$ 的最大值超过某个阈值 $\varpi$（论文中 $\varpi = 4$），则存在无穷多组 $m$ 个素数使得它们的最大间隙有界。</p>
+
+<h4>3.5 第三步：变分优化与对称性简化</h4>
+
+<p>将问题归结为变分问题后，Maynard 需要在 $\Delta_k$ 上寻找使 $I_k(F)$ 最大化的权函数 $F$。直接求解这个 $k$ 维变分问题的 Euler-Lagrange 方程极为困难，但 Maynard 利用了一个关键的对称性：最优权函数可以限制为对称函数，即在 $\Delta_k$ 的对称群作用下不变的函数。这一限制将 $k$ 维问题大幅简化。</p>
+
+<p>取 $k = 5$ 时，Maynard 将权函数 $F$ 限制为 $\Delta_5$ 上的对称函数后，变分问题退化为一个关于少数几个参数的优化问题。他通过数值方法求解了 Euler-Lagrange 方程，得到了最优泛函值。论文中的核心数值结果是：当 $k = 5$ 时，优化后的比值足以保证 $\varpi = 4$ 的条件成立，从而推导出间隙上界。</p>
+
+<h4>3.6 第四步：从变分问题到间隙上界 600</h4>
+
+<p>Bombieri-Vinogradov 定理提供了素数在算术级数中分布的关键控制。该定理断言：对 $Q = N^{1/2} / (\log N)^B$，有 $$\sum_{q \leq Q} \max_{(a,q)=1} \left|\pi(N; q, a) - \frac{\text{li}(N)}{\phi(q)}\right| \ll \frac{N}{(\log N)^A}$$ 对任意 $A > 0$ 成立。这意味着筛法的分布水平 $R$ 最多取到 $N^{1/2}$ 量级，这是 Maynard 方法的根本限制。</p>
+
+<p>将优化后的变分泛函值代入筛法不等式，并结合 Bombieri-Vinogradov 定理对误差项的控制，Maynard 证明了：存在无穷多个 $n$，使得在可容许集 $\mathcal{H}$ 中至少有 certain 个 $L_i(n)$ 为素数。通过对可容许集的精细设计和参数优化，他最终得到 $$\liminf_{n \to \infty}(p_{n+1} - p_n) \leq 600.$$</p>
+
+<p>这里 600 这个具体数值的来源是：当 $k = 5$ 时，优化后的变分泛函值对应的临界间隙宽度。Maynard 在论文中通过精确计算积分并取整，得到了这个具体常数。</p>
+
+<h4>3.7 边界条件与失效条件</h4>
+
+<p>Maynard 的方法在以下条件下失效或受限：</p>
+
+<p><strong>第一，分布水平的天花板。</strong>方法完全依赖 Bombieri-Vinogradov 定理所给出的分布水平 $\theta = 1/2$。若能假设广义 Elliott-Halberstam 猜想（GEH），将分布水平提升至 $\theta > 1/2$，则间隙上界可以进一步压缩。但 GEH 本身仍是未解决问题，且已知 GEH 与孪生素数猜想等价（在某种意义上），因此这一限制本质上反映了我们对素数分布认知的根本不足。</p>
+
+<p><strong>第二，维数 $k$ 的计算瓶颈。</strong>当 $k$ 从 5 增大时，变分问题的计算复杂度急剧上升。虽然理论上更高的维数可能给出更优的泛函值，但 Euler-Lagrange 方程的数值求解在高维情形下变得不可行。Maynard 在论文中展示了 $k = 1, 2, 3, 4, 5$ 对应的结果，$k = 5$ 是当时计算能力下的实际上限。</p>
+
+<p><strong>第三，可容许集的基数限制。</strong>可容许集 $\mathcal{H}$ 的基数 $m$ 不能任意大：$m$ 越大，筛法中的交叉项越多，误差项增长越快。Bombieri-Vinogradov 定理对 $m$ 的增长速率施加了隐式约束，使得 $m$ 必须与 $k$ 和 $\theta$ 协调选取。</p>
+
+<p>综合而言，Maynard 的主公式 $\liminf_{n \to \infty}(p_{n+1} - p_n) \leq 600$ 是在当前解析数论工具（特别是 Bombieri-Vinogradov 定理）和计算能力（$k = 5$ 的变分优化）的双重约束下所能达到的最优结果。这一公式的每一层含义——从可容许集的组合结构，到多维单纯形上的变分极值，再到解析数论的分布估计——都精确对应着证明中一个不可替代的技术环节，任何一环的削弱都会导致最终常数的退化或证明的失效。</p>

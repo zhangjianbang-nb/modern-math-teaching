@@ -1,0 +1,119 @@
+<h3>执行流程与数字走查</h3>
+
+<p>Donaldson 理论的完整执行流程可分解为六个核心步骤，每一步都有明确的输入、输出及潜在的失败模式。以下逐一展开机制说明，并以具体数字完成一次完整走查。</p>
+
+<h4>步骤一：选取闭可定向光滑四维流形与度量</h4>
+
+<p><strong>机制：</strong>取一个闭的、可定向的光滑四维流形 $X$，选定 Riemann 度量 $g$。度量 $g$ 诱导了 Hodge 星算子 $*_g$ 作用于二维形式上，从而将 $\Lambda^2_X$ 分解为自对偶部分 $\Lambda^+_X$ 与反自对偶部分 $\Lambda^-_X$。这一分解是整个理论的几何基础。</p>
+
+<p><strong>输入：</strong>光滑四维流形 $X$（闭、可定向）。<br>
+<strong>输出：</strong>带度量的流形 $(X, g)$，以及确定的分解 $\Lambda^2 = \Lambda^+ \oplus \Lambda^-$。<br>
+<strong>失败模式：</strong>若 $X$ 不可定向，则 $w_1(X) \neq 0$，Hodge 分解与规范理论的标准框架不适用。若 $b_2^+(X) = 0$，则自对偶形式空间平凡，ASD 方程退化为全平直连接条件，模空间无实质内容。</p>
+
+<h4>步骤二：选取 $SU(2)$-主丛并确定 Chern 类</h4>
+
+<p><strong>机制：</strong>在 $X$ 上选取 $SU(2)$-主丛 $P$。主丛的拓扑由第二 Chern 类 $c_2(P) \in H^4(X; \mathbb{Z}) \cong \mathbb{Z}$ 完全分类。选取 $c_2(P) = k$ 后，对应的 Yang–Mills 泛函有有限能量下界 $8\pi^2 k$（Bogomolny 界），等号成立当且仅当连接满足 ASD 或反 ASD 方程。</p>
+
+<p><strong>输入：</strong>流形 $(X, g)$，整数 $k = c_2(P)$。<br>
+<strong>输出：</strong>$SU(2)$-主丛 $P$ 及其上的连接空间 $\mathcal{A}(P)$。<br>
+<strong>失败模式：</strong>若 $k < 0$，Bogomolny 界为负，无有限能量极小值，理论不适用。若 $k = 0$，则 $c_2(P) = 0$，主丛平凡，ASD 方程的唯一解（在适当规范下）为平坦连接，模空间为零维。</p>
+
+<h4>步骤三：写出 ASD 方程并分析解空间</h4>
+
+<p><strong>机制：</strong>ASD 方程为曲率的自对偶部分为零：</p>
+
+$$F_A^+ = 0$$
+
+<p>这是关于连接 $A$ 的一阶非线性偏微分方程组。利用 Bianchi 恒等式 $d_A F_A = 0$，ASD 方程蕴含 $d_A^+ F_A^+ = 0$，从而给出一个椭圆系统。解空间 $\mathcal{M}(P,g) = \{A \in \mathcal{A}(P) : F_A^+ = 0\} / \mathcal{G}(P)$ 是规范群 $\mathcal{G}(P)$ 作用下的商空间。在不可约连接处（即稳定子群为有限时），该商空间是光滑有限维流形。</p>
+
+<p><strong>输入：</strong>主丛 $P$，度量 $g$。<br>
+<strong>输出：</strong>ASD 解空间（模空间的光滑部分）。<br>
+<strong>失败模式：</strong>可约连接（即 $F_A$ 的协变导数存在非零调和 0-形式，等价于稳定子群为整个 $SU(2)$）处的商空间存在锥点奇异性。若模空间中存在可约解，则紧化后的空间不再是光滑流形，需要更精细的分析工具。</p>
+
+<h4>步骤四：Uhlenbeck 紧化与模空间构造</h4>
+
+<p><strong>机制：</strong>Uhlenbeck 紧化定理指出，ASD 模空间 $\mathcal{M}(P,g)$ 在适当的弱拓扑下，其闭包 $\overline{\mathcal{M}(P,g)}$ 是紧致的。紧化中添加的点称为理想 ASD 连接（ideal instantons），对应于能量在极限过程中向一点集中（bubbling）的情形。紧化后的空间仍具有有限 CW 复形的结构，但可能包含奇点。</p>
+
+<p><strong>输入：</strong>光滑 ASD 模空间 $\mathcal{M}(P,g)$。<br>
+<strong>输出：</strong>紧致化空间 $\overline{\mathcal{M}(P,g)}$，维数为指标公式给出的值。<br>
+<strong>失败模式：</strong>紧化中的奇点（来自可约连接和 bubbling 现象）使得直接应用代数拓扑工具（如 Poincare 对偶）失效。Donaldson 的策略是避开紧化奇点，转而在光滑部分的足够深区域提取不变量。</p>
+
+<h4>步骤五：指标定理计算模空间维数</h4>
+
+<p><strong>机制：</strong>在不可约 ASD 连接 $A$ 处，模空间的切空间由变形复形的上同调给出。Atiyah–Singer 指标定理计算该椭圆算子的指标：</p>
+
+$$\dim \mathcal{M}(P,g) = 8c_2(P) - 3(1 - b_2^+(X))$$
+
+<p>更精确地，指标公式为 $\dim \mathcal{M} = 8k - 3(1 + b^+ - b^-)$ 的某种变体，标准形式为：</p>
+
+$$\dim \mathcal{M}(P,g) = 8k - 3(1 + b_2^+(X))$$
+
+<p>其中 $k = c_2(P)$，$b_2^+(X)$ 为自对偶第二 Betti 数。此公式要求模空间在横截性条件下才有意义——即变形算子是满射的。</p>
+
+<p><strong>输入：</strong>$c_2(P) = k$，$b_2^+(X)$。<br>
+<strong>输出：</strong>模空间维数 $\dim \mathcal{M}$。<br>
+<strong>失败模式：</strong>若指标维数为负，则泛用连接处模空间为空（无不可约 ASD 解）。若维数为零但存在可约解，仍需单独处理。横截性在一般情形下不能自动保证，需要 Taubes (1996) 的深入工作来证明对一般度量横截性成立。</p>
+
+<h4>步骤六：构造 Donaldson 不变量</h4>
+
+<p><strong>机制：</strong>Donaldson 的策略是将模空间嵌入到有限维射影空间中。具体地，取 $SU(2)$-丛 $P$ 的足够高阶张量幂，利用 $L^2$-度量在模空间上诱导 Kahler 结构，然后构造全纯映射到 $\mathbb{CP}^N$。通过计算该映射的像的同调类，得到多项式不变量。更具体地说，选取模空间中的上同调类，计算交截数，即为 Donaldson 不变量。</p>
+
+<p><strong>输入：</strong>紧致模空间 $\overline{\mathcal{M}(P,g)}$，维数 $d$。<br>
+<strong>输出：</strong>Donaldson 不变量 $\lambda(X, g, P) \in \mathbb{Z}$（或更精确地，为模空间上的交截数）。<br>
+<strong>失败模式：</strong>若 $b_2^+(X) = 1$，则存在壁-crossing 现象——当度量 $g$ 穿过壁时，模空间拓扑可能跳变，不变量不再定义良好。Donaldson 理论要求 $b_2^+(X) > 1$ 以保证不变量的度量无关性。</p>
+
+<h4>数字走查：以 $X = \mathbb{CP}^2$ 为例</h4>
+
+<p>下面以复射影平面 $\mathbb{CP}^2$ 为例，逐步完成 Donaldson 理论的数值计算。</p>
+
+<p><strong>第一步：</strong>取 $X = \mathbb{CP}^2$，配备 Fubini–Study 度量。$\mathbb{CP}^2$ 是闭的可定向光滑四维流形。其第二 Betti 数 $b_2 = 1$，交截型为正定的（由标准 Kahler 形式生成），因此 $b_2^+ = 1$，$b_2^- = 0$。</p>
+
+<p><strong>第二步：</strong>选取 $SU(2)$-主丛 $P$，取 $c_2(P) = k = 2$。此时 Bogomolny 能量下界为 $8\pi^2 \cdot 2 = 16\pi^2$。</p>
+
+<p><strong>第三步：</strong>ASD 方程为 $F_A^+ = 0$。由于 $b_2^+ = 1$，自对偶形式空间是一维的，ASD 条件实际上是一个标量方程（相对于自对偶方向分量为零）。</p>
+
+<p><strong>第四步：</strong>计算模空间维数：</p>
+
+$$\dim \mathcal{M}(P,g) = 8 \times 2 - 3(1 + 1) = 16 - 6 = 10$$
+
+<p>模空间维数为 10。然而，这里出现关键问题：$b_2^+ = 1$ 意味着存在壁-crossing。Donaldson 理论在 $b_2^+ = 1$ 时不能直接给出定义良好的不变量。</p>
+
+<p><strong>修正走查：</strong>为了获得非平凡的 Donaldson 不变量，我们转而考虑连通和 $X = 3\mathbb{CP}^2 = \mathbb{CP}^2 \# \mathbb{CP}^2 \# \mathbb{CP}^2$。此时 $b_2^+(X) = 3$，$b_2^-(X) = 0$。</p>
+
+<p>取 $c_2(P) = k = 2$，则模空间维数为：</p>
+
+$$\dim \mathcal{M} = 8 \times 2 - 3(1 + 3) = 16 - 12 = 4$$
+
+<p>模空间维数为 4。为了提取数值不变量，Donaldson 取模空间中的一个四维类（即基本类本身），计算其与自身在适当嵌入下的交截数。具体地，选取 $k = 2$ 使得模空间维数为正且足够小以便计算。对于 $3\mathbb{CP}^2$，Donaldson 证明了存在非零的 Donaldson 不变量，从而 $3\mathbb{CP}^2$ 不能光滑嵌入 $K3$ 曲面（后者有 $b_2^+ = 3$，$b_2^- = 19$，且满足可嵌入的拓扑障碍）。</p>
+
+<p><strong>关键对比：</strong>对于 $\mathbb{CP}^2$ 本身（$b_2^+ = 1$），Donaldson 理论的直接应用受阻于壁-crossing。但对于 $3\mathbb{CP}^2$（$b_2^+ = 3$），理论完全适用，且给出了区分光滑结构的非平凡信息。Donaldson 在 1983 年论文中的核心应用正是证明了：若闭的、单连通的、$b_2^+ > 1$ 的光滑四维流形 $X$ 的交截型为正定，则 $X$ 微分同胚于 $n\mathbb{CP}^2$（$n = b_2$）。这一结论的证明依赖于对 ASD 模空间维数和拓扑的精细分析。</p>
+
+<h4>执行流程总览表</h4>
+
+<table>
+<thead>
+<tr><th>步骤</th><th>输入</th><th>输出</th><th>失败条件</th><th>关键工具</th></tr>
+</thead>
+<tbody>
+<tr><td>1. 选取流形与度量</td><td>光滑四维流形 $X$</td><td>$(X,g)$，Hodge 分解</td><td>不可定向；$b_2^+ = 0$</td><td>Hodge 理论</td></tr>
+<tr><td>2. 选取主丛</td><td>整数 $k = c_2(P)$</td><td>$SU(2)$-丛 $P$</td><td>$k < 0$；$k = 0$ 无实质内容</td><td>特征类理论</td></tr>
+<tr><td>3. 写 ASD 方程</td><td>$P$，$g$</td><td>解空间 $\mathcal{M}(P,g)$</td><td>可约连接产生奇点</td><td>椭圆 PDE</td></tr>
+<tr><td>4. Uhlenbeck 紧化</td><td>$\mathcal{M}(P,g)$</td><td>$\overline{\mathcal{M}(P,g)}$ 紧致</td><td>bubbling 产生理想连接</td><td>泛函分析</td></tr>
+<tr><td>5. 指标计算</td><td>$k$，$b_2^+$</td><td>$\dim \mathcal{M} = 8k - 3(1+b_2^+)$</td><td>维数为负则模空间空</td><td>Atiyah–Singer 指标定理</td></tr>
+<tr><td>6. 提取不变量</td><td>$\overline{\mathcal{M}}$，嵌入映射</td><td>$\lambda(X,g,P) \in \mathbb{Z}$</td><td>$b_2^+ = 1$ 壁-crossing</td><td>横截性，交截理论</td></tr>
+</tbody>
+</table>
+
+<h4>失效条件与适用边界</h4>
+
+<p>Donaldson 理论的适用性受以下严格条件限制：</p>
+
+<p><strong>条件一：$b_2^+(X) > 1$。</strong>当 $b_2^+ = 1$ 时，自对偶锥的边界效应导致壁-crossing 现象。度量 $g$ 连续变化时，若 $b_2^+$ 方向的调和形式穿过零，模空间的紧化结构可能跳变。此时 Donaldson 不变量依赖于度量的选择，不再是微分同胚不变量。Seiberg–Witten 理论中的壁-crossing 公式可以精确量化这种跳变，但 Donaldson 理论本身不提供此类修正。</p>
+
+<p><strong>条件二：模空间维数非负。</strong>由指标公式 $\dim \mathcal{M} = 8k - 3(1 + b_2^+)$，要求 $8k \geq 3(1 + b_2^+)$。例如，对于 $K3$ 曲面（$b_2^+ = 3$），需要 $k \geq 2$ 才能得到正维数模空间。若 $k$ 过小，模空间为空或仅为点，无法提取非平凡不变量。</p>
+
+<p><strong>条件三：横截性。</strong>模空间的光滑性要求 ASD 变形的线性化算子（即 Atiyah–Singer 形变复形中的椭圆算子 $D_A$）是满射的。对于一般度量，这不是自动成立的。Taubes (1996) 证明了对于 $SU(2)$-理论，通过一般性度量的选取可以实现横截性，但其证明极为深入，远超原始 Donaldson 1983 年论文的范围。在实际计算中，横截性的验证通常是不可行的，因此 Donaldson 不变量的存在性更多是理论保证而非计算工具。</p>
+
+<p><strong>条件四：丛的选取。</strong>不同的 $c_2(P)$ 给出不同维数的模空间，从而产生不同类型的不变量。低维数（如维数为零或一）的模空间可能仅给出有限信息；高维数的模空间虽然信息丰富，但其拓扑的计算极其困难。Donaldson 不变量的实际计算几乎完全依赖于理论存在性论证，而非显式数值。</p>
+
+<p>总结而言，Donaldson 理论的核心贡献在于证明了光滑四维流形的微分拓扑信息可以被规范场论的模空间所捕获。其六大步骤构成了从流形选取到不变量提取的完整链条，每一步都有明确的数学机制和清晰的失效边界。这一框架直接启发了后续的 Seiberg–Witten 理论（利用超对称简化了分析难度）以及 Floer 同调（将四维技术推向三维），成为现代几何拓扑的基石之一。</p>

@@ -1,0 +1,209 @@
+[
+ {
+  "id": "theory-scheme",
+  "title": "概形与结构层",
+  "direction": "ag",
+  "prereq": [],
+  "papers": [
+   "paper-fac-1955"
+  ],
+  "role": "把几何空间换成环的谱，把函数换成局部环。",
+  "formula": "$$(X,\\mathcal{O}_X),\\qquad X=\\operatorname{Spec} R$$",
+  "target_chars": 25000
+ },
+ {
+  "id": "theory-cohomology",
+  "title": "层上同调",
+  "direction": "ag",
+  "prereq": [
+   "theory-scheme"
+  ],
+  "papers": [
+   "paper-tohoku-1957"
+  ],
+  "role": "用导出函子测量局部截面拼不成整体的障碍。",
+  "formula": "$$H^i(X,\\mathcal{F})=R^i\\Gamma(X,\\mathcal{F})$$",
+  "target_chars": 25000
+ },
+ {
+  "id": "theory-riemann-hilbert",
+  "title": "黎曼-希尔伯特对应",
+  "direction": "ag",
+  "prereq": [
+   "theory-cohomology"
+  ],
+  "papers": [
+   "paper-pw-gln-2022"
+  ],
+  "role": "平坦联络的局部系统与 D-模等价，分析-代数之间的桥。",
+  "formula": "$$\\operatorname{Loc}_X\\simeq \\operatorname{Mod}_{\\mathcal{D}_X}$$",
+  "target_chars": 25000
+ },
+ {
+  "id": "theory-kstability",
+  "title": "K-稳定性",
+  "direction": "ag",
+  "prereq": [
+   "theory-cohomology"
+  ],
+  "papers": [
+   "paper-kstab-2021",
+   "paper-pw-gln-2022"
+  ],
+  "role": "用 Futaki 不变量与测试配置判断 Kähler-Einstein 度量的存在性。",
+  "formula": "$$\\operatorname{Fut}(X,L)=\\lim_{k\\to\\infty}\\frac{w(k)}{k\\,n\\,L^{n-1}}$$",
+  "target_chars": 25000
+ },
+ {
+  "id": "theory-modular-form",
+  "title": "模形式与赫克算子",
+  "direction": "nt",
+  "prereq": [],
+  "papers": [
+   "paper-wiles-1995"
+  ],
+  "role": "上半平面上的全纯函数，傅里叶系数携带算术信息。",
+  "formula": "$$f(\\tau)=\\sum_{n\\ge1}a_n q^n,\\qquad q=e^{2\\pi i\\tau}$$",
+  "target_chars": 25000
+ },
+ {
+  "id": "theory-lfunction",
+  "title": "L-函数与函数方程",
+  "direction": "nt",
+  "prereq": [
+   "theory-modular-form"
+  ],
+  "papers": [
+   "paper-gross-zagier-1986",
+   "paper-weil2-1980"
+  ],
+  "role": "把局部算术信息打包成欧拉乘积，满足函数方程。",
+  "formula": "$$L(s,\\rho)=\\prod_p\\det(1-\\rho(\\mathrm{Frob}_p)p^{-s})^{-1}$$",
+  "target_chars": 25000
+ },
+ {
+  "id": "theory-galois-rep",
+  "title": "伽罗瓦表示与变形",
+  "direction": "nt",
+  "prereq": [
+   "theory-lfunction"
+  ],
+  "papers": [
+   "paper-taylor-wiles-1995"
+  ],
+  "role": "把绝对伽罗瓦群表示成矩阵，用变形环组织所有提升。",
+  "formula": "$$\\rho:G_{\\mathbb{Q}}\\to\\operatorname{GL}_2(\\mathbb{Z}_p)$$",
+  "target_chars": 25000
+ },
+ {
+  "id": "theory-local-langlands",
+  "title": "局部朗兰兹对应",
+  "direction": "nt",
+  "prereq": [
+   "theory-galois-rep"
+  ],
+  "papers": [
+   "paper-geometrization-2021"
+  ],
+  "role": "p 进群的表示与 Weil 群参数一一对应。",
+  "formula": "$$\\operatorname{Bun}_G(X_F)\\simeq\\operatorname{Rep}(W_F\\times\\mathrm{SL}_2)$$",
+  "target_chars": 25000
+ },
+ {
+  "id": "theory-homotopy",
+  "title": "同伦群与稳定同伦",
+  "direction": "top",
+  "prereq": [],
+  "papers": [
+   "paper-telescope-2023"
+  ],
+  "role": "用球面映射的同伦类测量空间的洞，稳定后变成交换群。",
+  "formula": "$$\\pi_n(X)=[S^n,X]$$",
+  "target_chars": 25000
+ },
+ {
+  "id": "theory-ktheory",
+  "title": "拓扑 K-理论",
+  "direction": "top",
+  "prereq": [
+   "theory-homotopy"
+  ],
+  "papers": [
+   "paper-atiyah-singer-1968"
+  ],
+  "role": "用向量丛的稳定等价类构造上同调理论。",
+  "formula": "$$K^0(X)=[X,\\mathbb{Z}\\times BU]$$",
+  "target_chars": 25000
+ },
+ {
+  "id": "theory-index",
+  "title": "指标定理",
+  "direction": "top",
+  "prereq": [
+   "theory-ktheory"
+  ],
+  "papers": [
+   "paper-atiyah-singer-1968"
+  ],
+  "role": "椭圆算子的解析指标等于拓扑指标。",
+  "formula": "$$\\operatorname{ind}(D)=\\int_X\\operatorname{ch}(\\sigma(D))\\operatorname{Td}(X)$$",
+  "target_chars": 25000
+ },
+ {
+  "id": "theory-4manifold",
+  "title": "四维流形不变量",
+  "direction": "top",
+  "prereq": [
+   "theory-index"
+  ],
+  "papers": [
+   "paper-donaldson-1983",
+   "paper-manolescu-2016"
+  ],
+  "role": "用规范场模空间区分拓扑相同但光滑结构不同的四维流形。",
+  "formula": "$$\\operatorname{SW}(X):H_2(X)\\to\\mathbb{Z}$$",
+  "target_chars": 25000
+ },
+ {
+  "id": "theory-sobolev",
+  "title": "Sobolev 空间与弱解",
+  "direction": "pa",
+  "prereq": [],
+  "papers": [
+   "paper-leray-1934"
+  ],
+  "role": "把可微性降到弱意义，用能量范数控制解。",
+  "formula": "$$\\|u\\|_{W^{k,p}}^p=\\sum_{|\\alpha|\\le k}\\|D^\\alpha u\\|_p^p$$",
+  "target_chars": 25000
+ },
+ {
+  "id": "theory-strichartz",
+  "title": "Strichartz 估计与色散",
+  "direction": "pa",
+  "prereq": [
+   "theory-sobolev"
+  ],
+  "papers": [
+   "paper-decoupling-2015",
+   "paper-kakeya-2025"
+  ],
+  "role": "色散方程的解在时空范数下有衰减估计。",
+  "formula": "$$\\|e^{it\\Delta}u_0\\|_{L^q_tL^r_x}\\lesssim\\|u_0\\|_{\\dot H^s}$$",
+  "target_chars": 25000
+ },
+ {
+  "id": "theory-ricci",
+  "title": "Ricci 流与几何化",
+  "direction": "pa",
+  "prereq": [
+   "theory-sobolev"
+  ],
+  "papers": [
+   "paper-hamilton-1982",
+   "paper-perelman-2002"
+  ],
+  "role": "度量沿 Ricci 曲率演化，奇点手术给出几何分解。",
+  "formula": "$$\\partial_t g=-2\\operatorname{Ric}(g)$$",
+  "target_chars": 25000
+ }
+]

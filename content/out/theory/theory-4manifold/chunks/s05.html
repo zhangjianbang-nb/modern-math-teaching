@@ -1,0 +1,77 @@
+<h3>三问自测与论文连接</h3>
+
+<p>本节作为理论卡《四维流形不变量》的收束部分，围绕 Seiberg-Witten 不变量的核心机制、关键数值计算与适用边界，设计三组自测问题，并将其与 Donaldson(1983) 和 Manolescu(2016) 两篇关键论文建立明确的逻辑连接。通过"直觉理解 -> 严格表述 -> 推导验证 -> 数字实例 -> 失效条件"的完整链条，帮助学习者检验对这一光滑四维流形不变量的掌握程度。</p>
+
+<h4>第一问：机制问题——Seiberg-Witten 不变量如何从规范场模空间中提取光滑信息？</h4>
+
+<p><strong>自测题目：</strong>设 $X$ 是闭的、连通、定向光滑四维流形，$\mathfrak{s}$ 是其上的一个 $\operatorname{Spin}^c$ 结构。请回答：(a) Seiberg-Witten 方程组的两个方程各自的几何含义是什么？(b) 为什么模空间 $\mathcal{M}(\mathfrak{s})$ 在 $b_2^+(X) > 1$ 时是紧致有限维的？(c) 有向计数如何给出一个不依赖于度量 $g$ 的整数不变量？</p>
+
+<p><strong>直觉层面：</strong>Seiberg-Witten 方程的核心思想是将四维流形上的几何分析问题转化为有限维拓扑问题。第一个方程 $D_A \Psi = 0$ 要求旋量场 $\Psi$ 是联络 $A$ 诱导的 Dirac 算子的调和截面，这是一个椭圆型偏微分方程条件。第二个方程 $F_A^+ = q(\Psi)$ 将联络曲率的自对偶部分与旋量场的二次表达式绑定在一起。两个方程联立构成了一个规范场理论中的 BPS 方程组，其解空间在模去 $U(1)$ 规范变换后获得良好的几何结构。</p>
+
+<p><strong>严格表述与推导：</strong>模空间的维数由 Atiyah-Singer 指标定理给出。线性化 Seiberg-Witten 方程组后，其指标为：</p>
+
+$$\dim \mathcal{M}(\mathfrak{s}) = \frac{c_1(L)^2 - (2\chi(X) + 3\sigma(X))}{4}$$
+
+<p>其中 $c_1(L)$ 是行列线丛 $L = \det(W^+)$ 的第一 Chern 类在交配形式下的自交数，$\chi(X)$ 是 Euler 示性数，$\sigma(X)$ 是符号差。当该维数为零时，模空间是有限个点（在正则值意义下），有向计数直接给出一个整数。当维数为正时，需要通过与一维流形的交切来降维计数。</p>
+
+<p>紧致性的关键在于：在 $b_2^+(X) > 1$ 的假设下，通过添加适当的扰动项（如 Witten 建议的 $\eta \cdot i \omega$，其中 $\omega$ 是自对偶 2-形式），可以排除可约解（即 $\Psi = 0$ 的解）的存在。这是因为可约解要求 $F_A^+ = 0$，即联络是自对偶的，这对应于 $H^2(X;\mathbb{R})$ 中自对偶上同调类的一个约束条件。当 $b_2^+ > 1$ 时，自对偶上同调空间维数至少为 2，扰动项可以 generic 地避开这个约束，从而保证没有可约解。没有可约解意味着模空间中不存在奇点，结合 Weitzenbock 公式给出的 $L^2_1$ 先验估计，模空间是紧致的光滑有限维流形。</p>
+
+<p>度量无关性的证明由 Taubes 完成。他建立了 Seiberg-Witten 不变量与 Gromov 不变量（即伪全纯曲线的计数不变量）之间的精确对应关系：对于 $b_2^+ > 1$ 的流形，Seiberg-Witten 不变量等于 Gromov 不变量在特定同调类上的值。由于 Gromov 不变量的度量无关性已被独立证明，这就间接确立了 Seiberg-Witten 不变量的度量无关性。</p>
+
+<p><strong>数字实例：</strong>取 K3 曲面，$\chi = 24$，$\sigma = -16$，$b_2^+ = 3$，$b_2^- = 19$。选取规范 $\operatorname{Spin}^c$ 结构，即 $c_1(L) = 0$。代入维数公式：</p>
+
+$$\dim \mathcal{M}(\mathfrak{s}) = \frac{0 - (2 \times 24 + 3 \times (-16))}{4} = \frac{0 - (48 - 48)}{4} = \frac{0}{4} = 0$$
+
+<p>维数为零，模空间是有限点集。可以证明（利用 K3 曲面的复结构与正纯量曲率度量的存在性）这些点构成一个符号为正的单一轨道，因此 $\operatorname{SW}(\text{K3}) = 1$。</p>
+
+<p><strong>失效条件：</strong>当 $b_2^+(X) = 1$ 时，自对偶上同调空间仅一维，扰动项无法 generic 地排除可约解。此时模空间可能沿一维壁发生拓扑变化，不变量依赖于度量选取，遵循 Wall 跨公式。这是 Seiberg-Witten 理论最根本的适用限制。</p>
+
+<h4>第二问：数字问题——如何利用模空间维数公式与具体拓扑数据计算不变量？</h4>
+
+<p><strong>自测题目：</strong>考虑连通和 $X = \mathbb{CP}^2 \# \mathbb{CP}^2$（取可定向定向），计算其典型 $\operatorname{Spin}^c$ 结构的 Seiberg-Witten 不变量。已知 $\chi(\mathbb{CP}^2) = 3$，$\sigma(\mathbb{CP}^2) = 1$。</p>
+
+<p><strong>直觉与推导：</strong>首先计算 $X = \mathbb{CP}^2 \# \mathbb{CP}^2$ 的拓扑数据。Euler 示性数满足 $\chi(X \# Y) = \chi(X) + \chi(Y) - 2$（去掉一个粘接班），因此 $\chi(X) = 3 + 3 - 2 = 4$。符号差满足可加性：$\sigma(X) = 1 + 1 = 2$。交配形式的正定部分维数 $b_2^+ = 2$（因为两个 $\mathbb{CP}^2$ 各贡献一个正定方向），$b_2^- = 0$。由于 $b_2^+ = 2 > 1$，度量无关性成立。</p>
+
+<p>选取 $c_1(L) = 0$ 的规范 $\operatorname{Spin}^c$ 结构，维数公式给出：</p>
+
+$$\dim \mathcal{M}(\mathfrak{s}) = \frac{0 - (2 \times 4 + 3 \times 2)}{4} = \frac{-(8 + 6)}{4} = \frac{-14}{4} = -\frac{7}{2}$$
+
+<p>维数为负！这意味着在 generic 扰动下模空间为空集（没有解满足正则性条件），因此 $\operatorname{SW}(\mathfrak{s}) = 0$。</p>
+
+<p>这个结果有深刻的几何含义。$\mathbb{CP}^2 \# \mathbb{CP}^2$  admits 正纯量曲率的 Riemann 度量（因为它是连通和，而正纯量曲率度量在连通和下可加）。根据 Weitzenbock 公式的推论：若闭四维流形 admits 正纯量曲率度量，则对所有 $\operatorname{Spin}^c$ 结构，Seiberg-Witten 不变量为零。这是因为正纯量曲率条件下，$D_A \Psi = 0$ 与 $F_A^+ = q(\Psi)$ 联立迫使 $\Psi = 0$ 且 $F_A^+ = 0$，而可约解在 $b_2^+ > 1$ 时可以由扰动排除。</p>
+
+<p><strong>对比案例：</strong>取 $T^4$（四环面），$\chi = 0$，$\sigma = 0$，$b_2^+ = 3$，$b_2^- = 3$。取 $c_1(L) = 0$：维数 $= \frac{0 - (0 + 0)}{4} = 0$。但 $T^4$ 同样 admits 平坦度量（纯量曲率为零），且其规范 $\operatorname{Spin}^c$ 结构的 Seiberg-Witten 不变量为 $\operatorname{SW}(T^4) = 1$（这可以通过将 $T^4$ 视为复环面并应用复曲面的 Seiberg-Witten 理论来计算）。这个对比说明维数为零并不自动意味着不变量为零，还需要分析模空间的具体结构。</p>
+
+<h4>第三问：边界问题——Seiberg-Witten 不变量在什么条件下失效或需要修正？</h4>
+
+<p><strong>自测题目：</strong>列举 Seiberg-Witten 不变量定义失效的三种情形，并说明每种情形下的修正方案或替代工具。</p>
+
+<p><strong>情形一：$b_2^+(X) = 1$ 的 Wall 跨现象。</strong>当正定自对偶上同调空间仅一维时，可约解的存在性依赖于度量在壁两侧的选取。Witten 证明了 Wall 跨公式：当度量从壁的一侧 $\mathcal{W}_+$ 穿越到另一侧 $\mathcal{W}_-$ 时，不变量的变化为</p>
+
+$$\operatorname{SW}_{\mathcal{W}_+}(\mathfrak{s}) - \operatorname{SW}_{\mathcal{W}_-}(\mathfrak{s}) = \pm d(\mathfrak{s}) \cdot \operatorname{SW}_{\text{red}}$$
+
+<p>其中 $d(\mathfrak{s})$ 是由 $\operatorname{Spin}^c$ 结构决定的符号因子，$\operatorname{SW}_{\text{red}}$ 是可约模空间的贡献。修正方案是定义" Chambers 依赖"的不变量族，或者选取 Chamber 特定的规范（如 Donaldson 型腔室不变量）。</p>
+
+<p><strong>情形二：模空间非正则（约化）。</strong>当扰动项选取不当或 $b_2^+ > 1$ 但存在可约解时，模空间可能有锥奇点，不再是光滑流形。此时有向 Euler 类计数需要修正。Friedman 等人发展了 orbifold Euler 特征数的替代方案，Manolescu-Marengon 型方法给出了在特定条件下的修正公式。</p>
+
+<p><strong>情形三：仅对光滑流形有定义。</strong>Seiberg-Witten 不变量本质上是光滑结构的不变量。对于拓扑四维流形（仅带拓扑流形结构），方程中的 Dirac 算子、联络等概念无法直接定义。Freedman 于 1982 年构造的 $E_8$ 流形是一个典型案例：拓扑上它存在（交配形式为 $E_8 \oplus E_8$），但至今未知是否 admits 光滑结构。Seiberg-Witten 理论无法直接回答这一存在性问题，它只能在光滑结构存在后区分不同的光滑结构。</p>
+
+<h4>与论文的逻辑连接</h4>
+
+<table>
+<thead>
+<tr><th>论文</th><th>核心贡献</th><th>与 Seiberg-Witten 不变量的关系</th><th>在本理论卡中的角色</th></tr>
+</thead>
+<tbody>
+<tr><td>Donaldson (1983)</td><td>利用瞬子模空间（反自对偶 Yang-Mills 联络的模空间）定义四维流形的光滑不变量，证明了交配形式为奇型的单连通流形不能 admits 光滑结构</td><td>Seiberg-Witten 理论是 Donaldson 理论的"简化版"：用 $\operatorname{Spin}^c$ 结构替代 $SU(2)$ 瞬子，用 Abelian 规范群替代非 Abelian 规范群，使得分析基础从不可约瞬子模空间的复杂紧化问题简化为线性指标计算。Donaldson 不变量要求 $b_2^+ > 1$ 且交配形式无挠，而 Seiberg-Witten 不变量的适用范围更广</td><td>提供历史动机与对比基准：Donaldson 定理证明了 $E_8$ 流形上不存在自对偶联络，Seiberg-Witten 理论给出了更简洁的替代证明路径</td></tr>
+<tr><td>Manolescu (2016)</td><td>利用 Pin(2)-equivariant Seiberg-Witten-Floer 同调证明了 Rokhlin 猜想的推广形式（即闭单连通四维流形的半特征数满足 $\mu \equiv \sigma \pmod{2}$ 的 refined 版本），并给出了 triangulation 猜想的一个反例路径</td><td>Manolescu 的工作将 Seiberg-Witten 方程从椭圆 PDE 提升为 Floer 同调理论（即 infinite-dimensional Morse 理论），将不变量从单一整数升级为一个分次向量组的同调不变量。这克服了 $b_2^+ = 1$ 时的 Wall 跨困难，在三维流形的 Heegaard Floer 同调框架下给出了四维问题的新解</td><td>展示了 Seiberg-Witten 理论的前沿发展方向：从绝对不变量到同调提升，从单一 $\operatorname{Spin}^c$ 结构到全 $\operatorname{Spin}^c$ 结构的联合信息</td></tr>
+</tbody>
+</table>
+
+<p><strong>连接一：Donaldson (1983) 到 Seiberg-Witten 的简化路径。</strong>Donaldson 1983 年的原始工作利用 $SU(2)$ 瞬子模空间 $\mathcal{M}_k$（指标为 $k$ 的反自对偶联络模去规范变换）来定义不变量。其分析困难在于：(1) 模空间的紧化需要处理可约联络（即 Abelian 约化）带来的奇点；(2) 模空间的定向问题在非单调交配形式下并不总是可行；(3) 计算高度依赖代数几何方法（如 Donaldson 利用稳定向量丛构造全纯截面）。Seiberg-Witten 理论通过以下简化克服了这些困难：用 $U(1)$ 规范群替代 $SU(2)$，使得可约解的分析大幅简化；用 $\operatorname{Spin}^c$ 结构的自然定向替代手工定向构造；用线性指标定理直接给出维数而非依赖间接的代数几何论证。</p>
+
+<p><strong>连接二：Manolescu (2016) 的同调提升。</strong>Manolescu 的关键创新在于将 Seiberg-Witten 方程视为三维流形上某个 Chern-Simons-Dirac 泛函的 Morse 理论。具体地，对于三维流形 $Y$（如四维流形的边界），Seiberg-Witten-Floer 同调 $H_*(Y, \mathfrak{s})$ 定义为从 Morse 复形的生成元（临界点，即三维 Seiberg-Witten 方程的解）出发，以梯度流的模空间维数为分次的同调群。这一同调理论携带 Pin(2)-对称性，使得可以定义 refined 不变量，从而证明闭单连通四维流形的 Neumann-Wu 不变量满足特定的同余条件。这一工作将 Seiberg-Witten 理论从"区分光滑结构的工具"提升为"解决四维流形分类问题的深层同调机器"。</p>
+
+<h4>一句话总结</h4>
+
+<p>Seiberg-Witten 不变量通过计算 $\operatorname{Spin}^c$ 结构下规范场方程解空间的有向个数，将四维光滑流形的微分拓扑问题转化为可计算的椭圆 PDE 指标问题；其核心限制 $b_2^+ > 1$ 对应于排除可约解的分析需求，而从 Donaldson 到 Manolescu 的发展则体现了从绝对数值到同调结构、从单一不变量到全 $\operatorname{Spin}^c$ 联合信息的理论深化方向。</p>

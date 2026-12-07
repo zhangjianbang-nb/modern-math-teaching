@@ -1,0 +1,59 @@
+{
+ "id": "alg-singular-integral",
+ "name": "奇异积分与调和分析",
+ "name_en": "Singular Integrals and Harmonic Analysis",
+ "year": 1952,
+ "direction": "pa",
+ "tier": "classic",
+ "problem": "在偏微分方程与调和分析的研究中，经常遇到由奇异核定义的积分算子，这些核在 origin 附近不可积，导致经典 Lebesgue 积分理论无法直接适用。核心问题是：对于满足一定光滑性与衰减条件的奇异核 $K(x)$，对应的奇异积分算子 $T$ 是否在 $L^p$ 空间上有界？特别是，若 $T$ 在 $L^2$ 上有界，能否推出它在所有 $1 < p < \\infty$ 上有界？这一问题的解决不仅统一了 Hilbert 变换、Riesz 变换等经典算子的有界性理论，还为椭圆与抛物型偏微分方程的正则性理论提供了关键工具。",
+ "idea": "Calderón-Zygmund 理论的核心思想是通过 dyadic 分解将频率空间或空间分割为不同尺度，在每一尺度上控制奇异核的振荡行为。具体而言，利用 Fourier 分析中的乘子理论，将奇异积分算子的有界性问题转化为对其核函数的 Fourier 变换（即乘子）的一致估计问题。Calderón-Zygmund 分解 technique 允许我们将算子分解为好的部分与坏的部分，再通过插值定理（如 Marcinkiewicz 插值）将 $L^2$ 有界性推广到全部 $L^p$ 范围。这一策略将奇异积分的估计问题与核的正则性条件（Hörmander 条件或 CZ 条件）紧密联系起来。",
+ "how": "首先，对频率空间进行 dyadic 分解，将算子的乘子限制在不同频率壳层上，分别估计各壳层的贡献。其次，构造满足 Calderón-Zygmund 条件的奇异核：要求核 $K$ 在单位球面上积分零（消去条件），并满足 Hörmander 正则性条件 $\\int_{|x|>2|y|} |K(x-y)-K(x)|\\,dx \\leq C$，以保证算子在 $L^2$ 上有界。第三，利用 Calderón-Zygmund 分解技术，将函数分解为好的部分与坏的部分，对好部分利用 $L^2$ 估计直接控制，对坏部分利用核的消去性质与正则性进行精细估计。第四，应用 Marcinkiewicz 插值定理，将弱 $(1,1)$ 估计与 $L^2$ 有界性结合，得到全部 $1 < p < \\infty$ 的 $L^p$ 有界性。最后，将结果应用于偏微分方程，例如证明椭圆算子的基本解对应的奇异积分算子的有界性，从而获得解的正则性估计。",
+ "flow": [
+  "分解频率",
+  "构造奇异核",
+  "证明 L^p 有界",
+  "插值",
+  "应用于 PDE"
+ ],
+ "formula": "$$Tf(x)=\\mathrm{p.v.}\\int K(x-y)f(y)\\,dy$$",
+ "variables": [
+  {
+   "sym": "T",
+   "meaning": "由奇异核 $K$ 定义的奇异积分算子"
+  },
+  {
+   "sym": "K",
+   "meaning": "定义在 $\\mathbb{R}^n \\setminus \\{0\\}$ 上的奇异核，满足消去条件与 Hörmander 正则性条件"
+  },
+  {
+   "sym": "f",
+   "meaning": "被算子作用的输入函数，通常属于 $L^p(\\mathbb{R}^n)$"
+  },
+  {
+   "sym": "x",
+   "meaning": "空间变量，$x \\in \\mathbb{R}^n$"
+  },
+  {
+   "sym": "y",
+   "meaning": "积分变量，$y \\in \\mathbb{R}^n$"
+  },
+  {
+   "sym": "p",
+   "meaning": "Lebesgue 指数，$1 < p < \\infty$"
+  }
+ ],
+ "pros": [
+  "将 Hilbert 变换、Riesz 变换等经典算子的 $L^p$ 有界性统一在一个框架内，提供了简洁而强大的充分条件（CZ 条件），极大简化了调和分析与 PDE 正则性理论中的估计工作",
+  "Calderón-Zygmund 分解 technique 具有高度可推广性，直接启发了 Littlewood-Paley 理论、抛物 CZ 理论、多线性奇异积分以及非齐次空间上的 CZ 理论等多个后续方向"
+ ],
+ "cons": [
+  "理论要求核 $K$ 满足 Hörmander 正则性条件，这一条件在具有粗糙核（rough kernel）或仅在角向部分有正则性的情形下不再成立，需要转而采用 $L^\\infty$ 角向条件或 $L^q$ 角向条件等替代方案",
+  "在端点情形 $p=1$ 时算子仅有弱 $(1,1)$ 有界性而非强有界性，且对于非卷积型或变系数奇异积分算子，经典的 Fourier 乘子方法不再直接适用，需要发展 T1 理论等更精细的工具"
+ ],
+ "papers": [
+  "paper-hormander-1971"
+ ],
+ "successors": [
+  "alg-regularity-structure"
+ ]
+}

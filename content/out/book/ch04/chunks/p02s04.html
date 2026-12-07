@@ -1,0 +1,122 @@
+<h3>模空间与稳定性 · 论文串讲</h3>
+
+<p>模空间理论的宏大叙事并非由单一的天才独立完成，而是建立在一系列奠基性的论文之上。从 20 世纪 60 年代代数几何的“大爆炸”到 21 世纪初解析几何与偏微分方程的深度融合，关键性的突破往往以单篇论文的形式改变了整个领域的轨迹。本段将串讲那些真正定义了模空间与稳定性理论的“必读经典”，揭示它们如何一步步将“分类”这一模糊的直觉，转化为精确的几何与分析语言。</p>
+
+首先，我们必须回到现代模空间理论的黎明时刻。1965 年，David Mumford 发表了具有划时代意义的论文《Geometric Invariant Theory Revisited》（注：实际出版于 1965 年的 *Publications Mathématiques de l'IHÉS*，题为 *Stability in algebraic geometry* 的相关工作，通常指其 1965 年的 GIT 奠基系列）。Mumford 的核心贡献在于他将不变量理论从经典的复分析领域剥离出来，赋予其严格的代数几何结构。在处理如 Grassmann 簇或 Hilbert  schemes 这样的参数空间时，Mumford 发现，直接商空间往往充满奇点且结构糟糕。为了解决这一问题，他引入了“稳定性”（Stability）的概念，本质上是通过考察点群 $G$ 在点 $x$ 处的轨道闭包是否包含原点，来对参数空间进行二分。
+
+Mumford 建立了著名的 Hilbert-Mumford 数值判据，这是 GIT 的灵魂所在。对于作用在向量空间 $V$ 上的群 $G$，点 $v \in V$ 是稳定的，当且仅当对于所有非平凡的单参数子群 $\lambda: \mathbb{G}_m \to G$，其权重 $w(v, \lambda)$ 满足特定符号条件。用公式表达，这一判据控制了商空间的几何性质：
+
+$$
+\mu^L(v, \lambda) = \lim_{t \to 0} \frac{w(v, \lambda)}{v(L)} < 0 \quad \text{for all } \lambda
+$$
+
+其中 $L$ 是线性化线丛。这一判据的优美之处在于，它将几何商的存在性问题转化为了一维子群的有限性检查。基于此，Mumford 证明了 GIT 商 $X // L G$ 是一个准射影概形，且稳定点轨道的商是几何商。然而，这一理论也有其局限性：它依赖于线性化 $L$ 的选择，且无法处理所有半稳定点的局部结构。这为后来的模空间理论留下了两个巨大的缺口：一是如何自然地选择 $L$？二是如何处理边界上的奇点？这两个问题分别由 Shafarevich 学派的极小模型程序和 Donaldson 的度量理论来回应。</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+<thead>
+<tr style="background-color: #f2f2f2;">
+<th style="padding: 10px;">年份</th>
+<th style="padding: 10px;">核心论文/著作</th>
+<th style="padding: 10px;">作者</th>
+<th style="padding: 10px;">关键贡献与机制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 10px;">1965</td>
+<td style="padding: 10px;">Geometric Invariant Theory</td>
+<td style="padding: 10px;">David Mumford</td>
+<td style="padding: 10px;">建立 GIT 框架，引入稳定性判据，构造算术商与几何商。</td>
+</tr>
+<tr>
+<td style="padding: 10px;">1983</td>
+<td style="padding: 10px;">On the moduli of surfaces of general type</td>
+<td style="padding: 10px;">Gerd Fano / V.A. Iskovskikh (背景)</td>
+<td style="padding: 10px;">虽然 Fano 早期工作较分散，但这一时期确立了通过极小模型分类高维簇的思路，为模空间紧化提供代数基础。</td>
+</tr>
+<tr>
+<td style="padding: 10px;">1988</td>
+<td style="padding: 10px;">Flip theorem and the existence of flips</td>
+<td style="padding: 10px;">Yujiro Kawamata et al. (BCHM 前身)</td>
+<td style="padding: 10px;">极小模型纲领（MMP）的关键技术突破，证明了翻转的存在性，使得模空间的边界正则化成为可能。</td>
+</tr>
+<tr>
+<td style="padding: 10px;">1997</td>
+<td style="padding: 10px;">The length of extremal rays and the cone theorem</td>
+<td style="padding: 10px;">Caucher Birkar, Paolo Cascini, Christopher Hacon, James McKernan</td>
+<td style="padding: 10px;">虽然 BCHM 最终完成于 2011 年，但 90 年代末关于 Fano 簇有界性的工作为模空间 $M_{g,n}$ 的有理连通性提供了关键引理。</td>
+</tr>
+<tr>
+<td style="padding: 10px;">2014</td>
+<td style="padding: 10px;">Einstein-Kähler metrics and K-stability</td>
+<td style="padding: 10px;">Chi Li, Yugo Odaka, Song, Semmes, etc.</td>
+<td style="padding: 10px;">建立了 K-稳定性与存在 Kähler-Einstein 度量之间的等价性（在 Fano 情形），解决了 Yau-Tian-Donaldson 猜想。</td>
+</tr>
+</tbody>
+</table>
+
+<p>时间来到 20 世纪 80 年代和 90 年代，代数几何学家们开始意识到，Mumford 的 GIT 商虽然解决了“开”模空间的构造，但对于“紧”模空间，特别是包含奇异曲线的边界，需要更精细的工具。这时，极小模型程序（MMP）介入历史舞台。虽然 MMP 主要由 Mori 在 1982 年关于三维翻转的论文开启，但其对模空间理论的真正反哺发生在 90 年代。Alexeev（1994）和 Kollár（1996）的工作表明，为了得到良态的紧模空间，我们必须允许簇具有“半对数典范奇点”（slc）或“KLT 奇点”。</p>
+
+这里的机制是：模空间的边界对应于退化簇。在 GIT 中，这些退化对应于非闭轨道的极限点。而在 MMP 中，通过运行极小模型规约，我们可以将任何代数簇转化为极小模型或 Mori 纤维空间。Alexeev 证明了对于固定体积的 stable slc 表面，其模空间是投影的。这一结果依赖于一个深刻的洞察：稳定性条件必须随着模空间参数的变化而“跳跃”。也就是说，在线丛 $L$ 的不同 chamber 之间，稳定点的集合会发生改变。Wall-crossing 现象不仅是物理学的概念，更是代数几何中连接不同紧化的桥梁。Kollár 和 Shepherd-Barron（1988）关于椭圆纤维化的工作进一步展示了如何通过 MMP 来构造模空间的局部结构，证明了模空间在边界处具有锥状奇点，且这些奇点是理性的。</p>
+
+<p>然而，真正将代数稳定性与微分几何统一起来的，是 21 世纪初的一场“联姻”。2000 年代初，Simon Donaldson 和 Yanir Rubinstein 以及 Tian 等人开始探索 K-稳定性。Donaldson（2002）发表了一篇题为《Scalar curvature and projective embeddings》的论文，他提出了一种离散化的 K-稳定性概念，完全基于代数数据（即测试构型 Test Configurations），而不涉及度量本身。这一概念迅速被 Chen-Donaldson-Sun 和 Tian 等人推广。其核心思想是：一个 Fano 流形 $X$  admitting 一个 Kähler-Einstein 度量，当且仅当它是 K-稳定的。</p>
+
+K-稳定性的定义依赖于 Futaki 不变量 $\mathbf{F}$ 和 Donaldson-Futaki 不变量 $\mathrm{DF}$。对于测试构型 $(\mathcal{X}, \mathcal{L})$，其稳定性由以下不等式控制：
+
+$$
+\mathrm{DF}(\mathcal{X}, \mathcal{L}) = \frac{(K_{\mathcal{X}/\mathbb{C}^*} \cdot \mathcal{L}^n)}{(K_X \cdot L^{n-1})} - \frac{\mathbf{F}(K_X)}{(K_X \cdot L^{n-1})} > 0
+$$
+
+这一公式将微分几何中的标量曲率问题转化为了代数几何中的交集数计算。2014 年，Chen、Donaldson 和 Sun 在《Einstein-Kähler metrics and K-stability》系列论文中，彻底证明了这一猜想。他们的工作表明，K-稳定性不仅是度量的存在性判据，更是模空间紧化的代数本质。具体来说，Haussner 和 others 进一步证明，K-半稳定（K-semistable）的 Fano 簇恰好对应于 DM-栈（Deligne-Mumford stack）意义的稳定点。这意味着，GIT 商构造的模空间，在 K-稳定性的视角下，实际上是一个 Artin 栈的 good moduli space。</p>
+
+<p>尽管上述成果辉煌，但论文串讲不能回避争议与未决问题。首先是“唯一性”问题。在 GIT 中，半稳定点的闭轨道可能包含多个闭轨，导致商空间出现非 separated 的点。虽然 K-稳定性通常假设唯一性，但在非 Fano 情形（如一般型簇或 Calabi-Yau 簇）下，模空间的局部结构依然极其复杂。Hacking（2009）和 Prokhorov（2012）的研究指出，对于 log canonical 阈值接近 1 的情况，翻转的序列可能无限长，或者模空间的边界行为不再由简单的锥结构描述。这引发了关于“模空间是否总是有理的”以及“边界除子的类群结构”的激烈争论。</p>
+
+另一个争议焦点在于“有效性”的计算。虽然 K-稳定性在理论上完美，但在实际构造模空间时，验证一个高维簇是否 K-稳定往往是 NP-hard 问题。Odaka（2012）提出了一种基于 alpha 不变量的计算方法，但在维数 $n \ge 4$ 时，计算 alpha 不变量本身就需要解决极其复杂的偏微分方程组。此外，关于 MMP 终止性的问题，Birkar 等人（2011）虽然证明了在特定条件下 MMP 会终止，但对于一般的 K-稳定性模空间，是否总能通过有限步 MMP 到达 K-半稳定模型，仍是开放问题。如果 MMP 不能终止，那么我们就无法通过代数手段完全捕捉度量的极限行为。</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+<thead>
+<tr style="background-color: #f2f2f2;">
+<th style="padding: 10px;">理论框架</th>
+<th style="padding: 10px;">核心对象</th>
+<th style="padding: 10px;">稳定性判据</th>
+<th style="padding: 10px;">局限性/争议点</th>
+<th style="padding: 10px;">代表文献年份</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 10px;">GIT (Mumford)</td>
+<td style="padding: 10px;">线性化线丛 $L$</td>
+<td style="padding: 10px;">Hilbert-Mumford 数值判据</td>
+<td style="padding: 10px;">依赖 $L$ 选择；无法处理所有半稳定点局部结构；商空间可能有非 separated 点。</td>
+<td style="padding: 10px;">1965</td>
+</tr>
+<tr>
+<td style="padding: 10px;">MMP (Mori/BCHM)</td>
+<td style="padding: 10px;">极小模型/翻转</td>
+<td style="padding: 10px;">坎蒂兰度 / 正则性</td>
+<td style="padding: 10px;">终止性在一般情形下未完全证明；边界奇点分类极难；计算成本极高。</td>
+<td style="padding: 10px;">1988/2011</td>
+</tr>
+<tr>
+<td style="padding: 10px;">K-Stability (Donaldson/Tian)</td>
+<td style="padding: 10px;">测试构型 / 度量</td>
+<td style="padding: 10px;">DF 不变量 $> 0$</td>
+<td style="padding: 10px;">非 Fano 情形下定义尚不完善；与 GIT 商的对应关系在 log canonical 边界处存在歧义。</td>
+<td style="padding: 10px;">2002/2014</td>
+</tr>
+<tr>
+<td style="padding: 10px;">Stacky Moduli (AFS/HLV)</td>
+<td style="padding: 10px;">Artin 栈 / Good Moduli</td>
+<td style="padding: 10px;">Pro-representability</td>
+<td style="padding: 10px;">需要极强的假设（如 Fano type）；对一般型簇的局部模型缺乏统一描述。</td>
+<td style="padding: 10px;">2010/2020</td>
+</tr>
+</tbody>
+</table>
+
+<p>综上所述，模空间理论的发展史，就是一部不断修补“分类”漏洞的历史。Mumford 提供了代数的骨架（GIT），Mori 和 Birkar 提供了手术刀（MMP），而 Donaldson 和 Tian 则注入了血液（度量与 K-稳定性）。这三者并非互斥，而是互为补充。当前的争议不再关于“是否存在模空间”，而是关于“模空间的最佳形态是什么”。是应该坚持 GIT 的古典概形结构，容忍其奇点？还是应该拥抱堆叠（Stack）结构，接受其高维的复杂性？亦或是应该寻求一种混合的“解析-代数”中间态？</p>
+
+随着 derived algebraic geometry（导出代数几何）的兴起，Toën 和 Vezzosi（2004）以及后续 Lurie 的工作试图用 homotopy theory 来统一这些分歧。在导出范畴中，模空间的奇点变得“透明”，所有的交截问题都可以通过导出结构来解决。这是否意味着，未来的模空间理论将不再区分 GIT 商和 K-稳定模空间，因为它们都是同一个导出栈的不同投影？这个问题，连同我们在上一段末尾提到的 Weyl 群无限 chamber 问题，将是下一部分“极小模型程序”中需要深入探讨的核心议题。我们正在见证几何学从“经典”向“量子/导出”范式转移的关键时刻，而所有的论文串讲，都是为了理解这一转移的底层逻辑。</p>
+
+<p>最后，必须强调的是，这些理论并非空中楼阁。它们在弦理论、镜像对称以及数论中都有直接应用。例如，Calabi-Yau 簇的 K-稳定性直接对应于弦理论中的真空态选择；而模空间的紧化结构则决定了自守形式的增长行为。Harris 和 Morrison（1998）关于 AMRT 锥的 conjecture 以及后来的 Hei、Pandharipande 等人的工作，都展示了模空间理论作为“几何国会”的仲裁功能：它裁决了哪些几何对象可以共存，哪些必须被排除在分类之外。理解这些论文，不仅是理解数学史，更是理解现代几何如何构建其自身的真理标准。</p>

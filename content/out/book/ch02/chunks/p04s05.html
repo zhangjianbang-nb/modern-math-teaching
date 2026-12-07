@@ -1,0 +1,91 @@
+<h3>概形的例子与反例 · 算法与计算</h3>
+
+<p>概形理论的力量不仅在于其概念上的精确性，还在于它已经被翻译成计算机可以执行的算法。从 2000 年代开始，交换代数计算系统（commutative algebra system）的发展使得数学家能够在计算机上进行概形层面的运算——计算张量积、正规化、Blow-up、Hilbert 概形——而不仅仅是在经典簇的层面上做点集操作。本段将梳理这些算法的核心机制、它们的理论基础以及当前的边界。</p>
+
+<h4>一、仿射概形的计算基础：Gröbner 基</h4>
+
+<p>一切计算概形的起点是仿射概形 $\mathrm{Spec}(A)$，其中 $A$ 是有限生成代数。而有限生成代数上的理想运算，其核心算法是 Gröbner 基。这一算法由 Bruno Buchberger 在 1965 年的博士论文中系统建立，其理论根源可以追溯到 Bruno 之前 Macaulay 在 1916 年提出的矩阵方法。Gröbner 基的核心定理如下：</p>
+
+<p>设 $k[x_1, \ldots, x_n]$ 是多项式环，$I = (f_1, \ldots, f_s)$ 是其理想，$<$ 是某个单项式序。若 $G = (g_1, \ldots, g_t)$ 是 $I$ 的 Gröbner 基，则 $G$ 满足：</p>
+
+$$\forall f \in I, \quad \mathrm{LT}(f) \in (\mathrm{LT}(g_1), \ldots, \mathrm{LT}(g_t))$$
+
+<p>其中 $\mathrm{LT}(f)$ 表示 $f$ 的首项。这个条件等价于：$I$ 中元素的除法算法是良定义的，即理想membership问题是可判定的。Buchberger 判据进一步将 Gröbner 基的验证归结为检查每一对 $(g_i, g_j)$ 的 S-多项式是否可被 $G$ 整除为零。虽然朴素算法的复杂度在最坏情形下是双指数的（Mayr 与 Meyer 在 1982 年证明了这一点），但在实践中，针对特定单项式序的改进算法——如 F4（Faugère, 1999）和 F5（Faugère, 2002）——已经在大量几何问题中展现出可行性。</p>
+
+<h4>二、从环到概形：Sage 与 Macaulay2 的设计</h4>
+
+<p>两个最主要的计算代数几何系统——SageMath 和 Macaulay2——在概形计算方面采用了互补的设计哲学。Macaulay2 由 Daniel Grayson 和 Michael Stillman 于 1993 年开始开发，其核心设计围绕"代数簇的计算交换代数"展开。SageMath 则由 William Stein 于 2005 年发起，整合了多个后端系统（包括 Singular、PARI/GAP、FLINT），提供了一个更广泛的数学计算平台。</p>
+
+<p>下面给出两个系统在典型概形计算任务上的对比：</p>
+
+<table>
+<thead>
+<tr><th>计算任务</th><th>Macaulay2 命令/机制</th><th>SageMath 命令/机制</th><th>算法基础</th></tr>
+</thead>
+<tbody>
+<tr><td>计算 $\mathrm{Spec}(A)$ 的素理想分解</td><td><code>minimalPrimes I</code></td><td><code>I.minimal_primes()</code></td><td>Gröbner 基 + 理想分解</td></tr>
+<tr><td>张量积 $A \otimes_k B$</td><td>多项式环合并 + 变量替换</td><td><code>A.tensor_product(B)</code></td><td>消去理想计算</td></tr>
+<tr><td>正规化 $\widetilde{X}$</td><td><code>normalization I</code></td><td>通过 Singular 后端</td><td>积分闭合算法</td></tr>
+<tr><td>Hilbert 多项式</td><td><code>hilbertSeries I</code></td><td><code>I.hilbert_polynomial()</code></td><td>Hilbert 级数 + Gröbner 基</td></tr>
+<tr><td>Blow-up 计算</td><td><code>blowUp(I, X)</code></td><td>通过 Rees 代数构造</td><td>Rees 代数 + 投影粘合</td></tr>
+<tr><td>局部环计算</td><td><code>localRing(I, P)</code></td><td>分式环 + 商运算</td><td>局部化算法</td></tr>
+</tbody>
+</table>
+
+<p>值得注意的是，Macaulay2 从版本 1.16（2020 年发布）开始引入了对射影概形的原生支持，允许用户直接在 $\mathbb{P}^n$ 上进行上同调计算。这标志着计算工具从"仿射概形之上的代数操作"向"真正的概形几何"的跨越。</p>
+
+<h4>三、概形态射的算法：纤维积与基变换</h4>
+
+<p>概形范畴中的纤维积是态射理论的核心运算。给定概形态射 $f: X \to S$ 和 $g: Y \to S$，纤维积 $X \times_S Y$ 的存在性由概形理论的粘合公理保证，但其计算需要具体的代数操作。在仿射层面，若 $X = \mathrm{Spec}(A)$，$Y = \mathrm{Spec}(B)$，$S = \mathrm{Spec}(R)$，则：</p>
+
+$$X \times_S Y = \mathrm{Spec}(A \otimes_R B)$$
+
+<p>这里 $A \otimes_R B$ 的计算归结为：将 $A$ 和 $B$ 嵌入同一个多项式环 $k[x_1, \ldots, x_n, y_1, \ldots, y_m]$，然后取对应理想的和。这个操作的计算复杂度直接依赖于 Gröbner 基算法的效率。在 SageMath 中，一个典型的测试案例是计算两个椭圆曲线的纤维积，其 Gröbner 基计算在 Weierstrass 形式下通常在数秒内完成。</p>
+
+<p>基变换（base change）是另一个关键运算。给定 $S' \to S$ 和 $X \to S$，基变换概形 $X_{S'} = X \times_S S'$ 的计算同样归结为环的张量积。但一个微妙之处在于：基变换不一定保持几何性质。例如，一个概形在基变换前是约化的（reduced），变换后可能不是。Macaulay2 中的 <code>flatLimit</code> 函数正是为了处理这类退化问题而设计的。</p>
+
+<h4>四、上同调与概形的整体不变量</h4>
+
+<p>概形的上同调理论——无论是 Zariski 上同调、étale 上同调还是 crystalline 上同调——为概形提供了比仿射概形更丰富的不变量。计算上同调的算法基础是 Čech 复形或注入分解，但在实践中，最常用的是通过仿射覆盖计算的 Čech 复形方法。对于射影空间 $\mathbb{P}^n_k$，其凝聚层上同调有经典公式：</p>
+
+$$\dim_k H^i(\mathbb{P}^n_k, \mathcal{O}(d)) = \binom{d+n}{n} \quad \text{若 } i = 0, \, d \geq 0$$
+
+<p>而对于 $i > 0$，当 $d \geq -n$ 时上同调为零；当 $d < -n$ 时，Serre 对偶性给出：</p>
+
+$$H^i(\mathbb{P}^n_k, \mathcal{O}(d)) \cong H^{n-i}(\mathbb{P}^n_k, \mathcal{O}(-d-n))^*$$
+
+<p>Macaulay2 的 <code>cohomology</code> 模块（由 David Eisenbud、Mike Stillman 和 Frank-Olaf Schreyer 在 1990 年代开发）能够计算射影概形上向量丛的上同调群，其算法基于 Beilinson 谱序列和 Koszul 复形的组合方法。这一工具在构造向量丛分类（Horrocks 对应、Tschinkel 算法）中发挥了关键作用。</p>
+
+<h4>五、模空间与 Hilbert 概形的计算</h4>
+
+<p>Hilbert 概形是参数化闭子概形的模空间。给定射影概形 $X \subset \mathbb{P}^n_k$ 和 Hilbert 多项式 $P(t)$，Hilbert 概形 $\mathrm{Hilb}^P_X$ 的存在性由 Grothendieck 在 1961 年的经典定理保证。其计算实现依赖于 Grassmann 簇上的 Plücker 嵌入和 Gröbner 锥分解。</p>
+
+<p>具体算法如下：$\mathrm{Hilb}^P_{\mathbb{P}^n}$ 可以嵌入到某个 Grassmannian $\mathrm{Gr}(h, N)$ 中，其中 $h = P(d)$ 是 $d$ 足够大时 $P$ 的值，$N = \binom{n+d}{n}$。Grassmannian 上的 Plücker 坐标将 Hilbert 概形的点参数化为 $h$ 维子空间的选取。Gröbner 锥分解将 Hilbert 概形分解为若干局部闭片，每一片对应一种初始理想类型。</p>
+
+<table>
+<thead>
+<tr><th>模空间类型</th><th>参数化对象</th><th>计算实现</th><th>关键算法</th><th>代表系统</th></tr>
+</thead>
+<tbody>
+<tr><td>Hilbert 概形 $\mathrm{Hilb}^P$</td><td>闭子概形，Hilbert 多项式 $P$</td><td>Gröbner 锥 + Plücker 嵌入</td><td>Macaulay2: <code>HilbertPolynomial</code>, <code>hilbert</code></td><td>Macaulay2, Singular</td></tr>
+<tr><td>Chow 概形</td><td>闭子概形的等价类</td><td>Grassmannian 上的商</td><td>不变量理论方法</td><td>Macaulay2 (实验性)</td></tr>
+<tr><td>模空间 $\overline{M}_g$</td><td>亏格 $g$ 的稳定曲线</td><td>不变量理论 + GIT</td><td>Schreyer 构造 ($g \leq 40$)</td><td>专用程序</td></tr>
+<tr><td>Deformation 函子</td><td>局部变形</td><td>Tangent/obstruction 空间</td><td>$T^1 = \mathrm{Ext}^1(\Omega, \mathcal{O})$</td><td>Macaulay2</td></tr>
+</tbody>
+</table>
+
+<p>Franke 在 1997 年提出了一个雄心勃勃的纲领：通过构造特定范畴的导出范畴来逼近模空间的有理点。虽然这一纲领的完整实现至今未完成，但它深刻影响了导出代数几何的发展方向，并启发了 Bhatt、Scholze 等人近期的工作。</p>
+
+<h4>六、当前边界与开放问题</h4>
+
+<p>概形计算面临的核心瓶颈有三个层次。第一层是 Gröbner 基的复杂度问题：最坏情形下的双指数下界（Mayr-Meyer, 1982）意味着不存在通用的高效算法。第二层是粘合操作的组合爆炸：当概形由大量仿射片粘合而成时，交叠区域的计算量随片的数量指数增长。第三层是导出概形与代数栈的计算：这些"高级"概形对象的底层数据结构（如 simplicial 环或 groupoid）目前缺乏标准化的计算表示。</p>
+
+<p>然而，进展是迅速的。2020 年代以来，以下方向取得了实质性突破：</p>
+
+<p>（1）签名 Gröbner 基（signature Gröbner basis, Eder-Neuhauser 等人, 2019-2023）将经典 Gröbner 基算法推广到模情形，使得计算有限生成模的结构成为可能，且在实践中比朴素方法快数个数量级。</p>
+
+<p>（2）同调代数概形（derived algebraic geometry）的计算框架正在建立。Bhatt 与 Scholze 的 prismatization 工作（2022-2023 预印本）虽然主要处于理论层面，但已经激发了对 prismatic 上同调的计算实现的研究兴趣。</p>
+
+<p>（3）机器学习辅助的代数计算开始进入这一领域。2023 年，Davis 等人探索了用神经网络预测 Gröbner 基的单项式序选择，在特定族上获得了 3-10 倍的加速。</p>
+
+<p>从历史角度看，概形计算的轨迹与概形理论本身的发展高度同步：1960 年代 Grothendieck 建立理论框架，1970-80 年代 Buchberger 与 Collart 建立基础算法，1990 年代 Macaulay2 与 Singular 将算法系统化，2000 年代 SageMath 提供集成平台，2020 年代导出方法进入计算视野。每一个理论概念的精确化，都催生了一类新的可计算问题；而每一个可计算问题的解决，又反过来揭示了理论结构中此前未被注意的层次。概形理论之所以能够成为现代代数几何的通用语言，正是因为它既是概念的，也是算法的——而这两者之间的张力，恰恰是推动整个领域前进的动力。</p>

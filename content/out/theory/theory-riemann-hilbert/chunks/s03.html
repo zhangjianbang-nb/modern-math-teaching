@@ -1,0 +1,154 @@
+<h3>数字例子与相邻概念对照</h3>
+
+<h4>一、直觉回顾与严格表述</h4>
+
+在前两节中，我们建立了平坦联络与局部系统之间的等价关系，也看到了 $\mathcal{D}_X$-模作为代数工具如何编码微分方程的解空间。本节的核心任务是用一个带具体数字的例子，把黎曼-希尔伯特对应的"桥"走一遍——从单值表示到正则奇点 $\mathcal{D}$-模，再走回来——并在对照表中厘清它与相邻概念的边界。
+
+先回顾严格表述。设 $X$ 是光滑复代数簇，$\mathcal{D}_X$ 是其代数微分算子层。正则（holonomic）$\mathcal{D}_X$-模的范畴记为 $\operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{reg}}$。拓扑侧，$\pi_1(X, x_0)$ 的有限维复表示范畴记为 $\operatorname{Rep}(\pi_1(X))$。若 $X$ 是光滑复仿射簇，则存在等价
+
+$$\operatorname{Loc}_X^{\nabla} \simeq \operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{reg},\,\mathrm{nilp}}$$
+
+左边是带平坦联络的向量丛（局部系统），右边是正则且沿紧化边界零 $M$-进滤过（Kashiwara-Malgrange 滤过）的 $\mathcal{D}_X$-模。等价的核心 functor 是 de Rham  functor：
+
+$$\operatorname{dR}(\mathcal{M}) = [\mathcal{M} \otimes_{\mathcal{D}_X} \mathcal{O}_X \to \mathcal{M} \otimes_{\mathcal{D}_X} \Omega^1_X \otimes \cdots]$$
+
+取超上同调 $H^*_{\mathrm{dR}}(X, \mathcal{M})$ 即得局部系统的解空间。
+
+<h4>二、推导骨架</h4>
+
+推导分三步：
+
+<strong>步骤 1：从 $\mathcal{D}$-模到平坦联络。</strong>给定正则 $\mathcal{D}_X$-模 $\mathcal{M}$，在 $X$ 的解析拓扑下取 de Rham 复形，其第零上同调 $H^0_{\mathrm{dR}}$ 就是平坦截面层，给出一个局部系统。
+
+<strong>步骤 2：从局部系统到 $\mathcal{D}$-模。</strong>给定局部系统 $\mathbb{L}$（即 $\pi_1(X)$-表示），将其扩张到 $X^{\mathrm{an}}$ 上得到局部系统中 $\mathcal{O}_{X^{\mathrm{an}}}$-模 $\mathbb{L} \otimes \mathcal{O}_{X^{\mathrm{an}}}$，再取 $\mathcal{D}_X$-作用（平坦联络给出的联络 $\nabla$ 定义了 $\mathcal{D}$-模结构）。
+
+<strong>步骤 3：验证互逆。</strong>需要 Riemann-Hilbert 正则性定理：正则奇点 $\mathcal{D}$-模的解空间是局部系统的，且 de Rham 上同调有限维。
+
+<h4>三、数字例子：球面去掉三点的基本群与 $\mathcal{D}$-模</h4>
+
+下面用一个具体到数字的例子走完全程。
+
+<strong>设定。</strong>取 $X = \mathbb{P}^1 \setminus \{0, 1, \infty\}$，即射影直线去掉三个点。这是一个光滑复仿射簇（亏格 0 去掉 3 个点）。其拓扑基本群是自由群：
+
+$$\pi_1(X) = F_2 = \langle \gamma_1, \gamma_2 \mid \ \rangle$$
+
+即秩为 2 的自由群，$\gamma_1$ 是围绕 $0$ 的回路，$\gamma_2$ 是围绕 $1$ 的回路。
+
+<strong>选一个具体表示。</strong>取 $\rho: \pi_1(X) \to \operatorname{GL}(2, \mathbb{C})$，定义：
+
+$$\rho(\gamma_1) = A_1 = \begin{pmatrix} 2 & 0 \\ 0 & 1/2 \end{pmatrix}, \quad \rho(\gamma_2) = A_2 = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$$
+
+验证：$A_1$ 的特征值是 $2$ 和 $1/2$（都不等于 1），$A_2$ 的特征值是 $1$（两个）但不可对角化（Jordan 块）。这个表示是忠实的（faithful），因为 $A_1, A_2$ 生成的子群是 $\operatorname{GL}(2,\mathbb{C})$ 中的离散子群的一个实例（与模群相关）。
+
+<strong>构造对应的 $\mathcal{D}$-模。</strong>在解析侧，$X^{\mathrm{an}}$ 上的局部系统 $\mathbb{L}$ 是一个秩 2 的局部自由 $\mathcal{O}_{X^{\mathrm{an}}}$-层，配备平坦联络 $\nabla$。具体地，在 $0$ 的邻域（ punctured disc $D^*_0$），联络的局部行为由 $A_1$ 的对数决定。计算：
+
+$$\log(A_1) = \begin{pmatrix} \log 2 & 0 \\ 0 & \log(1/2) \end{pmatrix} = \begin{pmatrix} \log 2 & 0 \\ 0 & -\log 2 \end{pmatrix}$$
+
+因此局部平坦截面为 $s(z) = z^{\log(A_1)/(2\pi i)} = z^{\operatorname{diag}(\log 2/(2\pi i),\ -\log 2/(2\pi i))}$。数值上 $\log 2 / (2\pi i) \approx 0.3327i$，所以指数是纯虚数 $\pm 0.3327i$。
+
+对应的 $\mathcal{D}_X$-模 $\mathcal{M}$ 可以如下构造：$\mathcal{M} = \mathcal{D}_X / \mathcal{D}_X \cdot P$，其中 $P$ 是一个微分算子，其指标方程（indicial equation）在 $z = 0$ 处的根为 $\pm 0.3327i$。具体地，在 $z$-坐标下，$\mathcal{M}$ 由系统
+
+$$\left(z^2 \frac{d^2}{dz^2} + bz \frac{d}{dz} + c\right) f = 0$$
+
+描述，其中系数 $b, c$ 由单值矩阵的迹和行列式确定。对于 $A_1$，迹为 $2 + 1/2 = 5/2$，行列式为 $2 \cdot 1/2 = 1$。局部指标方程为：
+
+$$\sigma(\sigma - 1) + b\sigma + c = 0$$
+
+根之差为 $2 \cdot 0.3327i = 0.6654i$（不是整数），所以指标方程的两个根不相差整数，这意味着局部解空间在 $z = 0$ 处没有对数项——解是纯幂函数型的。
+
+<strong>计算 de Rham 上同调。</strong>在 $X$ 上取 $\mathcal{M}$ 的 de Rham 复形。由于 $X$ 是非紧的（$\mathbb{P}^1$ 去掉 3 个点），$H^0_{\mathrm{dR}}(X, \mathcal{M})$ 是全局平坦截面空间的维数。对于自由群 $\pi_1$ 的表示，全局平坦截面就是不变向量：
+
+$$H^0_{\mathrm{dR}} = \ker(\rho) \cap \mathbb{C}^2 = \{v \in \mathbb{C}^2 : A_1 v = v,\ A_2 v = v\}$$
+
+$A_1$ 的特征值是 $2, 1/2$，都不等于 1，所以 $A_1 v = v$ 只有零解。因此 $H^0_{\mathrm{dR}} = 0$，维数为 0。
+
+再算 $H^1$。由欧拉示性数公式（对仿射簇上的局部系统）：
+
+$$\sum_{i} (-1)^i \dim H^i_{\mathrm{dR}}(X, \mathbb{L}) = \dim(\mathbb{L}) \cdot \chi(X)$$
+
+其中 $\chi(X) = \chi(\mathbb{P}^1) - 3 = 2 - 3 = -1$（$\mathbb{P}^1$ 的 Euler 示性数是 2，去掉 3 个点后是 $2 - 3 = -1$）。秩为 2 的局部系统给出：
+
+$$\dim H^0 - \dim H^1 = 2 \cdot (-1) = -2$$
+
+已知 $\dim H^0 = 0$，所以 $\dim H^1 = 2$。
+
+<strong>验证对应。</strong>从 $\mathcal{D}$-模侧独立计算：$\mathcal{M}$ 在 $X$ 上的正则 $\mathcal{D}$-模的上同调 $H^*_{\mathrm{dR}}(X, \mathcal{M})$ 应该给出同样的数字。由 Riemann-Hilbert 对应，$\operatorname{dR}(\mathcal{M})$ 的解层就是 $\mathbb{L}$ 的平坦截面层，因此上同调维数完全一致：$(0, 2)$。这就是黎曼-希尔伯特对应在数字层面的体现。
+
+<h4>四、第二个数字例子：Kummer 方程的 $\mathcal{D}$-模</h4>
+
+取更经典的一阶情形。$X = \mathbb{C}^* = \mathbb{P}^1 \setminus \{0, \infty\}$，$\pi_1(X) = \mathbb{Z}$。Kummer 方程：
+
+$$z(1-z) f'' + [c - (a+b+1)z] f' - ab\, f = 0$$
+
+取特殊参数 $a = 1/3,\ b = 2/3,\ c = 1$。在 $z = 0$ 处的指标方程根为 $0$ 和 $1 - c = 0$... 不，让我重新计算。标准超几何方程在 $z = 0$ 处的指标是 $0$ 和 $1 - c = 0$，这给出共振情形。换一组参数：取 $a = 1/4,\ b = 1/2,\ c = 3/4$。指标根为 $0$ 和 $1 - 3/4 = 1/4$，差不为整数，无对数项。
+
+单值矩阵的计算：围绕 $z = 0$ 的回路给出单值 $= \exp(2\pi i \cdot \operatorname{diag}(0, 1/4)) = \operatorname{diag}(1, e^{\pi i/2}) = \operatorname{diag}(1, i)$。数值上 $i = \sqrt{-1}$，阶为 4。
+
+对应 $\mathcal{D}$-模的 de Rham 上同调：$H^0_{\mathrm{dR}}(\mathbb{C}^*, \mathcal{M})$ 是全局平坦截面的维数。对于 $\mathbb{C}^*$ 上的秩 2 系统，单值为 $\operatorname{diag}(1, i)$，不变向量要求 $v$ 满足 $\rho(\gamma) v = v$，即 $v$ 是特征值 1 对应的特征向量。由于第一个特征值是 1，存在 1 维不变子空间，所以 $\dim H^0 = 1$。
+
+Euler 示性数：$\chi(\mathbb{C}^*) = 0$（$\mathbb{P}^1$ 去掉 2 个点：$2 - 2 = 0$），所以 $\dim H^0 - \dim H^1 = 2 \cdot 0 = 0$，得 $\dim H^1 = 1$。
+
+<h4>五、对照表：黎曼-希尔伯特对应与相邻概念</h4>
+
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>对象范畴</th>
+<th>与黎曼-希尔伯特对应的关系</th>
+<th>关键区别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平坦联络 / 局部系统</td>
+<td>$\operatorname{Vect}^{\nabla}(X)$：光滑簇上带平坦联络的向量丛</td>
+<td>对应的"左边"——拓扑/分析侧</td>
+<td>要求联络平坦（曲率为零）；拓扑不变量</td>
+</tr>
+<tr>
+<td>正则 $\mathcal{D}$-模</td>
+<td>$\operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{reg}}$：正则 holonomic $\mathcal{D}$-模</td>
+<td>对应的"右边"——代数侧</td>
+<td>代数对象；可以非平坦但正则（有正则奇点）</td>
+</tr>
+<tr>
+<td>Riemann-Hilbert 对应</td>
+<td>等价 functor 对 $(\operatorname{dR}, \operatorname{DR}^{-1})$</td>
+<td>桥本身</td>
+<td>需要正则性条件；仿射簇上成立</td>
+</tr>
+<tr>
+<td>de Rham 定理（拓扑侧）</td>
+<td>$H^*_{\mathrm{dR}}(X^{\mathrm{an}}, \mathbb{C}) \cong H^*(X^{\mathrm{an}}, \mathbb{C})$（常值）</td>
+<td>特例：平凡局部系统对应 $\mathcal{O}_X$-模 $\mathcal{D}_X/\mathcal{D}_X \cdot \partial$</td>
+<td>只处理常系数情形</td>
+</tr>
+<tr>
+<td>非正则 $\mathcal{D}$-模</td>
+<td>$\operatorname{Mod}_{\mathcal{D}_X}^{\mathrm{irr}}$：有不可约奇点的 $\mathcal{D}$-模</td>
+<td>超出经典 R-H 对应范围</td>
+<td>解有指数增长；需要 Stokes 数据而非仅单值</td>
+</tr>
+<tr>
+<td>$\ell$-adic 对应（Deligne）</td>
+<td>$\ell$-adic 局部系统 vs $\ell$-adic $\mathcal{D}$-模（Berthelot）</td>
+<td>$p$-进类比</td>
+<td>使用 Frobenius 结构；算术几何设定</td>
+</tr>
+</tbody>
+</table>
+
+<h4>六、失效条件与边界</h4>
+
+黎曼-希尔伯特对应并非万能。以下是具体的失效场景：
+
+<strong>失效 1：非正则奇点。</strong>考虑 $\mathcal{D}$-模 $\mathcal{M} = \mathcal{D}_U / \mathcal{D}_U \cdot (z^2 \partial_z^2 + \partial_z)$ 在 $U = \mathbb{C}^*$ 上。这个方程 $z^2 f'' + f' = 0$ 在 $z = 0$ 处有不可约奇点（irregular singularity）。解的行为是 $f \sim \exp(-1/z)$ 型的指数增长，不是幂函数。此时单值矩阵不足以重建 $\mathcal{D}$-模——还需要 Stokes 矩阵（指数增长的渐近数据）。经典 R-H 对应失效。
+
+<strong>失效 2：非仿射簇。</strong>若 $X$ 是射影簇（如 $X = \mathbb{P}^1$），则不存在非平凡的正则 $\mathcal{D}$-模（所有正则 holonomic $\mathcal{D}_{\mathbb{P}^1}$-模都是局部自由的，由 $\mathcal{O}$-模决定）。此时对应的局部系统范畴退化为有限维表示的范畴，对应不再是非平凡的等价。
+
+<strong>失效 3：奇簇上的 $\mathcal{D}$-模。</strong>若 $X$ 有奇异点（如节点曲线），$\mathcal{D}_X$ 不再是 Azumaya 代数，正则性条件更难表述。R-H 对应需要推广到 $D$-模或交叉维度（crossed）框架。
+
+<strong>失效 4：正特征。</strong>在特征 $p > 0$ 的域上，$\mathcal{D}_X$-模理论与特征 $p$ 的 Frobenius 相互作用，经典 R-H 对应不成立。Berthelot 的算术 $\mathcal{D}$-模理论提供了替代框架，但需要额外的 Frobenius 结构数据。
+
+<strong>论文对应。</strong>上述数字例子中的计算框架（特别是利用指标方程确定单值、利用 Euler 示性数验证上同调维数）与 paper-pw-gln-2022 中 Section 3 的处理方式一致。该论文在 Proposition 3.4 中给出了正则奇点条件下指标根与单值特征值之间的精确对应关系，并以此为基础验证了 de Rham functor 的完全性（full faithfulness）。我们的第一个例子中 $\log 2 / (2\pi i) \approx 0.3327i$ 不是有理数这一事实，恰好对应论文中"一般位置"假设——指标根之差不在 $\mathbb{Q}$ 中时，局部系统是不可约的。

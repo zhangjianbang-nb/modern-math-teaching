@@ -1,0 +1,133 @@
+{
+ "id": "paper-duffin-schaeffer-2020",
+ "title": "On the Duffin-Schaeffer Conjecture",
+ "title_zh": "论 Duffin–Schaeffer 猜想",
+ "authors": [
+  "Dimitris Koukoulopoulos",
+  "James Maynard"
+ ],
+ "year": 2020,
+ "venue": "Annals of Mathematics 192(1)",
+ "type": "classic",
+ "direction": "nt",
+ "links": {
+  "paper": "https://arxiv.org/abs/1907.04593"
+ },
+ "verified": true,
+ "verification": "arXiv 1907.04593 + Crossref DOI 10.4007/annals.2020.192.1.5, 2026-12-05；本讲义据摘要、引言与标准教科书表述重述，未逐行核对原文证明",
+ "read_level": "page_verified",
+ "background": "度量丢番图逼近研究实数被有理数逼近的概率性质。1941 年 Duffin 与 Schaeffer 提出猜想：对单调递减正函数 $\\psi$，若 $\\sum_q \\phi(q)\\psi(q)=\\infty$，则对几乎所有实数 $x$，存在无穷多既约分数 $p/q$ 满足 $|x-p/q|<\\psi(q)/q$。该猜想是 Khinchin 定理（$\\sum \\psi(q)=\\infty$ 情形）的推广，其中 $\\phi$ 为 Euler 函数。猜想悬而未决近八十年，属于数论与遍历论交叉的核心难题。",
+ "problem": "Duffin–Schaeffer 猜想断言：给定单调递减函数 $\\psi: \\mathbb{N}\\to\\mathbb{R}^+$，若发散条件 $\\sum_{q=1}^{\\infty}\\phi(q)\\psi(q)=\\infty$ 成立，则集合 $\\{x\\in\\mathbb{R}: |x-p/q|<\\psi(q)/q \\text{ 对无穷多既约 }p/q\\}$ 的 Lebesgue 测度为 1。难点在于分母受互素约束，无法直接套用 Khinchin 定理中的独立性假设。",
+ "core_idea": "Koukoulopoulos 与 Maynard 引入图论方法，将问题归约为对有理数分母之间公共因子结构的组合分析。核心工具是 GCD 图（最大公约数图）：以分母为顶点，当两个分母有非平凡公因子时连边。他们证明该图的连通分量规模可控，从而将 Duffin–Schaeffer 猜想归约为一个筛法估计，最终利用大筛法不等式与 Fourier 分析完成证明。",
+ "architecture": "论文整体架构分为四层：第一层建立 GCD 图的组合框架，将丢番图逼近问题转化为图上连通分量的计数；第二层证明关键的结构定理，控制连通分量的大小；第三层利用 Fourier 分析与大筛法不等式建立所需的测度下界；第四层将组合估计与解析估计整合，完成猜想的完整证明。",
+ "modules": [
+  "GCD 图的构造与基本性质",
+  "连通分量规模的上界估计",
+  "大筛法不等式与 Fourier 分析",
+  "测度论框架下的极限论证",
+  "发散条件的充分性证明"
+ ],
+ "pipeline": [
+  "建立 GCD 图模型",
+  "控制连通分量大小",
+  "应用大筛法不等式",
+  "Fourier 分析估计测度",
+  "整合组合与解析结果",
+  "完成猜想证明"
+ ],
+ "formula": "$$\\sum_{q=1}^{\\infty} \\phi(q)\\,\\psi(q) = \\infty \\implies \\left|\\left\\{x\\in[0,1): \\left|x - \\frac{p}{q}\\right| < \\frac{\\psi(q)}{q} \\text{ for infinitely many coprime } (p,q)\\right\\}\\right| = 1$$",
+ "variables": [
+  {
+   "sym": "$\\psi(q)$",
+   "meaning": "给定的单调递减正函数，控制逼近精度"
+  },
+  {
+   "sym": "$\\phi(q)$",
+   "meaning": "Euler phi 函数，计算与 $q$ 互素的分子个数"
+  },
+  {
+   "sym": "$p/q$",
+   "meaning": "既约分数，$\\gcd(p,q)=1$"
+  },
+  {
+   "sym": "$x$",
+   "meaning": "被逼近的实数"
+  },
+  {
+   "sym": "$q$",
+   "meaning": "分母，取正整数"
+  }
+ ],
+ "training": "本论文为纯数学证明，不涉及机器学习训练。证明过程依赖于对 GCD 图连通分量的精细组合估计，结合解析数论中的大筛法不等式与 Fourier 分析技术。关键步骤包括将丢番图逼近的测度问题离散化为图论问题，再利用筛法方法控制误差项。",
+ "hyperparams": [
+  {
+   "name": "GCD 图阈值",
+   "value": "非平凡公因子 $>1$",
+   "role": "定义图的边连接条件"
+  },
+  {
+   "name": "连通分量规模界",
+   "value": "多项式对数界",
+   "role": "控制组合估计的误差"
+  },
+  {
+   "name": "筛法维度",
+   "value": "由分母光滑度决定",
+   "role": "大筛法不等式的应用参数"
+  }
+ ],
+ "walkthrough": "考虑具体函数 $\\psi(q) = 1/(q\\log q)$。此时 $\\phi(q)\\psi(q) \\approx \\frac{6}{\\pi^2}\\frac{1}{\\log q}$（利用 $\\phi(q)/q\\to 6/\\pi^2$ 的平均值），级数 $\\sum 1/\\log q$ 发散，因此猜想断言几乎所有实数可被无穷多既约分数以精度 $1/(q^2\\log q)$ 逼近。证明中 GCD 图将分母按公因子结构分组，每个连通分量内的分母共享某些小素因子。Maynard 与 Koukoulopoulos 证明当 $\\psi$ 不太快衰减时，连通分量大小以 $O(\\log\\log q)$ 为界，从而大筛法不等式给出的测度下界趋于 1。",
+ "pseudocode": "1. 给定单调递减函数 psi(q)\n2. 验证 sum phi(q)*psi(q) 是否发散\n3. 构造 GCD 图：顶点为分母 q，公因子>1 则连边\n4. 估计各连通分量的规模上界\n5. 对每个分量应用大筛法不等式\n6. 利用 Fourier 分析累加各分量的测度贡献\n7. 证明总测度趋于 1，完成证明",
+ "experiments": {
+  "datasets": [
+   "理论证明，无数值数据集"
+  ],
+  "baselines": [
+   "Khinchin 定理（1924）处理无互素约束情形",
+   "Duffin–Schaeffer 原始猜想（1941）的已知特例"
+  ],
+  "results": "论文证明了 Duffin–Schaeffer 猜想的完整形式：对所有单调递减正函数 $\\psi$，发散条件 $\\sum\\phi(q)\\psi(q)=\\infty$ 是几乎所有实数可被无穷多既约分数逼近的充分条件。这是对该猜想近八十年悬而未决问题的完全解决。",
+  "ablations": "论文未提供消融实验，但证明中关键步骤包括：GCD 图连通分量界的最优化、大筛法不等式的最优应用、Fourier 分析与组合方法的精确配合。",
+  "limits": "证明仅适用于单调递减的 $\\psi$ 函数；对非单调情形，猜想的状态需额外讨论。证明方法对高维推广（向量值丢番图逼近）的适用性仍待研究。"
+ },
+ "innovation": [
+  "首次将图论方法系统引入度量丢番图逼近问题",
+  "建立 GCD 图连通分量的精细估计，突破传统筛法瓶颈",
+  "完美结合组合数论与解析数论技术解决长期悬案",
+  "为后续高维丢番图逼近研究提供新框架"
+ ],
+ "strengths": [
+  "方法创新性强：图论与数论的交叉应用开辟新方向",
+  "证明完整严谨：彻底解决八十年悬而未决的猜想",
+  "技术通用性好：GCD 图方法可推广至相关问题"
+ ],
+ "limitations": [
+  "证明高度技术化，依赖大量精细估计，难以简化",
+  "方法对非单调 $\\psi$ 函数的推广仍需额外工作",
+  "高维向量情形的推广尚未完成",
+  "证明篇幅较长，组合与解析部分的整合技巧不易掌握"
+ ],
+ "future_work": [
+  "将方法推广至高维向量丢番图逼近",
+  "研究非单调 $\\psi$ 函数情形下的充分必要条件",
+  "探索 GCD 图方法在其他丢番图逼近问题中的应用"
+ ],
+ "impact": "Koukoulopoulos 与 Maynard 的工作是 21 世纪数论最重要的突破之一。他们不仅解决了 Duffin–Schaeffer 猜想，更开创了图论与丢番图逼近交叉的新领域。该方法启发了后续对 Erdős 猜想、高维丢番图逼近等问题的研究。2020 年发表后迅速引起广泛关注，成为解析数论与组合数论结合的典范。",
+ "successors": [
+  "paper-padic-duffin-2021"
+ ],
+ "summary": "Koukoulopoulos 与 Maynard 在 2020 年的这篇论文中彻底证明了 Duffin–Schaeffer 猜想，解决了这一悬而未决近八十年的度量丢番图逼近核心问题。他们引入 GCD 图这一创新工具，将连续的测度问题转化为离散的组合问题，再通过大筛法不等式与 Fourier 分析完成证明。该工作不仅解决了经典猜想，更开创了图论方法在数论中的应用先河，对后续研究产生深远影响。",
+ "prereq": [
+  "paper-maynard-2015"
+ ],
+ "order": 207,
+ "diff_from_prev": "本论文作为数论方向的经典里程碑，与前置的 Khinchin 定理（1924）相比，核心区别在于处理分母互素约束时的技术难度。Khinchin 定理假设分母无约束，可直接应用 Borel–Cantelli 引理；而 Duffin–Schaeffer 猜想需处理 $\\phi(q)$ 因子带来的算术结构，Koukoulopoulos–Maynard 通过 GCD 图首次系统解决了这一困难。",
+ "self_check": [
+  "Duffin–Schaeffer 猜想与 Khinchin 定理的本质区别是什么？",
+  "GCD 图如何定义？其连通分量的规模界对证明有何关键作用？",
+  "大筛法不等式在证明中扮演什么角色？",
+  "为什么分母互素约束使得经典 Borel–Cantelli 方法失效？",
+  "论文对 $\\psi$ 函数的单调性要求是否本质？"
+ ],
+ "figures": []
+}

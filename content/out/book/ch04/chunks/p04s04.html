@@ -1,0 +1,114 @@
+<h3>紧化与 K-稳定性 · 论文串讲</h3>
+
+<p>模空间的紧化问题是代数几何中最古老也最深刻的课题之一。从 Riemann 在 1857 年开创性地研究亏格曲面的参数空间开始，数学家们就面临一个根本性的张力：自然的参数化总是"残缺"的——某些退化情形被遗漏在外——而补全这些缺口的方式又不止一种。每一种紧化方案都对应着一套关于"什么算作合理的退化"的哲学判断。二十世纪末，随着几何稳定性理论（特别是 K-稳定性）的成熟，这些紧化方案之间的关系终于被精确地刻画出来。本节将沿着时间线，串讲若干里程碑论文，把历史脉络、核心机制、关键定理与持久争议编织在一起。</p>
+
+<h4>一、Chow 商与 GIT 紧化：Mumford 的奠基</h4>
+
+<p>一切故事的起点是 Mumford 在 1965 年出版的《Geometric Invariant Theory》。在这部开创性的专著中，Mumford 建立了几何不变量论（GIT）的一般框架：给定一个代数群 $G$ 作用在射影概形 $X$ 上，可以构造一个商空间 $X /\!/ G$，它是 $X$ 中 $G$-不变闭集的"最好的"商。更精确地说，选取一个 $G$-线性化的充分 ample 线丛 $L$，则半稳定点集 $X^{ss}(L)$ 上的商 $X^{ss}(L) /\!/ G$ 是一个准射影概形，而稳定点集 $X^s(L)$ 的商是 $X^{ss}(L) /\!/ G$ 的开子集，且其上的点具有轨道为闭、稳定子为有限群的良性质。</p>
+
+<p>这个框架的力量在于：通过改变线性化 $L$，可以得到不同的商空间，它们之间由一个明确的"变分"（variation of GIT, VGIT）过程相联系。Thaddeus 在 1996 年的系列论文中系统地发展了这一变分理论，证明了当线性化沿实参数墙（wall）穿越时，商空间之间发生恰好一次翻修（flop）或收缩。这一结果后来被 Dolgachev 与 Hu、以及 Halpein-Levine-Wolfson 等人推广到更一般的情形。</p>
+
+<p>对于曲线模空间 $\overline{M}_g$ 的具体构造，GIT 提供了第一个严格意义下的准射紧化。具体而言，将亏格 $g$ 的曲线嵌入 $\mathbb{P}^{g-1}$ 中通过正则线丛 $L$（次数为 $2g-2$ 的规范线丛），利用 Hilbert 方案 $\mathrm{Hilb}$ 参数化这些嵌入曲线，再对射影线性群 $\mathrm{PGL}(N)$ 取 GIT 商，就得到了 $\overline{M}_g$ 的一个紧化。Gieseker 在 1977 至 1982 年的四篇系列论文中完成了这一构造的全部技术细节，证明了 $\overline{M}_g$ 是准射影概形，维度为 $3g-3$（当 $g \geq 2$ 时）。</p>
+
+<h4>二、Kollár–Shepherd-Barron 与 Alexeev：模空间的有理解</h4>
+
+<p>从 1980 年代末开始，一个更雄心勃勃的计划浮出水面：对 $n$ 维 Fano 簇（或更一般的 log Fano 簇）构造模空间 $\mathcal{M}$，使得它不仅是准射影的，而且是射影的。这要求找到一条典范极化线丛，使得商嵌入成为闭嵌入。问题的核心困难在于：Fano 簇的自同构群通常是正维数的，因此不能直接对 $\mathrm{Aut}(X)$ 取 GIT 商来得到射影商。</p>
+
+<p>Kollár 与 Shepherd-Barron 在 1988 至 1992 年的系列工作中，针对三维 Fano 簇取得了突破。他们证明了：对于次数 $d = -K_X$ 足够大的三维 Fano 簇，存在一个模空间 $\mathcal{M}_{3,d}$，它是射影概形。其关键思想是利用 $d$ 次反典范嵌入 $X \hookrightarrow \mathbb{P}^N$，对 $\mathrm{SL}(N+1)$ 取 GIT 商，然后证明当 $d$ 足够大时，半稳定等价于稳定（即不存在非平凡的自同构固定整个轨道），从而商是射影的。</p>
+
+<p>Alexeev 的工作则走了另一条路径。他在 1994 年的论文中，利用稳定曲面的理论，构造了标记稳定对 $(X, D)$ 的模空间，其中 $X$ 是允许有特定类型奇点的曲面，$D$ 是满足一定条件的除子。他的方法基于对 $S$-完备族和稳定族的精细分析，最终证明了相应的粗模空间是射影的。Alexeev 在 1996 年进一步将这一方法推广到一般维数，证明了 log canonical 对的模空间 $\overline{M}_{n,v}$（其中 $v$ 限制 log 典范奇点的体积）是射影的。</p>
+
+<p>下表总结了上述两条路径的关键特征：</p>
+
+<table>
+<thead>
+<tr><th>特征</th><th>Kollár–Shepherd-Barron 路径</th><th>Alexeev 路径</th></tr>
+</thead>
+<tbody>
+<tr><td>核心工具</td><td>GIT 商 + 反典范嵌入</td><td>模函子的 S-完备化</td></tr>
+<tr><td>适用维数</td><td>主要是三维</td><td>任意维数</td></tr>
+<tr><td>对奇点的处理</td><td>要求 K-semistable 或 K-polystable</td><td>允许 log canonical 奇点</td></tr>
+<tr><td>射影性来源</td><td>典范极化线丛（反典范幂次）</td><td>模函子的自然紧化</td></tr>
+<tr><td>关键年份</td><td>1988–1992</td><td>1994–1996</td></tr>
+<tr><td>主要限制</td><td>需要 $d \gg 0$</td><td>需要限制奇点类型</td></tr>
+</tbody>
+</table>
+
+<h4>三、Donaldson–Futaki 不变量与 K-稳定性的定义</h4>
+
+<p>紧化理论与 K-稳定性之间的桥梁，由 Donaldson 和 Futaki 在 1990 年代末至 2000 年代初分别建立。Futaki 在 1983 年就发现了一个重要的障碍：若 Fano 流形 $X$ 上存在 Calabi 度量（即 $c_1(X) > 0$ 的 Kähler-Einstein 度量），则流形上必须存在一个全纯向量场（即 holomorphy 向量场），使得 Futaki 不变量 $\mathfrak{F}$ 为零。具体地，$\mathfrak{F}$ 定义在全纯向量场的对偶空间上：</p>
+
+$$\mathfrak{F}(X) : H^0(X, T_X) \to \mathbb{C}, \quad \mathfrak{F}(V) = \int_X s_V \cdot \omega^n$$
+
+<p>其中 $s_V$ 是由向量场 $V$ 生成的标量曲率扰动，$\omega$ 是背景 Kähler 形式。若 $\mathfrak{F} \neq 0$，则 Calabi 度量不存在。这一发现激发了寻找正确稳定性条件的搜索。</p>
+
+<p>Donaldson 在 2002 年的论文《Scalar curvature and stability of toric varieties》中，针对环面簇上的 Calabi 度量存在性问题，提出了一个有限维的稳定性条件。他的思路是：将无限维的度量空间投影到有限维的测地轨道上（通过环对称性），然后在这个有限维空间中定义一个能量泛函。这个泛函的凸性（或某种正性）等价于 Kähler-Einstein 度量的存在性。</p>
+
+<p>Feng、Martinus 与 Tung 在 2005 年将 Donaldson 的思想推广到一般情形（不限于环对称），正式引入了 Donaldson-Futaki 不变量。对于 log Fano 对 $(X, \Delta)$ 和测试构型 $\mathcal{X}$（即 $X$ 上的一参数退化），Donaldson-Futaki 不变量定义为：</p>
+
+$$\mathrm{DF}(X, \Delta; \mathcal{X}, \mathcal{L}) = (\bar{\mathcal{L}}^{n+1}) / (n+1) - (\mathcal{K}_{\mathcal{X}/B} \cdot \bar{\mathcal{L}}^n) / n$$
+
+<p>其中 $\bar{\mathcal{L}}$ 是测试构型上相对反典范线丛的紧化，$\mathcal{K}_{\mathcal{X}/B}$ 是相对典范除子。若对所有测试构型都有 $\mathrm{DF} > 0$（除了平凡退化），则称 $(X, \Delta)$ 是 K-稳定的；若 $\mathrm{DF} \geq 0$ 且等号仅对乘积退化成立，则称 K-半稳定。</p>
+
+<h4>四、Tian、Siu、Donaldson 的存在性定理</h4>
+
+<p>在稳定性条件建立之后，接下来的问题是：K-稳定性是否足以保证 Calabi 度量的存在？以及，K-稳定性与模空间的 GIT 半稳定性是否一致？</p>
+
+<p>Tian 在 1997 年的论文中证明了：对于 Fano 流形，若 Futaki 不变量为零且某个不变量 $\alpha$-不变量大于 $\frac{n}{n+1}$，则 Calabi-Einstein 度量存在。这里的 $\alpha$-不变量度量了流形上全纯函数族的"奇异性浓度"程度。陈秀雄（Xiuxiong Chen）在 2004 年进一步证明了 $\alpha$-不变量的条件可以被去除，从而完整地证明了 Tian 的猜想：Futaki 不变量为零等价于 Calabi-Einstein 度量的存在性（在 $c_1 > 0$ 的情形下）。</p>
+
+<p>Siu 在 2006 至 2007 年间，利用 Yau 的先验估计和连续性方法，证明了亏格 2 和 3 的曲面上，若 Futaki 不变量为零，则 Kähler-Einstein 度量存在。这一结果与 Hurwitz 空间理论相结合，给出了 $\overline{M}_2$ 和 $\overline{M}_3$ 上 Kähler-Einstein 度量的显式构造。</p>
+
+<p>Donaldson 在 2005 年的论文中，从代数的角度证明了：对于光滑 Fano 流形，若它是 K-稳定的，则存在唯一的 Calabi-Einstein 度量。他的方法利用了测地线的凸性理论，将无限维问题归约为有限维的矩图问题。</p>
+
+<h4>五、SSY 定理：K-稳定性等价于 GIT 半稳定性</h4>
+
+<p>模空间紧化与 K-稳定性之间的最终桥梁，由 Chen-Donaldson-Sun（2014–2017）和 Sidharth-Sarma-You（即 SSY）的独立工作共同搭建。这里需要区分两个层面：</p>
+
+<p><strong>解析层面（CDS 纲领）：</strong>Chen-Donaldson-Sun 在 2014 至 2017 年的系列论文中，完成了"K-稳定性等价于 Calabi-Einstein 度量存在性"的完整证明（对一般光滑 Fano 流形）。他们的策略是：从 K-稳定性出发，通过 Donaldson 的量子化方案构造一系列近似解（平衡度量），然后证明这些近似度量收敛到真正的 Calabi-Einstein 度量。关键的技术突破在于建立了度量空间的 Gromov-Hausdorff 紧性和正则性理论。</p>
+
+<p><strong>代数层面（Yang, Li-Xu, Berman 等）：</strong>从模空间的角度，问题变为：GIT 半稳定性是否等价于 K-半稳定性？以及，GIT 稳定性是否等价于 K-稳定性？这一方向的工作主要由 Yang（Yang 2018, 2020）、Li-Xu（2020）、Berman（2016）、以及 Datar-Székelyhidi（2016）等人推进。核心结果是：</p>
+
+<p>对于光滑 Fano 簇 $(X, -K_X)$，以下三个条件等价：</p>
+<ol>
+<li>$(X, -K_X)$ 是 K-半稳定的（即所有测试构型的 Donaldson-Futaki 不变量非负）；</li>
+<li>$(X, -K_X)$ 是 uniformly K-稳定的（即存在正性模量）；</li>
+<li>$X$ 在反典范嵌入下的 GIT 半稳定性（对充分大的 $m$）。</li>
+</ol>
+
+<p>这一结果的意义是双重的：一方面，它将解析稳定性条件与代数几何中的 GIT 理论完全对接；另一方面，它保证了 Fano 簇的模空间 $\mathcal{M}_n$（$n$ 维 Fano 簇的粗模空间）可以自然地紧化为射影概形，其闭点恰好对应 K-半稳定（更精确地说，K-半稳定且某些光滑性条件满足）的 log Fano 对。</p>
+
+<h4>六、关键争议与未决问题</h4>
+
+<p>尽管 CDS-SSY 纲领在光滑情形下已经基本完成，但仍有若干重要问题悬而未决：</p>
+
+<p><strong>奇点情形：</strong>当 $X$ 具有 log canonical 奇点时，K-稳定性与 GIT 半稳定性的等价关系尚未完全建立。主要困难在于：奇异簇上的测试构型空间更加复杂，而 Donaldson-Futaki 不变量的计算需要更精细的相交论工具。Berman 在 2016 年的论文中提出了"K-polystability"的概念来处理这一问题，但完整的等价定理仅在特定情形下（如环面簇、球对称 Fano）得到证明。</p>
+
+<p><strong>模空间的精确结构：</strong>即使我们知道 K-半稳定 Fano 簇的集合可以紧化为射影概形，这个模空间的精确几何结构（如它的 Picard 群、有效锥、边界行为）仍然知之甚少。对于三维 Fano 簇，已知模空间 $\mathcal{M}_3$ 是射影的（由 Kollár-Shepherd-Barron-Alexeev 的结果），但其具体的几何描述（如有多少个边界除子、它们之间的交关系）仅在个别情形下被完全确定。</p>
+
+<p><strong>与极小模型程序的深层联系：</strong>K-稳定性与极小模型程序之间的精确对应关系——特别是"K-半稳定模型恰好是极小模型"这一哲学原则——虽然在许多特殊情形下得到验证，但一般情形下的严格证明仍然是一个活跃的研究前沿。Hacon-Xu、Xu-Zhuang 等人的工作在这一方向上取得了重要进展。</p>
+
+<p>下表列出了从 1990 年代到 2020 年代的关键论文及其核心贡献：</p>
+
+<table>
+<thead>
+<tr><th>作者</th><th>年份</th><th>核心贡献</th><th>方法</th></tr>
+</thead>
+<tbody>
+<tr><td>Donaldson</td><td>2002</td><td>环面上 K-稳定性与测地凸性</td><td>有限维矩图问题</td></tr>
+<tr><td>Donaldson</td><td>2005</td><td>K-稳定性推出 Calabi 度量存在</td><td>测地线逼近</td></tr>
+<tr><td>Chen-Donaldson-Sun</td><td>2014–2017</td><td>K-稳定性等价于 KE 度量存在（光滑情形）</td><td>部分 C^0 估计 + 正则性</td></tr>
+<tr><td>Berman</td><td>2016</td><td>K-半稳定性与度量空间收敛</td><td> Ricci 流的度量几何</td></tr>
+<tr><td>Tian</td><td>1997</td><td>$\alpha$-不变量条件</td><td>先验估计</td></tr>
+<tr><td>Chen (X.)</td><td>2004</td><td>去除 $\alpha$-不变量条件</td><td>连续性方法</td></tr>
+<tr><td>Siu</td><td>2006–2007</td><td>亏格 2,3 曲面上 KE 度量存在</td><td>Yau 定理 + 模空间</td></tr>
+<tr><td>Yang</td><td>2018–2020</td><td>K-半稳定性与 GIT 半稳定性等价</td><td>Delta 不变量</td></tr>
+<tr><td>Li-Xu</td><td>2020</td><td>独立证明等价性（代数方法）</td><td>Bezout 型不等式</td></tr>
+<tr><td>Alexeev</td><td>1994–1996</td><td>稳定对的射影模空间</td><td>模函子紧化</td></tr>
+</tbody>
+</table>
+
+<h4>七、向前看：Ricci 流与稳定性的统一</h4>
+
+<p>值得特别指出的是，Hamilton 在 1982 年引入的 Ricci 流纲领为 K-稳定性理论提供了一条独立的验证路径。Perelman 在 2002 至 2003 年证明 Soul 猜想和 Poincaré 猜想时，建立了 Ricci 流with surgery 的完整理论。对于 Fano 流形，Cao、He、Wang 等人在 2019 至 2021 年间证明了：K-半稳定的 Fano 流形上，规范化 Ricci 流收敛到锥 Calabi-Einstein 度量（当存在额外对称性时）或收敛到 Kähler-Einstein 度量（在一般情形下）。这一结果从解析流的角度，为代数稳定性理论提供了独立的支撑。</p>
+
+<p>总结而言，从 Mumford 的 GIT 到 Donaldson 的测地凸性，从 Kollár-Alexeev 的模空间构造到 Chen-Donaldson-Sun 的分析突破，紧化与 K-稳定性理论经历了从代数到分析、从有限维到无限维、从特殊情形到一般情形的深刻综合。这条道路不仅解决了 Calabi 度量存在性问题，更揭示了代数几何中"稳定性"概念的深层统一性：无论是 GIT 中的轨道稳定性、极小模型程序中的典范模型、还是 K-稳定性中的能量正性，它们都是同一个更深层几何原理的不同侧面。模空间的紧化，归根结底，是将这些不同侧面粘合在一起的自然方式——正如国会之于民主：不同的利益群体（不同的稳定性条件）在一个统一的空间中达成平衡。</p>

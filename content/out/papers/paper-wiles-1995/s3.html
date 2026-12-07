@@ -1,0 +1,41 @@
+<h3>三、架构与数据流：模块、输入输出与五步 pipeline</h3>
+
+<p>Wiles 的论文在结构上是一座五层塔：输入层把费马方程变成一个椭圆曲线与一个模 $p$ 表示；变形理论层把表示变成一个通用变形环；Hecke 代数层把模形式变成一个局部 Hecke 代数；最小情形层用 Taylor-Wiles 系统证明两个环同构；一般情形层用 3-5 切换把任意半稳定曲线归约到最小情形；最后费马闭环层把模性定理接回方程，得到矛盾。每一层都有明确的输入、输出与失败模式，层与层之间通过具体的数学对象传递数据，而不是通过模糊的“思想”传递。下面按数据流的顺序逐层拆开。</p>
+
+<p>输入层的输入是一条半稳定椭圆曲线 $E$ 与一个素数 $p$。输出有四个：导子 $N_E$、极小判别式 $\Delta_E$、模 $p$ 表示 $\bar\rho_{E,p}$、以及 Serre 预测的权 $k(\bar\rho)$ 与水平 $N(\bar\rho)$。导子由局部约化类型决定：在好约化处指数为 0，在乘法约化处指数为 1，在加法约化处指数至少为 2。判别式由曲线方程算出，它的素因子分解告诉我们哪些素数处约化是坏的。模 $p$ 表示由 $E[p]$ 给出，它的绝对不可约性决定了后续走哪条分支。对 Frey 曲线，这四个输出分别是 $N_E=2\prod_{q\mid abc}q$、$\Delta_E=2^{-8}(abc)^{2p}$、$\bar\rho_{E,p}$、以及 $k=2$、$N=2$。输入层的失败模式很直接：如果 $E$ 不是半稳定的，乘法约化处的局部条件不再成立，后续的变形理论需要额外的非最小化处理；如果 $\bar\rho_{E,p}$ 可约，最小情形的 $R=T$ 不能直接应用。</p>
+
+<p>变形理论层对应论文第一章。输入是 $\bar\rho$ 与一组局部条件：在 $q\nmid Np$ 处要求不分歧，在 $q\mid N$ 处要求 Steinberg 型且与 $\bar\rho$ 的惯性作用一致，在 $p$ 处要求 crystalline 型（当 $p\nmid N$ 时）或 ordinary 型（当 $p\mid N$ 时）。输出是通用变形环 $R^{\mathrm{univ}}$、Selmer 群 $H^1_{\mathrm{Sel}}(\mathbb{Q},\operatorname{ad}\bar\rho)$、以及切空间 $R^{\mathrm{univ}}/(p,\mathfrak{m}^2)$ 的维数。这里的数据流是一条正合序列：局部上同调群控制局部变形，整体 Selmer 群把局部条件粘起来，切空间的对偶就是 Selmer 群。Wiles 在这一层证明了两件事：$R^{\mathrm{univ}}$ 是完备受 Noether 局部 $\mathbb{Z}_p$ 代数，且它的切空间维数等于 Selmer 群维数。失败模式有三类：$\bar\rho$ 不是绝对不可约时，通用变形环可能不是 Gorenstein；局部条件不相容时，Selmer 群可能无限维；$p=2$ 时，crystalline 条件退化，论文只处理奇素数 $p$。</p>
+
+<p>Hecke 代数层对应论文第二章。输入是水平 $N$、权 2 的尖点模形式空间 $S_2(\Gamma_0(N))$、以及 Hecke 算子 $T_q$（$q\nmid N$）与 $U_q$（$q\mid N$）。输出是 Hecke 代数 $T$、对应 $\bar\rho$ 的极大理想 $\mathfrak{m}$、局部化 $T_{\mathfrak{m}}$、以及环同态 $R^{\mathrm{univ}}\to T_{\mathfrak{m}}$。$T$ 是有限平坦的 $\mathbb{Z}_p$ 代数：有限性来自 $S_2(\Gamma_0(N))$ 的有限维数，平坦性来自模形式的整性（Hecke 特征值是代数整数，且 $T$ 无 $\mathbb{Z}_p$ 挠）。Wiles 在这一层的关键任务是证明 $T_{\mathfrak{m}}$ 是 Gorenstein 环。Gorenstein 性等价于 $T_{\mathfrak{m}}$ 作为 $\mathbb{Z}_p$ 模的自对偶性，也等价于 Hecke 代数是完全交。失败模式是：若 $\mathfrak{m}$ 是 Eisenstein 理想（即 $\bar\rho$ 可约），$T_{\mathfrak{m}}$ 可能不是 Gorenstein，数值判据失效；这正是需要 3-5 切换的原因。</p>
+
+<p>最小情形层对应论文第三章与 Taylor-Wiles 的配套论文。输入是“最小”的局部条件：$\bar\rho$ 在 $p$ 处不分歧（或 ordinary），在 $q\mid N$ 处的惯性作用已经是最小的，没有多余的 ramification。输出是 $R^{\mathrm{univ}}\cong T_{\mathfrak{m}}$。这一层的核心机器是 Taylor-Wiles 系统：取一组辅助素数 $Q=\{q_1,\dots,q_r\}$，每个 $q_i\equiv 1\pmod p$，$q_i\nmid Np$，且 $\bar\rho(\mathrm{Frob}_{q_i})$ 的特征值相等（即 $\bar\rho$ 在 $q_i$ 处是“scalar”型）。对每个 $Q$，在 $q_i$ 处加一个不分歧条件，得到变形环 $R_Q$ 与 Hecke 代数 $T_Q$；然后取 $Q$ 趋于无穷的逆向极限，得到 patching 环 $R_\infty$ 与 $T_\infty$。Taylor-Wiles 证明 $R_\infty$ 是幂级数环 $\mathbb{Z}_p[[x_1,\dots,x_g]]$，其中 $g$ 是辅助素数的个数；$T_\infty$ 是同样维数的有限平坦代数；于是数值判据在极限上给出 $R_\infty\cong T_\infty$。最后“unpatch”：把辅助素数的变量取掉，得到 $R^{\mathrm{univ}}\cong T_{\mathfrak{m}}$。失败模式是：辅助素数集合不够大时，$R_\infty$ 不是幂级数环；$q_i$ 的选择不满足 $\bar\rho(\mathrm{Frob}_{q_i})$ 为 scalar 时，局部条件不相容；patching 极限的维数计算依赖 Chebotarev 密度定理，若 $Q$ 的分布不够密，维数估计会失败。</p>
+
+<p>一般情形层对应论文第四章。输入是任意半稳定 $E$ 与 $p=3$ 或 $p=5$。输出是“$E$ 模”这个结论，路径分三条。第一条：若 $\bar\rho_{E,3}$ 绝对不可约，则用 Langlands-Tunnell 定理得 $\bar\rho_{E,3}$ 模（因为 $\mathrm{GL}_2(\mathbb{F}_3)$ 是可解群，二维可解像表示来自自守形式），再用 $p=3$ 的 $R=T$ 提升得 $E$ 模。第二条：若 $\bar\rho_{E,3}$ 可约而 $\bar\rho_{E,5}$ 绝对不可约，则用 3-5 切换构造 $E'$，使 $\bar\rho_{E',3}\cong\bar\rho_{E,5}$、$\bar\rho_{E',5}\cong\bar\rho_{E,3}$；$E'$ 由第一条路径模，于是 $\bar\rho_{E,5}$ 模；再用 $p=5$ 的提升得 $E$ 模。第三条：若 $\bar\rho_{E,3}$ 与 $\bar\rho_{E,5}$ 都可约，则 $E$ 同时有有理 3-同源与 5-同源，Mazur 的挠点定理把这样的曲线限制在有限列表里，逐条检查即可。失败模式是：若 $\bar\rho_{E,3}$ 可约但 $\bar\rho_{E,5}$ 也不可约且不在 Mazur 列表里，3-5 切换的构造需要额外的 twist 与互素条件；论文对这些条件做了逐项验证，但论证不是对所有素数 $p$ 一致的。</p>
+
+<p>费马闭环层对应论文第五章。输入是一个假想的费马解 $(a,b,c,p)$，输出是矛盾。数据流是：解给出 Frey 曲线 $E$；$E$ 半稳定，故由主定理模；$E$ 模给出 $\bar\rho_{E,p}$ 模；Ribet 的水平降低把 $\bar\rho_{E,p}$ 降到水平 2、权 2；但 $S_2(\Gamma_0(2))=0$，矛盾。这一层的失败模式是：若 $E$ 不半稳定，主定理不覆盖；若 Ribet 定理的互素条件不成立（例如 $p$ 整除导子），水平降低不能直接应用；若 $S_2(\Gamma_0(2))$ 不为零，矛盾不成立。对 Frey 曲线，这三个条件都成立：$E$ 半稳定，$p$ 与导子的关系满足 Ribet 的假设，$X_0(2)$ 亏格为 0 故空间维数为零。</p>
+
+<div class="table-wrap">
+<table class="mini">
+<thead>
+<tr><th>层</th><th>输入</th><th>输出</th><th>失败模式</th></tr>
+</thead>
+<tbody>
+<tr><td>输入层</td><td>半稳定椭圆曲线 $E$、素数 $p$</td><td>导子 $N_E$、判别式 $\Delta_E$、剩余表示 $\bar\rho_{E,p}$、Serre 权与水平</td><td>$E$ 非半稳定；$\bar\rho$ 可约；$p=2$ 时局部条件退化</td></tr>
+<tr><td>变形理论层</td><td>$\bar\rho$ 与局部条件</td><td>通用变形环 $R^{\mathrm{univ}}$、Selmer 群、切空间维数</td><td>$\bar\rho$ 不可约性不足；局部条件不相容；Selmer 群无限维</td></tr>
+<tr><td>Hecke 代数层</td><td>水平 $N$、权 2 空间、Hecke 算子</td><td>$T_{\mathfrak{m}}$、极大理想 $\mathfrak{m}$、满射 $R^{\mathrm{univ}}\to T_{\mathfrak{m}}$</td><td>$\mathfrak{m}$ 是 Eisenstein 理想；$T_{\mathfrak{m}}$ 非 Gorenstein</td></tr>
+<tr><td>最小情形层</td><td>最小局部条件、辅助素数集 $Q$</td><td>$R_\infty\cong T_\infty$，再 unpatch 得 $R^{\mathrm{univ}}\cong T_{\mathfrak{m}}$</td><td>$Q$ 不够大；patching 环非幂级数；维数估计失败</td></tr>
+<tr><td>一般情形层</td><td>任意半稳定 $E$、$p=3$ 或 $p=5$</td><td>归约到最小情形或已知模性结果</td><td>两个剩余表示都可约且不在 Mazur 列表；twist 条件不满足</td></tr>
+<tr><td>费马闭环层</td><td>假想解 $(a,b,c,p)$</td><td>Frey 曲线、水平 2 权 2、$S_2(\Gamma_0(2))=0$、矛盾</td><td>$E$ 不半稳定；Ribet 互素条件失败；水平 2 空间非零</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>把六层的数据流串起来，得到一条五步 pipeline。第一步：假设费马方程有解，构造 Frey 曲线 $E:y^2=x(x-a^p)(x+b^p)$，算出判别式 $\Delta_E=2^{-8}(abc)^{2p}$ 与导子 $N_E=2\prod_{q\mid abc}q$。第二步：计算 $E$ 的模 $p$ 表示 $\bar\rho_{E,p}$ 与 Serre 水平权，得到水平 2、权 2。第三步：用 Ribet 定理把 $\bar\rho_{E,p}$ 降到水平 2、权 2 的模形式；这一步把“$E$ 模”换成“水平 2 的模表示”。第四步：证明半稳定曲线模，即对 $E$ 证明 $R^{\mathrm{univ}}\cong T$，得到模形式 $f$ 使 $\rho_{E,p}\cong\rho_{f,p}$。第五步：水平 2、权 2 的空间维数为零，与第三步的存在性矛盾；于是费马方程无解。</p>
+
+<p>这条 pipeline 的每一段都有独立的输入输出，而且每一段都可以单独检验。第一步的检验是判别式与导子的局部计算：对每个 $q\mid abc$，$v_q(\Delta_E)=2p\,v_q(abc)$，$j$ 不变量的分母含 $(abc)^{2p}$，故约化是乘性的；对 $q=2$，根据 $a,b$ 的奇偶性，约化也是乘性的或好约化。第二步的检验是 Serre 公式：$\bar\rho_{E,p}$ 在 $q\mid abc$ 处的惯性作用平凡（因为 $p\mid v_q(\Delta_E)$），故 Serre 水平只含 2；权是 2，因为 $E$ 在 $p$ 处的约化是乘性的且 $p$ 奇。第三步的检验是 Ribet 定理的互素条件：$p$ 不整除水平 2，故水平降低可以逐素数进行。第四步的检验是 $R=T$ 的数值判据：Selmer 维数与 Hecke 切空间维数相等。第五步的检验是 $X_0(2)$ 的亏格：$\Gamma_0(2)$ 的指标是 3，$X_0(2)$ 是亏格 0 的曲线，故 $S_2(\Gamma_0(2))=0$。</p>
+
+<p>从架构的角度看，这篇论文的“数据”不是数值，而是环与模：$R^{\mathrm{univ}}$、$T_{\mathfrak{m}}$、Selmer 群、Hecke 模、patching 环。这些对象之间的态射是环同态与正合序列。论文的证明就是把一条条态射接起来，使得最终的复合态射是“存在模形式”与“空间维数为零”之间的矛盾。这种架构的好处是每一层都可以独立验证，坏处是层与层之间的接口非常技术化：局部条件的选取、Gorenstein 性的验证、patching 的维数估计、3-5 切换的 twist，任何一处出错都会让整条链条断裂。1993 年审阅中发现的缺口，正是最小情形层与 Hecke 代数层之间的接口：patching 环的维数估计需要 Hecke 代数的完全交性，而 Wiles 原稿没有给出完整的证明。</p>
+
+<p>本节的表只列出六层的输入输出与失败模式，没有列出每层内部的引理编号。原因是论文的引理编号在不同版本与不同转述中不一致，而教学讲义更关心数据流的逻辑，而不是编号的精确性。读者若要把每一层对应到原文，可以按“第一章变形理论、第二章 Hecke 代数、第三章最小情形、第四章一般情形、第五章费马应用”的顺序去读；Taylor-Wiles 的配套论文对应最小情形层的环论补丁。</p>
+
+<!--FIG:pipeline-->

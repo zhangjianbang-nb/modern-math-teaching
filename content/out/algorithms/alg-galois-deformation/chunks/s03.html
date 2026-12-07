@@ -1,0 +1,76 @@
+<h3>执行流程与数字走查</h3>
+
+<h4>机制概述</h4>
+
+变形环方法的执行流程可以理解为一条从伽罗瓦侧到自守侧的"桥梁搭建"过程。其核心机制是：将一组变形条件编码为一个形子（deformation functor），利用形子的表示性获得变形环 $R$，再通过对偶的形子获得 Hecke 代数局部环 $\mathbb{T}$，最后证明连接两侧的规范满射是同构。整条流程包含七个关键步骤，每一步都有明确的输入、输出以及可能的失败模式。
+
+<h4>七步执行流程</h4>
+
+<p><strong>第一步：取剩余表示并验证不可约性与模性。</strong>输入为一个连续同态 $\bar\rho: G_{\mathbb{Q}} \to \operatorname{GL}_2(\mathbb{F}_p)$，其中 $G_{\mathbb{Q}} = \operatorname{Gal}(\overline{\mathbb{Q}}/\mathbb{Q})$。需要验证两个条件：(a) $\bar\rho$ 不可约，即不存在 $G_{\mathbb{Q}}$-稳定的直线；(b) $\bar\rho$ 是模的，即存在权为 2、level 与 $\bar\rho$ 的 conductor 相容的新形式 $f$ 使得 $\bar\rho \cong \bar\rho_f$。不可约性排除了可约变形的退化情形，模性保证了 Hecke 代数侧非空。</p>
+
+<p><strong>第二步：选定变形条件集合 $\mathcal{D}$。</strong>输入为剩余表示 $\bar\rho$ 和一个有限素数集 $S$（包含 $p$ 以及所有使 $\bar\rho$ 分歧的素数）。变形条件 $\mathcal{D}$ 由三部分组成：行列式条件 $\det\rho(c) = \chi_{\text{cyc}}(c)^{-1}$ 对所有 $c \in G_{\mathbb{Q}}$ 成立；在每个 $p$ 处的局部条件（如半稳定性或有限平坦性）；在 $S$ 之外无分歧（最小分支条件）。这些条件的选择直接决定了变形环的维数和几何性质。</p>
+
+<p><strong>第三步：构造变形环 $R_{\mathcal{D}}$ 及其万有变形。</strong>Mazur 证明了在适当条件下，变形形子 $\operatorname{Def}_{\bar\rho}^{\mathcal{D}}$ 是可表示的，存在完整的局部 Noether 环 $(R, \mathfrak{m}_R)$ 以及万有表示 $\rho^{\text{univ}}: G_{\mathbb{Q},S} \to \operatorname{GL}_2(R)$ 使得对任意 augmented 环 $A$（$\mathfrak{m}_A^k = 0$ 对某 $k$），满足条件 $\mathcal{D}$ 的提升与环同态 $\operatorname{Hom}_{\mathcal{O}}(R, A)$ 之间存在自然双射。</p>
+
+<p><strong>第四步：计算切空间与阻塞空间。</strong>变形环的嵌入切空间由 Galois 上同调控制。具体地，切空间对偶于 $H^1_{\mathcal{L}^*}(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho(1))$，阻塞空间对偶于 $H^2_{\mathcal{L}}(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho)$。这里 $\operatorname{ad}^0\bar\rho$ 表示 $\bar\rho$ 的伴随表示（迹零部分）， twists by $(1)$ 表示 Tate twist。维数公式由全局 Euler 示性数给出：</p>
+
+$$\dim_{\mathbb{F}_p} H^1 - \dim_{\mathbb{F}_p} H^2 = [G_{\mathbb{Q},S}:\text{finite}] \cdot \dim(\operatorname{ad}^0) \cdot \chi(\mathbb{Q})$$
+
+<p>其中 Euler 示性数 $\chi(\mathbb{Q}) = -2$ 对 $\operatorname{ad}^0$ 的维数为 3 的情形，给出 $\dim H^1 - \dim H^2 = 3 \cdot 2 = 6$ 的修正（需减去局部条件处的修正项）。</p>
+
+<p><strong>第五步：构造 Hecke 代数局部环 $\mathbb{T}_{\mathfrak{m}_f}$。</strong>选取与 $\bar\rho$ 同余的新形式 $f \in S_2(\Gamma_1(N))$，构造 Hecke 代数 $\mathbb{T} = \mathbb{T}(\Gamma_1(N))$ 在极大理想 $\mathfrak{m}_f$ 处的局部化。该局部环编码了所有与 $f$ 同余的 Hecke 特征值的 $p$-adic 族。</p>
+
+<p><strong>第六步：建立满射 $R_{\mathcal{D}} \twoheadrightarrow \mathbb{T}_{\mathfrak{m}_f}$。</strong>由 $f$ 对应的伽罗瓦表示 $\rho_f$ 满足变形条件 $\mathcal{D}$，万有性质给出一个自然的环同态 $\phi: R_{\mathcal{D}} \to \mathbb{T}_{\mathfrak{m}_f}$。需要验证该同态是满射，这通常通过验证 $\mathbb{T}_{\mathfrak{m}_f}$ 由 Hecke 算子生成来完成。</p>
+
+<p><strong>第七步：利用 Taylor–Wiles 方法证明 $R = \mathbb{T}$。</strong>这是最深的一步。核心思想是引入辅助素数集合 $Q$（Taylor–Wiles primes），构造变形环的商 $R_Q$ 和 Hecke 代数的扩张 $\mathbb{T}_Q$，使得两侧的维数可以通过"维度计数 + 阻塞消除"来精确控制。当 $|Q|$ 充分大时，阻塞空间被消除，两侧都变成 Cohen–Macaulay 环且维数相同，从而满射 $\phi$ 是同构。</p>
+
+<h4>输入/输出/失败模式对照表</h4>
+
+<table>
+<thead>
+<tr><th>步骤</th><th>输入</th><th>输出</th><th>失败模式</th></tr>
+</thead>
+<tbody>
+<tr><td>1. 取 $\bar\rho$</td><td>连续同态 $G_{\mathbb{Q}} \to \operatorname{GL}_2(\mathbb{F}_p)$</td><td>不可约模剩余表示</td><td>$\bar\rho$ 可约或非标；$p$ 太小导致 Hecke 侧空</td></tr>
+<tr><td>2. 选 $\mathcal{D}$</td><td>$\bar\rho$，素数集 $S$</td><td>变形条件三元组</td><td>条件过松导致 $R$ 维数过高；条件过紧导致形子不可表示</td></tr>
+<tr><td>3. 构造 $R$</td><td>形子 $\operatorname{Def}_{\bar\rho}^{\mathcal{D}}$</td><td>完整局部环 $(R, \mathfrak{m}_R)$ 与万有表示</td><td>形子不满足 Schlessinger 条件（如未固定行列式）</td></tr>
+<tr><td>4. 上同调计算</td><td>$\operatorname{ad}^0\bar\rho$，局部条件 $\mathcal{L}$</td><td>$\dim H^1_{\mathcal{L}^*}$ 与 $\dim H^2_{\mathcal{L}}$</td><td>$H^2$ 非零且无法消除，阻塞 Taylor–Wiles</td></tr>
+<tr><td>5. Hecke 局部化</td><td>新形式 $f$，level $N$</td><td>$\mathbb{T}_{\mathfrak{m}_f}$，完整局部环</td><td>$\mathbb{T}_{\mathfrak{m}_f}$ 非 Gorenstein（极罕见）</td></tr>
+<tr><td>6. 满射构造</td><td>$\rho_f$ 满足 $\mathcal{D}$</td><td>满同态 $\phi: R \to \mathbb{T}$</td><td>$\rho_f$ 不满足选定的局部条件</td></tr>
+<tr><td>7. $R = \mathbb{T}$</td><td>满射 $\phi$，辅助素数集 $Q$</td><td>同构 $R \cong \mathbb{T}$</td><td>找不到足够多的 Taylor–Wiles primes；$p = 2, 3$ 时范形式不足</td></tr>
+</tbody>
+</table>
+
+<h4>数字走查：以 $p = 5$ 为例</h4>
+
+<p>考虑一个具体的数字例子。取 $p = 5$，令 $\bar\rho$ 为 level 11 的椭圆曲线 $X_0(11)$ 的 5-adic Tate 模约化。该曲线对应权 2、level 11 的新形式 $f = q \prod_{n=1}^{\infty}(1-q^n)^2(q^{11}-q^n)^2$（即 $q - 2q^2 - q^3 + 2q^4 + q^5 + 2q^6 - 2q^8 - 2q^9 + \cdots$），其 5-adic 表示 $\bar\rho: G_{\mathbb{Q}} \to \operatorname{GL}_2(\mathbb{F}_5)$ 是唯一的（level 11 的 Hecke 代数模 5 只有一个极大理想）。</p>
+
+<p><strong>步骤 1 验证：</strong>$\bar\rho$ 不可约（因为对应的 Hecke 特征同态在模 5 下不是 Eisenstein 型的，或者说 $\Delta$ 的判别式 $11$ 不被 $5$ 整除使得表示不可约）。模性自动满足，因为 $\bar\rho$ 本身就来自模形式。</p>
+
+<p><strong>步骤 2 选定条件：</strong>取 $S = \{5, 11\}$（$p$-adic 素数和分歧素数），变形条件 $\mathcal{D}$ 为：行列式 $\det\rho = \chi_{\text{cyc}}^{-1}$；在 5 处半稳定；在 11 处 Steinberg 型（因为 11 是加性约化）；在 $S$ 之外无分歧。</p>
+
+<p><strong>步骤 4 上同调维数计算：</strong>对 $\operatorname{ad}^0\bar\rho$（维数 3 的 $G_{\mathbb{Q}}$-模），全局 Euler 示性数公式为：</p>
+
+$$\dim_{\mathbb{F}_5} H^1(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho) - \dim_{\mathbb{F}_5} H^2(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho) = -[G_{\mathbb{Q},S}:\text{finite}] \cdot 3 \cdot \frac{[\mathbb{Q}(\mu_5):\mathbb{Q}]}{[\mathbb{Q}:\mathbb{Q}]}$$
+
+<p>更精确地，利用 Posner–Tate 公式（或 Tate 的全局 Euler 示性数定理），对 $\operatorname{ad}^0\bar\rho(1)$ 有：</p>
+
+$$\frac{|H^1|}{|H^2|} = \frac{|\operatorname{disc}(\mathbb{Q})|^{3}}{|\operatorname{disc}(\operatorname{ad}^0\bar\rho(1))|} \cdot \prod_{v | S} \frac{1}{|H^0(G_v, \operatorname{ad}^0\bar\rho(1))| \cdot |H^0(G_v, (\operatorname{ad}^0\bar\rho(1))^*)|}$$
+
+<p>对本例，$\dim H^1_{\mathcal{L}^*} = 1$（变形环 $R$ 的 Krull 维数为 1），$\dim H^2_{\mathcal{L}} = 0$（阻塞消失）。这意味着变形环 $R$ 是一个一维的完整局部环，实际上 $R \cong \mathbb{Z}_5$（因为 level 11 的 Hecke 代数模 5 是 $\mathbb{Z}_5$ 本身）。</p>
+
+<p><strong>步骤 5–7 验证：</strong>Hecke 代数 $\mathbb{T}_{\mathfrak{m}_f} \cong \mathbb{Z}_5$（因为 $S_2(\Gamma_1(11))$ 的 Hecke 代数是 $\mathbb{Z}$，局部化后模 5 得 $\mathbb{Z}_5$）。满射 $\phi: \mathbb{Z}_5 \to \mathbb{Z}_5$ 显然是同构。Taylor–Wiles 方法在此例中不需要辅助素数（因为阻塞已经为零），直接得到 $R = \mathbb{T}$。</p>
+
+<h4>失效条件与边界情形</h4>
+
+<p>变形环方法在以下情形会失效或需要根本性修改：</p>
+
+<p><strong>失效情形一：阻塞空间非零且无法消除。</strong>当 $H^2_{\mathcal{L}}(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho) \neq 0$ 时，变形环 $R$ 可能有嵌入维数大于其 Krull 维数的现象（即 $R$ 不是余完全交），Taylor–Wiles 的最小化策略失效。例如当 $\bar\rho$ 在 $p$ 处是普通但非正则的情形（$\bar\rho|_{G_p}$ 有两个相同的特征值），局部条件 $\mathcal{L}$ 的选取变得微妙。</p>
+
+<p><strong>失效情形二：$p = 2$ 或 $p = 3$ 且缺少足够的 Taylor–Wiles primes。</strong>Taylor–Wiles 方法需要一个素数 $q \equiv 1 \pmod{p}$ 满足特定 Frobenius 条件。当 $p$ 很小时，满足条件的 $q$ 可能不存在或难以找到。Wiles 在原始费马大定理证明中通过 $p = 3$ 的特殊处理（利用 3-adic 情形下 $\bar\rho$ 的像被限制在很小的子群中）绕过了这一障碍，但这不是通用方案。</p>
+
+<p><strong>失效情形三：高维情形（$n \geq 4$）。</strong>对于 $\operatorname{GL}_n$ 的变形环，Taylor–Wiles 方法的推广需要额外的输入：(a) 潜在自守性（potential automorphy）的结果；(b) 局部–全局兼容性的控制。Allen–Caraiani–Newton–Thorne (2019) 发展了 R = T 对 $\operatorname{GL}_2$ 的全局情况，但对 $\operatorname{GL}_n$（$n \geq 4$）的正规性（regularity）问题仍未完全解决。</p>
+
+<p><strong>失效情形四：变形条件不满足形子的 Schlessinger 条件。</strong>如果变形条件 $\mathcal{D}$ 允许过多的自由参数（例如不固定行列式），形子的切空间可能不是有限维的，导致形子不可表示。Mazur 的原始工作通过固定行列式为 $\pmod{p}$ 的cyclotomic 特征来避免此问题。</p>
+
+<p>总结而言，变形环方法的成功执行依赖于三个关键条件的同时满足：阻塞消失（或可控）、Hecke 代数侧的 Gorenstein 性质、以及足够的辅助素数来执行 Taylor–Wiles 最小化。在 level 11、$p = 5$ 的简单例子中，这些条件自动满足，流程直接通过。在更复杂的场景中（如全实域上的 Hilbert 模形式、或 $p$-adic 族上的插值），需要 Kisin 的 Breuil–Kisin 模理论或 Hellmann 的 Eigenvariety 方法来替代原始 Taylor–Wiles 策略。</p>

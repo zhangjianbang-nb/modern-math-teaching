@@ -1,0 +1,185 @@
+<h3>评分点、常见错误与变式</h3>
+
+<p>本节对考核题《无外力不可压三维 Navier–Stokes 方程 Leray–Hopf 解的非唯一性：核心概念、公式、证据与边界》给出完整的评分框架，包括各评分点的分值分配、常见错误及其扣分理由，以及两个变式与延伸方向。评分标准以引用材料 paper-leray-hopf-nonunique-2025 为核心依据，兼顾三维 Navier–Stokes 方程适定性理论的基本知识体系。</p>
+
+<h4>一、评分点与分值分配</h4>
+
+<p>本考核题满分 100 分，划分为五个评分维度。每个维度下设若干子项，逐项给出分值与评分要点。评分时，阅卷者应严格对照以下表格中的描述，对答卷内容进行逐点核查。</p>
+
+<table style="width:100%; border-collapse: collapse; margin: 20px 0;">
+<thead>
+<tr style="background-color: #2c3e50; color: #fff;">
+<th style="padding: 10px; border: 1px solid #ccc;">评分维度</th>
+<th style="padding: 10px; border: 1px solid #ccc;">分值</th>
+<th style="padding: 10px; border: 1px solid #ccc;">子项内容</th>
+<th style="padding: 10px; border: 1px solid #ccc;">评分要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;">A. 核心概念与方程框架</td>
+<td style="padding: 8px; border: 1px solid #ccc;">20 分</td>
+<td style="padding: 8px; border: 1px solid #ccc;">(A1) 正确写出三维不可压 NS 方程；(A2) 准确定义 Leray–Hopf 弱解；(A3) 说明无外力条件</td>
+<td style="padding: 8px; border: 1px solid #ccc;">方程需包含时间导数项、对流项、粘性项与压力梯度项；Leray–Hopf 定义需包含能量不等式与弱意义表述</td>
+</tr>
+<tr>
+<td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;">B. 核心思想与技术路线</td>
+<td style="padding: 8px; border: 1px solid #ccc;">25 分</td>
+<td style="padding: 8px; border: 1px solid #ccc;">(B1) 凸积分思想的基本原理；(B2) 近奇异爆破构造的机制；(B3) 多尺度能量集中的作用</td>
+<td style="padding: 8px; border: 1px solid #ccc;">需说明凸积分如何通过振荡扰动构造解；近奇异爆破如何产生有限时间能量聚焦；多尺度分析如何控制能量不违反 Leray 框架</td>
+</tr>
+<tr>
+<td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;">C. 主要结果与证据</td>
+<td style="padding: 8px; border: 1px solid #ccc;">25 分</td>
+<td style="padding: 8px; border: 1px solid #ccc;">(C1) 非唯一性定理的准确陈述；(C2) 光滑初始数据条件；(C3) 与有外力非唯一性结果的对比</td>
+<td style="padding: 8px; border: 1px solid #ccc;">定理需明确"至少两个不同全局弱解共享同一初始条件"；初始数据须为光滑的；需指出此前非唯一性结果仅在有外力情形下成立</td>
+</tr>
+<tr>
+<td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;">D. 边界条件与适用范围</td>
+<td style="padding: 8px; border: 1px solid #ccc;">15 分</td>
+<td style="padding: 8px; border: 1px solid #ccc;">(D1) Leray–Hopf 框架的局限性；(D2) 结果对选解准则的启示；(D3) 与弱–强唯一性 (Serrin/Prodi) 条件的关系</td>
+<td style="padding: 8px; border: 1px solid #ccc;">需说明能量框架不足以完全刻画流体演化；需提及 Serrin 条件或 Prodi–Serrin 类条件可恢复唯一性</td>
+</tr>
+<tr>
+<td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;">E. 表述与逻辑严谨性</td>
+<td style="padding: 8px; border: 1px solid #ccc;">15 分</td>
+<td style="padding: 8px; border: 1px solid #ccc;">(E1) 数学符号使用正确；(E2) 论证逻辑清晰；(E3) 引用文献准确</td>
+<td style="padding: 8px; border: 1px solid #ccc;">符号需与标准文献一致；论证需有明确的因果链条；引用需准确对应 paper-leray-hopf-nonunique-2025</td>
+</tr>
+</tbody>
+</table>
+
+<p>以下对每个评分维度进行详细说明，以便阅卷者精确打分。</p>
+
+<p><strong>维度 A：核心概念与方程框架（20 分）</strong></p>
+
+<p>子项 A1（8 分）要求答卷者正确写出三维不可压 Navier–Stokes 方程。标准形式为：</p>
+
+$$\partial_t u + (u \cdot \nabla) u - \Delta u + \nabla p = 0, \quad \nabla \cdot u = 0, \quad u(0) = u_0$$
+
+<p>其中 $u = u(x, t)$ 是速度场，$p = p(x, t)$ 是压力场，$u_0$ 是给定的初始速度场。评分时需注意：对流项 $(u \cdot \nabla) u$ 的写法是否正确（不能遗漏或写成 $u \nabla \cdot u$）；粘性项系数是否归一化（论文中取运动粘度为 1，若答卷者保留系数 $\nu$ 则需说明归一化约定）；不可压条件 $\nabla \cdot u = 0$ 是否明确给出。若方程缺少压力项或不可压条件，扣 3 分；若对流项写法错误，扣 4 分。</p>
+
+<p>子项 A2（7 分）要求准确定义 Leray–Hopf 弱解。一个函数 $u \in L^\infty(0, T; L^2(\mathbb{R}^3)) \cap L^2(0, T; \dot{H}^1(\mathbb{R}^3))$ 称为 Leray–Hopf 弱解，如果它满足能量不等式：</p>
+
+$$\frac{1}{2}\|u(t)\|_{L^2}^2 + \int_0^t \|\nabla u(s)\|_{L^2}^2 \, ds \leq \frac{1}{2}\|u_0\|_{L^2}^2$$
+
+<p>对几乎所有 $t \in [0, T)$ 成立，并且在分布意义下满足 NS 方程。评分时需注意：能量不等式中的符号方向是否正确（必须是 $\leq$，而非等号）；函数空间是否同时包含 $L^\infty_t L^2_x$ 和 $L^2_t \dot{H}^1_x$ 两个条件。若仅写出能量等式而无不等式，扣 2 分；若函数空间缺少某一条件，扣 2 分。</p>
+
+<p>子项 A3（5 分）要求说明"无外力"条件，即方程中不含外力项 $f$。若答卷者误将有外力情形与无外力情形混淆，扣 3 分；若未提及此条件，扣 5 分。</p>
+
+<p><strong>维度 B：核心思想与技术路线（25 分）</strong></p>
+
+<p>子项 B1（10 分）要求阐述凸积分 (convex integration) 思想的基本原理。凸积分方法最初由 Gromov 在几何领域发展，后被 De Lellis–Székelyhidi 引入 Euler 方程的非唯一性研究，再经 Isett 等人推广到 NS 方程。其核心思想是：不直接求解非线性偏微分方程，而是构造一族近似解，通过逐层添加高频振荡修正项，使得残差在每一步都被有效控制，最终取极限得到精确解。在 NS 方程的语境下，凸积分需要处理粘性项带来的正误差，这是技术上的主要困难。评分时需注意：答卷者是否区分了凸积分在 Euler 方程与 NS 方程中的不同技术难度；是否提及粘性项的处理是核心难点。若仅泛泛提及"凸积分"而无任何机制说明，最多给 3 分。</p>
+
+<p>子项 B2（8 分）要求说明近奇异爆破构造的机制。论文借鉴了 Hou–Chen 型近奇异爆破构造，其基本思路是：设计特殊初始扰动，使得 NS 动力学在有限时间内将能量聚焦到极小尺度区域，产生足够强的非线性放大效应。这种近奇异行为虽然不导致真正的有限时间爆破（因为粘性效应最终会控制解的正则性），但足以在不同演化分支之间产生分离。评分时需注意：答卷者是否理解"近奇异"与"真奇异"的区别；是否说明能量聚焦机制如何驱动解的分支。若将"近奇异爆破"等同于"有限时间爆破"，扣 3 分。</p>
+
+<p>子项 B3（7 分）要求说明多尺度能量集中的作用。论文综合运用多尺度分析技术，通过对多个不同演化分支的解进行匹配，使得它们共享相同初始数据但在后续时刻分离，同时每个解均满足 Leray–Hopf 能量不等式。关键在于构造的解在能量尺度上保持可控，从而不违反 Leray 框架的全局弱解定义。评分时需注意：答卷者是否说明"匹配"的含义（即不同分支在初始时刻重合但随后分离）；是否解释能量可控性如何保证解属于 Leray–Hopf 类。若未提及能量可控性，扣 3 分。</p>
+
+<p><strong>维度 C：主要结果与证据（25 分）</strong></p>
+
+<p>子项 C1（10 分）要求准确陈述非唯一性定理。根据 paper-leray-hopf-nonunique-2025，核心定理可表述为：存在光滑初始数据 $u_0 \in C^\infty(\mathbb{R}^3)$，使得三维无外力不可压 NS 方程至少存在两个不同的全局 Leray–Hopf 弱解 $u^{(1)}$ 和 $u^{(2)}$，满足 $u^{(1)}(0) = u^{(2)}(0) = u_0$ 但 $u^{(1)} \not\equiv u^{(2)}$。评分时需注意：定理中"光滑初始数据"这一条件是否明确；"全局"弱解（即对所有 $t > 0$ 存在）是否说明；"至少两个不同"是否准确。若遗漏光滑性条件，扣 3 分；若未说明全局性，扣 2 分。</p>
+
+<p>子项 C2（8 分）要求解释光滑初始数据条件的重要性。这一条件使得非唯一性结果具有更强的物理意义：问题不在于初始数据的正则性不足，而在于即使初始数据非常光滑，Leray–Hopf 框架本身也无法保证唯一性。评分时需注意：答卷者是否理解这一条件的"强性"（即排除因初始数据粗糙导致的非唯一性）。若将光滑初始数据误解为"初始数据必须光滑才能保证解存在"，扣 4 分。</p>
+
+<p>子项 C3（7 分）要求与有外力非唯一性结果进行对比。在此之前，NS 方程弱解非唯一性的已知结果主要依赖于外力项的构造（例如 Buckmaster–Vicol 等人的工作涉及带外力的情形）。本文填补了无外力情形下的空白，这意味着非唯一性是 NS 方程内在非线性结构的产物，而非外部驱动的结果。评分时需注意：答卷者是否清楚区分有外力与无外力两种情形；是否正确引用此前结果的局限性。若声称"此前无人研究过 NS 弱解非唯一性"，扣 4 分。</p>
+
+<p><strong>维度 D：边界条件与适用范围（15 分）</strong></p>
+
+<p>子项 D1（5 分）要求讨论 Leray–Hopf 框架的局限性。能量不等式提供了一个先验估计，但这个估计不足以控制解的自由度。具体而言，能量不等式仅控制 $L^2$ 范数和 $H^1$ 耗散，但无法控制更高阶的范数（如 $H^s$, $s > 1$），因此无法排除不同解之间的分离。评分时需注意：答卷者是否能从能量估计的"不足性"角度解释非唯一性的根源。</p>
+
+<p>子项 D2（5 分）要求说明结果对选解准则的启示。若 Leray–Hopf 解不唯一，则仅凭能量框架不足以完全刻画流体演化，需要引入额外的选解准则（如粘性解、满足特定正则性条件的解等）来恢复唯一性。评分时需注意：答卷者是否提出至少一种可能的选解准则方向。</p>
+
+<p>子项 D3（5 分）要求说明与弱–强唯一性条件的关系。经典的 Serrin 条件指出：若弱解 $u$ 额外满足 $u \in L^q_t L^p_x$，其中 $2/q + 3/p \leq 1$ 且 $p > 3$，则该弱解是唯一且正则的。本文的非唯一性结果并不与 Serrin 条件矛盾，因为构造的解可能不满足 Serrin 类的额外正则性。评分时需注意：答卷者是否正确写出 Serrin 条件或 Prodi–Serrin 类条件；是否说明非唯一性结果与 Serrin 条件之间的相容性。若错误地声称"本文结果推翻了 Serrin 唯一性"，扣 5 分。</p>
+
+<p><strong>维度 E：表述与逻辑严谨性（15 分）</strong></p>
+
+<p>子项 E1（5 分）要求数学符号使用正确。常见扣分情形包括：将 $\dot{H}^1$ 写成 $H^1$（齐次与非齐次 Sobolev 空间的区别）；将 $L^2(\mathbb{R}^3)$ 写成 $L^2$（未指明定义域）；将范数符号 $\|\cdot\|$ 与内积符号混淆。每处符号错误扣 1 分，最多扣 5 分。</p>
+
+<p>子项 E2（5 分）要求论证逻辑清晰。答卷应有明确的问题陈述、方法概述、主要结果、适用范围与局限性的逻辑链条。若逻辑混乱、前后矛盾，酌情扣 2–5 分。</p>
+
+<p>子项 E3（5 分）要求引用文献准确。答卷应正确引用 paper-leray-hopf-nonunique-2025，并准确转述其内容。若引用内容与原文不符（如错误归因定理、捏造不存在的结论），扣 3–5 分。</p>
+
+<h4>二、常见错误及扣分理由</h4>
+
+<p>以下列出阅卷中常见的五类错误，每类错误均给出具体表现、扣分理由与标准扣分分值。阅卷者应根据答卷中错误的严重程度，在对应维度内酌情扣分。</p>
+
+<table style="width:100%; border-collapse: collapse; margin: 20px 0;">
+<thead>
+<tr style="background-color: #2c3e50; color: #fff;">
+<th style="padding: 10px; border: 1px solid #ccc;">错误编号</th>
+<th style="padding: 10px; border: 1px solid #ccc;">错误类型</th>
+<th style="padding: 10px; border: 1px solid #ccc;">具体表现</th>
+<th style="padding: 10px; border: 1px solid #ccc;">扣分理由</th>
+<th style="padding: 10px; border: 1px solid #ccc;">建议扣分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 8px; border: 1px solid #ccc;">错误 1</td>
+<td style="padding: 8px; border: 1px solid #ccc;">混淆 Leray 弱解与 Leray–Hopf 弱解</td>
+<td style="padding: 8px; border: 1px solid #ccc;">将 Leray 原始弱解（仅满足能量不等式，不要求 $L^\infty_t L^2_x$ 中的弱连续性）与 Leray–Hopf 弱解（额外要求 $t \mapsto u(t)$ 在 $L^2$ 中弱连续）混为一谈</td>
+<td style="padding: 8px; border: 1px solid #ccc;">Leray–Hopf 弱解比 Leray 原始弱解多一个弱连续性条件，这一区别在能量不等式的推导和紧致性论证中至关重要</td>
+<td style="padding: 8px; border: 1px solid #ccc;">在维度 A 中扣 3–5 分</td>
+</tr>
+<tr>
+<td style="padding: 8px; border: 1px solid #ccc;">错误 2</td>
+<td style="padding: 8px; border: 1px solid #ccc;">误认非唯一性与有限时间爆破的关系</td>
+<td style="padding: 8px; border: 1px solid #ccc;">声称"非唯一性意味着存在有限时间爆破"或"非唯一性的证明需要先证明爆破"</td>
+<td style="padding: 8px; border: 1px solid #ccc;">本文构造的是全局弱解（对所有 $t > 0$ 存在），非唯一性与有限时间爆破是完全不同的问题。全局弱解的非唯一性不依赖于爆破的存在性</td>
+<td style="padding: 8px; border: 1px solid #ccc;">在维度 C 中扣 4–6 分</td>
+</tr>
+<tr>
+<td style="padding: 8px; border: 1px solid #ccc;">错误 3</td>
+<td style="padding: 8px; border: 1px solid #ccc;">错误理解凸积分在 NS 方程中的适用性</td>
+<td style="padding: 8px; border: 1px solid #ccc;">将凸积分在 Euler 方程中的直接应用（无粘性项，残差容易控制）照搬到 NS 方程，忽略粘性项带来的正误差控制困难</td>
+<td style="padding: 8px; border: 1px solid #ccc;">NS 方程中粘性项 $-\Delta u$ 在凸积分框架下产生正误差项 $-\Delta v_{n+1}$（其中 $v_{n+1}$ 是修正项），其控制需要额外的频率局部化和能量估计技术，这是 NS 凸积分区别于 Euler 凸积分的核心困难</td>
+<td style="padding: 8px; border: 1px solid #ccc;">在维度 B 中扣 3–5 分</td>
+</tr>
+<tr>
+<td style="padding: 8px; border: 1px solid #ccc;">错误 4</td>
+<td style="padding: 8px; border: 1px solid #ccc;">将非唯一性结果与 Clay  Millennium 问题混淆</td>
+<td style="padding: 8px; border: 1px solid #ccc;">声称"本文证明了 NS 方程不存在光滑全局解"或"本文解决了 Clay 问题"</td>
+<td style="padding: 8px; border: 1px solid #ccc;">Clay  Millennium 问题关注的是光滑全局解的存在性与正则性，而本文关注的是 Leray–Hopf 弱解的唯一性。两者是不同的数学问题。本文的构造不排斥光滑全局解的存在性，也不证明其不存在</td>
+<td style="padding: 8px; border: 1px solid #ccc;">在维度 C 或 E 中扣 5–8 分</td>
+</tr>
+<tr>
+<td style="padding: 8px; border: 1px solid #ccc;">错误 5</td>
+<td style="padding: 8px; border: 1px solid #ccc;">忽略"无外力"条件的重要性</td>
+<td style="padding: 8px; border: 1px solid #ccc;">在讨论非唯一性时未区分有外力与无外力情形，或错误地将带外力的已知非唯一性结果直接套用于无外力情形</td>
+<td style="padding: 8px; border: 1px solid #ccc;">本文的核心贡献之一正是在无外力条件下建立非唯一性，此前有外力非唯一性结果不能直接推广到无外力情形，因为外力的消失改变了能量平衡结构</td>
+<td style="padding: 8px; border: 1px solid #ccc;">在维度 A 或 C 中扣 3–5 分</td>
+</tr>
+</tbody>
+</table>
+
+<p>以下对两个最关键的常见错误进行更深入的展开说明，以便阅卷者把握扣分尺度。</p>
+
+<p><strong>关于错误 2 的深入说明：非唯一性与爆破的区分</strong></p>
+
+<p>三维 NS 方程的 Clay Millennium 问题询问：给定光滑初始数据，是否存在有限时间爆破（即光滑解在有限时间内失去正则性）？这一问题至今未解决。本文 paper-leray-hopf-nonunique-2025 的结果与这一问题有本质区别。本文构造的解是全局弱解，即它们在所有时间 $t > 0$ 上都存在且满足 Leray–Hopf 能量不等式。非唯一性意味着：在 Leray–Hopf 弱解的框架内，同一初始数据可能对应多条不同的演化路径。这与"解是否在有限时间内爆破"是两个独立的问题。一个全局弱解可以在所有时间存在但依然不唯一。答卷者若将两者混淆，说明其对 NS 方程解的基本分类（光滑解、弱解、爆破）缺乏清晰理解。</p>
+
+<p>具体而言，设 $u^{(1)}$ 和 $u^{(2)}$ 是共享初始数据 $u_0$ 的两个不同 Leray–Hopf 弱解。它们在 $t = 0$ 时刻重合，即 $u^{(1)}(0) = u^{(2)}(0) = u_0$，但在某个 $t_0 > 0$ 之后分离，即 $u^{(1)}(t_0) \neq u^{(2)}(t_0)$。两个解在整个 $[0, +\infty)$ 上都有定义，都满足能量不等式，因此都是全局弱解。它们的不唯一性来源于非线性对流项 $(u \cdot \nabla)u$ 的复杂动力学，而非来源于某种奇异性。</p>
+
+<p><strong>关于错误 3 的深入说明：凸积分处理粘性项的困难</strong></p>
+
+<p>在 Euler 方程（零粘性）的凸积分应用中，De Lellis–Székelyhidi 框架的核心是：构造近似解序列 $\{v_n\}$，使得残差 $R_n$ 在 $L^1$ 意义下趋于零。由于没有粘性项，残差仅包含时间导数项和对流项的误差，可以通过高频振荡修正项 $v_{n+1}$ 来抵消。修正项的频率参数 $\lambda_{n+1}$ 可以任意大，不受限制。</p>
+
+<p>在 NS 方程中，粘性项 $-\Delta u$ 对修正项 $v_{n+1}$ 产生贡献 $-\Delta v_{n+1}$，其大小与 $\lambda_{n+1}^2$ 成正比。这意味着修正项的频率不能任意大，否则粘性项会失控。为了在凸积分框架内控制这一正误差，需要引入额外的技术，如时间局部化（在短时间窗口内完成修正）、间歇性函数（intermittency，通过空间局部化降低有效频率）等。论文综合运用近奇异爆破构造与多尺度分析，正是为了处理这一核心困难。答卷者若未能识别这一技术难点，说明其对凸积分方法的理解停留在表面。</p>
+
+<h4>三、变式与延伸</h4>
+
+<p>以下给出两个变式题目，用于考核答卷者对本文结果的深层理解与迁移能力。每个变式均附有评分要点与参考答案提示。</p>
+
+<p><strong>变式 1：能量不等式的精确形式与弱–强唯一性</strong></p>
+
+<p>题目：设 $u$ 是三维无外力不可压 NS 方程的 Leray–Hopf 弱解，满足能量不等式：</p>
+
+$$\frac{1}{2}\|u(t)\|_{L^2(\mathbb{R}^3)}^2 + \int_0^t \|\nabla u(s)\|_{L^2(\mathbb{R}^3)}^2 \, ds \leq \frac{1}{2}\|u_0\|_{L^2(\mathbb{R}^3)}^2$$
+
+<p>(a) 解释能量不等式中等号与不等号的区别，以及等号成立时对应的物理含义。(b) 陈述 Serrin 型弱–强唯一性条件，并解释为何本文的非唯一性结果与该条件不矛盾。(c) 若将能量不等式替换为能量等式（即假设能量守恒），非唯一性结论是否仍然成立？说明理由。</p>
+
+<p><strong>评分要点与参考答案提示：</strong></p>
+
+<p>(a) 能量不等式中的 $\leq$ 反映了弱解可能存在的能量耗散（anomalous dissipation）。等号成立意味着能量严格守恒，即不存在额外耗散。在物理上，等号对应于理想流体中能量守恒的推广；不等号则允许能量在无穷小尺度上"消失"（虽然对粘性流体而言，粘性耗散项 $\int_0^t \|\nabla u\|^2 ds$ 已经包含在不等式左端）。</p>
+
+<p>(b) Serrin 条件要求弱解 $u

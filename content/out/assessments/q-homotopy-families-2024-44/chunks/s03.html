@@ -1,0 +1,128 @@
+<h3>评分点、常见错误与变式</h3>
+
+<h4>一、评分点与分值分配</h4>
+
+<p>本题考核学生对 Bhattacharya、Bobkova 和 Quigley (2024) 论文核心策略的理解深度，涵盖概念辨析、公式推导、证据解读与边界条件四个维度。总分 100 分，具体分配如下表所示：</p>
+
+<table>
+<thead>
+<tr><th>评分维度</th><th>分值</th><th>考核内容</th><th>评分标准</th></tr>
+</thead>
+<tbody>
+<tr><td>A. 核心概念理解</td><td>25 分</td><td>motivic 稳定同伦群 $\pi_{w,n}^{\mathbb{M}}(S)$ 的定义、权重过滤与经典稳定同伦群 $\pi_n(S)$ 的关系；$\tau$-周期性现象的精确含义</td><td>准确定义得 10 分；阐明权重过滤如何提供额外信息得 10 分；正确解释 $\tau$-周期性得 5 分</td></tr>
+<tr><td>B. 谱序列计算框架</td><td>30 分</td><td>经典 Adams 谱序列 $E_2$ 页与 motivic Adams–Novikov 谱序列（MANSS）的 $E_2$ 页结构对比；motivic Adams 谱序列（MASS）中微分的计算</td><td>正确写出经典 $E_2$ 页得 8 分；正确写出 MANSS 的 $E_2$ 页得 10 分；说明 motivic 框架中可计算的额外微分得 12 分</td></tr>
+<tr><td>C. 证据与回推策略</td><td>25 分</td><td>motivic-to-classical 比较映射的构造；如何利用 motivic 信息回推到经典 $\pi_n(S)$；新无限族的建立过程</td><td>正确描述比较映射得 8 分；说明回推中避免隐藏扩张的方法得 9 分；阐述新无限族建立的逻辑链得 8 分</td></tr>
+<tr><td>D. 边界条件与局限性</td><td>20 分</td><td>方法的适用范围；2-局部设定的限制；motivic 提升中可能出现的非平凡扩张；与已知结果的兼容性</td><td>指出 2-局部限制得 5 分；讨论隐藏扩张风险得 8 分；说明与 Adams 谱序列已知收敛结果的一致性得 7 分</td></tr>
+</tbody>
+</table>
+
+<p>以下对每个评分维度展开详细说明。</p>
+
+<p><strong>维度 A：核心概念理解（25 分）。</strong>学生需要准确陈述 motivic 稳定同伦群的定义。设 $k$ 为域，$\mathrm{Spec}(k)$ 上的 motivic 稳定同伦群定义为 motivic 球面谱 $\mathbb{S}^{\mathbb{M}}$ 在 Nisnevich 局部化模型范畴中的稳定同伦群，记作：</p>
+
+$$\pi_{w,n}^{\mathbb{M}}(S) = [\mathbb{S}^{n,w}, \mathbb{S}^{\mathbb{M}}]_{\mathrm{mot}}$$
+
+<p>其中 $n$ 为拓扑维度，$w$ 为 motivic 权重。学生必须理解权重过滤（weight filtration）如何对同伦群施加分层结构，使得 motivic 谱序列中的每一项 $E_r^{s,w,f}$ 同时携带拓扑过滤 $f$ 和权重信息 $w$，从而比经典 Adams 谱序列中的单项 $E_r^{s,t}$ 携带更丰富的结构。关于 $\tau$-周期性，学生应能陈述：在 $C_\tau$-motivic 谱序列中，$\tau$ 是 $\pi_{0,-1}^{\mathbb{M}}(\mathbb{S})$ 中的一个元素，取商可以消去 $\tau$-挠，从而得到经典谱序列的信息。具体而言，存在短正合序列：</p>
+
+$$0 \to \pi_{w,n}^{\mathbb{M}}(S)/\tau \to \pi_{w,n}^{C_\tau\text{-mot}}(S) \to \mathrm{Tor}_1(\pi_{w+1,n}^{\mathbb{M}}(S), \mathbb{F}_2) \to 0$$
+
+<p>此序列建立了 motivic 同伦群与经典同伦群之间的桥梁。学生若仅提及 $\tau$ 的存在而未说明其消除挠元的作用，扣 3 分。</p>
+
+<p><strong>维度 B：谱序列计算框架（30 分）。</strong>经典 Adams 谱序列的 $E_2$ 页为</p>
+
+$$E_2^{s,t} = \mathrm{Ext}_{\mathcal{A}}^{s,t}(\mathbb{F}_2, \mathbb{F}_2) \Longrightarrow \pi_{t-s}(S)^{\wedge}_2$$
+
+<p>其中 $\mathcal{A}$ 为模 2 Steenrod 代数。学生需正确写出此式并说明收敛方向。motivic Adams–Novikov 谱序列的 $E_2$ 页则为</p>
+
+$$E_2^{s,w,f} = H^{s,w}(\mathrm{Ext}_{\mathcal{A}^{\vee}}; \text{motivic Steenrod 代数}) \Longrightarrow \pi_{w,f-s}^{\mathbb{M}}(S)$$
+
+<p>更精确地，在 $\mathbb{C}$ 上或 $\mathbb{F}_2$ 上的 motivic 设定中，$E_2$ 页可以写为 motivic Steenrod 代数 $\mathcal{A}^{**}$ 相对于 $(\tau, h_0)$-上同调的 Ext 群。关键区别在于：motivic $E_2$ 页中出现了经典设置中不存在的元素，例如 $\tau$ 本身以及 $\rho$ 等，这些元素在经典极限下被设零，但在 motivic 框架中携带信息。学生需要能画出或描述 MANSS 在低维的 $E_2$ 页结构，并标出与经典 Adams 谱序列 $E_2$ 页的对应关系。特别地，在论文处理的具体同余类中，motivic 框架允许检测经典 Adams 谱序列中因微分不确定而悬而未决的元素，这是得高分的关键。</p>
+
+<p><strong>维度 C：证据与回推策略（25 分）。</strong>学生需要描述从 motivic 信息回推到经典同伦群的完整逻辑链。核心步骤为：(1) 将经典 Adams 谱序列中的候选元素 $\alpha \in E_r^{s,t}$ 提升到 motivic 设置中，得到提升元素 $\tilde{\alpha} \in \widetilde{E}_r^{s,w,t}$；(2) 在 motivic Adams 谱序列（MASS）中计算 $\tilde{\alpha}$ 可能参与的微分 $d_r(\tilde{\alpha})$；(3) 利用 motivic-to-classical 比较映射（即设 $\tau = 1$ 的映射）将 motivic 微分信息投射回经典谱序列；(4) 验证回推后的经典微分与已知 Adams 谱序列微分模式一致，从而确认新元素的永久性。比较映射的形式为：</p>
+
+$$\pi_{*,*}^{\mathbb{M}}(S) \xrightarrow{\tau \mapsto 1} \pi_*(S)^{\wedge}_2$$
+
+<p>此映射在谱序列层面诱导 $E_r^{\mathbb{M}} \to E_r^{\mathrm{classical}}$。学生若遗漏步骤 (3) 或 (4) 中的任何一个，扣 5 分。若仅描述提升而未说明如何避免 motivic 提升中引入的经典不存在的隐藏扩张，扣 8 分。</p>
+
+<p><strong>维度 D：边界条件与局限性（20 分）。</strong>论文在模 2 的 2-局部设定下工作，这意味着所有计算仅适用于 $\pi_n(S)$ 的 2-初级部分。对于奇数素数 $p$ 的局部化，方法需要根本性修改，因为 motivic Steenrod 代数在奇素数下的结构与模 2 情形显著不同。此外，motivic 提升中可能出现经典谱序列中不存在的新微分，这些微分在设 $\tau = 1$ 后可能产生经典谱序列中未预见的消去。学生需要讨论这些风险并说明论文如何处理（例如通过与已知结果的兼容性检验）。若学生未提及任何局限性，最多得 5 分。</p>
+
+<h4>二、常见错误与扣分理由</h4>
+
+<table>
+<thead>
+<tr><th>错误编号</th><th>常见错误描述</th><th>扣分</th><th>扣分理由</th></tr>
+</thead>
+<tbody>
+<tr><td>错误 1</td><td>将 motivic 稳定同伦群 $\pi_{w,n}^{\mathbb{M}}(S)$ 与经典稳定同伦群 $\pi_n(S)$ 等同，忽略权重维度 $w$ 的独立作用，认为 motivic 提升仅仅是"多了一个指标"的形式操作</td><td>-10 分</td><td>权重 $w$ 不是冗余指标。motivic 框架的核心优势在于权重过滤提供了经典谱序列中不存在的分层信息，使得某些微分模式可以被唯一确定。将二者等同完全丧失了 motivic 方法的意义</td></tr>
+<tr><td>错误 2</td><td>声称 motivic Adams 谱序列中的微分自动投射为经典 Adams 谱序列中的微分，无需验证一致性</td><td>-8 分</td><td>比较映射 $\tau \mapsto 1$  induced 的谱序列映射不保证微分的完全对应。motivic 中的某些微分在设 $\tau = 1$ 后可能变为平凡，也可能与经典微分产生冲突。必须逐一验证回推后与已知结果的一致性</td></tr>
+<tr><td>错误 3</td><td>混淆 Adams 谱序列与 Adams–Novikov 谱序列的角色，认为论文直接在 Adams 谱序列上工作</td><td>-6 分</td><td>论文的核心策略是在 motivic Adams–Novikov 谱序列（MANSS）中计算，而非经典 Adams 谱序列。MANSS 的 $E_2$ 页基于 motivic Steenrod 代数，与经典 Adams 谱序列的 $E_2$ 页有本质区别</td></tr>
+<tr><td>错误 4</td><td>忽略 $C_\tau$-motivic 谱序列与 motivic 谱序列之间的区别，将两者的收敛目标混为一谈</td><td>-7 分</td><td>$C_\tau$-motivic 谱序列收敛到 $C_\tau$-motivic 球面的同伦群，而完整 motivic 谱序列收敛到 motivic 球面谱的同伦群。两者通过 $\tau$-Bockstein 短正合序列相联系，但收敛目标不同</td></tr>
+<tr><td>错误 5</td><td>声称新方法适用于所有素数 $p$，未提及论文仅在模 2 的 2-局部设定下工作</td><td>-5 分</td><td>论文明确限定在 $\mathbb{F}_2$ 系数和 2-局部化设定。推广到奇素数需要处理 motivic Steenrod 代数在奇素数下的不同结构（如 $\xi_i$  generators 的行为差异），论文未给出此推广</td></tr>
+</tbody>
+</table>
+
+<p>以下对两个最关键的错误进行详细展开分析。</p>
+
+<p><strong>错误 1 的详细分析。</strong>许多学生对 motivic 提升的理解停留在形式层面，认为"给每个经典元素附加一个权重标签"就是 motivic 方法。这种理解完全错失了论文的核心创新。正确的理解应当是：motivic 稳定同伦群 $\pi_{w,n}^{\mathbb{M}}(S)$ 中的元素按照权重 $w$ 进行过滤，这个过滤结构与经典同伦群中的拓扑过滤是独立的。具体而言，motivic Adams 谱序列的 $E_2$ 页中的每一项 $E_2^{s,w,f}$ 包含三个指标：同调次数 $s$、权重 $w$ 和过滤次数 $f$。经典 Adams 谱序列只有两个指标 $(s,t)$，其中 $t = f$ 在适当意义下对应。motivic 框架中多出的权重维度 $w$ 使得 $E_2$ 页中的元素具有更精细的分层，从而可以区分经典谱序列中"不可见"的元素。例如，某些在经典 $E_2$ 页中位于同一双对次 $(s,t)$ 的元素，在 motivic $E_2$ 页中可能位于不同的权重双对次 $(s,w)$，因此可以分别追踪它们的微分行为。将此处的权重过滤误解为简单的指标附加，扣 10 分。</p>
+
+<p><strong>错误 2 的详细分析。</strong>比较映射 $\tau \mapsto 1$ 诱导的谱序列态射</p>
+
+$$E_r^{s,w,f}(\text{motivic}) \longrightarrow E_r^{s,f}(\text{classical})$$
+
+<p>并不自动保持微分结构。原因如下：motivic 谱序列中的微分 $d_r$ 可能涉及 $\tau$ 的幂次，例如 $d_r(x) = \tau^k \cdot y$。当设 $\tau = 1$ 后，此微分变为 $d_r(\bar{x}) = \bar{y}$，但这要求 $\bar{x}$ 和 $\bar{y}$ 在经典谱序列中确实存在且非零。如果 $\bar{y} = 0$（即 $y$ 在 $\tau$-赋值后为零），则 motivic 微分在经典极限下消失，可能导致经典谱序列中出现新的永久循环。因此，从 motivic 微分到经典微分的回推需要逐步验证，而非简单投射。论文中作者正是通过这种逐步验证，结合与已知 Adams 谱序列收敛结果的对比，才建立了新无限族的严格性。跳过验证步骤直接声称微分自动对应，扣 8 分。</p>
+
+<h4>三、变式与延伸</h4>
+
+<p>以下设计两个变式题目，用于考核学生对论文方法的深层理解和迁移能力。</p>
+
+<p><strong>变式 1：$C_\tau$-motivic 设定下的计算与比较。</strong></p>
+
+<p>题目：假设在 $C_\tau$-motivic 稳定同伦谱序列中，已知元素 $\tilde{h}_1 \in E_2^{1,1,8}$（权重 $w=1$，拓扑维 $n=8$，过滤 $f=8$）满足微分 $d_3(\tilde{h}_1) = \tau \cdot h_0^2 \cdot c_0$，其中 $c_0$ 是某个经典 Adams 谱序列中的元素。请回答以下子问题：</p>
+
+<p>(a) 写出 $C_\tau$-motivic 谱序列收敛到的同伦群与完整 motivic 谱序列收敛到的同伦群之间的精确关系，并写出相应的短正合序列（10 分）。</p>
+
+<p>(b) 在设 $\tau = 1$ 的比较映射下，上述微分 $d_3(\tilde{h}_1) = \tau \cdot h_0^2 \cdot c_0$ 在经典 Adams 谱序列中对应什么？如果 $c_0$ 在经典谱序列中是非零永久循环，这对经典 $\pi_7(S)$ 的计算意味着什么？（10 分）</p>
+
+<p>(c) 如果在 $C_\tau$-motivic 设定中 $\tau \cdot h_0^2 \cdot c_0 = 0$（即该乘积在 $C_\tau$-motivic 谱序列中为零），但 $h_0^2 \cdot c_0 \neq 0$ 在经典谱序列中，这说明了什么现象？请从 $\tau$-挠的角度分析。（10 分）</p>
+
+<p>此变式考核学生对 $C_\tau$-motivic 框架与完整 motivic 框架之间关系的精确掌握，以及对 $\tau$-挠现象的理解深度。参考答案要点：(a) 短正合序列</p>
+
+$$0 \to \pi_{w,n}^{\mathbb{M}}(S)/\tau \to \pi_{w,n}^{C_\tau\text{-mot}}(S) \to \mathrm{Tor}_1^{\mathbb{F}_2[\tau]}(\pi_{w+1,n}^{\mathbb{M}}(S), \mathbb{F}_2) \to 0$$
+
+<p>此序列表明 $C_\tau$-motivic 同伦群是 motivic 同伦群模去 $\tau$-挠后的结果加上 $\tau$-挠信息。(b) 设 $\tau = 1$ 后微分变为 $d_3(h_1) = h_0^2 \cdot c_0$，若 $c_0$ 是非零永久循环，则 $h_1$ 被此微分消去，意味着 $h_1$ 不对应经典 $\pi_7(S)$ 中的非零元素。(c) 这说明 $h_0^2 \cdot c_0$ 承载了 $\tau$-挠信息：它在 $C_\tau$-motivic 设定中被 $\tau$ 消灭，但在经典设定中存活。这是 motivic 框架检测经典不可见元素的典型机制。</p>
+
+<p><strong>变式 2：新无限族的 Adams 过滤与同余类约束。</strong></p>
+
+<p>题目：Bhattacharya、Bobkova 和 Quigley (2024) 在特定同余类中建立了新的无限族。假设这些无限族由元素族 $\{\beta_i\}_{i \geq 1}$ 组成，其中每个 $\beta_i$ 位于 Adams 过滤 $s = s_0 + 2^L \cdot i$（$s_0$ 和 $L$ 为常数），拓扑维 $t = t_0 + c \cdot i$（$c$ 为某个与 $\beta_i$ 的阶相关的常数）。</p>
+
+<p>(a) 写出这些元素在经典 Adams 谱序列 $E_2$ 页中的位置，并说明它们为何在经典方法中难以检测（即经典微分模式为何无法确定它们的永久性）（10 分）。</p>
+
+<p>(b) 在 motivic 框架中，这些元素的提升 $\tilde{\beta}_i$ 的权重 $w_i$ 如何依赖于 $i$？权重过滤如何帮助确定 $\tilde{\beta}_i$ 的永久性？请给出具体的论证逻辑（10 分）。</p>
+
+<p>(c) 如果某个 $\tilde{\beta}_i$ 在 motivic Adams 谱序列中满足 $d_r(\tilde{\beta}_i) = 0$ 对所有 $r$，但在经典 Adams 谱序列中对应的 $\beta_i$ 可能被未检测到的微分消去，论文如何排除这种可能性？请描述论文使用的严格性论证（10 分）。</p>
+
+<p>此变式考核学生对无限族构造的技术细节和严格性保证的理解。参考答案要点：(a) 元素位于高 Adams 过滤处，经典谱序列中远离对角线的区域微分模式极为复杂，大量可能的微分无法通过已知手段排除，因此元素的永久性悬而未决。(b) 权重 $w_i$ 通常与 $i$ 线性相关（具体系数取决于族的构造），不同的权重使得 $\tilde{\beta}_i$ 位于 motivic $E_2$ 页的不同位置，从而可以利用 motivic 框架中更丰富的微分信息来确定永久性。(c) 论文通过与已知收敛结果（如 Adams 谱序列在低维的完全计算、$\mathrm{Ext}$ 群中的已知模式）进行对比，验证回推后的经典微分与已知结果一致。此外，利用 $C_\tau$-motivic 谱序列与经典谱序列之间的比较映射，可以检测并排除隐藏扩张的可能性。</p>
+
+<h4>四、补充评分细则与边界说明</h4>
+
+<p>在实际评分中，以下补充规则适用于各维度的交叉考核：</p>
+
+<table>
+<thead>
+<tr><th>补充情形</th><th>适用维度</th><th>加分/扣分</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>正确写出 motivic Steenrod 代数 $\mathcal{A}^{**}$ 在 $\mathbb{F}_2$ 上的 generators 和关系</td><td>B</td><td>+3 分</td><td>展示对 motivic 框架底层结构的深入理解</td></tr>
+<tr><td>能区分 motivic Adams 谱序列（MASS）与 motivic Adams–Novikov 谱序列（MANSS）的 $E_2$ 页</td><td>B</td><td>+2 分</td><td>MANSS 的 $E_2$ 页基于 $\mathrm{Ext}$ over motivic Hopf algebroid，MASS 的 $E_2$ 页基于 $\mathrm{Ext}$ over motivic Steenrod 代数</td></tr>
+<tr><td>讨论了 motivic 提升中可能出现的非平凡 Massey 产物</td><td>C</td><td>+2 分</td><td>Massey 产物在 motivic 框架中可能有不同的收敛行为</td></tr>
+<tr><td>错误地将论文结果推广到非 2-局部情形而未加任何限定</td><td>D</td><td>-5 分</td><td>论文未给出奇素数情形的结果</td></tr>
+<tr><td>混淆 $\pi_n(S)$ 与 stable stems 的 notation，使用不规范的符号</td><td>A</td><td>-2 分</td><td>符号规范性是数学写作的基本要求</td></tr>
+<tr><td>能正确陈述论文与 Adams vanishing line 的关系</td><td>D</td><td>+3 分</td><td>Adams $v_1$-周期定理给出了高 Adams 过滤处的 vanishing line，新无限族的发现意味着对这一图景的扩展</td></tr>
+</tbody>
+</table>
+
+<p>关于边界条件的进一步说明：论文的方法论虽然在模 2 的 2-局部设定下取得了显著成果，但其 applicability 受到以下因素的限制。第一，motivic Steenrod 代数在 $\mathbb{F}_2$ 上的结构虽然相对清晰（由 $\xi_i$ generators 和 $\tau$ 参数化），但在高维计算中 $\mathrm{Ext}$ 群的增长速度极快，使得 MANSS 的 $E_2$ 页在实际计算中面临巨大的代数复杂性。第二，motivic-to-classical 比较映射虽然提供了回推通道，但正如前文所述，微分的对应关系需要逐一验证，这在无限族的背景下尤其具有挑战性，因为需要验证无穷多个元素的一致性。第三，论文中建立的新无限族与已知的 Adams 谱序列结果（如 $v_1$-周期族、$v_2$-周期族等）之间的关系需要仔细分析，以避免重复发现或矛盾。学生在回答时应展示对这些边界条件的清醒认识，而非盲目乐观地推广论文结果。</p>
+
+<p>最后，评分时应注意区分"理解论文方法"与"能独立应用方法"两个层次。前者要求准确复述和解释论文的核心策略，后者要求在给定具体计算场景时能正确运用 motivic 框架。变式 1 和变式 2 的设计意图正是考核后一个层次。对于层级 4 的考核题，学生应同时达到两个层次的要求：既能准确理解论文的核心概念和策略，又能在具体计算场景中正确运用这些概念和策略。仅达到第一层次的学生，总分上限为 70 分；仅达到第二层次但概念理解有误的学生，总分上限为 60 分。两个层次均达到且边界条件分析清晰的学生，方可获得 85 分以上的高分。</p>
+
+<p>总结而言，本题的评分体系设计遵循以下原则：概念准确性优先于计算技巧，逻辑链完整性优先于局部正确性，边界意识优先于过度推广。这一设计旨在培养学生在球面稳定同伦群这一高度技术化的研究领域中的严谨思维习惯，确保学生不仅理解 Bhattacharya、Bobkova 和 Quigley (2024) 论文的具体成果，更能把握 motivic 同伦代数方法的方法论精髓及其适用范围。</p>

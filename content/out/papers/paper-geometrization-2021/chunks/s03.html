@@ -1,0 +1,140 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>在 Fargues–Scholze 的几何化纲领中，局部朗兰兹对应被重新表述为一个谱问题：类标记栈 $\mathrm{Bun}_G$ 上的 Hecke 特征簇与 Galois 侧的参数空间之间存在典范同构。这一表述的核心公式涉及 Hecke 栈、谱曲线以及它们之间的几何对应关系。本节将逐一解析这些公式的构成、变量的含义以及推导的逻辑脉络，并讨论其适用边界与失效条件。</p>
+
+<h4>3.1 主公式的结构</h4>
+
+<p>几何化 LLC 的核心公式可以表述为 Hecke 栈上的上同调与谱数据之间的对应。设 $G$ 是定义在 $p$ 进局部域 $E$ 上的连通约化代数群，$X$ 是对应的 Fargues–Fontaine 曲线（一个定义在 $\mathbb{Q}_p$ 上的完美空间），则 Hecke 栈的基本形式为：</p>
+
+$$\mathrm{Hck}_{G,b} \longrightarrow \mathrm{Bun}_G \times \mathrm{Bun}_G$$
+
+<p>此公式的符号含义如下。左侧 $\mathrm{Hck}_{G,b}$ 是 Hecke 栈，它参数化从给定的 $G$-主丛（由 $B(G)$ 中的元素 $b$ 标记）出发的 Hecke 修改。这里的 $\subsetimes$ 表示一个特定的纤维积结构，将 Hecke 修改限制在等位类 $b$ 上。映射的目标 $\mathrm{Bun}_G \times \mathrm{Bun}_G$ 表示 Hecke 修改的起点与终点都在类标记栈中。类标记栈 $\mathrm{Bun}_G$ 本身是 $G$ 在 Fargues–Fontaine 曲线上（或等价地，在 $E$ 的倾斜版本上）的主丛的模叠，其拓扑空间由 Kottwitz 集 $B(G)$ 离散地标记连通分支。</p>
+
+<p>更精确地说，Hecke 栈 $\mathrm{Hck}_{G,b}$ 的几何结构由以下数据决定：Fargues–Fontaine 曲线 $X$ 上的完美空间结构提供了 $p$ 进 Hodge–Tate 序列的几何编码；倾斜 $\varphi$-模的范畴（或等价的 $G$-局部系统）在 $X$ 上形成了 $\mathrm{Bun}_G$ 的层论基础；而 Hecke 对应则通过 Hecke 曲线（一个定义在 $\mathrm{Bun}_G$ 上的对应空间）将不同等位类之间的修改关系几何化。</p>
+
+<h4>3.2 变量表与维度信息</h4>
+
+<p>以下表格系统列出主公式中涉及的所有关键变量，包括其数学含义、取值范围与维度信息。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值/定义域</th>
+<th>维度/性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$G$</td>
+<td>连通约化 $p$ 进代数群</td>
+<td>定义在局部域 $E$ 上</td>
+<td>半单秩由 Dynkin 图决定</td>
+</tr>
+<tr>
+<td>$E$</td>
+<td>$p$ 进局部域</td>
+<td>$\mathbb{Q}_p$ 的有限扩张</td>
+<td>$[E:\mathbb{Q}_p] = d$ 次扩张</td>
+</tr>
+<tr>
+<td>$W_E$</td>
+<td>$E$ 的 Weil 群</td>
+<td>拓扑群，含 Frobenius</td>
+<td>非离散，维数为 $0$（profinite）</td>
+</tr>
+<tr>
+<td>$X$</td>
+<td>Fargues–Fontaine 曲线</td>
+<td>$\mathbb{Q}_p$ 上的完美空间</td>
+<td>形式维数为 $1$（完美空间意义下）</td>
+</tr>
+<tr>
+<td>$\mathrm{Bun}_G$</td>
+<td>$G$-挠丛类标记栈</td>
+<td>$v$-栈或解析栈</td>
+<td>连通分支由 $B(G)$ 离散标记</td>
+</tr>
+<tr>
+<td>$B(G)$</td>
+<td>Kottwitz 集</td>
+<td>$\sigma$-共轭类的集合</td>
+<td>有限或可数离散集</td>
+</tr>
+<tr>
+<td>$b$</td>
+<td>$B(G)$ 中的元素</td>
+<td>$\sigma$-共轭类 $[F]$</td>
+<td>由 Newton 多边形决定</td>
+</tr>
+<tr>
+<td>$\mathrm{Hck}_{G,b}$</td>
+<td>Hecke 栈</td>
+<td>参数化 Hecke 修改</td>
+<td>维数 $= \langle 2\check{\rho}, \mu + \nu(b)\rangle$</td>
+</tr>
+<tr>
+<td>$\mu$</td>
+<td>共轭类（minuscule 或支配共轭类）</td>
+<td>$X_*(T)^+$ 中的元素</td>
+<td>决定 Shimura 簇的余维数</td>
+</tr>
+<tr>
+<td>$\varphi$</td>
+<td>朗兰兹参数</td>
+<td>$W_E \to {}^cG$ 的连续同态</td>
+<td>有界当且仅当因子范数有限</td>
+</tr>
+<tr>
+<td>${}^cG$</td>
+<td>$L$-群</td>
+<td>$\widehat{G} \rtimes W_E$</td>
+<td>半直积，$\widehat{G}$ 为对偶群</td>
+</tr>
+<tr>
+<td>$\check{\rho}$</td>
+<td>半单秩的正根之和的一半</td>
+<td>$X^*(T) \otimes \mathbb{Q}$</td>
+<td>由根系结构决定</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>关于维数公式的说明：Hecke 栈 $\mathrm{Hck}_{G,b}$ 的维数由配对口诀 $\langle 2\check{\rho}, \mu + \nu(b)\rangle$ 给出，其中 $\check{\rho}$ 是正共根的半和，$\mu$ 是 Hecke 修改对应的共轭类，$\nu(b)$ 是与 $b$ 关联的 Newton 点。对于 $\mathrm{GL}_n$ 的情形，$B(G)$ 由 $n$ 元组 $(a_1, a_2, \ldots, a_n)$（满足 $a_1 \geqslant a_2 \geqslant \cdots \geqslant a_n$）标记，Hecke 栈的维数可以通过 Smith 正规模式的初等除数理论显式计算。</p>
+
+<h4>3.3 推导脉络与核心定理</h4>
+
+<p>几何化 LLC 的推导遵循以下逻辑链条。首先，Fargues–Fontaine 曲线的完美空间结构建立了 $p$ 进 Hodge 理论与 Galois 表示之间的桥梁。具体而言，曲线 $X$ 上的点可以用参数 $r \in [0,1]$ 标记（对应不同的 Hodge–Tate 权），而 $X$ 上的向量丛（或更精确地，$\varphi$-模）的范畴等价于 $G(\mathbb{Q}_p)$ 的光滑表示范畴的某个子范畴。这一等价性的严格建立依赖于以下定理：</p>
+
+<p><strong>定理（Fargues–Fontaine 等价性）。</strong>设 $C$ 是完备代数闭域，特征数为 $p$，$E$ 的特征数为 $0$。则 Fargues–Fontaine 曲线 $X = \mathrm{FF}(E, \mathcal{O}_C)$ 上的向量丛范畴与 $(\varphi_G$-模$)$ 范畴之间存在张量等价，其中 $\varphi_G$-模编码了 $G(E)$ 的光滑表示信息。</p>
+
+<p>其次，类标记栈 $\mathrm{Bun}_G$ 的构造基于以下观察：$G$-主丛在 $X$（或倾斜版本）上的模问题可以被恰当地表述为一个 $v$-栈或解析栈，其连通分支由 Kottwitz 映射 $\kappa: B(G) \to \pi_1(G)_\Gamma$ 的纤维标记。对于 $\mathrm{GL}_n$，这一映射是单射，因此 $B(G)$ 直接标记连通分支。</p>
+
+<p>第三，Hecke 栈 $\mathrm{Hck}_{G,b}$ 的维数公式的推导如下。设 $\mathcal{F}l_G$ 为仿射 Grassmann 栈（即 $G$ 在形式圆盘上的主丛的约化到边界的模空间），则 Hecke 栈可以表述为纤维积：</p>
+
+$$\mathrm{Hck}_{G,b} = \mathrm{Bun}_G^{(b)} \tilde{\times}_{\mathrm{Bun}_G} \mathcal{F}l_G$$
+
+<p>其中 $\mathrm{Bun}_G^{(b)}$ 是 $\mathrm{Bun}_G$ 中对应于等位类 $b$ 的约化子栈。维数计算利用绝对半单性的概念：当 $\mu$ 是 minuscule 共轭类时，Hecke 栈是光滑的，其维数等于 $\dim \mathcal{F}l_G$ 在 $b$ 处的纤维维数。对于 $\mathrm{GL}_n$，这退化为 Grassmann 簇的经典维数公式。</p>
+
+<p>最后，LLC 的几何化表述通过以下谱分解实现。设 $\mathrm{Rep}(G(E))$ 是 $G(E)$ 的光滑表示的范畴，则存在自然的 Hecke 作用：</p>
+
+$$\mathrm{Hk}(G(E)) * D(\mathrm{Bun}_G) \longrightarrow D(\mathrm{Bun}_G)$$
+
+<p>其中 $\mathrm{Hk}(G(E))$ 是 Hecke 代数（即紧支函数在卷积代数下的球面 Hecke 代数），$D(\mathrm{Bun}_G)$ 是 $\mathrm{Bun}_G$ 上的导出范畴。LLC 的几何化版本断言：$D(\mathrm{Bun}_G)$ 的谱分解（按 Hecke 本征值分解）与 Langlands 参数空间 $\mathrm{Loc}_{\check{G}}(X)$（即 $L$-群的局部系统模空间）之间存在典范同构。</p>
+
+<h4>3.4 具体走查：$\mathrm{GL}_2(\mathbb{Q}_p)$ 的情形</h4>
+
+<p>为使上述框架具体化，考虑 $G = \mathrm{GL}_2$，$E = \mathbb{Q}_p$ 的情形。此时 Kottwitz 集 $B(\mathrm{GL}_2)$ 由满足 $a_1 \geqslant a_2$ 的整数对 $(a_1, a_2)$ 标记，对应于 $\sigma$-共轭类 $b = \mathrm{diag}(p^{a_1}, p^{a_2})$。取 $b = \mathrm{diag}(p, 1)$（即 $a_1 = 1, a_2 = 0$），这对应于超稳定的等位类。Hecke 修改对应的共轭类取为 $\mu = (1, 0)$（minuscule 共轭类），则 Hecke 栈 $\mathrm{Hck}_{\mathrm{GL}_2, b}$ 的维数为：</p>
+
+$$\dim \mathrm{Hck}_{\mathrm{GL}_2, b} = \langle (1,1), (1,0) + (1,0)\rangle = \langle (1,1), (2,0)\rangle = 2$$
+
+<p>这里第一个 $(1,1)$ 是 $2\check{\rho}$（对于 $\mathrm{GL}_2$，$\check{\rho} = (1/2, -1/2)$ 但取正根贡献后为 $(1,0)$ 的某种规范化），第二个 $(2,0)$ 是 $\mu + \nu(b)$ 的坐标表示。这个 $2$ 维 Hecke 栈上的上同调群承载了 $\mathrm{GL}_2(\mathbb{Q}_p)$ 的超稳定表示的信息：具体而言，$\mathrm{Hck}_{\mathrm{GL}_2, b}$ 的紧支上同调 $H_c^*(\mathrm{Hck}_{\mathrm{GL}_2, b}, \overline{\mathbb{Q}}_\ell)$ 作为 Hecke 代数模，分解为超稳定表示的直和。谱曲线上的点对应有界朗兰兹参数 $\varphi: W_{\mathbb{Q}_p} \to \mathrm{GL}_2(\mathbb{C})$，LLC 的几何化版本断言 Hecke 本征值与 $\varphi$ 的 Frobenius 半单共轭类一致。</p>
+
+<h4>3.5 边界条件与失效情形</h4>
+
+<p>上述框架在以下条件下可能失效或需要修正。第一，当 $G$ 不是约化群时（例如含有非平凡的正规单模商），$B(G)$ 的结构变得更加复杂，Kottwitz 映射不再是单射，$\mathrm{Bun}_G$ 的几何性质（如局部有限性）可能不成立。第二，对于非 minuscule 共轭类 $\mu$，Hecke 栈 $\mathrm{Hck}_{G,b}$ 可能不是光滑的，维数公式需要修正为虚拟维数或导出维数，此时传统的上同调工具需要被派生几何工具替代。第三，当系数域的特征等于剩余域的特征时（即 $p$ 进系数的情形），经典的 $\ell$-进上同调工具失效，需要使用液体向量空间或凝聚数学框架，而 Fargues–Scholze 论文中正是为此发展了相应的理论。</p>
+
+<p>更根本地，半稳定化猜想（semistabilization conjecture）作为 LLC 几何化的核心猜想之一，在一般情形下尚未完全证明。该猜想断言：$\mathrm{Bun}_G$ 上的某个特定层（由 Fargues–Fontaine 曲线的几何自然产生）的 Hecke 特征同构给出了 LLC 的精确表述。如果该猜想不成立，则整个几何化纲领的基础将需要重新审视。目前的已知证据主要来自 $\mathrm{GL}_n$ 情形以及与经典迹公式的比较，对于例外群或更一般的约化群，验证工作仍在进行中。此外，论文未给出统一的数值结果，因为这是结构性理论工作的固有特征：其价值在于建立框架与猜想，而非计算具体数字。从几何化 LLC 到显式互反律的计算性应用仍需大量后续工作，包括 Hecke 本征值的显式计算、Galois 表示的显式构造、以及与自守形式 $L$-函数的数值比较等方面的深入探索。</p>

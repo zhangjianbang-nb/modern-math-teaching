@@ -1,0 +1,149 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>Caraiani 与 Newton 论文的终极目标可以浓缩为一个代数几何命题：在适当的条件下，Galois 变形环与 Hecke 代数之间存在同构。这个同构一旦建立，就意味着每一个满足特定变形条件的 Galois 表示都来自某个自守形式，即椭圆曲线是模的。本节将逐步拆解这一主公式中每个符号的含义，交代其推导脉络，并明确指出在哪些条件下该公式将失效。</p>
+
+<h4>3.1 主公式的精确陈述</h4>
+
+<p>论文的核心结论可以表述为如下定理（简化陈述）：</p>
+
+<p><strong>定理（模性提升，简化版）.</strong> 设 $K$ 是虚二次域，$E/K$ 是椭圆曲线，$p$ 是满足适当条件的素数。令 $\bar{\rho}: G_K \to \mathrm{GL}_2(\mathbb{F}_p)$ 为 $E$ 的 $p$-挠 Galois 表示的半简化版本。则存在 Taylor–Wiles 辅助数据（辅助素理想集 $Q$ 与辅助素数集 $S_Q$），使得对提升后的变形环 $R_{\bar{\rho}}^{\mathrm{tw}}$ 与对应的 Hecke 代数 $\mathbb{T}^{\mathrm{tw}}$，有同构：</p>
+
+$$\mathrm{Spec}\, R_{\bar{\rho}}^{\mathrm{tw}} \xrightarrow{\sim} \mathrm{Spec}\, \mathbb{T}^{\mathrm{tw}}$$
+
+<p>这个公式的含义是：变形环的素谱与 Hecke 代数的素谱完全一致。由于 $\mathbb{T}^{\mathrm{tw}}$ 的参数化对象是自守形式（具体地，是权为 2、适当能级的 Hilbert 模形式），而 $R_{\bar{\rho}}^{\mathrm{tw}}$ 的参数化对象是满足特定局部条件的 Galois 表示的提升，因此该同构直接推出 $\bar{\rho}$ 可以提升到特征零，即 $E$ 是模的。</p>
+
+<h4>3.2 变量表与符号解释</h4>
+
+<p>下面逐一解释主公式中出现的所有变量与符号。理解这些对象的精确定义是把握整个论证的前提。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值范围与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$K$</td>
+<td>虚二次域</td>
+<td>$K = \mathbb{Q}(\sqrt{-d})$，$d$ 为正无平方因子整数；$K$ 无实嵌入</td>
+</tr>
+<tr>
+<td>$E$</td>
+<td>定义在 $K$ 上的椭圆曲线</td>
+<td>Weierstrass 模型系数在 $K$ 中；要求 $j$-不变量有限</td>
+</tr>
+<tr>
+<td>$p$</td>
+<td>辅助素数</td>
+<td>奇素数；通常要求 $p > 2$ 且 $E$ 在 $p$ 处有好约化或乘性约化</td>
+</tr>
+<tr>
+<td>$\bar{\rho}$</td>
+<td>残数 Galois 表示</td>
+<td>$\bar{\rho}: G_K \to \mathrm{GL}_2(\mathbb{F}_p)$，来自 $E[p]$ 的 Galois 作用（或 $E[p^{\infty}]$ 的约化）</td>
+</tr>
+<tr>
+<td>$G_K$</td>
+<td>绝对 Galois 群</td>
+<td>$G_K = \mathrm{Gal}(\bar{K}/K)$，$\bar{K}$ 为 $K$ 的代数闭包</td>
+</tr>
+<tr>
+<td>$R_{\bar{\rho}}$</td>
+<td>Galois 变形环（万能表示环）</td>
+<td>表示变形问题的泛对象；参数化 $\bar{\rho}$ 的所有满足特定条件的提升</td>
+</tr>
+<tr>
+<td>$R_{\bar{\rho}}^{\mathrm{tw}}$</td>
+<td>Taylor–Wiles 提升后的变形环</td>
+<td>在 $R_{\bar{\rho}}$ 基础上加入辅助素理想处的条件后得到的商环</td>
+</tr>
+<tr>
+<td>$\mathbb{T}$</td>
+<td>Hecke 代数</td>
+<td>作用于权 2、水平与 $E$ 的导子匹配的 Hilbert 模形式空间的 Hecke 算子代数</td>
+</tr>
+<tr>
+<td>$\mathbb{T}^{\mathrm{tw}}$</td>
+<td>Taylor–Wiles 提升后的 Hecke 代数</td>
+<td>在 $\mathbb{T}$ 基础上考虑辅助能级处的新结构后得到的代数</td>
+</tr>
+<tr>
+<td>$Q_i$</td>
+<td>Taylor–Wiles 辅助素理想</td>
+<td>$K$ 中的素理想，满足 $N(Q_i) \equiv 1 \pmod{p}$，用于改变变形问题的局部条件</td>
+</tr>
+<tr>
+<td>$S_Q$</td>
+<td>辅助素数集</td>
+<td>$|S_Q| = q$（$q$ 为辅助素理想个数），使得 $\mathbb{T}^{\mathrm{tw}}$ 与 $R_{\bar{\rho}}^{\mathrm{tw}}$ 均为 $\mathcal{O}$-代数，$\mathcal{O} = \mathcal{O}[\zeta_{p^{aq}}]$</td>
+</tr>
+<tr>
+<td>$d$</td>
+<td>虚二次域的判别参数</td>
+<td>$d$ 为正无平方因子整数；$K$ 的判别式为 $-d$（若 $d \equiv 1 \pmod{4}$）或 $-4d$</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>3.3 推导脉络：从 Galois 表示到模性</h4>
+
+<p>整个推导可以分解为以下几个关键步骤，每一步都对应论文中的一个技术章节。</p>
+
+<p><strong>第一步：建立 Galois 变形问题。</strong> 给定残数表示 $\bar{\rho}: G_K \to \mathrm{GL}_2(\mathbb{F}_p)$，定义变形函子 $D_{\bar{\rho}}$：对任意有限局部环 $\Lambda$（余核为 $\mathbb{F}_p$-模），$D_{\bar{\rho}}(\Lambda)$ 由以下提升组成：连续群同态 $\rho: G_K \to \mathrm{GL}_2(\Lambda)$，满足 $\rho \equiv \bar{\rho} \pmod{\mathfrak{m}_\Lambda}$，且在每个有限素位 $v$ 处满足特定的局部变形条件（如半稳定、Steinberg 或上同调三角条件，具体取决于 $E$ 在 $v$ 处的约化类型）。这个变形函子的表示对象（若存在）就是变形环 $R_{\bar{\rho}}$。</p>
+
+<p><strong>第二步：构造 Hecke 代数。</strong> 设 $U^p \subset \mathrm{GL}_2(\mathbb{A}_K^{\infty,p})$ 为适当水平的开紧子群，$S_2(U^p, \mathcal{O})_\mathfrak{m}$ 为模 $p^a$ 的 Hilbert 模形式的局部化空间（$\mathfrak{m}$ 为极大理想，与 $\bar{\rho}$ 的迹和行列式匹配）。Hecke 代数 $\mathbb{T}$ 定义为作用于该空间的 Hecke 算子生成的 $\mathcal{O}$-代数。</p>
+
+<p><strong>第三步：构造 patching 数据。</strong> 这是 Caraiani–Newton 方法的核心创新所在。在经典 Taylor–Wiles 方法中（适用于全实域 $F$），需要选取 $q$ 个辅助素理想 $Q_1, \ldots, Q_q$ 使得 $N(Q_i) \equiv 1 \pmod{p}$，并利用全实域上每个实嵌入处的上同调消失性质来保证 patching 过程中的关键维数等式。在虚二次域 $K$ 上，由于不存在实嵌入，这一上同调消失论证失效。</p>
+
+<p> Caraiani–Newton 的解决方案是：利用 $K$ 的复共轭对称性（$K$ 上每个素位 $v$ 对应一个共轭素位 $\bar{v}$），构造一种新的 patching 框架。具体而言，他们引入了 $p$-adic Hodge 理论中的局部信息来替代全局实嵌入提供的上同调消失。这使得 patching 论证中的关键维数比较可以在没有实嵌入的条件下完成。</p>
+
+<p><strong>第四步：维数比较与同构建立。</strong> 定义 Taylor–Wiles 提升后的变形环 $R_{\bar{\rho}}^{\mathrm{tw}}$ 和 Hecke 代数 $\mathbb{T}^{\mathrm{tw}}$，均为 $\mathcal{O}[[x_1, \ldots, x_n]]$ 上的有限生成模。论文证明了以下关键维数等式（在虚二次域设定下的修正版本）：</p>
+
+$$\dim_{\mathcal{O}} R_{\bar{\rho}}^{\mathrm{tw}} / \mathfrak{a} = \dim_{\mathcal{O}} \mathbb{T}^{\mathrm{tw}} / \mathfrak{a}$$
+
+<p>其中 $\mathfrak{a}$ 是由辅助变量生成的理想。这个等式的左侧来自变形理论（计算满足变形条件的 Galois 表示提升空间的维数），右侧来自自守形式理论（计算 Hecke 代数商的维数）。维数匹配的证明依赖于 Euler 特征公式在虚二次域上的修正版本，其中需要仔细处理无穷位（即复嵌入）处的贡献——这正是与全实域情形的根本差异所在。</p>
+
+<p><strong>第五步：应用 patching 得到同构。</strong> 利用 Patching 函子（在 Commutative Algebra 中称为 "Taylor–Wiles patching"），将上述维数等式提升为环同构。具体地，构造一个有限生成 $\mathcal{O}[[x_1, \ldots, x_n, y_1, \ldots, y_n]]$-模 $M_\infty$，使得 $M_\infty / (x_1, \ldots, x_n) M_\infty \cong R_{\bar{\rho}}^{\mathrm{tw}}$ 且 $M_\infty / (y_1, \ldots, y_n) M_\infty \cong \mathbb{T}^{\mathrm{tw}}$。当维数等式成立时，$M_\infty$ 在两个方向上都是自由的（或至少是 torsion-free 的），从而诱导 $R_{\bar{\rho}}^{\mathrm{tw}} \cong \mathbb{T}^{\mathrm{tw}}$。</p>
+
+<h4>3.4 虚二次域特有的技术困难</h4>
+
+<p>为了更清楚地理解 Caraiani–Newton 工作的技术难度，需要具体说明虚二次域上哪些经典论证会失效。</p>
+
+<p>在经典 Taylor–Wiles 框架中（以 $K = \mathbb{Q}$ 为例），变形环的 Krull 维数计算公式为：</p>
+
+$$\dim R_{\bar{\rho}} = 1 + \dim H^1_{f}(G_{\mathbb{Q}, S}, \mathrm{ad}^0 \bar{\rho}(1))^*$$
+
+<p>其中 $H^1_f$ 是 Selmer 群，$\mathrm{ad}^0 \bar{\rho}(1)$ 是 $\bar{\rho}$ 的伴随表示的扭。对于全实域，无穷位处的局部上同调群 $H^0(G_{\mathbb{R}}, \mathrm{ad}^0 \bar{\rho}(1))$ 和 $H^1(G_{\mathbb{R}}, \mathrm{ad}^0 \bar{\rho}(1))$ 的计算相对简单，因为 $\mathrm{Gal}(\mathbb{C}/\mathbb{R}) \cong \mathbb{Z}/2\mathbb{Z}$ 的结构使得 Taft 对偶性可以直接应用。</p>
+
+<p>对于虚二次域 $K = \mathbb{Q}(\sqrt{-d})$，无穷位只有一个复嵌入（up to 共轭），即 $K \otimes_{\mathbb{Q}} \mathbb{R} \cong \mathbb{C}$。此时无穷位处的 Galois 上同调 $H^i(G_{\mathbb{C}}, \cdot) = 0$（$i > 0$），这看似简化了问题，但实际上破坏了 Taylor–Wiles 方法中所需的"恰好缺失一个自由度"的微妙平衡。具体而言，在全实域中，每个实嵌入贡献一个约束条件，使得变形环的维数与 Hecke 代数的维数恰好匹配；而在虚二次域中，复嵌入不贡献这样的约束，导致维数等式不再自动成立，需要额外的修正项。</p>
+
+<p>Caraiani–Newton 的解决方案是引入一组额外的辅助条件（通过选取更多的辅助素理想 $Q_i$），这些条件在变形环侧增加了恰好所需的维数亏损，从而恢复维数匹配。这一策略的可行性依赖于虚二次域的类群结构和 Chebotarev 密度定理在虚二次域上的应用。</p>
+
+<h4>3.5 公式失效的条件</h4>
+
+<p>主公式 $\mathrm{Spec}\, R_{\bar{\rho}}^{\mathrm{tw}} \cong \mathrm{Spec}\, \mathbb{T}^{\mathrm{tw}}$ 并非在所有条件下都成立。以下是已知的失效情形：</p>
+
+<p><strong>条件一：残数表示的可约性。</strong> 若 $\bar{\rho}$ 是可约的（即 $\bar{\rho}$ 共轭于上三角形式），则变形环 $R_{\bar{\rho}}$ 的结构可能不是整的（irreducible 的），此时维数比较不再给出同构，而只能给出包含关系。论文要求在 $\bar{\rho}|_{G_{K(\zeta_p)}}$ 适当不可约的条件下才能应用 patching 论证。</p>
+
+<p><strong>条件二：辅助素理想的选取失败。</strong> Taylor–Wiles 方法需要存在足够多的素理想 $Q$ 使得 $N(Q) \equiv 1 \pmod{p}$ 且 $\bar{\rho}(\mathrm{Frob}_Q)$ 无特征值 1。虽然 Chebotarev 密度定理保证了这类素理想的存在性，但在某些小的 $p$ 值和判别式 $d$ 的组合下，可用的辅助素理想可能不足以完成 patching。论文未给出统一数值来界定这一限制的具体边界。</p>
+
+<p><strong>条件三：$p$-adic 完备化后的 torsion 问题。</strong> 即使维数等式成立，若 $R_{\bar{\rho}}^{\mathrm{tw}}$ 或 $\mathbb{T}^{\mathrm{tw}}$ 存在非平凡的 torsion 子模，则从维数匹配到同构的推导步骤可能失效。论文通过仔细分析 patching 模的结构来控制这一风险，但在极端情况下（如 $E$ 具有额外的自同态或异常约化类型），torsion 问题可能需要单独处理。</p>
+
+<p><strong>条件四：非半稳定约化的处理。</strong> 若椭圆曲线 $E$ 在某个素位处具有加性坏约化（additive bad reduction），则对应的局部变形条件更为复杂，标准的 Taylor–Wiles patching 框架可能不直接适用。Caraiani–Newton 论文中对此类情形的处理需要额外的局部-全局兼容性分析。</p>
+
+<h4>3.6 具体示例：$K = \mathbb{Q}(i)$ 上的情形</h4>
+
+<p>以一个具体例子说明上述框架的实际运作。设 $K = \mathbb{Q}(i)$（即 $d = 1$，判别式为 $-4$），考虑椭圆曲线 $E: y^2 = x^3 - x$ 在 $K$ 上的基扩展。该曲线在 $\mathbb{Q}$ 上已有定义，具有导子 32，在 $K$ 上的基扩展可能获得额外的约化类型变化。</p>
+
+<p>取 $p = 5$。$E[5]$ 的 Galois 表示 $\bar{\rho}: G_K \to \mathrm{GL}_2(\mathbb{F}_5)$ 的像取决于 5-挠域的结构。在 $K = \mathbb{Q}(i)$ 中，素数 5 分裂为 $(1+2i)(1-2i)$，因此 $E$ 在 5 处有好约化。此时 $\bar{\rho}$ 在分歧素位处的局部行为是 unramified 的（或至多 tame ramified），变形条件相对简单。</p>
+
+<p>为完成 patching，需要选取辅助素理想 $Q_1, Q_2 \subset \mathcal{O}_K = \mathbb{Z}[i]$ 使得 $N(Q_i) \equiv 1 \pmod{5}$。例如，$Q_1 = (3 + i)$（范数为 10，不满足条件），但 $(2 + i)$ 的范数为 5（也不满足）。实际上需要找范数为 $1 \pmod{5}$ 的素理想，如范数为 11 的素理想（若存在）或范数为 6 的（但 6 不是素数）。在 $\mathbb{Z}[i]$ 中，范数为 $11$ 的素理想存在（因为 $11 \equiv 3 \pmod{4}$ 不分裂，所以不存在范数为 11 的素理想——$11$ 在 $\mathbb{Z}[i]$ 中是 inert 的）。范数为 $13$ 的素理想存在（$13 \equiv 1 \pmod{4}$，分裂为 $(3+2i)(3-2i)$），且 $13 \equiv 3 \pmod{5}$，不满足 $N(Q) \equiv 1 \pmod{5}$。范数为 21 的？21 不是素数。范数为 31 的？$31 \equiv 3 \pmod{4}$，inert，不存在范数为 31 的素理想。范数为 41 的素理想存在（$41 \equiv 1 \pmod{4}$），且 $41 \equiv 1 \pmod{5}$，满足条件！因此可取 $Q_1$ 为范数 41 的素理想（如 $(5+4i)$，范数 $= 41$）。类似地可以选取 $Q_2$。</p>
+
+<p>有了这些辅助素理想后，Caraiani–Newton 的框架保证了相应的变形环 $R_{\bar{\rho}}^{\mathrm{tw}}$ 与 Hecke 代数 $\mathbb{T}^{\mathrm{tw}}$ 之间的同构成立，从而证明 $E$ 在 $K = \mathbb{Q}(i)$ 上是模的——即 $E$ 对应的 Galois 表示来自 $\Gamma_1(\mathfrak{n})$ 的 Hilbert 模形式，其中 $\mathfrak{n}$ 是 $E$ 在 $K$ 上的导子。</p>
+
+<p>综上所述，主公式 $\mathrm{Spec}\, R_{\bar{\rho}}^{\mathrm{tw}} \cong \mathrm{Spec}\, \mathbb{T}^{\mathrm{tw}}$ 的成立依赖于一组精心协调的条件：残数表示在辅助扩张上的不可约性、足够多满足范数条件的辅助素理想的存在性、以及 patching 模的 torsion-free 性质。Caraiani–Newton 的核心贡献在于证明了这些条件在虚二次域上可以被同时满足，从而首次将 Taylor–Wiles 方法的成功应用从全实域推广到了虚二次域，为模性提升在非全实域上的后续发展奠定了坚实的技术基础。</p>

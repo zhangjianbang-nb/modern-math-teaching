@@ -1,0 +1,123 @@
+<h3>问题与边界</h3>
+
+<p>本节精确界定伽罗瓦变形环算法所回答的问题、其输入与输出的类型、以及该方法在何种条件下失效。变形环的核心目标可以一句话概括：给定一个模 $p$ 的不可约表示 $\bar\rho$，构造一个完整的局部 Noether 环 $R$，使得 $R$ 上的万有变形恰好参数化所有满足预定条件 $\mathcal{D}$ 的提升。更根本地，将该环与自守形式侧的 Hecke 代数局部环 $\mathbb{T}$ 等同，从而将伽罗瓦表示的算术问题转化为交换代数的环论问题。</p>
+
+<h4>一、精确问题陈述</h4>
+
+<p>设 $p$ 为奇素数，$G_{\mathbb{Q}} = \operatorname{Gal}(\overline{\mathbb{Q}}/\mathbb{Q})$ 为绝对 Galois 群。给定一个连续不可约表示</p>
+
+$$\bar\rho: G_{\mathbb{Q}} \longrightarrow \operatorname{GL}_2(\mathbb{F}_p)$$
+
+<p>我们的问题是：在所有提升到 $\mathcal{O}$-代数上的连续表示 $\rho: G_{\mathbb{Q}} \to \operatorname{GL}_2(A)$（其中 $A$ 为拓扑完整局部 Noether $\mathcal{O}$-代数，$\mathcal{O}$ 为 $\mathbb{Z}_p$ 的有限扩张，$\rho \mod \mathfrak{m}_A = \bar\rho$）中，满足一组固定条件 $\mathcal{D}$ 的那些提升，是否存在一个泛对象——即一个完整的局部 $\mathcal{O}$-代数 $R_{\mathcal{D}}$ 和一个万有表示 $\rho^{\mathrm{univ}}: G_{\mathbb{Q}} \to \operatorname{GL}_2(R_{\mathcal{D}})$——使得对任何满足条件的提升 $\rho: G_{\mathbb{Q}} \to \operatorname{GL}_2(A)$，都存在唯一的连续 $\mathcal{O}$-代数同态 $\phi: R_{\mathcal{D}} \to A$ 使得 $\rho = \phi \circ \rho^{\mathrm{univ}}$？</p>
+
+<p>这里条件集合 $\mathcal{D}$ 通常包含以下三个组成部分：</p>
+
+<p><strong>(1) 行列式条件。</strong>要求 $\det\rho = \chi_{\mathrm{cyc}}^k \cdot \epsilon$，其中 $\chi_{\mathrm{cyc}}$ 为 $p$-adic 分支特征标，$k$ 为某个固定整数，$\epsilon$ 为有限阶特征标。这实际上将变形限制在 $\operatorname{GL}_2$ 的行列式为给定特征的子问题上。</p>
+
+<p><strong>(2) 在 $p$ 处的局部条件。</strong>这取决于具体的应用场景。在半稳定情形下，要求 $\rho|_{G_{\mathbb{Q}_p}}$ 是半稳定表示（在 Fontaine 的意义下），这对应于变形环的 $p$-adic Hodge 理论约束。在更精细的条件下（如 Wiles 的原始工作），使用的是有限平坦性（finite flatness）条件。</p>
+
+<p><strong>(3) 在有限集 $S$ 之外的最小分支条件。</strong>对所有不在有限集 $S$ 中的素数 $l$，要求 $\rho|_{I_l}$（$I_l$ 为惯性群）在某种意义下是"最小的"，即 $\rho$ 在 $l$ 处是无分支的或仅有最少的分支。这通常表述为要求变形落在由 $\bar\rho|_{I_l}$ 的不变子空间决定的特定局部条件 $\mathcal{L}_l$ 中。</p>
+
+<h4>二、输入与输出</h4>
+
+<table style="width:100%; border-collapse: collapse; margin: 1em 0;">
+<thead>
+<tr style="background-color: #f0f0f0;">
+<th style="border: 1px solid #ccc; padding: 8px; text-align: left;">项目</th>
+<th style="border: 1px solid #ccc; padding: 8px; text-align: left;">内容</th>
+<th style="border: 1px solid #ccc; padding: 8px; text-align: left;">类型与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;"><strong>输入 1</strong></td>
+<td style="border: 1px solid #ccc; padding: 8px;">剩余表示 $\bar\rho: G_{\mathbb{Q}} \to \operatorname{GL}_2(\mathbb{F}_p)$</td>
+<td style="border: 1px solid #ccc; padding: 8px;">连续、不可约、绝对不可约（$\bar\rho$ 在 $\overline{\mathbb{F}_p}$ 上仍不可约）</td>
+</tr>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;"><strong>输入 2</strong></td>
+<td style="border: 1px solid #ccc; padding: 8px;">变形条件集合 $\mathcal{D}$</td>
+<td style="border: 1px solid #ccc; padding: 8px;">行列式条件 + $p$ 处局部条件 + 最小分支条件 $\{\mathcal{L}_l\}_{l \notin S}$</td>
+</tr>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;"><strong>输入 3</strong></td>
+<td style="border: 1px solid #ccc; padding: 8px;">与 $\bar\rho$ 同余的新形式 $f$</td>
+<td style="border: 1px solid #ccc; padding: 8px;">权重 $k \geq 2$，level $N$ 与 $\bar\rho$ 的 conductor 相容，$\bar\rho_{f, \mathfrak{m}_f} \cong \bar\rho$</td>
+</tr>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;"><strong>输出 1</strong></td>
+<td style="border: 1px solid #ccc; padding: 8px;">变形环 $R_{\mathcal{D}}$</td>
+<td style="border: 1px solid #ccc; padding: 8px;">完整局部 Noether $\mathcal{O}$-代数，$\mathcal{O}$ 为 $\mathbb{Z}_p$ 的有限扩张</td>
+</tr>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;"><strong>输出 2</strong></td>
+<td style="border: 1px solid #ccc; padding: 8px;">万有变形 $\rho^{\mathrm{univ}}$</td>
+<td style="border: 1px solid #ccc; padding: 8px;">$G_{\mathbb{Q}} \to \operatorname{GL}_2(R_{\mathcal{D}})$ 的连续表示，提升 $\bar\rho$ 并满足 $\mathcal{D}$</td>
+</tr>
+<tr>
+<td style="border: 1px solid #ccc; padding: 8px;"><strong>输出 3</strong></td>
+<td style="border: 1px solid #ccc; padding: 8px;">模性提升定理</td>
+<td style="border: 1px solid #ccc; padding: 8px;">同构 $R_{\mathcal{D}} \cong \mathbb{T}_{\mathfrak{m}_f}$，从而万有变形来自自守形式</td>
+</tr>
+</tbody>
+</table>
+
+<p>变形的切空间与阻塞空间由 Galois 上同调群控制。具体地，设 $\mathfrak{m}$ 为 $R_{\mathcal{D}}$ 的极大理想，则变形环的嵌入切空间满足</p>
+
+$$\mathfrak{m}/\mathfrak{m}^2 \cong \operatorname{Hom}_{\mathbb{F}_p}\left(H^1_{\mathcal{L}^*}(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho(1)),\; \mathbb{F}_p\right)$$
+
+<p>其中 $\operatorname{ad}^0\bar\rho$ 表示 $\bar\rho$ 的伴随表示的迹零部分，$(1)$ 表示 Twiste by $p$-adic 分支特征标，$H^1_{\mathcal{L}^*}$ 表示带有对偶局部条件的上同调群。类似地，阻塞空间的对偶为</p>
+
+$$H^2_{\mathcal{L}}(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho)^* \cong \mathfrak{m}\text{-adic obstruction space}$$
+
+<p>这两个上同调群的维数直接决定了变形环 $R_{\mathcal{D}}$ 在其切空间方向上的"宽度"和"厚度"：$\dim H^1$ 给出 Krull 维数的上界，$\dim H^2$ 给出阻塞（即变形不能无限延伸）的程度。</p>
+
+<h4>三、数字走查：以 $p=5$ 为例</h4>
+
+<p>为了将抽象框架落地，我们走一遍一个具体的数字案例。取 $\bar\rho$ 为以下表示的约化：</p>
+
+$$\bar\rho = \begin{pmatrix} \omega & * \\ 0 & 1 \end{pmatrix} \cdot \chi$$
+
+<p>其中 $\omega: G_{\mathbb{Q}} \to \mathbb{F}_5^{\times}$ 为 Teichmuller 特征标（阶为 4），$\chi$ 为某个有限阶特征标，$*$ 表示可能的非零上三角部分。假设 $\bar\rho$ 是绝对不可约的（即 $* \neq 0$），且其 conductor 为 $N = 11$。</p>
+
+<p><strong>步骤 1：计算伴随表示的维数。</strong>$\operatorname{ad}^0\bar\rho$ 是 $\operatorname{GL}_2(\mathbb{F}_5)$ 的伴随作用的迹零部分，作为 $\mathbb{F}_5$-向量空间，其维数为 $4 - 1 = 3$。因此 $\operatorname{ad}^0\bar\rho$ 是 3 维 $\mathbb{F}_5[G_{\mathbb{Q}}]$-模。</p>
+
+<p><strong>步骤 2：全局 Euler 特征公式。</strong>对于 $S$ 包含所有坏素数（此处为 $S = \{5, 11, \infty\}$），全局 Euler 特征公式给出</p>
+
+$$\frac{|H^1(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho)|}{|H^0(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho)| \cdot |H^2(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho)|} = \prod_{l \in S} \frac{1}{|\operatorname{ad}^0\bar\rho(I_l)^{G_{\mathbb{Q}_l}}|} \cdot \dim(\operatorname{ad}^0\bar\rho)^{[ \mathbb{Q}(\mu_l): \mathbb{Q}_l ]}$$
+
+<p>更具体地，若 $\bar\rho$ 在 5 处是普通（ordinary）的且 Teichmuller 特征标非平凡，则局部条件 $\mathcal{L}_5$ 选取 $H^1(G_{\mathbb{Q}_5}, \operatorname{ad}^0\bar\rho)$ 的一个 3 维子空间（在 Twiste 后），使得 $\dim H^0(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho(1)) = 0$（由不可约性保证），$\dim H^0(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho) = 0$（同样由不可约性），$\dim H^2(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho) = 0$（由 Poitou–Tate 对偶性和局部条件的选取保证）。此时 Euler 特征公式给出</p>
+
+$$\dim H^1(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho(1)) - \dim H^0 - \dim H^2 = \text{Euler 示性数}$$
+
+<p>在适当条件下，计算给出 $\dim H^1_{\mathcal{L}}(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho(1)) = 1$，这意味着变形环 $R_{\mathcal{D}}$ 的 Krull 维数为 1，且阻塞空间消失。这正是 Taylor–Wiles 方法能够工作的典型情形：变形环是一维的完整局部环，与 Hecke 代数的维数匹配。</p>
+
+<p><strong>步骤 3：Hecke 代数侧。</strong>取权重 $k=2$、level $\Gamma_1(11)$ 的新形式空间 $S_2(\Gamma_1(11))$。该空间维数为 2，由两个 Galois 轨道对应的 Hecke 特征组成。选取与 $\bar\rho$ 同余的新形式 $f$（对应椭圆曲线 $X_0(11)$，即 conductor 为 11 的唯一椭圆曲线），其 Hecke 特征值生成 $\mathbb{Z}_5$ 的一个扩张。局部化 Hecke 代数 $\mathbb{T}_{\mathfrak{m}_f}$ 在极大理想 $\mathfrak{m}_f$（对应 $\bar\rho$ 的同余类）处的局部化是 $\mathbb{Z}_5$ 上的完整局部环，Krull 维数为 1。</p>
+
+<p><strong>步骤 4：$R = \mathbb{T}$ 的建立。</strong>自然映射 $R_{\mathcal{D}} \to \mathbb{T}_{\mathfrak{m}_f}$ 是满射（由 $\bar\rho$ 的模性保证）。两侧的 Krull 维数均为 1，阻塞空间均为零，因此该满射是同构。由此得到：所有满足条件 $\mathcal{D}$ 的提升都来自自守形式，即模性提升定理成立。</p>
+
+<h4>四、失效条件与适用边界</h4>
+
+<p>变形环方法并非在所有情形下都能给出 $R = \mathbb{T}$ 的结论。以下是主要的失效模式：</p>
+
+<p><strong>失效模式 1：阻塞空间非零且不可消除。</strong>Taylor–Wiles 方法的核心技术是通过引入辅助素数集合 $Q$（称为 Taylor–Wiles primes）来修改变形条件，使得修改后的变形环的阻塞空间消失。这要求对于每个素数 $q \in Q$，$\bar\rho(\operatorname{Frob}_q)$ 的特征值 1 的特征空间维数为 1，且 $q \equiv 1 \pmod{p}$。当 $p$ 很小（如 $p = 2$ 或 $p = 3$）时，满足这些条件的辅助素数可能不足够多，导致阻塞空间无法完全消除。具体而言，若 $\dim H^2_{\mathcal{L}}(G_{\mathbb{Q},S}, \operatorname{ad}^0\bar\rho) > 0$ 且没有足够的 Taylor–Wiles primes 来"消耗"这个阻塞，则 Taylor–Wiles 方法失效，$R = \mathbb{T}$ 的证明无法完成。</p>
+
+<p><strong>失效模式 2：残数域缺乏足够的范形式。</strong>在 Taylor–Wiles 的原始方法中，需要一个"数值相等"（numeraires）条件：即对于变形环的某个特定商环，其特殊纤维的维数与 Hecke 代数的特殊纤维维数相等。这要求残数域 $\mathcal{O}/\mathfrak{p}$ 上具有足够多的满足特定条件的素理想。当 $p$ 较小或 $\mathcal{O}$ 的分歧度较大时，这一条件可能不满足。</p>
+
+<p><strong>失效模式 3：高维情形（$n \geq 4$）的理论空白。</strong>对于 $\operatorname{GL}_n$（$n \geq 4$）的伽罗瓦表示，Taylor–Wiles 方法的推广面临根本困难。主要障碍在于：(a) 变形环的正则性（即 $R$ 是否为正则局部环）的证明需要深刻的 $p$-adic Hodge 理论输入，而目前对 $\operatorname{GL}_n$（$n \geq 4$）的 Potie 定理和 Breuil–Kisin 模理论尚不完备；(b) 自守侧的 Hecke 代数的局部结构在 $n \geq 3$ 时已经非常复杂，缺乏对 $\mathbb{T}_{\mathfrak{m}}$ 的精确维数估计的通用工具。论文未给出统一数值来量化这些困难。</p>
+
+<p><strong>失效模式 4：变形条件 $\mathcal{D}$ 不相容。</strong>如果所选的变形条件集合 $\mathcal{D}$ 本身不相容——即不存在任何满足 $\mathcal{D}$ 的提升——则变形环 $R_{\mathcal{D}} = 0$（零环），整个框架退化。一个典型的例子是：行列式条件与 $p$ 处的局部条件不兼容，或者最小分支条件与所需的自守形式的 conductor 不匹配。</p>
+
+<p><strong>失效模式 5：$\bar\rho$ 的可约性。</strong>变形环理论的基本假设是 $\bar\rho$ 绝对不可约。若 $\bar\rho$ 可约，则变形函子不再是可表函子的（在通常意义下），变形环的结构更加复杂，需要考虑约化变形的过滤结构。在这种情况下，Mazur  introduced 了"广义变形环"的概念，但 Taylor–Wiles 方法的直接应用不再有效。</p>
+
+<h4>五、与相邻问题的分界</h4>
+
+<p>变形环方法与以下相邻问题有明确分界：</p>
+
+<p><strong>与 Iwasawa 理论的分界。</strong>Iwasawa 理论研究的是伽罗瓦群 $\mathbb{Z}_p$-扩张上的 Iwasawa 模的结构，关注的是特征理想在塔上的行为。变形环方法关注的是单个伽罗瓦表示的提升空间的结构。两者在 $p$-adic $L$-函数的构造上有交汇，但核心对象和方法论不同。</p>
+
+<p><strong>与 $p$-adic Hodge 理论的分界。</strong>$p$-adic Hodge 理论研究的是 $p$-adic Galois 表示的几何性质（如是否为半稳定、是否有限平坦），提供的是单个表示的局部信息。变形环方法将这些局部信息打包为变形条件，然后研究整体变形空间的几何。换言之，$p$-adic Hodge 理论提供"约束"，变形环方法研究"满足约束的空间"。</p>
+
+<p><strong>与几何 Langlands 对应的分界。</strong>几何 Langlands 对应（如 Fargues–Scholze 的工作）通过几何方法（如局部 Shimura 簇、Springer 纤维）建立 $p$-adic 伽罗瓦表示与自守表示之间的对应。变形环方法则是算术的、代数的，通过比较变形环与 Hecke 代数来建立对应。两者在最终目标上有重叠，但技术路径完全不同。</p>
+
+<p>总结而言，伽罗瓦变形环方法的适用范围可以精确刻画如下：它适用于 $\bar\rho$ 绝对不可约、变形条件 $\mathcal{D}$ 相容、阻塞空间可以通过 Taylor–Wiles primes 消除、且 $p$ 为奇素数（$p \geq 5$ 时最为顺利）的情形。在这些条件下，该方法不仅给出了变形环的存在性，还通过 $R = \mathbb{T}$ 的等同建立了模性提升定理，成为现代数论中连接伽罗瓦表示与自守形式的核心桥梁。超出这些边界的情形——特别是 $p = 2, 3$ 的小素数情形、$n \geq 4$ 的高维情形、以及 $\bar\rho$ 可约的情形——目前仍是活跃的研究前沿，需要新的理论工具来突破。</p>

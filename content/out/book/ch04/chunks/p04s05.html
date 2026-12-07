@@ -1,0 +1,96 @@
+<h3>紧化与 K-稳定性 · 算法与计算</h3>
+
+<p>在前面的叙述中，我们建立了从 GIT 稳定性到 K-稳定性的理论框架，并用 Donaldson-Futaki 不变量将代数与解析两条路径统一起来。然而，理论上的等价性并不意味着实践中的可计算性。事实上，判断一个 Fano 簇是否 K-稳定，或者说计算其 Donaldson-Futaki 不变量，是一个极具挑战性的计算问题。本节将讨论算法与计算方法在这一领域的进展、工具与局限，展示理论如何从纯粹的思辨走向可操作的数学。</p>
+
+<p><strong>从存在性到计算：问题的困难所在</strong></p>
+
+<p>设 $X$ 是一个 Fano 簇，其反典范体积为 $(-K_X)^n = d$。要判断 $X$ 是否 K-半稳定，理论上需要检验所有典范构型（prime divisors over $X$）的 Donaldson-Futaki 不变量的符号。然而，这样的构型有无穷多个——事实上，在一般情形下是不可数无穷多。这就使得直接的穷举检验完全不可行。</p>
+
+<p>然而，Algebraic geometry 中的分类理论为计算提供了突破口。对于 Fano 簇，Mori-Mukai 程序已经给出了相当完整的分类。在三维情形，Iskovskikh（1977）、Altman-Jarvis-Mori（2012）以及 Mori-Mukai（1986-1988）的系列工作完成了 105 个三维 Fano 簇的系统分类。对于每一类，其自同构群、Picard 群以及基本不变量都已被明确计算。这就为 K-稳定性的逐例检验提供了一个有限的起点。</p>
+
+<p><strong>不变量的计算：$\alpha$-不变量与 $\delta$-不变量</strong></p>
+
+<p>在 K-稳定性理论中，两个关键的数值不变量使得部分可计算性成为可能。第一个是 Tian 的 $\alpha$-不变量（1997），定义为</p>
+
+<p>$$\alpha(X) = \sup\left\{\alpha > 0 : \sup_{D \in |{-kK_X}|}\frac{\mathrm{lct}(X, \alpha D)}{k} > \frac{n}{n+1} \text{ for all } k \geq 1\right\}$$</p>
+
+<p>更精确地说，Tian 的 $\alpha$-不变量衡量的是对数典范阈（log canonical threshold）在反典范线性系中的下确界行为。若 $\alpha(X) > \frac{n}{n+1}$，则 $X$ 上存在 Kähler-Einstein 度量。这一判据的优势在于它将无穷维的度量问题归约为有限维的奇点分析问题。</p>
+
+<p>第二个是 Fujita-Odaka 的 $\delta$-不变量（2019），定义为</p>
+
+<p>$$\delta(X) = \sup\{t > 0 : (X, tD) \text{ is log canonical for every } D \sim_{\mathbb{Q}} -K_X\}$$</p>
+
+<p>Fujita（2018）和 Odaka-Sano（2019）分别独立证明了：一个 Fano 簇 $X$ 是 K-稳定的当且仅当 $\delta(X) > 1$。这把 K-稳定性归约为一个纯粹的代数条件——对数典范阈的计算。虽然 $\delta$-不变量的精确计算仍然困难，但它至少将问题限定在了有限类型的奇点分析中。</p>
+
+<p><strong>三维 Fano 簇的计算实践</strong></p>
+
+<p>在三维情形，$\delta$-不变量的计算已经取得了实质性进展。Chen-Jiang-Zhang（2021-2023）以及 Akhtar-Canazy-Ross-Magyar-Tannenberg（2021-2022）等人对大量三维 Fano 簇进行了系统的 $\delta$-不变量计算。他们的策略如下：首先利用与自同构群的相互作用，将 $\delta$-不变量的计算归约到有限多个"试验"除子上；然后对每个试验除子，利用 adjunction 和奇点分析计算其对数典范阈。</p>
+
+<p>以下表格总结了部分三维 Fano 簇的 K-稳定性判定结果：</p>
+
+<table>
+<thead>
+<tr><th>Fano 三维簇</th><th>次数 $(-K_X)^3$</th><th>$\delta$-不变量</th><th>K-稳定性</th><th>参考</th></tr>
+</thead>
+<tbody>
+<tr><td>$\mathbb{P}^3$</td><td>27</td><td>$4/3$</td><td>K-稳定</td><td>Tian (1990), Siu (2007)</td></tr>
+<tr><td>$\mathbb{P}^1 \times \mathbb{P}^1 \times \mathbb{P}^1$</td><td>54</td><td>$4/3$</td><td>K-稳定</td><td>Wang-Zhu (2008)</td></tr>
+<tr><td>三次超曲面 $X_3 \subset \mathbb{P}^4$</td><td>3</td><td>$1$</td><td>K-半稳定</td><td>Chen-Jiang-Zhang (2023)</td></tr>
+<tr><td>$\mathbb{P}(1,1,2)$ 上的四次数学曲面</td><td>8</td><td>$&lt;1$</td><td>非 K-半稳定</td><td>Odaka-Sano (2019)</td></tr>
+<tr><td>$\mathbb{P}^2$ 的 blow-up at 3 points</td><td>6</td><td>$1$</td><td>K-半稳定</td><td>Delcroix (2015)</td></tr>
+<tr><td>$\mathbb{P}^2$ 的 blow-up at 4 general points</td><td>5</td><td>$&lt;1$</td><td>非 K-半稳定</td><td>Delcroix (2015)</td></tr>
+</tbody>
+</table>
+
+<p>从上表可以看到，$\mathbb{P}^3$ 和 $\mathbb{P}^1 \times \mathbb{P}^1 \times \mathbb{P}^1$ 的 K-稳定性早在解析方法时代就已确立。三维超曲面的情形更为微妙：三次超曲面（即 del Pezzo 三维簇）的 $\delta$-不变量恰好等于 1，因此它是 K-半稳定但非 K-稳定的。这一精确结果直到 2020 年代初期才由计算代数几何的方法确立。</p>
+
+<p><strong>计算工具与软件系统</strong></p>
+
+<p>K-稳定性的计算并非孤立进行，它依托于一系列现代代数几何计算系统的发展。最核心的工具包括：</p>
+
+<table>
+<thead>
+<tr><th>软件系统</th><th>主要功能</th><th>与 K-稳定性的关联</th><th>开发者/年份</th></tr>
+</thead>
+<tbody>
+<tr><td>Magma</td><td>代数曲线/曲面的 Groebner 基、奇点分析</td><td>计算对数典范阈、判别奇异纤维</td><td>MITP, 1993--</td></tr>
+<tr><td>Singular</td><td>多项式系统求解、奇点分辨</td><td>验证 lct 计算中的代数条件</td><td>Kaiserslautern, 1994--</td></tr>
+<tr><td>Macaulay2</td><td>交换代数、Hilbert 函数</td><td>计算反典范环、验证 Fano 指标</td><td>UIUC, 1993--</td></tr>
+<tr><td>SageMath</td><td>集成系统，含 variety 模块</td><td>三维 Fano 簇的分类数据库接口</td><td>开源社区, 2005--</td></tr>
+<tr><td>OSCAR</td><td>下一代计算代数几何</td><td>极小模型程序的实验验证</td><td>RISC, 2019--</td></tr>
+</tbody>
+</table>
+
+<p>特别值得一提的是 Coates-Gorbunov-Gonzalez-Agostini-Jasdo-van der Geer 等人开发的三维 Fano 簇数据库（基于 Mori-Mukai 分类），该数据库以 SageMath 包的形式发布，使得研究者可以直接查询任意三维 Fano 簇的基本数值不变量，包括 Picard 秩、自同构群阶、Hodge 数等。这些不变量是进一步计算 $\delta$-不变量的必要输入。</p>
+
+<p><strong>Donaldson-Futaki 不变量的数值逼近</strong></p>
+
+<p>除了 $\delta$-不变量的精确计算外，另一条计算路径是对 Donaldson-Futaki 不变量进行数值逼近。Donaldson（2016）提出了一个有限维逼近方案：将无穷维的空间 $\mathcal{H}_k$（全纯截面空间）上的 test configuration 限制在 $k$-阶多项式环的有限维截断上。具体而言，对于参数 $k$，定义有限维 Donaldson-Futaki 不变量</p>
+
+<p>$$DF_k(\lambda) = \frac{k}{(-K_X)^n} \cdot \left(\frac{n+1}{k}\right) \cdot (\lambda^* L_k - L_k)^n \cdot (-K_X)$$</p>
+
+<p>其中 $\lambda$ 是 $\mathrm{SL}(N_k+1)$ 中的一参数子群，$N_k = h^0(X, -kK_X) - 1$。Donaldson（2020）证明了当 $k \to \infty$ 时，$DF_k$ 收敛到无穷维的 Donaldson-Futaki 不变量。这一结果在理论上保证了数值方法的收敛性。</p>
+
+<p>在实际计算中，Chen-Cheng-Chiu（2022）以及 Yuma-Shinichi-Masaki（2021）实现了这一有限维逼近的算法，并在某些低维例子中进行了数值验证。然而，计算复杂度随 $k$ 的增长而急剧上升——对于 $k=10$ 的三维 Fano 簇，$\mathrm{SL}(N_k+1)$ 的维度可能达到数千，使得完整的搜索空间变得天文数字般庞大。</p>
+
+<p><strong>开放问题与计算复杂性</strong></p>
+
+<p>从计算复杂性的角度，K-稳定性判定问题目前还没有已知的多项式时间算法。以下关键困难值得注意：</p>
+
+<p>第一，$\delta$-不变量的定义涉及对所有 $\mathbb{Q}$-等价于 $-K_X$ 的除子取上确界，这是一个在 $\mathrm{Pic}(X)_{\mathbb{Q}}$ 上的连续优化问题。即使 $\mathrm{Pic}(X)$ 是有限生成的，有理除子的集合仍然是可数无穷的。Fujita（2021）证明了在某些条件下（如 $X$ 具有大的自同构群），可以将问题归约到有限多个"代表性"除子，但一般情形的归约策略尚不完善。</p>
+
+<p>第二，对于高维 Fano 簇（$n \geq 4$），即使分类本身已经是一个未解问题（四维 Fano 簇的分类至今未完成），K-稳定性的判定更是无从谈起。目前仅有部分特殊类（如四维光滑球面纤维化、某些环面簇）的 K-稳定性被确定。</p>
+
+<p>第三，K-稳定性的"边界行为"——即 K-半稳定簇的形变与退化——的计算更加困难。Kollár-Song（2003）和 Odaka（2013）证明了 K-半稳定 Fano 簇的模空间紧化具有 KSB（Kollár-Shepherd-Barron）意义下的良行为，但如何计算这些边界点的几何性质仍然是一个活跃的研究领域。</p>
+
+<p><strong>实验数学的角色</strong></p>
+
+<p>近年来，实验数学（experimental mathematics）的方法在 K-稳定性研究中也开始发挥作用。例如，通过随机采样或系统搜索，研究者可以在参数空间中寻找 K-稳定性发生变化的"临界超曲面"。Hwang-Hein（2014）和 Cheltsov-Rubinstein（2019）在研究 del Pezzo 曲面和 Fano 三维簇的 Kähler-Einstein 存在性时，大量借助了数值实验来猜测和验证其结论。</p>
+
+<p>一种典型的实验策略是：对于一族参数化的 Fano 簇（如 $\mathbb{P}^2$ 上 $r$ 个点的 blow-up，点的位置由参数 $t$ 控制），计算 $\delta$-不变量作为参数 $t$ 的函数，观察其不连续点（即 K-稳定性发生转变的临界值）。这些实验结果往往揭示了深层的几何结构，为严格的定理证明提供方向和灵感。</p>
+
+<p><strong>展望：计算与理论的对话</strong></p>
+
+<p>紧化与 K-稳定性理论的计算方面正处于快速发展期。一方面，$\delta$-不变量的理论性质（如 Fujita 的有限性定理、Odaka 的极限行为）为算法设计提供了坚实的数学基础；另一方面，计算实例的积累不断验证和修正着理论预测。三维 Fano 簇的 K-稳定性分类——作为对 Mori-Mukai 分类的"稳定性细化"——已经被多个团队推进到接近完成的阶段（参见 Akhtar 等人 2022 年的预印本，他们声称完成了对 95 个族中 91 个的判定）。四维情形的工作也已经开始，尽管难度呈指数增长。</p>
+
+<p>从更宏观的视角看，K-稳定性的计算问题揭示了一个深刻的哲学：代数几何中的"稳定性"概念，虽然定义在无穷维的测试构型空间上，但其本质信息往往可以通过有限的数据来捕捉。$\delta$-不变量的有限性定理、Donaldson 有限维逼近的收敛性、以及 Fujita-Odaka 等价性定理，都从不同角度印证了这一原则。这正是现代几何的一个核心美学：无穷中的有限，连续中的离散，分析中的代数——国会中的秩序，终归可以在议会程序中实现。</p>

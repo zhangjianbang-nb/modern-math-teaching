@@ -1,0 +1,100 @@
+<h3>二、核心思想与架构：把什么换成了什么</h3>
+
+<p>Wiles 1995 年论文的核心，不是一条单独的代数恒等式，而是一组精确的语言替换：每一步都把一个难以直接处理的算术对象，换成一个结构更清晰、可计算、可比较的数学对象。这些替换环环相扣，构成一条从费马方程到模形式、再回到矛盾的闭环。理解这条替换链，是理解整篇论文的关键。</p>
+
+<h4>第一次替换：费马方程到椭圆曲线的伽罗瓦表示</h4>
+
+<p>费马方程 $x^n + y^n = z^n$ 是一个丢番图方程，直接处理需要分圆域 $\mathbf{Q}(\zeta_n)$ 中的理想分解，Kummer 在 19 世纪已经走到了正则素数的极限。Wiles 的起点不是继续攻击方程本身，而是借用 Frey 1985 年的构造：假设存在正整数解 $(a, b, c)$ 满足 $a^p + b^p = c^p$（$p$ 为奇素数，$a$ 为奇数且 $a \equiv -1 \pmod{4}$，$b$ 为偶数），则构造椭圆曲线</p>
+
+$$E:\; y^2 = x(x - a^p)(x + b^p)$$
+
+<p>这条曲线的极小判别式为</p>
+
+$$\Delta_E = \frac{(abc)^{2p}}{16}$$
+
+<p>其导子 $\mathrm{rad}(abc)$ 仅由 $abc$ 的素因子决定。关键观察是：$E$ 在每个奇素数 $q \mid abc$ 处为乘法约化（multiplicative reduction），在 2 处的导子指数为 1（或 2，取决于具体约定），因此 $E$ 是半稳定的。Frey 的洞察在于：这条曲线的模 $p$ 伽罗瓦表示 $\bar\rho_{E,p}$ 具有异常小的 Serre 水平——如果 $E$ 是模的，则 $\bar\rho_{E,p}$ 应来自水平 $N = 2$、权 $k = 2$ 的模形式，而空间 $S_2(\Gamma_0(2))$ 的维数为零，因为 $X_0(2)$ 亏格为零。矛盾由此产生。</p>
+
+<p>这一步的机制是：把「方程是否有解」换成「一条特定椭圆曲线的模 $p$ 表示是否模」。前者是数论中无结构的问题，后者是表示论中有丰富工具的对象。</p>
+
+<h4>第二次替换：模性到变形环与 Hecke 代数的比较</h4>
+
+<p>要证明所有半稳定椭圆曲线都模，直接逐个构造模形式不可行。Wiles 的第二次替换是把「$\bar\rho_{E,p}$ 是否模」转化为一个变形（deformation）问题。固定剩余表示 $\bar\rho = \bar\rho_{E,p}: G_{\mathbf{Q}} \to \mathrm{GL}_2(\mathbf{F}_p)$ 以及所有坏约化素数处的局部条件（半稳定性对应特定的局部变形条件），定义通用变形环 $R^{\mathrm{univ}}$：它参数化 $\bar\rho$ 的所有满足给定局部条件的提升。同时在模形式一侧，Hecke 代数 $T$ 由 Hecke 算子在特定水平的模形式空间上的作用生成，取 $T$ 中对应于 $\bar\rho$ 的极大理想 $\mathfrak{m}$，得到局部化 $T_{\mathfrak{m}}$。</p>
+
+<p>核心定理（论文 Theorem 0.2，最小情形）断言存在自然同态</p>
+
+$$R^{\mathrm{univ}} \xrightarrow{\;\sim\;} T_{\mathfrak{m}}$$
+
+<p>这个同构一旦成立，意味着 $\bar\rho$ 的每一个提升都来自模形式，特别地，$\rho_{E,p}$ 本身来自某个权 2 的 Hecke 特征形式 $f$，即 $E$ 是模的。</p>
+
+<p>证明 $R = T$ 的数值判据来自 Selmer 群的维数计数。设 $h_R = \dim_{\mathbf{F}_p} \mathfrak{m}_R / \mathfrak{m}_R^2$ 为变形环的切空间维数，$h_T = \dim_{\mathbf{F}_p} \mathfrak{m}_T / \mathfrak{m}_T^2$ 为 Hecke 代数的切空间维数。Selmer 群 $H^1_{\mathcal{L}}(\mathbf{Q}, \mathrm{ad}^0\bar\rho)$ 的维数给出 $h_R$ 的上界，而 Hecke 代数的结构给出 $h_T$ 的下界。当两者相合时，$R$ 与 $T$ 维数相同；再利用 $R$ 是完备局部环、$T$ 是 Gorenstein 环（Wiles 在 Theorem 0.1 中证明），由数值相等推出同构。</p>
+
+<h4>第三次替换：局部条件到 Taylor-Wiles 系统</h4>
+
+<p>直接计算 $R^{\mathrm{univ}}$ 的结构极其困难，因为变形条件在每个坏约化素数处都是局部的。Wiles 引入 Taylor-Wiles 系统：选取一组辅助素数集合 $Q_n$（$|Q_n| = g_n$，$g_n \to \infty$），在每个 $q \in Q_n$ 处放松变形条件（允许 Steinberg 型的局部行为），得到变形环 $R_{Q_n}$。由于放松了 $g_n$ 个条件，$R_{Q_n}$ 的 Krull 维数比 $R^{\mathrm{univ}}$ 多出 $g_n$。同时，Hecke 代数在水平 $\Gamma_0(Np) \cap \Gamma_1(Q_n)$ 处也有对应的扩张。</p>
+
+<p>Taylor-Wiles 的关键不等式是</p>
+
+$$g_n \leq \dim_{\mathbf{F}_p} H^1_{\mathcal{L}}(\mathbf{Q}, \mathrm{ad}^0\bar\rho) - \dim_{\mathbf{F}_p} H^0(\mathbf{Q}, \mathrm{ad}^0\bar\rho)$$
+
+<p>当辅助素数 $q$ 满足 $q \equiv 1 \pmod{p}$ 且 Frobenius 特征值条件时，Selmer 群的维数不随 $Q_n$ 增大而增大（因为局部条件在 $q$ 处的贡献被精确抵消）。这使得 patching 后的变形环成为正则局部环，维数可精确计算，从而 $R = T$ 在最小情形下成立。</p>
+
+<h4>整体架构与模块关系</h4>
+
+<p>论文的正文结构严格对应替换链的各个环节。下表列出每个模块的核心对象、输入、输出与失效条件：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>核心对象</th>
+<th>输入</th>
+<th>输出</th>
+<th>失效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一章：变形理论</td>
+<td>$R^{\mathrm{univ}}$，Selmer 群</td>
+<td>剩余表示 $\bar\rho$，局部条件 $\mathcal{L}$</td>
+<td>变形环的切空间维数上界</td>
+<td>$\bar\rho$ 不可约且 $p > 3$；$p = 2$ 未处理</td>
+</tr>
+<tr>
+<td>第二章：Hecke 代数</td>
+<td>$T_{\mathfrak{m}}$，Gorenstein 性</td>
+<td>模形式空间 $S_2(\Gamma_1(Np))$</td>
+<td>$T_{\mathfrak{m}}$ 是完备 Gorenstein 局部环</td>
+<td>需要 $\bar\rho$ 绝对不可约</td>
+</tr>
+<tr>
+<td>第三章：最小情形 $R = T$</td>
+<td>Taylor-Wiles 系统，patching</td>
+<td>$R^{\mathrm{univ}}$ 与 $T_{\mathfrak{m}}$ 的切空间维数相等</td>
+<td>$R^{\mathrm{univ}} \cong T_{\mathfrak{m}}$</td>
+<td>需要 $\bar\rho$ 在 $\mathrm{GL}_2(\mathbf{F}_p)$ 中不可约；需要辅助素数存在性</td>
+</tr>
+<tr>
+<td>第四章：3-5 切换</td>
+<td>模 $p$ 表示的切换</td>
+<td>一般半稳定 $E$，素数 $p$</td>
+<td>归约到最小情形或 Langlands-Tunnell 覆盖的情形</td>
+<td>$p = 3$ 或 $p = 5$ 时可用；一般 $p$ 需先切换到 3 或 5</td>
+</tr>
+<tr>
+<td>第五章：费马闭环</td>
+<td>Frey 曲线，Ribet 水平降低</td>
+<td>假想费马解 $(a,b,c,p)$</td>
+<td>水平 2 权 2 模形式空间维数为零，矛盾</td>
+<td>依赖 Ribet 定理与 Serre 猜想的精确计算</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>失效条件与边界</h4>
+
+<p>这条替换链有三个硬性失效点。第一，半稳定性假设不可去掉：非半稳定曲线在 $p$ 处的局部变形可能不是最小的，Taylor-Wiles 的摊平论证需要额外的极小性假设。这一缺口直到 2001 年 Breuil-Conrad-Diamond-Taylor 才通过潜在半稳定（potentially semi-stable）的重新定义补上。第二，3-5 切换依赖 $p = 3$ 和 $p = 5$ 处的特殊结构：Langlands-Tunnell 定理只覆盖二维可解像的模 $3$ 表示，若剩余表示在 $p = 3$ 处像不是可解群，则切换论证需要另起。第三，$R = T$ 的证明依赖 $T_{\mathfrak{m}}$ 的 Gorenstein 性，这在 $\bar\rho$ 可约时不自动成立，需要额外的 Taylor-Mazur 控制定理。</p>
+
+<p>总结而言，Wiles 的核心思想可以压缩为一句话：把费马方程换成 Frey 曲线的伽罗瓦表示，把模性换成变形环与 Hecke 代数的同构，把同构的验证换成 Selmer 群维数的数值比较。三次替换把 358 年的开放问题变成有限维线性代数与交换代数的可计算判据，而 Taylor-Wiles 系统与 3-5 切换则是让这条计算路径在所有必要情形下畅通的技术保障。这条替换链的每一环都是精确的、可检验的，也正是这种结构性而非计算性的突破，使得 Wiles 的证明成为 20 世纪算术几何的里程碑。</p>

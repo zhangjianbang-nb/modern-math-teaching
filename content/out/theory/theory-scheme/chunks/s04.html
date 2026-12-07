@@ -1,0 +1,164 @@
+<h3>失效条件与常见误用</h3>
+
+<p>概形理论虽然将几何问题彻底转化为交换代数问题，但其力量建立在若干精密的局部—整体对应之上。一旦这些前提被忽视或越界，直觉就会失效，推理就会出现裂缝。本节系统梳理概形与结构层框架中最常见的误用场景、边界条件以及经典反例，帮助读者在运用这一工具时保持清醒。</p>
+
+<h4>一、Zariski 拓扑的粗糙性与分析直觉的失效</h4>
+
+<p>最常见的误用是将概形底空间的拓扑性质与经典拓扑空间或解析空间的直觉直接等同。Zariski 拓扑由代数集（零位集）定义，闭集数量极其稀少，开集则异常丰富（相对于其闭性而言）。这导致一系列与经典直觉相悖的现象。</p>
+
+<p><strong>直觉层面：</strong>在 $\mathbb{R}^n$ 或 $\mathbb{C}^n$ 的标准拓扑中，连通性、紧性、道路连通性等概念有清晰的几何图像。但在概形中，这些性质的含义完全不同。</p>
+
+<p><strong>严格表述：</strong>设 $R$ 为交换环，$\operatorname{Spec} R$ 配备 Zariski 拓扑。基本闭集定义为</p>
+
+$$V(f) = \{\mathfrak{p} \in \operatorname{Spec} R \mid f \in \mathfrak{p}\}$$
+
+<p>任意闭集都是若干 $V(f_i)$ 的交，而任意开集都是若干 $D(f_i)$ 的并。关键事实：$\operatorname{Spec} R$ 是紧致的（仿射概形的紧性），但这里的紧致性是代数意义下的拟紧加拟紧，与拓扑流形中的海涅—博雷尔紧性完全不同。例如 $\operatorname{Spec} \mathbb{Z}$ 是紧致的，但其子空间 $D(1) = \operatorname{Spec} \mathbb{Z}$ 去掉一般点后不紧致——实际上 $\operatorname{Spec} \mathbb{Z}$ 本身是紧的，但 $D(n)$ 作为开集并不紧致（在 Zariski 拓扑下，开集一般不紧致）。</p>
+
+<p><strong>数字例子：</strong>取 $R = \mathbb{Z}$。$\operatorname{Spec} \mathbb{Z}$ 的点集为 $\{(0), (2), (3), (5), (7), \ldots\}$。闭集由 $V(n)$ 组成。$V(6) = \{(2), (3)\}$ 是有限集，而 $V(0) = \operatorname{Spec} \mathbb{Z}$ 是全集。注意 $(0)$ 是所有闭集的公共点——它是泛型点（generic point），其闭包是整个空间。这与经典流形中没有任何点的闭包是全空间的行为截然不同。</p>
+
+<p><strong>失效条件：</strong>概形底空间通常不满足第一可数公理（除非环的素理想集合至多可数），因此序列收敛的概念在概形上没有直接意义。不能将分析中的 $\varepsilon$-$\delta$ 论证搬到概形上。此外，连通性在概形中对应于环的幂等元分解：$\operatorname{Spec} R$ 不连通当且仅当 $R$ 含有非平凡幂等元 $e$（即 $e^2 = e$ 且 $e \neq 0, 1$）。例如 $R = \mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$，则 $\operatorname{Spec} R$ 有两个孤立点，空间不连通。</p>
+
+<h4>二、非仿射概形不能被单个环的谱完全描述</h4>
+
+<p><strong>常见误用：</strong>将"概形 $= \operatorname{Spec} R$"作为一般命题使用。这仅在仿射概形的情形下成立。</p>
+
+<p><strong>严格表述：</strong>Spec 函子建立了交换环范畴 $\mathbf{CRing}$ 到仿射概形范畴 $\mathbf{AffSch}$ 的反变等价。但对于一般的概形 $(X, \mathcal{O}_X)$，全局截面环 $\mathcal{O}_X(X)$ 未必能恢复 $X$。换言之，典范映射</p>
+
+$$X \longrightarrow \operatorname{Spec} \mathcal{O}_X(X)$$
+
+<p>未必是同胚，更未必是同构。</p>
+
+<p><strong>经典反例——射影平面：</strong>取 $k$ 为域，射影平面 $\mathbb{P}^2_k = \operatorname{Proj} k[x_0, x_1, x_2]$。其全局截面环为 $\mathcal{O}(\mathbb{P}^2_k)(\mathbb{P}^2_k) = k$（常值函数环）。因此 $\operatorname{Spec} \mathcal{O}(\mathbb{P}^2_k) = \operatorname{Spec} k$ 只是一个点，而 $\mathbb{P}^2_k$ 本身有无穷多点（若 $k$ 无限）。典范映射从 $\mathbb{P}^2_k$ 映到单个点，显然不是同胚。这说明射影概形不是仿射的，必须通过粘合多个仿射开集（如 $\mathbb{P}^2_k$ 由三个 $D_+(x_i) \cong \operatorname{Spec} k[x_i/x_j, x_k/x_j]$ 粘合而成）来构造。</p>
+
+<p><strong>另一个反例——仿射线的紧化：</strong>考虑 $\mathbb{P}^1_k = \operatorname{Proj} k[x_0, x_1]$。它由两个仿射开集 $D_+(x_0) \cong \operatorname{Spec} k[t]$ 和 $D_+(x_1) \cong \operatorname{Spec} k[s]$ 沿交 $D_+(x_0) \cap D_+(x_1) \cong \operatorname{Spec} k[t, t^{-1}]$ 粘合而成（其中 $s = 1/t$）。全局截面环同样是 $k$，因此 $\mathbb{P}^1_k$ 不是仿射概形。</p>
+
+<p><strong>失效条件：</strong>判断一个概形是否仿射，需要检验 $X \to \operatorname{Spec} \mathcal{O}_X(X)$ 是否为同构。Serre 判据（在 Noether 分离假设下）给出了同调条件的刻画：仿射概形的高层凝聚上同调全部消失。若 $H^i(X, \mathcal{F}) \neq 0$ 对某个 $i > 0$ 和某个凝聚层 $\mathcal{F}$ 成立，则 $X$ 不是仿射的。</p>
+
+<h4>三、Noether 性假设的必要性</h4>
+
+<p><strong>常见误用：</strong>在非 Noether 环上直接套用有限表现、凝聚层、相干层等概念的标准理论。</p>
+
+<p><strong>严格表述：</strong>许多代数几何的核心定理依赖 Noether 条件。具体而言：</p>
+
+<ul>
+<li><strong>Hilbert 基定理：</strong>若 $R$ 是 Noether 环，则多项式环 $R[x_1, \ldots, x_n]$ 也是 Noether 环。这保证了有限生成理想的存在性，是有限表现理论的基础。若 $R$ 不是 Noether 环，$R[x]$ 可能不是 Noether 环（尽管对交换环而言 Hilbert 基定理仍然成立，但更一般的构造会出问题）。</li>
+<li><strong>凝聚层的等价性：</strong>在 Noether 环上，有限表现模、凝聚模、相干模的概念一致。在非 Noether 环上，这些概念严格区分，凝聚层的整体理论变得更加复杂。</li>
+<li><strong>Serre 交叉定理与有限性定理：</strong>射影概形上凝聚层的高层上同调有限维性，需要基环是 Noether 的。</li>
+</ul>
+
+<p><strong>数字例子：</strong>考虑非 Noether 赋值环的例子。取 $R$ 为 $\mathbb{Q}$ 上所有代数数的整闭包（即 $\bar{\mathbb{Z}} \cap \mathbb{Q}^{\text{alg}}$ 的某个赋值环），或者更具体地，取 $V = \{f \in k[[x]] \mid f \text{ 的某阶导数在 } 0 \text{ 处为零}\}$ 这类非 Noether 赋值环。在其谱上，理想的结构可能极其复杂，有限生成的凝聚层不再构成 Abelian 范畴（正合性可能失败）。</p>
+
+<p><strong>失效条件总结：</strong>当基环 $R$ 不满足 Noether 条件时，以下概念的行为可能退化：(1) 有限表现概形的良好性质；(2) 凝聚层范畴的 Abelian 性；(3) 上同调的有限维性；(4) 平坦族的局部有限性。Grothendieck 的 EGA 中大量定理明确假设 Noether 性。</p>
+
+<h4>四、茎为局部环的条件并非自动满足</h4>
+
+<p><strong>常见误用：</strong>认为任何带层空间（ringed space）都是概形。</p>
+
+<p><strong>严格表述：</strong>一个带层空间 $(X, \mathcal{O}_X)$ 是概形，当且仅当它满足局部条件：存在开覆盖 $\{U_i\}$，每个 $U_i$ 同构于某个仿射概形 $\operatorname{Spec} A_i$（带其标准结构层）。这个条件比"每一点的茎是局部环"更强。</p>
+
+<p>事实上，"每一点的茎 $\mathcal{O}_{X,x}$ 是局部环"是概形的必要条件，但远非充分条件。存在茎全部是局部环、但不是概形的带层空间。构造方法涉及选取合适的拓扑空间和层，使得粘合公理在整体上失败。</p>
+
+<p><strong>具体反例思路：</strong>考虑一个拓扑空间，其点集和拓扑可以定义，但结构层的全局粘合性质不满足概形所需的仿射局部性。例如，可以构造一个"非交换茎"的情形——虽然概形的定义要求取值在交换环范畴中，但如果放松到环（非交换），则局部环化条件不再足以保证良好的几何行为。</p>
+
+<p><strong>失效条件：</strong>概形的局部仿射性是一个全局粘合条件，不能仅通过逐点检查茎的性质来验证。必须确认存在仿射开覆盖。这一条件在形式概形（formal schemes）的语境下尤其微妙——形式概形允许无穷小邻域的粘合，但其底空间可能退化为单个点，此时概形条件需要重新审视。</p>
+
+<h4>五、局部化与层论中的粘合障碍</h4>
+
+<p><strong>常见误用：</strong>认为仿射概形上的层条件自动成立，或者认为任意开覆盖上的局部化可以无条件粘合。</p>
+
+<p><strong>严格表述：</strong>在 $\operatorname{Spec} R$ 上，结构层 $\mathcal{O}_{\operatorname{Spec} R}$ 的定义依赖于以下关键事实：若 $f_1, \ldots, f_n$ 生成单位理想（即 $(f_1, \ldots, f_n) = R$），则存在正合序列</p>
+
+$$0 \longrightarrow \mathcal{O}(U) \longrightarrow \prod_i \mathcal{O}(D(f_i)) \longrightarrow \prod_{i < j} \mathcal{O}(D(f_i) \cap D(f_j))$$
+
+<p>其中 $U = \bigcup_i D(f_i)$。这个正合性（层条件）的验证需要 Mayer-Vietoris 论证和局部化的粘合性质。对于有限个基本开集的并，这可以通过局部化的泛性质直接验证。但对于无限覆盖，情况变得更加复杂。</p>
+
+<p><strong>具体例子：</strong>取 $R = \mathbb{Z}$，$U = D(2) \cup D(3)$。注意 $D(2) \cup D(3) = D(1) = \operatorname{Spec} \mathbb{Z}$（因为 $2$ 和 $3$ 生成单位理想 $\mathbb{Z}$？不对——$(2, 3) = \mathbb{Z}$ 确实成立，因为 $\gcd(2,3) = 1$）。因此层条件要求</p>
+
+$$0 \longrightarrow \mathbb{Z} \longrightarrow \mathbb{Z}[1/2] \times \mathbb{Z}[1/3] \longrightarrow \mathbb{Z}[1/6]$$
+
+<p>正合。验证：若 $a/2^m \in \mathbb{Z}[1/2]$ 和 $b/3^n \in \mathbb{Z}[1/3]$ 在 $\mathbb{Z}[1/6]$ 中相等，则它们来自同一个整数。这确实成立，因为 $a \cdot 3^n = b \cdot 2^m$ 意味着 $a/2^m = b/3^n$ 的分母既被 $2$ 的幂整除又被 $3$ 的幂整除，因此该有理数是整数。</p>
+
+<p><strong>失效条件：</strong>当覆盖不是由有限个基本开集组成时，粘合条件的验证可能需要额外的拓扑假设（如拟紧性）。对于非拟紧的概形（如某些无限维概形），层条件可能不自动满足，需要逐一验证。</p>
+
+<h4>六、常见误用汇总表</h4>
+
+<table>
+<thead>
+<tr>
+<th>误用类型</th>
+<th>错误表述</th>
+<th>正确条件</th>
+<th>反例/失效空间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仿射性误判</td>
+<td>任意概形 $(X, \mathcal{O}_X)$ 满足 $X \cong \operatorname{Spec} \mathcal{O}_X(X)$</td>
+<td>仅仿射概形成立；一般概形需要仿射开覆盖粘合</td>
+<td>$\mathbb{P}^1_k$：全局截面环为 $k$，但空间不是 $\operatorname{Spec} k$</td>
+</tr>
+<tr>
+<td>拓扑直觉迁移</td>
+<td>概形的紧致性等同于流形中的紧性</td>
+<td>Zariski 紧致性是代数拟紧性，与海涅—博雷尔紧性不同</td>
+<td>$\operatorname{Spec} \mathbb{Z}$ 紧致，但其开子集 $D(n)$ 不紧致</td>
+</tr>
+<tr>
+<td>Noether 性省略</td>
+<td>在非 Noether 环上直接使用凝聚层理论</td>
+<td>需要 $R$ 是 Noether 环以保证凝聚层范畴的 Abelian 性</td>
+<td>非 Noether 赋值环上的有限表现模可能不构成 Abelian 子范畴</td>
+</tr>
+<tr>
+<td>茎条件充分性</td>
+<td>茎全为局部环的带层空间一定是概形</td>
+<td>需要局部仿射性：存在仿射开覆盖</td>
+<td>存在茎为局部环但非概形的带层空间反例</td>
+</tr>
+<tr>
+<td>粘合条件忽略</td>
+<td>任意开覆盖上的局部截面可以无条件粘合</td>
+<td>需要验证层公理；无限覆盖需要拟紧性等额外条件</td>
+<td>非拟紧概形上的层粘合可能需要逐点验证</td>
+</tr>
+<tr>
+<td>连通性误判</td>
+<td>概形的连通性等同于底空间的道路连通性</td>
+<td>$\operatorname{Spec} R$ 连通当且仅当 $R$ 无非平凡幂等元</td>
+<td>$\operatorname{Spec}(\mathbb{Z}/6\mathbb{Z})$ 有两个孤立点，不连通</td>
+</tr>
+</tbody>
+</table>
+
+<h4>七、Spec 函子的反变性与范畴论陷阱</h4>
+
+<p><strong>常见误用：</strong>混淆 $\operatorname{Spec}$ 函子的方向，或者认为环的同态直接对应概形的闭浸入。</p>
+
+<p><strong>严格表述：</strong>$\operatorname{Spec}$ 是反变函子：环同态 $\varphi: R \to S$ 诱导概形态射 $\operatorname{Spec} S \to \operatorname{Spec} R$，其中 $\mathfrak{p} \mapsto \varphi^{-1}(\mathfrak{p})$。方向的反转意味着：$R$ 的商环 $R/I$ 对应 $\operatorname{Spec} R$ 的闭子集 $V(I)$，而 $R$ 的局部化 $R_f$ 对应 $\operatorname{Spec} R$ 的开子集 $D(f)$。</p>
+
+<p><strong>陷阱：</strong>概形范畴中的纤维积（fiber product）不总是仿射的。两个仿射概形 $X = \operatorname{Spec} A$ 和 $Y = \operatorname{Spec} B$ 在 $\operatorname{Spec} R$ 上的纤维积为 $\operatorname{Spec}(A \otimes_R B)$，这确实是仿射的。但若 $X$ 和 $Y$ 是一般概形，纤维积可能不是仿射概形，需要通过粘合构造。例如 $\mathbb{P}^1_k \times_k \mathbb{P}^1_k$ 不是仿射概形（它是射影概形 $\mathbb{P}^1 \times \mathbb{P}^1$，其全局截面环为 $k$，但空间不是单个点）。</p>
+
+<p><strong>失效条件：</strong>在一般概形范畴中，极限（如逆极限）的存在性需要额外条件。概形的范畴不是完备的——某些逆极限可能不存在于概形范畴中，需要在更一般的范畴（如代数空间或栈）中处理。</p>
+
+<h4>八、结构层截面与局部截面的混淆</h4>
+
+<p><strong>常见误用：</strong>将层在开集上的截面环与局部化环等同，或者认为截面由局部数据唯一决定而忽略粘合条件。</p>
+
+<p><strong>严格表述：</strong>在仿射概形 $\operatorname{Spec} R$ 上，基本开集 $D(f)$ 上的截面环确实等于局部化 $R_f$。但对于一般的开集 $U$（不是基本开集的并），截面环 $\mathcal{O}(U)$ 可能比"所有在每一点的茎中定义的局部截面的相容组"更复杂。</p>
+
+<p><strong>具体例子：</strong>取 $R = k[x, y]$，$U = \operatorname{Spec} R \setminus \{(x, y)\}$（去掉原点）。这个开集不是基本开集的并（因为 $\{(x,y)\}$ 不是基本闭集 $V(f)$ 的形式——实际上 $V(x, y) = \{(x,y)\}$ 是基本闭集，所以 $U = D(x) \cup D(y)$ 是基本开集的并）。此时 $\mathcal{O}(U) = k[x, y, x^{-1}] \cap k[x, y, y^{-1}] = k[x, y]$（在 $k[x, y]$ 中取交集）。这说明去掉一个高余维子集不改变全局截面环——这是代数几何中"Hartogs 现象"的代数版本，与复分析中的 Hartogs 延拓定理有本质区别。</p>
+
+<p><strong>失效条件：</strong>在非仿射概形上，$\mathcal{O}(X)$ 可能远小于各仿射开集上截面环的"交"。射影概形的情形最为极端：$\mathcal{O}(\mathbb{P}^n_k) = k$，但每个仿射开集上的截面环是多项式环的局部化（无穷维）。</p>
+
+<h4>九、概形与形式概形的混淆</h4>
+
+<p><strong>常见误用：</strong>将形式概形（formal scheme）与通常概形等同，或者认为形式完备化保持了概形的所有性质。</p>
+
+<p><strong>严格表述：</strong>形式概形是在更一般的范畴（拓扑环上的层）中定义的，其底空间可能是通常概形的"无穷小邻域"的极限。形式概形的范畴与通常概形的范畴有本质区别：形式概形允许 nilpotent 元素的存在，而通常概形的结构层中不含 nilpotent（除非基环本身含 nilpotent）。</p>
+
+<p><strong>具体例子：</strong>设 $R = k[[t]]$ 为形式幂级数环，$\mathfrak{m} = (t)$ 为极大理想。形式概形 $\operatorname{Spf} R$ 的底空间是 $\operatorname{Spec} R/\mathfrak{m} = \operatorname{Spec} k$（单个点），但其结构层编码了 $t$ 的无穷小信息。这与通常概形 $\operatorname{Spec} k[[t]]$ 不同——后者的底空间包含泛型点 $(0)$ 和闭点 $(t)$，是两个点。</p>
+
+<p><strong>失效条件：</strong>形式概形的整体截面环可能不收敛（形式幂级数不一定在某个半径内收敛），因此形式概形不能直接嵌入通常概形的范畴。GAGA 原理提供了在某些条件下形式概形与代数概形之间的对应，但这些条件（如射影性、有限维性）不可省略。</p>
+
+<p>综上所述，概形与结构层理论的强大力量来自于其精确的局部—整体对应机制，但这一机制的运作依赖于若干关键假设：Noether 性、仿射局部性、层粘合条件的验证、以及 Zariski 拓扑与经典拓扑的本质区别。忽视这些条件，要么导致错误的结论，要么在更精细的构造中遇到不可逾越的障碍。理解这些失效边界，是掌握概形理论的关键一步。</p>

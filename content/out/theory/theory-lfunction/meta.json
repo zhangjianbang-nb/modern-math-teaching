@@ -1,0 +1,64 @@
+{
+ "id": "theory-lfunction",
+ "title": "L-函数与函数方程",
+ "direction": "nt",
+ "prereq": [
+  "theory-modular-form"
+ ],
+ "plain": "L-函数是将数论中局部信息打包成全局解析对象的桥梁工具。对每一个素数 $p$，我们利用 Frobenius 元素 $\rho(\\mathrm{Frob}_p)$ 构造局部因子，再取欧拉乘积得到整体 $L$-函数。这个欧拉乘积在 $\\mathrm{Re}(s)$ 足够大时绝对收敛，并可解析延拓到整个复平面。核心性质是 $L$-函数满足函数方程，将 $s$ 映射到 $1-s$（或 $k-s$），联系 $L$ 在critical strip两端的特殊值。Riemann zeta函数是最经典的例子，而模形式、Galois表示、椭圆曲线等都能构造相应的 $L$-函数。函数方程与特殊值的研究是数论的核心课题，BSD猜想、Iwasawa理论等都围绕 $L$-函数的解析与算术性质展开。",
+ "definition": "设 $\\rho$ 是连续有限维 Galois 表示或自守表示，$L$-函数定义为欧拉乘积 $$L(s,\\rho)=\\prod_p \\det(1-\\rho(\\mathrm{Frob}_p)\\,p^{-s})^{-1}$$ 其中乘积遍历所有素数 $p$，$\\mathrm{Frob}_p$ 是 Frobenius 元素（在坏素数处需用修正的局部因子）。对权为 $k$ 的模形式 $f=\\sum a_n q^n$，其 $L$-函数为 $L(s,f)=\\sum_{n=1}^{\\infty} a_n n^{-s}$，在 $\\mathrm{Re}(s)>k/2+1$ 收敛。$L$-函数满足函数方程 $\\Lambda(s)=(2\\pi)^{-s}\\Gamma(s)L(s)$ 与 $\\Lambda(k-s)$ 之间有简洁关系，gamma因子和导子共同决定了函数方程的精确形式。",
+ "formula": "$$L(s,\\rho)=\\prod_p\\det(1-\\rho(\\mathrm{Frob}_p)\\,p^{-s})^{-1}$$",
+ "variables": [
+  {
+   "sym": "s",
+   "meaning": "复变量，通常取 $\\mathrm{Re}(s)>1$ 使欧拉乘积收敛"
+  },
+  {
+   "sym": "p",
+   "meaning": "素数，欧拉乘积遍历所有素数"
+  },
+  {
+   "sym": "Frob_p",
+   "meaning": "Frobenius 元素，Galois 群中描述素数 $p$ 分裂行为的元素"
+  },
+  {
+   "sym": "rho",
+   "meaning": "连续有限维 Galois 表示或自守表示"
+  },
+  {
+   "sym": "Lambda(s)",
+   "meaning": "完备化 L-函数，包含 gamma 因子，满足 $\\Lambda(s)=\\epsilon\\Lambda(k-s)$"
+  },
+  {
+   "sym": "epsilon",
+   "meaning": "符号（根数），绝对值为 1 的复数，决定函数方程的对称性"
+  },
+  {
+   "sym": "k",
+   "meaning": "模形式的权或函数方程中的对称中心参数"
+  },
+  {
+   "sym": "a_n",
+   "meaning": "模形式 $f$ 的 Fourier 系数"
+  },
+  {
+   "sym": "N",
+   "meaning": "导子（conductor），衡量 L-函数的算术复杂度"
+  }
+ ],
+ "derivation": "L-函数的构造始于欧拉乘积的思想：将全局对象分解为各素数处的局部信息。对每个素数 $p$，Frobenius 元素 $\\mathrm{Frob}_p$ 编码了 $p$ 在数域中的分裂行为。局部因子 $\\det(1-\\rho(\\mathrm{Frob}_p)p^{-s})^{-1}$ 取逆行列式的形式，保证与局部 zeta 函数的局部因子兼容。欧拉乘积在 $\\mathrm{Re}(s)>1$ 时绝对收敛，因为 $|a_n|\\leq d(n)$（除数函数）保证了 Dirichlet 级数的收敛性。解析延拓依赖于模形式理论或 Tate 的积分方法：对模形式 $f$，利用 $f(-1/(Nz))=N^h z^k f(z)$ 的变换性质，通过 Mellin 变换得到 $\\Gamma$ 因子，从而将 $L(s,f)$ 延拓到全平面。函数方程的证明核心是 Poisson 求和公式或 theta 函数的变换性质，将 $s\\mapsto k-s$ 的对称性转化为模形式的自守性。坏素数处需用修正因子（如 $p$-adic L-函数中的 $1-a_p p^{-s}$ 替换）来保证函数方程成立。",
+ "example": "以 Riemann zeta 函数为例，$\\zeta(s)=\\prod_p(1-p^{-s})^{-1}$，这是最平凡的 L-函数（对应平凡表示）。对 Dirichlet L-函数，取模 $q=4$ 的非主特征 $\\chi$，$\\chi(1)=1,\\chi(3)=-1$，则 $L(s,\\chi)=1-3^{-s}+5^{-s}-7^{-s}+9^{-s}-\\cdots$。在 $s=1$ 处，$L(1,\\chi)=\\pi/4\\approx 0.7854$，这是由类数公式给出的精确值。对权 $k=12$、导子 $N=1$ 的模形式 $\\Delta$（Ramanujan delta 函数），其 L-函数 $L(s,\\Delta)$ 满足函数方程 $\\Lambda(s)=(2\\pi)^{-s}\\Gamma(s)L(s,\\Delta)$ 与 $\\Lambda(12-s)$ 对称。特殊值 $L(6,\\Delta)/\\pi^6\\approx 1.1\\times 10^{-6}$ 是有理数倍，与临界值 $L$-值的代数性猜想一致。椭圆曲线 $X_0(11)$ 的 L-函数在 $s=1$ 处的值与阶 $L'(1,E)/\\Omega_E$ 相关，BSD 猜想预言此比值等于阶（此处为 1）。",
+ "pseudocode": "def euler_product_lfunction(coeffs, s, n_primes=100):\n    # coeffs: list of a_p for p=2,3,...,n_primes\n    # s: complex number\n    primes = [p for p in range(2, 2000) if is_prime(p)][:n_primes]\n    log_L = 0j\n    for i, p in enumerate(primes):\n        a_p = coeffs[i]\n        # local factor: 1/(1 - a_p/p^s + p^(1-2s))\n        log_L -= log(1 - a_p * p**(-s) + p**(1-2*s))\n    return exp(log_L)\n\ndef check_functional_equation(L_func, k, s):\n    # Lambda(s) = (2*pi/s)^s * Gamma(s) * L(s)\n    Lambda_s = (2 * pi / (2 * pi))**s * gamma(s) * L_func(s)\n    Lambda_ks = (2 * pi / (2 * pi))**(k-s) * gamma(k-s) * L_func(k-s)\n    return abs(Lambda_s - Lambda_ks)",
+ "limits": [
+  "欧拉乘积仅在 $\\mathrm{Re}(s)$ 大于收敛半平面时绝对收敛，延拓需要模形式理论或 Tate 积分等全局方法",
+  "坏素数（整除导子的素数）处的局部因子需要修正，不能简单用 Frobenius 特征多项式",
+  "函数方程的精确形式依赖于 gamma 因子、导子和符号 $\\epsilon$，不同归一化约定可能导致公式差异",
+  "p-adic L-函数与复 L-函数构造方法完全不同，不能直接用欧拉乘积延拓到 p-adic 域",
+  "解析延拓后的 $L$-函数在临界带外的零点结构（如 Riemann 假设）仍是未解决问题"
+ ],
+ "system_note": "L-函数的函数方程是 Langlands 纲领的核心：每个自守表示对应一个 L-函数，函数方程反映表示的对偶性。",
+ "papers": [
+  "paper-gross-zagier-1986",
+  "paper-weil2-1980"
+ ]
+}

@@ -1,0 +1,112 @@
+<h3>五、证据链、与前序工作的差异</h3>
+
+<p>要理解 Deligne 在 Weil II 中究竟修补了什么，必须首先精确追踪 Weil I 证明链条中哪一环出现了断裂。Weil I 的核心策略是将韦伊猜想归结为关于 Frobenius 特征值绝对值的估计，其关键工具是 Grothendieck 的 étale 上同调与 Lefschetz 迹公式。具体而言，对于有限域 $\mathbb{F}_q$ 上的分离概形 $X$ 与 l-adic 可构造层 $\mathcal{F}$，zeta 函数的零点由 Frobenius 在紧支撑上同调群上的作用决定：</p>
+
+$$Z(X, t) = \prod_{i=0}^{2d} \det\left(1 - t \cdot F \mid H^i_c(X_{\overline{\mathbb{F}}_q}, \mathcal{F})\right)^{(-1)^{i+1}}$$
+
+<p>Weil I 证明了：当 $\mathcal{F}$ 是纯的（pure of weight $w$）时，Frobenius $F$ 在 $H^i_c$ 上的特征值的代数共轭的绝对值恰好为 $q^{(w-i)/2}$。这一结论的证明依赖两个支柱：第一，Weil II 猜想（即关于奇异同调的权重估计）的归纳证明；第二，常数层 $\overline{\mathbb{Q}}_l$ 的张量幂 $\overline{\mathbb{Q}}_l^{\otimes n}$ 在几何 Frobenius 作用下的半单性。问题恰恰出在第二个支柱上。</p>
+
+<p><strong>缺口一：张量幂半单性。</strong>在 Weil I 的归纳步骤中，Deligne 需要将已知的权重估计从低维情形推广到高维情形，这通常通过 Noether 归纳或 Lefschetz 线性系来实现。关键操作涉及将层与其自身的张量幂进行外张量积运算。若底域是代数闭域，则几何 Frobenius 作用在常数层张量幂上的半单性是平凡的——因为常数层的 Frobenius 作用就是标量乘法。然而，当底域是一般有限域 $k$（非代数闭）时，我们需要考虑算术 Frobenius 与几何 Frobenius 的交互作用。具体而言，在函子 $f_*$ 与外张量积 $\otimes^L$ 的复合运算下，所得上同调群的 Frobenius 特征值的权重估计需要知道：对于纯层 $\mathcal{F}$ 的张量幂 $\mathcal{F}^{\otimes n}$，其上同调是否仍然保持纯性。Weil I 中这一论证仅对 $n = 1$ 和 $n = 2$ 给出了完整证明，对一般 $n$ 的处理存在逻辑空白——Deligne 本人在 Weil I 的 1.2.10 节附注中承认了这一点。</p>
+
+<p><strong>缺口二：单延拓的系统处理。</strong>在奇异簇或开簇 $U \subset X$ 的紧化情形下，$U$ 上的层 $\mathcal{F}$ 向 $X$ 的延拓存在多种方式：直接像 $j_*\mathcal{F}$、紧支撑直接像 $j_!\mathcal{F}$、以及中间延拓 $j_{!*}\mathcal{F}$。Weil I 在计算 zeta 函数时，对这三种延拓的权重行为未给出统一处理，导致在边界奇异点处的上同调贡献无法被精确控制。例如，对于节点曲线 $C$ 的平滑部分 $U = C_{\mathrm{sm}}$，我们有 $H^1_c(U)$ 与 $H^1(C)$ 之间的精确关系涉及 Jacobian 的扩展，而 Deligne 在 Weil I 中对这类情形的权重过滤未建立完整的正合序列。</p>
+
+<p>Weil II 的证据链由以下五个环节构成，每个环节建立在前一个之上：</p>
+
+<p><strong>环节 A：权重过滤的公理化定义。</strong>Deligne 在 Weil II 的 1.2 节中引入了"混合复形"（mixing complex）的范畴，并定义了权重 $\leq w$ 与 $\geq w$ 的子范畴。关键定义如下：对于 $X$ 上的有界可构造复形 $K$，称 $K$ 是权重 $\leq w$ 的，若对所有几何点 $x: \mathrm{Spec}(\overline{\mathbb{F}}_q) \to X$，Frobenius 在 $H^i(x^* K)$ 上的特征值的绝对值均 $\leq q^{w/2}$。这一定义将局部条件（逐点）与全局条件（整个概形上的层）通过基变化定理连接起来。</p>
+
+<p><strong>环节 B：谱序列退化定理。</strong>这是修补张量幂半单性缺口的核心技术工具。Deligne 证明了：对于适当定义的权重过滤 $\{W_{\leq w}\}$，与 $f_*$ 或 $f_!$ 相关的谱序列在 $E_2$ 页退化。这意味着高阶微分 $d_r$（$r \geq 2$）全部为零，从而上同调群的权重过滤分裂为直和分解。形式化地，若 $f: X \to Y$ 是分离态射，则</p>
+
+$$E_1^{p,q} = H^p(Y, \mathrm{gr}^W_q Rf_* K) \Longrightarrow H^{p+q}_c(X, K)$$
+
+<p>在 $E_2$ 页退化，即对所有 $r \geq 2$，$d_r = 0$。这一退化保证了权重过滤与上同调群之间的交换关系，使得归纳步骤中的张量幂运算不会破坏纯性。</p>
+
+<p><strong>环节 C：单延拓的函子性验证。</strong>Deligne 在 Weil II 的 2.1 节中系统定义了中间延拓函子 $j_{!*}: D^b_c(U) \to D^b_c(X)$，并证明了它是完全函子（full functor），其像恰好由那些既没有支撑在闭集 $Z = X \setminus U$ 上、也不被 $Z$ 支撑的子商或子对象的复形组成。关键性质是：若 $\mathcal{F}$ 是 $U$ 上纯权重 $w$ 的层，则 $j_{!*}\mathcal{F}$ 仍然是 $X$ 上纯权重 $w$ 的复形。这一性质直接保证了开簇情形的 zeta 函数零点仍满足权重条件。</p>
+
+<p><strong>环节 D：对偶性与 Poincaré 引理的推广。</strong>Deligne 建立了六运算 $f^*, f_*, f_!, f^!, \otimes^L, R\mathrm{Hom}$ 之间的精确对偶关系，特别是广义 Poincaré 对偶：</p>
+
+$$R\mathrm{Hom}(K, f^! L) \cong R\mathrm{Hom}(f_! K, L)$$
+
+<p>这一对偶性将 $f_*$ 的权重估计转化为 $f^!$ 的权重估计，从而将 Weil II 猜想（关于对偶侧的估计）归结为 Weil I 猜想（关于直接像侧的估计），反之亦然。这种对称性是 Weil I 中未建立的。</p>
+
+<p><strong>环节 E：归纳闭合。</strong>最终，Deligne 将环节 A 至 D 组合起来，完成对一般情形下张量幂半单性的证明。论证路线是：利用谱序列退化（环节 B）将问题归结为单层次的分析；利用单延拓的函子性质（环节 C）控制边界贡献；利用对偶性（环节 D）将归纳假设从余维数 1 的情形推广到任意余维数。整个归纳链条由此闭合。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>Weil I（1974）</th>
+<th>Weil II（1980）</th>
+<th>关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>底域假设</td>
+<td>主要在代数闭域上论证半单性</td>
+<td>推广到任意有限域，处理算术 Frobenius</td>
+<td>改写并扩展</td>
+</tr>
+<tr>
+<td>张量幂半单性</td>
+<td>仅对 $n \leq 2$ 完整证明</td>
+<td>通过谱序列退化对一般 $n$ 闭合</td>
+<td>修补缺口</td>
+</tr>
+<tr>
+<td>单延拓 $j_{!*}$</td>
+<td>未系统定义，仅在特殊情形使用</td>
+<td>完整定义并证明函子性质与纯性保持</td>
+<td>全新建立</td>
+</tr>
+<tr>
+<td>权重过滤</td>
+<td>逐点定义，缺乏范畴化表述</td>
+<td>建立混合复形的范畴结构与正合性</td>
+<td>改写为公理化体系</td>
+</tr>
+<tr>
+<td>六运算对偶</td>
+<td>使用但未系统整理相互关系</td>
+<td>建立精确的对偶公式与兼容性条件</td>
+<td>继承并系统化</td>
+</tr>
+<tr>
+<td>谱序列工具</td>
+<td>未使用权重过滤谱序列</td>
+<td>证明 $E_2$ 退化作为核心技术工具</td>
+<td>全新引入</td>
+</tr>
+<tr>
+<td>L-函数函数方程</td>
+<td>依赖 Grothendieck 1965 年的结果</td>
+<td>从对偶性直接推导，逻辑更自洽</td>
+<td>重新推导</td>
+</tr>
+<tr>
+<td>最终结论</td>
+<td>韦伊猜想 I-III 在代数闭域情形成立</td>
+<td>韦伊猜想 I-IV 在所有有限域上完整成立</td>
+<td>闭合</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>从继承关系来看，Weil II 完全继承了 Weil I 的以下成果：Lefschetz 迹公式的应用框架、Grothendieck étale 上同调的公理化基础、以及关于光滑真概形上 Poincaré 对偶的证明。这些内容在 Weil II 中被直接引用而不重新证明。Weil II 对 Weil I 的改写集中在三个方面：一是将半单性论证从代数闭域推广到一般域；二是引入单延拓概念填补开簇情形的空白；三是建立谱序列退化定理作为统一的技术工具。</p>
+
+<p><strong>失效条件与适用边界。</strong>Weil II 的结论在以下条件下成立：(1) $X$ 是特征 $p$ 的有限域上的分离概形；(2) l-adic 系数，且 $l \neq p$；(3) 层是可构造的（constructible）。若违反条件 (1)，即在特征 0 的域上，则 Frobenius 自同态不存在，整个框架不适用。若违反条件 (2)，即取 $p$-adic 系数，则需要 $p$-adic Hodge 理论的工具（如 Fontaine 的环 $B_{\mathrm{cris}}$），Weil II 的方法不直接适用。若违反条件 (3)，即处理非可构造层（如 l-adic 解析层），则有限性条件失效，上同调群可能不再是有限维 $\overline{\mathbb{Q}}_l$-向量空间。</p>
+
+<p>具体验证方面，让我们检查 Weil II 框架在一个非平凡情形下的运作。取 $X = \mathbb{P}^2_{\mathbb{F}_q}$ 中一条光滑平面曲线 $C$（次数 $d$），令 $U = \mathbb{P}^2 \setminus C$。则 $U$ 的开浸入 $j: U \hookrightarrow \mathbb{P}^2$ 不是仿射态射，因此 $j_*$ 与 $j_!$ 的行为差异不可忽略。常数层 $\overline{\mathbb{Q}}_l$ 在 $U$ 上的紧支撑上同调为：</p>
+
+$$H^i_c(U_{\overline{\mathbb{F}}_q}, \overline{\mathbb{Q}}_l) = \begin{cases} \overline{\mathbb{Q}}_l(-1) & \text{若 } i = 1 \\ 0 & \text{其他} \end{cases}$$
+
+<p>这里 Twist $(-1)$ 表示 Tate 扭转。Frobenius 在 $H^1_c$ 上的作用给出特征值 $q$，而权重条件要求 $|q|_p = q^{-1}$（取 $p$-adic 绝对值）或等价地，其复绝对值为 $q^{1/2}$ 的适当幂次。Weil II 的中间延拓 $j_{!*}\overline{\mathbb{Q}}_l$ 在此例中恰好等于 $j_!\overline{\mathbb{Q}}_l$（因为 $C$ 是光滑闭子簇，没有更深的奇异层），但在更一般的奇异超曲面情形下，$j_{!*}$ 与 $j_!$ 的区别就变得本质了——此时 Weil II 的框架确保了 $j_{!*}$ 的权重纯性。</p>
+
+<p>对于椭圆曲线 $E/\mathbb{F}_q$ 这一经典验证对象，Weil II 的结论退化为 Hasse 定理：设 $a_q = q + 1 - |E(\mathbb{F}_q)|$，则</p>
+
+$$|a_q| \leq 2\sqrt{q}$$
+
+<p>这等价于 Frobenius 在 $H^1_{\mathrm{et}}(E_{\overline{\mathbb{F}}_q}, \overline{\mathbb{Q}}_l)$ 上的特征值的绝对值为 $\sqrt{q}$，对应权重 $w = 1$。Weil I 已经证明了这一点（利用 Riemann-Roch 与 Hodge 指标定理），但 Weil II 的贡献在于：当考虑 $E$ 的模空间（如模曲线 $Y_0(N)$）或 Galois 表示的自卷积时，需要对 $H^1$ 的张量幂进行权重估计，此时 Weil II 的谱序列退化定理提供了必要的保证。</p>
+
+<p>从证据链的完整性来看，Weil I 加 Weil II 联合构成了如下逻辑闭环：Weil I 建立了"若纯性成立，则韦伊猜想成立"的条件性证明；Weil II 通过修补半单性缺口与单延拓理论，证明了"纯性确实成立"这一无条件结论。两者缺一不可：没有 Weil I 的归纳框架，Weil II 的技术工具无处施展；没有 Weil II 的修补，Weil I 的证明链条在最一般情形下无法闭合。这一联合结论如今已被公认为定理，成为 Faltings 证明 Mordell 猜想（1983）、Wiles 证明费马大定理（1995）以及后续 Langlands 对应研究中大量深层结果的基石。Deligne 在 Weil II 中引入的权重、纯复形、中间延拓等概念，已经超越了韦伊猜想本身的范围，成为现代算术几何的标准词汇——正如 Deligne 自己所言，这篇文章的目标之一是"建立一套语法，使得正确的陈述能够被简洁地表达"。</p>

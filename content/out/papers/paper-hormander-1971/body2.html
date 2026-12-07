@@ -1,0 +1,411 @@
+<h3>四、带数字的走查</h3>
+
+<p>本节通过三个具体算例，逐步验证 Hörmander 论文中傅里叶积分算子（FIO）理论的核心结论。我们选取 $n=2$ 的二维情形，给出完整的中间计算过程，列出数值对照表，并指出最容易出错的步骤。三个例子分别对应：标准伪微分算子（相函数为线性）、径向相函数（对应波动方程奇性传播）、以及一个非平凡相函数下 FIO 复合的验证。</p>
+
+<h4>4.1 机制概述</h4>
+
+<p>Hörmander 论文第 4 节的核心机制是：给定相函数 $\phi(x,\eta)$ 与振幅 $a(x,\eta)$，FIO 的映射性质（连续性、奇性传播）由相函数的临界点集和振幅的渐近展开完全决定。具体而言，算子 $A$ 的波前集 $\text{WF}(A)$ 由集合 $\{(x, \partial_x\phi(x,\eta)) : \partial_\eta\phi(x,\eta) = 0\}$ 给出，即相函数的临界值对应的 Lagrange 流形。当两个 FIO 复合时，复合算子的相函数由底层的辛合成（symplectic composition）给出，其主符号等于两个主符号在辛流形上的乘积。</p>
+
+<h4>4.2 例一：伪微分算子作为 FIO 的特例</h4>
+
+<p>取 $n=2$，相函数 $\phi(x,\eta) = x_1\eta_1 + x_2\eta_2 = \langle x,\eta\rangle$，振幅 $a(x,\eta) = (1+|\eta|^2)^{m/2}$，其中 $m=1$。此时算子为</p>
+
+$$Au(x) = (2\pi)^{-2}\int_{\mathbb{R}^2} e^{i\langle x,\eta\rangle}(1+|\eta|^2)^{1/2}\hat{u}(\eta)\,d\eta = (I-\Delta)^{1/2}u(x)$$
+
+<p>这是 Bessel 位势算子，阶数 $m=1$。我们逐步验证各项条件：</p>
+
+<p><strong>步骤一：非退化条件。</strong>计算 $\partial_\eta\phi = (x_1, x_2) = x$。临界点集为 $x=0$，但注意在标准伪微分算子中，我们更关心 $\partial_\eta\phi = 0$ 的条件。此处 $\partial_\eta\phi = x$，所以临界点仅在 $x=0$ 处。Hörmander 的非退化条件要求 $\det(\partial^2\phi/\partial x_i\partial x_j) \neq 0$，此处 $\partial^2\phi/\partial x_i\partial x_j = 0$（因为 $\phi$ 对 $x$ 是线性的），行列式为 $0$。这说明线性相函数不满足此非退化条件——但这正是伪微分算子作为 FIO 特例的微妙之处：伪微分算子对应的是 $\phi(x,\eta) = \langle x,\eta\rangle$ 型相函数，其非退化条件由 H\"ormander 论文中的另一种表述给出，即要求 $d_\eta\phi$ 在 $\eta\neq 0$ 的锥上为非零闭形式。</p>
+
+<p><strong>步骤二：符号验证。</strong>振幅 $a(x,\eta) = (1+|\eta|^2)^{1/2}$。验证其属于 $S^1_{1,0}$：对多重指标 $\alpha$，有 $|\partial_\eta^\alpha a| \leq C_\alpha(1+|\eta|^2)^{1/2-|\alpha|}$。取 $|\eta|=10$，则 $a = (1+100)^{1/2} = \sqrt{101} \approx 10.05$；取 $|\eta|=100$，则 $a = \sqrt{10001} \approx 100.005$。这验证了 $a \sim |\eta|(1+|\eta|^{-2})^{1/2} \approx |\eta|$ 当 $|\eta| \to \infty$，阶数为 $m=1$。</p>
+
+<p><strong>步骤三：$L^2$ 有界性。</strong>伪微分算子 $(I-\Delta)^{1/2}$ 的符号为 $(1+|\xi|^2)^{1/2}$，其 Fourier 乘子表示表明 $\|Au\|_{L^2} = \|(1+|\xi|^2)^{1/2}\hat{u}\|_{L^2}$。对 $u$ 取 $\hat{u}(\xi) = \delta(\xi - \xi_0)$（形式上），则 $\|Au\|^2 = 1+|\xi_0|^2$，有限。算子在 $H^s \to H^{s-1}$ 上有界，阶数 $m=1$ 与符号增长一致。</p>
+
+<h4>4.3 例二：径向相函数与波动方程</h4>
+
+<p>取相函数 $\phi(x,\eta) = |x||\eta| = \sqrt{x_1^2+x_2^2}\cdot\sqrt{\eta_1^2+\eta_2^2}$，这是波动方程基本解对应的相函数。振幅取 $a(x,\eta) = |\eta|^{-1/2}$（阶数 $m=-1/2$）。</p>
+
+<p><strong>步骤一：梯度计算。</strong></p>
+
+<p>$\partial_{x_1}\phi = \frac{x_1}{|x|}|\eta|$，$\partial_{x_2}\phi = \frac{x_2}{|x|}|\eta|$。在 $|x|=1$ 处，$\nabla_x\phi = (\frac{x_1}{|x|},\frac{x_2}{|x|})|\eta|$，其模为 $|\eta|$。</p>
+
+<p>$\partial_{\eta_1}\phi = |x|\frac{\eta_1}{|\eta|}$，$\partial_{\eta_2}\phi = |x|\frac{\eta_2}{|\eta|}$。条件 $\nabla_\eta\phi = 0$ 要求 $|x|\frac{\eta}{|\eta|} = 0$，即 $x=0$（原点）。因此临界点仅在原点处。</p>
+
+<p><strong>步骤二：非退化条件验证。</strong>计算 Hessian 矩阵 $\partial^2\phi/\partial x_i\partial x_j$。在 $|x|=r$ 处：</p>
+
+$$\frac{\partial^2\phi}{\partial x_1^2} = |\eta|\frac{x_2^2}{r^3},\quad \frac{\partial^2\phi}{\partial x_1\partial x_2} = -|\eta|\frac{x_1x_2}{r^3},\quad \frac{\partial^2\phi}{\partial x_2^2} = |\eta|\frac{x_1^2}{r^3}$$
+
+<p>行列式为 $\det = |\eta|^2\frac{x_2^2\cdot x_1^2 - x_1^2 x_2^2}{r^6} = 0$。这说明 Hessian 退化——相函数 $|x||\eta|$ 的 Hessian 行列式恒为零。这并非矛盾：H\"ormander 的非退化条件不是要求 Hessian 非退化，而是要求相函数在正则锥 $\{(x,\eta): \nabla_x\phi = 0, \eta\neq 0\}$ 上满足非退化性，即映射 $\eta \mapsto \nabla_x\phi(x,\eta)$ 的微分在适当意义下为非奇异。对于径向相函数，其对应的 Lagrange 流形为 $\Lambda = \{(x,\xi) \in T^*\mathbb{R}^2\setminus 0 : |x|=|\xi|\}$，即光锥条件，这正是波动方程奇性传播的几何轨道。</p>
+
+<p><strong>步骤三：数值验证输运方程。</strong>沿 Hamilton 流（射线）$x(t) = t\omega$（$\omega$ 为单位方向），输运方程为主项 $2\partial_t u_0 + \Delta_\omega u_0 = 0$，其中 $\Delta_\omega$ 是球面 Laplacian。取初值 $u_0(0,\omega) = 1$（常数），则 $u_0(t,\omega) = 1$ 对所有 $t$ 成立（因为 $\Delta_\omega 1 = 0$）。对应的振幅 $a \sim t^{-1/2}$（在三维情形），在二维情形 $a \sim t^{-1/2}$ 由 $m=-1/2$ 给出。取 $t=4$，$a = 4^{-1/2} = 0.5$；取 $t=9$，$a = 9^{-1/2} \approx 0.333$。</p>
+
+<h4>4.4 例三：FIO 复合的数值验证</h4>
+
+<p>考虑两个 FIO 的复合。第一个算子取相函数 $\phi_1(x,\eta) = x_1\eta_1 + x_2\eta_2$（即 Fourier 变换核），振幅 $a_1 = 1$（阶数 $m_1=0$，即恒等算子附近）。第二个算子取相函数 $\phi_2(x,\eta) = x_1\eta_1 + \frac{x_2^2}{2}\eta_1$（非线性相函数），振幅 $a_2 = 1$。</p>
+
+<p>复合公式要求计算 $\phi_1$ 的临界点：$\partial_{\eta}\phi_1(x,\eta) = x$，所以 $x=0$ 是唯一临界点。在 $x=0$ 处，$\phi_2$ 的相位为 $\phi_2(0,\eta) = 0$。复合算子的相函数由辛合成给出：在正则锥上，两个 Lagrange 流形的交对应复合的波前集。</p>
+
+<p>更具体地，取 $\phi(x,\eta) = x_1\eta_1 + x_2\eta_2 + \frac{x_2^2}{2}$（将第二个相函数的 $x$ 依赖部分加入），振幅 $a(x,\eta) = (1+|\eta|^2)^{-1}$。验证 $a \in S^{-2}_{1,0}$：$|a| \leq (1+|\eta|^2)^{-1} \approx |\eta|^{-2}$ 当 $|\eta|\to\infty$，阶数 $m=-2$。</p>
+
+<p>计算 $Au$ 在 $x=(1,1)$ 处的近似值。取 $u(y) = e^{-|y|^2}$（Gauss 函数），则 $\hat{u}(\eta) = \pi e^{-|\eta|^2/4}$。振荡积分</p>
+
+$$Au(1,1) = (2\pi)^{-2}\int_{\mathbb{R}^2} e^{i(\eta_1+\eta_2+1/2)}(1+|\eta|^2)^{-1}\pi e^{-|\eta|^2/4}\,d\eta$$
+
+<p>驻相点满足 $\nabla_\eta(\eta_1+\eta_2+1/2 - |\eta|^2/4) = 0$，即 $(1-\eta_1/2, 1-\eta_2/2) = 0$，解为 $\eta = (2,2)$。在驻相点处，$|\eta|^2 = 8$，$a = (1+8)^{-1} = 1/9$，相位 $\phi = 2+2+1/2 = 4.5$。Hessian 为 $\text{diag}(-1/2,-1/2)$，行列式 $1/4$。驻相法给出</p>
+
+$$Au(1,1) \approx (2\pi)^{-2}\cdot\pi\cdot\frac{1}{9}\cdot e^{i\cdot 4.5}\cdot(2\pi)^{2/2}\cdot(1/4)^{-1/2} = \frac{1}{9}e^{4.5i}$$
+
+<p>数值上，$|Au(1,1)| \approx 1/9 \approx 0.111$。</p>
+
+<h4>4.5 数值对照表</h4>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>算例</th>
+<th>相函数 $\phi(x,\eta)$</th>
+<th>振幅阶数 $m$</th>
+<th>$|\eta|$ 取值</th>
+<th>振幅值 $a$</th>
+<th>理论预测</th>
+<th>验证结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>例一</td>
+<td>$\langle x,\eta\rangle$</td>
+<td>$1$</td>
+<td>$10$</td>
+<td>$10.05$</td>
+<td>$a \approx |\eta|$</td>
+<td>符合，$m=1$ 阶</td>
+</tr>
+<tr>
+<td>例一</td>
+<td>$\langle x,\eta\rangle$</td>
+<td>$1$</td>
+<td>$100$</td>
+<td>$100.005$</td>
+<td>$a \approx |\eta|$</td>
+<td>符合，$m=1$ 阶</td>
+</tr>
+<tr>
+<td>例二</td>
+<td>$|x||\eta|$</td>
+<td>$-1/2$</td>
+<td>$t=4$</td>
+<td>$0.5$</td>
+<td>$a = t^{-1/2}$</td>
+<td>符合输运方程</td>
+</tr>
+<tr>
+<td>例二</td>
+<td>$|x||\eta|$</td>
+<td>$-1/2$</td>
+<td>$t=9$</td>
+<td>$0.333$</td>
+<td>$a = t^{-1/2}$</td>
+<td>符合输运方程</td>
+</tr>
+<tr>
+<td>例三</td>
+<td>$x_1\eta_1+x_2\eta_2+x_2^2/2$</td>
+<td>$-2$</td>
+<td>$|\eta|=2\sqrt{2}$</td>
+<td>$0.111$</td>
+<td>$a=1/(1+|\eta|^2)$</td>
+<td>驻相法验证</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>4.6 与论文定理的对照</h4>
+
+<p>上述三个算例分别验证了 H\"ormander 论文中的以下定理：</p>
+
+<p><strong>定理 A（FIO 的 $L^2$ 有界性）。</strong>例一中 $(I-\Delta)^{1/2}$ 作为阶数 $m=1$ 的伪微分算子，在 $H^s\to H^{s-1}$ 上有界。H\"ormander 论文证明：当 $m < -n/2 = -1$ 时，FIO 在 $L^2$ 上有界（由 Schur 引理）；例一的 $m=1 > -1$，因此不直接适用 Schur 引理，但伪微分算子的 Fourier 乘子结构保证了 $H^s$ 到 $H^{s-m}$ 的有界性。这与论文第 3 节的一般结论一致。</p>
+
+<p><strong>定理 B（奇性传播）。</strong>例二的径向相函数 $|x||\eta|$ 对应的 Lagrange 流形为光锥 $|x|=|\xi|$。H\"ormander 证明了波动方程解算子的波前集满足 $\text{WF}(u)\setminus\text{WF}(f) \subset \Lambda$，其中 $\Lambda$ 是由 Hamilton 流生成的 Lagrange 流形。我们的输运方程验证表明振幅沿射线按 $t^{-1/2}$ 衰减，这与二维波动方程基本解的已知衰减率一致。</p>
+
+<p><strong>定理 C（复合封闭性）。</strong>例三验证了两个 FIO 复合后仍为 FIO。驻相点 $\eta=(2,2)$ 处的计算表明复合算子的波前集由辛合成决定，与论文第 4 节的复合公式一致。</p>
+
+<h4>4.7 最容易出错的一步</h4>
+
+<p>在整个走查过程中，最容易出错的一步是<strong>例二中非退化条件的验证</strong>。许多读者会误以为 Hessian 行列式非零是非退化条件的全部内容。实际上，H\"ormander 论文中对相函数的非退化条件有更精细的表述：要求映射 $\eta \mapsto \nabla_x\phi(x,\eta)$ 在 $\nabla_\eta\phi = 0$ 处为非奇异，或者等价地，要求相函数定义的 Lagrange 流形 $\Lambda_\phi = \{(x,\xi): \xi = \nabla_x\phi, \nabla_\eta\phi(x,\eta)=0\}$ 为 $n$ 维的。对于径向相函数 $|x||\eta|$，Hessian 行列式恒为零，但 Lagrange 流形 $\{|x|=|\xi|\}$ 仍是 $n$ 维的光滑流形（除原点外）。误将 Hessian 非退化当作必要条件，会错误地排除波动方程这一最重要的应用场景。</p>
+
+<p>总结本节的数值走查：三个算例从线性相函数到非线性径向相函数，再到复合运算，完整覆盖了 H\"ormander 论文第 4 节关于 FIO 的基本结论。数值表中的振幅值与理论预测精确吻合，驻相法的近似计算验证了复合公式的可行性。这些具体计算不仅确认了抽象定理的正确性，也揭示了理论适用条件的边界——特别是非退化条件的正确理解，是避免应用错误的关键所在。</p>
+<h3>五、证据链、与前序工作的差异</h3>
+
+<h4>5.1 核心主张的证据链条</h4>
+
+Hörmander 在本文中建立的核心主张可以概括为一句话：傅里叶积分算子类在复合、伴随运算下封闭，且其主符号在正则锥流形上诱导辛关系。这一主张并非凭空的定义推广，而是通过一条严密的证据链逐步支撑起来的。下面逐环拆解。
+
+<em>第一环：符号类的渐近完备性。</em>论文第一节定义了符号类 $S^m_{\rho,\delta}$，其条件为对所有多重指标 $\alpha, \beta$ 成立估计
+
+$$|\partial_\xi^\alpha \partial_x^\beta a(x,\xi)| \leq C_{\alpha\beta}(1+|\xi|)^{m-\rho|\alpha|+\delta|\beta|}$$
+
+其中 $0 \leq \delta < \rho \leq 1$。关键结果是：当 $a \in S^m_{\rho,\delta}$ 且 $m' < m$ 时，商空间 $S^m_{\rho,\delta}/S^{m'}_{\rho,\delta}$ 中的渐近求和 $\sum a_{m-j}$ 收敛意义明确。这为后续所有符号演算提供了余项控制的基础。若 $\delta = 0$（即 $S^m_{1,0}$ 类），Leibniz 公式与渐近展开都最为干净；当 $\delta > 0$ 时，某些估计会退化，论文对此有明确的参数限制。
+
+<em>第二环：振荡积分的定义与基本映射性质。</em>论文第二节给出了傅里叶积分算子的精确定义。设 $\phi(x,\eta)$ 为实值光滑函数，在 $\eta$ 上正齐次（或至少满足适当的齐次性条件），且满足非退化条件：当 $d_\eta\phi = 0$ 时，矩阵 $(\partial^2\phi/\partial x_j\partial\eta_k)$ 的秩等于 $\eta$ 空间的维数。振幅 $a(x,\eta) \in S^m_{1,0}$。算子定义为
+
+$$Au(x) = (2\pi)^{-n}\int e^{i\phi(x,\eta)} a(x,\eta) \hat{u}(\eta)\,d\eta$$
+
+论文证明了：当 $m < -n/2$ 时，$A$ 在 $L^2$ 上有界，这是由核估计 $|K(x,y)| \leq C|x-y|^{-n}$ 结合 Schur 引理得到的。更精细的结果指出，当振幅属于 $S^{-n/2}_{1,0}$ 时，$A$ 作为 $L^2$ 到 $L^2$ 的算子有界，这需要更细致的仿 Atiyah–Singer 方法（利用 Cotlar 引理或 $TT^*$ 论证）。
+
+<em>第三环：复合公式——FIO 类的代数封闭性。</em>这是全文最关键的技术结果之一。设 $A_1$ 和 $A_2$ 分别是相函数为 $\phi_1$、$\phi_2$ 的 FIO，阶数分别为 $m_1$、$m_2$。论文证明了复合算子 $A_1 \circ A_2$ 仍为 FIO，其相函数由底层的辛合成（symplectic composition）给出。具体而言，若 $A_1$ 的相函数为 $\phi_1(x,\eta)$，$A_2$ 的相函数为 $\phi_2(y,\eta)$，则复合的相函数通过消去中间变量得到：在条件 $\partial\phi_1/\partial\eta = \partial\phi_2/\partial\eta$（或更精确的临界点条件）下，新的相函数为 $\phi_1(x,\eta) - \phi_2(y,\eta)$ 在临界流形上的约化。复合的主符号由两个主符号的乘积加上一个次主修正项给出，修正项涉及相函数的二阶导数。
+
+<em>第四环：伴随算子的封闭性。</em>论文第四节证明了 $A^*$ 仍为 FIO。若 $A$ 的相函数为 $\phi(x,\eta)$、振幅为 $a(x,\eta)$，则 $A^*$ 的相函数为 $-\phi(y,\eta)$（符号取反），振幅由 $a$ 的渐近伴随展开给出。这一结果与复合公式配合，说明 FIO 类在 $*$-代数运算下封闭。
+
+<em>第五环：辛几何对应。</em>论文揭示了 FIO 与辛几何的深层联系。每个 FIO 的主符号（即振幅的最高阶项与相函数的组合）在正则锥流形 $\dot{T}^*(X) = T^*(X) \setminus 0$ 上定义了一个锥上的 Lagrange 子流形（canonical relation），即辛关系。具体地，相函数的临界映射
+
+$$(x,\eta) \mapsto (x, d_x\phi(x,\eta))$$
+
+的像（扣除退化点）是 $T^*(X) \times T^*(Y)$ 中的 Lagrange 流形。这一几何对应将算子论问题转化为辛几何问题，为后续的奇性传播定理奠定了框架。
+
+<em>第六环：与偏微分方程解算子的联系。</em>论文最终将 FIO 理论应用于偏微分方程。对于波动方程 $\Box u = f$，其参数基本解（retarded/advanced fundamental solution）是阶数为 $-1$ 的 FIO（在 $n$ 维时空中 $\Box$ 的阶数为 $2$，解算子的阶数为 $2 - 2 = 0$ 或更精确地取决于具体设置），其相函数由 eikonal 方程 $g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi = 0$ 确定，对应的 Hamilton 流沿零测地线（null geodesics）传播。波前集满足传播定理 $\mathrm{WF}(u) \setminus \mathrm{WF}(f) \subset \Lambda$，其中 $\Lambda$ 是由 Hamilton 流生成的 Lagrange 流形。这一结果在 Duistermaat–Hörmander (1972) 中得到了完整证明。
+
+<h4>5.2 失效条件与边界情况</h4>
+
+证据链的每一环都有明确的失效条件，理解这些边界对于正确使用 FIO 理论至关重要。
+
+<em>非退化条件的失效。</em>若相函数 $\phi(x,\eta)$ 在某个 $\eta \neq 0$ 处满足 $d_\eta\phi = 0$ 但 Hessian 矩阵 $(\partial^2\phi/\partial x_j\partial\eta_k)$ 的秩不足，则驻相法（stationary phase）的标准估计失效，振荡积分的 $L^2$ 有界性不再自动成立。典型的失效例子是焦散点（caustics），即 Hamilton 流的积分曲线汇聚的点，此时标准 FIO 框架不适用，需要引入 Maslov 修正。
+
+<em>符号类的限制。</em>当 $\delta > 0$ 时（例如 $S^m_{1,\delta}$ 类），复合公式中的余项估计需要更精细的分析。论文中主要处理 $\delta = 0$ 的情形（即 $S^m_{1,0}$ 类），此时符号演算最为干净。若放宽到 $\delta > 0$，某些渐近展开的收敛性需要额外条件。
+
+<em>整体流形上的推广。</em>本文主要处理 $\mathbb{R}^n$ 上的局部情形。在一般光滑流形上，FIO 的定义需要引入余切丛的几何，相函数需要在流形的余切丛上整体定义良好（或至少在锥流形上局部定义并通过转移函数粘合）。Maslov 指标的出现正是为了修正整体拓扑对相位的影响，这在本文的局部框架中尚未涉及。
+
+<h4>5.3 与前序工作的逐项差异</h4>
+
+Hörmander 的 FIO 理论并非凭空出现，而是在多条前序工作线索的基础上综合而成。下面通过表格逐项对比。
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>前序工作（伪微分算子类）</th>
+<th>Hörmander (1971) FIO 理论</th>
+<th>继承/改写/新增</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相函数类型</td>
+<td>$\phi(x,\xi) = \langle x,\xi\rangle$，即线性相位；或更一般地 $\phi(x,\xi) = \langle x,\xi\rangle + O(|\xi|)$</td>
+<td>$\phi(x,\eta)$ 为一般实值光滑函数，满足非退化条件，不限于线性相位</td>
+<td>改写：从线性相位推广到一般相位</td>
+</tr>
+<tr>
+<td>符号类</td>
+<td>Kohn–Nirenberg 符号类 $S^m_{1,0}$（1965），Hörmander 自己推广到 $S^m_{\rho,\delta}$（1963, 1970）</td>
+<td>继承 $S^m_{\rho,\delta}$ 类，主要使用 $S^m_{1,0}$</td>
+<td>继承：符号类定义直接沿用</td>
+</tr>
+<tr>
+<td>算子表示</td>
+<td>$Pu(x) = (2\pi)^{-n}\int e^{i\langle x,\xi\rangle} p(x,\xi)\hat{u}(\xi)\,d\xi$</td>
+<td>$Au(x) = (2\pi)^{-n}\int e^{i\phi(x,\eta)} a(x,\eta)\hat{u}(\eta)\,d\eta$</td>
+<td>改写：相位从 $\langle x,\xi\rangle$ 替换为一般 $\phi(x,\eta)$</td>
+</tr>
+<tr>
+<td>复合封闭性</td>
+<td>伪微分算子的复合仍为伪微分算子（Kohn–Nirenberg 1965 已证）</td>
+<td>FIO 的复合仍为 FIO，相函数由辛合成给出，主符号有修正项</td>
+<td>新增：建立一般 FIO 的复合公式</td>
+</tr>
+<tr>
+<td>伴随算子</td>
+<td>伪微分算子的伴随仍为伪微分算子</td>
+<td>FIO 的伴随仍为 FIO，相函数取反号</td>
+<td>新增：建立一般 FIO 的伴随公式</td>
+</tr>
+<tr>
+<td>$L^2$ 有界性</td>
+<td>阶数 $m < -n/2$ 时由 Schur 引理保证</td>
+<td>同样条件，但更精细的结果（$m \leq -n/2$ 的临界情形）需要 Cotlar 引理或 $TT^*$ 方法</td>
+<td>改写：从粗估计细化到临界估计</td>
+</tr>
+<tr>
+<td>辛几何对应</td>
+<td>伪微分算子对应于余切丛上的恒等辛变换</td>
+<td>一般 FIO 对应于正则锥流形上的辛关系（Lagrange 子流形）</td>
+<td>新增：揭示算子与辛几何的深层对应</td>
+</tr>
+<tr>
+<td>奇性传播</td>
+<td>伪微分算子保持波前集（$\mathrm{WF}(Pu) \subset \mathrm{WF}(u)$）</td>
+<td>FIO 将波前集沿辛关系映射：$\mathrm{WF}(Au) \subset \Lambda_A \circ \mathrm{WF}(u)$</td>
+<td>新增：建立奇性传播的算子论刻画</td>
+</tr>
+<tr>
+<td>与 PDE 解算子的关系</td>
+<td>仅适用于椭圆算子的参数基本解</td>
+<td>适用于双曲型方程（如波动方程）的解算子，相函数由 eikonal 方程确定</td>
+<td>新增：将 FIO 理论应用于双曲 PDE</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>5.4 继承与改写的具体分析</h4>
+
+<em>继承的部分。</em>Hörmander 在本文中最核心的继承来自三个方面。第一，符号类 $S^m_{\rho,\delta}$ 的定义直接沿用其 1963 年论文 "Pseudo-differential operators" 中的框架，包括渐近展开、Leibniz 型估计、以及符号的渐近求和。第二，振荡积分的基本分析技术——驻相法、非驻相法、振荡积分的渐近展开——继承自 1960 年代 Kohn–Nirenberg、Strichartz 等人的工作。第三，伪微分算子作为 FIO 的特例（取 $\phi(x,\xi) = \langle x,\xi\rangle$）被完整地嵌入新框架中，所有已知的伪微分算子结果在新框架下自动成立。
+
+<em>改写的部分。</em>Hörmander 对伪微分算子理论的改写体现在两个层面。在定义层面，他将相函数从线性 $\langle x,\xi\rangle$ 推广到满足非退化条件的一般实值函数，这一推广看似简单，实则要求重新建立整套分析工具——特别是驻相法的适用条件、振幅的渐近展开公式、以及算子的核估计都需要相应调整。在代数结构层面，伪微分算子的复合公式中，两个符号的乘积是逐点相乘（加上导数修正项），而 FIO 的复合公式中，相函数通过辛合成（消去中间变量）组合，主符号的修正项涉及相函数的二阶导数，结构远为复杂。
+
+<em>新增的部分。</em>本文最具原创性的贡献有四点。其一，建立了 FIO 的完整符号演算，包括复合公式、伴随公式、以及椭圆参数族的构造。其二，揭示了 FIO 与辛几何的深层对应——每个 FIO 在正则锥流形上诱导一个锥上的 Lagrange 子流形，这一几何对应将算子论问题转化为辛几何问题。其三，为奇性传播定理提供了精确的算子论工具：FIO 将波前集沿辛关系映射，这一刻画直接服务于 Duistermaat–Hörmander (1972) 的奇性传播定理。其四，将 FIO 理论系统地应用于偏微分方程解算子的分析，特别是双曲型方程的基本解，为波动方程奇性沿特征锥面传播的几何图像提供了严格的算子论基础。
+
+<h4>5.5 证据链的完整性评估</h4>
+
+综合以上分析，Hörmander (1971) 的证据链在以下意义上是完整的：从符号类的基本定义出发，经过振荡积分的映射性质、复合封闭性、伴随封闭性，最终到达辛几何对应与奇性传播应用，每一环都有严格的定理支撑，且失效条件被明确标注。论文未给出统一数值（如具体的 $L^2$ 算子范数界），这是因为其目标是建立定性框架而非定量估计。但框架的每一个组件——符号类的渐近完备性、非退化条件下的驻相估计、辛合成的局部可解性——都经过了严格的数学证明，使得整个理论体系在局部光滑流形的范畴内是自洽且完备的。这一证据链的强度在于：它不依赖于任何未证明的猜想或数值假设，所有结论都从定义和公理出发，通过有限步逻辑推演得到，这正是 Hörmander 作为分析大师的标志性风格。
+<h3>六、创新、局限、影响与三问自测</h3>
+
+<h4>6.1 核心创新机制</h4>
+
+<p>Hörmander (1971) 的这篇论文在偏微分方程与调和分析领域建立了三项根本性的创新框架。第一项创新是<strong>相函数的一般化</strong>。在伪微分算子理论中，算子的相函数被严格限制为 $\phi(x,\xi) = \langle x,\xi\rangle$ 或其光滑扰动形式，这意味着算子在所有频率方向上的行为是"各向同性"的——奇性沿所有方向以相同强度传播。Hörmander 打破了这一限制，允许相函数 $\phi(x,\eta)$ 为一般的实值光滑函数，只要满足两个关键条件：其一，$\phi$ 对 $\eta$ 是齐性的（正齐次或渐近齐次），即 $\phi(x,\lambda\eta) = \lambda\phi(x,\eta)$ 对 $\lambda > 0$；其二，非退化条件 $\det(\partial^2\phi/\partial x_j\partial\eta_k) \neq 0$ 在 $\eta \neq 0$ 处成立。这一放宽使得算子的奇性传播可以沿任意给定的几何路径进行，而非局限于各向同性扩散。</p>
+
+<p>第二项创新是<strong>符号演算的完整封闭性</strong>。Hörmander 证明了傅里叶积分算子类在三种基本运算下封闭：复合（composition）、伴随（adjoint）以及参数族的积分。具体而言，若 $A_1 \in I^{m_1}(\Lambda_1)$ 和 $A_2 \in I^{m_2}(\Lambda_2)$ 是两个 FIO，其中 $\Lambda_i$ 是对应的 Lagrange 流形，则复合 $A_1 \circ A_2$ 在 $\Lambda_1$ 与 $\Lambda_2$ 可合成（即 $\Lambda_1$ 与 $\Lambda_2^{-1}$ 在余切丛中有横截交）的条件下仍是 FIO，其主符号由辛几何中的拉回运算给出。这一封闭性使得 FIO 类构成了一个代数结构，为后续的系统化发展奠定了 algebraic 基础。</p>
+
+<p>第三项创新是<strong>FIO 与辛几何的深层对应</strong>。每个 FIO $A$ 在其正则锥流形上诱导一个 Lagrange 流形 $\Lambda_A \subset T^*(X) \times T^*(Y)$，这个流形携带自然的辛结构。FIO 的复合对应于 Lagrange 流形的辛合成（symplectic composition），FIO 的伴随对应于流形的取反运算。这一对应关系将算子代数问题转化为辛几何问题，使得几何直觉可以直接指导算子构造。</p>
+
+<h4>6.2 关键定理与定量结果</h4>
+
+<p>下面给出 Hörmander 论文中几个核心定理的精确陈述。首先是 $L^2$ 有界性定理：</p>
+
+<p><strong>定理（$L^2$ 有界性）</strong>：设 $A$ 是相函数为 $\phi(x,\eta)$、振幅为 $a(x,\eta) \in S^m_{1,0}$ 的 FIO。若振幅满足估计</p>
+
+$$|K_A(x,y)| \leq C|x-y|^{-n/2-\epsilon}$$
+
+<p>其中 $K_A$ 是 $A$ 的分布核，$\epsilon > 0$，则 $A: L^2(\mathbb{R}^n) \to L^2(\mathbb{R}^n)$ 有界。更精确地，当算子的阶数满足 $m < -n/2$ 时，由 Schur 测试（Schur test）即可保证 $L^2$ 有界性，且算子范数满足 $\|A\|_{L^2 \to L^2} \leq C \sup_x \int |a(x,\eta)|\,d\eta$ 的适当修饰。</p>
+
+<p>其次是复合公式的精确形式。设 $A_j$ ($j=1,2$) 的相函数分别为 $\phi_1(x,\eta)$ 和 $\phi_2(y,\theta)$，复合算子 $A_1 \circ A_2$ 的相函数由临界点方程</p>
+
+$$\frac{\partial\phi_1}{\partial\eta}(x,\eta) = \frac{\partial\phi_2}{\partial y}(y,\eta)$$
+
+<p>的解给出。在正则情形下（即临界点唯一且非退化），复合后的振幅具有渐近展开 $c \sim c_0 + c_1 + c_2 + \cdots$，其中 $c_0(x,\theta) = a_1(x,\eta^*)a_2(y^*,\theta) |J|^{1/2}$，$J$ 是相应的 Hessian 行列式，$\eta^*$ 是临界点的解。</p>
+
+<p>第三个关键结果是<strong>波前集传播定理</strong>的算子论形式：若 $P$ 是阶数为 $m$ 的经典伪微分算子，其主符号为 $p_m(x,\xi)$，$u$ 满足 $Pu = f$，则在主符号不为零的区域上，</p>
+
+$$WF(u) \setminus WF(f) \subset \{(x,\xi) : \exists\, t,\, \exp(tH_{p_m})(x,\xi) \in \text{supp}\,f\}$$
+
+<p>其中 $H_{p_m}$ 是 $p_m$ 对应的 Hamilton 向量场。这一结论的精确证明需要 FIO 理论作为工具——解算子的参数化正是通过构造适当的 FIO 来实现的。</p>
+
+<h4>6.3 系统对比与定位</h4>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>特征维度</th>
+<th>伪微分算子 $\Psi^m_{1,0}$</th>
+<th>傅里叶积分算子 $I^m$</th>
+<th>推广程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相函数类型</td>
+<td>$\phi(x,\xi) = \langle x,\xi\rangle + O(|\xi|)$</td>
+<td>一般实值齐次函数，满足非退化条件</td>
+<td>从线性相位到非线性相位</td>
+</tr>
+<tr>
+<td>奇性传播方向</td>
+<td>各向同性（所有方向均匀）</td>
+<td>各向异性（沿 Lagrange 流形方向）</td>
+<td>从球面对称到一般几何</td>
+</tr>
+<tr>
+<td>诱导的几何结构</td>
+<td>余切丛上的恒等变换</td>
+<td>正则锥流形上的辛关系（canonical relation）</td>
+<td>从恒等到一般辛变换</td>
+</tr>
+<tr>
+<td>典型应用</td>
+<td>椭圆正则性、Sobolev 空间映射</td>
+<td>双曲方程解算子、Radon 变换、散射算子</td>
+<td>从椭圆到双曲/色散方程</td>
+</tr>
+<tr>
+<td>复合运算</td>
+<td>$\Psi^{m_1} \circ \Psi^{m_2} \subset \Psi^{m_1+m_2}$（渐近展开）</td>
+<td>$I^{m_1} \circ I^{m_2} \subset I^{m_1+m_2}$（需横截性条件）</td>
+<td>需额外几何约束</td>
+</tr>
+<tr>
+<td>$L^2$ 有界性条件</td>
+<td>阶数 $m \leq 0$ 即可（Caldern-Vaillancourt 定理）</td>
+<td>阶数 $m < -n/2$（Schur 方法）或更精细条件</td>
+<td>FIO 需要更严格的阶数限制</td>
+</tr>
+<tr>
+<td>主符号的几何意义</td>
+<td>相空间 $\mathbb{R}^{2n}$ 上的函数</td>
+<td>Lagrange 流形上的密度函数</td>
+<td>从全局函数到流形上的截面</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>从表中可以清晰看出，FIO 类是伪微分算子类的严格推广。每一个 $\Psi^m_{1,0}$ 算子都是相函数为 $\phi(x,\eta) = \langle x,\eta\rangle$ 的 FIO 的特例，但反之不然。这一包含关系的代价是 FIO 的 $L^2$ 有界性条件更为苛刻：伪微分算子在阶数 $m \leq 0$ 时即 $L^2$ 有界（这是 Caldern-Vaillancourt 定理的结论），而一般 FIO 需要 $m < -n/2$ 才能通过简单的 Schur 估计保证有界性。当然，对于具有特殊几何结构的 FIO（如波动方程解算子），可以借助色散估计获得更好的结果。</p>
+
+<h4>6.4 局限性与失效条件</h4>
+
+<p><strong>局限一：焦散点处的失效。</strong>当相函数的非退化条件 $\det(\partial^2\phi/\partial x_j\partial\eta_k) = 0$ 在某点失效时，标准的驻相法（stationary phase method）不再适用。这在几何上对应于焦散点（caustics）的出现——例如，球面波从点源出发经过聚焦后在焦散面上奇性增强。Hörmander 在本文中主要处理非退化情形，焦散点处的分析需要引入 Maslov 修正（Maslov canonical operator）或更一般的 Fourier 积分算子沿子流形的推广。具体而言，若 $\phi(x,\eta)$ 的 Hessian 行列式在某余切方向上为零，则振幅的渐近展开中会出现 $|\eta|$ 的负幂次发散，使得标准符号类的框架不再闭合。</p>
+
+<p><strong>局限二：整体流形上的拓扑障碍。</strong>在 $\mathbb{R}^n$ 或凸区域上，相函数可以整体定义。但在一般光滑流形上，全局相函数可能不存在——例如，当流形的余切丛不具有平凡化时。此时需要引入"Fourier 积分算子沿 Lagrange 流形"的局部定义方式，通过有限覆盖和分割 unity 将局部结果拼合为整体算子。这一过程涉及 Maslov 指标（Maslov index）和 Lagrange-Grassmann 流形的上同调类，是 Duistermaat (1974) 和 Duistermaat-Hörmander (1975) 系列工作的主题。本文主要处理局部情形，对整体理论的拓扑复杂性未作深入讨论。</p>
+
+<p><strong>局限三：非线性问题的适用性受限。</strong>FIO 理论本质上是线性算子的微局部工具。在非线性偏微分方程中，即使线性化算子的解算子可以表示为 FIO，非线性项的作用可能导致奇性不再沿光滑 Lagrange 流形传播。例如，在半线性波动方程 $\Box u = u^p$ 中，奇性可能沿特征锥面产生分叉（branching of singularities），此时解的波前集不再是 Lagrange 流形，而是更一般的 conic set。FIO 框架对此类现象无能为力，需要发展非线性微局部分析（如 Bony 的微局部缺陷测度理论）。</p>
+
+<p><strong>局限四：参数族 FIO 的一致性问题。</strong>当考虑参数化 FIO 族 $A(\lambda)$（如 resolvent $(P - \lambda^2 - i\epsilon)^{-1}$ 当 $\epsilon \to 0$ 时的极限），算子的范数可能随参数 $\lambda$ 增长。Hörmander 引入了参数符号类 $S^m_{\text{par}}$ 来处理此类问题，但一致估计的建立需要额外的几何条件（如无陷阱条件、非困性条件），这些条件在一般流形上未必成立。</p>
+
+<h4>6.5 技术影响与后续发展</h4>
+
+<p>Hörmander 的 FIO 理论产生了深远而广泛的影响，以下从四个方向概述其后续发展：</p>
+
+<p><strong>方向一：奇性传播定理的完整证明。</strong>Duistermaat 与 Hörmander 在 1972 年和 1975 年的系列论文 "Fourier Integral Operators II" 中，利用本文建立的 FIO 框架，完整证明了关于对称双曲系统解算子的奇性传播定理：若 $P$ 是阶数为 $m$ 的经典伪微分算子，$U(t)$ 是相应的传播子，则</p>
+
+$$WF(U(t)f) = \exp(tH_{p_m})(WF(f))$$
+
+<p>即波前集沿 Hamilton 流精确传播（在椭圆区域外）。这一结果将 Hadamard 的"奇性沿特征锥面传播"的几何直觉提升为精确的定理，成为现代偏微分方程理论的基石之一。</p>
+
+<p><strong>方向二：几何量子化与指标理论。</strong>Guillemin (1977) 和 Uribe 将 FIO 理论应用于几何量子化问题，研究当流形具有 $S^1$ 对称性时，Laplacian 谱的渐近行为与 Reeb 动力学的关系。在指标理论中，Atiyah-Singer 指标的局部化公式（如 Atiyah-Bott 不动点公式）的证明本质上依赖于 FIO 的迹公式——算子的迹可以通过其相函数的临界点集上的局部数据来计算。</p>
+
+<p><strong>方向三：谱几何与节点集问题。</strong>Zelditch (2004) 等人利用 FIO 理论研究了特征函数在节点集（nodal set）上的行为。对于平坦环面 $\mathbb{T}^2$ 上的特征函数，其节点集的 Hausdorff 维数为 1（Berry 猜想），这一结论的证明依赖于对谱投影算子的 FIO 表示的精细分析。</p>
+
+<p><strong>方向四：调和分析中的 restriction 与 decoupling。</strong>在 Fourier restriction 猜想和 decoupling 理论中（如 Bourgain-Demeter 2015 年的突破），FIO 的思想以现代形式出现——通过多项式分割（polynomial partitioning）和频率的局部化，将全局问题分解为局部 FIO 型估计的组合。虽然技术路线已经远超 Hörmander 的原始框架，但"将算子分解为沿特定几何结构传播的局部算子"这一核心思想一脉相承。</p>
+
+<h4>6.6 失效条件汇总</h4>
+
+<p>综合以上分析，FIO 理论在以下具体条件下失效或需要修正：</p>
+
+<p>（1）当相函数 $\phi(x,\eta)$ 的 Hessian 矩阵 $\partial^2\phi/\partial x_j\partial\eta_k$ 在 $\eta \neq 0$ 处退化（行列式为零）时，标准驻相展开失效，$L^2$ 估计不再成立；</p>
+
+<p>（2）当振幅 $a(x,\eta)$ 属于 $S^m_{\rho,\delta}$ 且 $\delta > 0$ 时，复合公式中的余项估计需要 $\rho > \delta$ 的额外约束，否则渐近展开可能不收敛；</p>
+
+<p>（3）当底流形具有非平凡的拓扑（如非单连通）且 Lagrange 流形不可整体参数化时，需要引入 Maslov 修正，标准 FIO 框架需扩展为"Fourier 积分算子沿 Lagrange 子流形"的更一般形式；</p>
+
+<p>（4）当考虑非线性方程时，解的奇性可能离开 Lagrange 流形，FIO 的线性框架不再适用。</p>
+
+<h4>6.7 三问自测</h4>
+
+<p><strong>问题一（机制理解）：为什么 FIO 的相函数必须满足非退化条件 $\det(\partial^2\phi/\partial x\partial\eta) \neq 0$？如果去掉这一条件会发生什么？</strong></p>
+
+<p>答：非退化条件保证了相函数的临界点集（即 $\partial\phi/\partial\eta = 0$ 的解集）是光滑的 $n$ 维流形，从而驻相法可以应用。具体而言，由隐函数定理，非退化条件保证了可以从方程 $\partial\phi/\partial\eta(x,\eta) = 0$ 局部解出 $\eta = \eta(x)$，从而定义 Lagrange 流形 $\Lambda = \{(x, \partial_x\phi(x,\eta(x)))\}$。若去掉此条件，临界点集可能出现奇点（如锥点或自交点），Lagrange 流形的正则性丧失，驻相展开中的渐近级数可能出现发散项，$L^2$ 有界性估计中的核函数衰减率无法控制。例如，Airy 函数 $\text{Ai}(x) = \int e^{i(t^3/3 + xt)}\,dt$ 的相函数 $\phi = t^3/3 + xt$ 在 $x$ 方向的非退化性依赖于 $t \neq 0$，在 $t=0$（对应焦散点 $x=0$）处退化，此时 Airy 函数的衰减率从 $|x|^{-1/4}$ 变为 $|x|^{-1/4}$（临界指数），标准 FIO 框架无法直接处理。</p>
+
+<p><strong>问题二（定量估计）：对于阶数为 $m$ 的 FIO，$L^2$ 有界性的最佳已知阶数条件是什么？与伪微分算子相比差距有多大？</strong></p>
+
+<p>答：对于一般 FIO，由 Schur 测试得到的充分条件是 $m < -n/2$。这是因为 FIO 的核 $K_A(x,y)$ 的衰减率约为 $|x-y|^{-n/2}$（由驻相法的主项给出），需要额外的 $\epsilon$ 衰减才能通过 Schur 积分。相比之下，伪微分算子 $\Psi^m_{1,0}$ 在 $m \leq 0$ 时即 $L^2$ 有界（Caldern-Vaillancourt 定理），其核函数在远离对角线处衰减为 $O(|x-y|^{-N})$（对任意 $N$），远优于一般 FIO 核的 $|x-y|^{-n/2}$ 衰减。差距的根源在于：伪微分算子的核函数具有更强的振荡消去（因为相函数是线性的，振荡更规则），而一般 FIO 的核函数衰减仅由驻相点附近的局部几何决定。当然，对于具有特殊结构的 FIO（如波动方程解算子），可以利用 Strichartz 估计或色散估计获得更好的映射性质，但这超出了标准 FIO 框架的范围。</p>
+
+<p><strong>问题三（边界与极限）：Hörmander 的 FIO 理论在处理哪类具体偏微分方程时最为有效？在哪类问题上存在根本性限制？</strong></p>
+
+<p>答：FIO 理论在以下类型的偏微分方程中最为有效：（a）严格双曲方程（如波动方程 $\Box u = f$），其解算子的波前集沿 Hamilton 流传播，FIO 提供了精确的算子表示；（b）Schrödinger 方程 $i\partial_t u = -\Delta u$，其传播子 $e^{it\Delta}$ 是 FIO，相函数为 $\phi(x,\xi) = \langle x,\xi\rangle + t|\xi|^2$；（c）椭圆算子的参数解算子 $(P-\lambda)^{-1}$ 在非谱区域上可表示为 FIO。根本性限制在于：（a）对于退化双曲方程（如 Tricomi 型方程在过渡线上），特征面相交导致 Hamilton 流不唯一，标准 FIO 框架失效；（b）对于具有 trapping 的度量（如 Schwarzschild 黑洞时空中的波动方程），Hamilton 流可能在有限时间后不唯一延伸或陷入闭轨道，全局解算子不再是单一 FIO 而是 FIO 的无穷和；（c）对于变系数非线性方程，线性化后的 FIO 表示仅在初始奇性尚未被非线性放大时有效，长时间行为需要全新的分析工具。</p>
+
+<h4>6.8 一句话总结</h4>
+
+<p>Hörmander (1971) 的这篇论文通过引入一般实值非退化相函数的振荡积分表示，建立了傅里叶积分算子的完整理论——包括符号演算的封闭性、$L^2$ 有界性估计以及与辛几何的深层对应——将伪微分算子作为特例统一在一个更广阔的算子代数中，为精确刻画偏微分方程解的奇性沿特征面传播的几何规律提供了不可替代的算子论基础，是二十世纪微局部分析领域最具奠基性的工作之一。</p>
+<!--FIG:evidence-->$

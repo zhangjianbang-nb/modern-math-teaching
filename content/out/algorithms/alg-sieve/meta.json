@@ -1,0 +1,66 @@
+{
+ "id": "alg-sieve",
+ "name": "多维筛法",
+ "name_en": "Multidimensional Sieve",
+ "year": 2014,
+ "direction": "nt",
+ "tier": "recent",
+ "problem": "素数间隙问题（Prime Gap Problem）是数论中最古老且最具挑战性的问题之一。设 $p_n$ 为第 $n$ 个素数，定义间隙 $g_n = p_{n+1} - p_n$。经典结果（Brun, 1919）表明 $\\liminf g_n < \\infty$，但无法给出具体常数。GPY 方法（Goldston-Pintz-Yıldırım, 2005）首次将间隙问题与筛法深度结合，证明了 $\\liminf (p_{n+1}-p_n)/\\log p_n = 0$，但未能证明间隙有界。张益唐（2013）通过引入多维筛法与改进的分布水平，首次证明了存在无穷多对素数其间隙小于 7000 万。Polymath 项目随后将界优化至 246。核心困难在于：经典筛法的维数限制与分布水平的障碍（如 Bombieri-Vinogradov 定理的 $1/2$ 障碍），使得无法直接突破间隙有界的证明。",
+ "idea": "多维筛法的核心思想是将一维筛法中的单一筛分过程推广到多维参数空间。传统 GPY 方法使用单一权重函数 $\\left(\\sum_{d \\mid P(n)} \\mu(d)\\right)^2$ 来检测素数对，但这种方法受限于分布水平的 $1/2$ 障碍。张益唐的关键创新在于：(1) 引入可变维数的筛结构，允许对不同素数幂次进行分层筛分；(2) 利用 Kloosterman 和与 Voronoi 求和的精细估计，将分布水平从 $1/2$ 提升到 $1/2 + 1/1844$（针对特定形式的 $L$-函数）；(3) 构造多维 admissible tuple 的变体，使得筛权重能够更有效地捕捉素数对的分布信息。这些技术突破使得证明有限间隙成为可能。",
+ "how": "多维筛法的具体实现包含以下关键步骤：首先，选取合适的 admissible tuple $\\mathcal{H} = \\{h_1, h_2, \\ldots, h_k\\}$，使得对任意素数 $p$，$\\mathcal{H}$ 模 $p$ 不覆盖所有剩余类。其次，构造筛权重函数，采用形如 $\\left(\\sum_{d_1, d_2 \\mid P(n)} a_{d_1} a_{d_2}\\right)^2$ 的多维形式，其中 $P(n) = \\prod_{i=1}^k (n + h_i)$。第三，应用 GPY 组合恒等式，将素数检测问题转化为对 Dirichlet 卷积的估计。第四，优化分布水平（level of distribution）$\\vartheta$，这是技术核心：张益唐利用 $GL(2)$ 与 $GL(3)$ 的自守形式理论，对特定类型的指数和建立了超越 Bombieri-Vinogradov 障碍的估计。最后，通过变分问题优化权重系数，得到有限间隙的显式界。整个过程中，Kloosterman 和的估计、Voronoi 级数的应用、以及自守形式的 Fourier 系数界都发挥了关键作用。",
+ "flow": [
+  "选取 admissible tuple $\\mathcal{H}$ 并确定维数参数",
+  "构造多维筛权重函数 $\\left(\\sum_{d_i \\mid P(n)} a_{d_i}\\right)^2$",
+  "应用 GPY 组合恒等式展开素数计数",
+  "利用自守形式理论优化分布水平 $\\vartheta > 1/2$",
+  "估计 Kloosterman 和与 Voronoi 求和",
+  "求解变分问题优化权重系数",
+  "得到有限间隙的显式上界"
+ ],
+ "formula": "$$\\sum_{n\\le N}\\Big(\\sum_{d\\mid P(n)}\\mu(d)\\Big)^2\\gg N$$",
+ "variables": [
+  {
+   "sym": "N",
+   "meaning": "筛法的主要参数，表示筛分的上界"
+  },
+  {
+   "sym": "P(n)",
+   "meaning": "$P(n) = \\prod_{i=1}^k (n + h_i)$，与 admissible tuple 相关的乘积"
+  },
+  {
+   "sym": "d",
+   "meaning": "筛分模数，取值为无平方因子整数"
+  },
+  {
+   "sym": "\\mu(d)",
+   "meaning": "Möbius 函数，用于筛权重的构造"
+  },
+  {
+   "sym": "\\mathcal{H}",
+   "meaning": "admissible tuple $\\{h_1, \\ldots, h_k\\}$"
+  },
+  {
+   "sym": "\\vartheta",
+   "meaning": "分布水平（level of distribution），决定筛法的有效性"
+  },
+  {
+   "sym": "a_d",
+   "meaning": "筛权重系数，需要通过变分问题优化"
+  }
+ ],
+ "pros": [
+  "首次证明了素数间隙有界这一里程碑结果，突破了 GPY 方法的理论瓶颈",
+  "引入了创新的多维筛结构，为后续研究提供了新的技术框架",
+  "成功将分布水平突破 Bombieri-Vinogradov 障碍，展示了自守形式理论的强大威力"
+ ],
+ "cons": [
+  "证明复杂且依赖高度专业的自守形式理论，难以被广泛推广",
+  "初始结果给出的间隙界（7000 万）过大，需要大量后续优化工作",
+  "方法对特定的 $L$-函数族有效，推广到更一般情形仍存在技术困难"
+ ],
+ "papers": [
+  "paper-zhang-2014",
+  "paper-maynard-2015"
+ ],
+ "successors": []
+}

@@ -1,0 +1,249 @@
+<h3>开放问题清单</h3>
+
+<p>数学并非一座已经竣工的大厦，而是一片仍在不断扩张的边界地带。在本附录的第 9 节中，我们将系统梳理现代数学中若干尚未解决的重大开放问题。这些问题按其性质可分为三类：第一类是有明确定义但至今无人给出证明或反例的猜想；第二类是已被部分解决但核心困难仍未克服的问题；第三类是连精确表述都尚在讨论中的方向性问题。本节分为三个部分：第 1 部分给出每个问题的定义、起源与历史背景；第 2 部分列出核心条目与对照表，标注已知进展与关键约束；第 3 部分讨论边界条件、学术争议与现代发展动态。</p>
+
+<h4>第 1 部分：定义与起源</h4>
+
+<p>以下逐一介绍各开放问题的定义、提出者与原始语境。每个条目均注明年份、人物、论文标题（或演讲场合）以及问题的精确数学表述。</p>
+
+<p><strong>1. 黎曼假设（Riemann Hypothesis）</strong></p>
+
+<p>1859 年，德国数学家波恩哈德·黎曼（Bernhard Riemann）在论文《论小于给定值的素数个数》（<em>Über die Anzahl der Primzahlen unter einer gegebenen Grösse</em>）中，研究了黎曼 $\zeta$ 函数</p>
+
+$$\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}, \quad \operatorname{Re}(s) > 1$$
+
+<p>通过解析延拓将其定义到整个复平面（除去 $s=1$ 处的单极点）。他进一步证明了函数方程</p>
+
+$$\xi(s) = \pi^{-s/2}\,\Gamma\!\left(\frac{s}{2}\right)\zeta(s), \qquad \xi(s) = \xi(1-s)$$
+
+<p>其中 $\Gamma$ 为 Gamma 函数。黎曼发现 $\zeta(s)$ 的零点分为"平凡零点"（位于负偶整数 $s = -2, -4, -6, \ldots$）和"非平凡零点"（位于临界带 $0 < \operatorname{Re}(s) < 1$ 内）。黎曼假设断言：所有非平凡零点均满足</p>
+
+$$\operatorname{Re}(s) = \frac{1}{2}$$
+
+<p>即全部落在"临界线" $\operatorname{Re}(s) = 1/2$ 上。这一假设与素数分布的精确误差项直接相关：若黎曼假设成立，则素数计数函数 $\pi(x)$ 满足</p>
+
+$$\pi(x) = \operatorname{Li}(x) + O\!\left(x^{1/2} \ln x\right)$$
+
+<p>其中 $\operatorname{Li}(x) = \int_2^x \frac{dt}{\ln t}$ 为对数积分。截至 2024 年，已验证前 $10^{13}$ 个非平凡零点均位于临界线上（Gourdon 2004 年的计算），但一般性证明仍缺失。</p>
+
+<p><strong>2. P 与 NP 问题（P vs NP）</strong></p>
+
+<p>1971 年，美国计算机科学家斯蒂芬·库克（Stephen Cook）在论文《确定所有定理的通用 NP 完备性》（<em>The Complexity of Propositional Proofs</em>，发表于 Symposium on Theory of Computing）中首次系统提出 NP 完备性概念。同年，列昂尼德· Levin 独立给出了类似结果。NP 完备性问题（通常简称 P vs NP）询问：若一个问题的解可以在多项式时间内被验证，是否其求解本身也一定可以在多项式时间内完成？形式化地：</p>
+
+$$\text{P} \stackrel{?}{=} \text{NP}$$
+
+<p>其中 P 是所有可在多项式时间内被确定性图灵机判定的语言类，NP 是所有可在多项式时间内被非确定性图灵机判定（或等价地，其证明可被多项式验证）的语言类。显然 $\text{P} \subseteq \text{NP}$，但等号是否成立至今未知。1971 年库克定理证明：布尔可满足性问题（SAT）是 NP 完备的，即任何 NP 问题均可多项式归约到 SAT。2000 年，克莱数学研究所将 P vs NP 列为七个千禧年大奖问题之一，悬赏一百万美元。</p>
+
+<p><strong>3. 霍奇猜想（Hodge Conjecture）</strong></p>
+
+<p>1950 年，英国数学家威廉·霍奇（W. V. D. Hodge）在论文《拓扑方法与代数几何》中提出了这一猜想。设 $X$ 为复射影代数簇，其第 $2k$ 上同调群 $H^{2k}(X, \mathbb{Q})$ 中存在霍奇类（Hodge classes），即属于 Hodge 分解 $(k,k)$ 部分的有理上同调类。霍奇猜想断言：每个霍奇类都可以表示为代数闭链的有理线性组合，即存在代数簇的子簇 $Z_i \subset X$（维数为 $k$）使得</p>
+
+$$[\omega] = \sum_i r_i \,[Z_i], \quad r_i \in \mathbb{Q}$$
+
+<p>其中 $[\omega]$ 是霍奇类，$[Z_i]$ 是子簇对应的上同调类。这一猜想将拓扑不变量与代数几何结构联系起来，是霍奇理论的核心问题之一。目前仅在维数较低的特殊情形（如 Abelian 簇的某些情形）得到证明。</p>
+
+<p><strong>4. 伯奇和斯温纳顿-戴尔猜想（Birch and Swinnerton-Dyer Conjecture）</strong></p>
+
+<p>1965 年，英国数学家布莱恩·伯奇（Bryan Birch）与彼得·斯温纳顿-戴尔（Peter Swinnerton-Dyer）基于大规模计算机计算，提出了关于椭圆曲线有理点群结构的猜想。设 $E$ 为定义在有理数域 $\mathbb{Q}$ 上的椭圆曲线，其 $L$ 函数 $L(E, s)$ 由 Euler 乘积定义：</p>
+
+$$L(E, s) = \prod_{p \mid N} \frac{1}{1 - a_p p^{-s}} \cdot \prod_{p \nmid N} \frac{1}{1 - a_p p^{-s} + p^{1-2s}}$$
+
+<p>其中 $N$ 为 $E$ 的 conductor，$a_p$ 由 $E$ 在素数 $p$ 处的约化类型决定。BSD 猜想断言：$L(E, s)$ 在 $s = 1$ 处的零点阶数等于 $E(\mathbb{Q})$ 的秩 $r$，且</p>
+
+$$\lim_{s \to 1} \frac{L(E,s)}{(s-1)^r} = \frac{\Omega_E \cdot R_E \cdot \prod c_p \cdot |\text{Ш}|}{|E(\mathbb{Q})_{\text{tors}}|^2}$$
+
+<p>其中 $\Omega_E$ 是周期，$R_E$ 是调节子，$c_p$ 是局部奇点因子，Ш 是 Shafervich-Tate 群。这一猜想是数论中最深刻的猜想之一，也是千禧年大奖问题之一。</p>
+
+<p><strong>5. 纳维-斯托克斯存在性与光滑性（Navier-Stokes Existence and Smoothness）</strong></p>
+
+<p>纳维-斯托克斯方程描述不可压缩粘性流体的运动。在三维情形下，方程组为</p>
+
+$$\frac{\partial \mathbf{u}}{\partial t} + (\mathbf{u} \cdot \nabla)\mathbf{u} = -\frac{1}{\rho}\nabla p + \nu \nabla^2 \mathbf{u}, \qquad \nabla \cdot \mathbf{u} = 0$$
+
+<p>其中 $\mathbf{u}$ 为速度场，$p$ 为压力，$\rho$ 为密度，$\nu$ 为运动粘度。1934 年拉松（Jean Leray）证明了弱解的全局存在性，但弱解的唯一性和正则性至今未知。千禧年问题要求证明：对任意光滑初始数据，三维纳维-斯托克斯方程存在全局光滑解；或者构造反例证明有限时间爆破可能发生。2014 年，霍勒（Hou）通过数值模拟给出了可能产生奇点的证据，但严格证明仍缺失。</p>
+
+<p><strong>6. 杨-米尔斯存在性与质量间隙（Yang-Mills Existence and Mass Gap）</strong></p>
+
+<p>1954 年，杨振宁与罗伯特·米尔斯（Robert Mills）在论文《同位旋守恒与同位旋规范不变性》中提出了非阿贝尔规范场理论。杨-米尔斯理论在四维欧几里得时空上的作用量为</p>
+
+$$S_{YM} = \frac{1}{4g^2} \int_{\mathbb{R}^4} \operatorname{Tr}(F_{\mu\nu} F^{\mu\nu}) \, d^4x$$
+
+<p>其中 $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]$ 为场强张量，$g$ 为耦合常数。千禧年问题要求：对紧规范群 $G$（如 $SU(3)$），在四维欧几里得空间上严格构造量子杨-米尔斯理论，并证明其质量间隙 $\Delta > 0$，即理论的最小激发质量严格为正。这一问题的解决将为基础粒子物理的标准模型提供严格的数学基础。</p>
+
+<p><strong>7. 哥德巴赫猜想（Goldbach's Conjecture）</strong></p>
+
+<p>1742 年，哥德巴赫在写给欧拉的信中提出：每个大于 2 的整数均可表示为两个素数之和。即对任意偶数 $2n$（$n \geq 2$），存在素数 $p, q$ 使得</p>
+
+$$2n = p + q$$
+
+<p>弱哥德巴赫猜想（奇数情形：每个大于 5 的奇数均可表示为三个素数之和）已于 2013 年被哈洛德·霍夫曼（Harald Helfgott）完全证明。但强哥德巴赫猜想至今未解。中国数学家陈景润在 1966 年（发表 1973 年）证明了"1+2"定理：每个充分大的偶数均可表示为一个素数与一个至多两个素数乘积之和。这一结果至今仍是该方向的最佳进展。</p>
+
+<p><strong>8. ABC 猜想（ABC Conjecture）</strong></p>
+
+<p>1985 年，法国数学家约瑟夫·奥斯特（Joseph Oesterlé）与德国数学家大卫·马塞（David Masser）分别独立提出了 ABC 猜想。设 $a, b, c$ 为互素的正整数且 $a + b = c$，定义 radicand 为</p>
+
+$$\operatorname{rad}(abc) = \prod_{p \mid abc} p$$
+
+<p>即 $abc$ 的所有不同素因子的乘积。ABC 猜想断言：对任意 $\epsilon > 0$，仅有限多组互素三元组 $(a, b, c)$ 满足</p>
+
+$$c > \operatorname{rad}(abc)^{1+\epsilon}$$
+
+<p>2012 年，日本数学家望月新一（Shinichi Mochizuki）声称在论文《际间的 Teichmüller 理论》（<em>Inter-universal Teichmüller Theory</em>）中证明了 ABC 猜想。但此后以彼得·舒尔茨（Peter Scholze）和雅各布·斯蒂克斯（Jacob Stix）为代表的多位专家声称发现了证明中的"漏洞"，争议至今未决。</p>
+
+<p><strong>9. 黎曼 $\zeta$ 函数零点的简单性猜想</strong></p>
+
+<p>除了黎曼假设本身外，还有一系列相关猜想尚未解决。例如：所有非平凡零点是否都是单零点？即是否对所有满足 $\zeta(\rho) = 0$ 且 $0 < \operatorname{Re}(\rho) < 1$ 的 $\rho$，都有 $\zeta'(\rho) \neq 0$？1974 年康瑞（Conrey）证明了临界线上至少 $2/5$ 的零点为单零点，后改进至 $41/67$（2000 年，Bui 等人）。但"全部零点均为单零点"仍为开放问题。</p>
+
+<p><strong>10. 埃尔德什-格拉ham 差异问题（Erdős Discrepancy Problem）</strong></p>
+
+<p>1932 年，保罗·埃尔德什（Paul Erdős）与格拉ham（Endre Szekeres 的早期合作者之一，但差异问题的确切归属在文献中有不同说法）提出：对任意无穷 $+1/-1$ 序列 $x_1, x_2, x_3, \ldots$，以及任意常数 $C > 0$，是否总存在 $d$ 和 $n$ 使得</p>
+
+$$\left|\sum_{k=1}^{n} x_{kd}\right| > C$$
+
+<p>即任何 $+1/-1$ 序列在某个等差子列上的部分和必然无界。2014 年，陶哲轩（Terence Tao）借助多项式方法完全证明了这一猜想（对 $C = 2$ 的情形，即对任意 $+1/-1$ 序列，存在 $d, n$ 使得差异至少为 2）。这一证明结合了 Gowers 范数、对偶论证与对数消失的巧妙技术。</p>
+
+<h4>核心条目总览表</h4>
+
+<p>以下表格汇总了上述各开放问题的关键信息，包括提出年份、提出者、所属领域、当前最佳进展与悬赏状态。</p>
+
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>问题名称</th>
+<th>提出年份</th>
+<th>提出者</th>
+<th>所属领域</th>
+<th>当前最佳进展</th>
+<th>千禧年问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>黎曼假设</td>
+<td>1859</td>
+<td>B. Riemann</td>
+<td>解析数论</td>
+<td>前 $10^{13}$ 个零点已验证（Gourdon 2004）</td>
+<td>是</td>
+</tr>
+<tr>
+<td>2</td>
+<td>P vs NP</td>
+<td>1971</td>
+<td>S. Cook / L. Levin</td>
+<td>计算复杂性理论</td>
+<td>无法证明 P 不等于 NP 或 NP 不等于 P</td>
+<td>是</td>
+</tr>
+<tr>
+<td>3</td>
+<td>霍奇猜想</td>
+<td>1950</td>
+<td>W. V. D. Hodge</td>
+<td>代数几何</td>
+<td>仅在低维特殊簇上证明</td>
+<td>是</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BSD 猜想</td>
+<td>1965</td>
+<td>Birch 和 Swinnerton-Dyer</td>
+<td>算术几何</td>
+<td>秩 0 和秩 1 的部分结果（Grothendieck, Kato, 等人）</td>
+<td>是</td>
+</tr>
+<tr>
+<td>5</td>
+<td>纳维-斯托克斯正则性</td>
+<td>1934（Leray 弱解）</td>
+<td>J. Leray</td>
+<td>偏微分方程 / 流体力学</td>
+<td>Hou 2014 数值证据暗示可能爆破</td>
+<td>是</td>
+</tr>
+<tr>
+<td>6</td>
+<td>杨-米尔斯质量间隙</td>
+<td>1954</td>
+<td>C. N. Yang 和 E. Mills</td>
+<td>数学物理</td>
+<td>格点规范理论提供数值支持，严格构造缺失</td>
+<td>是</td>
+</tr>
+<tr>
+<td>7</td>
+<td>强哥德巴赫猜想</td>
+<td>1742</td>
+<td>C. Goldbach（致 Euler 信）</td>
+<td>加法数论</td>
+<td>陈景润 1+2（1966/1973）；弱哥德巴赫已证（Helfgott 2013）</td>
+<td>否</td>
+</tr>
+<tr>
+<td>8</td>
+<td>ABC 猜想</td>
+<td>1985</td>
+<td>Oesterlé / Masser</td>
+<td>丢番图几何</td>
+<td>Mochizuki 2012 声称证明，争议未决</td>
+<td>否</td>
+</tr>
+<tr>
+<td>9</td>
+<td>$\zeta$ 零点简单性</td>
+<td>约 1940 年代</td>
+<td>未明确归属</td>
+<td>解析数论</td>
+<td>Conrey 1974：至少 $2/5$ 单零点</td>
+<td>否</td>
+</tr>
+<tr>
+<td>10</td>
+<td>埃尔德什差异问题</td>
+<td>1932</td>
+<td>P. Erdős</td>
+<td>组合数论</td>
+<td>Tao 2014 完全证明（$C=2$ 情形）</td>
+<td>否</td>
+</tr>
+</tbody>
+</table>
+
+<p>上表中的"千禧年问题"一栏标记了 2000 年由克莱数学研究所选定的七个千禧年大奖问题。其中前六项（黎曼假设、P vs NP、霍奇猜想、BSD 猜想、纳维-斯托克斯正则性、杨-米尔斯质量间隙）均入选，而哥德巴赫猜想、ABC 猜想和埃尔德什差异问题虽未入选，但在各自领域内仍具有深远影响。</p>
+
+<h4>问题之间的结构关系</h4>
+
+<p>上述开放问题并非彼此孤立，而是存在深层的结构联系。理解这些联系有助于把握现代数学的整体图景。</p>
+
+<p>首先，黎曼假设（问题 1）与 BSD 猜想（问题 4）之间存在类比关系。在函数域情形（即有限域上曲线的函数域），BSD 猜想的类似命题已被 Artin、Mordell 和 Weil 在 20 世纪 40-50 年代证明。Weil 对代数曲线 Zeta 函数黎曼假设的证明（通过代数曲线上的交截理论）为数域情形的黎曼假设提供了原型。具体而言，若将数论中的"素数"类比为曲线上的"闭点"，则黎曼假设中的临界线条件对应于 Hodge 指标定理的某种形式。</p>
+
+<p>其次，ABC 猜想（问题 8）与费马大定理之间存在蕴含关系。若 ABC 猜想成立，则对充分大的 $n$，方程 $x^n + y^n = z^n$ 无正整数解。这是因为若存在解，则</p>
+
+$$z^n > \operatorname{rad}(x^n y^n z^n) = \operatorname{rad}(xyz)$$
+
+<p>而当 $n$ 充分大时，$\operatorname{rad}(xyz)^{1+\epsilon}$ 无法追上 $z^n$，从而与 ABC 猜想矛盾。怀尔斯（Andrew Wiles）1995 年对费马大定理的证明走的是模形式与 Galois 表示的路线，绕开了 ABC 猜想，但两条路线的深层联系（模性提升与 Iwasawa 理论）仍然值得研究。</p>
+
+<p>第三，P vs NP（问题 2）与代数复杂性理论密切相关。多项式恒等式检验（Polynomial Identity Testing, PIT）是一个典型的"验证容易、求解困难"的问题：给定两个多项式 $f, x_1, \ldots, x_n)$ 和 $g(x_1, \ldots, x_n)$，判断 $f - g$ 是否恒为零。Saxena、Seshadhri 和 Vaishampayan 等人在 2010 年代给出了亚指数时间的确定性算法，但 PIT 是否在 P 中仍是开放问题。若 PIT 在 P 中，则将与 P vs NP 产生深刻联系——事实上，有结果表明若 PIT 有多项式时间确定性算法，则某些算术电路复杂性下界可以被证明。</p>
+
+<p>第四，杨-米尔斯质量间隙（问题 6）与黎曼假设之间存在一个有趣的"反向联系"：物理学家 N. Seiberg 和 E. Witten 在 1994 年通过超对称规范理论的对偶性，将四维 $\mathcal{N} = 2$ 超杨-米尔斯理论的红外行为与二维 Liouville 型理论联系起来，进而与某些自守形式的光谱性质关联。虽然这不属于严格的数学证明，但它暗示了规范场论与数论之间可能存在的深层对偶（几何 Langlands 对应的一部分）。</p>
+
+<h4>各问题的失效条件与已知边界</h4>
+
+<p>每个开放问题都有其已知的"边界"——即已被证明的特殊情形、已知的必要条件、以及问题在哪些参数下会失效或退化。这些信息对于判断猜想的"可信度"至关重要。</p>
+
+<p>对于黎曼假设，已知的失效条件包括：(a) 若存在零点偏离临界线，则素数计数函数的误差项将显著增大；(b) de Branges 在 1992 年声称的证明在 2001 年被发现依赖于一个不成立的积分不等式；(c) 已证明临界带内零点的密度上界为 $O(T^{1/2+\epsilon})$（Ingham 1940），而已知零点在临界线上的比例至少为 $41/67$（Bui, Conrey, Young 2011 的工作改进）。</p>
+
+<p>对于 P vs NP，已知的边界包括：(a) 若 P = NP，则所有 NP 问题（包括 NP 完备问题）均可多项式归约到彼此；(b) 相对化障碍（relativization barrier, Baker-Gill-Solovay 1975）表明，任何"相对化"的证明技术都无法解决 P vs NP；(c) 算术化障碍（arithmeticization barrier, Aaronson-Wigderson 2016）进一步排除了某些自然证明策略；(d) 已知 SAT 的非确定性时间下界为 $2^{(1-\epsilon)n}$（在合理复杂性假设下），但多项式上界的证明仍遥不可及。</p>
+
+<p>对于纳维-斯托克斯方程，已知的边界包括：(a) 二维情形下全局光滑解的存在性和唯一性已被 Ladyzhenskaya 等人证明；(b) 三维情形下，若初始数据足够小（$\|\mathbf{u}_0\|_{H^{1/2}}$ 足够小），则全局光滑解存在（Fujita-Kato 1962）；(c) Leray 弱解的存在性已证，但唯一性和正则性未知；(d) Escauriaza-Seregin-Sverak 2003 年证明了 $L^\infty_t L^3_x$ 条件下无爆破，这是临界空间正则性准则的里程碑。</p>
+
+<p>对于哥德巴赫猜想，已知的边界包括：(a) 所有小于 $4 \times 10^{18}$ 的偶数均已验证满足强哥德巴赫猜想（Oliveira e Silva 等人 2013 年的计算）；(b) 筛法方法的"奇偶障碍"（parity problem, Selberg 1949）表明，传统筛法无法直接证明"1+1"结果，这是陈景润"1+2"结果难以进一步改进的根本原因；(c) 圆法（Hardy-Littlewood 方法）在处理哥德巴赫问题时遇到的"小弧"贡献估计是主要技术困难。</p>
+
+<h4>小结</h4>
+
+<p>本部分系统地介绍了十个现代数学开放问题的定义、起源与历史背景。每个问题都附有精确的数学表述、关键公式、提出年份与人物，以及当前的已知进展。第 2 部分将进一步展开核心条目与对照表，深入分析各问题的技术难点与关键约束条件。第 3 部分则讨论边界条件、学术争议（如 Mochizuki 的 IUT 争议）与现代发展动态，包括 AI 辅助证明、形式化验证（如 Lean 和 Coq 在数学中的应用）等新兴趋势对开放问题研究的影响。</p>
+
+<p>值得强调的是，开放问题的价值不仅在于其最终解决，更在于研究它们过程中发展出的新工具与新

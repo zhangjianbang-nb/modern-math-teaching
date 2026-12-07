@@ -1,0 +1,121 @@
+<h3>二、核心思想与架构：把什么换成了什么</h3>
+
+<p>Yau 这篇论文的核心思想可以用一句话概括：<strong>把整体微分几何问题转化为完全非线性偏微分方程的存在性问题</strong>。这一转化并非平凡的重述，而是涉及三层根本性的对象替换，每一层替换都打开了一个全新的分析工具可以介入的领域。</p>
+
+<h4>第一层替换：从曲率条件到行列式方程</h4>
+
+<p>在黎曼几何中，Ricci 曲率是度量分量的二阶导数的非线性组合。对于 Kähler 度量，这一关系可以被精确地写成一个行列式等式。设 $(M, \omega)$ 为 $n$ 维紧 Kähler 流形，$\omega = \sqrt{-1}\,g_{i\bar{j}}\,dz^i \wedge d z^{\bar{j}}$ 为背景 Kähler 形式。若我们寻找新的 Kähler 度量 $\tilde{\omega} = \omega + \sqrt{-1}\,\partial\bar{\partial}\varphi$，其中 $\varphi$ 是待定的实值光滑函数，则新度量的分量为 $\tilde{g}_{i\bar{j}} = g_{i\bar{j}} + \varphi_{i\bar{j}}$。Kähler 度量的 Ricci 形式由局部势函数给出：</p>
+
+$$\mathrm{Ric}(\tilde{\omega}) = -\sqrt{-1}\,\partial\bar{\partial} \log \det(\tilde{g}_{i\bar{j}})$$
+
+<p>而背景度量的 Ricci 形式为 $\mathrm{Ric}(\omega) = -\sqrt{-1}\,\partial\bar{\partial} \log \det(g_{i\bar{j}})$。因此，Calabi 猜想的几何条件 $\mathrm{Ric}(\tilde{\omega}) = \lambda\,\omega - \rho$ 可以被改写为一个标量方程。设 $f$ 为由 $\mathrm{Ric}(\omega) - \lambda\,\omega + \rho$ 决定的已知光滑函数（即 $-\sqrt{-1}\,\partial\bar{\partial} \log \det(g_{i\bar{j}}) = \lambda\,\omega - \rho + \sqrt{-1}\,\partial\bar{\partial} f$），则几何问题等价于求解复 Monge–Ampère 方程：</p>
+
+$$\det\!\left(g_{i\bar{j}} + \frac{\partial^2 \varphi}{\partial z^i \partial z^{\bar{j}}}\right) = \det(g_{i\bar{j}})\, e^{f - \varphi}$$
+
+<p>这就是从"Ricci 曲率形式等于给定形式"到"一个完全非线性椭圆 PDE 的解存在性"的替换。关键之处在于：方程右端的指数函数 $e^{f - \varphi}$ 中包含未知函数 $\varphi$ 本身，这使得方程成为完全非线性的——最高阶导数不仅非线性地出现，而且方程关于 $\varphi$ 的非线性程度与最高阶导数相同。这与半线性或拟线性方程有本质区别，也是证明难度所在。</p>
+
+<h4>第二层替换：从单一方程到参数族方程</h4>
+
+<p>直接求解上述非线性方程极为困难，Yau 引入了连续性方法，将问题替换为一个参数化的方程族。具体地，构造如下方程族（$t \in [0,1]$）：</p>
+
+$$\det\!\left(g_{i\bar{j}} + \varphi_{i\bar{j}}\right) = \det(g_{i\bar{j}})\, e^{f + (t-1)\varphi}$$
+
+<p>当 $t = 1$ 时，方程退化为我们需要的目标方程 $\det(\tilde{g}_{i\bar{j}}) = \det(g_{i\bar{j}})\,e^{f}$。当 $t = 0$ 时，方程变为 $\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) = \det(g_{i\bar{j}})\,e^{f - \varphi}$，线性化后成为关于 $\varphi$ 的线性椭圆方程（Laplacian 方程的复对应），由经典椭圆理论保证可解。连续性方法的逻辑是：定义集合 $S = \{t \in [0,1] : \text{方程在参数 } t \text{ 处可解}\}$，证明 $S$ 既开又闭，再由 $[0,1]$ 的连通性得出 $S = [0,1]$，从而 $t = 1$ 处可解。</p>
+
+<p>这一替换的深层意义在于：它将一个"有或无"的存在性问题，替换为一个关于参数空间的拓扑问题。开性由隐函数定理（线性化算子的可逆性）保证，而闭性则需要先验估计——这正是论文中最具技术深度的部分。</p>
+
+<h4>第三层替换：从几何估计到 PDE 先验估计</h4>
+
+<p>连续性方法的闭合论证要求：对所有 $t \in [0,1]$，解 $\varphi_t$ 在适当的函数空间中一致有界。这被替换为三个层次的先验估计：</p>
+
+<p><strong>$C^0$ 估计</strong>：证明 $|\varphi|_{C^0} \leq C_0$，其中 $C_0$ 仅依赖于背景几何（$g_{i\bar{j}}$、$f$ 的模）和流形的拓扑，不依赖于参数 $t$。这一估计通过最大值原理实现：在 $\varphi$ 取最大值或最小值的点处，利用 Monge–Ampère 方程的结构直接控制 $|\varphi|$ 的大小。具体地，在 $\varphi$ 的最大值点 $p$，有 $\varphi_{i\bar{j}}(p) \leq 0$（作为 Hermitian 矩阵），因此 $\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) \leq \det(g_{i\bar{j}})$，代入方程得到 $e^{f(p) - \varphi(p)} \leq 1$，从而 $\varphi(p) \geq f(p) \geq -\max|f|$。对最小值点做类似估计即得 $\|\varphi\|_{C^0} \leq C(\max|f|)$。</p>
+
+<p><strong>$C^2$ 估计</strong>：这是整个证明中最关键也最困难的一步。需要控制 $\varphi$ 的二阶导数，等价于控制新度量 $\tilde{g}_{i\bar{j}}$ 相对于背景度量 $g_{i\bar{j}}$ 的特征值比。设 $\lambda_{\max}$ 为 $\tilde{g}$ 相对于 $g$ 的最大特征值，则需要证明 $\lambda_{\max} \leq C$。Yau 的方法考虑函数 $\log \lambda_{\max}$ 并在其最大值点处进行分析，利用 Kähler 几何中曲率张量的恒等式（特别是 Ricci 恒等式在 Kähler 坐标下的简化形式）以及最大值原理的推广，建立 $\lambda_{\max}$ 的上界估计。这一步骤本质上是一个二阶微分的 Harnack 型不等式，其证明涉及复杂的指标计算和巧妙的不等式组合。</p>
+
+<p><strong>高阶 Schauder 估计</strong>：一旦获得 $C^2$ 界，方程的线性化算子在 $C^2$ 邻域内是良好定义的，从而可以逐步提升正则性。由 Evans–Krylov 类型的 Schauder 理论（针对完全非线性椭圆方程），$C^{2,\alpha}$ 估计可以从 $C^2$ 估计推导出来，再通过自举（bootstrapping）获得 $C^{k,\alpha}$ 对所有 $k$ 的估计。</p>
+
+<h4>整体架构与模块关系</h4>
+
+<p>论文的整体架构可以组织为以下模块，每个模块有明确的输入、输出和失败条件：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>输入</th>
+<th>输出</th>
+<th>核心工具</th>
+<th>失败条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方程推导</td>
+<td>紧 Kähler 流形 $(M,\omega)$，闭实 $(1,1)$-形式 $\rho$</td>
+<td>复 Monge–Ampère 方程及参数族</td>
+<td>Kähler 几何恒等式，Chern 类理论</td>
+<td>流形非紧或 $\rho$ 非闭时无法定义一致的上同调约束</td>
+</tr>
+<tr>
+<td>$C^0$ 估计</td>
+<td>参数族方程，$t \in [0,1]$</td>
+<td>$\|\varphi\|_{C^0} \leq C_0$（与 $t$ 无关）</td>
+<td>最大值原理，行列式不等式</td>
+<td>若流形非紧，$\varphi$ 可能在无穷远处无界</td>
+</tr>
+<tr>
+<td>$C^2$ 估计</td>
+<td>$C^0$ 界，Monge–Ampère 方程</td>
+<td>$\|\varphi\|_{C^2} \leq C_2$（与 $t$ 无关）</td>
+<td>Yau 的最大特征值估计，二阶 Harnack 不等式</td>
+<td>非 Kähler 情形下缺乏曲率恒等式，估计无法闭合</td>
+</tr>
+<tr>
+<td>高阶估计</td>
+<td>$C^2$ 界</td>
+<td>$\|\varphi\|_{C^{k,\alpha}} \leq C_k$</td>
+<td>Schauder 理论，自举论证</td>
+<td>若 $C^2$ 估计失效则无法启动</td>
+</tr>
+<tr>
+<td>连续性方法闭合</td>
+<td>全部先验估计，$t=0$ 的可解性</td>
+<td>$t=1$ 处解的存在性</td>
+<td>隐函数定理，Arzela–Ascoli 定理，连通性</td>
+<td>若先验估计不一致则解集可能不闭</td>
+</tr>
+<tr>
+<td>唯一性</td>
+<td>两个解 $\varphi_1, \varphi_2$</td>
+<td>$\varphi_1 - \varphi_2 = \text{const}$</td>
+<td>线性化算子的强最大值原理</td>
+<td>仅对 $t=1$ 的严格非线性情形成立</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>Pipeline 的具体步骤</h4>
+
+<p>综合以上分析，证明的完整 pipeline 包含以下步骤：</p>
+
+<p><strong>步骤 1</strong>：将 Calabi 猜想中的 Ricci 曲率条件 $\mathrm{Ric}(\tilde{\omega}) = \lambda\,\omega - \rho$ 转化为复 Monge–Ampère 方程。利用 Kähler 度量的 Ricci 形式与度量行列式的关系，得到 $\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) / \det(g_{i\bar{j}}) = e^{f}$，其中 $f$ 由 $\rho$ 和 $\lambda$ 决定。</p>
+
+<p><strong>步骤 2</strong>：构造参数族 $\det(g_{i\bar{j}} + \varphi_{i\bar{j}}) = \det(g_{i\bar{j}})\,e^{f + (t-1)\varphi}$，验证 $t=0$ 时线性化方程可解（由 Fredholm 理论或经典椭圆理论）。</p>
+
+<p><strong>步骤 3</strong>：利用最大值原理建立 $C^0$ 先验估计。在 $\varphi$ 的极值点处，行列式的单调性给出 $\varphi$ 的整体界。</p>
+
+<p><strong>步骤 4</strong>：利用 Yau 的最大特征值技巧建立 $C^2$ 估计。这是论文中最具原创性的分析步骤，需要精心构造辅助函数并利用 Kähler 几何的曲率恒等式。</p>
+
+<p><strong>步骤 5</strong>：通过 Schauder 理论从 $C^2$ 估计推导出所有高阶估计。</p>
+
+<p><strong>步骤 6</strong>：综合先验估计，利用 Arzela–Ascoli 定理和隐函数定理证明连续性方法中解集的闭性和开性，完成存在性证明。</p>
+
+<p><strong>步骤 7</strong>：证明解的唯一性（在归一化条件下，即 $\sup_M \varphi = 0$ 的规范化下），得出 Calabi 猜想的完整证明。</p>
+
+<h4>方法论的范式意义</h4>
+
+<p>Yau 的架构——"几何问题到 PDE 的转化 + 参数族 + 先验估计 + 连续性方法"——后来成为几何分析领域的标准范式。Hamilton 在 1982 年将类似思路应用于 Ricci 流（将 Ricci 流视为一个抛物型 PDE 系统），Donaldson 在 1990年代将连续性方法应用于常数量 Kähler 度量问题，都是这一范式的直接延伸。方法的效力取决于两个关键条件：一是目标方程必须具有某种结构（如 Monge–Ampère 类型），使得最大值原理可以介入；二是先验估计必须与参数 $t$ 无关（一致估计），否则连续性方法的闭合论证将失败。当这两个条件中任何一个不满足时，整个架构就会失效——这正是非 Kähler 复流形上类似问题至今未解的根本原因。</p>
+
+<p>值得特别指出的是，$C^2$ 估计中的 Yau 技巧具有一种内在的"自指"结构：他需要估计的量（最大特征值 $\lambda_{\max}$）的 logarithm 在最大值点处的 Laplacian，涉及到三阶导数的项，而这些三阶导数又需要通过 Kähler 条件的恒等式用低阶量来控制。这种通过几何结构（Kähler 条件提供的曲率对称性）来控制分析困难（高阶导数的出现）的手法，是 Yau 这篇论文最具原创性的技术贡献，也是后续大量工作反复借鉴的核心技巧。整个证明的逻辑链条——从几何设定到 PDE 转化，从先验估计到拓扑闭合——每一环都不可或缺，共同构成了二十世纪几何分析领域最完整的存在性定理证明之一。</p>

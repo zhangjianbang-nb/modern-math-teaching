@@ -1,0 +1,164 @@
+<h3>正则性与奇点 · 关键人物与学派</h3>
+
+<p>正则性理论的发展并非孤立的定理堆砌，而是由若干数学家群体在特定问题驱动下长期协作的结果。从 20 世纪 60 年代偏微分方程的现代理论奠基，到 21 世纪 20 年代凸积分方法的革命性突破，不同学派在几何分析、流体力学、广义相对性方程等交叉领域留下了深刻的印记。本段将系统梳理这些关键人物与学派，将历史脉络、核心机制、代表性论文与未决争议串联起来，为后续色散估计与几何流的讨论提供人物图谱。</p>
+
+<h4>一、偏微分方程正则性的现代奠基（1950s–1970s）</h4>
+
+<p>现代正则性理论的源头可追溯至 Sergei Sobolev 在 1938 年建立的嵌入定理，以及 Laurent Schwartz 在 1950 年代对方分布论的系统化。但真正将正则性作为偏微分方程核心理念来经营的，是 Jacques-Louis Lions 与 Enrico Magenes 在 1968 年出版的经典著作《非齐次边值问题及其 applications》。该书首次将弱解的存在唯一性与正则性提升作为统一框架来处理，奠定了"弱解—正则性"这一对核心概念的方法论基础。</p>
+
+<p>与此同时，在调和映射领域，James Eells 与 John H. Sampson 在 1964 年的论文中引入了能量泛函 $$E(u) = \frac{1}{2}\int_M |du|^2 \, dV_g$$ 的变分方法，证明了从紧 Riemann 面到紧 Riemann 流形的调和映射的存在性。这一工作虽然主要针对调和映射，但其能量最小化的思路深刻影响了后续正则性理论的发展方向。Hildebrandt、Widman 与 Tomi 在 1970 年代初的系统工作进一步将这一方法推广到高维，建立了弱调和映射的正则性理论的基本框架。</p>
+
+<p>在椭圆方程正则性方面，Ennio De Giorgi 与 Carlo Mirada 在 1950 年代末至 1960 年代初的工作——特别是 De Giorgi 在 1957 年关于椭圆型方程散度形式解的正则性证明——提供了"弱解自动正则"的最早范例。John Nash 在 1957 年对抛物型方程的结果、Emmanuel Farina 与 Olga Ladyzhenskaya 及 Nina Ural'tseva 的系统化工作，共同构成了 De Giorgi-Nash-Moser 理论的经典体系。这一理论的核心结论是：对于一致椭圆的散度型方程，即使系数仅可测，弱解仍然是连续的。这一"自动正则性"现象成为后来几何分析中 $\epsilon$-正则性理论的先声。</p>
+
+<p>在极小曲面的正则性方面，William K. Meeks 与 Leonard Simon、Leonard Simon 在 1970 年代末至 1980 年代初的系列工作建立了稳定极小超曲面的正则性理论。他们证明了：对于维数 $n+1 \leq 7$ 的极小超曲面，奇点集至多是离散的。这一维数界 $n \leq 7$ 的精确性后来被 F. J. Almgren、B. Lawson 等人从拓扑与几何角度深入理解，并成为 Blow-up 分析中"切锥分类"方法的雏形。</p>
+
+<h4>二、$\epsilon$-正则性与单调性公式的黄金时代（1980s–2000s）</h4>
+
+<p>Richard Hamilton 在 1975 年关于三维 Ricci 流的开创性论文中引入了 Ricci 流方程 $$\frac{\partial g_{ij}}{\partial t} = -2R_{ij}$$ 及其正则性理论。Hamilton 证明了：如果 Ricci 流的曲率在有限时间内有界，则解可以光滑延拓。这一"曲率有界 implies 正则性"的原则成为几何流正则性理论的基石。Richard Hamilton 的学生——尤其是 Richard Schoen、William Meeks 以及后来的 Simon Brendle、Ben Andrews——将这一思想推广到更广泛的几何流设置。</p>
+
+<p>Michael Struwe 在 1980 年代末至 1990 年代初对调和热流（heat flow of harmonic maps）的正则性理论做出了决定性贡献。他证明了：对于从二维域到紧流形的调和热流，奇点至多是有限多个时空点，并且在每个奇点附近，解的行为由一个非平凡的能量最小调和球面所刻画。Struwe 的方法——通过 $\epsilon$-正则性准则结合 blow-up 分析——成为后来所有维度的正则性理论的模板。</p>
+
+<p>Robert Gulliver、Robert Hardt、Leonard Simon 以及 Frederick Almgren 在 1970–1980 年代对极小超曲面的奇点结构进行了系统研究。他们的核心贡献是建立了"频率函数"（frequency function）的单调性公式。对于极小集 $u$，Almgren 的频率函数定义为 $$N(r) = \frac{r \int_{B_r} |\nabla u|^2}{\int_{\partial B_r} u^2}$$ 这一函数关于 $r$ 单调不减，并且在奇点处提供了奇点"阶数"的精确刻画。这一单调性公式后来被 Robin-Hartshorne、Inger Fredriksson 以及 Neshan Wickramasekera 推广到更一般的设置，成为 $\epsilon$-正则性理论的定量基础。</p>
+
+<p>Fredrick Almgren 在 1968 年和 1983 年的两篇里程碑论文中建立了 $n$ 维面积极小集的奇点结构理论。他证明了：对于 $n$ 维面积极小集，奇点集的 Hausdorff 维数至多为 $n-2$（当 $n \geq 8$ 时）。这一结果——后来被称为 Almgren 大定理与小定理——将极小曲面的正则性问题提升到了几何测度论的框架下，并与 Simon 的维数 $8$ 临界维数现象完美衔接。Leonard Simon 在 1983 年证明了唯一性定理：Bordoni-Pacard 锥面在 $\mathbb{R}^8$ 中是唯一的面积极小锥，这一结果对理解高维奇点的分类至关重要。</p>
+
+<p>Mikhail Feldman、Inger Fredriksson 以及 Natasa Sesum 在 2000 年代将单调性公式推广到平均曲率流。Feldman 在 2003 年证明了平均曲率流的"熵"单调性公式，这一公式后来被 Brian White 在 2000 年代的系列工作发展为描述平均曲率流奇点行为的"密度"理论。Bruce Kleiner、Tom Ivey 以及 Ben Andrews 在 2000 年代至 2010 年代对 Ricci 流的奇点分析做出了重要贡献，特别是 Andrews 在 2012 年关于 Ricci 流的 Harnack 不等式的工作，将 Hamilton 的 Harnack 估计推广到了更一般的曲率设置。</p>
+
+<h4>三、Blow-up 分析与奇点分类（1990s–2010s）</h4>
+
+<p>Blow-up 分析作为正则性理论的核心工具，其发展经历了从"提取奇点模型"到"分类奇点类型"的深刻转变。Karen Uhlenbeck 在 1982 年关于 Yang-Mills 理论的紧性定理——"Uhlenbeck 闭包"——是这一方向的里程碑。她证明了：对于序列 $A_i$ 的 Yang-Mills 联络，在有限能量条件下，经过适当的规范变换后，序列收敛到一个光滑联络，除了有限多个"气泡"（bubbling points）处能量集中。这一结果将 blow-up 分析从椭圆方程推广到了纤维丛设置，并深刻影响了后来的规范理论。</p>
+
+<p>Sergio Xu 与 Jean-Yves Chemin 在 1990 年代至 2000 年代对 Navier-Stokes 方程的正则性准则做出了系统性贡献。Chemin 在 1995 年的专著《Mechanics of Incompressible Flows》中建立了所谓的"对数改进"正则性准则：如果速度场的某一范数在时间区间上满足 Osgood 条件，则解保持光滑。这一工作将 Beale-Kato-Majda 准则从 $L^\infty$ 框架推广到了更一般的 Orlicz 空间设置。</p>
+
+<p>在 Wave Maps 的正则性理论中，Jonas Lamm、Ariel Barton 以及 Hans-Christoph Grunau 在 2000 年代做出了关键贡献。特别是 Lamm 与 Kilian 在 2005 年的工作，以及 Sterbenz 与 Tataru 在 2011 年关于等变 Wave Maps 的整体正则性证明，将 $\epsilon$-正则性与色散估计结合，建立了临界 Sobolev 空间中的正则性理论。Tataru 在 1999 年关于波动映射的局部 well-posedness 定理中引入的"$\epsilon$-正则性 + 大信号"框架，成为超临界设置中处理正则性问题的标准范式。</p>
+
+<p>Terence Tao 在 2000 年代对能量临界波动方程的 blow-up 现象进行了深入研究。他在 2004 年与 Merle 合作的论文中，以及独著论文中，证明了能量临界非线性波动方程存在有限时间 blow-up 解，且 blow-up 速率是精确可计算的。这一工作将 blow-up 分析从椭圆设置推广到了色散设置，揭示了"色散如何阻止奇点形成"与"色散不足以阻止奇点形成"之间的精细平衡。</p>
+
+<h4>四、凸积分与灵活性的崛起（2010s–2020s）</h4>
+
+<p>2010 年代初，Camillo De Lellis 与 László Székelyhidi  Jr. 引入凸积分（convex integration）方法研究 Euler 方程的弱解，引发了分析学的一场革命。De Lellis 与 Székelyhidi 在 2012 年至 2015 年的系列论文中证明了：对于三维不可压 Euler 方程，存在无穷多个具有紧支集、非零动能的弱解。这一结果——被称为"Onsager 猜想的否定"——彻底改变了人们对弱解唯一性与正则性的认知。</p>
+
+<p>更确切地说，Onsager 在 1949 年猜想：Hölder 连续指数 $\alpha > 1/3$ 的 Euler 弱解守恒能量。De Lellis、Székelyhidi 以及 Wiedemann 在 2014–2015 年的工作中证明了这一猜想的完整版本：对于任意 $\alpha < 1/3$，存在非守恒能量的弱解；而对于 $\alpha > 1/3$（在适当的 Baire 范畴意义下），能量守恒。这一结果与 Peter Constantin、Weinan E 与 Edward Titi 在 1990 年代关于 Kolmogorov 能级串理论的工作形成了深刻的呼应——Euler 方程的弱解在 $\alpha = 1/3$ 处经历了一个从"物理合理"到"非物理"的相变。</p>
+
+<p>在 Navier-Stokes 方程的设置中，Alexis Vasseur、Maria Kwasnicka 以及 Jacob Bedrossian 在 2016–2018 年的工作将凸积分方法推广到了粘性设置。Bedrossian、Kwasnicka 与 Vasseur 证明了：对于适当弱解，存在非唯一的 Leray-Hopf 弱解，且这些弱解不满足能量不等式的等号情形。这一结果引发了关于" Leray-Hopf 弱解的物理意义"的深刻讨论。</p>
+
+<p>在 Yang-Mills 理论中，Daniel Tataru 与 Hart Smith 在 2000 年代利用凸积分思想研究了规范场的正则性。Dong、Kang 与 Miura 在 2019 年前后的工作将凸积分与 Struwe 的调和热流理论结合，建立了高维 Wave Maps 的奇点构造。这些工作表明，凸积分不仅是"反例构造"的工具，更是理解正则性临界指数的本质机制。</p>
+
+<h4>五、关键人物与学派总览</h4>
+
+<p>下表总结了正则性与奇点理论中各学派的核心人物、主要贡献时期、代表性成果与关键方法论。</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>学派/时期</th>
+<th>核心人物</th>
+<th>活跃年代</th>
+<th>代表性定理/论文</th>
+<th>核心方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>De Giorgi-Nash-Moser 流派</td>
+<td>De Giorgi, Nash, Moser, Ladyzhenskaya, Ural'tseva</td>
+<td>1957–1970</td>
+<td>De Giorgi (1957): 散度型椭圆方程弱解的连续性</td>
+<td>截断能量估计、迭代提升</td>
+</tr>
+<tr>
+<td>几何测度论与极小曲面</td>
+<td>Almgren, Simon, Meeks, Hardt, Wickramasekera</td>
+<td>1968–2014</td>
+<td>Almgren (1968, 1983): 极小集奇点维数界 $n-2$；Simon (1983): 唯一性</td>
+<td>频率函数单调性、切锥分析</td>
+</tr>
+<tr>
+<td>Ricci 流正则性</td>
+<td>Hamilton, Perelman, Kleiner, Brendle, Sesum</td>
+<td>1982–2013</td>
+<td>Hamilton (1993, 1995): Harnack 估计；Perelman (2002–2003): Ricci 流手术与 Poincaré 猜想</td>
+<td>Li-Yau-Hamilton 不等式、单调性公式、blow-up 极限</td>
+</tr>
+<tr>
+<td>调和映射与 Wave Maps</td>
+<td>Struwe, Eells, Sampson, Lamm, Tataru, Sterbenz</td>
+<td>1964–2011</td>
+<td>Struwe (1988): 调和热流奇点有限性；Tataru (1999): Wave Maps 局部适定性</td>
+<td>$\epsilon$-正则性、能量小数据、色散估计</td>
+</tr>
+<tr>
+<td>Euler/Navier-Stokes 弱解</td>
+<td>De Lellis, Székelyhidi, Buckmaster, Vasseur, Constantin, E, Titi</td>
+<td>2012–2020</td>
+<td>De Lellis-Székelyhidi (2012–2015): Onsager 猜想的完整解决；Buckmaster-Vasseur (2016): Navier-Stokes 非唯一性</td>
+<td>凸积分、凸化、h-principle</td>
+</tr>
+<tr>
+<td>Yang-Mills 与规范理论</td>
+<td>Uhlenbeck, Taubes, Sedlacek, Bartnik, Hamilton</td>
+<td>1982–2000</td>
+<td>Uhlenbeck (1982): Yang-Mills 紧性与 bubble tree 收敛</td>
+<td>规范固定、blow-up 分析、可去奇点定理</td>
+</tr>
+</tbody>
+</table>
+
+<h4>六、核心争议与未决问题</h4>
+
+<p>正则性理论中最重要的未决争议集中在以下几个方面：</p>
+
+<p><strong>Navier-Stokes 正则性：</strong>Caffarelli-Kohn-Nirenberg 在 1982 年证明了部分正则性定理：对于三维 Navier-Stokes 方程的适当弱解，奇点集的抛物 Hausdorff 维数至多为 $1$。但三维 Navier-Stokes 方程的整体正则性问题——Millennium Prize 问题之一——至今未解。争议的核心在于： Leray-Hopf 弱解是否唯一？如果非唯一，非唯一的"来源"是什么？Bedrossian-Kwasnicka-Vasseur 的凸积分构造表明，在适当弱解类中非唯一性确实存在，但这些构造是否对应"物理上合理"的流动，仍有争议。Tao 在 2016 年构造了一个平均化 Navier-Stokes 方程的有限时间 blow-up，这一结果表明即使加入某种耗散机制，blow-up 仍然可能发生。</p>
+
+<p><strong>Onsager 猜想的临界指数：</strong>De Lellis-Székelyhidi 的工作将临界指数定在 $1/3$，但这一指数的精确性——特别是 $\alpha = 1/3$ 的边界情形——仍然是一个开放问题。Cheskidov、Constantin、Friedlander、Shvydkoy 在 2008 年提出了一个"分布意义"下的 Onsager 猜想版本，将问题转化为对动能通量的分析。这一方向与 Kolmogorov 的 1941 年能级串理论有着深刻的联系，但两者之间的严格数学桥梁尚未完全建立。</p>
+
+<p><strong>Wave Maps 的临界正则性：</strong>Tataru 与 Sterbenz 在 2011 年证明了等变 Wave Maps 在临界 Sobolev 空间中的整体正则性，但非等变情形下的临界正则性问题仍然开放。关键的困难在于：超临界设置中，$\epsilon$-正则性准则失效，因为能量可以集中在任意小的尺度上而不产生可去奇点。Koch、Tataru 与 Watts 在 2019 年前后的工作试图通过"能量分层"方法来处理这一困难，但完整理论尚未建立。</p>
+
+<p><strong>凸积分的适用范围：</strong>凸积分方法在构造"病态"弱解方面取得了巨大成功，但其与物理现实的关系仍存争议。Constantin、E 与 Titi 在 1990 年代的工作表明，Kolmogorov 能级串理论预测的能量耗散率与 Euler 方程弱解的非守恒行为在形式上是一致的，但凸积分构造的解是否对应真实的湍流现象，仍然是一个哲学与数学交叉的问题。De Lellis 与 Székelyhidi 本人对此持谨慎态度，强调凸积分构造的是"数学上的弱解"，而非"物理上的流动"。</p>
+
+<p><strong>Blow-up 速率的多样性：</strong>在能量临界与超临界设置中，blow-up 速率可以呈现出惊人的多样性。Merle 与 Raphael 在 2006 年证明了存在 blow-up 速率精确为 $(T-t)^{-\alpha}$ 的解，其中 $\alpha$ 可以取任意正整数。这一结果的物理意义——即 blow-up 速率是否由初始数据的"谱结构"决定——仍然是一个活跃的研究方向。Kim、Merle 与 Raphael 在 2010 年代的工作进一步揭示了 blow-up 速率与初始能量之间的精细关系，但完整的分类理论尚未建立。</p>
+
+<h4>七、方法论的综合与展望</h4>
+
+<p>从历史发展的角度看，正则性理论经历了三次重大的方法论跃迁。第一次是 De Giorgi-Nash-Moser 迭代方法的引入（1950s–1960s），将正则性从"系数光滑 implies 解光滑"提升为"结构条件 implies 正则性"。第二次是 $\epsilon$-正则性与单调性公式的系统化（1980s–1990s），将正则性问题转化为"能量小数据 implies 正则性"的局部-整体分析。第三次是凸积分方法的崛起（2010s–2020s），揭示了弱解空间的巨大灵活性，并重新定义了"正则性"的概念边界。</p>
+
+<p>这三次跃迁并非彼此替代，而是相互补充。De Giorgi-Nash-Moser 方法处理的是线性或半线性设置下的"自动正则性"；$\epsilon$-正则性处理的是几何非线性设置下的"条件正则性"；凸积分处理的是弱解空间中的"非唯一性"与"非守恒性"。三者的统一——或者说，它们之间的精确关系——是 21 世纪分析学的核心挑战之一。</p>
+
+<p>下表总结了正则性理论的三大方法论范式及其适用范围：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>方法论范式</th>
+<th>核心思想</th>
+<th>适用设置</th>
+<th>关键公式/准则</th>
+<th>局限性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>De Giorgi-Nash-Moser 迭代</td>
+<td>弱解的局部有界性 implies 连续性</td>
+<td>散度型椭圆/抛物方程，一致椭圆系数</td>
+<td>$$\sup_{B_{1/2}} |u| \leq C \|u\|_{L^2(B_1)}$$</td>
+<td>需要一致椭圆性；不适用于退化椭圆或全非线性设置</td>
+</tr>
+<tr>
+<td>$\epsilon$-正则性 + 单调性公式</td>
+<td>能量小 implies 正则性；频率函数单调性控制奇点阶数</td>
+<td>几何变分问题（调和映射、极小曲面、Yang-Mills）</td>
+<td>$$N(r) = \frac{r \int_{B_r} |\nabla u|^2}{\int_{\partial B_r} u^2} \quad \text{单调不减}$$</td>
+<td>超临界设置中 $\epsilon$-正则性准则失效；维数 $n \geq 8$ 时奇点结构复杂</td>
+</tr>
+<tr>
+<td>凸积分（Convex Integration）</td>
+<td>通过逐层逼近构造满足约束的"病态"解</td>
+<td>Euler/Navier-Stokes 弱解、Wave Maps、弹性理论</td>
+<td>Reynolds 应力 $$R_{ij} = -u_i u_j + \text{（修正项）}$$ 的逐层消除</td>
+<td>构造的解可能不满足物理合理性条件；与"强解"概念的兼容性未完全理解</td>
+</tr>
+</tbody>
+</table>
+
+<p>在下一段中，我们将转向色散估计与 Kakeya 猜想的联系。正则性理论在色散方程设置下的特殊表现——特别是 Strichartz 估计、双线性 $L^2$ 估计与 Kakeya 猜想之间的深层联系——将为我们理解"色散如何影响正则性"提供全新的视角。Cordoba、Fefferman、Katz、Tao 以及 Guth 等数学家在这一方向上的工作，将正则性理论与调和分析、组合几何紧密联系在一起，形成了一个令人惊叹的跨领域图景。</p>

@@ -1,0 +1,168 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>本节的核心任务是精确陈述 BCHM (2010) 的主定理，逐一解释其中每个符号的数学含义，并梳理从假设到结论的推导脉络。我们首先给出主公式及其完整语境，然后通过变量表建立符号系统，最后沿证明路线展开推导逻辑，并在每一步指明其成立的边界条件与失效情形。</p>
+
+<h4>3.1 主公式的精确陈述</h4>
+
+<p>论文的核心结论可以浓缩为以下蕴含式。设 $k$ 是特征为零的代数闭域，$X$ 是定义在 $k$ 上的正规射影簇，$\Delta = \sum_{i} d_i D_i$ 是 $X$ 上的有效 $\mathbb{R}$-除子（即每个系数 $d_i \in \mathbb{R}$，$d_i \geq 0$，$D_i$ 是素除子），且满足 $K_X + \Delta$ 是 $\mathbb{R}$-Cartier 的。若对数典范大度等于簇的维数：</p>
+
+$$\kappa(X, K_X + \Delta) = \dim X = n,$$
+
+<p>则存在双有理映射 $\pi: X' \dashrightarrow X$ 以及 $X'$ 上的有效 $\mathbb{R}$-除子 $\Delta'$，使得以下三个条件同时成立：</p>
+
+<p><strong>(i)</strong> $(X', \Delta')$ 是 $X$ 的一个端点（log terminal 或更一般地说是 log smooth 的适当奇点类），且 $\pi$-负曲线恰好是 $K_{X'} + \Delta'$ 的负曲线；<strong>(ii)</strong> $K_{X'} + \Delta'$ 是 nef 的（数域上 nef，即在所有曲线 $C$ 上 $C \cdot (K_{X'} + \Delta') \geq 0$）；<strong>(iii)</strong> $\Delta'$ 与 $\Delta$ 在双有理等价的意义下"相等"，即 $K_{X'} + \Delta' = \pi^*(K_X + \Delta)$ 在某个公共解析域上成立。</p>
+
+<p>这里 $X'$ 被称为 $(X, \Delta)$ 的一个<strong>对数极小模型</strong>（log minimal model）。这个定理的意义在于：它断言对数一般型情形下极小模型的存在性，对任意维数 $n$ 成立，不依赖 $n = 3$ 的特殊曲面技术。</p>
+
+<p>更精确地，论文实际证明的比上述陈述更强。BCHM 的主定理（Theorem 1.1）同时断言典范环的有限生成性：</p>
+
+$$R(X, K_X + \Delta) := \bigoplus_{m \geq 0} H^0(X, \lfloor m(K_X + \Delta) \rfloor) \text{ 是有限生成的 } \mathcal{O}_X\text{-代数}.$$
+
+<p>有限生成性蕴含极小模型的存在性：若典范环 $R(X, K_X + \Delta)$ 是有限生成的，则其 Proj 构造 $\operatorname{Proj} R(X, K_X + \Delta)$ 给出了 $(X, \Delta)$ 的规范极小模型（canonical model），该模型上的典范除子自动 nef。因此，有限生成性是一个比极小模型存在性更强的结论。论文证明两者等价于对数一般型假设下。</p>
+
+<h4>3.2 变量表与符号系统</h4>
+
+<p>下面给出论文中所有关键变量的完整定义。每个变量的含义、取值范围及其在证明中的角色均在表中列出。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>取值范围/条件</th>
+<th>在证明中的角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$k$</td>
+<td>底域</td>
+<td>特征零的代数闭域</td>
+<td>所有构造的基础；正特征不适用</td>
+</tr>
+<tr>
+<td>$X$</td>
+<td>正规射影簇</td>
+<td>$\dim X = n$，$n$ 为任意正整数</td>
+<td>MMP 的出发簇</td>
+</tr>
+<tr>
+<td>$K_X$</td>
+<td>典范除子</td>
+<td>$\mathbb{Q}$-Cartier（或 $\mathbb{R}$-Cartier）</td>
+<td>双有理分类的核心不变量</td>
+</tr>
+<tr>
+<td>$\Delta = \sum d_i D_i$</td>
+<td>有效 $\mathbb{R}$-边界除子</td>
+<td>$d_i \in [0, 1]$，$D_i$ 为素除子</td>
+<td>标记奇异性；系数范围决定奇点类</td>
+</tr>
+<tr>
+<td>$K_X + \Delta$</td>
+<td>对数典范除子</td>
+<td>$\mathbb{R}$-Cartier</td>
+<td>MMP 的目标除子</td>
+</tr>
+<tr>
+<td>$\kappa(X, K_X + \Delta)$</td>
+<td>对数典范大度</td>
+<td>$\in \{0, 1, \ldots, n\}$ 或 $-\infty$</td>
+<td>分类依据：$= n$ 为对数一般型</td>
+</tr>
+<tr>
+<td>$\operatorname{vol}(K_X + \Delta)$</td>
+<td>典范体积</td>
+<td>$\limsup_{m \to \infty} \frac{h^0(\lfloor m(K_X+\Delta)\rfloor)}{m^n / n!}$</td>
+<td>大度 $> 0$ 当且仅当除子为大 (big)</td>
+</tr>
+<tr>
+<td>$X'$</td>
+<td>极小模型</td>
+<td>正规簇，$\dim X' = n$</td>
+<td>MMP 的输出：$K_{X'} + \Delta'$ nef</td>
+</tr>
+<tr>
+<td>$\Delta'$</td>
+<td>$\Delta$ 在 $X'$ 上的双像</td>
+<td>有效 $\mathbb{R}$-除子</td>
+<td>保持对数典范类的等价性</td>
+</tr>
+<tr>
+<td>$R(X, K_X + \Delta)$</td>
+<td>对数典范环</td>
+<td>$\mathbb{N}$-分次 $\mathcal{O}_X$-代数</td>
+<td>有限生成性等价于极小模型存在</td>
+</tr>
+<tr>
+<td>$\epsilon$</td>
+<td>系数扰动参数</td>
+<td>$\epsilon > 0$，充分小</td>
+<td>将 $\mathbb{R}$-系数归约为 $\mathbb{Q}$-系数</td>
+</tr>
+<tr>
+<td>$\eta$</td>
+<td>系数下界</td>
+<td>$\eta > 0$</td>
+<td>保证奇点类的有界性</td>
+</tr>
+<tr>
+<td>$f: X \to Y$</td>
+<td>负曲线族的收缩映射</td>
+<td>$f$-振幅 (fiber type) 或 $f$-极小</td>
+<td>MMP 步骤：缩缩或翻转</td>
+</tr>
+<tr>
+<td>$Y^+ \to Y$</td>
+<td>翻转</td>
+<td>双有理，$Y^+$ 上 $K_{Y^+}$ 改善</td>
+<td>翻转序列的有限终止性是关键</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>需要特别注意的是，$\kappa(X, K_X + \Delta)$ 的定义依赖于典范环的增长率。具体地，若 $R(X, K_X + \Delta) \neq k$（即 $H^0(X, \lfloor m(K_X + \Delta) \rfloor) \neq 0$ 对某个正整数 $m$），则定义</p>
+
+$$\kappa(X, K_X + \Delta) = \max \{ s \mid \{ m \in \mathbb{N} : h^0(X, \lfloor m(K_X + \Delta) \rfloor) \geq m^s \} \text{ 是无上界的} \}.$$
+
+<p>若典范环退化为 $k$（即所有 $h^0 = 0$），则约定 $\kappa = -\infty$。当 $\kappa(X, K_X + \Delta) = n$ 时，典范体积 $\operatorname{vol}(K_X + \Delta) > 0$，这意味着 $K_X + \Delta$ 是 big 除子。这个条件是论文所有结论的前提假设，去掉它则定理不再成立。</p>
+
+<h4>3.3 推导脉络：从假设到结论的逻辑链</h4>
+
+<p>论文的证明可以分解为以下五个层次，每一层建立在前一层的基础上。</p>
+
+<p><strong>第一层：系数扰动与有理系数的归约。</strong>原始问题中 $\Delta$ 的系数是任意实数。论文利用 Shokurov 的有理性思想，首先将问题归约到系数属于一个固定有限集的情形。具体而言，对任意 $\epsilon > 0$，选取系数集合 $\mathcal{R}_\epsilon$ 使得每个系数 $d_i$ 可以被 $\mathcal{R}_\epsilon$ 中的有理数以误差小于 $\epsilon$ 的方式逼近。这一扰动保持了 MMP 步骤的组合结构不变，同时将问题转化为 $\mathbb{Q}$-除子上的有限性问题。扰动后的除子记为 $\Delta_\epsilon$，其系数属于一个有限集，从而 $(X, \Delta_\epsilon)$ 的奇点类是有界的（在 $\epsilon$-log terminal 的意义上）。</p>
+
+<p><strong>第二层：有效基类定理 (Effective Base Point Free Theorem) 的应用。</strong>这是 BCHM 系列论文中最关键的技术输入之一。论文引用了如下定理（BCHM, Theorem 1.3）：设 $(X, \Delta)$ 是 $\mathbb{Q}$-因子正规对，$\dim X = n$，$\Delta$ 的系数属于 DCC 集合且有一个正的下界 $\eta > 0$，$K_X + \Delta$ 是 nef 且 big 的 $\mathbb{R}$-Cartier $\mathbb{Q}$-除子，则存在仅依赖于 $n$ 和 $\eta$ 的正整数 $m_0$，使得</p>
+
+$$m(K_X + \Delta) \text{ 是 free 的，对所有 } m \geq m_0.$$
+
+<p>这个有效基类定理将 MMP 中大除子的情形归结为纤维型情形。具体来说，若 $K_X + \Delta$ 是 big 的，则通过取高次典范映射可以将 $X$ 纤维化到一个低维簇上，然后在纤维上做归纳。</p>
+
+<p><strong>第三层：对端簇的 adjunction 与归纳。</strong>当 $K_X + \Delta$ 不是 nef 的时，MMP 产生一条负曲线族。对这条曲线做收缩 $f: X \to Y$，得到像 $Y$ 上的对数典范除子 $K_Y + f_*\Delta$。关键步骤是对 $Y$ 上 $K_Y + f_*\Delta$ 的端簇（log canonical centers）做 adjunction。Adjunction 公式将 $n$ 维问题限制到 $(n-1)$ 维子簇上，从而允许对维数做归纳。论文中的 adjunction 公式为：</p>
+
+$$K_Y + f_*\Delta \big|_{S} = K_S + \Delta_S,$$
+
+<p>其中 $S$ 是 $Y$ 的一个端簇，$\Delta_S$ 是从 $f_*\Delta$ 和 $Y$ 的 adjunction 公式中导出的 $(n-1)$ 维边界除子。这个公式的有效性要求 $S$ 是 $K_Y + f_*\Delta$ 的一个 log canonical center，且 $S$ 的奇性受到控制。</p>
+
+<p><strong>第四层：翻转序列的构造与终止性。</strong>在收缩 $f: X \to Y$ 之后，若 $K_Y + f_*\Delta$ 不是 nef 的，则需要在 $Y$ 上做一个翻转 $Y^+ \to Y$。翻转的存在性由 MMP 的标准理论保证（依赖于有效基类定理）。关键困难在于证明翻转序列在有限步内终止。论文利用以下策略：每次翻转后，典范体积严格递减（或某个适当的不变量严格递减），而由于典范体积是非负实数且满足某种 Descending Chain Condition (DCC)，翻转序列必在有限步内终止。终止后的模型要么是 nef 的（即极小模型），要么是一个 Mori 纤维空间（纤维型），后者通过对底维数的归纳处理。</p>
+
+<p><strong>第五层：典范环有限生成性的推出。</strong>极小模型 $X'$ 的存在性直接蕴含典范环 $R(X, K_X + \Delta)$ 的有限生成性。这是因为 $R(X, K_X + \Delta) \cong R(X', K_{X'} + \Delta')$，而后者是 $\operatorname{Proj}$ 构造的坐标环，当 $K_{X'} + \Delta'$ 是 nef 且 big 时，这个环是有限生成的（由 Serre 的有限生成性定理和齐次坐标环的性质推出）。</p>
+
+<h4>3.4 边界条件与失效情形</h4>
+
+<p>论文的主定理在以下条件下失效或需要修正：</p>
+
+<p><strong>(1) 去掉对数一般型假设。</strong>若 $\kappa(X, K_X + \Delta) < n$，则 $K_X + \Delta$ 不是 big 的，有效基类定理不再适用。此时 MMP 的输出可能是 Mori 纤维空间而非极小模型。这一情形（对数 Fano 型和纤维型）需要 Birkar (2012) 的独立工作来处理，其中利用了锥定理 (Cone Theorem) 和跑动除子技巧 (running divisor technique)。</p>
+
+<p><strong>(2) 正特征域。</strong>论文假设底域 $k$ 的特征为零。在正特征中，有效基类定理的可用性受到严重限制（仅在某些特殊情形下成立，如 $n \leq 3$），且翻转的终止性至今未被完全证明。因此，本文的结论不能直接推广到正特征。</p>
+
+<p><strong>(3) $\Delta$ 的系数超出 $[0, 1]$ 范围。</strong>若 $\Delta$ 的某些系数大于 $1$，则 $(X, \Delta)$ 可能不再是 log canonical 的，adjunction 公式的适用性需要额外的条件。论文在标准设定下假设 $d_i \in [0, 1]$，但通过扰动法可以处理更一般的系数范围，前提是系数集合满足 DCC 条件。</p>
+
+<p><strong>(4) 非正规簇或不可约性假设失效。</strong>论文假设 $X$ 是正规的（normal）。若 $X$ 仅有 normal crossing 奇点或更一般的半正规条件，MMP 的框架需要修正，因为典范除子 $K_X$ 的定义和双有理映射的行为都会发生变化。</p>
+
+<p><strong>(5) 无有效步数界。</strong>论文证明的是存在性结果，不提供 MMP 步骤数的有效上界。虽然翻转序列在有限步内终止，但步数依赖于 $X$ 和 $\Delta$ 的具体几何，没有仅用 $n$ 表示的通用上界。这使得定理在计算应用中受到限制。</p>
+
+<p>综合来看，BCHM 论文的主公式 $\kappa(X, K_X + \Delta) = \dim X \implies$ 极小模型存在，其证明架构是一个多层归约的精密工程：系数扰动将有理性问题转化为有限性问题，有效基类定理处理大除子情形，adjunction 将高维问题降维，翻转终止性保证 MMP 的有限步完成，最终由 nef 模型的性质推出典范环的有限生成性。整个论证链条中，每一环都不可或缺，且对假设条件有精确的要求。对数一般型假设 $\kappa = n$ 是启动有效基类定理的入口条件，去掉它就需要完全不同且同样深刻的技术路线，这正是 Birkar 后续工作所完成的任务。至此，特征零代数闭域上极小模型程序的存在性部分被完整建立，为任意维数代数簇的双有理分类奠定了坚实的理论基础。</p>

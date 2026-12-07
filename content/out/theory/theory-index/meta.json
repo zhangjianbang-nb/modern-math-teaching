@@ -1,0 +1,54 @@
+{
+ "id": "theory-index",
+ "title": "指标定理",
+ "direction": "top",
+ "prereq": [
+  "theory-ktheory"
+ ],
+ "plain": "指标定理是二十世纪数学最深刻的结果之一，它将椭圆微分算子的分析性质与其定义流形的拓扑性质精确地联系起来。设 $D$ 是紧致流形 $X$ 上的椭圆微分算子，其解析指标定义为核空间与余核空间维数之差 $\\dim\\ker D - \\dim\\operatorname{coker} D$，这是一个有限整数，由泛函分析中的 Fredholm 理论保证。指标定理的核心断言是：这个纯分析量 $\\operatorname{ind}(D)$ 完全由算子的符号 $\\sigma(D)$ 在流形上的拓扑数据所决定，可以通过指标密度（Atiyah-Singer 示性类形式）在流形上的积分来计算。这一定理统一并推广了 Gauss-Bonnet 定理、Riemann-Roch 定理和 Hirzebruch signature 定理等经典结果，成为连接分析学、拓扑学与几何学的桥梁，在现代数学物理中也有深远应用。",
+ "definition": "设 $X$ 为闭光滑流形，$E$ 和 $F$ 为 $X$ 上的复向量丛，$D: \\Gamma(E) \\to \\Gamma(F)$ 为椭圆微分算子。$D$ 的解析指标定义为 $$\\operatorname{ind}(D) = \\dim_\\mathbb{C}\\ker D - \\dim_\\mathbb{C}\\operatorname{coker} D,$$ 其中 $\\ker D = \\{s \\in \\Gamma(E) : Ds = 0\\}$，$\\operatorname{coker} D = \\Gamma(F) / \\operatorname{im} D$。由椭圆正则性理论，$\\ker D$ 和 $\\operatorname{coker} D$ 均为有限维复向量空间，因此指标为有限整数。Atiyah-Singer 指标定理给出 $\\operatorname{ind}(D)$ 的拓扑表达式：它等于算子符号 $\\sigma(D)$ 在余切丛上的示性类与流形 Todd 类的乘积在基本类上的配对，即指标类的积分。",
+ "formula": "$$\\operatorname{ind}(D) = \\int_X \\operatorname{ch}(\\sigma(D)) \\cdot \\operatorname{Td}(TX \\otimes \\mathbb{C})$$",
+ "variables": [
+  {
+   "sym": "X",
+   "meaning": "闭光滑流形（紧致无边）"
+  },
+  {
+   "sym": "D",
+   "meaning": "从截面丛 $\\Gamma(E)$ 到 $\\Gamma(F)$ 的椭圆微分算子"
+  },
+  {
+   "sym": "ind(D)",
+   "meaning": "算子 $D$ 的解析指标，定义为 $\\dim\\ker D - \\dim\\operatorname{coker} D$"
+  },
+  {
+   "sym": "sigma(D)",
+   "meaning": "算子 $D$ 的主符号，是余切丛 $T^*X$ 上向量丛之间的同构"
+  },
+  {
+   "sym": "ch",
+   "meaning": "Chern 示性类特征，将 K-理论元素映射到上同调环"
+  },
+  {
+   "sym": "Td(TX)",
+   "meaning": "流形 $X$ 的切丛的 Todd 类，由 Chern 类构造：$\\operatorname{Td}(V) = \\prod_i \\frac{x_i}{1 - e^{-x_i}}$"
+  },
+  {
+   "sym": "int_X",
+   "meaning": "流形 $X$ 上 $n$ 维基本类的积分（即取上同调类的顶维分量再求值）"
+  }
+ ],
+ "derivation": "Atiyah-Singer 指标定理的证明策略有两条经典路线。第一条是热核方法（Atiyah-Bott-Singer 路线）：考虑热算子 $e^{-tD^2}$，其迹 $\\operatorname{Tr}(e^{-tD^2})$ 在 $t \\to 0$ 时有渐近展开，利用 Seeley-DeWitt 系数可以证明该迹不依赖于 $t$，且极限等于解析指标；另一方面，通过局部热核展开和 Gilkey 公式，该极限可以表示为局部几何不变量（曲率的不变多项式）的积分，从而得到拓扑表达式。第二条是 K-理论路线（Atiyah-Singer 原始方法）：首先验证定理对复上的 Dolbeault 算子 $\\bar{\\partial} + \\bar{\\partial}^*$ 成立（此时退化为 Hirzebruch-Riemann-Roch 定理）；然后利用椭圆算子的形变连续性和拓扑 K-理论的正合序列，将一般椭圆算子的指标归约到 Dolbeault 算子的情形。关键在于符号映射 $[D] \\mapsto [\\sigma(D)]$ 从算子的同伦类到 $K_c(T^*X)$ 的类，以及指标在形变下不变这一分析事实。两条路线互为补充，热核方法给出显式局部公式，K-理论方法更具结构性和一般性。",
+ "example": "以复射影直线 $X = \\mathbb{CP}^1$（即 Riemann 球面 $S^2$）上的 Dolbeault 算子 $\\bar{\\partial}_E$ 为例，取 $E = \\mathcal{O}(k)$ 为次数 $k$ 的线丛（$k \\geq 0$）。此时 $\\operatorname{ch}(E) = e^{kH}$，其中 $H$ 为超平面类（生成 $H^2(\\mathbb{CP}^1; \\mathbb{Z}) \\cong \\mathbb{Z}$）。Todd 类为 $\\operatorname{Td}(T\\mathbb{CP}^1) = 1 + \\frac{c_1}{2} = 1 + 1$（因为 $c_1(T\\mathbb{CP}^1) = 2$，即 Euler 示性数 $\\chi = 2$）。指标公式给出 $$\\operatorname{ind}(\\bar{\\partial}_{\\mathcal{O}(k)}) = \\int_{\\mathbb{CP}^1} e^{kH}(1 + H) = \\int_{\\mathbb{CP}^1} (1 + (k+1)H) = k + 1.$$ 从分析角度看，$\\ker \\bar{\\partial}_{\\mathcal{O}(k)}$ 是 $k$ 次齐次多项式的空间（维数 $k+1$），$\\operatorname{coker}$ 为零（当 $k \\geq 0$ 时 $H^1(\\mathbb{CP}^1, \\mathcal{O}(k)) = 0$），因此解析指标 $= k + 1$，与拓扑指标完全一致。当 $k = 0$ 时指标为 $1$（仅常数截面），当 $k = 1$ 时指标为 $2$（一次多项式空间），均与公式吻合。",
+ "pseudocode": "def compute_index(line_bundle_degree k, manifold='CP1'):\n    # Chern character of O(k) on CP^1\n    ch_coeff = [1, k]  # degree 0 and degree 1 components\n    # Todd class of T(CP^1)\n    c1 = 2  # first Chern class of tangent bundle\n    td_coeff = [1, c1 / 2]  # = [1, 1]\n    # Multiply ch and Td, take top degree\n    prod_deg1 = ch_coeff[0] * td_coeff[1] + ch_coeff[1] * td_coeff[1]\n    # Integrate over CP^1 (coefficient of H^2)\n    index = prod_deg1\n    return index\n\n# Example: k=3 -> index = 1*1 + 3*1 = 4\n# Verify: dim H^0(P^1, O(3)) = 4, H^1 = 0, ind = 4",
+ "limits": [
+  "定理要求流形 $X$ 是紧致无边的；对于带边流形，需要附加边界条件（Atiyah-Patodi-Singer 指标定理），此时指标公式中出现 $\\eta$-不变量修正项。",
+  "算子 $D$ 必须是椭圆算子；非椭圆算子（如超定或欠定系统）的指标可能无定义或无穷维，需要更一般的指标理论（如椭圆复形的指标）。",
+  "公式中的积分需要取上同调类的顶维分量；若流形维度与示性类次数不匹配，积分结果自动为零，但这并不意味着解析指标为零——此时需要仔细检查符号类的正确上同调维数。",
+  "对于非交换几何或奇异空间上的推广，经典指标定理不直接适用，需要 Connes 的非交换几何指标定理或更精细的框架。"
+ ],
+ "system_note": "本卡将 Atiyah-Singer 指标定理的椭圆算子版本作为核心陈述。对于流形带边或算子为 Atiyah-Patodi-Singer 型的情形，见 theory-aps-index-theorem。指标定理与 Gauss-Bonnet 定理（取 de Rham 算子）和 Hirzebruch-Riemann-Roch 定理（取 Dolbeault 算子）的特殊化关系在 theory-ktheory 卡中详述。",
+ "papers": [
+  "paper-atiyah-singer-1968"
+ ]
+}

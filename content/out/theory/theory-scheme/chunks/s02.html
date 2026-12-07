@@ -1,0 +1,185 @@
+<h3>公式、变量与推导</h3>
+
+<h4>一、直觉：从几何空间到环的谱</h4>
+
+<p>在经典代数几何中，一条平面曲线由多项式方程 $f(x,y)=0$ 定义，其上的"函数"就是多项式或有理函数。然而当我们试图在有限域上研究这些曲线，或者处理带奇点的簇时，经典框架会遇到根本困难：经典点只取值为域中的元素，而有限域上的点太少，无法反映曲线的全部几何信息。Grothendieck 的革命性想法是：<strong>不再把几何空间当作起点，而是从交换环出发，把环的素理想集合视为"广义点"的集合</strong>。一个素理想 $\mathfrak{p}$ 对应一个不可约闭子簇（其泛点），零理想 $(0)$ 对应整个空间的泛点。这样，"几何空间"就被编码为环的谱。</p>
+
+<p>与此同时，"函数"的概念也需要升级。在一点 $x$ 处，我们不只看函数值，而是看所有在该点有定义的函数构成的局部环。这个局部环包含了函数的"奇异性"信息——如果局部环不是正则的，就说明该点有奇点。结构层 $\mathcal{O}_X$ 正是把这种"局部函数环"系统地组织起来的工具。</p>
+
+<h4>二、严格表述：概形的定义与主公式</h4>
+
+<p>下面给出概形的精确定义。首先回顾仿射概形的构造。</p>
+
+<p><strong>定义（仿射概形）。</strong>设 $R$ 为含单位元的交换环。定义 $R$ 的谱为</p>
+
+$$\operatorname{Spec} R = \{\mathfrak{p} \subset R \mid \mathfrak{p} \text{ 是素理想}\}$$
+
+<p>在 $\operatorname{Spec} R$ 上取 Zariski 拓扑：基本闭集为 $V(f) = \{\mathfrak{p} \mid f \in \mathfrak{p}\}$，其补集为基本开集 $D(f) = \{\mathfrak{p} \mid f \notin \mathfrak{p}\}$。这些 $D(f)$ 构成拓扑的基。二元组 $(\operatorname{Spec} R, \mathcal{O}_{\operatorname{Spec} R})$ 称为仿射概形，其中结构层由局部化给出：</p>
+
+$$\mathcal{O}_{\operatorname{Spec} R}(D(f)) = R_f$$
+
+<p>这里 $R_f$ 是 $R$ 关于乘幂封闭集 $\{1, f, f^2, \ldots\}$ 的局部化，即 $R_f = \{a/f^n \mid a \in R, n \geq 0\}$（当 $R$ 是整环时）；更一般地，$R_f = R[S^{-1}]$，其中 $S = \{f^n \mid n \geq 0\}$。</p>
+
+<p><strong>定义（概形）。</strong>一个概形是一个二元组 $(X, \mathcal{O}_X)$，其中 $X$ 是一个拓扑空间，$\mathcal{O}_X$ 是 $X$ 上取值在交换环范畴中的层（即 $\mathcal{O}_X$ 是 $\operatorname{Open}(X)^{\mathrm{op}} \to \operatorname{Ring}$ 的函子，满足层公理），且满足局部条件：对每个点 $x \in X$，存在包含 $x$ 的开集 $U$ 使得 $(U, \mathcal{O}_X|_U)$ 同构于某个仿射概形 $(\operatorname{Spec} A, \mathcal{O}_{\operatorname{Spec} A})$ 的带层空间。等价地，每个点 $x$ 处的茎</p>
+
+$$\mathcal{O}_{X,x} = \varinjlim_{x \in U} \mathcal{O}_X(U)$$
+
+<p>是一个局部环（即有唯一极大理想的环）。</p>
+
+<p><strong>主公式。</strong>概形理论的核心公式可以浓缩为：</p>
+
+$$(X, \mathcal{O}_X), \quad X = \operatorname{Spec} R, \quad \mathcal{O}_{\operatorname{Spec} R}(D(f)) = R_f, \quad \mathcal{O}_{X,x} = R_{\mathfrak{p}}$$
+
+<p>其中 $x$ 对应素理想 $\mathfrak{p}$，$R_{\mathfrak{p}}$ 是 $R$ 关于 $R \setminus \mathfrak{p}$ 的局部化，极大理想为 $\mathfrak{p} R_{\mathfrak{p}}$。</p>
+
+<h4>三、变量表</h4>
+
+<p>下表逐一解释主公式中出现的全部符号：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$X$</td>
+<td>概形的底拓扑空间</td>
+<td>通常取为某交换环的素理想谱 $\operatorname{Spec} R$</td>
+</tr>
+<tr>
+<td>$\mathcal{O}_X$</td>
+<td>结构层</td>
+<td>将 $X$ 的每个开集 $U$ 映射到一个交换环 $\mathcal{O}_X(U)$，且限制映射相容</td>
+</tr>
+<tr>
+<td>$R$</td>
+<td>基交换环</td>
+<td>含单位元，常取 Noether 环以保证有限性条件</td>
+</tr>
+<tr>
+<td>$\operatorname{Spec} R$</td>
+<td>$R$ 的素理想谱</td>
+<td>全部素理想按 Zariski 拓扑构成的拓扑空间</td>
+</tr>
+<tr>
+<td>$D(f)$</td>
+<td>基本开集</td>
+<td>$D(f) = \{\mathfrak{p} \in \operatorname{Spec} R \mid f \notin \mathfrak{p}\}$</td>
+</tr>
+<tr>
+<td>$R_f$</td>
+<td>局部化环</td>
+<td>$R$ 关于 $\{1, f, f^2, \ldots\}$ 的局部化</td>
+</tr>
+<tr>
+<td>$\mathfrak{p}$</td>
+<td>素理想</td>
+<td>对应 $\operatorname{Spec} R$ 中的一个点</td>
+</tr>
+<tr>
+<td>$R_{\mathfrak{p}}$</td>
+<td>素理想处的局部化</td>
+<td>$R$ 关于 $R \setminus \mathfrak{p}$ 的局部化，是局部环</td>
+</tr>
+<tr>
+<td>$\mathcal{O}_{X,x}$</td>
+<td>结构层在 $x$ 处的茎</td>
+<td>所有包含 $x$ 的开集上的截面的极限，是局部环</td>
+</tr>
+</tbody>
+</table>
+
+<h4>四、推导：从仿射概形到一般概形</h4>
+
+<p>概形的构造遵循严格的逻辑层次，下面逐步推导。</p>
+
+<p><strong>第一步：拓扑空间的构造。</strong>给定交换环 $R$，定义 $\operatorname{Spec} R$ 为全部素理想的集合。Zariski 拓扑由基本开集 $D(f)$ 生成。需要验证这些 $D(f)$ 确实构成拓扑的基：$D(f) \cap D(g) = D(fg)$，且 $\bigcup_{f} D(f) = \operatorname{Spec} R$ 当且仅当生成理想 $(f_1, \ldots, f_n) = R$（即单位理想）。闭集的交与开集的并封闭性由 $V(I) \cap V(J) = V(I+J)$ 保证。</p>
+
+<p><strong>第二步：预层的定义。</strong>在基本开集上定义 $\mathcal{O}(D(f)) = R_f$。对于包含关系 $D(f) \subseteq D(g)$（即 $V(g) \subseteq V(f)$，等价于 $f$ 在 $\operatorname{Spec} R$ 的 $V(g)$ 上无零位），存在典范局部化同态 $R_g \to R_f$。这给出了预层 $\mathcal{O}^{\mathrm{pre}}: D(f) \mapsto R_f$。</p>
+
+<p><strong>第三步：层条件的验证。</strong>这是最关键的一步。需要验证：若 $D(f_1) \cup \cdots \cup D(f_n) = D(g)$（即 $(f_1, \ldots, f_n)$ 生成的理想包含某个幂 $g^N$），则下面的正合序列成立：</p>
+
+$$0 \to R_g \to \prod_{i=1}^n R_{f_i} \to \prod_{1 \leq i < j \leq n} R_{f_i f_j}$$
+
+<p>这个序列称为 Mayer-Vietoris 序列（或Čech 正合序列），它的成立保证了 $\mathcal{O}$ 确实是一个层。验证依赖于局部化的基本性质：若元素 $a/f_i^n$ 在每两个交 $D(f_i f_j)$ 上粘合一致，则存在 $a/g^N$ 在整体上与之相容。这本质上是 $R$ 的理想理论中"粘合引理"的体现。</p>
+
+<p><strong>第四步：茎的计算。</strong>对任意点 $x = \mathfrak{p} \in \operatorname{Spec} R$，计算结构层的茎：</p>
+
+$$\mathcal{O}_{\operatorname{Spec} R, \mathfrak{p}} = \varinjlim_{\mathfrak{p} \in D(f)} R_f = \varinjlim_{f \notin \mathfrak{p}} R_f = R_{\mathfrak{p}}$$
+
+<p>最后一步是因为所有满足 $f \notin \mathfrak{p}$ 的元素构成乘幂封闭集 $R \setminus \mathfrak{p}$，而 $R$ 关于 $R \setminus \mathfrak{p}$ 的局部化恰好是 $R_{\mathfrak{p}}$。关键事实：$R_{\mathfrak{p}}$ 是局部环，其唯一极大理想为 $\mathfrak{p} R_{\mathfrak{p}}$。这验证了概形定义中的局部条件。</p>
+
+<p><strong>第五步：从仿射到一般概形。</strong>任意概形 $(X, \mathcal{O}_X)$ 被定义为局部同构于仿射概形的带层空间。具体地说，$X$ 必须有仿射开覆盖 $\{U_i\}$，每个 $U_i$ 上的限制 $(U_i, \mathcal{O}_X|_{U_i})$ 同构于 $(\operatorname{Spec} A_i, \mathcal{O}_{\operatorname{Spec} A_i})$。粘合数据由转移同构 $\phi_{ij}: (A_i)_{f_{ij}} \to (A_j)_{f_{ji}}$ 给出，满足上闭链条件。这使得概形范畴成为仿射概形的"粘合范畴"。</p>
+
+<p><strong>第六步：Spec 函子的反变等价。</strong>环同态 $\varphi: R \to S$ 诱导概形态射 $\operatorname{Spec} \varphi: \operatorname{Spec} S \to \operatorname{Spec} R$，映射方式为 $\mathfrak{q} \mapsto \varphi^{-1}(\mathfrak{q})$。Hartshorne 证明了如下基本定理：</p>
+
+<p>$\operatorname{Spec}: \operatorname{CommRing}^{\mathrm{op}} \xrightarrow{\sim} \operatorname{AffSch}$</p>
+
+<p>是从交换环的反范畴到仿射概形范畴的等价。逆函子为"全局截面函子" $A \mapsto \Gamma(\operatorname{Spec} A, \mathcal{O})$。这意味着仿射概形与交换环之间没有信息损失——几何与代数完全等价。</p>
+
+<h4>五、数字例子</h4>
+
+<p><strong>例 1：$\operatorname{Spec} \mathbb{Z}$。</strong>取 $R = \mathbb{Z}$（整数环）。$\mathbb{Z}$ 的素理想为 $(0)$ 和所有素数 $p$ 生成的 $(p)$。因此</p>
+
+$$\operatorname{Spec} \mathbb{Z} = \{(0), (2), (3), (5), (7), (11), \ldots\}$$
+
+<p>拓扑结构：基本开集 $D(n)$（$n \neq 0$）由所有不整除 $n$ 的素数对应的素理想以及零理想组成。例如：</p>
+
+<ul>
+<li>$D(6) = \{(0), (5), (7), (11), (13), \ldots\}$，即排除 $(2)$ 和 $(3)$ 后的所有点。</li>
+<li>$D(2) = \{(0), (3), (5), (7), \ldots\}$，排除 $(2)$。</li>
+</ul>
+
+<p>结构层给出 $\mathcal{O}(D(n)) = \mathbb{Z}[1/n]$，即把 $n$ 添加为可逆元后的环。例如 $\mathcal{O}(D(6)) = \mathbb{Z}[1/6] = \{a/6^k \mid a \in \mathbb{Z}, k \geq 0\}$，这是所有分母为 6 的幂的有理数构成的环。</p>
+
+<p>每个闭点 $(p)$ 处的茎为</p>
+
+$$\mathcal{O}_{\operatorname{Spec} \mathbb{Z}, (p)} = \mathbb{Z}_{(p)} = \left\{\frac{a}{b} \in \mathbb{Q} \mid p \nmid b\right\}$$
+
+<p>这是一个离散赋值环（DVR），极大理想为 $p\mathbb{Z}_{(p)}$，剩余域为 $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$。例如 $\mathbb{Z}_{(3)}$ 包含 $1/2, 1/4, 5/7$ 等分母不被 3 整除的有理数，但不包含 $1/3$。</p>
+
+<p><strong>例 2：$\operatorname{Spec} \mathbb{Q}[x]$。</strong>取 $R = \mathbb{Q}[x]$（有理系数多项式环）。$\mathbb{Q}[x]$ 是维数为 1 的 Noether 整环，其素理想为 $(0)$ 和所有不可约多项式生成的理想 $(f(x))$。例如 $(x^2 - 2)$、$(x^3 - 2)$、$(x - 1)$ 都是极大理想。</p>
+
+<p>开集 $D(x) = \{\mathfrak{p} \in \operatorname{Spec} \mathbb{Q}[x] \mid x \notin \mathfrak{p}\}$ 包含零理想 $(0)$ 和所有不被 $x$ 整除的不可约多项式生成的理想。结构层给出</p>
+
+$$\mathcal{O}(D(x)) = \mathbb{Q}[x]_x = \mathbb{Q}[x, x^{-1}]$$
+
+<p>这是 Laurent 多项式环。在点 $(x-1)$ 处的茎为 $\mathbb{Q}[x]_{(x-1)}$，这是一个一维正则局部环，其极大理想为 $(x-1)\mathbb{Q}[x]_{(x-1)}$，剩余域为 $\mathbb{Q}$（因为 $x-1$ 在 $x=1$ 处取值零，模掉后得到 $\mathbb{Q}$）。</p>
+
+<p><strong>例 3：投影直线与粘合。</strong>考虑射影直线 $\mathbb{P}^1_{\mathbb{Z}}$，它不是仿射概形，而是由两个仿射开集粘合而成：$U_0 = \operatorname{Spec} \mathbb{Z}[t]$ 和 $U_1 = \operatorname{Spec} \mathbb{Z}[s]$，粘合关系为 $s = 1/t$（在交 $U_0 \cap U_1 = \operatorname{Spec} \mathbb{Z}[t, t^{-1}]$ 上）。这展示了为什么需要一般概形的概念——单个环的谱不足以描述这种"全局弯曲"的空间。</p>
+
+<h4>六、关键引理</h4>
+
+<p><strong>引理（素理想的对应）。</strong>设 $\varphi: R \to S$ 为环同态，则 $\operatorname{Spec} \varphi$ 的像为</p>
+
+$$\operatorname{Im}(\operatorname{Spec} \varphi) = \{\mathfrak{p} \in \operatorname{Spec} R \mid \mathfrak{p} = \varphi^{-1}(\mathfrak{q}) \text{ 对某个 } \mathfrak{q} \in \operatorname{Spec} S\}$$
+
+<p>当 $\varphi$ 为有限型环同态时（如 $R \to R[x]$），像由满足"粘合性条件"的素理想组成（构造拓扑中的闭集）。</p>
+
+<p><strong>引理（局部化的传递性）。</strong>设 $S$ 是 $R$ 的乘幂封闭 multiplicative 子集，$T$ 是 $R/S^{-1}R$ 的 multiplicative 子集，则</p>
+
+$$(S^{-1}R)(T^{-1}S^{-1}R) \cong T'^{-1}R$$
+
+<p>其中 $T'$ 是 $T$ 在 $R$ 中元素的原像。这保证了局部化操作的一致性。</p>
+
+<p><strong>引理（茎的局部环性）。</strong>对任意概形 $(X, \mathcal{O}_X)$ 和任意点 $x \in X$，茎 $\mathcal{O}_{X,x}$ 是局部环。证明思路：取仿射开集 $U = \operatorname{Spec} A$ 包含 $x$（对应素理想 $\mathfrak{p}$），则 $\mathcal{O}_{X,x} \cong A_{\mathfrak{p}}$，而 $A_{\mathfrak{p}}$ 显然是局部环，极大理想为 $\mathfrak{p}A_{\mathfrak{p}}$。</p>
+
+<h4>七、失效条件与边界</h4>
+
+<p>概形理论虽然强大，但有明确的适用边界：</p>
+
+<p><strong>1. 非 Noether 环的退化。</strong>当基环 $R$ 不是 Noether 环时，有限表现概形、凝聚层等核心概念的行为可能退化。具体而言，Serre 交集定理要求正则局部环是 Noether 的；非 Noether 情形下，有限生成理想与有限表现模之间的对应关系可能失效。例如，取 $R = k[x_1, x_2, \ldots]$（无穷多个变量的多项式环），则理想 $(x_1, x_2, \ldots)$ 不是有限生成的，$\operatorname{Spec} R$ 中的闭集行为异常复杂。</p>
+
+<p><strong>2. Zariski 拓扑的粗糙性。</strong>Zariski 拓扑中开集极其稀少——非空开集的交仍然非空（不可约性），这与欧氏拓扑截然不同。后果是：$\operatorname{Spec} R$ 作为拓扑空间通常不是 Hausdorff 的（事实上，$\operatorname{Spec} R$ 是 Hausdorff 当且仅当 $R$ 的 Krull 维数为零且为半局部环的有限积）。经典分析中的紧性、连通性直觉需要完全重新解释：$\operatorname{Spec} R$ 在 Zariski 拓扑下总是紧致的（即使 $R$ 是无穷环），但这与度量空间中的紧性完全不同。</p>
+
+<p><strong>3. 非仿射概形的构造障碍。</strong>Spec 函子只给出交换环到仿射概形的等价。一般概形必须通过粘合多个仿射概形来构造，而粘合过程可能遇到上同调障碍。具体而言，给定环 $A_1, A_2$ 和粘合同构 $\phi$，粘合的存在性通常没有障碍（因为仿射概形的粘合总是可行的），但整体概形的存在性（如射影空间 $\mathbb{P}^n$ 的构造）需要系统的方法（如 Proj 构造），不能仅从局部数据推出。</p>
+
+<p><strong>4. 层条件的粘合验证。</strong>对于无限开覆盖，层条件的验证需要额外的有限性假设。在仿射概形上，由于基本开集 $D(f)$ 构成仿射基（有限交封闭），层条件可以通过有限覆盖上的 Čech 上同调来验证。但对于一般概形，无限覆盖的粘合可能需要准拟紧性条件来保证。</p>
+
+<p><strong>5. 特征 $p$ 的特殊行为。</strong>当基环的特征为正素数 $p$ 时，Frobenius 态射 $F: \operatorname{Spec} R \to \operatorname{Spec} R$（在 $F$-有限环上由 $\mathfrak{p} \mapsto \mathfrak{p}^{[1/p]}$ 给出）成为概形理论的重要工具，但也带来独特困难：光滑性与正则性在特征 $p$ 下不再等价（虽然在正则局部环中它们仍然相等，但整体光滑性的判据更复杂），且étale 上同调与 crystalline 上同调需要分别处理。这些现象在特征零情形下不出现。</p>
+
+<p>总结而言，概形与结构层的框架将几何问题彻底翻译为交换代数问题，其核心公式 $\mathcal{O}(D(f)) = R_f$ 和 $\mathcal{O}_{X,\mathfrak{p}} = R_{\mathfrak{p}}$ 贯穿整个理论。理解这些公式的含义、适用范围和失效条件，是掌握现代代数几何的第一步。</p>

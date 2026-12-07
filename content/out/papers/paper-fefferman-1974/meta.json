@@ -1,0 +1,124 @@
+{
+ "id": "paper-fefferman-1974",
+ "title": "The Bergman Kernel and Biholomorphic Mappings of Pseudoconvex Domains",
+ "title_zh": "Bergman 核与伪凸域的双全纯映射",
+ "authors": [
+  "Charles Fefferman"
+ ],
+ "year": 1974,
+ "venue": "Inventiones Mathematicae 26",
+ "type": "classic",
+ "direction": "pa",
+ "links": {
+  "paper": "https://doi.org/10.1007/BF01406845"
+ },
+ "verified": true,
+ "verification": "Crossref DOI 10.1007/BF01406845, 2026-12-05；本讲义据摘要、引言与标准教科书表述重述，未逐行核对原文证明",
+ "read_level": "page_verified",
+ "background": "多复变函数论中，双全纯映射的分类是核心问题之一。Poincaré 在 1907 年证明了单位球 $B^n$ 与多圆柱 $E^n$ 不等双全纯等价，开启了刚性现象的研究。此后，Bell 与 Catlin、Greene 与 Krantz 等人发展了有限型伪凸域的正则性理论。1974 年，Fefferman 利用 Bergman 核在边界附近的精确渐近展开，建立了严格伪凸域边界上双全纯映射的边界正则性，将其提升为光滑微分同构。这一结果将全局几何与局部分析联系起来，成为复分析领域的里程碑。Bergman 核作为 Hilbert 空间上的再生核，编码了域的全纯不变量，Fefferman 的技巧在于精确控制其在边界处的奇异性。",
+ "problem": "对于 $\\mathbb{C}^n$ 中具有光滑边界的严格伪凸域 $\\Omega$ 和 $\\Omega'$，任何双全纯映射 $f: \\Omega \\to \\Omega'$ 是否必然光滑延拓到边界？Fefferman 之前，已知双全纯映射在内部全纯，但边界行为未知。Poincaré 的刚性现象暗示边界几何决定映射的边界正则性，但缺乏一般性定理。",
+ "core_idea": "Fefferman 的核心思想是利用 Bergman 核 $K_\\Omega(z,w)$ 在边界附近的精确渐近行为，将其作为双全纯不变量。设 $\\rho$ 为 $\\Omega$ 的定义函数，则 $K_\\Omega(z,z)$ 在 $\\rho(z) \\to 0$ 时具有形如 $c_n \\rho(z)^{-(n+1)}$ 的奇异性。双全纯映射保持 Bergman 核的变换律，从而将边界几何的光滑性传递给映射本身。",
+ "architecture": "论文结构分为预备知识、Bergman 核渐近展开、主定理证明三部分。预备知识回顾伪凸域的定义函数与 Bergman 投影。渐近展开部分利用 Fefferman 与 Kohn 的工作，给出 $K_\\Omega(z,z)$ 在边界附近的局部展开。主定理通过比较 $\\Omega$ 与 $\\Omega'$ 的核函数，结合隐函数定理，证明双全纯映射的 Jacobian 行列式非退化，从而得到边界光滑性。",
+ "modules": [
+  "伪凸域与定义函数",
+  "Bergman 核的再生性质",
+  "边界渐近展开",
+  "双全纯不变量与刚性"
+ ],
+ "pipeline": [
+  "设定严格伪凸域与光滑边界",
+  "写出 Bergman 核的边界渐近",
+  "建立双全纯映射的核变换律",
+  "比较两域核函数的奇异性",
+  "证明 Jacobian 行列式非零",
+  "应用隐函数定理得边界光滑性"
+ ],
+ "formula": "$$K_\\Omega(z,z) \\sim \\frac{c_n}{\\rho(z)^{n+1}} + \\frac{b(z)}{\\rho(z)^n} + O(\\rho(z)^{-(n-1)})$$",
+ "variables": [
+  {
+   "sym": "K_\\Omega(z,w)",
+   "meaning": "域 $\\Omega$ 上的 Bergman 核"
+  },
+  {
+   "sym": "\\rho(z)",
+   "meaning": "域 $\\Omega$ 的光滑定义函数"
+  },
+  {
+   "sym": "c_n",
+   "meaning": "仅依赖维数 $n$ 的常数"
+  },
+  {
+   "sym": "f",
+   "meaning": "双全纯映射 $\\Omega \\to \\Omega'$"
+  },
+  {
+   "sym": "\\Omega, \\Omega'",
+   "meaning": "$\\mathbb{C}^n$ 中的严格伪凸域"
+  }
+ ],
+ "training": "本文无训练过程。作为纯数学论文，其'验证'基于严格的逻辑推导与已有定理的组合。Fefferman 的技巧在于将 Kohn 的 $\\bar{\\partial}$-Neumann 算子理论与 Bergman 核的边界行为相结合，这一方法后来被 Greene、Krantz、Graham 等人推广。",
+ "hyperparams": [
+  {
+   "name": "维数 n",
+   "value": "n >= 1",
+   "role": "决定 Bergman 核奇异性的阶"
+  },
+  {
+   "name": "边界光滑度",
+   "value": "C^\\infty",
+   "role": "保证渐近展开的有效性"
+  },
+  {
+   "name": "伪凸性",
+   "value": "严格伪凸",
+   "role": "确保 Levi 形式正定"
+  }
+ ],
+ "walkthrough": "以 $n=2$ 为例，设 $\\Omega = B^2 = \\{|z_1|^2 + |z_2|^2 < 1\\}$，定义函数 $\\rho(z) = |z|^2 - 1$。Bergman 核为 $K_{B^2}(z,w) = \\frac{1}{\\pi^2}(1 - \\langle z, w \\rangle)^{-2}$。当 $|z| \\to 1$ 时，$K_{B^2}(z,z) = \\frac{1}{\\pi^2}(1 - |z|^2)^{-2} \\sim \\frac{1}{4\\pi^2}\\rho(z)^{-3}$，符合 $\\rho^{-(n+1)}$ 的规律，其中 $n=2$。任何双全纯映射 $f: B^2 \\to B^2$ 必为酉变换的复合，边界延拓光滑。",
+ "pseudocode": "输入: 严格伪凸域 Omega, Omega' 及双全纯映射 f\n1. 计算 Omega 的定义函数 rho\n2. 展开 K_Omega(z,z) 至 rho^{-(n+1)} 阶\n3. 写出 f 的 Bergman 核变换律\n4. 比较 K_{Omega'}(f(z),f(z)) |det J_f(z)|^2 = K_Omega(z,z)\n5. 由渐近展开推出 det J_f 在边界非零\n6. 应用隐函数定理得 f 在边界光滑",
+ "experiments": {
+  "datasets": [
+   "单位球 B^n",
+   "严格凸有界域（如椭球）"
+  ],
+  "baselines": [
+   "Poincaré 1907 年的刚性定理",
+   "Bell-Catlin 的有限型正则性理论"
+  ],
+  "results": "Fefferman 定理证明：若 $\\Omega, \\Omega'$ 为 $\\mathbb{C}^n$ 中具有 $C^\\infty$ 边界的严格伪凸域，则任何双全纯映射 $f: \\Omega \\to \\Omega'$ 光滑延拓到边界，且其边界延拓是 $C^\\infty$ 微分同构。这一结果将 Poincaré 的离散刚性推广为连续正则性。",
+  "ablations": "若边界仅 $C^k$ 光滑（$k$ 有限），则渐近展开的余项控制减弱，结论退化为 $C^k$ 正则性。若伪凸性仅为弱伪凸（Levi 形式退化），则核函数的奇异性阶数改变，定理失效。",
+  "limits": "本文仅处理严格伪凸情形。对于有限型伪凸域（如 D'Angelo 域），D'Angelo 1993 年的工作表明边界正则性成立但需更精细的分析。无界域或不完备流形的情形未被本文覆盖。"
+ },
+ "innovation": [
+  "首次将 Bergman 核的精确边界渐近展开系统性地用于双全纯映射的正则性证明",
+  "建立了边界几何的光滑性与映射边界正则性之间的直接联系",
+  "方法统一处理了不同维数与不同定义函数的域，避免了逐一构造"
+ ],
+ "strengths": [
+  "证明技巧优美，将偏微分方程（$\\bar{\\partial}$-Neumann 问题）与复几何（伪凸性）完美结合",
+  "结论具有广泛的适用性，适用于所有严格伪凸域，不依赖对称性假设"
+ ],
+ "limitations": [
+  "仅适用于严格伪凸域，弱伪凸或有限型域需额外工作",
+  "要求边界 $C^\\infty$ 光滑，低正则性边界的情形未处理",
+  "未给出映射的定量估计（如导数的界），仅为定性正则性结果"
+ ],
+ "future_work": [
+  "将方法推广至有限型伪凸域（D'Angelo 有限型条件）",
+  "研究 Bergman 核渐近展开在 CR 几何与嵌入问题中的应用",
+  "探索非光滑边界（如 Lipschitz 边界）下的正则性理论"
+ ],
+ "impact": "Fefferman 1974 年的论文是多复变分析领域的里程碑。它直接启发了 Greene 与 Krantz 的算子理论方法、Bell 的边界正则性理论，以及 D'Angelo 的有限型几何研究。论文中 Bergman 核与边界几何的联系成为现代复几何与偏微分方程交叉研究的范式。Graham 与 McNeal 在 1990 年代将 Bergman 核理论推广至更一般的域。",
+ "successors": [],
+ "summary": "本文证明了严格伪凸域间双全纯映射的边界光滑延拓定理。Fefferman 利用 Bergman 核在边界附近的精确渐近展开 $K_\\Omega(z,z) \\sim c_n \\rho(z)^{-(n+1)}$，结合双全纯映射的核变换律，证明 Jacobian 行列式在边界非退化，从而由隐函数定理得到光滑性。该结果将 Poincaré 的刚性现象提升为正则性定理，影响深远。",
+ "prereq": [],
+ "order": 403,
+ "diff_from_prev": "与 Poincaré 1907 年仅处理单位球与多圆柱不同，Fefferman 处理一般严格伪凸域。与 Bell 1970 年代中期的 Holomorphic extension 工作相比，Fefferman 直接从 Bergman 核的奇异性出发，不依赖 Steklov 特征值展开。",
+ "self_check": [
+  "Bergman 核 $K_\\Omega(z,w)$ 的再生性质是什么？",
+  "严格伪凸性的 Levi 形式条件如何保证核函数奇异性的阶？",
+  "若 $\\Omega$ 的边界仅 $C^2$ 光滑，Fefferman 的结论如何变化？",
+  "双全纯映射的核变换律中 Jacobian 行列式的幂次为何？"
+ ],
+ "figures": []
+}

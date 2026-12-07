@@ -1,0 +1,207 @@
+<h3>层上同调的例子 · 关键人物与学派</h3>
+
+<p>层上同调的历史并非一条单行道，而是由多个数学传统在不同世纪中逐渐汇聚而成的洪流。从拓扑直觉到代数严格化，从法国学派的公理化建构到日本学派的范畴论深化，每一位关键人物都在"用代数数洞"这幅拼图中贡献了不可或缺的板块。本节将追溯这一发展的核心线索，将历史脉络、关键定理与学派争论编织在一起，揭示层上同调如何从具体的几何问题中提炼出普适的代数机器。</p>
+
+<h4>从 Betti 数到层：Hodge、Lefschetz 与拓扑直觉的起源</h4>
+
+<p>层上同调的萌芽可以追溯到19世纪末20世纪初的代数几何与拓扑学。德国数学家<strong>海因里希·霍普夫</strong>（Heinrich Hopf）在1920年代系统地将贝蒂数（Betti numbers）引入拓扑学，而<strong>瓦索莱夫·霍奇</strong>（Wassily Hodge）在1941年出版的《调和理论》中建立了紧致 Kähler 流形的上同调分解：</p>
+
+$$H^k(X, \mathbb{C}) = \bigoplus_{p+q=k} H^{p,q}(X)$$
+
+<p>这个分解——后来被称为<strong>Hodge 分解</strong>——揭示了复流形上同调的深层结构，但它依赖于分析和调和形式，而非纯代数的方法。与此同时，<strong>所罗门·莱夫谢茨</strong>（Solomon Lefschetz）在1920年代发展了不动点理论，其著名的 Lefschetz 不动点公式将映射的不动点个数与诱导的上同调迹联系起来：</p>
+
+$$\sum_{k=0}^{2n} (-1)^k \operatorname{tr}(f^*|_{H^k}) = \#\{x : f(x) = x\}$$
+
+<p>这些工作共同塑造了一个核心信念：拓扑不变量（"洞的数目"）可以通过代数手段来捕获。然而，在1940年代之前，"上同调"主要是在单纯复形或流形的语境下定义的，还没有一个足够一般化的框架来处理代数簇中的层论问题。这个缺口将由两位年轻人来填补。</p>
+
+<h4>让-皮埃尔·塞尔与 A. 格罗滕迪克：层论的诞生与 EGA/SGA 革命</h4>
+
+<p><strong>让-皮埃尔·塞尔</strong>（Jean-Pierre Serre）在1955年的论文《代数群、环与代数层的上同调》（<em>Faisceaux algébriques cohérents</em>）中，首次将层（faisceau）的概念系统地引入代数几何。这篇仅有60页的论文是20世纪代数几何最重要的文献之一。塞尔在其中定义了凝聚层（coherent sheaf）的上同调群 $H^i(X, \mathcal{F})$，并证明了有限维性定理：对于射影簇 $X$ 上的凝聚层 $\mathcal{F}$，所有上同调群 $H^i(X, \mathcal{F})$ 都是有限维向量空间。这一结果直接催生了<strong>塞尔对偶定理</strong>的雏形——尽管完整的对偶理论要到 Serre 在1957-1958年的论文中才最终建立。</p>
+
+<p>塞尔的工作启发了年轻的<strong>亚历山大·格罗滕迪克</strong>（Alexander Grothendieck），后者在1957-1961年间写出了改变整个数学面貌的《代数几何基础研讨班》（SGA, <em>Séminaire de Géométrie Algébrique du Bois Marie</em>）和《代数几何原理》（EGA, <em>Éléments de géométrie algébrique</em>）。格罗滕迪克引入了<strong>拓扑斯</strong>（topos）的语言，将层论从具体的空间推广到一般的 Grothendieck 拓扑斯，使得上同调成为导出函子理论的一个特例。在这一框架下，层上同调被定义为全局截面函子的右导出函子：</p>
+
+$$H^i(X, \mathcal{F}) := R^i \Gamma(X, \mathcal{F})$$
+
+<p>格罗滕迪克在 SGA 4 中建立了<strong> étale 上同调</strong>（étale cohomology）的完整理论，这是他为证明 Weil 猜想而发明的全新上同调理论。étale 上同调的关键创新在于：它使用 étale 拓扑（而非 Zariski 拓扑或经典拓扑）来定义层和上同调，从而使得代数簇能够拥有类似拓扑流形的丰富上同调结构。这一突破直接导致了<strong>韦伊猜想</strong>的证明——尽管最终完整证明是由<strong>皮埃尔·德利涅</strong>（Pierre Deligne）在1974年完成的。</p>
+
+<h4>三大计算引擎的历史与机制</h4>
+
+<p>层上同调之所以能成为强有力的计算工具，依赖于三大核心机制：<strong>消失定理</strong>、<strong>长正合列</strong>和<strong>对偶定理</strong>。它们分别由不同的数学家在不同时期建立，共同构成了层上同调的"计算三角"。</p>
+
+<p><strong>消失定理</strong>由格罗滕迪克在 SGA 2 中证明。其核心结论是：对于仿射概形 $X = \operatorname{Spec} A$ 上的拟凝聚层 $\mathcal{F}$，所有高上同调群都消失：</p>
+
+$$H^i(X, \mathcal{F}) = 0 \quad \text{对所有 } i > 0$$
+
+<p>这个结果的意义在于：仿射概形没有"洞"——它的整体截面函子是正合的。消失定理的证明依赖于对多项式环的上同调进行归纳论证，其技术核心是<strong>Nagata 嵌入定理</strong>和 Noether 归纳法。值得注意的是，消失定理仅在拟凝聚层的意义下成立；对于非拟凝聚层（例如常数层在 Zariski 拓扑下），仿射概形也可能有非平凡的上同调。</p>
+
+<p><strong>长正合列</strong>来自导出函子的一般理论。给定短正合列 $0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$，对应的上同调群形成长正合列：</p>
+
+$$\cdots \to H^i(X, \mathcal{F}') \to H^i(X, \mathcal{F}) \to H^i(X, \mathcal{F}'') \xrightarrow{\delta} H^{i+1}(X, \mathcal{F}') \to \cdots$$
+
+<p>连接同态 $\delta$ 的存在性来自蛇引理（snake lemma），而整个正合列的结构是导出函子理论的基本结果。长正合列的威力在于：它允许我们将复杂层的上同调分解为更简单层的上同调来计算。例如，通过反复使用理想层列（ideal sheaf sequence），可以将任意簇的上同调归约到更简单的几何对象。</p>
+
+<p><strong>Serre 对偶定理</strong>是射影几何中最优美的结果之一。对于 $n$ 维射影空间 $\mathbb{P}^n$ 上的凝聚层 $\mathcal{F}$，Serre 对偶建立了：</p>
+
+$$H^i(\mathbb{P}^n, \mathcal{F}) \cong H^{n-i}(\mathbb{P}^n, \mathcal{F}^\vee \otimes \omega_{\mathbb{P}^n})^\vee$$
+
+<p>其中 $\omega_{\mathbb{P}^n} \cong \mathcal{O}(-n-1)$ 是典范层，$\vee$ 表示对偶向量空间。这个对偶将 $H^i$ 的计算转化为 $H^{n-i}$ 的计算，大大减少了一半的工作量。Serre 对偶的推广——<strong>Grothendieck 对偶</strong>——适用于更一般的射影概形，是 SGA 4 和 SGA 5 的核心内容之一。</p>
+
+<h4>学派争论与范式转移</h4>
+
+<p>层上同调的发展史也是一部学派争论史。最核心的争论发生在<strong>法国学派</strong>（以格罗滕迪克和德利涅为代表）与<strong>美国学派</strong>（以 Oscar Zariski 和 André Weil 的传统为代表）之间。</p>
+
+<p>Zariski 学派坚持使用<strong>交换代数</strong>的方法处理代数几何问题，强调具体计算和经典不变量。他们最初对格罗滕迪克的方案持怀疑态度，认为过于抽象的范畴论语言会脱离几何直觉。1956年在伊尔（Illinois）举行的国际数学家会议上，Zariski 与格罗滕迪克之间发生了著名的公开辩论。Zariski 质疑：如此高度抽象的框架是否真的能解决具体的数论问题？格罗滕迪克则回应：只有提升抽象层次，才能看到不同数学领域之间的深层统一性。</p>
+
+<p>历史证明格罗滕迪克的直觉是正确的。étale 上同调的成功——特别是德利涅在1973-1974年对 Weil 猜想的证明——彻底改变了代数几何的面貌。德利涅的证明依赖于以下关键步骤：</p>
+
+<ol>
+<li>利用 étale 上同调将 Weil 猜想归约为对特定费马簇的计算；</li>
+<li>建立 <strong>权重过滤</strong>（weight filtration）和 <strong>Hodge-Tate 分解</strong>；</li>
+<li>证明 <strong>Riemann 假设的有限域类比</strong>：Zeta 函数的零点都是 $q^{k/2}$ 倍的单位根。</li>
+</ol>
+
+<p>然而，争论并未就此结束。2010年代以来，<strong>凝结数学</strong>（condensed mathematics）的创始人 <strong>Clausen-Scholze</strong> 提出了另一种替代方案：用凝结集合（condensed sets）代替拓扑空间，从而在不做任何"抽象提升"的情况下处理同调代数。Clausen-Scholze 在2013-2020年间的一系列预印本中主张：格罗滕迪克的拓扑斯方法虽然强大，但在处理分析数论（例如 $p$-adic Hodge 理论中的函数空间）时存在技术困难。凝结数学试图在拓扑和代数之间架起一座更直接的桥梁，避免拓扑斯语言中的某些"非构造性"步骤。</p>
+
+<p>另一场重要争论围绕 <strong>prismatic 上同调</strong>（棱柱上同调）展开。<strong>Bhatt-Scholze</strong> 在2019年 introduced prismatic cohomology 作为 $p$-adic Hodge 理论的统一框架。这一理论的核心思想是：存在一个"万能"上同调理论（prismatic cohomology），它通过基变换可以 specialize 到 étale 上同调、de Rham 上同调、crystalline 上同调和 $p$-adic vanishing cycles 上同调。具体而言，对于光滑 $p$-adic 形式概形 $X$，prismatic cohomology $R\Gamma_{\text{prism}}(X/A)$ 满足：</p>
+
+$$R\Gamma_{\text{prism}}(X/A) \otimes_A^{\mathbf{L}} A/I \cong R\Gamma_{\text{Hodge}}(X/A/I)$$
+
+<p>其中 $A$ 是 prismatic base，$I$ 是 Hodge-Tate 理想。Bhatt-Scholze 声称 prismatic cohomology 统一了此前分散的 $p$-adic Hodge 理论各个分支（Fontaine-Messing、Faltings、Nizioł 等人的工作），并将其推广到半稳定甚至对数几何的情形。然而，这一理论的一些基础性质（例如 prismatic cohomology 与 crystalline cohomology 的精确比较定理）仍在持续验证中，部分结果仅以预印本形式存在。</p>
+
+<h4>关键人物年表与贡献总结</h4>
+
+<p>下表总结了层上同调发展中最关键的里程碑：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr style="background-color: #f0f0f0;">
+<th>年份</th>
+<th>人物</th>
+<th>关键贡献</th>
+<th>核心定理/文献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1941</td>
+<td>W. Hodge</td>
+<td>Kähler 流形的 Hodge 分解</td>
+<td>$H^k(X,\mathbb{C}) = \bigoplus H^{p,q}$</td>
+</tr>
+<tr>
+<td>1955</td>
+<td>J.-P. Serre</td>
+<td>凝聚层上同调与有限维性</td>
+<td><em>FAC</em>, GAGA 论文</td>
+</tr>
+<tr>
+<td>1957-61</td>
+<td>A. Grothendieck</td>
+<td>SGA/EGA, étale 上同调框架</td>
+<td>消失定理, 长正合列</td>
+</tr>
+<tr>
+<td>1961</td>
+<td>M. Artin, A. Grothendieck</td>
+<td>SGA 4: étale 上同调基本理论</td>
+<td>Pro-étale 拓扑斯, 有限域系数</td>
+</tr>
+<tr>
+<td>1965</td>
+<td>A. Grothendieck</td>
+<td>SGA 5: 局部上同调与对偶</td>
+<td>Grothendieck 局部对偶定理</td>
+</tr>
+<tr>
+<td>1973-74</td>
+<td>P. Deligne</td>
+<td>Weil 猜想完整证明</td>
+<td>Zeta 函数零点, Riemann 假设</td>
+</tr>
+<tr>
+<td>1974</td>
+<td>P. Griffiths (讲座)</td>
+<td>混合 Hodge 结构的动机</td>
+<td>退化 Hodge 过滤</td>
+</tr>
+<tr>
+<td>2013-20</td>
+<td>Clausen, Scholze</td>
+<td>凝结数学框架</td>
+<td>Condensed abelian groups</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>Bhatt, Scholze</td>
+<td>Prismatic 上同调</td>
+<td>统一 $p$-adic Hodge 理论</td>
+</tr>
+</tbody>
+</table>
+
+<h4>日本学派与范畴论的深化</h4>
+
+<p>层上同调的发展并非只有法美两条线索。<strong>日本代数几何学派</strong>——以<strong>茂木十六</strong>（Shigefumi Mori）、<strong>小林俊行</strong>（Toshiki Oda）和京都学派为代表——在1980-2000年代做出了重要贡献。茂木十六在1988年因证明三维代数几何中的<strong>翻转猜想</strong>（flip conjecture）而获得 Fields 奖，其工作虽然主要属于双有理几何，但深刻依赖于层上同调的消失定理和对偶理论。京都学派的<strong>森重文</strong>（Shigefumi Mori）和<strong>小野畅</strong>（Noboru Tsuzuki）等人在模空间理论中大量使用了层上同调的技术。</p>
+
+<p>在范畴论层面，<strong>亚力山德罗·贝尔特森</strong>（Alessio Cortini 等）和<strong>约瑟夫·伯恩斯坦</strong>（Joseph Bernstein）在1990年代发展了 <strong>D-模</strong> 理论，将层上同调与微分方程统一在 <strong>Riemann-Hilbert 对应</strong> 的框架下。这一理论在几何表示论中发挥了核心作用，特别是在 <strong>Beilinson-Bernstein 局部化定理</strong>（1981年）中：对于复半单 Lie 代数 $\mathfrak{g}$ 及其 flag variety $X = G/B$，有等价关系</p>
+
+$$\{\mathfrak{g}\text{-模}\} \cong \{\mathcal{D}_X\text{-模}\}$$
+
+<p>这把 Lie 代数表示论的问题翻译成了 $\mathcal{D}$-模的上同调问题，是层上同调在表示论中应用的典范。</p>
+
+<h4>当代前沿：从谱序列到凝聚数学</h4>
+
+<p>进入21世纪，层上同调的研究呈现出两个看似矛盾的趋势：一方面，计算技术日益精密（例如 prismatic cohomology、prism crumple、动形上同调等）；另一方面，基础框架仍在被重新审视（例如凝结数学对拓扑斯方法的挑战、derived algebraic geometry 对经典概形论的修正）。</p>
+
+<p><strong>导出代数几何</strong>（derived algebraic geometry）由 <strong>Lurie</strong>、<strong>Toën</strong>、<strong>Vologodsky</strong> 等人在2000-2010年代发展，它将概形范畴推广到 <strong>$\infty$-范畴</strong> 的语境中。在这一框架下，层上同调的计算变得更加自然——因为导出函子不再需要通过内射消解来定义，而是直接作为 $\infty$-范畴中的极限/余极限存在。Lurie 的《代数几何》（<em>Algebraic Geometry</em>, 2011年前后的预印本系列）将 SGA 的大部分内容重新表述为 $\infty$-范畴论的结果，使得某些传统上需要复杂技术论证的定理（例如 Grothendieck 存在定理）变得几乎透明。</p>
+
+<p>然而，$\infty$-范畴的方法也带来了新的困难：它要求使用者掌握高阶范畴论的复杂工具，这在一定程度上限制了其受众。凝结数学的支持者（如 Scholze）则主张：对于分析数论中的应用，凝结方法比 derived algebraic geometry 更加"切题"，因为它直接处理拓扑向量空间（如 $\mathbb{Q}_p$ 上的 Fréchet 空间），而无需先将它们离散化再重新组装。</p>
+
+<p>下表对比了当代层上同调研究的三大范式：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr style="background-color: #f0f0f0;">
+<th>范式</th>
+<th>代表人物</th>
+<th>核心框架</th>
+<th>优势领域</th>
+<th>主要局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经典 SGA/EGA</td>
+<td>Grothendieck, Deligne, Illusie</td>
+<td>拓扑斯 + 内射消解</td>
+<td>Weil 猜想, étale 上同调</td>
+<td>技术门槛极高, 非构造性</td>
+</tr>
+<tr>
+<td>导出代数几何</td>
+<td>Lurie, Toën, Bhatt</td>
+<td>$\infty$-范畴 + derived scheme</td>
+<td>变形理论, 模空间</td>
+<td>高阶范畴论复杂, 分析应用弱</td>
+</tr>
+<tr>
+<td>凝结数学</td>
+<td>Clausen, Scholze</td>
+<td>Condensed sets + pyknotic</td>
+<td>$p$-adic Hodge, 分析数论</td>
+<td>新框架, 基础仍在建设中</td>
+</tr>
+</tbody>
+</table>
+
+<p>这三种范式并非互相排斥，而是各有侧重。事实上，Bhatt-Scholze 的 prismatic cohomology 就同时使用了 derived algebraic geometry 的语言和凝结数学的技术。这种交叉融合正是当代数学发展的典型特征：不同的学派在争论中互相吸收，最终催生出更强大的综合框架。</p>
+
+<h4>定理、争议与未决问题</h4>
+
+<p>回顾层上同调的发展史，我们可以清晰地看到三个阶段的演进：<strong>具体计算阶段</strong>（1950-1970年代，Serre 和早期 Grothendieck），<strong>公理化建构阶段</strong>（1960-1980年代，SGA/EGA 体系），以及<strong>综合统一阶段</strong>（2010年代至今，prismatic 和 condensed 方法）。每个阶段都伴随着方法论的争论，而这些争论恰恰推动了理论的深化。</p>
+
+<p>当前仍有若干基本问题悬而未决。例如：prismatic cohomology 的<strong>完整性猜想</strong>（completeness conjecture）——即 prismatic cohomology 在完备化后是否与 crystalline cohomology 完全一致——在一般情形下尚未被完全证明。Bhatt-Scholze 在其原始论文中给出了部分结果，但完整证明"论文未给出统一数值"式的全覆盖。同样，凝结数学与经典拓扑斯理论之间的精确比较定理——在什么条件下两种上同调理论给出相同的结果——也是一个活跃的研究方向。Scholze 在多个讲座中声称凝结方法可以恢复几乎所有经典结果，但系统性的比较定理仍在撰写中。</p>
+
+<p>从更宏观的视角看，层上同调的故事完美诠释了数学发展的辩证逻辑：<strong>具体问题的解决需要抽象框架，抽象框架的滥用需要具体检验，而真正的进步来自于两者的动态平衡。</strong>格罗滕迪克的抽象化使得 étale 上同调成为可能，从而证明了 Weil 猜想；而当代的凝结数学则试图将抽象化拉回到分析数论的具体需求中。无论未来哪一种框架最终胜出，层上同调作为"用代数数洞"的核心方法论，其地位已经不可动摇。</p>
+
+<p>在下一段中，我们将正式进入谱序列的世界——那是层上同调计算的终极武器。从 Leray 谱序列到 Grothendieck 谱序列，从 Adams 谱序列到动形谱序列，谱序列将把我们带入一个全新的计算维度，在那里，局部数据与整体障碍之间的鸿沟将被系统性地跨越。</p>

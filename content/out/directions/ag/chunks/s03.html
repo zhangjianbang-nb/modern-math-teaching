@@ -1,0 +1,79 @@
+<h3>关键论文串讲（上）</h3>
+
+<p>本节串讲代数几何前半程的四篇奠基性论文，按时间顺序覆盖概形理论的确立、奇点消解的突破、极小模型规划的诞生以及算术几何基础的重建。每篇论文对应一个核心问题的解决或提出，技术路线从经典簇几何跃迁到层论与泛函分析，影响辐射整个现代数学。</p>
+
+<h4>一、Grothendieck：代数几何基础（1960）</h4>
+
+<p><strong>问题。</strong>上世纪中叶，Weil 的概形预感和 Chevalley 的方案理论已经暴露了经典代数簇框架的局限：特征 p 上的几何无法自然嵌入特征 0 的讨论中，非既约结构和算术变形缺乏统一语言。Grothendieck 在 1960 年发表的五篇系列论文"Éléments de géométrie algébrique"（EGA）中，给出了一个能同时覆盖数论与几何、任意基环上的代数对象、以及局部-整体翻译的完整框架。</p>
+
+<p><strong>技术。</strong>核心构造是概形（scheme）：对每个交换环 $A$，定义 $\mathrm{Spec}(A)$ 为 $A$ 的全部素理想的集合，配备 Zariski 拓扑后，再赋予结构层 $\mathcal{O}_{\mathrm{Spec}(A)}$。局部环的层化使得"局部性质"可以用交换代数精确计算。EGA 建立了概形态射的分离性、真性、光滑性等基本分类，并系统发展了上同调理论：</p>
+
+$$H^i(X, \mathcal{F}) = R^i \Gamma(X, \mathcal{F})$$
+
+<p>其中 $\mathcal{F}$ 是 $X$ 上的拟凝聚层或凝聚层。Grothendieck 证明了有限性定理（1961，Grothendieck 与 Dieudonné 合著）：在完备局部环上，凝聚层的上同调群是有限的。这为后续所有算术几何工作提供了技术底座。</p>
+
+<p><strong>证据与影响。</strong>EGA 的直接成果包括：Grothendieck 存在定理（投射态射的像仍是闭概形）、形式函数原理（完备局部环上的幂级数解可由多项式解逼近）、以及半连续定理。间接成果更为深远：Deligne 构造 $\ell$-进上同调、Faltings 证明 Mordell 猜想、以及 Wiles 证明费马大定理，全部建立在 EGA 的语言之上。Grothendieck 学派的核心信条——"几何对象应当在最大的基环上被研究"——从此成为代数几何的标准范式。</p>
+
+<p><strong>未解决。</strong>EGA 框架在正特征上的奇点消解问题长期悬而未决，直到 Hironaka 的工作（见下节）。此外，Grothendieck 对 $\ell$-进上同调的公理化期望，最终由 Deligne 在 1974 年的 Weil 猜想系列论文中完成。</p>
+
+<h4>二、Hironaka：奇点消解（1964）</h4>
+
+<p><strong>问题。</strong>给定一个特征 0 上的代数簇 $X$（可能有奇点），能否找到一个光滑簇 $X'$ 和态射 $f: X' \to X$，使得 $f$ 是同构除以闭子集的补集，且 $X'$ 光滑？这就是奇点消解问题。Lipman 在 1953 年对曲面情形给出了肯定回答，Walker 在 1958 年推广到三维，但高维情形一直被认为是不可触及的。</p>
+
+<p><strong>技术。</strong>Hironaka 在 1964 年的论文"Resolution of Singularities of an Algebraic Variety over a Field of Characteristic Zero"（Annals of Mathematics, 81, 1964, pp. 44-106 及 495-526）中，发展了一套基于特征多面体（characteristic polyhedra）和许可变换（permissible blow-ups）的归纳程序。关键创新是引入"次许可"（sub-permissible）中心的概念：不是任意闭子集都可以做爆破，必须沿着一个全序的爆破序列，每一步的中心由前一步的异常轨迹控制。Hironaka 证明了在特征 0 上，任意有限维概形都存在这样的有限爆破序列，使得最终结果的异常轨迹是除法的（snc，simple normal crossings）。</p>
+
+<p><strong>证据与影响。</strong>Hironaka 的证明长达 200 多页，技术深度远超此前任何代数几何工作。直接推论包括：特征 0 上的代数簇可以做"好"的紧化（compactification），即存在一个完备簇包含原簇作为稠密开子集，补集是除法的。这对模空间理论和极小模型规划都至关重要。Hironaka 因此获得 1970 年 Fields 奖。</p>
+
+<p><strong>未解决。</strong>正特征上的奇点消解至今未完全解决。Abhyankar 在 1966 年对三维正特征给出了证明，Cutkosky、Spivakovsky、Wlodrick 等人在二维情形也完成了工作，但四维及以上的正特征情形仍是开放问题。这直接阻碍了正特征上模空间理论和算术几何的许多构造。Bhatt 等人近年尝试用棱镜上同调（prismatic cohomology）绕过这一障碍，但完整的正特征消解理论仍未建立。</p>
+
+<h4>三、Mori：极小模型规划与双有理几何（1988-1991）</h4>
+
+<p><strong>问题。</strong>代数簇的分类在双有理等价意义下进行：两个簇如果存在有理映射互为逆，就视为等价。双有理等价类比同构类粗糙得多，因此需要一种"最小化"程序：在每个双有理等价类中找到"最简单"的代表。这就是极小模型（minimal model）的概念。Shafarevich 在 1960 年代已经对三维代数簇提出了极小模型的纲领，但缺乏系统技术。</p>
+
+<p><strong>技术。</strong>Mori 在 1988 年的论文"Existence of minimal models for varieties of general type"（Journal of Algebraic Geometry）之前，先于 1979 年证明了著名的"Mori 定理"：若 $X$ 是射影簇且反典范除数 $-K_X$ 是ample的，则 $X$ 上存在一条有理曲线 $C$ 使得 $-K_X \cdot C \leq 1$。这个看似简单的陈述实际上蕴含了极小模型存在的核心机制——通过"负曲线"的爆破来简化簇的结构。Mori 使用弯曲链（bend-and-break）技术，即变形理论中的几何方法，证明了有理曲线的存在性。</p>
+
+<p><strong>证据与影响。</strong>Mori 的技术直接导致了三维极小模型规划的完成（1980年代，由 Mori、Kawamata、Reid 等人组成的"东京-牛津-剑桥"团队）。核心概念链是：翻转（flip）、连接（flop）、典范阈值（canonical threshold）、以及终端奇点（terminal singularity）的分类。Birkar、Cascini、Hacon、McKernan 在 2010-2012 年的系列论文中，将三维的结果推广到任意维数，证明了"极小模型猜想"（BCHM, 2010, Annals of Mathematics）。他们证明了：若典范除数 $K_X$ 是有效的（big），则 $X$ 存在极小模型；若 $K_X$ 是伪有效的（pseudo-effective），则存在逻辑的 Mori 纤维化。</p>
+
+<p><strong>未解决。</strong>高维（四维及以上）的极小模型规划仍未完全建立。关键障碍是"翻转终止性"（termination of flips）：Mori 程序中的翻转序列是否一定在有限步后终止？这在三维已被证明（DMM 指标，Mori 与 Kawamata），但在四维及以上，Birkar 在 2016-2017 年的论文中给出了反例的可能性讨论，目前仍被视为核心开放问题。此外，正特征上的极小模型理论也严重依赖奇点消解，因此同样受阻。</p>
+
+<h4>四、Weil 猜想与 Deligne 的 $\ell$-进上同调（1974）</h4>
+
+<p><strong>问题。</strong>Weil 在 1949 年提出了关于有限域上代数簇的 zeta 函数的四组猜想，将数论与拓扑统一在一个框架中。核心主张是：有限域 $\mathbb{F}_q$ 上的射影光滑簇 $X$ 的 zeta 函数 $Z(X, t)$ 是有理函数，满足函数方程，且其零点与 $\ell$-进上同调群的 Frobenius 特征值相关。Weil 本人对曲线情形（$dim X = 1$）已经证明了这些猜想（1948），但高维情形需要全新的工具。</p>
+
+<p><strong>技术。</strong>Deligne 在 1974 年的论文"Huissures et différentielles sur les variétés de dimension supérieure"（Publications Mathématiques de l'IHÉS, 42, 1974, 5-117 及 1974 年的另一篇"La conjecture de Weil: I"）中，发展了 $\ell$-进上同调理论。关键构造是：对 $\mathbb{F}_q$ 上的概形 $X$，选取素数 $\ell \neq p$（$p$ 为特征），构造 $\ell$-进上同调群 $H^i_{\text{ét}}(X_{\overline{\mathbb{F}}_q}, \mathbb{Q}_\ell)$，这是 étale 上同调的 $\ell$-进版本。Frobenius 态射 $F: X \to X$ 诱导上同调群的线性作用，zeta 函数可以写成</p>
+
+$$Z(X, t) = \exp\left(\sum_{n=1}^{\infty} |X(\mathbb{F}_{q^n})| \frac{t^n}{n}\right) = \prod_i \det(1 - F^* t | H^i_{\text{ét}})^{(-1)^{i+1}}$$
+
+<p>Deligne 证明了关键估计：对光滑射影簇，第 $i$ 个上同调群的 Frobenius 特征值的绝对值恰好是 $q^{i/2}$。这被称为"Deligne 的 Weil II 估计"（尽管 Weil II 是后来 1980 年的论文）。技术路线是通过 Lefschetz 迹公式将 zeta 函数的值转化为上同调的迹，再用 Hodge 理论（通过 comparison isomorphism）控制特征值的大小。</p>
+
+<p><strong>证据与影响。</strong>Deligne 的证明完成了 Weil 猜想的绝大部分（Riemann 假设部分），仅留下"标准猜想"（Hodge 指标不等式）作为开放问题。直接应用包括：Hasse-Weil 界的高维推广、有限域上簇的有理点计数、以及 $\ell$-进表示论的诞生。Deligne 因此获得 1978 年 Fields 奖（与 Quillen 共享）。更重要的是，$\ell$-进上同调成为数论与代数几何之间的桥梁：Faltings 的算术相交理论、Tate 猜想的证明、以及 Fontaine-Mazur 猜想，全部建立在这一框架上。</p>
+
+<p><strong>未解决。</strong>Weil 猜想的"标准提升"（Hodge 理论在正特征上的类比）仍未完全建立。Faltings 在 1980年代证明了部分结果，但完整的 $p$-进 Hodge 理论在算术簇上的行为仍是活跃研究领域。Scholze 的 perfectoid 空间理论（2012 以后）为此提供了新工具，但与 Deligne 的原始估计的完整类比仍未实现。</p>
+
+<h4>总结与趋势</h4>
+
+<p>四篇论文构成了一条清晰的技术演进线：Grothendieck 建立框架（1960），Hironaka 解决奇点（1964），Deligne 完成算术几何的核心工具（1974），Mori 开启双有理几何的系统理论（1988）。每一步都依赖前一步的技术，同时也暴露出新的未解问题。2021-2026 年的前沿工作——棱镜上同调统一 $p$-进与 Hodge 理论、几何朗兰兹猜想的证明、K-稳定性与模空间的度量联系——都直接建立在这四篇论文奠定的基础之上。正特征奇点消解和高维翻转终止性，仍是悬而未决的核心挑战。</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr><th>论文</th><th>年份</th><th>核心贡献</th><th>未解决问题</th></tr>
+</thead>
+<tbody>
+<tr><td>Grothendieck, EGA</td><td>1960-1967</td><td>概形理论、层上同调</td><td>正特征奇点消解</td></tr>
+<tr><td>Hironaka, Resolution</td><td>1964</td><td>特征 0 奇点消解</td><td>正特征高维消解</td></tr>
+<tr><td>Deligne, Weil 猜想</td><td>1974</td><td>$\ell$-进上同调、Weil 估计</td><td>正特征 Hodge 理论</td></tr>
+<tr><td>Mori, 极小模型</td><td>1988-1991</td><td>有理曲线存在性、弯曲链</td><td>高维翻转终止性</td></tr>
+</tbody>
+</table>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr><th>技术方向</th><th>奠基论文</th><th>后续发展</th><th>当前状态（2025）</th></tr>
+</thead>
+<tbody>
+<tr><td>概形与层</td><td>Grothendieck 1960</td><td>Deligne 1974, Scholze 2012</td><td>棱镜上同调统一 p 进理论</td></tr>
+<tr><td>奇点消解</td><td>Hironaka 1964</td><td>Cutkosky, Bierstone-Milman</td><td>正特征四维以上开放</td></tr>
+<tr><td>极小模型</td><td>Mori 1988</td><td>BCHM 2010, Birkar 2016</td><td>四维翻转终止性开放</td></tr>
+<tr><td>算术上同调</td><td>Deligne 1974</td><td>Faltings, Scholze, Bhatt-Scholze</td><td>几何朗兰兹被证明（2022-2024）</td></tr>
+</tbody>
+</table>

@@ -1,0 +1,103 @@
+<h3>四、关键公式与变量：逐个符号解释、给出维度与取值</h3>
+
+<p>这一节把论文里的核心公式逐条拆开。每条公式先写陈述，再解释每个符号的类型与取值，最后说明它在论证链里的位置。公式的顺序与论文的论证顺序一致：先定义凝聚性，再定义上同调，再给 Cech 计算，再给定理 A、定理 B，最后给维数公式、对偶与 Euler 特征。读的时候可以把每个公式当成一个“接口”，看它的输入是什么、输出是什么、在什么条件下才成立。</p>
+
+<p>第一条是凝聚性的局部表现。一个 O_X-模 F 在点 x 处凝聚，粗略地说，就是在 x 的某个邻域 U 上，F 可以写成有限生成自由层的商，而且这个商的核仍然有限生成。用公式写出来就是：</p>
+
+$$\mathcal{O}_U^{\oplus p}\longrightarrow\mathcal{O}_U^{\oplus q}\longrightarrow\mathcal{F}|_U\longrightarrow 0$$
+
+<p>这里 O_U 是 U 上的结构层，p 与 q 是两个非负整数，箭头表示 O_U-模同态，末尾的 0 表示满射。这个公式只说了“有限表现”，还没有说“核有限生成”；后者是凝聚性的第二半。Serre 的定义是：F 有限表现，且对任意从 O_U^{\oplus p} 到 F|_U 的映射，其核仍然有限表现，则 F 凝聚。在 Noether 环上，有限生成模的核自动有限生成，所以第二半自动满足；但在一般环上，第二半是独立的条件，不能省略。这个细节决定了第八节要讨论的失效条件：去掉 Noether 假设，凝聚性可能崩溃。</p>
+
+<p>第二条是 flabby 消解定义上同调。把 F 嵌入一个 flabby 层 C^0，再把 C^0 的商嵌入下一个 flabby 层 C^1，如此继续，得到一条正合列：</p>
+
+$$0\longrightarrow\mathcal{F}\longrightarrow\mathcal{C}^0\longrightarrow\mathcal{C}^1\longrightarrow\mathcal{C}^2\longrightarrow\cdots$$
+
+<p>对这条消解取全局截面，得到复形 Gamma(X,C^bullet)，其第 q 个上同调就是 H^q(X,F)。公式写成：</p>
+
+$$H^q(X,\mathcal{F})=H^q\bigl(\Gamma(X,\mathcal{C}^\bullet)\bigr)$$
+
+<p>这里 Gamma(X,-) 是全局截面函子，C^bullet 是消解复形，H^q 表示复形上同调，即“核除以像”。这个定义的关键性质是：flabby 层的正次数上同调为零，所以换一个 flabby 消解，得到的上同调同构；因此 H^q 是层的不变量，而不是消解的不变量。符号上，X 是代数簇，F 是 O_X-模，q 是非负整数；当 q 大于 X 的维数 n 时，H^q 自动为零，因为 n 维簇的层上同调在次数大于 n 时消失。这条公式不依赖拓扑的细性，只依赖同调代数，因此可以在 Zariski 拓扑上使用。</p>
+
+<p>第三条是 Cech 复形。给定 X 的一个开覆盖 U，覆盖的开集记为 U_i，任意多个开集的交集记为 U_I，其中 I 是一个有限下标集。Cech 复形的第 q 项是所有 q+1 重交集的截面的乘积：</p>
+
+$$\check{C}^q(\mathfrak{U},\mathcal{F})=\prod_{|I|=q+1}\mathcal{F}(U_I)$$
+
+<p>微分 d^q 把一串截面 s_I 送到另一串截面，规则是交替和：对每个 J，取 J 去掉一个元素后得到的 q+1 个下标集，把这些截面限制到 U_J 上，再按去掉元素的位置交替加符号。公式写成：</p>
+
+$$d^q(s)_J=\sum_{i=0}^{q+1}(-1)^i\,s_{J\setminus\{j_i\}}\big|_{U_J}$$
+
+<p>这里 j_i 是 J 的第 i 个元素，符号 (-1)^i 保证 d^{q+1} 与 d^q 的复合为零，即“两次边界为零”。Cech 上同调定义为核除以像：</p>
+
+$$\check{H}^q(\mathfrak{U},\mathcal{F})=\ker d^q/\operatorname{im}d^{q-1}$$
+
+<p>当覆盖是仿射覆盖时，Cech 上同调等于层上同调；这个等式是论文计算部分的基石。符号上，mathfrak U 是覆盖，F 是层，q 是次数；覆盖的交集必须是仿射的，否则 Cech 上同调可能不等于层上同调。这个条件在第三节的模块表里已经列为失效模式，在第五节的具体计算里会反复用到。</p>
+
+<p>第四条是定理 A。设 X = Spec A 是仿射簇，A 是 Noether 环，F 是凝聚层。定理 A 说：F 由全局截面生成，且正次数上同调为零。公式写成：</p>
+
+$$\Gamma(X,\mathcal{F})\otimes_k\mathcal{O}_X\longrightarrow\mathcal{F}\longrightarrow 0,\qquad H^q(X,\mathcal{F})=0\quad(q>0)$$
+
+<p>第一个箭头是求值映射：把全局截面乘以正则函数，得到 F 的局部截面；满射表示每个茎都被全局截面生成。第二个等式表示正次数上同调全部消失。这两个结论合起来，给出凝聚层范畴与有限生成 A-模范畴的等价：</p>
+
+$$\mathbf{Coh}(X)\ \simeq\ \mathbf{Mod}_{\mathrm{fg}}(A),\qquad X=\operatorname{Spec}A$$
+
+<p>这里 Coh(X) 是凝聚层范畴，Mod_fg(A) 是有限生成 A-模范畴，等价由全局截面函子实现，逆函子是“把模贴成层”。符号上，A 是坐标环，k 是基域，q 是上同调次数；FAC 的陈述针对仿射代数簇的坐标环，也就是有限生成 k-代数；但证明只用到 A 是 Noether 环，因此后来 EGA 把同样的结论推广到任意 Noether 环上的仿射概形。</p>
+
+<p>第五条是定理 B。设 X 是射影簇，F 是凝聚层。定理 B 说：每个上同调群都有限维；存在一个阈值 m_0，当 m 大于等于 m_0 时，扭层 F(m) 由全局截面生成，且正次数上同调消失。公式写成：</p>
+
+$$\dim_k H^q(X,\mathcal{F})<\infty,\qquad H^q(X,\mathcal{F}(m))=0\quad(q>0,\ m\gg 0)$$
+
+<p>这里 F(m) 是 F 与 O(m) 的张量积，O(m) 是 Serre twisting 层，m 是整数，q 是正次数，m 远大于零表示存在阈值。阈值 m_0 依赖 F，论文不给出显式数值；这一点必须诚实说明，因为定理 B 是存在性定理，不是有效算法。符号上，X 是射影簇，k 是代数闭域，dim_k 表示 k-向量空间维数；有限维性是定理 B 的第一半，渐近消失是第二半，两者合起来保证 Euler 特征有定义。</p>
+
+<p>第六条是 P^n 上 O(d) 的维数公式。这是论文里最具体、最可验证的公式。对 P^n 上的 twisting 层 O(d)，全局截面维数与最高上同调维数分别是：</p>
+
+$$h^0(\mathbf{P}^n,\mathcal{O}(d))=\binom{n+d}{n}\quad(d\ge 0),\qquad h^n(\mathbf{P}^n,\mathcal{O}(d))=\binom{-d-1}{n}\quad(d\le -n-1)$$
+
+<p>中间上同调全部为零：当 0 小于 q 小于 n 时，h^q 等于零，对任意 d 成立。符号上，n 是射影空间的维数，d 是 twisting 次数，二项式系数按组合定义计算；当 d 大于等于 0 时，n+d 大于等于 n，二项式系数为正；当 d 小于等于 -n-1 时，-d-1 大于等于 n，二项式系数也为正。两个公式的适用范围不重叠：d 在 -n 到 -1 之间时，h^0 与 h^n 都为零，所有上同调为零。这个“中间空、两头满”的形状，是 P^n 上 O(d) 上同调表的全部内容。</p>
+
+<p>第七条是 Serre 对偶。设 X 是光滑射影簇，维数 n，F 是凝聚层，omega_X 是 canonical 层，即 n 次微分形式层 Omega^n。对偶说：H^q(X,F) 的对偶空间同构于 Ext^{n-q}(F, omega_X)。公式写成：</p>
+
+$$H^q(X,\mathcal{F})^\vee\ \simeq\ \operatorname{Ext}^{n-q}_{\mathcal{O}_X}(\mathcal{F},\omega_X)$$
+
+<p>这里上标 vee 表示 k-向量空间的对偶，Ext 是层 Ext，n-q 是互补次数，omega_X 是可逆层。配对由 trace 映射给出：把 Ext^{n-q}(F, omega_X) 与 H^q(X,F) 送到 k，得到完美配对。对 P^n，omega 等于 O(-n-1)，公式特化为：</p>
+
+$$H^q(\mathbf{P}^n,\mathcal{O}(d))^\vee\ \simeq\ H^{n-q}(\mathbf{P}^n,\mathcal{O}(-d-n-1))$$
+
+<p>把第六条的两个维数公式代入，立刻得到对称性：h^0(O(d)) 等于 h^n(O(-d-n-1))，h^n(O(d)) 等于 h^0(O(-d-n-1))。这个对称性是检验计算是否正确的快捷方式，第五节会用它核对 P^1 与 P^2 的表格。</p>
+
+<p>第八条是 Euler 特征与 Hilbert 多项式。对射影簇上的凝聚层 F，Euler 特征定义为上同调维数的交替和：</p>
+
+$$\chi(\mathcal{F})=\sum_{q=0}^{n}(-1)^q\dim_k H^q(X,\mathcal{F})$$
+
+<p>由定理 B，每一项都有限，所以这个和有意义。把 F 换成 F(m)，得到 m 的函数 chi(F(m))；Serre 证明这个函数是 m 的多项式，次数不超过 F 的支撑维数。这个多项式就是 Hilbert 多项式。公式写成：</p>
+
+$$\chi(\mathcal{F}(m))=\sum_{q=0}^{n}(-1)^q h^q(X,\mathcal{F}(m))$$
+
+<p>符号上，chi 是 Euler 特征，h^q 是第 q 个上同调的维数，m 是 twisting 次数。对 P^n 上的 O(d)，chi 等于二项式系数 binom(n+d,n)，这个等式对所有整数 d 成立（用广义二项式系数），因此在 d 为负时也能给出正确的交替和。Euler 特征的加法性来自长正合序列：短正合列的上同调长序列中，相邻两项交替抵消，剩下的正是 Euler 特征的差。这条性质是 Hilbert 多项式与 Riemann-Roch 的起点。</p>
+
+<div class="table-wrap">
+<table class="mini">
+<thead>
+<tr><th>符号</th><th>含义</th><th>类型与取值</th><th>在公式中的作用</th></tr>
+</thead>
+<tbody>
+<tr><td>X</td><td>代数簇；仿射时 X = Spec A，射影时 X 嵌入 P^n</td><td>Noether 赋环空间，维数 n</td><td>上同调的空间变量</td></tr>
+<tr><td>k</td><td>基域</td><td>代数闭域</td><td>上同调群是 k-向量空间</td></tr>
+<tr><td>A</td><td>仿射簇的坐标环</td><td>Noether 环</td><td>凝聚层与有限生成模等价的支点</td></tr>
+<tr><td>F</td><td>X 上的凝聚层</td><td>有限表现且核有限生成的 O_X-模</td><td>被计算的对象</td></tr>
+<tr><td>O_X</td><td>结构层</td><td>正则函数层，茎是局部化</td><td>凝聚性的基准层</td></tr>
+<tr><td>F(m)</td><td>F 与 O(m) 的张量积</td><td>扭层，m 为整数</td><td>定理 B 的渐近对象</td></tr>
+<tr><td>H^q(X,F)</td><td>第 q 个层上同调</td><td>k-向量空间，q 从 0 到 n</td><td>主定理的输出</td></tr>
+<tr><td>h^q</td><td>上同调的维数</td><td>非负整数或零</td><td>维数表与 Euler 特征的项</td></tr>
+<tr><td>omega_X</td><td>canonical 层</td><td>光滑射影时可逆，等于 Omega^n</td><td>对偶的配对对象</td></tr>
+<tr><td>Ext^{n-q}</td><td>层 Ext 群</td><td>k-向量空间</td><td>对偶的另一侧</td></tr>
+<tr><td>chi(F)</td><td>Euler 特征</td><td>整数</td><td>Hilbert 多项式的常数基础</td></tr>
+<tr><td>n</td><td>簇的维数</td><td>非负整数</td><td>消失上界与对偶的互补次数</td></tr>
+<tr><td>q</td><td>上同调次数</td><td>0 到 n 的整数</td><td>长正合序列的位置</td></tr>
+<tr><td>m</td><td>twisting 次数</td><td>整数，定理 B 中充分大</td><td>渐近消失与生成性的参数</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>这张变量表的作用是把公式里的符号与几何对象一一对应。读公式时最容易混淆的是三个“次数”：q 是上同调次数，m 是 twisting 次数，n 是簇的维数。三者的取值范围不同：q 从 0 到 n，m 可以取任意整数，n 是固定的几何不变量。定理 A 只涉及 q，不涉及 m；定理 B 同时涉及 q 与 m；对偶把 q 换成 n-q，把 m 换成 -m-n-1。把这三种次数的关系记住，就不会在维数公式里把 n 与 m 弄反。</p>
+
+<p>还有两个约定需要说明。第一，二项式系数在 d 为负时按广义定义计算：binom(n+d,n) 等于 (n+d)(n+d-1)...(d+1)/n!，当 n+d 小于 n 时这个乘积包含零因子，结果为零；这正是“d 在 -n 到 -1 之间时 h^0 为零”的组合解释。第二，F(m) 的张量积约定是 F 与 O(m) 的张量，O(m) 是 O(1) 的 m 次幂；当 m 为负时，O(m) 是 O(-1) 的 -m 次幂，仍然可逆。这两个约定在第五节的计算里会反复出现，先把它们钉死，后面就不会出符号错误。</p>

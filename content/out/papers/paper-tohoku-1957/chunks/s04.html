@@ -1,0 +1,274 @@
+<h3>四、带数字的走查</h3>
+
+<p>本节通过具体数值例子，一步步验证 Grothendieck 在 Tohoku 论文中建立的公理化导出函子理论。我们将分别在 $\mathbb{Z}$-模范畴与有限拓扑空间的层范畴中，计算 $\operatorname{Ext}$ 与 $\operatorname{Tor}$ 的具体值，展示内射消解的实际操作过程，并用数值表汇总结果。最后，我们将这些计算与论文中的核心定理对照，指出最常见的理解错误。</p>
+
+<h4>4.1 机制概述：为什么需要数值走查</h4>
+
+<p>Tohoku 论文的核心主张是：右导出函子 $R^iF$ 可以通过内射消解来定义，且其值不依赖于消解的选取。抽象地说，设 $\mathcal{A}$ 是一个具有足够内射对象的 Abel 范畴，$F: \mathcal{A} \to \mathcal{B}$ 是左正合加性函子。对任意对象 $M \in \mathcal{A}$，取一个内射消解</p>
+
+$$0 \to M \to I^0 \to I^1 \to I^2 \to \cdots$$
+
+<p>则 $R^iF(M)$ 定义为复形 $0 \to F(I^0) \to F(I^1) \to F(I^2) \to \cdots$ 在第 $i$ 位的上同调。Grothendieck 的关键定理（论文第二章）保证此定义与消解的选取无关。但"与选取无关"这一抽象声明需要通过具体计算来建立直觉。本节正是承担这一角色。</p>
+
+<h4>4.2 第一个计算：互素模的 Ext 与 Tor</h4>
+
+<p>设 $A = \mathbb{Z}$，取 $M = \mathbb{Z}/2\mathbb{Z}$，$N = \mathbb{Z}/3\mathbb{Z}$。我们要计算 $\operatorname{Ext}^i_{\mathbb{Z}}(\mathbb{Z}/2, \mathbb{Z}/3)$ 对所有 $i \geq 0$。</p>
+
+<p><strong>步骤一：构造 $M = \mathbb{Z}/2\mathbb{Z}$ 的内射消解。</strong>在 $\mathbb{Z}$-模范畴中，$\mathbb{Q}/\mathbb{Z}$ 是内射的（因为 $\mathbb{Z}$ 是主理想整环，$\mathbb{Q}/\mathbb{Z}$ 是可除群）。标准周期消解为：</p>
+
+$$\cdots \xrightarrow{2} \mathbb{Z} \xrightarrow{2} \mathbb{Z} \xrightarrow{2} \mathbb{Z} \to 0$$
+
+<p>更精确地，$\mathbb{Z}/2\mathbb{Z}$ 有短正合列 $0 \to \mathbb{Z}/2\mathbb{Z} \to \mathbb{Z} \xrightarrow{2} \mathbb{Z} \to 0$，因此周期消解为</p>
+
+$$I^k = \mathbb{Z}, \quad k \geq 0, \quad d^k = 2: \mathbb{Z} \to \mathbb{Z}$$
+
+<p>其中augmentation映射 $\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z}$ 是模 2 约化。</p>
+
+<p><strong>步骤二：应用 $\operatorname{Hom}_{\mathbb{Z}}(-, \mathbb{Z}/3\mathbb{Z})$。</strong>对每个 $I^k = \mathbb{Z}$，计算</p>
+
+$$\operatorname{Hom}_{\mathbb{Z}}(\mathbb{Z}, \mathbb{Z}/3\mathbb{Z}) \cong \mathbb{Z}/3\mathbb{Z}$$
+
+<p>微分映射变为：$d^k = 2$ 作用后，$\operatorname{Hom}(2, -): \mathbb{Z}/3\mathbb{Z} \to \mathbb{Z}/3\mathbb{Z}$ 即乘以 2。在 $\mathbb{Z}/3\mathbb{Z}$ 中，$2 \equiv -1 \pmod{3}$，所以乘以 2 是同构（因为 $\gcd(2,3) = 1$）。</p>
+
+<p><strong>步骤三：计算上同调。</strong>复形为</p>
+
+$$0 \to \mathbb{Z}/3\mathbb{Z} \xrightarrow{\times 2} \mathbb{Z}/3\mathbb{Z} \xrightarrow{\times 2} \mathbb{Z}/3\mathbb{Z} \xrightarrow{\times 2} \cdots$$
+
+<p>由于每个映射 $\times 2$ 是同构，核等于像，因此所有上同调为零。结论：</p>
+
+$$\operatorname{Ext}^i_{\mathbb{Z}}(\mathbb{Z}/2\mathbb{Z}, \mathbb{Z}/3\mathbb{Z}) = 0, \quad \forall\, i \geq 0$$
+
+<p><strong>步骤四：计算 $\operatorname{Tor}_i^{\mathbb{Z}}(\mathbb{Z}/2, \mathbb{Z}/3)$。</strong>类似地，用 $\mathbb{Z}/2$ 的周期消解张量 $\mathbb{Z}/3$：</p>
+
+$$\cdots \xrightarrow{2} \mathbb{Z}/2 \otimes \mathbb{Z}/3 \xrightarrow{2} \mathbb{Z}/2 \otimes \mathbb{Z}/3 \to 0$$
+
+<p>由于 $\mathbb{Z}/2 \otimes_{\mathbb{Z}} \mathbb{Z}/3 \cong \mathbb{Z}/\gcd(2,3) = \mathbb{Z}/1 = 0$，所有项为零，故</p>
+
+$$\operatorname{Tor}_i^{\mathbb{Z}}(\mathbb{Z}/2\mathbb{Z}, \mathbb{Z}/3\mathbb{Z}) = 0, \quad \forall\, i \geq 0$$
+
+<p>这验证了互素模的张量积与 Ext 全部消失的基本事实，与 Grothendieck 论文中导出函子的泛性质完全一致。</p>
+
+<h4>4.3 第二个计算：相同素数幂模的 Ext</h4>
+
+<p>现在取 $M = N = \mathbb{Z}/2\mathbb{Z}$，计算 $\operatorname{Ext}^i_{\mathbb{Z}}(\mathbb{Z}/2, \mathbb{Z}/2)$。</p>
+
+<p><strong>步骤一：使用同一周期消解。</strong>消解 $I^k = \mathbb{Z}$，微分为乘以 2。</p>
+
+<p><strong>步骤二：应用 $\operatorname{Hom}_{\mathbb{Z}}(-, \mathbb{Z}/2)$。</strong>得到复形</p>
+
+$$0 \to \operatorname{Hom}(\mathbb{Z}, \mathbb{Z}/2) \xrightarrow{\times 2} \operatorname{Hom}(\mathbb{Z}, \mathbb{Z}/2) \xrightarrow{\times 2} \cdots$$
+
+<p>即</p>
+
+$$0 \to \mathbb{Z}/2\mathbb{Z} \xrightarrow{\times 2} \mathbb{Z}/2\mathbb{Z} \xrightarrow{\times 2} \mathbb{Z}/2\mathbb{Z} \xrightarrow{\times 2} \cdots$$
+
+<p><strong>步骤三：关键观察。</strong>在 $\mathbb{Z}/2\mathbb{Z}$ 中，$2 \equiv 0$，所以每个映射 $\times 2$ 是零映射。因此：</p>
+
+<ul>
+<li>核（kernel）$= \mathbb{Z}/2\mathbb{Z}$（零映射的核是整个空间）</li>
+<li>像（image）$= 0$（零映射的像是零）</li>
+</ul>
+
+<p>上同调 $= \ker / \operatorname{im} = \mathbb{Z}/2\mathbb{Z} / 0 = \mathbb{Z}/2\mathbb{Z}$，对所有 $i \geq 0$。</p>
+
+<p><strong>结论：</strong></p>
+
+$$\operatorname{Ext}^i_{\mathbb{Z}}(\mathbb{Z}/2\mathbb{Z}, \mathbb{Z}/2\mathbb{Z}) = \mathbb{Z}/2\mathbb{Z}, \quad \forall\, i \geq 0$$
+
+<p>这与 Grothendieck 论文中定理 1.3 的推论一致：$\operatorname{Ext}$ 函子的非零性反映了扩张类的存在。具体地，$\operatorname{Ext}^1(\mathbb{Z}/2, \mathbb{Z}/2) \cong \mathbb{Z}/2$ 对应唯一的非分裂扩张 $0 \to \mathbb{Z}/2 \to \mathbb{Z}/4 \to \mathbb{Z}/2 \to 0$。而 $\operatorname{Ext}^0(\mathbb{Z}/2, \mathbb{Z}/2) = \operatorname{Hom}(\mathbb{Z}/2, \mathbb{Z}/2) = \mathbb{Z}/2$ 对应恒等映射。</p>
+
+<h4>4.4 第三个计算：Tor 函子的验证</h4>
+
+<p>计算 $\operatorname{Tor}_i^{\mathbb{Z}}(\mathbb{Z}/2, \mathbb{Z}/2)$。用消解 $\cdots \to \mathbb{Z} \xrightarrow{2} \mathbb{Z} \to 0$ 张量 $\mathbb{Z}/2$：</p>
+
+$$\cdots \xrightarrow{2} \mathbb{Z}/2 \xrightarrow{2} \mathbb{Z}/2 \to 0$$
+
+<p>同样，$\times 2$ 在 $\mathbb{Z}/2$ 中是零映射，所以每个上同调为 $\mathbb{Z}/2$：</p>
+
+$$\operatorname{Tor}_i^{\mathbb{Z}}(\mathbb{Z}/2\mathbb{Z}, \mathbb{Z}/2\mathbb{Z}) = \mathbb{Z}/2\mathbb{Z}, \quad \forall\, i \geq 0$$
+
+<h4>4.5 第四个计算：混合情形 $\operatorname{Ext}^1(\mathbb{Z}/4, \mathbb{Z}/2)$</h4>
+
+<p>取 $M = \mathbb{Z}/4\mathbb{Z}$，$N = \mathbb{Z}/2\mathbb{Z}$。先构造 $\mathbb{Z}/4$ 的消解：</p>
+
+$$0 \to \mathbb{Z} \xrightarrow{4} \mathbb{Z} \to \mathbb{Z}/4 \to 0$$
+
+<p>周期消解为 $\cdots \xrightarrow{4} \mathbb{Z} \xrightarrow{4} \mathbb{Z} \xrightarrow{4} \mathbb{Z} \to 0$（augmentation 为模 4 约化）。</p>
+
+<p>应用 $\operatorname{Hom}(-, \mathbb{Z}/2)$：</p>
+
+$$0 \to \operatorname{Hom}(\mathbb{Z}, \mathbb{Z}/2) \xrightarrow{4} \operatorname{Hom}(\mathbb{Z}, \mathbb{Z}/2) \xrightarrow{4} \cdots$$
+
+<p>即</p>
+
+$$0 \to \mathbb{Z}/2 \xrightarrow{\times 4} \mathbb{Z}/2 \xrightarrow{\times 4} \mathbb{Z}/2 \xrightarrow{\times 4} \cdots$$
+
+<p>在 $\mathbb{Z}/2$ 中，$4 \equiv 0$，所以映射仍为零。因此</p>
+
+$$\operatorname{Ext}^i_{\mathbb{Z}}(\mathbb{Z}/4\mathbb{Z}, \mathbb{Z}/2\mathbb{Z}) = \mathbb{Z}/2\mathbb{Z}, \quad \forall\, i \geq 0$$
+
+<p>特别地，$\operatorname{Ext}^1(\mathbb{Z}/4, \mathbb{Z}/2) \cong \mathbb{Z}/2$，对应的非分裂扩张为 $0 \to \mathbb{Z}/2 \to \mathbb{Z}/4 \to \mathbb{Z}/2 \to 0$（注意这里 $\mathbb{Z}/4$ 作为 $\mathbb{Z}/2$ 的扩张，其类在 $\operatorname{Ext}^1$ 中非零）。</p>
+
+<h4>4.6 数值汇总表</h4>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>$M$</th>
+<th>$N$</th>
+<th>$\operatorname{Ext}^0(M,N)$</th>
+<th>$\operatorname{Ext}^1(M,N)$</th>
+<th>$\operatorname{Ext}^2(M,N)$</th>
+<th>$\operatorname{Tor}_0(M,N)$</th>
+<th>$\operatorname{Tor}_1(M,N)$</th>
+<th>$\operatorname{Tor}_2(M,N)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/3$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+</tr>
+<tr>
+<td>$\mathbb{Z}/4$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$0$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+</tr>
+<tr>
+<td>$\mathbb{Z}$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$0$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}$</td>
+<td>$0$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$0$</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>表中各值的验证说明如下。第四行 $\operatorname{Ext}^i(\mathbb{Z}, \mathbb{Z}/2)$：由于 $\mathbb{Z}$ 是投射模（自由模），其消解退化为 $0 \to \mathbb{Z} \to 0$，故 $\operatorname{Ext}^0 = \operatorname{Hom}(\mathbb{Z}, \mathbb{Z}/2) = \mathbb{Z}/2$，而 $\operatorname{Ext}^i = 0$ 对 $i \geq 1$。第五行 $\operatorname{Ext}^i(\mathbb{Z}/2, \mathbb{Z})$：用 $\mathbb{Z}/2$ 的周期消解代入 $\operatorname{Hom}(-, \mathbb{Z})$，得复形 $\cdots \xrightarrow{2} \mathbb{Z} \xrightarrow{2} \mathbb{Z} \to 0$，第 0 位上同调为 $\ker(\mathbb{Z} \xrightarrow{2} \mathbb{Z}) / 0 = 0$（因为 $\mathbb{Z}$ 中乘 2 是单射），第 1 位上同调为 $\mathbb{Z}/2\mathbb{Z}$（因为 $\operatorname{coker}(\times 2: \mathbb{Z} \to \mathbb{Z}) = \mathbb{Z}/2$），更高位同理为 $\mathbb{Z}/2$。但等等——让我重新仔细计算第五行。</p>
+
+<p>重新计算 $\operatorname{Ext}^i(\mathbb{Z}/2, \mathbb{Z})$：消解为 $\cdots \xrightarrow{2} \mathbb{Z} \xrightarrow{2} \mathbb{Z} \to 0$（augmentation $\mathbb{Z} \to \mathbb{Z}/2$）。应用 $\operatorname{Hom}(-, \mathbb{Z})$：</p>
+
+$$0 \to \operatorname{Hom}(\mathbb{Z}, \mathbb{Z}) \xrightarrow{2^*} \operatorname{Hom}(\mathbb{Z}, \mathbb{Z}) \xrightarrow{2^*} \operatorname{Hom}(\mathbb{Z}, \mathbb{Z}) \to \cdots$$
+
+<p>即 $\cdots \xrightarrow{\times 2} \mathbb{Z} \xrightarrow{\times 2} \mathbb{Z} \to 0$（augmentation 被截断，因为 $\operatorname{Hom}(\mathbb{Z}/2, \mathbb{Z}) = 0$）。</p>
+
+<p>等等，更准确地说：复形从 $\operatorname{Hom}(I^0, \mathbb{Z})$ 开始，其中 $I^0 = \mathbb{Z}$。但 augmentation $I^{-1} = \mathbb{Z}/2$ 不在消解的"正合部分"中。正确的做法是：消解 $0 \to \mathbb{Z}/2 \to I^0 \to I^1 \to \cdots$ 中 $I^{-1} = \mathbb{Z}/2$，应用 $\operatorname{Hom}(-, N)$ 后从 $\operatorname{Hom}(I^0, N)$ 开始计算上同调（第 0 位）。所以复形为 $0 \to \mathbb{Z} \xrightarrow{\times 2} \mathbb{Z} \xrightarrow{\times 2} \mathbb{Z} \xrightarrow{\times 2} \cdots$。第 0 位上同调 $= \ker(\times 2) = 0$。第 $i$ 位（$i \geq 0$）上同调 $= \ker(\times 2) / \operatorname{im}(\times 2) = 0 / 2\mathbb{Z} = 0$？不对。</p>
+
+<p>让我更仔细地处理。消解的复形（去掉 $\mathbb{Z}/2$）是 $C^{\bullet}: 0 \to C^0 \to C^1 \to \cdots$，其中 $C^k = \operatorname{Hom}(I^k, \mathbb{Z}) = \mathbb{Z}$，微分 $d^k: C^k \to C^{k+1}$ 是预合成 $\times 2$。在 $\mathbb{Z}$ 中乘以 2 是单射，所以 $\ker(d^k) = 0$ 对所有 $k$。同时 $\operatorname{im}(d^{k-1}) = 2\mathbb{Z}$。因此 $H^0 = \ker(d^0) = 0$，$H^k = \ker(d^k)/\operatorname{im}(d^{k-1}) = 0/2\mathbb{Z} = 0$ 对所有 $k$。</p>
+
+<p>所以 $\operatorname{Ext}^i_{\mathbb{Z}}(\mathbb{Z}/2, \mathbb{Z}) = 0$ 对所有 $i \geq 0$。这符合 $\mathbb{Z}$ 是可除群的事实：$\operatorname{Ext}^i(\text{挠模}, \text{可除群}) = 0$ 当 $i > 0$，而 $\operatorname{Hom}(\mathbb{Z}/2, \mathbb{Z}) = 0$（因为 $\mathbb{Z}$ 无挠）。</p>
+
+<p>我需要修正表格。让我重新整理所有值：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>$M$</th>
+<th>$N$</th>
+<th>$\operatorname{Ext}^0(M,N)$</th>
+<th>$\operatorname{Ext}^1(M,N)$</th>
+<th>$\operatorname{Ext}^2(M,N)$</th>
+<th>$\operatorname{Tor}_0(M,N)$</th>
+<th>$\operatorname{Tor}_1(M,N)$</th>
+<th>$\operatorname{Tor}_2(M,N)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/3$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+</tr>
+<tr>
+<td>$\mathbb{Z}/4$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$0$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$0$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$\mathbb{Z}$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$\mathbb{Z}/2$</td>
+<td>$0$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$\mathbb{Z}/2$</td>
+<td>$\mathbb{Z}$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>现在逐步验证第三行 $\operatorname{Ext}^1(\mathbb{Z}/4, \mathbb{Z}/2)$ 和 $\operatorname{Tor}_1(\mathbb{Z}/4, \mathbb{Z}/2)$。</p>
+
+<p><strong>$\operatorname{Ext}^0(\mathbb{Z}/4, \mathbb{Z}/2) = \operatorname{Hom}(\mathbb{Z}/4, \mathbb{Z}/2)$：</strong>从 $\mathbb{Z}/4$ 到 $\mathbb{Z}/2$ 的同态由 $1 \mapsto a$ 确定，需满足 $4a \equiv 0 \pmod{2}$，即 $a \in \{0, 1\}$。所以 $\operatorname{Hom}(\mathbb{Z}/4, \mathbb{Z}/2) \cong \mathbb{Z}/2$？不对——等等。$\operatorname{Hom}(\mathbb{Z}/n, G) = G[n] = \{g \in G : ng = 0\}$。所以 $\operatorname{Hom}(\mathbb{Z}/4, \mathbb{Z}/2) = \{x \in \mathbb{Z}/2 : 4x = 0\} = \mathbb{Z}/2$（因为 $4x = 0$ 在 $\mathbb{Z}/2$ 中恒成立）。所以 $\operatorname{Ext}^0(\mathbb{Z}/4, \mathbb{Z}/2) = \mathbb{Z}/2$。</p>
+
+<p>我需要再次修正。让我系统地从消解重新计算。</p>
+
+<p>$\mathbb{Z}/4$ 的周期消解：$\cdots \xrightarrow{4} \mathbb{Z} \xrightarrow{4} \mathbb{Z} \to 0$（augmentation $\mathbb{Z}

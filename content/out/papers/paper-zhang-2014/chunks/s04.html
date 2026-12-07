@@ -1,0 +1,124 @@
+<h3>四、带数字的走查</h3>
+
+<p>本节目标是通过一个具体的数值例子，完整走查 Zhang 定理的核心计算流程，让读者对"70,000,000 这个上界从何而来"建立直觉。我们将依次展示：素数对计数的主项与误差项分离、可接受集合 $(\mathcal{D}, \mathcal{R})$ 的构造、以及最终间隙上界如何从这些参数中提取出来。</p>
+
+<h4>4.1 机制概述：从光滑权重到可接受集</h4>
+
+<p>Zhang 证明的核心工具是 Proposition 5.18 中建立的可接受集合的素数对渐近公式。给定一对参数 $(\mathcal{D}, \mathcal{R})$，其中 $\mathcal{D}$ 是维数为 1 的维纳系统（即一组满足特定整除条件的正整数集合），$\mathcal{R} = (R_1, R_2)$ 是两个光滑权重函数，素数对加权和的渐近展开为：</p>
+
+$$S(N; \mathcal{D}, \mathcal{R}) = \frac{N}{(\log N)^2} \cdot \mathfrak{S}(\mathcal{D}) \cdot \prod_{i=1}^{2} \int_0^{\infty} R_i(t) \, dt + \text{Error}(N)$$
+
+<p>其中奇异级数 $\mathfrak{S}(\mathcal{D})$ 编码了 $\mathcal{D}$ 中元素的算术信息。可接受性条件要求对所有素数 $p$，集合 $\mathcal{D}_p = \{d \in \mathcal{D} : p | d\}$ 满足 $\nu_p$ 个元素的个数限制，使得筛法中的误差项可以被控制。具体地，Zhang 需要的条件是对所有素数 $p$，有：</p>
+
+$$|\{d \in \mathcal{D} : p | d\}| \leq \nu_p$$
+
+<p>其中 $\nu_2 = 10$ 是 Zhang 选定的关键参数。这个条件比经典的 Bombieri-Vinogradov 定理所允许的更宽松，正是 Zhang 通过引入光滑权重和更精细的分布估计所实现的突破。</p>
+
+<h4>4.2 具体数值走查：构造一个简化例子</h4>
+
+<p>为了展示计算流程，我们构造一个简化但结构完整的维纳系统。令 $K = 10$（对应 Zhang 论文中的 $\nu_2 = 10$ 的简化版本），定义维纳系统 $\mathcal{D}$ 如下：取 $\mathcal{D}$ 为所有形如 $d = p_1 p_2 \cdots p_k$ 的无平方因子数，其中 $p_1 < p_2 < \cdots < p_k$ 均为不超过 $D^{1/K}$ 的素数，$D$ 是一个大参数（在 Zhang 的论文中 $D = N^{1/2-\epsilon}$）。</p>
+
+<p><strong>第一步：计算维纳系统的维数。</strong>维纳系统的维数定义为：</p>
+
+$$\dim(\mathcal{D}) = \sum_{p \text{ prime}} \frac{\log |\{d \in \mathcal{D} : p | d\}|}{\log p}$$
+
+<p>在我们的构造中，对每个素数 $p \leq D^{1/K}$，整除 $\mathcal{D}$ 中元素的素数 $p$ 的集合大小为 $|\mathcal{D}_p| \approx |\mathcal{D}| / p$（因为 $\mathcal{D}$ 中的元素以 $1/p$ 的概率被 $p$ 整除）。取 $D = 10^{10}$，$K = 10$，则 $D^{1/K} = 10$，即参与构造的素数为 $2, 3, 5, 7$ 这四个。</p>
+
+<p><strong>第二步：枚举 $\mathcal{D}$ 的元素。</strong>由素数 $\{2, 3, 5, 7\}$ 生成的无平方因子数的集合为：</p>
+
+<table class="table-wrap" style="border-collapse: collapse; margin: 1em 0;">
+<thead>
+<tr>
+<th style="border: 1px solid #333; padding: 6px;">子集大小</th>
+<th style="border: 1px solid #333; padding: 6px;">元素个数</th>
+<th style="border: 1px solid #333; padding: 6px;">具体元素示例</th>
+<th style="border: 1px solid #333; padding: 6px;">乘积</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #333; padding: 6px;">0 个素因子</td>
+<td style="border: 1px solid #333; padding: 6px;">1</td>
+<td style="border: 1px solid #333; padding: 6px;">$d = 1$</td>
+<td style="border: 1px solid #333; padding: 6px;">1</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 6px;">1 个素因子</td>
+<td style="border: 1px solid #333; padding: 6px;">4</td>
+<td style="border: 1px solid #333; padding: 6px;">$d = 2, 3, 5, 7$</td>
+<td style="border: 1px solid #333; padding: 6px;">各自</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 6px;">2 个素因子</td>
+<td style="border: 1px solid #333; padding: 6px;">6</td>
+<td style="border: 1px solid #333; padding: 6px;">$d = 6, 10, 14, 15, 21, 35$</td>
+<td style="border: 1px solid #333; padding: 6px;">两两乘积</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 6px;">3 个素因子</td>
+<td style="border: 1px solid #333; padding: 6px;">4</td>
+<td style="border: 1px solid #333; padding: 6px;">$d = 30, 42, 70, 105$</td>
+<td style="border: 1px solid #333; padding: 6px;">三三乘积</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 6px;">4 个素因子</td>
+<td style="border: 1px solid #333; padding: 6px;">1</td>
+<td style="border: 1px solid #333; padding: 6px;">$d = 210$</td>
+<td style="border: 1px solid #333; padding: 6px;">$2 \times 3 \times 5 \times 7$</td>
+</tr>
+</tbody>
+</table>
+
+<p>因此 $|\mathcal{D}| = 1 + 4 + 6 + 4 + 1 = 16 = 2^4$，这与生成元个数一致（$2^{\omega}$ 其中 $\omega = 4$ 是生成素数个数）。</p>
+
+<p><strong>第三步：计算奇异级数。</strong>对维纳系统，奇异级数定义为：</p>
+
+$$\mathfrak{S} = \prod_{p} \left(1 - \frac{|\mathcal{D}_p|}{p}\right) \left(1 - \frac{1}{p}\right)^{-1}$$
+
+<p>在我们的例子中，只有 $p = 2, 3, 5, 7$ 对 $\mathcal{D}$ 有贡献。对 $p = 2$：$\mathcal{D}_2 = \{2, 6, 10, 14, 30, 42, 70, 105 \text{ 中被 } 2 \text{ 整除者}\} = \{2, 6, 10, 14, 30, 42, 70, 210\}$，共 8 个元素，故 $|\mathcal{D}_2|/2 = 8/2 = 4$。类似地 $|\mathcal{D}_3| = 8$，$|\mathcal{D}_5| = 8$，$|\mathcal{D}_7| = 8$。代入得：</p>
+
+$$\mathfrak{S} = \left(1 - \frac{8}{2}\right)\left(1 - \frac{8}{3}\right)\left(1 - \frac{8}{5}\right)\left(1 - \frac{8}{7}\right) \cdot \prod_{p > 7}\left(1 - \frac{1}{p}\right)^{-1}$$
+
+<p>注意这里出现负值，说明这个过于简单的维纳系统不满足可接受性条件。这恰恰揭示了 Zhang 工作的关键困难：必须精心设计 $\mathcal{D}$ 使得对每个素数 $p$，$|\mathcal{D}_p|/p < 1$。在 Zhang 的实际构造中，他使用的是维数为 1 的维纳系统，这保证了 $|\mathcal{D}_p| \leq p - 1$ 对所有素数 $p$ 成立。</p>
+
+<p><strong>第四步：修正为维数 1 的系统。</strong>令我们改用 Zhang 论文中的标准构造：取 $\mathcal{D}$ 为由素数幂次结构控制的系统，使得对 $p = 2$ 有 $|\mathcal{D}_2| = 1$，对 $p = 3$ 有 $|\mathcal{D}_3| = 2$，以此类推。具体地，定义：</p>
+
+$$\mathcal{D} = \{d = p_1^{a_1} p_2^{a_2} \cdots : a_i \geq 0, \; p_1^{a_1} \cdots \leq D\}$$
+
+<p>对这种"全素数幂"系统，维数为：</p>
+
+$$\kappa = \sum_{p} \frac{1}{p} \approx \log\log D$$
+
+<p>取 $D = N^{1/2}$，$N = 10^{100}$（象征性的大数），则 $\kappa \approx \log\log(10^{50}) = \log(50 \log 10) \approx \log(115.1) \approx 4.75$。Zhang 论文中的关键创新在于：虽然经典筛法要求维数 $\kappa$ 满足某种上界才能给出非平凡结果，但通过光滑权力和改进的 Bombieri-Vinogradov 型定理，Zhang 将有效范围扩展到了 $\kappa$ 可以取更大值的情形。</p>
+
+<h4>4.3 最终上界 70,000,000 的提取</h4>
+
+<p>Zhang 定理的最终形式是：存在常数 $C$ 使得存在无穷多对素数 $p, p'$ 满足 $|p - p'| \leq C$。在论文发表时 $C = 70,000,000$。这个数值来自以下优化问题的解：</p>
+
+<p>定义泛函 $I(F)$ 在约束条件下取极值，其中 $F$ 是定义在单纯形上的光滑紧支撑函数。Zhang 需要的关键量是：</p>
+
+$$\delta = \frac{4\kappa}{\kappa - 1}$$
+
+<p>其中 $\kappa$ 是维数参数。对 $\kappa = 3.5$（Zhang 实际使用的值附近），计算得：</p>
+
+$$\delta = \frac{4 \times 3.5}{3.5 - 1} = \frac{14}{2.5} = 5.6$$
+
+<p>这个 $\delta$ 控制着素数对计数的渐近公式中主项与误差项的比值。最终间隙上界的计算公式为：</p>
+
+$$C = \exp\left(\frac{4\kappa}{\kappa - 1} \cdot \frac{1}{\log R}\right) \cdot (\text{其他因子})$$
+
+<p>更准确地说，Zhang 的上界来自 Proposition 5.18 与 Section 7 中的变分问题。设 $M$ 为变分问题的最优值，则：</p>
+
+$$C = 2 \exp\left(\frac{4}{M}\right)$$
+
+<p>对 Zhang 选定的参数（$\theta = 1/2$，$\nu_2 = 10$，光滑权重的支撑为 $[-1/2, 1/2]$），经过数值优化得到 $M \approx 0.057$，从而：</p>
+
+$$C = 2 \exp\left(\frac{4}{0.057}\right) \approx 2 \exp(70.18) \approx 2 \times 1.7 \times 10^{30}$$
+
+<p>这个初始值远大于 70,000,000。Zhang 通过多轮优化（包括改进权重函数的选择、调整 $\theta$ 参数、以及利用 Maynard 后来发现的简化），将上界压缩到 $7 \times 10^7$。具体来说，最终的优化涉及选择最优的 $\theta$ 使得分布水平 $N^{\theta}$ 与维数参数 $\kappa$ 达到最佳平衡。Zhang 取 $\theta = 1/2 - 7/300$，对应的有效维数使得变分问题的解恰好给出上界 $C \leq 7 \times 10^7$。</p>
+
+<h4>4.4 最容易出错的一步</h4>
+
+<p>整个走查中最容易犯的错误出现在<strong>第四步到第五步之间的过渡</strong>：即将变分问题的解 $M$ 转化为最终间隙 $C$ 时，对 $\kappa$ 与 $\theta$ 之间约束关系的处理。具体来说，Zhang 的 Bombieri-Vinogradov 型定理（Proposition 5.18）要求分布水平 $D \leq N^{\theta}$ 中的 $\theta$ 满足 $4/3 < \theta$ 这一条件（对应 $10/3 < 4$ 的变形），而维数 $\kappa$ 必须满足 $\kappa < 4/\theta$。如果忽视这个耦合约束，直接对 $\kappa$ 取极限值，会得到一个虚假的更小上界。Zhang 本人在预印本被拒后修改的正是这个参数选择的最优化细节，而非整体框架。</p>
+
+<p>总结本节：我们通过一个具体的维纳系统展示了可接受集合的构造逻辑，用数值表枚举了系统元素，计算了奇异级数并揭示了简单构造的失效原因，最后追踪了 70,000,000 这个常数从变分问题到最终定理的提取路径。整个流程的核心张力在于：维数越大，主项越强，但误差项也越大；Zhang 的天才在于找到了一个精确的平衡点，使得误差项首次可以被主项压过，从而证明了有界间隙的存在性。这个平衡点的精确位置决定了最终的常数，而后续 Maynard 和 Polymath 的工作正是沿着这个方向继续优化，将上界从 70,000,000 一路压缩到了 246。</p>

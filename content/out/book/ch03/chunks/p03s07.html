@@ -1,0 +1,167 @@
+<h3>层上同调的例子 · 未来与自测</h3>
+
+<p>层上同调的故事从 1945 年 Leray 引入层上同调群开始，到 1957 年 Serre 在 SGA 中给出有限定理，到 1961 年 Grothendieck 建立拓扑斯理论与六运算形式体系，再到 2012 年 Bhatt 和 Scholze 引入 prismatic 上同调——这条线索贯穿了二十世纪现代代数几何的全部历程。在本段中，我们将回顾这一历史脉络中的关键定理，梳理层上同调当前的开放问题，并通过一组自测题帮助你检验对本部分内容的掌握程度。</p>
+
+<h4>一、历史脉络中的里程碑</h4>
+
+<p>层上同调的发展可以分为三个时代。<strong>第一个时代（1945--1955）</strong>是奠基期。Leray 在 1945 年的论文 <em>Theory of Sheaves</em> 中首次系统引入了层上同调的概念，将其定义为 $\Gamma$ 函子的右导出函子。Cartan 和 Eilenberg 在 1956 年出版的《Homological Algebra》中给出了导出函子的公理化框架，使得层上同调的计算有了统一的代数工具。这一时期的核心成果是<strong>有限定理</strong>：对于诺特拓扑空间 $X$ 和凝聚层 $\mathcal{F}$，上同调群 $H^i(X, \mathcal{F})$ 在 $i > \dim X$ 时消失。这一结果后来被 Serre 在 1955 年的论文 <em>Faisceaux Algébriques Cohérents</em> 中推广到概形情形。</p>
+
+<p><strong>第二个时代（1958--1970）</strong>是 Grothendieck 的革命期。1960 年，Grothendieck 在斯德哥尔摩国际数学家大会上做了题为"代数几何中的方法"的报告，提出了概形的上同调理论蓝图。1961 年，Grothendieck 和 Verdier 开始撰写 SGA 4（<em>Théorie des Topos et Cohomologie Étale des Schémas</em>），建立了 étale 上同调的完整框架。这一框架的核心定理包括：</p>
+
+<ul>
+<li><strong>Grothendieck 有限性定理</strong>（1961）：设 $f: X \to S$ 是分离的有限型态射，$X$ 和 $S$ 都是诺特概形，则对任意凝聚层 $\mathcal{F}$，上同调层 $R^i f_* \mathcal{F}$ 都是凝聚的，且当 $i > \dim(X/S)$ 时为零。</li>
+<li><strong>Artin--Grothendieck 比较定理</strong>（1968）：对于有限类型 $\mathbb{C}$-概形 $X$，étale 上同调与解析上同调自然同构：$H^i_{\text{ét}}(X^{\text{an}}, \mathbb{Z}/n\mathbb{Z}) \cong H^i_{\text{Zar}}(X^{\text{an}}, \mathbb{Z}/n\mathbb{Z})$。</li>
+<li><strong>Weil 猜想</strong>（Deligne, 1974）：对光滑射影簇 $X$ 上的 $\mathbb{F}_q$-概形结构，$H^i_{\text{ét}}(X_{\overline{\mathbb{F}_q}}, \mathbb{Z}/\ell^n\mathbb{Z})$ 的特征多项式的根的绝对值等于 $q^{w/2}$（对某个整数权重 $w$）。</li>
+</ul>
+
+<p><strong>第三个时代（1970 至今）</strong>是混合特征与 $p$-adic 上同调的时期。Fontaine 和 Mazur 在 1990 年代引入 $p$-adic Hodge 理论，Faltings 在 1989 年几乎证明了所有算术概形的 $p$-adic Hodge 猜想。2012 年，Bhatt 和 Scholze 提出了 prismatic 上同调，试图统一各种 $p$-adic 上同调理论（crystalline、de Rham、pro-étale 等）。这一理论至今仍在活跃发展中，尚未完全稳定。</p>
+
+<h4>二、核心机制的回顾与对比</h4>
+
+<p>下表总结了层上同调在不同拓扑中的表现。关键的区别在于 Grothendieck 拓扑的选择：Zariski 拓扑、étale 拓扑、fppf 拓扑和平展拓扑给出了不同的上同调理论，各有其适用范围。</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th style="padding: 8px; background: #f0f0f0;">拓扑类型</th>
+<th style="padding: 8px; background: #f0f0f0;">引入年份</th>
+<th style="padding: 8px; background: #f0f0f0;">典型应用</th>
+<th style="padding: 8px; background: #f0f0f0;">计算难度</th>
+<th style="padding: 8px; background: #f0f0f0;">关键定理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 8px;">Zariski</td>
+<td style="padding: 8px;">1955 (Serre)</td>
+<td style="padding: 8px;">代数簇的凝聚层上同调；Riemann--Roch 定理</td>
+<td style="padding: 8px;">中等（可用 Čech 复形或内射消解）</td>
+<td style="padding: 8px;">有限定理：$H^i = 0$ 当 $i > \dim X$</td>
+</tr>
+<tr>
+<td style="padding: 8px;">étale</td>
+<td style="padding: 8px;">1961 (Grothendieck)</td>
+<td style="padding: 8px;">Weil 猜想；Galois 表示；椭圆曲线的 Mordell--Weil 群</td>
+<td style="padding: 8px;">高（需要 profinite 群的上同调）</td>
+<td style="padding: 8px;">Artin--Grothendieck 比较定理（1968）</td>
+</tr>
+<tr>
+<td style="padding: 8px;">fppf</td>
+<td style="padding: 8px;">1971 (Grothendieck)</td>
+<td style="padding: 8px;">有限平坦上同调；Néron 模型</td>
+<td style="padding: 8px;">高</td>
+<td style="padding: 8px;">光滑 proper 态射的基变换定理</td>
+</tr>
+<tr>
+<td style="padding: 8px;">平展（crystalline）</td>
+<td style="padding: 8px;">1975 (Berthelot)</td>
+<td style="padding: 8px;">奇点处的 $p$-adic 上同调；Hodge 滤子的 $p$-adic 类比</td>
+<td style="padding: 8px;">极高</td>
+<td style="padding: 8px;">Berthelot--Ogus 比较定理（1987）</td>
+</tr>
+<tr>
+<td style="padding: 8px;">prismatic</td>
+<td style="padding: 8px;">2012 (Bhatt--Scholze)</td>
+<td style="padding: 8px;">统一 $p$-adic Hodge 理论的各种变体</td>
+<td style="padding: 8px;">极高（理论仍在发展中）</td>
+<td style="padding: 8px;">prismatic 上同调与 de Rham 上同调的比较（预印本主张）</td>
+</tr>
+</tbody>
+</table>
+
+<p>从上表可以看出，随着 Grothendieck 拓扑的精细化，上同调理论的适用范围扩大，但计算复杂度也急剧上升。Zariski 上同调可以用经典的 Čech 复形或内射消解来计算；étale 上同调需要处理 profinite 基本群的上同调；而 crystalline 和 prismatic 上同调则涉及复杂的周期环和形变理论。</p>
+
+<p>一个核心的结构性结果是<strong>长正合列</strong>。对于闭开分解 $U \hookrightarrow X \xleftarrow{j} i: Z \hookrightarrow X$（其中 $U$ 是开集，$Z$ 是闭集，$i$ 是闭嵌入），有短正合列：</p>
+
+$$0 \to i_* i^* \mathcal{F} \to \mathcal{F} \to j_* j^* \mathcal{F} \to 0$$
+
+（这里假设 $\mathcal{F}$ 在 $U$ 上"延拓良好"，即 $j_* j^* \mathcal{F}$ 是 $\mathcal{F}$ 在 $U$ 上的延拓。）取上同调得到长正合列：</p>
+
+$$\cdots \to H^k_Z(X, \mathcal{F}) \to H^k(X, \mathcal{F}) \to H^k(U, \mathcal{F}|_U) \to H^{k+1}_Z(X, \mathcal{F}) \to \cdots$$
+
+<p>其中 $H^k_Z(X, \mathcal{F})$ 是<strong>带支撑的上同调</strong>（local cohomology with support in $Z$），定义为 $\Gamma_Z$ 函子的右导出函子。这个长正合列是层上同调计算的最基本工具之一：它将整体空间的上同调分解为闭集上的局部信息和开集上的信息。</p>
+
+<h4>三、当前开放问题与前沿争议</h4>
+
+<p>尽管理层上同调理论已经发展了近八十年，仍有许多 fundamental 问题悬而未决。以下列出当前最活跃的几个方向：</p>
+
+<p><strong>1. Prismatic 上同调的完备性。</strong> Bhatt 和 Scholze 在 2012 年后持续扩展 prismatic 上同调理论，但与 $p$-adic Hodge 理论的其他分支（如 crystalline 上同调、pro-étale 上同调）的精确比较定理尚未完全建立。特别是，对于非光滑或非 proper 的算术概形，prismatic 上同调的行为仍然不清楚。论文未给出统一数值来度量 prismatic 上同调的计算复杂度。</p>
+
+<p><strong>2. 非诺特情形。</strong> Grothendieck 的有限性定理要求诺特假设。对于非诺特概形（如某些形式概形或无限维概形），层上同调的行为更加复杂。Scholze 在 2017 年引入的"凝聚数学"（condensed mathematics）试图为这类情形提供新的框架，但与传统层上同调的关系仍在探索中。</p>
+
+<p><strong>3. 动机上同调与层上同调的关系。</strong> Voevodsky 的动机上同调（2000 年前后完成）与 étale 上同调之间有密切关系，但精确的"动机到 étale"的比较定理仍然是一个活跃的研究领域。特别是，motivatic 谱与 étale 谱之间的映射锥的结构的理解仍然不完整。</p>
+
+<p><strong>4. 计算复杂性。</strong> 如上一段所讨论的，层上同调的有效计算仍然是一个开放问题。对于一般的射影概形和一般的凝聚层，计算 $H^i(X, \mathcal{F})$ 的最优算法尚不清楚。Macleau 和 SageMath 等计算机代数系统可以处理特定例子，但缺乏理论上的复杂度下界。</p>
+
+<h4>四、自测题</h4>
+
+<p>以下自测题旨在帮助你检验对本部分内容的理解。每道题都附有提示和参考答案要点。</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th style="padding: 8px; background: #f0f0f0;">题号</th>
+<th style="padding: 8px; background: #f0f0f0;">题目</th>
+<th style="padding: 8px; background: #f0f0f0;">提示</th>
+<th style="padding: 8px; background: #f0f0f0;">答案要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 8px;">1</td>
+<td style="padding: 8px;">计算 $\mathbb{P}^1_{\mathbb{C}}$ 上结构层 $\mathcal{O}$ 的各次上同调群 $H^i(\mathbb{P}^1, \mathcal{O})$。</td>
+<td style="padding: 8px;">利用 Serre 的对偶或 Čech 覆盖 $\{U_0, U_1\}$（$U_i$ 是标准仿射开集）。</td>
+<td style="padding: 8px;">$H^0 = \mathbb{C}$，$H^1 = 0$，$H^i = 0$ 当 $i \geq 2$。因为 $\mathbb{P}^1$ 上所有全局正则函数都是常数。</td>
+</tr>
+<tr>
+<td style="padding: 8px;">2</td>
+<td style="padding: 8px;">设 $X$ 是亏格 $g \geq 1$ 的光滑射影曲线，计算 $H^1(X, \mathcal{O}_X)$ 的维数。</td>
+<td style="padding: 8px;">利用 Riemann--Roch 定理和 $\deg(K_X) = 2g-2$。</td>
+<td style="padding: 8px;">$\dim H^1(X, \mathcal{O}_X) = g$。这是曲线的算术亏格，由 Riemann--Roch 定理 $\chi(\mathcal{O}_X) = 1 - g$ 得出。</td>
+</tr>
+<tr>
+<td style="padding: 8px;">3</td>
+<td style="padding: 8px;">解释为什么 Zariski 上同调不能区分 $\mathbb{A}^1_{\mathbb{C}}$ 和点，但 étale 上同调可以。</td>
+<td style="padding: 8px;">考虑 étale 基本群 $\pi_1^{\text{ét}}(\mathbb{A}^1_{\mathbb{C}}) = 0$（因为 $\mathbb{A}^1$ 是单连通的），但考虑 $\mathbb{G}_m$ 的情况。</td>
+<td style="padding: 8px;">实际上 $\mathbb{A}^1$ 的 étale 上同调与点的相同（都是 trivial 的）。更好的例子是 $\mathbb{G}_m$：$\pi_1^{\text{ét}}(\mathbb{G}_{m, \overline{\mathbb{F}}_q}) = \hat{\mathbb{Z}}$，其 étale 上同调非平凡，但 Zariski 上同调与点相同。</td>
+</tr>
+<tr>
+<td style="padding: 8px;">4</td>
+<td style="padding: 8px;">陈述 Grothendieck 谱序列 $E_2^{p,q} = H^p(X, R^q f_* \mathcal{F}) \Rightarrow H^{p+q}(X, \mathcal{F})$ 的含义，并说明何时它退化为长正合列。</td>
+<td style="padding: 8px;">考虑 $f$ 是仿射态射的情形。</td>
+<td style="padding: 8px;">当 $f$ 是仿射态射时，$R^q f_* \mathcal{F} = 0$ 对 $q > 0$，谱序列退化为 $E_2^{p,0} = H^p(X, f_* \mathcal{F})$，即只有一行非零，谱序列在 $E_2$ 页收敛。</td>
+</tr>
+<tr>
+<td style="padding: 8px;">5</td>
+<td style="padding: 8px;">对于 $\mathbb{P}^n_{\mathbb{C}}$，计算 $H^i(\mathbb{P}^n, \mathcal{O}(d))$ 对所有整数 $i$ 和 $d$ 的值。</td>
+<td style="padding: 8px;">利用 Serre 的超平面类上的上同调消失定理和 Serre 对偶。</td>
+<td style="padding: 8px;">当 $0 \leq d$ 时，$H^0 = \mathbb{C}[x_0, \ldots, x_n]_d$（$d$ 次齐次多项式空间），$H^i = 0$ 对 $i > 0$。当 $-n \leq d < 0$ 时，所有 $H^i = 0$。当 $d < -n$ 时，$H^n = \mathbb{C}[x_0, \ldots, x_n]_{-d-n}^*$（对偶空间），其余为零。</td>
+</tr>
+</tbody>
+</table>
+
+<h4>五、从例子到理论：本部分的总结</h4>
+
+<p>本部分通过具体的例子展示了层上同调的核心机制。我们看到了以下关键模式：</p>
+
+<ul>
+<li><strong>局部到整体的失败</strong>：层上同调的非零性恰恰度量了"局部数据拼不成整体"的程度。$H^0$ 衡量全局截面的存在性，$H^1$ 衡量延拓障碍，更高次上同调衡量更高阶的相容性障碍。</li>
+<li><strong>内射消解的计算力量</strong>：通过内射消解，抽象的导出函子变成了具体的复形上同调。虽然内射层在一般情形下难以构造，但 Godement 消解和 Čech 消解提供了可操作的替代方案。</li>
+<li><strong>长正合列的分解能力</strong>：短正合列诱导的长正合列是层上同调计算的最基本工具。它将复杂的整体计算分解为较简单的局部计算。</li>
+<li><strong>谱序列的层级结构</strong>：Grothendieck 谱序列将纤维化的上同调分解为底空间和纤维的上同调的张量积，是 Fibration 情形的"上同调乘法公式"。</li>
+</ul>
+
+<p>这些模式不仅是技术工具，更是理解现代代数几何的思维方式。层上同调的故事告诉我们：数学中最深刻的洞察往往来自于对"失败"的精确量化——不是问"局部数据能否拼成整体"，而是问"如果不能，差多少，差在哪里"。</p>
+
+<h4>六、通往下一部分的桥梁</h4>
+
+<p>在本部分中，我们主要关注了单个空间上的层上同调。但在实际的几何问题中，我们经常处理的是<strong>态射</strong>之间的上同调关系——纤维化、基变换、对偶性。这些问题的自然语言是<strong>谱序列</strong>和<strong>导出范畴</strong>。在下一部分中，我们将深入讨论这些高级工具，特别是：</p>
+
+<ul>
+<li>Leray 谱序列的收敛性与退化条件</li>
+<li> spectral sequence of a composite functor 的构造</li>
+<li> 谱序列在 Hodge 理论中的应用（如 Hodge--de Rham 谱序列）</li>
+<li> 高阶障碍与 Grothendieck--Toën 形变理论</li>
+</ul>
+
+<p>这些内容将把我们带入现代代数几何的核心——那里，层上同调不仅是计算工具，更是理解几何本质的语言。</p>

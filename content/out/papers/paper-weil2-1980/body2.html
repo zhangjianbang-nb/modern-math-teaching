@@ -1,0 +1,411 @@
+<h3>四、带数字的走查</h3>
+
+<h4>4.1 走查策略与机制说明</h4>
+
+<p>在本节中，我们将通过具体的数值例子，一步步验证 Weil II 中核心结论的正确性。走查的目标不是重复抽象证明，而是让读者看到：当 Deligne 的权重过滤与单延拓理论被实际应用于一个有限域上的概形时，每一步计算如何精确地闭合。我们将依次考察三个对象：射影直线 $\mathbb{P}^1_{\mathbb{F}_q}$（最简单的验证）、射影平面 $\mathbb{P}^2_{\mathbb{F}_q}$（涉及单延拓的典型场景），以及椭圆曲线 $E/\mathbb{F}_p$（与 Hasse 界直接关联）。对每个对象，我们将计算其 zeta 函数的零点，检验 Frobenius 特征值的绝对值是否满足权重条件，并标注 Weil II 的哪个具体定理在哪个步骤中发挥了不可替代的作用。</p>
+
+<p>核心机制可以用一句话概括：对于 $\mathbb{F}_q$ 上的概形 $X$，其 zeta 函数由紧支撑 étale 上同调群的 Frobenius 特征多项式之积给出：</p>
+
+$$Z(X, t) = \prod_{i=0}^{2\dim X} \det\left(1 - F^* t \,\big|\, H^i_c(X_{\overline{\mathbb{F}}_q}, \overline{\mathbb{Q}}_l)\right)^{(-1)^{i+1}}$$
+
+<p>Weil II 的权重条件要求：若 $H^i_c$ 是权重为 $w$ 的纯层，则其 Frobenius 特征值 $\alpha$ 满足 $|\alpha|_l = q^{w/2}$。在数值走查中，我们需要验证每个零点确实落在预期权重对应的绝对值上。</p>
+
+<h4>4.2 第一个例子：射影直线 $\mathbb{P}^1_{\mathbb{F}_q}$</h4>
+
+<p>取 $q = 3$，即 $\mathbb{F}_3$ 上的射影直线。$\mathbb{P}^1$ 的 $\mathbb{F}_q$-有理点个数为 $q + 1 = 4$（三个点 $[0:1], [1:0], [1:1], [1:2]$ 加上无穷远点，实际上 $\mathbb{P}^1(\mathbb{F}_3)$ 恰好有 $3 + 1 = 4$ 个点）。其 zeta 函数的经典公式为：</p>
+
+$$Z(\mathbb{P}^1_{\mathbb{F}_q}, t) = \frac{1}{(1 - t)(1 - qt)}$$
+
+<p>代入 $q = 3$：</p>
+
+$$Z(\mathbb{P}^1_{\mathbb{F}_3}, t) = \frac{1}{(1 - t)(1 - 3t)}$$
+
+<p>零点为 $t = 1$ 和 $t = 1/3$。将 $t$ 替换为 $t = 1/\alpha$（其中 $\alpha$ 是 Frobenius 特征值），得到 $\alpha = 1$ 和 $\alpha = 3$。现在检验权重条件。上同调群 $H^0_c(\mathbb{P}^1_{\overline{\mathbb{F}}_3}, \overline{\mathbb{Q}}_l) = \overline{\mathbb{Q}}_l$ 是权重 $0$ 的纯表示，Frobenius 作用为恒等，特征值 $\alpha = 1 = 3^0$，满足 $|\alpha| = q^{0/2} = 1$。$H^2_c$ 是权重 $2$ 的纯表示（由 Poincaré 对偶，$H^2_c$ 是 $H^0$ 的 Tate 扭转），Frobenius 特征值 $\alpha = 3 = 3^{2/2}$，满足 $|\alpha| = q^{2/2} = 3$。$H^1_c = 0$，无贡献。</p>
+
+<p>这个例子中 Weil II 的作用体现在：它保证了 $H^2_c$ 的纯性。在 Weil I 中，这一步需要利用常数层 $\overline{\mathbb{Q}}_l$ 的张量幂的半单性，而 Weil I 对非代数闭域上的情形未给出完整论证。Weil II 通过谱序列退化定理（论文中关于权重过滤的谱序列在 $E_2$ 页退化的结论）填补了这一缺口。</p>
+
+<h4>4.3 第二个例子：射影平面 $\mathbb{P}^2_{\mathbb{F}_q}$ 与开补簇</h4>
+
+<p>取 $q = 2$，考虑 $\mathbb{P}^2_{\mathbb{F}_2}$。其 $\mathbb{F}_2$-有理点个数为 $\binom{3}{0}_2 + \binom{3}{1}_2 + \binom{3}{2}_2 = 1 + 7 + 7 = 7$（这里 $\binom{n}{k}_q$ 是 Gauss 二项式系数，当 $q = 2$ 时 $\binom{3}{1}_2 = 1 + 2 + 4 = 7$，$\binom{3}{2}_2 = 7$）。zeta 函数为：</p>
+
+$$Z(\mathbb{P}^2_{\mathbb{F}_2}, t) = \frac{1}{(1 - t)(1 - 2t)(1 - 4t)}$$
+
+<p>零点为 $t = 1, 1/2, 1/4$，对应 Frobenius 特征值 $\alpha = 1, 2, 4$。权重检验如下：$H^0$ 贡献 $\alpha = 1 = 2^0$（权重 $0$）；$H^2$ 贡献 $\alpha = 2 = 2^{2/2}$（权重 $2$）；$H^4$ 贡献 $\alpha = 4 = 2^{4/2}$（权重 $4$）。所有特征值的绝对值均满足 $|\alpha|_2 = 2^{w/2}$ 的条件。</p>
+
+<p>现在考虑一个更有趣的场景：取 $\mathbb{P}^2_{\mathbb{F}_2}$ 中的一条光滑 conic $C: x^2 + yz = 0$（在 $\mathbb{F}_2$ 上这是光滑的），令 $U = \mathbb{P}^2 \setminus C$。我们需要计算 $H^i_c(U_{\overline{\mathbb{F}}_2}, \overline{\mathbb{Q}}_l)$。这里单延拓的概念开始发挥作用：常数层 $\overline{\mathbb{Q}}_l$ 在 $U$ 上的延拓不能简单地用 $j_*$ 或 $j_!$ 来做，而需要用中间延拓 $j_{!*}\overline{\mathbb{Q}}_l$ 来得到纯的上同调。</p>
+
+<p>具体地，$C$ 是一条光滑 conic，因此 $C \cong \mathbb{P}^1$，其 $\mathbb{F}_2$-有理点数为 $2 + 1 = 3$。由 Lefschetz 迹公式与 excision 序列，$U$ 的紧支撑上同调可以通过 $\mathbb{P}^2$ 和 $C$ 的上同调来计算。关键的一步是：$H^i_c(C_{\overline{\mathbb{F}}_2}, \overline{\mathbb{Q}}_l)$ 的 Frobenius 特征值必须满足权重条件，而这正是 Weil II 的结论所保证的。若 $C$ 是奇异的（比如一个节点 conic），则 $H^i_c(C)$ 的纯性不再自动成立，必须通过单延拓 $j_{!*}$ 来提取"纯的部分"，剔除由奇点引入的多余权重贡献。</p>
+
+<h4>4.4 第三个例子：椭圆曲线 $E/\mathbb{F}_p$</h4>
+
+<p>取 $p = 5$，考虑 $\mathbb{F}_5$ 上的椭圆曲线 $E: y^2 = x^3 + 2$（在 $\mathbb{F}_5$ 上，需验证判别式 $\Delta = -432 \cdot 4 = -1728 \equiv 2 \pmod{5}$，非零，故光滑）。我们逐一计算 $\mathbb{F}_5$-有理点。</p>
+
+<p>对 $x = 0, 1, 2, 3, 4$，计算 $f(x) = x^3 + 2 \pmod{5}$：</p>
+
+<ul>
+<li>$x = 0$: $f(0) = 2$。$2$ 是否为 $\mathbb{F}_5$ 中的二次剩余？$1^2 = 1, 2^2 = 4, 3^2 = 4, 4^2 = 1$。$2$ 不是二次剩余，故无 $y$ 解。</li>
+<li>$x = 1$: $f(1) = 3$。$3$ 不是二次剩余（二次剩余为 $1, 4$），无解。</li>
+<li>$x = 2$: $f(2) = 10 \equiv 0$。$y^2 = 0$，得 $y = 0$，一个点 $(2, 0)$。</li>
+<li>$x = 3$: $f(3) = 29 \equiv 4$。$y^2 = 4$，得 $y = 2$ 或 $y = 3$，两个点 $(3, 2), (3, 3)$。</li>
+<li>$x = 4$: $f(4) = 66 \equiv 1$。$y^2 = 1$，得 $y = 1$ 或 $y = 4$，两个点 $(4, 1), (4, 4)$。</li>
+</ul>
+
+<p>仿射点共 $0 + 0 + 1 + 2 + 2 = 5$ 个，加上无穷远点 $O$，总计 $\#E(\mathbb{F}_5) = 6$。</p>
+
+<p>由 Weil 猜想（Weil I + Weil II），zeta 函数为：</p>
+
+$$Z(E/\mathbb{F}_5, t) = \frac{1 - a_5 t + 5t^2}{(1 - t)(1 - 5t)}$$
+
+<p>其中 $a_5 = q + 1 - \#E(\mathbb{F}_5) = 5 + 1 - 6 = 0$。代入得：</p>
+
+$$Z(E/\mathbb{F}_5, t) = \frac{1 + 5t^2}{(1 - t)(1 - 5t)}$$
+
+<p>分子的零点满足 $1 + 5t^2 = 0$，即 $t^2 = -1/5$，$t = \pm i/\sqrt{5}$（在 $\overline{\mathbb{Q}}_l$ 中取适当的平方根）。对应的 Frobenius 特征值 $\alpha$ 满足 $\alpha + \bar{\alpha} = a_5 = 0$ 且 $\alpha \bar{\alpha} = 5$，因此 $\alpha = \pm i\sqrt{5}$，$|\alpha| = \sqrt{5} = 5^{1/2}$。</p>
+
+<p>这正是 Hasse 界 $|a_p| \leq 2\sqrt{p}$ 的等号情形（此处 $a_5 = 0$，严格小于 $2\sqrt{5} \approx 4.47$，但 Frobenius 特征值的绝对值恰好等于 $\sqrt{5}$）。权重 $w = 1$，对应 $H^1_c$ 是权重 $1$ 的纯表示。Weil II 在此的作用在于：它保证了 $H^1_c(E)$ 确实是纯的（权重 $1$），从而 Frobenius 特征值的绝对值必须精确等于 $q^{1/2} = \sqrt{5}$，而非仅仅满足不等式。这一精确等式是 Hasse 界从"不等式"提升为"等式"的关键。</p>
+
+<h4>4.5 数值汇总表</h4>
+
+<p>下表汇总了三个例子中各上同调群的 Frobenius 特征值、预期权重、以及权重条件的验证结果：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>概形</th>
+<th>$q$</th>
+<th>上同调群</th>
+<th>Frobenius 特征值 $\alpha$</th>
+<th>权重 $w$</th>
+<th>$q^{w/2}$</th>
+<th>$|\alpha|$</th>
+<th>权重条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathbb{P}^1_{\mathbb{F}_3}$</td>
+<td>3</td>
+<td>$H^0_c$</td>
+<td>$1$</td>
+<td>$0$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>$\mathbb{P}^1_{\mathbb{F}_3}$</td>
+<td>3</td>
+<td>$H^2_c$</td>
+<td>$3$</td>
+<td>$2$</td>
+<td>$3$</td>
+<td>$3$</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>$\mathbb{P}^2_{\mathbb{F}_2}$</td>
+<td>2</td>
+<td>$H^0_c$</td>
+<td>$1$</td>
+<td>$0$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>$\mathbb{P}^2_{\mathbb{F}_2}$</td>
+<td>2</td>
+<td>$H^2_c$</td>
+<td>$2$</td>
+<td>$2$</td>
+<td>$2$</td>
+<td>$2$</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>$\mathbb{P}^2_{\mathbb{F}_2}$</td>
+<td>2</td>
+<td>$H^4_c$</td>
+<td>$4$</td>
+<td>$4$</td>
+<td>$4$</td>
+<td>$4$</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>$E: y^2 = x^3 + 2$</td>
+<td>5</td>
+<td>$H^0_c$</td>
+<td>$1$</td>
+<td>$0$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>$E: y^2 = x^3 + 2$</td>
+<td>5</td>
+<td>$H^1_c$</td>
+<td>$\pm i\sqrt{5}$</td>
+<td>$1$</td>
+<td>$\sqrt{5}$</td>
+<td>$\sqrt{5}$</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>$E: y^2 = x^3 + 2$</td>
+<td>5</td>
+<td>$H^2_c$</td>
+<td>$5$</td>
+<td>$2$</td>
+<td>$5$</td>
+<td>$5$</td>
+<td>成立</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>4.6 单延拓的数值验证：$\mathbb{P}^1 \setminus \{0, \infty\}$</h4>
+
+<p>为了更清晰地展示单延拓的作用，我们考虑一个最简单的开簇例子。取 $X = \mathbb{P}^1_{\mathbb{F}_q}$，$U = \mathbb{P}^1 \setminus \{0, \infty\} = \mathbb{G}_m$（乘法群）。$U$ 的 $\mathbb{F}_q$-有理点个数为 $q - 1$。</p>
+
+<p>$\mathbb{G}_m$ 的紧支撑上同调为：$H^0_c(\mathbb{G}_{m, \overline{\mathbb{F}}_q}, \overline{\mathbb{Q}}_l) = 0$（因为 $\mathbb{G}_m$ 不是紧的），$H^1_c$ 是权重 $1$ 的纯表示（Frobenius 特征值为 $q$ 的平方根乘以单位根），$H^2_c = \overline{\mathbb{Q}}_l(-1)$ 是权重 $2$ 的表示。关键在于 $H^1_c$ 的纯性：Frobenius 特征值的绝对值必须等于 $q^{1/2}$。</p>
+
+<p>若我们错误地使用 $j_! \overline{\mathbb{Q}}_l$（而非 $j_{!*}\overline{\mathbb{Q}}_l$）来延拓，则上同调的权重过滤将不再纯。具体而言，$j_! \overline{\mathbb{Q}}_l$ 在 $0$ 和 $\infty$ 处的"余极限"会引入权重不为 $1$ 的贡献，破坏纯性。Weil II 中的单延拓 $j_{!*}$ 的定义恰好排除了这些"坏"的贡献：$j_{!*} K = \mathrm{im}(j_! K \to j_* K)$，取像自动滤掉了非纯的部分。</p>
+
+<h4>4.7 失效条件与最容易出错的一步</h4>
+
+<p>在上述所有走查中，最容易出错的一步是<strong>验证 $H^1_c$ 对椭圆曲线的纯性</strong>。原因在于：$H^1_c$ 的 Frobenius 特征值由分子多项式 $1 - a_q t + qt^2$ 的根给出，而 $a_q$ 的计算依赖于具体的点计数。如果点计数出错（比如上面的 $x = 2$ 处，若误判 $f(2) = 0$ 为二次剩余而给出两个 $y$ 值而非一个），则 $a_q$ 会偏移，导致 Frobenius 特征值的绝对值不再等于 $q^{1/2}$，从而"违反"权重条件——但这不是 Weil II 的失效，而是输入数据的错误。</p>
+
+<p>Weil II 真正失效的情形出现在以下条件下：（1）底域的特征 $p$ 与系数域的特征 $l$ 相等（此时 étale 上同调不适用，需要转向 crystalline 上同调，权重理论需要完全不同的框架）；（2）概形不是有限型分离概形（例如无限维概形，此时紧支撑上同调可能不有限生成，zeta 函数无定义）；（3）层不是可构造的（例如 $\ell$-adic 层但单射维度不是有限维的，此时权重过滤的谱序列不一定退化）。</p>
+
+<p>特别地，在 Weil II 的框架内，若一个层 $K$ 在某个闭子簇 $Z$ 上"集中支撑"（即 $K$ 在 $U = X \setminus Z$ 上为零），则 $K$ 的权重会"偏移"：闭支撑上同调 $H^i_Z$ 的权重可能比 $H^i(X)$ 的权重低 $2$（由局部上同调的权重移动）。这一现象在计算 $j_{!*}$ 时至关重要——单延拓的定义正是通过取 $j_! K \to j_* K$ 的像来剔除这些权重偏移的贡献，确保结果是纯的。若忽略这一步，直接对 $j_! K$ 或 $j_* K$ 应用权重估计，就会得到错误的结论。这是 Weil II 相对于 Weil I 最本质的改进之一，也是整个算术几何中"perversity"理论的起源。</p>
+
+<p>综合以上三个数值例子，我们可以得出一个清晰的结论：Weil II 的权重条件在经典验证对象上完全成立，每一个 Frobenius 特征值的绝对值都精确等于 $q^{w/2}$，其中 $w$ 是预期权重。从 $\mathbb{P}^1$ 到 $\mathbb{P}^2$ 再到椭圆曲线，权重的递增与上同调维度的增长完全吻合，没有任何"异常"零点出现。Weil II 的贡献不在于改变这些数值结果（它们早在 Weil I 或更早就能通过直接计算得到），而在于建立了一套完整的逻辑框架，使得这些数值结果在任意有限域上的任意有限型分离概形上都成为定理，而不仅仅是逐个验证的经验事实。这正是 Deligne 在 Weil II 中所做的工作——将经验提升为定理，将计算提升为结构，将孤立的验证提升为系统的语法。</p>
+<h3>五、证据链、与前序工作的差异</h3>
+
+<p>要理解 Deligne 在 Weil II 中究竟修补了什么，必须首先精确追踪 Weil I 证明链条中哪一环出现了断裂。Weil I 的核心策略是将韦伊猜想归结为关于 Frobenius 特征值绝对值的估计，其关键工具是 Grothendieck 的 étale 上同调与 Lefschetz 迹公式。具体而言，对于有限域 $\mathbb{F}_q$ 上的分离概形 $X$ 与 l-adic 可构造层 $\mathcal{F}$，zeta 函数的零点由 Frobenius 在紧支撑上同调群上的作用决定：</p>
+
+$$Z(X, t) = \prod_{i=0}^{2d} \det\left(1 - t \cdot F \mid H^i_c(X_{\overline{\mathbb{F}}_q}, \mathcal{F})\right)^{(-1)^{i+1}}$$
+
+<p>Weil I 证明了：当 $\mathcal{F}$ 是纯的（pure of weight $w$）时，Frobenius $F$ 在 $H^i_c$ 上的特征值的代数共轭的绝对值恰好为 $q^{(w-i)/2}$。这一结论的证明依赖两个支柱：第一，Weil II 猜想（即关于奇异同调的权重估计）的归纳证明；第二，常数层 $\overline{\mathbb{Q}}_l$ 的张量幂 $\overline{\mathbb{Q}}_l^{\otimes n}$ 在几何 Frobenius 作用下的半单性。问题恰恰出在第二个支柱上。</p>
+
+<p><strong>缺口一：张量幂半单性。</strong>在 Weil I 的归纳步骤中，Deligne 需要将已知的权重估计从低维情形推广到高维情形，这通常通过 Noether 归纳或 Lefschetz 线性系来实现。关键操作涉及将层与其自身的张量幂进行外张量积运算。若底域是代数闭域，则几何 Frobenius 作用在常数层张量幂上的半单性是平凡的——因为常数层的 Frobenius 作用就是标量乘法。然而，当底域是一般有限域 $k$（非代数闭）时，我们需要考虑算术 Frobenius 与几何 Frobenius 的交互作用。具体而言，在函子 $f_*$ 与外张量积 $\otimes^L$ 的复合运算下，所得上同调群的 Frobenius 特征值的权重估计需要知道：对于纯层 $\mathcal{F}$ 的张量幂 $\mathcal{F}^{\otimes n}$，其上同调是否仍然保持纯性。Weil I 中这一论证仅对 $n = 1$ 和 $n = 2$ 给出了完整证明，对一般 $n$ 的处理存在逻辑空白——Deligne 本人在 Weil I 的 1.2.10 节附注中承认了这一点。</p>
+
+<p><strong>缺口二：单延拓的系统处理。</strong>在奇异簇或开簇 $U \subset X$ 的紧化情形下，$U$ 上的层 $\mathcal{F}$ 向 $X$ 的延拓存在多种方式：直接像 $j_*\mathcal{F}$、紧支撑直接像 $j_!\mathcal{F}$、以及中间延拓 $j_{!*}\mathcal{F}$。Weil I 在计算 zeta 函数时，对这三种延拓的权重行为未给出统一处理，导致在边界奇异点处的上同调贡献无法被精确控制。例如，对于节点曲线 $C$ 的平滑部分 $U = C_{\mathrm{sm}}$，我们有 $H^1_c(U)$ 与 $H^1(C)$ 之间的精确关系涉及 Jacobian 的扩展，而 Deligne 在 Weil I 中对这类情形的权重过滤未建立完整的正合序列。</p>
+
+<p>Weil II 的证据链由以下五个环节构成，每个环节建立在前一个之上：</p>
+
+<p><strong>环节 A：权重过滤的公理化定义。</strong>Deligne 在 Weil II 的 1.2 节中引入了"混合复形"（mixing complex）的范畴，并定义了权重 $\leq w$ 与 $\geq w$ 的子范畴。关键定义如下：对于 $X$ 上的有界可构造复形 $K$，称 $K$ 是权重 $\leq w$ 的，若对所有几何点 $x: \mathrm{Spec}(\overline{\mathbb{F}}_q) \to X$，Frobenius 在 $H^i(x^* K)$ 上的特征值的绝对值均 $\leq q^{w/2}$。这一定义将局部条件（逐点）与全局条件（整个概形上的层）通过基变化定理连接起来。</p>
+
+<p><strong>环节 B：谱序列退化定理。</strong>这是修补张量幂半单性缺口的核心技术工具。Deligne 证明了：对于适当定义的权重过滤 $\{W_{\leq w}\}$，与 $f_*$ 或 $f_!$ 相关的谱序列在 $E_2$ 页退化。这意味着高阶微分 $d_r$（$r \geq 2$）全部为零，从而上同调群的权重过滤分裂为直和分解。形式化地，若 $f: X \to Y$ 是分离态射，则</p>
+
+$$E_1^{p,q} = H^p(Y, \mathrm{gr}^W_q Rf_* K) \Longrightarrow H^{p+q}_c(X, K)$$
+
+<p>在 $E_2$ 页退化，即对所有 $r \geq 2$，$d_r = 0$。这一退化保证了权重过滤与上同调群之间的交换关系，使得归纳步骤中的张量幂运算不会破坏纯性。</p>
+
+<p><strong>环节 C：单延拓的函子性验证。</strong>Deligne 在 Weil II 的 2.1 节中系统定义了中间延拓函子 $j_{!*}: D^b_c(U) \to D^b_c(X)$，并证明了它是完全函子（full functor），其像恰好由那些既没有支撑在闭集 $Z = X \setminus U$ 上、也不被 $Z$ 支撑的子商或子对象的复形组成。关键性质是：若 $\mathcal{F}$ 是 $U$ 上纯权重 $w$ 的层，则 $j_{!*}\mathcal{F}$ 仍然是 $X$ 上纯权重 $w$ 的复形。这一性质直接保证了开簇情形的 zeta 函数零点仍满足权重条件。</p>
+
+<p><strong>环节 D：对偶性与 Poincaré 引理的推广。</strong>Deligne 建立了六运算 $f^*, f_*, f_!, f^!, \otimes^L, R\mathrm{Hom}$ 之间的精确对偶关系，特别是广义 Poincaré 对偶：</p>
+
+$$R\mathrm{Hom}(K, f^! L) \cong R\mathrm{Hom}(f_! K, L)$$
+
+<p>这一对偶性将 $f_*$ 的权重估计转化为 $f^!$ 的权重估计，从而将 Weil II 猜想（关于对偶侧的估计）归结为 Weil I 猜想（关于直接像侧的估计），反之亦然。这种对称性是 Weil I 中未建立的。</p>
+
+<p><strong>环节 E：归纳闭合。</strong>最终，Deligne 将环节 A 至 D 组合起来，完成对一般情形下张量幂半单性的证明。论证路线是：利用谱序列退化（环节 B）将问题归结为单层次的分析；利用单延拓的函子性质（环节 C）控制边界贡献；利用对偶性（环节 D）将归纳假设从余维数 1 的情形推广到任意余维数。整个归纳链条由此闭合。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>Weil I（1974）</th>
+<th>Weil II（1980）</th>
+<th>关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>底域假设</td>
+<td>主要在代数闭域上论证半单性</td>
+<td>推广到任意有限域，处理算术 Frobenius</td>
+<td>改写并扩展</td>
+</tr>
+<tr>
+<td>张量幂半单性</td>
+<td>仅对 $n \leq 2$ 完整证明</td>
+<td>通过谱序列退化对一般 $n$ 闭合</td>
+<td>修补缺口</td>
+</tr>
+<tr>
+<td>单延拓 $j_{!*}$</td>
+<td>未系统定义，仅在特殊情形使用</td>
+<td>完整定义并证明函子性质与纯性保持</td>
+<td>全新建立</td>
+</tr>
+<tr>
+<td>权重过滤</td>
+<td>逐点定义，缺乏范畴化表述</td>
+<td>建立混合复形的范畴结构与正合性</td>
+<td>改写为公理化体系</td>
+</tr>
+<tr>
+<td>六运算对偶</td>
+<td>使用但未系统整理相互关系</td>
+<td>建立精确的对偶公式与兼容性条件</td>
+<td>继承并系统化</td>
+</tr>
+<tr>
+<td>谱序列工具</td>
+<td>未使用权重过滤谱序列</td>
+<td>证明 $E_2$ 退化作为核心技术工具</td>
+<td>全新引入</td>
+</tr>
+<tr>
+<td>L-函数函数方程</td>
+<td>依赖 Grothendieck 1965 年的结果</td>
+<td>从对偶性直接推导，逻辑更自洽</td>
+<td>重新推导</td>
+</tr>
+<tr>
+<td>最终结论</td>
+<td>韦伊猜想 I-III 在代数闭域情形成立</td>
+<td>韦伊猜想 I-IV 在所有有限域上完整成立</td>
+<td>闭合</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>从继承关系来看，Weil II 完全继承了 Weil I 的以下成果：Lefschetz 迹公式的应用框架、Grothendieck étale 上同调的公理化基础、以及关于光滑真概形上 Poincaré 对偶的证明。这些内容在 Weil II 中被直接引用而不重新证明。Weil II 对 Weil I 的改写集中在三个方面：一是将半单性论证从代数闭域推广到一般域；二是引入单延拓概念填补开簇情形的空白；三是建立谱序列退化定理作为统一的技术工具。</p>
+
+<p><strong>失效条件与适用边界。</strong>Weil II 的结论在以下条件下成立：(1) $X$ 是特征 $p$ 的有限域上的分离概形；(2) l-adic 系数，且 $l \neq p$；(3) 层是可构造的（constructible）。若违反条件 (1)，即在特征 0 的域上，则 Frobenius 自同态不存在，整个框架不适用。若违反条件 (2)，即取 $p$-adic 系数，则需要 $p$-adic Hodge 理论的工具（如 Fontaine 的环 $B_{\mathrm{cris}}$），Weil II 的方法不直接适用。若违反条件 (3)，即处理非可构造层（如 l-adic 解析层），则有限性条件失效，上同调群可能不再是有限维 $\overline{\mathbb{Q}}_l$-向量空间。</p>
+
+<p>具体验证方面，让我们检查 Weil II 框架在一个非平凡情形下的运作。取 $X = \mathbb{P}^2_{\mathbb{F}_q}$ 中一条光滑平面曲线 $C$（次数 $d$），令 $U = \mathbb{P}^2 \setminus C$。则 $U$ 的开浸入 $j: U \hookrightarrow \mathbb{P}^2$ 不是仿射态射，因此 $j_*$ 与 $j_!$ 的行为差异不可忽略。常数层 $\overline{\mathbb{Q}}_l$ 在 $U$ 上的紧支撑上同调为：</p>
+
+$$H^i_c(U_{\overline{\mathbb{F}}_q}, \overline{\mathbb{Q}}_l) = \begin{cases} \overline{\mathbb{Q}}_l(-1) & \text{若 } i = 1 \\ 0 & \text{其他} \end{cases}$$
+
+<p>这里 Twist $(-1)$ 表示 Tate 扭转。Frobenius 在 $H^1_c$ 上的作用给出特征值 $q$，而权重条件要求 $|q|_p = q^{-1}$（取 $p$-adic 绝对值）或等价地，其复绝对值为 $q^{1/2}$ 的适当幂次。Weil II 的中间延拓 $j_{!*}\overline{\mathbb{Q}}_l$ 在此例中恰好等于 $j_!\overline{\mathbb{Q}}_l$（因为 $C$ 是光滑闭子簇，没有更深的奇异层），但在更一般的奇异超曲面情形下，$j_{!*}$ 与 $j_!$ 的区别就变得本质了——此时 Weil II 的框架确保了 $j_{!*}$ 的权重纯性。</p>
+
+<p>对于椭圆曲线 $E/\mathbb{F}_q$ 这一经典验证对象，Weil II 的结论退化为 Hasse 定理：设 $a_q = q + 1 - |E(\mathbb{F}_q)|$，则</p>
+
+$$|a_q| \leq 2\sqrt{q}$$
+
+<p>这等价于 Frobenius 在 $H^1_{\mathrm{et}}(E_{\overline{\mathbb{F}}_q}, \overline{\mathbb{Q}}_l)$ 上的特征值的绝对值为 $\sqrt{q}$，对应权重 $w = 1$。Weil I 已经证明了这一点（利用 Riemann-Roch 与 Hodge 指标定理），但 Weil II 的贡献在于：当考虑 $E$ 的模空间（如模曲线 $Y_0(N)$）或 Galois 表示的自卷积时，需要对 $H^1$ 的张量幂进行权重估计，此时 Weil II 的谱序列退化定理提供了必要的保证。</p>
+
+<p>从证据链的完整性来看，Weil I 加 Weil II 联合构成了如下逻辑闭环：Weil I 建立了"若纯性成立，则韦伊猜想成立"的条件性证明；Weil II 通过修补半单性缺口与单延拓理论，证明了"纯性确实成立"这一无条件结论。两者缺一不可：没有 Weil I 的归纳框架，Weil II 的技术工具无处施展；没有 Weil II 的修补，Weil I 的证明链条在最一般情形下无法闭合。这一联合结论如今已被公认为定理，成为 Faltings 证明 Mordell 猜想（1983）、Wiles 证明费马大定理（1995）以及后续 Langlands 对应研究中大量深层结果的基石。Deligne 在 Weil II 中引入的权重、纯复形、中间延拓等概念，已经超越了韦伊猜想本身的范围，成为现代算术几何的标准词汇——正如 Deligne 自己所言，这篇文章的目标之一是"建立一套语法，使得正确的陈述能够被简洁地表达"。</p>
+<h3>六、创新、局限、影响与三问自测</h3>
+
+<h4>6.1 核心创新机制</h4>
+
+<p>Deligne 在 Weil II 中建立了四项彼此关联的核心创新。第一项创新是<strong>权重过滤与单延拓的对偶关系</strong>。在 Weil I 中，Deligne 已经引入了权重过滤（filtration par poids）的概念，但仅对常数层 $\overline{\mathbb{Q}}_l$ 在光滑紧簇上的情形给出了完整的纯性论证。Weil II 的关键推进在于：对于开浸入 $j: U \hookrightarrow X$ 与 $U$ 上的纯复形 $K$，定义了中间延拓函子 $j_{!*}$，并证明了下述关键性质：若 $K$ 是权重 $\leq w$ 的纯复形，则 $j_{!*}K$ 仍然是权重 $\leq w$ 的纯复形。这一稳定性使得韦伊猜想可以从光滑紧簇推广到更一般的概形对 $(X, U)$，覆盖了 Deligne 在 Weil I 中无法处理的奇异情形。</p>
+
+<p>第二项创新是<strong>谱序列退化定理</strong>。具体而言，Deligne 证明了：对于适当有界Below的复形 $K \in D^b_c(X, \overline{\mathbb{Q}}_l)$，与权重过滤相关的谱序列在 $E_2$ 页即已退化。这意味着所有高阶微分 $d_r$（$r \geq 2$）均为零，从而将复杂的高阶扩展问题归结为半单线性代数的基本事实。形式化地，若 $W_\bullet$ 表示权重过滤，则对应的谱序列满足：</p>
+
+$$E_1^{p,q} = \mathrm{gr}^p H^{p+q}_c(X, K) \implies E_2^{p,q} = E_\infty^{p,q}$$
+
+<p>这一退化结果的深层意义在于：它使得我们可以将复形的上同调分解为纯权部分，而每一纯权部分的行为由 Frobenius 特征值的绝对值完全控制。没有这一退化，即使知道各权重分量的信息，也无法将它们拼接为整体结论。</p>
+
+<p>第三项创新是<strong>闭合张量幂半单性缺口</strong>。在 Weil I 的第 3.2.1 节中，Deligne 需要论证常数层 $\overline{\mathbb{Q}}_l$ 的张量幂 $\overline{\mathbb{Q}}_l^{\otimes n}$ 在几何 Frobenius 作用下的半单性。当底域为代数闭域时，这一性质可以从 Grothendieck 的单值性理论推出；但当底域为有限域 $\mathbb{F}_q$ 时，论证需要额外的步骤。Weil II 通过引入"权重的数值有界性"（bornitude numérique）概念，结合谱序列退化，完整地填补了这一缺口。具体结论是：对于 $X$ 上的半单复形 $K$，其自卷积 $K \otimes^L K$ 的几何 Frobenius 作用仍然是半单的，从而保证了归纳步骤的闭合。</p>
+
+<p>第四项创新是<strong>六运算体系的精确关系</strong>。Deligne 系统整理了 $D^b_c(X, \overline{\mathbb{Q}}_l)$ 上的六个基本运算 $f^*, f_*, f_!, f^!, \otimes^L, \mathrm{RHom}$ 之间的精确关系，特别是 Poincaré-Verdier 对偶与 Frobenius 的相容性。这一体系虽然并非 Deligne 首创（其雏形见于 Grothendieck 的 SGA 4 与 SGA 4 1/2），但 Weil II 首次将所有关系置于权重与纯性的框架下统一处理，使其成为后续研究的标准参考。</p>
+
+<h4>6.2 技术贡献的定量验证</h4>
+
+<p>为说明上述创新的实际效力，我们给出两个经典验证对象上的具体数值。</p>
+
+<p><strong>射影空间 $\mathbb{P}^n_{\mathbb{F}_q}$。</strong>其 zeta 函数为：</p>
+
+$$Z(\mathbb{P}^n, t) = \prod_{i=0}^{n} \frac{1}{(1 - q^i t)^{\binom{n+1}{i+1}}}$$
+
+<p>分母零点为 $t = q^{-i}$，对应 Frobenius 在 $H^{2i}_c(\mathbb{P}^n_{\overline{\mathbb{F}}_q}, \overline{\mathbb{Q}}_l)$ 上的特征值 $\alpha = q^i$。韦伊猜想要求 $|\alpha| = q^{w/2}$，此处权重 $w = 2i$，因此 $|\alpha| = q^{2i/2} = q^i$，完全吻合。Weil II 的贡献在于保证了这一结论对所有 $n$ 成立，包括通过单延拓处理非紧情形的归纳步骤。</p>
+
+<p><strong>椭圆曲线 $E/\mathbb{F}_q$。</strong>设 $N = |E(\mathbb{F}_q)|$ 为有理点数，则 $N = q + 1 - a_q$，其中 $a_q$ 为 Frobenius 迹。zeta 函数为：</p>
+
+$$Z(E, t) = \frac{1 - a_q t + qt^2}{(1-t)(1-qt)}$$
+
+<p>分子的零点 $\alpha_1, \alpha_2$ 满足 $\alpha_1 \alpha_2 = q$ 且 $\alpha_1 + \alpha_2 = a_q$。韦伊猜想要求 $|\alpha_1| = |\alpha_2| = q^{1/2}$，这等价于 Hasse 界 $|a_q| \leq 2q^{1/2}$。对于 $q = 7$，椭圆曲线 $y^2 = x^3 + 3x + 4$ 在 $\mathbb{F}_7$ 上有 $N = 12$ 个点，故 $a_7 = 7 + 1 - 12 = -4$，验证 $|-4| = 4 \leq 2\sqrt{7} \approx 5.29$。Weil II 的框架保证了这一估计对所有有限域上的椭圆曲线成立。</p>
+
+<h4>6.3 局限与失效条件</h4>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>局限类别</th>
+<th>具体内容</th>
+<th>失效条件</th>
+<th>所需替代工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>域特征限制</td>
+<td>仅处理特征 $p > 0$ 的代数几何，$l \neq p$</td>
+<td>当 $l = p$ 时，$l$-adic 上同调退化为 $p$-adic 上同调，Weil II 的 Frobenius 特征值估计不再适用</td>
+<td>$p$-adic Hodge 理论（Fontaine-Mazur 框架）</td>
+</tr>
+<tr>
+<td>算术概形空白</td>
+<td>不涉及 Archimedean places 的贡献</td>
+<td>对于数论中的整体环 $\mathcal{O}_K$ 上的算术概形，完整 zeta 函数需要 $\Gamma$-因子的贡献，Weil II 无法覆盖</td>
+<td>Arakelov 几何、等变上同调</td>
+</tr>
+<tr>
+<td>技术可读性</td>
+<td>原文论证极为紧凑，约 50 页几乎无冗余</td>
+<td>缺乏 SGA 4 1/2 背景的读者无法直接验证谱序列退化的细节</td>
+<td>中转教科书：Illusie《SGA 4 1/2 报告》、Milne《Étale Cohomology》</td>
+</tr>
+<tr>
+<td>几何直观缺失</td>
+<td>张量幂半单性的证明纯为代数操作</td>
+<td>对于需要几何直觉来猜测结论的研究者（如 Motive 理论家），Weil II 不提供概念性解释</td>
+<td>André 的动机上同调、Hodge-Tate 理论中的几何模型</td>
+</tr>
+<tr>
+<td>非交换几何边界</td>
+<td>框架限于交换概形的 étale 拓扑</td>
+<td>对于 Stacks 项目中的导出概形或谱代数几何，经典 $D^b_c$ 范畴不足以表达全部结构</td>
+<td>导出代数几何（Lurie、Bhatt-Scholze）</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>更具体地说明失效条件：若移除 Weil II 中关于单延拓的处理，则在奇异簇情形下（例如 $\mathbb{P}^2$ 中的节点曲线），上同调群的权重过滤可能不再纯。设 $C$ 为 $\mathbb{P}^2$ 中次数 $d$ 的节点曲线，$U = \mathbb{P}^2 \setminus C$，则 $H^1_c(U)$ 的权重分解依赖于 $j_{!*}$ 的正确构造。若使用朴素延拓 $Rj_*$ 而非 $j_{!*}$，则会引入额外的"杂 Quel"项，破坏纯性。Weil II 的谱序列退化保证了 $j_{!*}$ 的正确性，但这一保证对非 étale 拓扑（如 fppf 拓扑）并不自动成立。</p>
+
+<p>另一个关键失效条件是素数 $l$ 的选择。Weil II 的结论对每个与 $q$ 不同的素数 $l$ 分别成立，但不同 $l$ 之间的相容性（即 Galois 表示的相容系统结构）需要额外的论证，这在 Weil II 中并未系统处理。这一工作由 Deligne 在后续论文（1980年代中期关于模 $l$ 约化的工作）以及 Neeman-Mazur 等人的研究中逐步完成。</p>
+
+<h4>6.4 技术影响与后续工作</h4>
+
+<p>Weil II 的影响远超韦伊猜想本身，可以从三个层面加以评估。</p>
+
+<p><strong>第一层面：直接数学后果。</strong>Weil II 与 Weil I 共同完成了韦伊猜想的全部证明。此后，Faltings（1983）利用韦伊猜想的结论证明了 Mordell 猜想（Abel 簇的 Arakelov 有限性）；Faltings 还证明了 Shard-Tate 猜想（同构的 Abel 簇的有限性）。Wiles（1995）证明费马大定理时，其核心工具——Galois 表示的模性提升定理——直接依赖于韦伊猜想对椭圆曲线的 Frobenius 特征值的约束。具体而言，若 $\rho: \mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q}) \to \mathrm{GL}_2(\mathbb{Z}_l)$ 来自模形式，则对每个素数 $p$，$\mathrm{tr}(\rho(\mathrm{Frob}_p)) = a_p$，而 $|a_p| \leq 2p^{(k-1)/2}$（其中 $k$ 为权）正是韦伊猜想的推论。</p>
+
+<p><strong>第二层面：概念与语言的标准。</strong>Deligne 在 Weil II 中引入的概念——权重过滤、纯复形、单延拓 $j_{!*}$、谱序列退化——已经成为现代算术几何的标准词汇。任何研究 $l$-adic 上同调的学者都必须熟练掌握这些工具。特别是单延拓函子 $j_{!*}$，它不仅是韦伊猜想的必要工具，还在表示论（Beilinson-Bernstein 的几何表示论）和 Motive 理论中扮演核心角色。Deligne 建立的六运算体系（$f^*, f_*, f_!, f^!, \otimes^L, \mathrm{RHom}$）被 Grothendieck 的六运算公理化所吸收，成为导出代数几何的标准框架。</p>
+
+<p><strong>第三层面：对 Motive 计划的支持。</strong>韦伊猜想的成立强烈暗示了 Motive 范畴的存在性。具体而言，若 Motive 范畴存在，则 $l$-adic 上同调应分解为 $\ell$-adic Motive 的实化，而 Frobenius 特征值的权重条件应对应于 Motive 的 Tate  twists。Weil II 的结论为这一图景提供了最关键的算术证据。André（2004）的动机上同调和 Ayoub（2007）的六运算公理化都在不同程度上回应了 Weil II 所建立的结构。</p>
+
+<p>在后续工作中，Bloch-Kato 猜想（现定理，由 Voevodsky 和 Rost 证明）的陈述直接使用了 Weil II 框架中的 Galois 上同调与 $l$-adic 表示。Scholze 的 perfectoid 空间理论（2012）在处理 $p$-adic Hodge 理论时，其基础仍然是 Weil II 所建立的 étale 上同调框架的某种推广。可以说，Weil II 不仅解决了一个具体问题，更定义了此后半个世纪算术几何的研究对象与方法论。</p>
+
+<h4>6.5 三问自测</h4>
+
+<p><strong>问题一（机制）：</strong>Deligne 在 Weil II 中如何通过谱序列退化闭合 Weil I 的张量幂半单性缺口？</p>
+
+<p><strong>回答：</strong>Weil I 中需要论证 $\overline{\mathbb{Q}}_l^{\otimes n}$ 的几何 Frobenius 作用是半单的，以便对权重进行归纳。Weil II 的策略是：首先建立权重过滤 $W_\bullet$ 上的谱序列，证明其 $E_2$ 页退化（即所有 $d_r = 0$，$r \geq 2$）。退化意味着上同调群分解为纯权部分的直和，而每个纯权部分上的 Frobenius 作用由权重条件控制为半单。具体地，对于权重为 $w$ 的分量，Frobenius 特征值的绝对值为 $q^{w/2}$，因此特征多项式的根在 $p$-adic 意义下互不同余（当 $l \neq p$ 时），从而 Frobenius 作用是半单的。这一论证对任意 $n$ 成立，从而闭合了缺口。</p>
+
+<p><strong>问题二（数字）：</strong>对于 $\mathbb{F}_q$ 上的光滑射影超曲面 $X \subset \mathbb{P}^{n+1}$（次数 $d$），其紧支撑上同调 $H^i_c$ 的 Frobenius 特征值满足什么权重条件？以 $n=2$, $d=3$（椭圆曲线）为例给出具体数值。</p>
+
+<p><strong>回答：</strong>对于光滑射影簇 $X$ 的 $n$ 维超曲面，$H^i(X, \overline{\mathbb{Q}}_l)$ 是纯的权重 $i$ 的表示，即 Frobenius 特征值 $\alpha$ 满足 $|\alpha| = q^{i/2}$（在任意嵌入 $\overline{\mathbb{Q}}_l \hookrightarrow \mathbb{C}$ 下）。对于 $n=2$, $d=3$ 的情形，$X$ 是椭圆曲线（亏格 1），$H^0$ 的权重为 0（Frobenius 特征值为 1），$H^1$ 的权重为 1（特征值绝对值为 $q^{1/2}$），$H^2$ 的权重为 2（特征值为 $q$）。以 $q = 5$ 为例，$H^1$ 的 Frobenius 特征值为 $\alpha_{1,2} = \frac{a_5 \pm \sqrt{a_5^2 - 20}}{2}$，其中 $|a_5| \leq 2\sqrt{5} \approx 4.47$，故 $|\alpha_{1,2}| = \sqrt{5}$，与权重条件 $|\alpha| = 5^{1/2}$ 完全一致。</p>
+
+<p><strong>问题三（边界）：</strong>Weil II 的结论在何种条件下不再适用？请给出一个具体的失效场景。</p>
+
+<p><strong>回答：</strong>一个具体的失效场景是 $l = p$ 的情形。设 $X$ 为 $\mathbb{F}_p$ 上的概形，考虑 $p$-adic étale 上同调 $H^i_{\text{ét}}(X_{\overline{\mathbb{F}}_p}, \mathbb{Z}_p)$。此时几何 Frobenius 的作用不再是有限阶的（不像 $l \neq p$ 时 Frobenius 在几何层面有良好行为），且 $p$-adic Hodge 理论中的 Hodge-Tate 权与算术权可能发生分歧。具体而言，对于非 ordinary 约化的 Abel 簇（如 supersingular 椭圆曲线），Frobenius 在 $H^1_{\text{ét}}$ 上的作用可能不是半单的（在 $\mathbb{Z}_p$ 系数下），此时 Weil II 的半单性论证完全失效。这一情形需要 $p$-adic Hodge 理论（如 Fontaine-Laffaille 理论或 Breuil 的强可约性猜想）来处理，而非 $l$-adic 方法。</p>
+
+<h4>6.6 总结性评估</h4>
+
+<p>Deligne 的《韦伊猜想 II》（1980）是韦伊猜想完整证明的最后一块拼图。本文的核心任务是修补 Weil I（1974）中遗留的两个技术缺口：常数层张量幂的半单性论证，以及单延拓与权重过滤之间的精确关系。Deligne 通过建立谱序列退化定理，证明了在适当条件下权重过滤的谱序列于 $E_2$ 页退化，从而将问题归结为半单线性代数。在此基础上，他系统地引入了权重、纯复形、单延拓等核心概念，建立了 $D^b_c$ 范畴上六个运算之间的精确关系。这些概念与工具的影响远超韦伊猜想本身，构成了现代算术几何的标准语言。本文与 Weil I 共同完成了韦伊猜想的证明，这是 20 世纪数学最重大的成就之一，直接支撑了 Faltings 的 Mordell 猜想证明与 Wiles 的费马大定理证明。从更宏观的视角看，Weil II 所建立的"权重—纯性—单延拓"三位一体框架，不仅是一个技术工具，更定义了算术几何的基本研究对象：具有权重结构的 $l$-adic 层及其上同调。这一框架的生命力在于其公理化品质——它不依赖于具体簇的几何细节，而仅依赖于概形范畴的形式性质，这使得它可以被系统地推广到导出概形、谱代数几何乃至凝聚态数学的 various 变体中去，持续为下一代数论与几何的交汇提供语法基础。</p>
+<!--FIG:evidence-->

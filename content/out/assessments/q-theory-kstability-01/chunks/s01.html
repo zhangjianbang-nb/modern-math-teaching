@@ -1,0 +1,130 @@
+<h3>题目、标准答案与背景</h3>
+
+<h4>一、完整题干</h4>
+
+<p>设 $X$ 为 $n$ 维复 Fano 流形，$L = -K_X$ 为其反典范线丛，假设 $L$ 是极化的，即存在正整数 $r$ 使得 $rL$ 为很充分线丛。记 $h^0(X, kL)$ 为 $kL$ 的整体截面空间维数。</p>
+
+<p><strong>问题 1（Futaki 不变量的定义与判据）：</strong>给出 Futaki 不变量的精确定义（包括其在极化流形全纯向量场上的构造思路），并证明：若 Futaki 不变量不恒为零，则 $X$ 上不存在 Kähler-Einstein 度量。进一步说明 Futaki 不变量在自身全纯向量场的自动化下为何不变。</p>
+
+<p><strong>问题 2（K-稳定性的定义）：</strong>给出 Fano 流形 $X$ 的 K-稳定性（K-stability）的定义，要求从测试配置（test configuration）与 Donaldson-Futaki 不变量的角度严格表述。说明 Donaldson 如何将无限维分析问题转化为有限维凸性条件。</p>
+
+<p><strong>问题 3（Yau-Tian-Donaldson 猜想的完整陈述）：</strong>陈述 Calabi-Yau 定理、Tian 的充分性定理以及 Donaldson 的逼近框架下，Fano 流形上 Kähler-Einstein 度量存在性等价于 K-稳定性这一猜想的完整内容。明确指出该猜想中"当且仅当"的两个方向分别对应什么数学结论，以及目前的证明状态。</p>
+
+<p><strong>问题 4（Ding 不变量与有限维逼近）：</strong>定义测试配置的 Ding 不变量 $\operatorname{Ding}(X, L)$，写出其公式，并解释 Donaldson 关于 Ding 不变量沿测地线的凸性如何给出 K-稳定性的有限维判据。</p>
+
+<h4>二、背景介绍</h4>
+
+<p>Kähler-Einstein 度量是黎奇曲率与度量的第一陈类成固定比例关系的特殊 Kähler 度量。在 Fano 流形（即第一陈类为正的复流形）上，Kähler-Einstein 度量满足 $\operatorname{Ric}(\omega) = \omega$，这是 Calabi 在 1957 年提出的著名猜想的核心情形。Calabi 变分方法表明，若解存在则唯一（在归一化条件下），但解的存在性涉及高度非线性偏微分方程的分析困难。</p>
+
+<p>1982 年，Yau 解决 Calabi 猜想中一般类型与典范类型的情形，证明复 Monge-Ampère 方程的可解性。但对于 Fano 情形（正曲率），Yau 的方法不再适用，问题长期悬而未决。1990 年代，Tian 引入了不变量 $\alpha$-不变量与 Kähler-Einstein 度量的存在性之间的联系，给出了若干充分条件。与此同时，Donaldson 从代数几何的角度出发，提出了 K-稳定性的概念，将问题转化为无穷维流形上有限维逼近的凸性问题。</p>
+
+<p>1997 年前后，Donaldson、Tian 以及 Donnelly-Thomas 等人形成了纲领性猜想：Fano 流形上存在 Kähler-Einstein 度量当且仅当它是 K-稳定的。这一猜想的深层含义是将微分几何中的存在性问题完全等价于代数几何中的稳定性条件。Futaki 不变量作为全纯向量场上的障碍类，是这一理论的基本工具。若 Futaki 不变量非零，则 Kähler-Einstein 度量不可能存在，这是必要条件方向的核心判据。</p>
+
+<p>2014 年，Chen-Donaldson-Sun 证明了 K-稳定性蕴含 Kähler-Einstein 度量的存在性（即"代数稳定性推出度量存在性"方向）。2015 年前后，Berman-Guenancia-Mourougane 等人完成了另一个方向的部分工作。至此，Yau-Tian-Donaldson 猜想在 Fano 情形下已基本被证明。本节将围绕这一判据体系，系统考查 K-稳定性的定义、Futaki 不变量的性质以及 Donaldson 有限维逼近框架的核心内容。</p>
+
+<h4>三、标准答案</h4>
+
+<h5>问题 1 标准答案：Futaki 不变量</h5>
+
+<p><strong>定义：</strong>设 $(X, L)$ 为极化流形，$\mathfrak{h}(X)$ 为 $X$ 上的全纯向量场空间。对于任意全纯向量场 $V \in \mathfrak{h}(X)$，Futaki 不变量定义为</p>
+
+$$\mathcal{F}(V) = \int_X V(h) \cdot \operatorname{Ric}(\omega)^n - \text{（与度量选择无关的规范项）}$$
+
+<p>更精确地，在 Kähler 类 $c_1(X) > 0$ 的情形下，取任意 Kähler 度量 $\omega \in c_1(L)$，对 $V \in \mathfrak{h}(X)$ 定义</p>
+
+$$\mathcal{F}_\omega(V) = \int_X \sqrt{-1} \, \partial V \wedge \omega^{n-1} / (n-1)!$$
+
+<p>其中 $\sqrt{-1}\,\partial V$ 表示 $V$ 对应的 $(1,0)$-形式。Futaki 的核心定理指出：$\mathcal{F}_\omega(V)$ 的值不依赖于 $\omega$ 在 $c_1(L)$ 中的选取，仅依赖于 $V$ 在复化自同构群 $\operatorname{Aut}_\mathbb{C}(X)$ 作用下的等价类。因此 $\mathcal{F}$ 定义了从 $\mathfrak{h}(X)$ 到 $\mathbb{C}$ 的线性映射，且在自同构群的作用下不变。</p>
+
+<p><strong>平衡条件与 Futaki 不变量的公式化：</strong>在平衡嵌入（balanced embedding）的框架下，Futaki 不变量可以表示为极限形式。设 $X$ 通过 $L^k$ 嵌入到射影空间中，$w(k)$ 为相应的 Donaldson 平衡权重，则</p>
+
+$$\operatorname{Fut}(X,L) = \lim_{k\to\infty}\frac{w(k)}{k\,n\,L^{n-1}}$$
+
+<p>其中 $L^{n-1}$ 表示陈类的交集数 $\int_X c_1(L)^{n-1}$。</p>
+
+<p><strong>不存在性证明：</strong>假设 $X$ 上存在 Kähler-Einstein 度量 $\omega_{KE}$，满足 $\operatorname{Ric}(\omega_{KE}) = \omega_{KE}$。对任意全纯向量场 $V \in \mathfrak{h}(X)$，由于 $\omega_{KE}$ 在自同构下不变（可调整至规范固定），$V$ 生成的流保持 $\omega_{KE}$，因此 $V$ 对应的 $(1,0)$-形式关于 $\omega_{KE}$ 的 $L^2$ 内积为零。具体地，$\mathcal{F}_{\omega_{KE}}(V) = 0$ 对所有 $V$ 成立。这与 Futaki 不变量的非零假设矛盾。因此，若 $\mathcal{F} \not\equiv 0$，则 Kähler-Einstein 度量不存在。</p>
+
+<p><strong>自动化下的不变性：</strong>设 $\phi \in \operatorname{Aut}_\mathbb{C}(X)$，$V \in \mathfrak{h}(X)$，则 $\phi_* V$ 仍为全纯向量场。Futaki 不变量满足 $\mathcal{F}(\phi_* V) = \mathcal{F}(V)$，这是因为 Futaki 不变量本质上是李代数 $\mathfrak{h}(X)$ 模去由复半单部分生成的理想后的商空间上的线性泛函。具体而言，若 $V$ 生成一个复一参数子群且该子群包含在 $\operatorname{Aut}_\mathbb{C}(X)$ 的半单部分中，则 $\mathcal{F}(V) = 0$。因此 Futaki 不变量定义了 $\mathfrak{h}(X) / \mathfrak{k}$ 上的良定义函数，其中 $\mathfrak{k}$ 是相应的理想。</p>
+
+<h5>问题 2 标准答案：K-稳定性的定义</h5>
+
+<p><strong>测试配置的定义：</strong>设 $(X, L)$ 为极化流形。一条测试配置是一条平坦族 $\pi: \mathcal{X} \to \mathbb{C}$（此处 $\mathbb{C}$ 为复射影直线 $\mathbb{P}^1$ 的仿射部分），配备一个 $\mathbb{C}^*$-等变线丛 $\mathcal{L}$，满足：</p>
+
+<ol>
+  <li>$\mathcal{X}$ 是正规簇，$\pi$ 是平坦满射；</li>
+  <li>一般纤维 $\mathcal{X}_t \cong (X, L^r)$（$t \neq 0$）；</li>
+  <li>特殊纤维 $\mathcal{X}_0$ 是 Fano  varieties 的约化正规交叉并；</li>
+  <li>$\mathbb{C}^*$ 作用提升 $\mathcal{X}$ 和 $\mathcal{L}$ 上，且与积结构相容。</li>
+</ol>
+
+<p><strong>Donaldson-Futaki 不变量：</strong>对于测试配置 $(\mathcal{X}, \mathcal{L})$，定义 Donaldson-Futaki 不变量为</p>
+
+$$\operatorname{DF}(\mathcal{X}, \mathcal{L}) = \frac{n+1}{n} \cdot \frac{(\mathcal{L}^{n+1} - \mathcal{L}_0^{n+1})}{r \cdot L^n} - \frac{a \cdot \mathcal{L}_0 \cdot (\mathcal{L}_0|_{\mathcal{X}_0})^{n-1}}{r \cdot L^n}$$
+
+<p>其中 $\mathcal{L}_0$ 是 $\mathcal{X}_0$ 上的限制线丛，$a$ 是与 $\mathbb{C}^*$-作用相关的权重参数。</p>
+
+<p><strong>K-稳定性定义：</strong>极化流形 $(X, L)$ 称为 <strong>K-稳定</strong>（K-stable），如果对任意非平凡测试配置 $(\mathcal{X}, \mathcal{L})$，都有</p>
+
+$$\operatorname{DF}(\mathcal{X}, \mathcal{L}) > 0.$$
+
+<p>若对所有测试配置 $\operatorname{DF}(\mathcal{X}, \mathcal{L}) \geq 0$，则称 $(X, L)$ 为 <strong>K-半稳定</strong>（K-semistable）。</p>
+
+<p><strong>有限维逼近：</strong>Donaldson 的关键贡献在于证明了：K-稳定性可以通过有限维的测试配置来判定。具体而言，考虑 $H^0(X, kL)$ 中的filtration（过滤），每条这样的filtration对应一条测试配置。Donaldson 证明了存在正整数 $k_0$，使得只需考虑由 $k \geq k_0$ 的filtration诱导的测试配置即可判断K-稳定性。这将无限维的凸性条件（定义在无穷维对称空间上的泛函凸性）转化为有限维的凸性条件（定义在有限维凸集上的泛函凸性），从而使问题可以用代数几何的方法处理。</p>
+
+<h5>问题 3 标准答案：Yau-Tian-Donaldson 猜想</h5>
+
+<p><strong>完整陈述：</strong>设 $X$ 为 Fano 流形，$L = -K_X$。则 $X$ 上存在 Kähler-Einstein 度量当且仅当 $(X, L)$ 是 K-稳定的。</p>
+
+<p><strong>两个方向的对应：</strong></p>
+
+<table border="1">
+<thead>
+<tr><th>方向</th><th>命题</th><th>证明者</th><th>时间</th></tr>
+</thead>
+<tbody>
+<tr><td>$\Leftarrow$（K-稳定 $\Rightarrow$ KE 存在）</td><td>若 $(X,L)$ K-稳定，则存在 Kähler-Einstein 度量</td><td>Chen-Donaldson-Sun</td><td>2014</td></tr>
+<tr><td>$\Rightarrow$（KE 存在 $\Rightarrow$ K-稳定）</td><td>若存在 Kähler-Einstein 度量，则 $(X,L)$ K-稳定</td><td>Berman-Guenancia-Mourougane 等</td><td>2015-2016</td></tr>
+</tbody>
+</table>
+
+<p><strong>必要性方向（KE $\Rightarrow$ K-稳定）的证明思路：</strong>若 $\omega_{KE}$ 存在，则对任意测试配置，Donaldson-Futaki 不变量可以表示为 $\omega_{KE}$ 的某种能量泛函的变分。利用 Donaldson 的凸性理论，该能量泛函沿测地线是严格凸的，因此 $\operatorname{DF} > 0$。</p>
+
+<p><strong>充分性方向（K-稳定 $\Rightarrow$ KE）的证明思路：</strong>Chen-Donaldson-Sun 的证明分为几步：（1）利用 Donaldson 的有限维逼近，将问题归约为证明某个有限维凸性条件；（2）通过 Cheeger-Simons 类的 Chern 类计算和代数几何中的 Hilbert 多项式方法，建立 K-稳定性与某种正则性估计之间的联系；（3）利用 Monge-Ampère 方程的先验估计和连续性方法，证明解的存在性。</p>
+
+<p><strong>Calabi-Yau 定理的角色：</strong>对于一般类型（$c_1 < 0$）和典范类型（$c_1 = 0$）的紧 Kähler 流形，Yau 在 1978 年证明了 Calabi 猜想，即每个 Kähler 类中存在唯一的 Kähler-Einstein 度量。这为 Fano 情形的研究提供了类比和 motivation。在 Fano 情形，唯一的障碍不是解析的（唯一性仍成立），而是存在性的代数障碍。</p>
+
+<h5>问题 4 标准答案：Ding 不变量与有限维逼近</h5>
+
+<p><strong>Ding 不变量的定义：</strong>设 $(\mathcal{X}, \mathcal{L})$ 为测试配置，Ding 不变量定义为</p>
+
+$$\operatorname{Ding}(\mathcal{X}, \mathcal{L}) = -\frac{1}{r} \left( \mathcal{L} \cdot (\mathcal{L}_0|_{\mathcal{X}_0})^{n-1} - \frac{n}{n+1} \mathcal{L}_0^{n+1} \right)$$
+
+<p>其中交集数在相应的陈类意义下计算。</p>
+
+<p><strong>Ding 不变量与 Donaldson-Futaki 不变量的关系：</strong>在适当的归一化下，$\operatorname{Ding}$ 与 $\operatorname{DF}$ 相差一个仅依赖于测试配置的拓扑不变量的常数项。具体地，存在常数 $C$ 使得</p>
+
+$$\operatorname{DF}(\mathcal{X}, \mathcal{L}) = \operatorname{Ding}(\mathcal{X}, \mathcal{L}) + C \cdot \operatorname{Futaki}(\text{配置})$$
+
+<p>当 Futaki 不变量为零时（即不存在非零的全纯向量场），$\operatorname{DF}$ 与 $\operatorname{Ding}$ 成正比。</p>
+
+<p><strong>有限维凸性条件：</strong>Donaldson 证明了以下关键定理：设 $(X, L)$ 为极化流形，$\mathcal{H}_k = H^0(X, kL)$ 为整体截面空间。对于 $\mathcal{H}_k$ 上的每个filtration $\mathcal{F}^\lambda$，可以定义相应的 Donaldson 泛函 $D_k(\mathcal{F}^\lambda)$。则 $(X, L)$ 是 K-稳定的，当且仅当对所有足够大的 $k$ 和所有非平凡filtration，$D_k(\mathcal{F}^\lambda) > 0$。</p>
+
+<p>更进一步，Donaldson 证明了 Ding 不变量沿测地线（在有限维对称空间的意义上）的凸性等价于 K-稳定性。这一凸性条件是纯代数几何的，可以通过计算 Hilbert 多项式和 Chow 不变量来验证。因此，K-稳定性的判定从无限维分析问题完全转化为有限维代数几何问题。</p>
+
+<h4>四、核心定义与定理汇总</h4>
+
+<table border="1">
+<thead>
+<tr><th>概念/定理</th><th>精确陈述</th><th>关键条件</th></tr>
+</thead>
+<tbody>
+<tr><td>Futaki 不变量</td><td>$\mathcal{F}: \mathfrak{h}(X) \to \mathbb{C}$，与 Kähler 度量选取无关</td><td>$X$ 紧 Fano，$L = -K_X$ 极化</td></tr>
+<tr><td>Futaki 障碍判据</td><td>$\mathcal{F} \not\equiv 0 \Rightarrow$ 无 KE 度量</td><td>$X$ 紧 Fano</td></tr>
+<tr><td>K-稳定性</td><td>$\forall$ 非平凡测试配置，$\operatorname{DF} > 0$</td><td>$(X,L)$ 极化，测试配置为 $\mathbb{C}^*$-等变平坦族</td></tr>
+<tr><td>Yau-Tian-Donaldson 猜想</td><td>KE 存在 $\Leftrightarrow$ K-稳定</td><td>$X$ Fano，$L = -K_X$ 很充分</td></tr>
+<tr><td>Donaldson 有限维逼近</td><td>K-稳定 $\Leftrightarrow$ 有限维 filtration 凸性条件</td><td>$k \geq k_0$ 足够大</td></tr>
+<tr><td>Ding 不变量</td><td>$\operatorname{Ding}(\mathcal{X},\mathcal{L})$ 沿测地线凸 $\Leftrightarrow$ K-稳定</td><td>Fano 情形，Futaki 为零</td></tr>
+</tbody>
+</table>
+
+<p><strong>失效条件与注意事项：</strong>（1）Futaki 不变量为零是 KE 度量存在的必要条件，但不是充分条件。例如，某些 Fano 流形的 Futaki 不变量为零但仍不存在 KE 度量（如某些三次曲面在特定极化下）。（2）K-稳定性要求对所有测试配置 $\operatorname{DF} > 0$，但实际验证时只需检查有限维 filtration，这是 Donaldson 逼近定理的精髓。（3）Yau-Tian-Donaldson 猜想在 Fano 情形已被证明，但在一般极化流形（非 Fano）上的推广仍在使用中，需要考虑 twisted Kähler-Einstein 度量的情形。</p>

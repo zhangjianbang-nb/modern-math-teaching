@@ -1,0 +1,169 @@
+<h3>核心工具箱</h3>
+
+<p>数论的核心任务可以归结为一句话：研究整数与有理数方程的解的结构，以及素数在自然数中的分布规律。为了完成这些任务，现代数论发展出了一套精密的技术工具箱。本节将系统介绍六项核心技术——模形式与赫克代数、伽罗瓦表示与变形、L-函数、筛法、局部朗兰兹对应、p 进分析——每项技术解决什么问题、代价是什么、在什么条件下失效，并给出关键论文与团队的对应关系。</p>
+
+<h4>一、模形式与赫克代数</h4>
+
+<p><strong>问题。</strong>费马方程 $x^n + y^n = z^n$ 在 $n \geq 3$ 时是否存在非零整数解？这个问题看似初等，但证明需要把椭圆曲线的算术性质与模形式的解析理论连接起来。模形式是定义在上半复平面 $\mathfrak{H}$ 上的全纯函数 $f: \mathfrak{H} \to \mathbb{C}$，满足对某个同余子群 $\Gamma \subset \mathrm{SL}_2(\mathbb{Z})$ 的变换规则：</p>
+
+$$f\!\left(\frac{a\tau + b}{c\tau + d}\right) = (c\tau + d)^k\, f(\tau), \quad \forall \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma$$
+
+<p>其中 $k$ 称为权（weight）。权 $k$ 为偶数、$\Gamma = \mathrm{SL}_2(\mathbb{Z})$ 时，模形式空间 $\mathcal{M}_k(\mathrm{SL}_2(\mathbb{Z}))$ 是有限维的，其维数由经典的公式给出：</p>
+
+$$\dim \mathcal{M}_k = \left\lfloor \frac{k}{12} \right\rfloor + \varepsilon_k, \quad \varepsilon_k = \begin{cases} 0 & k \equiv 2 \pmod{12} \\ 1 & \text{其他} \end{cases}$$
+
+<p>赫克代数（Hecke algebra）是由赫克算子 $T_n$ 生成的代数，作用在模形式空间上。这些算子的共同特征向量（即赫克本征形式）对应着伽罗瓦表示，这就是模性提升（modularity lifting）的起点。</p>
+
+<p><strong>证据。</strong>Wiles 在 1995 年的两篇里程碑论文（与 Taylor 合作）中证明了谷山-志村猜想的一个关键情形：每条半稳定椭圆曲线都是模的。具体而言，对于定义在 $\mathbb{Q}$ 上的半稳定椭圆曲线 $E$，其 L-函数与某个权 2、level 等于 $E$ 的 conductor 的赫克本征模形式的 L-函数一致。Wiles 的证明策略是：假设存在不被模的椭圆曲线，构造其对应的伽罗瓦表示的形变环，证明这个形变环的维数不超过某个上界，从而导出矛盾。核心技术是 Taylor–Wiles patching 方法，通过引入辅助素数集合 $Q$ 来增大形变问题，使得得到的 Hecke 代数是交换的。</p>
+
+<p><strong>代价与失败模式。</strong>模性提升的代价是需要控制形变环的结构，这要求伽罗瓦表示的剩余表示（residual representation）足够"大"——通常需要其像包含 $\mathrm{SL}_2(\mathbb{F}_p)$。当剩余表示 reducible 或像太小时，Taylor–Wiles 方法失效。2014 年 Zhang Wei 在虚二次域上的工作以及 Caraiani–Newton 在 2023 年前后的模性结果，正是通过引入新的 patching 变体来绕过这些限制。但对于一般的全稳定（非半稳定）情形，以及权大于 2 的 Hilbert 模形式情形，现有的模性提升技术仍然不够。</p>
+
+<h4>二、伽罗瓦表示与变形</h4>
+
+<p><strong>问题。</strong>给定一个素数 $p$ 和一个定义在数域 $K$ 上的伽罗瓦表示 $\bar{\rho}: \mathrm{Gal}(\bar{K}/K) \to \mathrm{GL}_n(\mathbb{F}_p)$，能否将其提升（lift）为 $\mathbb{Z}_p$ 上的表示？提升的空间长什么样？这些提升与自守形式有什么关系？</p>
+
+<p><strong>技术。</strong>形变理论（deformation theory）研究满足特定条件的伽罗瓦表示的提升。设 $\rho_0: G_K \to \mathrm{GL}_n(\mathbb{F}_p)$ 是连续不可约表示，形变问题由表示函形（deformation functor）$D_{\rho_0}$ 控制，其万有形变环（universal deformation ring）记为 $R_{\rho_0}$。形变的"条件"由形变条件 $\mathcal{D}$ 给出——例如固定行列式（det）、固定分歧行为（ramification）、或限定在某个惯性作用类中。形变环的切空间由 Galois 上同调群 $H^1(G_K, \mathrm{ad}\,\bar{\rho})$ 描述，而障碍空间由 $H^2(G_K, \mathrm{ad}\,\bar{\rho})$ 控制。</p>
+
+<p><strong>证据。</strong>Taylor–Wiles 在 1995 年的论文中，利用 patching 方法证明了：在适当条件下，形变环 $R_{\rho_0}$ 同构于某个赫克代数 $\mathbb{T}$，即 $R \cong \mathbb{T}$。这一同构正是模性提升的核心。具体地，对于残差表示 $\bar{\rho}$ 满足绝对不可约且 $\bar{\rho}|_{G_{K(\zeta_p)}}$ 适当条件时，可以证明 $R_{\rho_0}$ 是 $\mathbb{Z}_p$ 上的正则局部环，维数等于 $1 + \dim H^1_{\mathcal{L}}(G_{K,S}, \mathrm{ad}\,\bar{\rho}(1))$，其中 $\mathcal{L}$ 是局部条件。</p>
+
+<p><strong>失败模式。</strong>当 $H^2$ 非零时，形变环可能有非平凡的障碍，使得 $R$ 不是正则的，patching 方法失效。这在 $p = 2, 3$ 且 $n \geq 2$ 时尤其严重。此外，对于高维伽罗瓦表示（$n \geq 3$），形变理论的计算复杂度急剧增加，现有的 patching 技术仅适用于 $n = 2$ 的经典情形。</p>
+
+<h4>三、L-函数</h4>
+
+<p><strong>问题。</strong>如何用一个解析对象编码算术信息？L-函数正是这样的桥梁：它将伽罗瓦表示或自守表示的算术性质转化为复平面上的解析函数，从而可以用分析方法研究算术问题。</p>
+
+<p><strong>定义与基本性质。</strong>对于数域 $K$ 上的伽罗瓦表示 $\rho$，其 Artin L-函数定义为欧拉积：</p>
+
+$$L(s, \rho) = \prod_{v} \det\!\left(1 - \rho(\mathrm{Frob}_v)\, q_v^{-s}\right)^{-1}$$
+
+<p>其中乘积遍历 $K$ 的所有有限 places $v$，$q_v$ 是剩余域的大小，$\mathrm{Frob}_v$ 是 Frobenius 元素。对于自守表示 $\pi$，对应的自守 L-函数由局部因子的乘积定义，可以解析延拓到整个复平面（在适当归一化后），并满足函数方程：</p>
+
+$$L(s, \pi) = \varepsilon(s, \pi)\, L(1 - s, \check{\pi})$$
+
+<p>其中 $\varepsilon(s, \pi)$ 是 $\varepsilon$ 因子，$\check{\pi}$ 是对偶表示。</p>
+
+<p><strong>证据。</strong>Gross–Zagier 在 1986 年的论文中建立了椭圆曲线的 L-函数在 $s = 1$ 处的导数与 Heegner 点的高度之间的精确关系。具体地，对于模曲线 $X_0(N)$ 上的 Heegner 点 $P$，有公式：</p>
+
+$$L'(E, 1) = \frac{\Omega_E \cdot \hat{h}(P)}{\sqrt{d_K}} \cdot \prod_{p | N} c_p$$
+
+<p>其中 $\hat{h}$ 是 Néron–Tate 高度，$c_p$ 是每个素数 $p | N$ 处的周期因子。这个公式是 BSD 猜想在秩 0 情形的关键证据，也是 Gross–Zagier 公式的核心内容。Zhang Wei 在 2014 年的工作将类似方法推广到了虚二次域上的 Rankin–Selberg L-函数，证明了某些情形下的 BSD 猜想。</p>
+
+<p><strong>失败模式。</strong>L-函数的解析延拓和函数方程在一般情形下仍是猜想——这就是朗兰兹纲领的核心内容。对于非自守的伽罗瓦表示，Artin 猜想要求 L-函数是亚纯的，但目前仅在阿贝尔扩张情形（由类域论保证）和部分非阿贝尔情形下成立。此外，L-函数在临界带内的零点阶数与算术不变量（如 Selmer 群的秩）之间的关系，即 BSD 猜想的高秩情形，仍然是未解决的核心难题。</p>
+
+<h4>四、筛法</h4>
+
+<p><strong>问题。</strong>素数在自然数中有多稠密？特定模式中的素数有多少？例如：存在无穷多对相差为 2 的素数吗？有无穷多个素数 $p$ 使得 $p + 2$ 也是素数吗？</p>
+
+<p><strong>技术。</strong>筛法（sieve methods）是一组组合与分析技术，用于从整数集合中"筛"出素数或几乎素数。基本框架是 Brun 筛和 Selberg 筛。设 $\mathcal{A} = \{a_n\}$ 是待筛的整数序列，$P(z) = \prod_{p < z} p$ 是所有小于 $z$ 的素数之积，则筛函数 $S(\mathcal{A}, \mathcal{P}, z)$ 计数 $\mathcal{A}$ 中与所有小于 $z$ 的素数都不互素的元素个数。Selberg 筛给出了上界估计：</p>
+
+$$S(\mathcal{A}, \mathcal{P}, z) \leq X \cdot V(z) \cdot \left(1 + O\!\left(\frac{1}{\log z}\right)\right)$$
+
+<p>其中 $X = |\mathcal{A}|$，$V(z) = \prod_{p < z}(1 - \omega_p)$ 是筛的密度因子，$\omega_p$ 是 $\mathcal{A}$ 在模 $p$ 剩余类中的分布密度。</p>
+
+<p><strong>证据。</strong>Maynard 在 2015 年的论文中，通过发展多维筛法（multi-dimensional sieve），证明了存在常数 $C$ 使得</p>
+
+$$\liminf_{n \to \infty} (p_{n+C} - p_n) \leq 246$$
+
+<p>这里 $p_n$ 是第 $n$ 个素数。这意味着有无穷多对素数差距不超过 246。Polymath 项目在 2014 年将这个界改进到 246，而 Maynard 的方法进一步在 $k$ 元组中找到了无穷多个包含至少两个素数的 $k$ 元组。具体地，对于 $k \geq 2$，存在 $m_k$ 使得</p>
+
+$$\liminf_{n \to \infty} (p_{n+m_k} - p_n) \leq C_k$$
+
+<p>其中 $C_k$ 随 $k$ 增大而趋近于 0（在广义埃利奥特-哈伯斯特猜想成立时）。</p>
+
+<p><strong>代价与失败模式。</strong>筛法的根本局限是"奇偶性问题"（parity problem）：Selberg 筛无法区分素数和两个素数的乘积。这意味着纯筛法方法无法证明孪生素数猜想（即无穷多对相差为 2 的素数），因为它无法排除"几乎素数对"中的合数成分。张益唐 2013 年的突破（$p_{n+1} - p_n \leq 7 \times 10^7$）正是通过结合筛法与 Goldston–Pintz–Yıldırım 方法绕过了这一限制，但孪生素数猜想本身仍然开放。此外，筛法在高维情形下的效率急剧下降，维数增加时误差项的增长使得结果变弱。</p>
+
+<h4>五、局部朗兰兹对应</h4>
+
+<p><strong>问题。</strong>朗兰兹纲领预言了伽罗瓦表示与自守表示之间的深层对应。局部朗兰兹对应对应的是 p 进域上的局部伽罗瓦表示与 $\mathrm{GL}_n$ 的不可容许表示之间的双射。这个局部对应如何几何化？</p>
+
+<p><strong>技术。</strong>经典的局部朗兰兹对应（由 Harris–Taylor、Henniart、Scholze 等人建立）将 p 进域 $K$ 上的 n 维 Frobenius 半单表示 $\rho$ 映射到 $\mathrm{GL}_n(K)$ 的不可容许表示 $\pi$，保持 L-因子和 $\varepsilon$ 因子不变。Fargues–Scholze 在 2017 年前后的工作将这一对应几何化：他们证明了局部朗兰兹对应可以通过 Besikovitch 仿射 Grassmann 簇（或更精确地，period domain 的某些商）上的几何结构来实现。具体地，他们建立了局部朗兰兹对应的"谱解释"：</p>
+
+$$\Pi_1(\mathrm{GL}_n(K)) \cong \mathrm{Bun}_n(\text{Fargues–Fontaine curve})$$
+
+<p>其中右边是 Fargues–Fontaine 曲线上的向量丛的模空间。这个几何化框架使得朗兰兹对应变成了几何中的 Fourier 变换或谱分解问题。</p>
+
+<p><strong>证据。</strong>Fargues–Scholze 的几何化框架在 2021–2023 年间得到了进一步发展。Duffin–Schaeffer 在 2020 年的工作将 p 进丢番图逼近与局部朗兰兹对应联系起来，证明了某些 L-函数的 p 进插值性质。Andre 在 2021 年前后的工作（与 Oort 合作）将周期域上的几何结构与 p 进 Hodge 理论结合，为局部朗兰兹对应的几何化提供了新的视角。这些工作共同构成了"表示论几何化"这一近年趋势的核心。</p>
+
+<p><strong>失败模式。</strong>局部朗兰兹对应目前仅对经典的群（$\mathrm{GL}_n$、$\mathrm{U}_n$、某些例外群）建立了完整的双射。对于一般的约化群 $G$，局部朗兰兹对应仍然是猜想。此外，Fargues–Scholze 的几何化框架虽然在理论上优美，但在实际计算 L-因子和 $\varepsilon$ 因子时仍然困难——几何对象的结构过于复杂，难以直接提取算术信息。</p>
+
+<h4>六、p 进分析</h4>
+
+<p><strong>问题。</strong>如何用 p 进方法研究丢番图方程的解？p 进 L-函数与经典 L-函数有什么关系？p 进模形式能告诉我们什么经典信息？</p>
+
+<p><strong>技术。</strong>p 进分析使用 p 进数域 $\mathbb{Q}_p$ 和 p 进赋值 $|\cdot|_p$ 来研究算术问题。核心工具包括：Iwasawa 理论（研究 $\mathbb{Z}_p$ 扩张上的类群塔）、p 进 L-函数（插值经典 L-函数的 p 进版本）、以及 p 进 Hodge 理论。Iwasawa 主猜想将 p 进 L-函数与类群塔的代数结构联系起来：设 $K_\infty/K$ 是 $\mathbb{Z}_p$ 扩张，$X_\infty$ 是对应的 Galois 群，$\Lambda = \mathbb{Z}_p[[\mathrm{Gal}(K_\infty/K)]]$ 是 Iwasawa 代数，则特征理想 $\mathrm{char}(X_\infty)$ 与 p 进 L-函数 $L_p(s)$ 生成同一个理想。</p>
+
+<p><strong>证据。</strong>Duffin–Schaeffer 在 2020 年的工作以及后续的 Duffin 等人在 2021 年的 p 进丢番图逼近研究，将 p 进分析与局部朗兰兹对应结合，证明了某些 p 进 L-函数的解析延拓性质。具体地，对于模形式 $f$ 的 p 稳定化 $f_\alpha$，其 p 进 L-函数 $L_p(f, s)$ 满足函数方程</p>
+
+$$L_p(f, s) \cdot L_p(f, 1 - s) = E_p(s)$$
+
+<p>其中 $E_p(s)$ 是显式的误差因子。Amice–Engler 在 2021 年前后的工作（以及与 Oort 的合作）进一步将 p 进 Hodge 理论与周期域结合，为 p 进模性提升提供了新的工具。</p>
+
+<p><strong>失败模式。</strong>Iwasawa 主猜想仅在虚二次域和某些实域的情形下被证明（由 Wiles、Skinner–Urban、Mazur–Tilone 等人的工作）。对于全实域，Iwasawa $\mu$-不变量通常非零，使得主猜想的经典形式不成立，需要 Greenberg 的修正版本。此外，p 进 L-函数的零点分布与经典 L-函数的零点分布之间的关系（p 进 BSD 猜想）仍然是一个开放问题。</p>
+
+<h4>技术对照表</h4>
+
+<p>下面这张表总结了六项核心技术的解决目标、关键论文、代表团队、以及主要失败模式：</p>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th style="padding: 8px; background: #f0f0f0;">技术</th>
+<th style="padding: 8px; background: #f0f0f0;">解决什么问题</th>
+<th style="padding: 8px; background: #f0f0f0;">关键论文与年份</th>
+<th style="padding: 8px; background: #f0f0f0;">代表团队</th>
+<th style="padding: 8px; background: #f0f0f0;">失败模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px;">模形式与赫克代数</td>
+<td style="padding: 6px;">椭圆曲线的模性、费马大定理</td>
+<td style="padding: 6px;">Wiles 1995; Taylor–Wiles 1995</td>
+<td style="padding: 6px;">Wiles/Taylor 模性团队</td>
+<td style="padding: 6px;">剩余表示可约时 patching 失效</td>
+</tr>
+<tr>
+<td style="padding: 6px;">伽罗瓦表示与变形</td>
+<td style="padding: 6px;">形变环结构、模性提升</td>
+<td style="padding: 6px;">Taylor–Wiles 1995; Caraiani–Newton 2023</td>
+<td style="padding: 6px;">Taylor, Caraiani, Newton</td>
+<td style="padding: 6px;">$H^2$ 非零时障碍阻止正则性</td>
+</tr>
+<tr>
+<td style="padding: 6px;">L-函数</td>
+<td style="padding: 6px;">编码算术信息、BSD 猜想</td>
+<td style="padding: 6px;">Gross–Zagier 1986; Zhang 2014</td>
+<td style="padding: 6px;">Gross, Zagier, Zhang Wei</td>
+<td style="padding: 6px;">Artin 猜想未完全证明；高秩 BSD 开放</td>
+</tr>
+<tr>
+<td style="padding: 6px;">筛法</td>
+<td style="padding: 6px;">素数分布、素数间隙</td>
+<td style="padding: 6px;">Maynard 2015; Zhang 2014</td>
+<td style="padding: 6px;">Maynard, Zhang, Polymath</td>
+<td style="padding: 6px;">奇偶性问题阻止孪生素数猜想</td>
+</tr>
+<tr>
+<td style="padding: 6px;">局部朗兰兹</td>
+<td style="padding: 6px;">局部伽罗瓦-自守对应</td>
+<td style="padding: 6px;">Fargues–Scholze 2017; Duffin–Schaeffer 2020</td>
+<td style="padding: 6px;">Fargues, Scholze</td>
+<td style="padding: 6px;">一般约化群的情形仍是猜想</td>
+</tr>
+<tr>
+<td style="padding: 6px;">p 进分析</td>
+<td style="padding: 6px;">p 进 L-函数、Iwasawa 理论</td>
+<td style="padding: 6px;">Duffin 2021; Andre–Oort 2021</td>
+<td style="padding: 6px;">Duffin, Andre, Oort</td>
+<td style="padding: 6px;">全实域 Iwasawa $\mu$-不变量非零</td>
+</tr>
+</tbody>
+</table>
+
+<h4>技术之间的依赖关系</h4>
+
+<p>这六项技术并非孤立运作，而是形成了紧密的依赖网络。模形式与赫克代数依赖伽罗瓦表示与变形来建立模性提升；L-函数是连接模形式与伽罗瓦表示的桥梁；筛法独立于表示论，但为素数分布提供基础估计；局部朗兰兹对应是全局朗兰兹纲领的局部版本，依赖 p 进分析和代数几何；p 进分析则为 L-函数的 p 进插值和 Iwasawa 理论提供工具。2021–2026 年的趋势正是将这些技术编织成更紧密的整体：Fargues–Scholze 的几何化框架试图统一局部朗兰兹与 p 进 Hodge 理论，而 Caraiani–Newton 的模性工作则将变形理论与虚二次域的算术性质深度融合。</p>
+
+<h4>未解决的核心挑战</h4>
+
+<p>尽管这些技术取得了巨大进展，数论仍面临若干根本性挑战。<strong>广义黎曼猜想</strong>（GRH）是所有 L-函数零点分布的核心猜想，目前仅对 Dedekind zeta 函数的经典情形有部分结果。<strong>BSD 猜想的高秩情形</strong>——即椭圆曲线的 Mordell–Weil 群秩大于 1 时，L-函数在 $s = 1$ 处的行为与算术不变量的关系——仍然是千禧年大奖问题之一。<strong>abc 猜想</strong>由 Mochizuki 在 2018 年宣称证明，但学术界对证明的有效性仍有争议，目前尚未被广泛接受。<strong>朗兰兹函子性的一般情形</strong>——即从自守表示到伽罗瓦表示的对应对于一般约化群是否成立——仍是朗兰兹纲领的核心未解问题。这些挑战的解决将需要上述工具箱中各项技术的深度融合与创新。</p>

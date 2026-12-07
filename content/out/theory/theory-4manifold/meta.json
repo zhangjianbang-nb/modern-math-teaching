@@ -1,0 +1,72 @@
+{
+ "id": "theory-4manifold",
+ "title": "四维流形不变量",
+ "direction": "top",
+ "prereq": [
+  "theory-index"
+ ],
+ "plain": "Seiberg-Witten 不变量是由 Edward Witten 于 1994 年引入的一类光滑四维流形的微分拓扑不变量。它的核心思想是利用规范场理论中模空间（即反自对偶联络模去规范变换后的解空间）的拓扑性质来区分拓扑等价但光滑结构不同的四维流形。具体而言，在一个闭的、连通的光滑四维流形上，考虑满足 Seiberg-Witten 方程的自旋 $\\operatorname{Spin}^c$ 结构、联络与旋量的组合，这些解构成的模空间在适当意义下是紧致的有限维对象。通过计算该模空间的有向个数（带符号计数），可以得到一个仅依赖于流形光滑结构的整数值或线性映射。Witten 凭借这一工作获得了 1990 年度的 Fields 奖。与之前的 Donaldson 不变量相比，Seiberg-Witten 不变量的分析基础更为简洁，适用范围也更广，能够处理具有正标量曲率的流形以外的更一般情形。",
+ "definition": "设 $X$ 是一个闭的、连通的、定向的光滑四维流形，$g$ 是其上的 Riemann 度量。取一个 $\\operatorname{Spin}^c$ 结构 $\\mathfrak{s}$，其对应的行列线丛为 $L = \\det(W^+)$，其中 $W^+$ 是正手征自旋丛。设 $A$ 是 $L^{1/2}$ 上的 Hermitian 联络，$\\Psi$ 是 Weyl 旋量场。Seiberg-Witten 方程组为：$$\\begin{cases} D_A \\Psi = 0, \\\\ F_A^+ = q(\\Psi), \\end{cases}$$ 其中 $D_A$ 是 Dirac 算子，$F_A^+$ 是联络曲率的自对偶部分，$q(\\Psi)$ 是由旋量诱导的自对偶 2-形式。模空间 $\\mathcal{M}(\\mathfrak{s})$ 定义为所有解在规范群 $\\operatorname{Map}(X, U(1))$ 作用下的商空间。当 $b_2^+(X) > 1$ 时，该模空间与度量 $g$ 和扰动参数的选择无关。Seiberg-Witten 不变量定义为 $\\operatorname{SW}(\\mathfrak{s})$，即模空间在取 Euler 类意义下的有向计数，其值映射为 $\\operatorname{SW}(X): H_2(X) \\to \\mathbb{Z}$，其中 $H_2(X)$ 中的元素通过 $\\operatorname{Spin}^c$ 结构与模空间关联。",
+ "formula": "$$\\operatorname{SW}(X): H_2(X) \\to \\mathbb{Z}$$",
+ "variables": [
+  {
+   "sym": "X",
+   "meaning": "闭的、连通、定向的光滑四维流形"
+  },
+  {
+   "sym": "g",
+   "meaning": "流形 X 上的 Riemann 度量"
+  },
+  {
+   "sym": "\\mathfrak{s}",
+   "meaning": "Spin^c 结构，决定了自旋丛的分解方式"
+  },
+  {
+   "sym": "L",
+   "meaning": "行列线丛 det(W^+)，即 Spin^c 结构的关联线丛"
+  },
+  {
+   "sym": "A",
+   "meaning": "线丛 L^{1/2} 上的 Hermitian 联络"
+  },
+  {
+   "sym": "\\Psi",
+   "meaning": "Weyl 旋量场，是正手征自旋丛的截面"
+  },
+  {
+   "sym": "D_A",
+   "meaning": "由联络 A 诱导的 Dirac 算子"
+  },
+  {
+   "sym": "F_A^+",
+   "meaning": "联络曲率 F_A 的自对偶投影部分"
+  },
+  {
+   "sym": "\\mathcal{M}(\\mathfrak{s})",
+   "meaning": "Seiberg-Witten 方程解空间模去规范变换后的商空间"
+  },
+  {
+   "sym": "b_2^+(X)",
+   "meaning": "交配形式在 H_2(X;\\mathbb{R}) 上正定子空间的维数"
+  },
+  {
+   "sym": "\\operatorname{SW}(\\mathfrak{s})",
+   "meaning": "对应于 Spin^c 结构 s 的 Seiberg-Witten 不变量，为有向计数的整数值"
+  }
+ ],
+ "derivation": "Seiberg-Witten 不变量的严格定义依赖于对模空间 $\\mathcal{M}(\\mathfrak{s})$ 的定向与紧致性分析。首先，在 $b_2^+(X) > 1$ 的假设下，通过选取适当的扰动项可以避免模空间的可约解部分，使得模空间成为紧致的、有限维的光滑流形（或 orbifold）。模空间的维数由指标定理给出：$$\\dim \\mathcal{M}(\\mathfrak{s}) = \\frac{c_1(L)^2 - (2\\chi(X) + 3\\sigma(X))}{4},$$ 其中 $c_1(L)$ 是行列线丛的第一 Chern 类，$\\chi(X)$ 是 Euler 示性数，$\\sigma(X)$ 是符号差。当该维数为零时，不变量即为模空间的有向点数。为了给出 $H_2(X)$ 上的映射，需要利用 $\\operatorname{Spin}^c$ 结构与 $H^2(X;\\mathbb{Z})$ 中元素的对应关系，将不变量分配到不同的 $\\operatorname{Spin}^c$ 结构上。不变量的度量无关性通过 Taubes 的工作得到严格证明：他建立了 Seiberg-Witten 不变量与 Gromov 不变量之间的对应关系，从而证明了在 $b_2^+ > 1$ 时不变量不依赖于度量 $g$ 的选取。此外，Witten 还证明了当 $b_2^+ = 1$ 时不变量依赖于墙跨（wall-crossing）现象，其变化规律由一个普适公式描述。",
+ "example": "考虑复射影平面 $\\mathbb{CP}^2$ 作为标准例证。$\\mathbb{CP}^2$ 的基本群是平凡的，Euler 示性数 $\\chi = 3$，符号差 $\\sigma = 1$，因此 $b_2^+ = 1$，$b_2^- = 0$。对于 $b_2^+ > 1$ 的情形，考虑 K3 曲面：$\\chi = 24$，$\\sigma = -16$，$b_2^+ = 3$，$b_2^- = 19$。K3 曲面的典型 $\\operatorname{Spin}^c$ 结构对应 $c_1(L) = 0$，此时模空间维数为 $(0 - (48 - 48))/4 = 0$，计算得到 $\\operatorname{SW} = 1$。另一方面，Freedman 于 1982 年构造了 $E_8$ 流形，其交配形式为 $E_8 \\oplus E_8$（或奇交配形式），拓扑上与 $4\\mathbb{CP}^2$ 同伦等价但光滑结构不同。Donaldson 定理表明 $E_8$ 流形上不存在具有自对偶曲率的联络，而 Seiberg-Witten 理论同样可以证明：对于具有正标量曲率的度量，$\\operatorname{SW}$ 不变量为零。这给出了区分光滑结构的有力工具。具体地，$S^4$ 的 $b_2^+ = 0$，$\\chi = 2$，$\\sigma = 0$，其所有 $\\operatorname{Spin}^c$ 结构的 SW 不变量均为零。",
+ "pseudocode": "def seiberg_witten_invariant(X, spin_c_structure):\n    # X: closed oriented smooth 4-manifold\n    # Compute topological data\n    b2_plus = compute_b2_plus(X)\n    assert b2_plus > 1, \"Requires b2+ > 1 for metric independence\"\n    # Set up Seiberg-Witten equations for given Spin^c structure\n    L = determinant_line_bundle(spin_c_structure)\n    c1 = first_chern_class(L)\n    # Compute expected dimension of moduli space\n    chi = euler_characteristic(X)\n    sigma = signature(X)\n    dim_moduli = (c1.dot(c1) - (2*chi + 3*sigma)) / 4\n    # Compactify and orient moduli space\n    moduli = solve_seiberg_witten_equations(X, spin_c_structure)\n    # Count with signs (dimension 0 case)\n    invariant = signed_count(moduli)\n    return invariant",
+ "limits": [
+  "要求 $b_2^+(X) > 1$ 才能保证不变量与度量选取无关；当 $b_2^+ = 1$ 时存在墙跨现象，不变量依赖于度量并遵循特定的跳跃公式。",
+  "Seiberg-Witten 方程组的解空间模去规范群后可能不是光滑流形而是 orbifold，此时需要更精细的有向计数方法（如 Euler 类或 Fukaya-Ono 技术）。",
+  "该不变量仅对光滑四维流形有定义，对拓扑流形（无光滑结构）不适用；因此它本质上是光滑结构的不变量而非拓扑不变量。",
+  "计算 Seiberg-Witten 不变量在实际中非常困难，目前仅有少数几类流形（如复曲面、K3 曲面、连通和等）的不变量被完全确定。",
+  "对于非紧或带边四维流形，需要额外的边界条件和渐近分析，理论框架更加复杂。"
+ ],
+ "system_note": "Seiberg-Witten 理论与 Donaldson 理论在四维光滑流形分类中互为补充。Taubes 于 1994 年证明了 SW 不变量与 Gromov 不变量的等价性，使得 SW 理论成为研究四维流形 symplectic 结构的桥梁。在 $b_2^+ > 1$ 且 $b_2^+ $ 为奇数的条件下，SW 不变量可以给出交配形式的精确信息。",
+ "papers": [
+  "paper-donaldson-1983",
+  "paper-manolescu-2016"
+ ]
+}

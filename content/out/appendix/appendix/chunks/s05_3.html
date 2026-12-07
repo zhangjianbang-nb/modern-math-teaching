@@ -1,0 +1,190 @@
+<h3>15 张理论卡索引</h3>
+
+<h4>第三部分：边界、争议与现代发展</h4>
+
+<p>每张理论卡除了定义、起源与核心条目之外，还必须标注其适用边界、已知争议以及近十年的现代发展。本部分逐一列出各卡片的"失效条件"与"开放问题"，并在两张表格中汇总关键数据，供教学与研究中快速查阅。</p>
+
+<h4>一、各卡片的适用边界与失效条件</h4>
+
+<p><strong>卡 01：集合论与公理化基础。</strong>ZFC 公理体系能覆盖绝大多数现代数学，但哥德尔于 1931 年在论文 <em>Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I</em> 中证明：任何包含 Peano 算术的一致递归可枚举公理系统都存在不可判定的命题。具体而言，系统内无法构造公式 $\phi$ 使得 $\phi$ 与 $\neg\phi$ 都不被证明。这意味着 ZFC 的一致性不能在其内部证明。此外，连续统假设（CH）在 ZFC 下独立：Cohen（1963）用力迫法证明了 CH 的否定与 ZFC 相容，而 Gödel（1938）用可构造性证明了 CH 与 ZFC 相容。失效条件：当问题涉及不可数基数之间的精细关系时，ZFC 可能不足以给出唯一答案，需要引入大基数公理或 forcing 扩展。</p>
+
+<p><strong>卡 02：范畴论与函子。</strong>范畴论的核心工具——Yoneda 引理——要求目标范畴是局部小量的。Yoneda 引理的标准陈述为：对任意函子 $F: \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$，有自然同构 $$\mathrm{Nat}(\mathrm{Hom}_{\mathcal{C}}(-, A),\, F) \cong F(A)$$ 其中 $\mathrm{Nat}$ 表示自然变换集合。当 $\mathcal{C}$ 不是局部小量范畴时（例如所有集合构成的范畴 $\mathbf{Set}$ 本身），Yoneda 引理不再给出集合论意义上的自然变换，而需要引入 universe 层级或改用 2-范畴框架。争议点在于：是否所有数学结构都应当用范畴论重新表述？部分数学家（如 Langlands）认为范畴化是统一表示论的核心路径，而另一些学者（如 Atiyah 在某些访谈中表达的立场）认为范畴论有时流于形式化而缺乏计算力。</p>
+
+<p><strong>卡 03：同调代数。</strong>导出函子的定义依赖于投射分解或内射分解的存在性。在一般 Abel 范畴中，内射对象未必存在，此时导出函子 $R^n F$ 的定义需要通过 K-injective 复形或模型范畴结构来绕过。具体地，对于左正合函子 $F: \mathcal{A} \to \mathcal{B}$，其第 $n$ 个右导出函子定义为 $$R^n F(M) = H^n(F(I^\bullet))$$ 其中 $M \hookrightarrow I^\bullet$ 是 $M$ 的内射分解。当 $\mathcal{A}$ 中不存在足够多的内射对象时，必须改用 derived category $D(\mathcal{A})$ 的语言。Verdier（1967）在 <em>Des catégories dérivées des catégories abéliennes</em> 中建立了这一框架，但计算 $D(\mathcal{A})$ 中的 morphism 往往比计算 $R^n F$ 本身更加困难。</p>
+
+<p><strong>卡 04：模型论与非标准分析。</strong>Robinson（1966）在 <em>Non-standard Analysis</em> 中用模型论工具严格化了 Leibniz 的无穷小方法。非标准实数域 ${}^*\mathbb{R}$ 是超实数域的一种，它是 $\mathbb{R}$ 的真扩张，包含无穷小元素 $\epsilon$（满足 $|\epsilon| < 1/n$ 对所有正整数 $n$ 成立）和无穷大元素。关键定理——转移原理——断言：若一阶语句 $\phi$ 在 $\mathbb{R}$ 中为真，则其在 ${}^*\mathbb{R}$ 中的"星转移"也为真。但转移原理仅对一阶性质有效；涉及二阶量化的分析命题（如"每个有上界的非空子集有上确界"）在 ${}^*\mathbb{R}$ 中不直接成立。失效条件：当需要处理高阶逻辑或集合论层面的构造时，非标准方法失去转移原理的保障。</p>
+
+<p><strong>卡 05：拓扑代数与泛函分析。</strong>Hahn-Banach 定理是泛函分析的基石：设 $p$ 是向量空间 $X$ 上的次线性泛函，$f$ 是 $X$ 的子空间 $Y$ 上的线性泛函且满足 $f(y) \leq p(y)$ 对所有 $y \in Y$ 成立，则 $f$ 可以保序扩张到整个 $X$。但该定理在局部凸空间之外失效：对于非局部凸的拓扑向量空间，连续对偶空间可能仅为零空间，使得 Hahn-Banach 分离定理无法提供非平凡的连续线性泛函。此外，在巴拿赫空间理论中，不存在 $\mathbb{N}$ 上的"反射性"使得每个自反空间的商空间仍自反——James（1951）构造了一个非自反巴拿赫空间 $J$，其双对偶 $J^{**}$ 与 $J$ 等距但商 $J^{**}/J$ 非零。</p>
+
+<p><strong>卡 06：代数几何与概形理论。</strong>Grothendieck 的概形理论将代数几何推广到任意交换环上的谱。但概形范畴中存在根本性的技术困难：Zariski 拓扑过于粗糙，许多全局截面函子不正合。Grothendieck 引入 Grothendieck 拓扑来修复此问题。然而， étale 拓扑与 fppf 拓扑下的上同调理论虽然在理论上完备，实际计算却极为困难。Deligne（1974）在 Weil 猜想 II 的证明中发展了 $\ell$-进 étale 上同调，但将其用于具体计算（如高维簇的 Picard 群）仍然是一个活跃的研究领域。失效条件：当特征 $p > 0$ 且涉及 $p$-挠系数时，crystalline 上同调与 de Rham 上同调之间的比较需要同额外的结构（如 Frobenius 提升），这在一般情形下未必存在。</p>
+
+<p><strong>卡 07：微分拓扑与 Morse 理论。</strong>Morse 理论将流形的拓扑与光滑函数的临界点联系起来。经典 Morse 不等式指出：若 $M$ 是紧光滑流形，$f: M \to \mathbb{R}$ 是 Morse 函数，第 $k$ 个临界点的个数 $c_k$ 满足 $$c_k \geq \dim H_k(M; \mathbb{Z}_2)$$ 其中 $H_k(M; \mathbb{Z}_2)$ 是第 $k$ 个同调群。但 Morse 理论在以下情形失效：（1）流形非紧且函数非正常（non-proper）时，临界点可能"逃向无穷"；（2）在无穷维流形（如 loop space）上，需要 Floer 同调或 Morse-Bott 理论的推广。Witten（1982）将 Morse 理论与 Supersymmetric QM 联系起来，引发了对 Morse 理论的大规模推广，但也引入了分析上的严格性争议——无穷维 Morse 梯度的流形需要仔细的功能分析处理。</p>
+
+<p><strong>卡 08：数论与 L-函数。</strong>解析数论的核心对象是 Dirichlet L-函数 $L(s, \chi)$ 和 Riemann zeta 函数 $\zeta(s)$。Riemann 假设（RH）断言 $\zeta(s)$ 的所有非平凡零点的实部均为 $1/2$。RH 至今未证，它是 Clay 数学研究所的千禧年问题之一。失效条件：许多数论定理的证明依赖 RH 或广义 RH（GRH），一旦 RH 被推翻，这些定理需要重新审视。例如，Miller（1976）证明了"在 GRH 下，判断素性可在多项式时间内完成"，但若 GRH 不成立，该算法的复杂度界将不再适用。此外，Langlands 纲领的自守形式与 Galois 表示的对应关系在一般数域上仍未完全建立。</p>
+
+<p><strong>卡 09：概率论与随机过程。</strong> Kolmogorov 公理化体系（1933）为概率论提供了严格的测度论基础，但 Kolmogorov 零一律仅在独立事件序列中成立。对于非独立事件，零一律失效。例如，在 Pólya urn 模型中，事件"某种颜色的球最终占优"的概率不是 0 或 1，而是依赖于初始条件。鞅收敛定理（Doob, 1953）是另一个核心工具：若 $\{M_n\}$ 是非负鞅且 $\sup_n \mathbb{E}[M_n] < \infty$，则 $M_n$ 几乎必然收敛。但若去掉非负性条件，鞅可能不收敛。Ville（1939）构造了反例说明这一点。</p>
+
+<p><strong>卡 10：组合数学与极值图论。</strong>Turán 问题是极值图论的原型：给定 $n$ 个顶点和禁止子图 $H$，求不含 $H$ 的图的最大边数。Turán 定理给出了禁止完全二部图 $K_{r+1}$ 时的精确答案，但禁止一般子图 $H$ 的 Turán 数 $ex(n, H)$ 的渐近行为由 Erdős-Stone-Simonovits 定理控制：$$ex(n, H) = \left(1 - \frac{1}{\chi(H) - 1} + o(1)\right) \binom{n}{2}$$ 其中 $\chi(H)$ 是 $H$ 的色数。但当 $H$ 是超图而非图时，问题变得远比图情形复杂。Roth（1953）证明了 $H = \{1, 2, 3\}$ 中 3-项算术级数的 Szemerédi 定理（1975），但更高阶的算术级数在稀疏集合中的存在性仍是开放问题。</p>
+
+<p><strong>卡 11：微分方程与动力系统。</strong>Navier-Stokes 方程的存在性与光滑性是 Clay 千禧年问题之一。三维不可压缩 Navier-Stokes 方程 $$\frac{\partial \mathbf{u}}{\partial t} + (\mathbf{u} \cdot \nabla)\mathbf{u} = -\nabla p + \nu \Delta \mathbf{u}, \quad \nabla \cdot \mathbf{u} = 0$$ 在光滑有界区域上，弱解的存在性由 Leray（1934）和 Hopf（1951）建立，但弱解的唯一性和正则性至今未证。Leray 的弱解可能不唯一，且在有限时间内可能失去正则性（即 blow-up）。Tao（2016）构造了一个"平均化 Navier-Stokes"方程的有限时间 blow-up 反例，但该反例不适用于原始三维 Navier-Stokes 方程。失效条件：当维数 $d \geq 3$ 且非线性项为临界增长时，能量方法不足以控制解的全局行为。</p>
+
+<p><strong>卡 12：表示论与李群。</strong>Peter-Weyl 定理断言紧李群的正规表示分解为有限维不可约表示的直和。但这一结论不能直接推广到非紧李群：对于非紧半单李群 $G$，正规表示 $L^2(G)$ 的分解涉及连续谱和离散谱的混合，Harish-Chandra（1970）的 Plancherel 公式给出了精确的分解。Langlands 纲领进一步预测了自守表示与 Galois 表示的对应，但这一纲领在一般情形下仍未完成。争议点：几何 Langlands 对应（由 Lafforgue 在函数域上证明，特征 0 情形由 Fargues-Scholze 推进）与算术 Langlands 对应之间的差距仍然巨大。</p>
+
+<p><strong>卡 13：计算复杂度与可计算性。</strong>Cook-Levin 定理证明了 SAT 问题是 NP-完全的，即任何 NP 问题都可以多项式归约到 SAT。但 P vs NP 问题至今未解。失效条件：许多"有效"算法（如 Gröbner 基计算）的复杂度在最坏情形下是指数级的，但在"一般位置"输入下可能表现良好。Megiddo（1984）和 Kelman（2005）等人的工作表明，某些几何算法在"真实计算模型"（real RAM）下的复杂度与 Turing 模型下的复杂度不同，这引入了计算模型选择的问题。此外，quantum complexity 理论（如 BQP 类）对经典复杂度分类提出了挑战：Shor（1994）的量子分解算法在 BQP 中运行，但经典多项式时间算法至今未知。</p>
+
+<p><strong>卡 14：数理逻辑与证明论。</strong>Gentzen 的 sequent calculus（1934）和 natural deduction 系统是证明论的两大基本框架。Cut elimination 定理指出：在 sequent calculus 中，任何证明都可以转化为不含 cut 规则的"正规"证明。但 cut elimination 的复杂度极高：对于谓词逻辑，正规证明的长度可能是原始证明长度的 Ackermann 级数增长。Goodman（1970）和 Statman（1979）给出了 cut elimination 复杂度的下界。失效条件：当涉及高阶逻辑或类型论时，cut elimination 可能不终止，或者正规化的策略不唯一（如 Confluence 问题在 lambda 演算的不同变体中有不同表现）。</p>
+
+<p><strong>卡 15：数学物理与量子场论。</strong>Witten（1989）在 <em>Quantum Field Theory and the Jones Polynomial</em> 中将 Chern-Simons 理论与 Jones 多项式联系起来，引发了数学与物理的深度融合。但量子场论的数学基础仍然不完善：四维 Yang-Mills 理论的存在性与质量间隙是 Clay 千禧年问题之一。构造性量子场论（Glimm-Jaffe, 1987）在低维空间中建立了严格的场论模型，但四维情形至今未解决。失效条件：微扰展开在强耦合区域失效，而非微扰方法（如格点规范理论）虽然可以数值计算，但连续极限的严格证明仍然困难。此外，"数学严谨性"与"物理直觉"之间的张力一直是该领域的核心争议。</p>
+
+<h4>二、边界与争议汇总表</h4>
+
+<p>下表汇总了 15 张理论卡的主要失效条件、关键争议人物与年份，以及当前最活跃的现代发展方向。</p>
+
+<table>
+<thead>
+<tr>
+<th>卡号</th>
+<th>理论卡名称</th>
+<th>主要失效条件</th>
+<th>关键争议/开放问题</th>
+<th>代表人物与年份</th>
+<th>现代发展方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>集合论与公理化基础</td>
+<td>ZFC 无法证明 CH；大基数公理的独立性</td>
+<td>应否采纳新公理（如 PD, MM）</td>
+<td>Gödel 1938; Cohen 1963; Woodin 2010</td>
+<td>力迫法迭代；大基数层级；内模型理论</td>
+</tr>
+<tr>
+<td>02</td>
+<td>范畴论与函子</td>
+<td>非局部小量范畴上 Yoneda 引理失效</td>
+<td>范畴化是否普遍适用</td>
+<td>Yoneda 1954; Lawvere 1963; Baez 2010</td>
+<td>$\infty$-范畴；$(\infty,2)$-范畴；凝聚态范畴</td>
+</tr>
+<tr>
+<td>03</td>
+<td>同调代数</td>
+<td>一般 Abel 范畴中内射对象可能不存在</td>
+<td>导出范畴的计算困难</td>
+<td>Grothendieck 1957; Verdier 1967</td>
+<td>$A_\infty$-代数；稳定 $A_\infty$-范畴</td>
+</tr>
+<tr>
+<td>04</td>
+<td>模型论与非标准分析</td>
+<td>转移原理仅限一阶性质</td>
+<td>非标准方法能否替代 $\epsilon$-$\delta$ 方法</td>
+<td>Robinson 1966; Keisler 1976</td>
+<td>非标准算术；o-minimality 结构</td>
+</tr>
+<tr>
+<td>05</td>
+<td>拓扑代数与泛函分析</td>
+<td>非局部凸空间中 Hahn-Banach 失效</td>
+<td>巴拿赫空间分类问题</td>
+<td>Hahn 1907; Banach 1922; James 1951</td>
+<td>拟巴拿赫空间；算子代数；非交换 $L^p$ 空间</td>
+</tr>
+<tr>
+<td>06</td>
+<td>代数几何与概形</td>
+<td>特征 $p$ 下 $p$-挠上同调的比较定理</td>
+<td>prismatic 上同调能否统一各 $p$-进理论</td>
+<td>Grothendieck 1960; Bhatt-Scholze 2016</td>
+<td>prismatic 上同调；condensed 数学</td>
+</tr>
+<tr>
+<td>07</td>
+<td>微分拓扑与 Morse 理论</td>
+<td>非紧流形上非正常函数的 Morse 理论</td>
+<td>无穷维 Morse 理论的分析严格性</td>
+<td>Morse 1925; Witten 1982; Salamon 1984</td>
+<td>Floer 同调；symplectic field theory</td>
+</tr>
+<tr>
+<td>08</td>
+<td>数论与 L-函数</td>
+<td>依赖 RH/GRH 的定理需重新审视</td>
+<td>RH 的证明；Langlands 纲领的完成</td>
+<td>Riemann 1859; Deligne 1974; Voevodsky 1998</td>
+<td>condensed 数学中的 L-函数；p-进 Hodge 理论</td>
+</tr>
+<tr>
+<td>09</td>
+<td>概率论与随机过程</td>
+<td>零一律仅限独立事件</td>
+<td>随机偏微分方程解的正则性</td>
+<td>Kolmogorov 1933; Doob 1953; Hairer 2014</td>
+<td>正则性结构（Hairer）；SPDE 理论</td>
+</tr>
+<tr>
+<td>10</td>
+<td>组合数学与极值图论</td>
+<td>超图 Turán 问题的渐近行为未知</td>
+<td>Szemerédi 猜想的推广；多项式 Sunflower 猜想</td>
+<td>Turán 1941; Roth 1953; Green-Tao 2008</td>
+<td>加法组合；多项式方法；高维 expanders</td>
+</tr>
+<tr>
+<td>11</td>
+<td>微分方程与动力系统</td>
+<td>$d \geq 3$ 时 Navier-Stokes 全局正则性未证</td>
+<td>Navier-Stokes 是否存在有限时间 blow-up</td>
+<td>Leray 1934; Caffarelli-Kohn-Nirenberg 1982; Tao 2016</td>
+<td>临界 spaces；profile decomposition</td>
+</tr>
+<tr>
+<td>12</td>
+<td>表示论与李群</td>
+<td>非紧李群上 Peter-Weyl 不适用</td>
+<td>算术 Langlands 对应的完成</td>
+<td>Harish-Chandra 1970; Lafforgue 2002; Fargues-Scholze 2021</td>
+<td>几何 Langlands；Bhatt-Hellering 等的工作</td>
+</tr>
+<tr>
+<td>13</td>
+<td>计算复杂度与可计算性</td>
+<td>最坏情形复杂度与实际表现的差距</td>
+<td>P vs NP；量子优势的经典模拟</td>
+<td>Cook 1971; Levin 1973; Shor 1994</td>
+<td>参数化复杂度；几何复杂度理论</td>
+</tr>
+<tr>
+<td>14</td>
+<td>数理逻辑与证明论</td>
+<td>高阶逻辑中 cut elimination 不终止</td>
+<td>证明复杂度的下界；自动定理证明的极限</td>
+<td>Gentzen 1934; Statman 1979; Simpson 1999</td>
+<td>同伦类型论（HoTT）；证明助手（Lean, Coq）</td>
+</tr>
+<tr>
+<td>15</td>
+<td>数学物理与量子场论</td>
+<td>四维 Yang-Mills 的存在性与质量间隙未证</td>
+<td>场论的数学严格基础</td>
+<td>Witten 1989; Glimm-Jaffe 1987</td>
+<td>因子代数方法；网格上的严格 QFT</td>
+</tr>
+</tbody>
+</table>
+
+<h4>三、现代发展中的交叉与融合</h4>
+
+<p>近十年来，理论卡之间的边界正在被系统性地打破。以下三个趋势尤为显著。</p>
+
+<p><strong>趋势一：凝聚态数学（Condensed Mathematics）的兴起。</strong>Scholze 与 Clausen（2016--2022）发展了凝聚态数学框架，将拓扑 Abel 群范畴替换为"凝聚集合"范畴。这一框架的核心优势在于：在凝聚态范畴中，导出范畴的张量结构更加良好，解决了传统拓扑 Abel 群范畴中张量积不正合的问题。具体而言，对于两个拓扑 Abel 群 $A$ 和 $B$，传统张量积 $A \otimes_{\mathbb{Z}} B$ 在导出水平上行为不良，但在凝聚态框架下，凝聚集合的张量积是精确的。这一进展直接影响卡 03（同调代数）和卡 06（代数几何）：prismatic 上同调理论（Bhatt-Scholze, 2019）正是凝聚态方法的产物，它统一了 crystalline、de Rham 和 étale 上同调在 $p$-进 Hodge 理论中的角色。</p>
+
+<p><strong>趋势二：同伦类型论（HoTT）与范畴论的融合。</strong>Voevodsky（2014）提出的同伦类型论将类型论中的"命题"解释为空间，"证明"解释为路径，从而将 Martin-Löf 类型论与 $\infty$-范畴论联系起来。HoTT 的核心公理——univalence axiom——断言：对于任意两个类型 $A$ 和 $B$，等价 $A \simeq B$ 与恒等 $A = B$ 同构，即 $$ (A \simeq B) \simeq (A = B) $$ 这一公理在标准集合论模型中不成立，Voevodsky 通过 simplicial set 模型和 cubical set 模型为其提供了解释。HoTT 的发展直接影响卡 02（范畴论）和卡 14（证明论）：它提供了一种新的基础框架，使得范畴论中的等价关系可以直接在类型论内部处理，而无需诉诸集合论的外在建构。证明助手 Lean 中的 Lean 4 版本已经实现了对 HoTT 的部分支持。</p>
+
+<p><strong>趋势三：几何表示论与 Langlands 纲领的进展。</strong>Fargues 与 Scholze（2021）在 <em>Local Geometric Langlands Correspondence</em> 系列预印本中，用凝聚态方法和 perfectoid spaces 建立了局部 Langlands 对应的几何版本。这一工作将卡 06（代数几何）、卡 12（表示论）和卡 08（数论）紧密联系在一起。具体而言，他们证明了局部 Langlands 对应可以由 Hecke 栈的几何性质完全刻画，从而将表示论问题转化为几何问题。然而，算术 Langlands 对应（全局版本）仍然是一个巨大的开放问题：V. Lafforgue（2016）在函数域上证明了几何 Langlands 对应，但数域上的算术版本仍然没有进展。</p>
+
+<h4>四、关键公式与数值参考</h4>
+
+<p>以下列出各理论卡中最常被引用的

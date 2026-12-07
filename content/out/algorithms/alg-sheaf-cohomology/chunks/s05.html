@@ -1,0 +1,184 @@
+<h3>失效条件、调参与三问自测</h3>
+
+<p>层上同调是代数几何与复几何中最核心的计算工具之一，但其理论框架在实际使用中并非处处适用。本节系统梳理该算法的主要失效条件，给出可操作的调参建议，罗列常见误用情形，并以三问自测收束全篇。理解这些边界条件，是将层上同调从形式化定义转化为有效计算手段的关键。</p>
+
+<h4>一、机制回顾与核心假设</h4>
+
+<p>层上同调的出发点是将全局截面函子 $\Gamma(X,\cdot)$ 的右导出函子定义为上同调群：</p>
+
+$$H^i(X,\mathcal{F})=R^i\Gamma(X,\mathcal{F})$$
+
+<p>具体做法是取层 $\mathcal{F}$ 的一个内射消解 $0 \to \mathcal{F} \to I^0 \to I^1 \to \cdots$，然后对复形 $\Gamma(X,I^\bullet)$ 取第 $i$ 阶上同调。整个流程依赖以下隐含假设：</p>
+
+<p><strong>假设 A1（Grothendieck 范畴条件）：</strong>层范畴 $Sh(X)$ 必须满足 AB5 条件（过滤极限与有限极限交换正合性），从而保证内射消解的存在性。对于一般的拓扑空间，Grothendieck 范畴条件成立，因此内射消解总存在。</p>
+
+<p><strong>假设 A2（全局截面函子的左正合性）：</strong>$\Gamma(X,\cdot)$ 必须是左正合函子。这在层范畴中自动成立：若 $0 \to \mathcal{F} \to \mathcal{G} \to \mathcal{H}$ 正合，则 $0 \to \Gamma(X,\mathcal{F}) \to \Gamma(X,\mathcal{G}) \to \Gamma(X,\mathcal{H})$ 正合。但右正合性一般失败——这正是上同调群非零的来源。</p>
+
+<p><strong>假设 A3（空间的条件）：</strong>为了获得有限维性或零性结果（如有限性定理、Serre 对偶），通常需要 $X$ 是 Noetherian 分离概形、紧复流形或适当概形。在一般拓扑空间中，$H^i(X,\mathcal{F})$ 可能是任意大的 Abel 群，缺乏结构定理。</p>
+
+<h4>二、失效条件（至少三条）</h4>
+
+<p><strong>失效条件 1：非 Noetherian 空间上的有限性失败。</strong></p>
+
+<p>当 $X$ 不是 Noetherian 拓扑空间时，即使 $\mathcal{F}$ 是凝聚层（或拟凝聚层），上同调群 $H^i(X,\mathcal{F})$ 也可能不是有限生成的。经典反例：取 $X$ 为不可数离散空间，$\mathcal{F}$ 为常层 $\underline{\mathbb{Z}}$，则 $\Gamma(X,\mathcal{F}) = \bigoplus_{x \in X} \mathbb{Z}$ 是不可数直和，而 $H^i(X,\mathcal{F}) = 0$（$i > 0$）虽然成立，但 $H^0$ 本身已非有限生成。更深层的失效出现在非拟紧代数空间中：若 $X$ 是非 Noetherian 概形，则拟凝聚层的上同调可能不是有限生成模，Grothendieck 有限性定理失效。</p>
+
+<p><strong>失效条件 2：非紧复流形上无穷维上同调。</strong></p>
+
+<p>在复几何中，Serre 有限性定理要求 $X$ 是紧复流形（或更一般地，是紧的全纯空间）。若 $X$ 非紧，则 $H^i(X,\mathcal{F})$ 通常是无穷维 Fréchet 空间而非有限维向量空间。例如，取 $X = \mathbb{C}$（仿紧复流形），$\mathcal{F} = \mathcal{O}$（全纯函数层），由 Cartan 定理 B，$H^i(\mathbb{C}, \mathcal{O}) = 0$（$i \geq 1$），$H^0(\mathbb{C}, \mathcal{O})$ 是全体整函数构成的无穷维空间。虽然此处高阶上同调为零，但零维空间上的层上同调理论（需要连续上同调或 Dolbeault 上同调的适当版本）与代数情形有本质差异。若取 $X$ 为非Stein的非紧复流形，Dolbeault 上同调群 $H^{p,q}(X)$ 可能无穷维，且 Hodge 分解不再适用。</p>
+
+<p><strong>失效条件 3：导出函子与特定函子不交换（谱序列退化失败）。</strong></p>
+
+<p>层上同调的谱序列计算方法——如 Leray 谱序列——依赖于从纤维化或开覆盖构造的过滤。当过滤不有界或不完备时，谱序列可能不收敛。具体地，对于双复形的谱序列，若第一象限条件（$E_1^{p,q} = 0$ 对 $p < 0$ 或 $q < 0$）不满足，则 $E_\infty$ 页可能不对应目标上同调群。典型失效：在非紧的算术概形上，混合 Hodge 理论的谱序列可能不退化，导致从 $E_2$ 页到 $H^*$ 的收敛需要额外的完备性论证。</p>
+
+<p><strong>失效条件 4：正合列的长正合序列在逆极限下不保持正合。</strong></p>
+
+<p>层的短正合列 $0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$ 诱导长正合列：</p>
+
+$$\cdots \to H^i(X,\mathcal{F}') \to H^i(X,\mathcal{F}) \to H^i(X,\mathcal{F}'') \to H^{i+1}(X,\mathcal{F}') \to \cdots$$
+
+<p>但若对 $X$ 取逆极限（如形式完备化），则上同调与极限不交换。具体地，$\varprojlim H^i(X_n, \mathcal{F}_n)$ 与 $H^i(\hat{X}, \hat{\mathcal{F}})$ 之间可能存在 $R^1\varprojlim$ 项，导致 Grothendieck 存在谱序列出现非零的高阶修正项。这在形式几何和刚性上同调中尤为显著。</p>
+
+<h4>三、调参建议</h4>
+
+<p>层上同调的"调参"主要涉及以下选择：</p>
+
+<p><strong>调参 1：选择消解类型。</strong>内射消解理论上最完美（保证导出函子的良定义性），但实际计算中应优先选择：(a) Flor 消解（对拟凝聚层在仿射开覆盖下逐块构造）；(b) Čech 消解（对好的开覆盖 $\mathfrak{U}$，用 $C^\bullet(\mathfrak{U}, \mathcal{F})$ 计算）；(c) Dolbeault 消解（在复流形上用 $\mathcal{A}^{0,\bullet}$ 层）。选择原则：若目标是理论证明，用内射消解；若目标是具体计算，用 Čech 或 Dolbeault。</p>
+
+<p><strong>调参 2：选择开覆盖的精细度。</strong>Cech 上同调 $H^i(\mathfrak{U}, \mathcal{F})$ 依赖于覆盖 $\mathfrak{U}$ 的选择。覆盖越细，Čech 上同调越接近层上同调。由 Leray 定理：若 $\mathfrak{U}$ 的每个有限交 $U_{\alpha_0 \cdots \alpha_p}$ 对所有 $\mathcal{F}$ 的上同调为零（即 $\mathfrak{U}$ 是 $\mathcal{F}$-acyclic 覆盖），则自然同构 $H^i(\mathfrak{U}, \mathcal{F}) \cong H^i(X, \mathcal{F})$ 对所有 $i$ 成立。实际计算中，取足够细的覆盖即可达到目的，但覆盖的复杂度（交集数目）随精细度指数增长。</p>
+
+<p><strong>调参 3：截断阶数。</strong>计算 $H^i$ 时，若已知 $X$ 的维数为 $n$（如 Noetherian 拓扑空间维数），则 $H^i(X, \mathcal{F}) = 0$（$i > n$）。因此消解只需取到第 $n$ 阶。对于概形 $X$，若 $\dim X = d$，则 $H^i(X, \mathcal{F}) = 0$（$i > d$）对任何拟凝聚层 $\mathcal{F}$ 成立（Grothendieck 零性定理）。</p>
+
+<h4>四、常见误用</h4>
+
+<table>
+<thead>
+<tr>
+<th>误用类型</th>
+<th>错误表述</th>
+<th>正确理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>混淆 Čech 上同调与层上同调</td>
+<td>"对任意开覆盖 $\mathfrak{U}$，$H^i(\mathfrak{U},\mathcal{F}) = H^i(X,\mathcal{F})$"</td>
+<td>仅当 $\mathfrak{U}$ 是 acyclic 覆盖时成立；一般覆盖只给出从 Čech 到层上同调的自然映射</td>
+</tr>
+<tr>
+<td>忽略层的范畴</td>
+<td>"上同调群 $H^i(X,\mathcal{F})$ 与 $\mathcal{F}$ 的 stalk 决定"</td>
+<td>上同调依赖层的全局粘合结构，不由 stalk 单独决定；同型 stalk 的层可有不同上同调</td>
+</tr>
+<tr>
+<td>导出函子与消解选择</td>
+<td>"不同内射消解给出不同的上同调群"</td>
+<td>导出函子与消解选择无关（同伦唯一性）；但 Čech 消解依赖于覆盖</td>
+</tr>
+<tr>
+<td>混淆导出上同调与紧支集上同调</td>
+<td>"$H^i_c$ 与 $H^i$ 总相同"</td>
+<td>$H^i_c(X,\mathcal{F})$ 是 $\Gamma_c$ 的右导出函子，仅在 $X$ 紧时与 $H^i$ 相同</td>
+</tr>
+<tr>
+<td>忽略正合性的方向</td>
+<td>"$\Gamma$ 保持正合列"</td>
+<td>$\Gamma$ 仅左正合；右正合性失败正是 $H^1$ 非零的根源（如 $H^1$ 分类主齐性空间）</td>
+</tr>
+</tbody>
+</table>
+
+<h4>五、数字走查：球面的层上同调</h4>
+
+<p>取 $X = S^2$（二维球面），$\mathcal{F} = \underline{\mathbb{Z}}$（常层）。用标准开覆盖 $\mathfrak{U} = \{U_N, U_S\}$（北极邻域和南极邻域），则 $U_N \cap U_S \simeq S^1 \times (0,1)$。</p>
+
+<p>Cech 复形为：</p>
+
+$$0 \to C^0 \to C^1 \to 0$$
+
+<p>其中 $C^0 = \mathcal{F}(U_N) \oplus \mathcal{F}(U_S) = \mathbb{Z} \oplus \mathbb{Z}$，$C^1 = \mathcal{F}(U_N \cap U_S) = \mathbb{Z}$（因为 $U_N \cap U_S$ 同伦于圆，常层的截面为 $\mathbb{Z}$）。</p>
+
+<p>Coboundary 映射 $\delta: C^0 \to C^1$ 为 $\delta(a,b) = a|_{U_N \cap U_S} - b|_{U_N \cap U_S} = a - b$。</p>
+
+<p>计算：</p>
+<ul>
+<li>$H^0 = \ker \delta = \{(a,b) : a = b\} \cong \mathbb{Z}$（正确：$S^2$ 连通，全局截面为 $\mathbb{Z}$）</li>
+<li>$H^1 = C^1 / \mathrm{im}\,\delta = \mathbb{Z} / \mathbb{Z} = 0$（正确：$H^1(S^2, \underline{\mathbb{Z}}) = 0$）</li>
+<li>$H^2(\mathfrak{U}, \underline{\mathbb{Z}}) = 0$（此覆盖无法检测 $H^2$）</li>
+</ul>
+
+<p>但拓扑上 $H^2(S^2, \underline{\mathbb{Z}}) = \mathbb{Z}$。这说明此覆盖不是 acyclic 覆盖。若取更细的覆盖（如三个可缩开集），则 Čech 上同调完全消失（$H^i = 0$ 对 $i > 0$），但这仍然不能检测到 $H^2$——因为 Čech 上同调与奇异上同调在一般空间上不同。对于 $S^2$，需要取足够多的开集使 nerve 定理适用（覆盖的 nerve 同伦于 $S^2$），才能得到正确的 Čech 上同调。</p>
+
+<p>此例的教训：开覆盖的选择直接决定 Čech 上同调能否正确计算层上同调。覆盖的 nerve 必须捕获空间的同伦型。</p>
+
+<h4>六、输入/输出/失败模式与复杂度对照</h4>
+
+<table>
+<thead>
+<tr>
+<th>计算路径</th>
+<th>输入</th>
+<th>输出</th>
+<th>失败模式</th>
+<th>复杂度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>内射消解法</td>
+<td>层 $\mathcal{F}$，空间 $X$</td>
+<td>$H^i(X,\mathcal{F})$ 对每个 $i$</td>
+<td>内射层不可构造；消解无法截断</td>
+<td>理论上无限步；无有效算法</td>
+</tr>
+<tr>
+<td>Čech 上同调</td>
+<td>开覆盖 $\mathfrak{U}$，层 $\mathcal{F}$</td>
+<td>$H^i(\mathfrak{U},\mathcal{F})$</td>
+<td>覆盖非 acyclic 时结果不等于 $H^i(X,\mathcal{F})$</td>
+<td>$O(n^k)$，$n$ 为开集数，$k$ 为阶数</td>
+</tr>
+<tr>
+<td>Dolbeault 上同调</td>
+<td>紧复流形 $X$，全纯向量丛 $E$</td>
+<td>$H^{p,q}(X,E)$</td>
+<td>非紧流形时椭圆理论失效</td>
+<td>依赖 Hodge 理论；有限维性需紧性</td>
+</tr>
+<tr>
+<td>谱序列法</td>
+<td>纤维化 $f: X \to Y$，层 $\mathcal{F}$</td>
+<td>$H^{p+q}(X,\mathcal{F})$ 的过滤</td>
+<td>谱序列不收敛或退化不确定</td>
+<td>$E_2$ 页计算量取决于纤维和底的拓扑</td>
+</tr>
+<tr>
+<td>Godement 消解</td>
+<td>任意拓扑空间 $X$，层 $\mathcal{F}$</td>
+<td>$H^i(X,\mathcal{F})$（理论值）</td>
+<td>不可计算；仅用于存在性证明</td>
+<td>无有限算法；复杂度不可界定</td>
+</tr>
+</tbody>
+</table>
+
+<h4>七、三问自测</h4>
+
+<p><strong>问题 1（机制）：为什么全局截面函子的右正合性失败是层上同调存在的根本原因？请用一个具体例子说明 $H^1$ 非零如何度量"局部截面拼不起来"的障碍。</strong></p>
+
+<p>参考要点：$\Gamma(X,\cdot)$ 左正合但不右正合。取 $X = S^1$，$\mathcal{F} = \underline{\mathbb{Z}}/n\mathbb{Z}$（常层）。则 $H^0 = \mathbb{Z}/n\mathbb{Z}$，$H^1(S^1, \underline{\mathbb{Z}}/n\mathbb{Z}) \cong \mathbb{Z}/n\mathbb{Z}$。$H^1$ 非零反映：虽然可以在 $S^1$ 的每个单连通开集上取局部截面，但这些截面沿圆周粘合时存在 $n$ 值的拓扑障碍（对应于 $n$ 重覆盖）。更系统地，$H^1(X,\mathcal{F})$ 分类 $\mathcal{F}$-扭（torsor）或主齐性空间，非零元素对应于不可平凡化的扭曲。</p>
+
+<p><strong>问题 2（数字）：计算 $\mathbb{P}^1_{\mathbb{C}}$ 上扭转层 $\mathcal{O}(d)$ 的上同调群 $H^i(\mathbb{P}^1, \mathcal{O}(d))$，$i = 0, 1$，对所有整数 $d$。</strong></p>
+
+<p>参考要点：由 Serre 计算或标准结果：</p>
+<ul>
+<li>$d \geq 0$：$H^0 = \mathbb{C}[d+1]$（$d+1$ 维），$H^1 = 0$</li>
+<li>$d = -1$：$H^0 = 0$，$H^1 = 0$</li>
+<li>$d \leq -2$：$H^0 = 0$，$H^1 = \mathbb{C}[-d-1]$（$-d-1$ 维）</li>
+</ul>
+<p>验证 Euler 示性数：$\chi(\mathcal{O}(d)) = \dim H^0 - \dim H^1 = d + 1$，与 Hilbert 多项式一致。注意 $d = -1$ 是唯一使 $H^0 = H^1 = 0$ 的情形。</p>
+
+<p><strong>问题 3（边界）：层上同调的长正合列在什么条件下不能推广到无穷远点？即，对于非紧空间上的闭开过滤，$H^i$ 的正合性在什么意义下失效？</strong></p>
+
+<p>参考要点：设 $X$ 为非紧复流形，$Z \subset X$ 为闭解析子集，$U = X \setminus Z$。局部上同调序列 $H^i_Z(X,\mathcal{F}) \to H^i(X,\mathcal{F}) \to H^i(U,\mathcal{F})$ 仍正合，但紧支集上同调的长正合列涉及 $H^i_c$，其有限性在 $X$ 非紧时失效。具体地，若 $X$ 非紧，$H^i_c(X,\mathcal{F})$ 可能无穷维（如 $X = \mathbb{R}^n$，$\mathcal{F} = \underline{\mathbb{Z}}$，$H^i_c = \mathbb{Z}$（$i = n$）有限，但系数为常层时的 De Rham 版本涉及 Schwartz 空间，维数无穷）。更本质的失效：在非紧空间中，Poincaré 对偶 $H^i_c(X,\mathcal{F}) \cong H^{n-i}(X,\mathcal{F}^\vee)$ 需要适当的增长条件或构造性导出范畴框架，朴素版本失效。</p>
+
+<p>以上三问覆盖了机制理解（$H^1$ 的障碍解释）、具体数字（$\mathbb{P}^1$ 上的完全计算）和理论边界（非紧空间的失效），构成对层上同调算法的完整自测。</p>

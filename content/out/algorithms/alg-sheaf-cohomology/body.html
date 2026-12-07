@@ -1,0 +1,979 @@
+<h3>问题与边界</h3>
+
+<h4>算法要解决的具体问题</h4>
+
+层上同调所回答的核心问题可以精确陈述如下：设 $X$ 是一个拓扑空间（后续通常要求 $X$ 是豪斯多夫、有有限开覆盖的拓扑空间，或更一般为谱空间），$\mathcal{F}$ 是 $X$ 上的一个层（sheaf）。全局截面函子 $\Gamma(X, -)$ 将层映到阿贝尔群：
+
+$$\Gamma(X, \mathcal{F}) = \{s \in \prod_{U \subseteq X} \mathcal{F}(U) \mid s|_U \text{ 对每个开集 } U \text{ 相容}\}$$
+
+这个函子是左正正的（left exact），但不一定是正正的。也就是说，给定一个层的短正合列
+
+$$0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$$
+
+我们只能保证诱导的阿贝尔群序列
+
+$$0 \to \Gamma(X, \mathcal{F}') \to \Gamma(X, \mathcal{F}) \to \Gamma(X, \mathcal{F}'')$$
+
+是正合的，而在最右端通常会"断掉"：$\Gamma(X, \mathcal{F}) \to \Gamma(X, \mathcal{F}'')$ 未必是满射。这个"断掉"的程度，正是层上同调要量化的对象。
+
+具体而言，层上同调算法的目标是构造一组阿贝尔群 $\{H^i(X, \mathcal{F})\}_{i \geq 0}$，使得：
+
+- $H^0(X, \mathcal{F}) = \Gamma(X, \mathcal{F})$，即零阶上同调就是全局截面本身；
+- 对 $i \geq 1$，$H^i(X, \mathcal{F})$ 度量了全局截面函子在第 $i$ 阶的"非正正性"；
+- 每个短正合列 $0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$ 诱导一条长正合列：
+
+$$\cdots \to H^i(X, \mathcal{F}') \to H^i(X, \mathcal{F}) \to H^i(X, \mathcal{F}'') \xrightarrow{\delta} H^{i+1}(X, \mathcal{F}') \to \cdots$$
+
+这里的连接同态 $\delta$ 是将"局部能拼但全局拼不起来"的截面，通过边界映射提升为更高阶上同调类的方式实现的。
+
+用一句直觉的话概括：层上同调量化的是"局部信息无法提升为全局信息"的障碍。如果 $H^i(X, \mathcal{F}) = 0$ 对所有 $i \geq 1$ 成立，则称层 $\mathcal{F}$ 是 $\Gamma$-零调的（acyclic），此时全局截面函子在所有阶上都保持正合性，局部截面可以无损地拼成全局截面。
+
+<h4>输入与输出</h4>
+
+<table>
+<thead>
+<tr><th>项目</th><th>内容</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>输入 1</td><td>拓扑空间 $X$</td><td>需满足一定条件（如有界、有限覆盖维数有限等）以保证理论良好</td></tr>
+<tr><td>输入 2</td><td>$X$ 上的层 $\mathcal{F}$</td><td>阿贝尔群层、模层、或更一般的带系数的层</td></tr>
+<tr><td>输入 3</td><td>（可选）开覆盖 $\mathfrak{U} = \{U_\alpha\}$</td><td>用于 Čech 上同调近似计算</td></tr>
+<tr><td>输出 1</td><td>上同调群族 $\{H^i(X, \mathcal{F})\}$</td><td>阿贝尔群族，$i = 0, 1, 2, \ldots$</td></tr>
+<tr><td>输出 2</td><td>长正合列结构</td><td>对给定短正合列的诱导关系</td></tr>
+<tr><td>输出 3</td><td>（可选）Čech 上同调群 $\check{H}^i(\mathfrak{U}, \mathcal{F})$</td><td>对特定覆盖的计算逼近</td></tr>
+</tbody>
+</table>
+
+<h4>机制：从内射消解到导出函子</h4>
+
+层上同调的核心机制可以分解为以下步骤。
+
+**第一步：取层 $\mathcal{F}$。** 给定拓扑空间 $X$ 上的层 $\mathcal{F}$。层的定义要求：对每个开集 $U$，指派一个阿贝尔群（或更一般的对象）$\mathcal{F}(U)$，且限制映射满足粘合公理和分离公理。
+
+**第二步：选内射消解 $I^*$。** 在层的范畴 $\text{Sh}(X)$ 中，选取 $\mathcal{F}$ 的内射消解：
+
+$$\mathcal{F} \hookrightarrow I^0 \to I^1 \to I^2 \to \cdots$$
+
+其中每个 $I^k$ 都是内射层，且复合复形在 $\mathcal{F}$ 的位置上同调为零。内射层的存在性由 Zorn 引理保证（在 Grothendieck 范畴 Axiom AB5 下），但构造本身是高度非构造性的。
+
+**第三步：应用全局截面函子。** 将 $\Gamma(X, -)$ 作用于消解复形（去掉 $\mathcal{F}$ 本身），得到复形：
+
+$$\Gamma(X, I^0) \to \Gamma(X, I^1) \to \Gamma(X, I^2) \to \cdots$$
+
+**第四步：取导出函子 $H^i$。** 定义第 $i$ 阶上同调群为上述复形的第 $i$ 阶上同调：
+
+$$H^i(X, \mathcal{F}) = \frac{\ker(\Gamma(X, I^i) \to \Gamma(X, I^{i+1}))}{\text{im}(\Gamma(X, I^{i-1}) \to \Gamma(X, I^i))}$$
+
+这个定义与内射消解的选取无关（由同伦唯一性定理保证），因此 $H^i(X, \mathcal{F})$ 是良定义的。
+
+**第五步：拼接长正合列。** 对任意短正合列 $0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$，内射消解的函子性保证存在消解之间的提升映射，从而诱导长正合列。连接同态 $\delta: H^i(X, \mathcal{F}'') \to H^{i+1}(X, \mathcal{F}')$ 是通过蛇引理（snake lemma）构造的。
+
+<h4>数字走查：圆 $S^1$ 上的常层上同调</h4>
+
+下面用一个具体例子来展示层上同调的计算流程。
+
+取 $X = S^1$（单位圆），$\mathcal{F} = \mathbb{Z}_{S^1}$（常层）。我们知道 $S^1$ 的基本群是 $\pi_1(S^1) = \mathbb{Z}$，而层上同调与奇异上同调在好的空间上（如 CW 复形）是一致的。因此：
+
+$$H^0(S^1, \mathbb{Z}) = \mathbb{Z}, \quad H^1(S^1, \mathbb{Z}) = \mathbb{Z}, \quad H^i(S^1, \mathbb{Z}) = 0 \text{ for } i \geq 2$$
+
+**$H^0$ 的计算：** 常层的全局截面就是连通分支上的常值函数。$S^1$ 连通，所以 $\Gamma(S^1, \mathbb{Z}_{S^1}) = \mathbb{Z}$。
+
+**$H^1$ 的计算（用 Čech 方法）：** 取 $S^1$ 的 Good 覆盖 $\mathfrak{U} = \{U_1, U_2\}$，其中 $U_1$ 和 $U_2$ 是两个弧段，它们的交 $U_1 \cap U_2$ 有两个连通分支（都同伦于区间）。对常层，Čech 上同调群为：
+
+$$\check{H}^0(\mathfrak{U}, \mathbb{Z}) = \mathbb{Z}, \quad \check{H}^1(\mathfrak{U}, \mathbb{Z}) = \mathbb{Z}$$
+
+其中 $\check{H}^1$ 的非零性来源于：$U_1 \cap U_2$ 有两个分支，每个分支贡献一个 $\mathbb{Z}$，减去 $U_1$ 和 $U_2$ 各贡献的 $\mathbb{Z}$，净贡献恰好是 $\mathbb{Z}$。
+
+**用内射消解的理解：** $S^1$ 上的常层 $\mathbb{Z}_{S^1}$ 不是内射层。取内射消解 $\mathbb{Z}_{S^1} \hookrightarrow I^0 \to I^1 \to \cdots$，应用 $\Gamma$ 后取上同调，得到的结果与 Čech 计算一致。这验证了 Čech 上同调与导出函子定义的一致性（在仿紧空间上，Grothendieck 证明了这一致性）。
+
+**连接同态的走查：** 考虑短正合列（指数层序列）：
+
+$$0 \to \mathbb{Z} \to \mathbb{R} \to \mathbb{R}/\mathbb{Z} \to 0$$
+
+其中 $\mathbb{R}$ 和 $\mathbb{R}/\mathbb{Z}$ 分别表示常层（取值于相应群）。在 $S^1$ 上：
+
+- $\Gamma(S^1, \mathbb{R}) = \mathbb{R}$（连通空间上的常值函数）
+- $\Gamma(S^1, \mathbb{R}/\mathbb{Z}) = \mathbb{R}/\mathbb{Z}$
+- $H^1(S^1, \mathbb{R}) = 0$（因为 $\mathbb{R}$ 是可除群，常层取值于可除群时高阶上同调为零）
+
+长正合列给出：
+
+$$0 \to \mathbb{Z} \to \mathbb{R} \to \mathbb{R}/\mathbb{Z} \xrightarrow{\delta} H^1(S^1, \mathbb{Z}) = \mathbb{Z} \to H^1(S^1, \mathbb{R}) = 0$$
+
+连接同态 $\delta: \mathbb{R}/\mathbb{Z} \to \mathbb{Z}$ 的核是 $\mathbb{Z}$（整数嵌入 $\mathbb{R}/\mathbb{Z}$ 的像），这与正合性一致。
+
+<h4>适用边界</h4>
+
+层上同调算法在以下条件下运行良好：
+
+1. **拓扑空间条件：** $X$ 需要是仿紧的（paracompact）或至少有有限维开覆盖的豪斯多夫空间，以保证 Čech 上同调与导出函子上同调一致。Grothendieck 在 Tohoku 论文（1957）中建立了在 Grothendieck 阿贝尔范畴上的一般理论，但 Čech 逼近定理需要额外的拓扑条件。
+
+2. **层条件：** 层 $\mathcal{F}$ 可以是阿贝尔群层、$O_X$-模层（在概形理论中）、或更一般的 Grothendieck 阿贝尔范畴中的对象。理论对层的"类型"没有本质限制。
+
+3. **有限性结果：** 当 $X$ 是 Noetherian 分离概形且 $\mathcal{F}$ 是相干层时，$H^i(X, \mathcal{F})$ 在 $i > \dim X$ 时为零（Serre 有限性定理的推论）。这给出了计算的有效上界。
+
+4. **谱序列工具：** 当存在纤维化 $f: X \to Y$ 时， Leray 谱序列 $E_2^{p,q} = H^p(Y, R^q f_* \mathcal{F})$ 收敛到 $H^{p+q}(X, \mathcal{F})$，提供了系统计算的手段。
+
+<h4>不适用情形与失效条件</h4>
+
+层上同调在以下情形中遇到困难或完全不适用：
+
+**失效情形 1：内射消解不可构造。** 在实际计算中，内射消解几乎是不可操作的。对于一般的层 $\mathcal{F}$，我们无法写出 $I^*$ 的具体形式。这意味着层上同调的定义本质上是存在性的，而非构造性的。实际计算必须依赖 Čech 上同调、谱序列、或代数方法（如 Serre 层上的 Grothendieck 谱序列）。
+
+**失效情形 2：非仿紧空间上的 Čech 逼近失败。** 对于某些非仿紧空间（如长直线、某些非正规的紧空间），Čech 上同调与导出函子上同调可能不一致。此时需要更精细的工具（如 Alexander-Spanier 上同调）来替代。
+
+**失效情形 3：高阶直觉缺失。** $H^i$ 对 $i \geq 2$ 的几何直觉非常弱。虽然 $H^1$ 有清晰的解释（分类主丛或扭转），但 $H^2$ 及以上的高阶群缺乏同样直观的几何对应。Brauer 群 $H^2(X, \mathcal{O}_X^*)$ 在某些情形下与 Azumaya 代数联络，但这已经是高度专业的内容。
+
+**失效情形 4：非交换系数的推广。** 经典层上同调假设层取值于阿贝尔群。对于非阿贝尔层（如层取值于拓扑群或更一般的范畴），导出函子的定义不再直接适用，需要使用更高级的工具（如 $\infty$-范畴中的层上同调，或 SGA 中的非阿贝尔上同调理论）。
+
+**失效情形 5：概形论中的大空间。** 在代数几何中，当底空间不是 Noetherian 时，有限性定理失效，$H^i$ 可能非有限生成。此时虽然上同调群仍有定义，但失去了有效的计算手段。
+
+<h4>与相邻问题的分界</h4>
+
+层上同调与以下问题有明确的分界：
+
+- **奇异上同调：** 对于 CW 复形或流形，层上同调（取常层）与奇异上同调同构。但层上同调的适用范围更广（包括概形、解析空间等没有传统拓扑结构的对象），而奇异上同调有更具体的拓扑解释。
+
+- **de Rham 上同调：** 在光滑流形上，de Rham 上同调通过微分形式计算拓扑不变量。层上同调（取解析层或全纯层）通过代数方法达到类似目的，且 de Rham 定理 $H^i_{\text{dR}}(X) \cong H^i(X, \mathbb{C})$ 建立了两者的桥梁。
+
+- **群上同调：** 群 $G$ 的上同调 $H^i(G, M)$ 可以看作分类空间 $BG$ 上的层上同调的特例。层上同调是群上同调的几何推广。
+
+- ** étale 上同调：** 在算术几何中，étale 上同调是层上同调在 étale 拓扑下的特化，用于研究代数簇的算术性质（如 Weil 猜想）。
+
+<h4>输入/输出/失败模式对照表</h4>
+
+<table>
+<thead>
+<tr><th>场景</th><th>输入</th><th>输出</th><th>失败模式</th></tr>
+</thead>
+<tbody>
+<tr><td>仿紧空间 + 常层</td><td>$X$ 仿紧, $\mathcal{F} = \underline{A}$</td><td>$H^i(X, \underline{A}) \cong H^i_{\text{sing}}(X, A)$</td><td>无（Grothendieck 定理保证一致性）</td></tr>
+<tr><td>概形 + 相干层</td><td>$X$ Noetherian 概形, $\mathcal{F}$ 相干</td><td>$H^i(X, \mathcal{F})$ 有限生成, $i > \dim X$ 时为零</td><td>非 Noetherian 底空间时有限性失效</td></tr>
+<tr><td>非仿紧空间</td><td>$X$ 非仿紧豪斯多夫空间</td><td>导出函子仍有定义</td><td>Čech 逼近可能失败，无法用开覆盖计算</td></tr>
+<tr><td>非阿贝尔系数</td><td>$\mathcal{F}$ 取值于非交换群</td><td>无标准定义</td><td>导出函子不存在，需 $\infty$-范畴工具</td></tr>
+<tr><td>无限维空间</td><td>$X$ 无限维拓扑空间</td><td>$H^i$ 可能非零对所有 $i$</td><td>无有限性上界，计算不可终止</td></tr>
+</tbody>
+</table>
+
+<h4>小结：算法的本质定位</h4>
+
+层上同调算法的本质定位是：将"局部截面能否拼成全局截面"这一几何问题，通过内射消解和导出函子的代数机制，转化为可计算的阿贝尔群论问题。其核心公式为：
+
+$$H^i(X, \mathcal{F}) = R^i\Gamma(X, \mathcal{F})$$
+
+这个公式的精确定义依赖于内射消解的选取（虽然结果与之无关），而实际计算则必须绕开内射消解，转而使用 Čech 方法、谱序列、或特殊层结构（如翻转层、去偶层等）来逼近。算法的适用边界由空间的拓扑性质（仿紧性、维数、Noetherian 性）和层的代数性质（阿贝尔性、相干性、可除性）共同决定。在超出这些边界时，需要诉诸更高级的数学工具（derived category、$\infty$-topos、 motivic homotopy theory 等），这些工具在某种意义上是层上同调的"后继算法"。
+<h3>核心机制与主公式</h3>
+
+<p>层上同调的核心动机可以用一句话概括：层 $\mathcal{F}$ 在开集 $U$ 上的截面函子 $\Gamma(U,\mathcal{F})$ 是左正合的，但不是右正合的——也就是说，当局部截面无法拼合成全局截面时，存在不可消除的障碍。层上同调的任务就是把这些障碍精确地量化为代数对象，即上同调群 $H^i(X,\mathcal{F})$。本节将逐层拆解这一机制，从函子的正合性缺陷出发，经由内射消解的构造，最终到达主公式的每一个符号。</p>
+
+<h4>一、问题根源：全局截面函子的右正合性缺失</h4>
+
+<p>设 $X$ 是拓扑空间，$\mathrm{Sh}(X)$ 是其上阿贝尔群层范畴。全局截面函子定义为</p>
+
+$$\Gamma(X,\mathcal{F}) = \mathcal{F}(X)$$
+
+<p>这个函子 $\Gamma(X,-): \mathrm{Sh}(X) \to \mathbf{Ab}$ 是左正exact的。具体来说，给定层短正合列</p>
+
+$$0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$$
+
+<p>诱导的截面序列</p>
+
+$$0 \to \Gamma(X,\mathcal{F}') \to \Gamma(X,\mathcal{F}) \to \Gamma(X,\mathcal{F}'')$$
+
+<p>只在左侧保持正合，映射 $\Gamma(X,\mathcal{F}) \to \Gamma(X,\mathcal{F}'')$ 未必是满射。这意味着 $\mathcal{F}''$ 的某个全局截面在 $\mathcal{F}$ 中没有原像——局部上可以定义，但无法提升为全局截面。这个"拼不起来"的现象正是上同调群要捕捉的。</p>
+
+<p>一个经典的具体例子：取 $X = S^1$（单位圆），令 $\mathcal{F}$ 为常层 $\underline{\mathbb{Z}}$。此时 $\Gamma(S^1, \underline{\mathbb{Z}}) = \mathbb{Z}$，但如果我们考虑指数层（sheaf of exponential），即层态射 $0 \to \mathbb{Z} \to \mathcal{O} \xrightarrow{\exp} \mathcal{O}^*$ 对应的短正合列，截面层面的正合性在 $H^1$ 处断裂。这正是 $H^1(S^1, \mathbb{Z}) \cong \mathbb{Z}$ 的来源。</p>
+
+<h4>二、解决路径：导出函子与内射消解</h4>
+
+<p>格罗滕迪克（Grothendieck）在1957年的东京论文中建立了一套系统的框架：既然 $\Gamma(X,-)$ 是左正合函子，就可以通过它的右导出函子来度量正合性的偏离程度。右导出函子的标准构造方式是取内射消解。</p>
+
+<p><strong>第一步：取层 $\mathcal{F}$。</strong> 给定 $\mathrm{Sh}(X)$ 中的对象 $\mathcal{F}$，我们需要找到一个由"足够好"的层组成的消解来逼近它。这里的"足够好"指的是内射性。</p>
+
+<p><strong>第二步：选内射消解 $I^\bullet$。</strong> 在 $\mathrm{Sh}(X)$ 中，每个对象 $\mathcal{F}$ 都可以嵌入某个内射层 $\mathcal{I}^0$ 中，即存在单射 $\mathcal{F} \hookrightarrow \mathcal{I}^0$。所谓内射层，是指满足以下提升性质的层：对任意单射 $\mathcal{A} \hookrightarrow \mathcal{B}$ 和任意态射 $\mathcal{A} \to \mathcal{I}$，都可以扩张为 $\mathcal{B} \to \mathcal{I}$。内射层的关键性质是：它作为 $\Gamma(X,-)$ 的输入，其高阶上同调全部消失，即对 $i > 0$ 有 $H^i(X, \mathcal{I}) = 0$。</p>
+
+<p>于是我们可以迭代地构造内射消解：</p>
+
+$$0 \to \mathcal{F} \to I^0 \to I^1 \to I^2 \to \cdots$$
+
+<p>其中 $I^0$ 是包含 $\mathcal{F}$ 的内射层，$I^1$ 是商层 $\mathrm{coker}(\mathcal{F} \to I^0)$ 的内射消解，以此类推。这个复形称为 $\mathcal{F}$ 的内射消解，记作 $\mathcal{F} \xrightarrow{\sim} I^\bullet$。内射消解在拟同构的意义下唯一。</p>
+
+<p><strong>第三步：应用全局截面函子。</strong> 将 $\Gamma(X,-)$ 作用于消解复形 $I^\bullet$（去掉 $\mathcal{F}$ 本身），得到复形</p>
+
+$$\Gamma(X, I^\bullet): \quad 0 \to \Gamma(X, I^0) \to \Gamma(X, I^1) \to \Gamma(X, I^2) \to \cdots$$
+
+<p>注意：由于 $\Gamma(X,-)$ 不是正合函子，这个复形的上同调一般不为零。这些上同调群就是我们要找的答案。</p>
+
+<p><strong>第四步：取上同调群得到导出函子。</strong> 定义第 $i$ 个层上同调群为</p>
+
+$$H^i(X, \mathcal{F}) = H^i(\Gamma(X, I^\bullet)) = \frac{\ker(\Gamma(X, I^i) \to \Gamma(X, I^{i+1}))}{\mathrm{im}(\Gamma(X, I^{i-1}) \to \Gamma(X, I^i))}$$
+
+<p>当 $i = 0$ 时，$H^0(X, \mathcal{F}) = \ker(\Gamma(X, I^0) \to \Gamma(X, I^1))$。由于 $\mathcal{F} \hookrightarrow I^0$ 的核恰好是 $\mathcal{F}$ 本身（在内射消解的复形意义下），我们有 $H^0(X, \mathcal{F}) = \Gamma(X, \mathcal{F})$，即零阶上同调就是全局截面。</p>
+
+<p><strong>第五步：拼接长正合列。</strong> 给定层短正合列 $0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$，选取 $\mathcal{F}'$ 和 $\mathcal{F}''$ 的内射消解，可以构造 $\mathcal{F}$ 的内射消解，从而得到长正合列：</p>
+
+$$\cdots \to H^i(X, \mathcal{F}') \to H^i(X, \mathcal{F}) \to H^i(X, \mathcal{F}'') \xrightarrow{\delta} H^{i+1}(X, \mathcal{F}') \to \cdots$$
+
+<p>这里的连接同态 $\delta$ 正是对"拼不起来"这一障碍的精确代数描述：$\mathcal{F}''$ 的上同调类通过 $\delta$ 映射到 $\mathcal{F}'$ 的高阶上同调，标记了提升失败的程度。</p>
+
+<h4>三、主公式逐符号解释</h4>
+
+<p>主公式为：</p>
+
+$$H^i(X,\mathcal{F})=R^i\Gamma(X,\mathcal{F})$$
+
+<p>下面逐一解释每个符号的精确含义：</p>
+
+<p><strong>$H^i$</strong>：上同调函子符号，$i$ 为非负整数（$i = 0, 1, 2, \ldots$）。$H^i$ 将层 $\mathcal{F}$ 映为一个阿贝尔群。当 $i$ 超过空间 $X$ 的上同调维数时，$H^i$ 恒为零。例如，对 $n$ 维流形，$i > n$ 时 $H^i(X, \mathcal{F}) = 0$（在适当条件下）。</p>
+
+<p><strong>$X$</strong>：拓扑空间（在代数几何中通常是概形或簇）。$X$ 上的拓扑结构决定了层范畴 $\mathrm{Sh}(X)$ 的定义，进而决定了内射消解的存在性。在代数几何中， Zariski 拓扑下的内射层行为与拓扑空间有显著不同，这导致了后续 Grothendieck 拓扑的发展。</p>
+
+<p><strong>$\mathcal{F}$</strong>：$\mathrm{Sh}(X)$ 中的阿贝尔群层。这是上同调的输入对象。$\mathcal{F}$ 可以是常层、结构层、扭曲层、凝聚层等各种类型，不同类型的层在同一空间上的上同调群差异巨大。</p>
+
+<p><strong>$R^i$</strong>：右导出函子符号。$R^i\Gamma(X,-)$ 表示函子 $\Gamma(X,-)$ 的第 $i$ 个右导出函子。导出函子的定义独立于所选的内射消解（任何两个内射消解之间存在拟同构，诱导相同的上同调群），因此 $R^i\Gamma$ 是 $\Gamma$ 的内蕴性质。</p>
+
+<p><strong>$\Gamma(X,-)$</strong>：全局截面函子，将层 $\mathcal{F}$ 映为其在所有开集（特别是全空间 $X$）上的截面集合 $\mathcal{F}(X)$。这个函子是左正合的但不是正合的，正是这一"缺陷"催生了导出函子理论。</p>
+
+<h4>四、变量表</h4>
+
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>类型</th>
+<th>含义</th>
+<th>取值范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$X$</td>
+<td>拓扑空间</td>
+<td>层所在的空间</td>
+<td>任意拓扑空间或概形</td>
+</tr>
+<tr>
+<td>$\mathcal{F}$</td>
+<td>层</td>
+<td>上同调的输入对象</td>
+<td>$\mathrm{Sh}(X)$ 中的阿贝尔群层</td>
+</tr>
+<tr>
+<td>$I^\bullet$</td>
+<td>复形</td>
+<td>$\mathcal{F}$ 的内射消解</td>
+<td>$0 \to \mathcal{F} \to I^0 \to I^1 \to \cdots$</td>
+</tr>
+<tr>
+<td>$i$</td>
+<td>非负整数</td>
+<td>上同调次数（度数）</td>
+<td>$i \geq 0$，超过维数时为零</td>
+</tr>
+<tr>
+<td>$\Gamma(X,-)$</td>
+<td>函子</td>
+<td>全局截面函子</td>
+<td>$\mathrm{Sh}(X) \to \mathbf{Ab}$</td>
+</tr>
+<tr>
+<td>$H^i(X,\mathcal{F})$</td>
+<td>阿贝尔群</td>
+<td>第 $i$ 阶层上同调群</td>
+<td>$\mathbf{Ab}$ 中的对象</td>
+</tr>
+<tr>
+<td>$\delta$</td>
+<td>同态</td>
+<td>连接同态（边界映射）</td>
+<td>$H^i(X,\mathcal{F}'') \to H^{i+1}(X,\mathcal{F}')$</td>
+</tr>
+</tbody>
+</table>
+
+<h4>五、数字走查：圆上的常层上同调</h4>
+
+<p>为了让机制更加具体，我们走一遍 $X = S^1$ 上常层 $\underline{\mathbb{Z}}$ 的上同调计算。</p>
+
+<p><strong>输入：</strong> $X = S^1$，$\mathcal{F} = \underline{\mathbb{Z}}$（常层，每个开集上的截面为 $\mathbb{Z}$，限制映射为恒等）。</p>
+
+<p><strong>步骤一：</strong> $H^0(S^1, \underline{\mathbb{Z}}) = \Gamma(S^1, \underline{\mathbb{Z}}) = \mathbb{Z}$。全局截面就是常值整数函数，所以零阶上同调群是 $\mathbb{Z}$。</p>
+
+<p><strong>步骤二：</strong> 取 $S^1$ 的开覆盖 $\mathcal{U} = \{U_1, U_2\}$，其中 $U_1$ 和 $U_2$ 是两个圆弧，$U_1 \cap U_2$ 是两段不相连的弧。用 Čech 上同调（与层上同调在有限好覆盖下一致）计算：</p>
+
+<p>$\check{C}^0(\mathcal{U}, \underline{\mathbb{Z}}) = \underline{\mathbb{Z}}(U_1) \oplus \underline{\mathbb{Z}}(U_2) = \mathbb{Z} \oplus \mathbb{Z}$</p>
+
+<p>$\check{C}^1(\mathcal{U}, \underline{\mathbb{Z}}) = \underline{\mathbb{Z}}(U_1 \cap U_2) = \mathbb{Z} \oplus \mathbb{Z}$（两段弧各贡献一个 $\mathbb{Z}$）</p>
+
+<p>Coboundary 映射 $d^0: \check{C}^0 \to \check{C}^1$ 将 $(a, b)$ 映为 $(a-b, a-b)$（两段弧上各取差）。</p>
+
+<p>于是 $\ker(d^1) = \check{C}^1 = \mathbb{Z} \oplus \mathbb{Z}$（没有 $\check{C}^2$），$\mathrm{im}(d^0) = \{(k, k) : k \in \mathbb{Z}\} \cong \mathbb{Z}$。</p>
+
+<p>因此 $\check{H}^1(S^1, \underline{\mathbb{Z}}) = (\mathbb{Z} \oplus \mathbb{Z}) / \mathbb{Z} \cong \mathbb{Z}$。</p>
+
+<p><strong>输出：</strong> $H^0(S^1, \underline{\mathbb{Z}}) = \mathbb{Z}$，$H^1(S^1, \underline{\mathbb{Z}}) = \mathbb{Z}$，$H^i(S^1, \underline{\mathbb{Z}}) = 0$（$i \geq 2$）。</p>
+
+<p>这个结果与 $S^1$ 的基本群 $\pi_1(S^1) = \mathbb{Z}$ 一致——对好的空间（如 CW 复形），常层的上同调与奇点上同调同构，即 $H^i(X, \underline{\mathbb{Z}}) \cong H^i_{\mathrm{sing}}(X; \mathbb{Z})$。</p>
+
+<h4>六、输入/输出/失败模式对照表</h4>
+
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>输入</th>
+<th>输出</th>
+<th>失败模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>取层 $\mathcal{F}$</td>
+<td>拓扑空间 $X$ 及层数据</td>
+<td>$\mathrm{Sh}(X)$ 中的对象</td>
+<td>层公理（粘合性、局部性）不满足则不是层</td>
+</tr>
+<tr>
+<td>选内射消解 $I^\bullet$</td>
+<td>层 $\mathcal{F}$</td>
+<td>复形 $\mathcal{F} \to I^0 \to I^1 \to \cdots$</td>
+<td>内射层在 Zariski 拓扑下极少显式可用；消解不唯一但拟同构等价</td>
+</tr>
+<tr>
+<td>应用 $\Gamma(X,-)$</td>
+<td>复形 $I^\bullet$</td>
+<td>复形 $\Gamma(X, I^\bullet)$</td>
+<td>$\Gamma$ 不保持正合性，复形上同调非平凡</td>
+</tr>
+<tr>
+<td>取导出函子 $R^i\Gamma$</td>
+<td>复形 $\Gamma(X, I^\bullet)$</td>
+<td>群 $H^i(X, \mathcal{F})$</td>
+<td>计算量随 $i$ 指数增长；内射消解本身不可构造</td>
+</tr>
+<tr>
+<td>长正合列</td>
+<td>层短正合列</td>
+<td>上同调群之间的正合序列</td>
+<td>连接同态 $\delta$ 一般非平凡，难以显式描述</td>
+</tr>
+</tbody>
+</table>
+
+<h4>七、失效条件与局限性</h4>
+
+<p>层上同调的内射消解方法在理论上完美，但在实践中面临严重困难。以下是关键的失效条件：</p>
+
+<p><strong>失效条件一：内射消解不可构造。</strong> 在 Zariski 拓扑下（代数几何中最常用的拓扑），内射层的显式描述极为稀缺。Grothendieck 本人指出，内射消解是一个"理论工具而非计算工具"。对于具体的概形 $X$ 和凝聚层 $\mathcal{F}$，几乎不可能写出 $I^0, I^1, \ldots$ 的具体形式。这就是为什么后来发展出了 Čech 上同调、derived category 方法、以及谱序列等替代计算工具。</p>
+
+<p><strong>失效条件二：高阶上同调的直觉缺失。</strong> $H^0$ 有清晰的几何意义（全局截面），$H^1$ 可以通过主齐性空间或提升障碍来解释，但 $H^2$ 及更高阶的上同调群缺乏直接的几何直觉。例如，$H^2(X, \mathcal{F})$ 在代数几何中与 Brauer 群或形变理论有关，但这些联系需要额外的结构才能建立。</p>
+
+<p><strong>失效条件三：非 Noetherian 空间上的行为。</strong> 当 $X$ 不是 Noetherian 拓扑空间时，凝聚层的上同调可能不满足有限性。具体而言，即使 $X$ 是有限维的，$H^i(X, \mathcal{F})$ 也可能不是有限生成的。Serre 的有限性定理要求 $X$ 是投影概形且 $\mathcal{F}$ 是凝聚层，离开这个框架后有限性不再成立。</p>
+
+<p><strong>失效条件四：层范畴的阿贝尔性。</strong> 层上同调的导出函子构造依赖于 $\mathrm{Sh}(X)$ 是阿贝尔范畴这一事实。如果我们将层替换为更一般的对象（如预层、或者在导出代数几何中的 derived scheme 上的层），则需要使用 derived category $D(\mathrm{Sh}(X))$ 上的语言，原始的长正合列会被三角范畴中的正合三角列取代。</p>
+
+<p>总结来说，层上同调的核心机制可以浓缩为一条逻辑链：全局截面函子左正合但不正合 $\Rightarrow$ 存在右正合性缺陷 $\Rightarrow$ 用内射消解度量缺陷 $\Rightarrow$ 导出函子 $R^i\Gamma$ 给出精确的障碍群 $H^i(X,\mathcal{F})$ $\Rightarrow$ 长正合列将不同层的上同调联系起来。这条逻辑链的每一个环节都是严密的，但从理论到计算的鸿沟正是后继工作（如 Čech 方法、谱序列、导出范畴）持续填补的空间。</p>
+<h3>执行流程与数字走查</h3>
+
+<p>层上同调的核心操作可以浓缩为一条流水线：从给定的层出发，经过内射消解、全局截面函子、上同调群的提取，最终得到一组度量"截面不可拼接程度"的代数不变量。本节将逐一拆解五个步骤的输入、输出与失败模式，并以一个具体的数字例子完成端到端的走查。</p>
+
+<h4>一、五步执行流程总览</h4>
+
+<p>整条流水线可以用下面的主公式概括其目标：</p>
+
+$$H^i(X,\mathcal{F})=R^i\Gamma(X,\mathcal{F})$$
+
+<p>其中 $X$ 是拓扑空间（或概形、流形等），$\mathcal{F}$ 是其上的层，$\Gamma(X,-)$ 是全局截面函子，$R^i$ 表示右导出函子。以下分五步展开。</p>
+
+<table border="1" style="border-collapse:collapse;width:100%">
+<thead>
+<tr>
+<th style="padding:8px">步骤</th>
+<th style="padding:8px">操作</th>
+<th style="padding:8px">输入</th>
+<th style="padding:8px">输出</th>
+<th style="padding:8px">失败模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:8px">1</td>
+<td style="padding:8px">取层 $\mathcal{F}$</td>
+<td style="padding:8px">拓扑空间 $X$，层的数据结构</td>
+<td style="padding:8px">一个满足层公理的 $\mathcal{F}$</td>
+<td style="padding:8px">给出的"层"不满足粘合公理或分离公理</td>
+</tr>
+<tr>
+<td style="padding:8px">2</td>
+<td style="padding:8px">选内射消解 $I^\bullet$</td>
+<td style="padding:8px">层 $\mathcal{F}$</td>
+<td style="padding:8px">正合序列 $0 \to \mathcal{F} \to I^0 \to I^1 \to \cdots$</td>
+<td style="padding:8px">范畴中无足够内射对象；消解不唯一但导出同构</td>
+</tr>
+<tr>
+<td style="padding:8px">3</td>
+<td style="padding:8px">应用全局截面函子</td>
+<td style="padding:8px">复形 $I^\bullet$</td>
+<td style="padding:8px">复形 $\Gamma(X, I^\bullet)$</td>
+<td style="padding:8px">$X$ 非拓扑流形时截面函子行为病态</td>
+</tr>
+<tr>
+<td style="padding:8px">4</td>
+<td style="padding:8px">取上同调群</td>
+<td style="padding:8px">复形 $\Gamma(X, I^\bullet)$</td>
+<td style="padding:8px">群 $H^i(X,\mathcal{F}) = \ker/\operatorname{im}$</td>
+<td style="padding:8px">高阶群结构复杂，无法显式描述元素</td>
+</tr>
+<tr>
+<td style="padding:8px">5</td>
+<td style="padding:8px">拼接长正合列</td>
+<td style="padding:8px">层短正合列 $0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$</td>
+<td style="padding:8px">长正合列连接 $H^i$ 群</td>
+<td style="padding:8px">连接同态的符号约定不一致导致计算错误</td>
+</tr>
+</tbody>
+</table>
+
+<h4>二、各步骤机制详解</h4>
+
+<p><strong>步骤 1：取层 $\mathcal{F}$。</strong> 输入是一个拓扑空间 $X$ 以及一个预层加上层公理的验证。层公理要求：(a) 分离性——若两个截面在某个开覆盖的每个开集上相等，则它们整体相等；(b) 粘合性——若一族局部截面两两在交集上一致，则存在整体截面粘合它们。失败模式：若只给出预层而未验证粘合公理，则后续的上同调群可能不反映几何信息。例如，常值预层在 $S^1$ 上不是层（粘合条件失效），需要先做层化。</p>
+
+<p><strong>步骤 2：选内射消解 $I^\bullet$。</strong> 在层范畴 $\operatorname{Sh}(X)$ 中，任意层都可以嵌入某个内射层中。反复取商，得到消解：
+
+$$0 \to \mathcal{F} \to I^0 \to I^1 \to I^2 \to \cdots$$
+
+这一步的困难在于：内射层在层范畴中极其庞大，没有简单的显式构造。实际计算中通常用 Godement 消解（取每一点的茎层再取乘积）或 Cartan 消解（在概形上用语偶形层）来替代。失败模式：消解的存在性有保证，但选取不同消解得到的复形 $\Gamma(X, I^\bullet)$ 不同；然而由同调代数基本定理，所得上同调群同构于 $R^i\Gamma(X,\mathcal{F})$，与消解选取无关。</p>
+
+<p><strong>步骤 3：应用全局截面函子 $\Gamma(X,-)$。</strong> 将复形 $I^\bullet$ 的每一项取全局截面，得到链复形：
+
+$$0 \to \Gamma(X, I^0) \to \Gamma(X, I^1) \to \Gamma(X, I^2) \to \cdots$$
+
+注意 $\Gamma(X,-)$ 是左正合函子，因此 $\Gamma(X, I^\bullet)$ 未必在 $\mathcal{F}$ 的位置正合——这恰恰是上同调群非零的来源。失败模式：若 $X$ 不是豪斯多夫空间或没有良好拓扑性质，全局截面函子的行为可能难以控制。</p>
+
+<p><strong>步骤 4：取上同调群。</strong> 对复形 $\Gamma(X, I^\bullet)$ 取同调：
+
+$$H^i(X,\mathcal{F}) = \frac{\ker(\Gamma(X,I^i) \to \Gamma(X,I^{i+1}))}{\operatorname{im}(\Gamma(X,I^{i-1}) \to \Gamma(X,I^i))}$$
+
+失败模式：高阶上同调群（$i \geq 2$）的元素往往没有直观的几何解释，且计算复杂度随 $i$ 指数增长。</p>
+
+<p><strong>步骤 5：拼接长正合列。</strong> 给定层短正合列 $0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$，存在连接同态 $\delta$ 使得：
+
+$$\cdots \to H^i(X,\mathcal{F}') \to H^i(X,\mathcal{F}) \to H^i(X,\mathcal{F}'') \xrightarrow{\delta} H^{i+1}(X,\mathcal{F}') \to \cdots$$
+
+这条长正合列是层上同调最重要的计算工具。失败模式：连接同态 $\delta$ 的符号依赖于约定的选择（通常取"边界映射"的标准符号），若不同文献约定不一致，拼接时会差一个符号。</p>
+
+<h4>三、数字走查：圆 $S^1$ 上的常层上同调</h4>
+
+<p>下面用一个完整的数值例子演示上述流程。取 $X = S^1$（单位圆），$\mathcal{F} = \mathbb{Z}_{S^1}$（常层）。</p>
+
+<p><strong>步骤 1：确认层。</strong> 常值层 $\mathbb{Z}_{S^1}$ 将每个开集 $U \subseteq S^1$ 映为 $\mathbb{Z}$（若 $U$ 连通）或 $\mathbb{Z}^k$（若 $U$ 有 $k$ 个连通分支），限制映射为restriction。分离性和粘合性显然成立。全局截面为 $\Gamma(S^1, \mathbb{Z}_{S^1}) = \mathbb{Z}$。</p>
+
+<p><strong>步骤 2：构造消解。</strong> 使用 Čech 覆盖方法代替显式内射消解（两者结果同构）。取 $S^1$ 的 Good 覆盖：令 $U_1$ 为去掉北极点的弧，$U_2$ 为去掉南极点的弧。则 $U_1 \cap U_2$ 有两个连通分支（上弧和下弧）。Čech 复形为：
+
+$$0 \to \check{C}^0 \to \check{C}^1 \to 0 \to \cdots$$
+
+其中 $\check{C}^0 = \mathbb{Z} \oplus \mathbb{Z}$（$U_1$ 和 $U_2$ 各贡献一个 $\mathbb{Z}$），$\check{C}^1 = \mathbb{Z}^2$（$U_1 \cap U_2$ 的两个分支各贡献一个 $\mathbb{Z}$）。</p>
+
+<p><strong>步骤 3：应用全局截面。</strong> Čech 上链复形的微分 $\delta^0: \check{C}^0 \to \check{C}^1$ 定义为：
+
+$$\delta^0(a, b) = (b|_{U_1 \cap U_2, \text{上}} - a|_{U_1 \cap U_2, \text{上}}, \quad b|_{U_1 \cap U_2, \text{下}} - a|_{U_1 \cap U_2, \text{下}})$$
+
+对于常层，限制映射就是恒等映射，因此 $\delta^0(a,b) = (b - a, b - a)$，其中第一个分量对应上分支，第二个对应下分支。</p>
+
+<p><strong>步骤 4：计算上同调群。</strong></p>
+
+<p>$H^0$ 的计算：$\ker \delta^0 = \{(a,b) : b-a = 0, b-a=0\} = \{(a,a) : a \in \mathbb{Z}\} \cong \mathbb{Z}$。因此 $H^0(S^1, \mathbb{Z}) = \mathbb{Z}$，与直接计算全局截面一致。</p>
+
+<p>$H^1$ 的计算：$\operatorname{coker} \delta^0 = \mathbb{Z}^2 / \operatorname{im} \delta^0$。像 $\operatorname{im} \delta^0 = \{(m, m) : m \in \mathbb{Z}\}$（对角线子群）。因此：
+
+$$H^1(S^1, \mathbb{Z}) = \mathbb{Z}^2 / \{(m,m) : m \in \mathbb{Z}\} \cong \mathbb{Z}$$
+
+具体地，商群 $\mathbb{Z}^2 / \Delta\mathbb{Z}$ 同构于 $\mathbb{Z}$，代表元可取 $(1,0)$ 或 $(0,1)$，它们相差对角线元素所以等价。</p>
+
+<p><strong>结果汇总：</strong></p>
+
+<table border="1" style="border-collapse:collapse;width:80%">
+<thead>
+<tr>
+<th style="padding:8px">上同调群</th>
+<th style="padding:8px">值</th>
+<th style="padding:8px">几何意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:8px">$H^0(S^1, \mathbb{Z}_{S^1})$</td>
+<td style="padding:8px">$\mathbb{Z}$</td>
+<td style="padding:8px">连通分支数（$S^1$ 连通，故秩为 1）</td>
+</tr>
+<tr>
+<td style="padding:8px">$H^1(S^1, \mathbb{Z}_{S^1})$</td>
+<td style="padding:8px">$\mathbb{Z}$</td>
+<td style="padding:8px">第一贝蒂数 $b_1 = 1$，反映圆有一个"洞"</td>
+</tr>
+<tr>
+<td style="padding:8px">$H^i(S^1, \mathbb{Z}_{S^1})$，$i \geq 2$</td>
+<td style="padding:8px">$0$</td>
+<td style="padding:8px">一维空间的高阶上同调消失</td>
+</tr>
+</tbody>
+</table>
+
+<p>这个结果与奇异同调的对偶一致：$H^i_{\text{sing}}(S^1) = H^i_{\text{de Rham}}(S^1) = H^i_{\text{sheaf}}(S^1, \mathbb{Z})$（对良好空间，层上同调与奇异上同调同构）。</p>
+
+<h4>四、第二个数字走查：环面上的系数层</h4>
+
+<p>取 $X = T^2 = S^1 \times S^1$，$\mathcal{F} = \mathbb{Z}_{T^2}$。用库恩内斯（Künneth）公式或直接用 Čech 方法，可得贝蒂数为 $b_0 = 1$，$b_1 = 2$，$b_2 = 1$。因此：
+
+$$H^0(T^2, \mathbb{Z}) = \mathbb{Z}, \quad H^1(T^2, \mathbb{Z}) = \mathbb{Z}^2, \quad H^2(T^2, \mathbb{Z}) = \mathbb{Z}$$
+
+$H^1 = \mathbb{Z}^2$ 反映了环面有两个独立的 1-圈（经向和纬向）。$H^2 = \mathbb{Z}$ 对应基本类（环面的"面"）。若误用 $S^1$ 的结果（$H^1 = \mathbb{Z}$）来估计环面，就会丢失一个维度——这正是上同调群精确区分拓扑空间的威力所在。</p>
+
+<h4>五、失效条件与复杂度对照</h4>
+
+<p>层上同调的计算在以下条件下会失效或变得不可行：</p>
+
+<p><strong>失效条件 1：非准拟紧空间。</strong> 对于非准拟紧的拓扑空间，有限覆盖不存在，Čech 复形可能无限维。此时需要引入谱序列（如 Leray 谱序列）来逐步逼近，计算复杂度从有限维线性代数升级为无限维同调代数。</p>
+
+<p><strong>失效条件 2：凝聚层在奇点概形上。</strong> 在奇异概形（如节点曲线、尖点）上，内射消解不再具有光滑概形上的良好性质。Godement 消解虽然存在但不显式，实际计算需借助局部化技巧或谱序列。</p>
+
+<p><strong>失效条件 3：系数层非平凡时的高阶计算。</strong> 当 $\mathcal{F}$ 不是常层而是扭转层（如 $\mathcal{O}(n)$ 在射影空间上），$H^i$ 的计算依赖于 Serre 消没定理：对 $\mathbb{P}^n$ 上的相干层 $\mathcal{F}$，当 $i > n$ 时 $H^i(\mathbb{P}^n, \mathcal{F}) = 0$。这给出一个有用的上界，但对于 $0 \leq i \leq n$ 的计算仍然困难。</p>
+
+<p><strong>复杂度对照表：</strong></p>
+
+<table border="1" style="border-collapse:collapse;width:100%">
+<thead>
+<tr>
+<th style="padding:8px">方法</th>
+<th style="padding:8px">适用范围</th>
+<th style="padding:8px">计算复杂度</th>
+<th style="padding:8px">主要瓶颈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:8px">直接内射消解</td>
+<td style="padding:8px">任意有足够内射对象的阿贝耳范畴</td>
+<td style="padding:8px">理论存在，实践不可计算</td>
+<td style="padding:8px">内射层无显式描述</td>
+</tr>
+<tr>
+<td style="padding:8px">Čech 上同调</td>
+<td style="padding:8px">有 Good 覆盖的空间</td>
+<td style="padding:8px">多项式时间（固定覆盖大小）</td>
+<td style="padding:8px">覆盖选取影响复形大小</td>
+</tr>
+<tr>
+<td style="padding:8px">Leray 谱序列</td>
+<td style="padding:8px">有态射 $f: X \to Y$ 的场景</td>
+<td style="padding:8px">$E_2$ 页可能非平凡，收敛步数不定</td>
+<td style="padding:8px">微分 $d_r$ 的计算</td>
+</tr>
+<tr>
+<td style="padding:8px">Serre 对偶 + 消没</td>
+<td style="padding:8px">射影概形上的相干层</td>
+<td style="padding:8px">给出有限非零范围</td>
+<td style="padding:8px">中间页仍可能复杂</td>
+</tr>
+</tbody>
+</table>
+
+<p>总结：层上同调的执行流程在理论上完全清晰——五步流水线对任意拓扑空间和任意层都有效。但在实践中，步骤 2（内射消解）的不可构造性是主要障碍。Čech 方法是绕开这一障碍的实用替代，其代价是依赖覆盖的选取。数字走查表明，对于简单空间（如 $S^1$、$T^2$）上的常层，整个流程可以在几步线性代数内完成；但对于复杂空间或扭转系数层，必须借助谱序列和消没定理来缩减计算量。</p>
+<!--FIG:flow-->
+<h3>复杂度、正确性与相邻算法对照</h3>
+
+<h4>一、机制概述：为什么层上同调的复杂度讨论不同于有限维线性代数</h4>
+
+层上同调算法的核心操作是：给定拓扑空间 $X$ 上的层 $\mathcal{F}$，构造内射消解 $0 \to \mathcal{F} \to I^0 \to I^1 \to \cdots$，然后对全局截面函子 $\Gamma(X, -)$ 施加这个复形，取第 $i$ 阶上同调群。与有限维矩阵计算不同，这里的"输入"是一个抽象的层范畴对象，"输出"是抽象的 Abel 群。因此，复杂度不能直接用比特数或浮点运算次数衡量，而需要从三个层面分别讨论：范畴论层面的结构复杂度、具体实现层面的计算复杂度、以及理论层面的有限性保证。
+
+在范畴论层面，层范畴 $\text{Sh}(X)$ 通常不是有限类型的——它没有有限的生成集，内射对象的结构可以极其复杂。这意味着"构造内射消解"这一步在一般情况下没有有限的算法描述。然而，Grothendieck 在 Tohoku 论文（1957）中建立的有限性定理告诉我们：当 $X$ 是 Noetherian 分离概形且 $\mathcal{F}$ 是相干层时，上同调群 $H^i(X, \mathcal{F})$ 是有限生成的 Abel 群，且当 $i > \dim X$ 时 $H^i(X, \mathcal{F}) = 0$。这个有限性保证是后续一切算法化讨论的基础。
+
+<h4>二、正确性论证</h4>
+
+层上同调算法的正确性依赖于以下定理链：
+
+**定理 1（导出函子的良定义性）**：设 $\mathcal{A}$ 和 $\mathcal{B}$ 是 Abel 范畴，$F: \mathcal{A} \to \mathcal{B}$ 是左正函子。若 $\mathcal{A}$ 有足够多的内射对象，则右导出函子 $R^iF$ 对 $\mathcal{A}$ 中任意对象良定义，且与内射消解的选取无关（在典范同构意义下）。
+
+**定理 2（长正合列）**：对层短正合列 $0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$，存在典范长正合列：
+$$\cdots \to H^i(X, \mathcal{F}') \to H^i(X, \mathcal{F}) \to H^i(X, \mathcal{F}'') \to H^{i+1}(X, \mathcal{F}') \to \cdots$$
+
+**定理 3（有限性，Grothendieck 1957/1961）**：设 $X$ 是 $d$ 维 Noetherian 分离概形，$\mathcal{F}$ 是相干 $O_X$-层，则对任意 $i \geq 0$，$H^i(X, \mathcal{F})$ 是有限生成 $A$-模（$A$ 为底环），且当 $i > d$ 时 $H^i(X, \mathcal{F}) = 0$。
+
+正确性论证的逻辑结构如下：首先，定理 1 保证 $H^i(X, \mathcal{F}) = R^i\Gamma(X, \mathcal{F})$ 的定义不依赖于内射消解的具体选取。其次，定理 2 给出函子性——短正合列诱导长正合列，这使得我们可以用正合列追踪来验证计算结果的一致性。最后，定理 3 保证在高维情形下计算必然终止，且输出是有限的代数对象。
+
+验证正确性的具体判据：(1) 若 $\mathcal{F}$ 是 FLI 层（滤过内射层），则 $H^i(X, \mathcal{F}) = 0$ 对所有 $i > 0$ 成立；(2) 若 $X$ 是仿射概形 $\text{Spec}(A)$，则 $H^i(X, \mathcal{F}) = 0$ 对所有 $i > 0$ 和任意相干层 $\mathcal{F}$ 成立（Serre 消没定理的概形版本）；(3) Euler 示性数 $\chi(X, \mathcal{F}) = \sum_{i=0}^{d} (-1)^i \text{rank}\, H^i(X, \mathcal{F})$ 可由局部信息（Hirzebruch-Riemann-Roch 公式）独立计算，作为交叉验证。
+
+<h4>三、复杂度分析</h4>
+
+**3.1 空间复杂度**
+
+内射消解的空间复杂度是层上同调算法的根本瓶颈。对一般 Noetherian 概形 $X = \text{Proj}(k[x_0, \ldots, x_n])$，$d = \dim X$，计算 $H^i(X, \mathcal{F})$ 需要存储：
+
+- 内射消解的前 $i+1$ 项 $I^0, I^1, \ldots, I^i$，每项是层范畴中的对象；
+- 微分映射 $d^0, d^1, \ldots, d^{i-1}$ 的矩阵表示（在适当的基础上）。
+
+对于 $X = \mathbb{P}^n_k$ 上的扭转层 $\mathcal{F} = \mathcal{O}(m)$，Grothendieck-Cousin 复形或 Čech 复形给出有限维替代。具体地，标准覆盖 $\mathfrak{U} = \{U_0, \ldots, U_n\}$（$U_i = \{x_i \neq 0\}$）产生 Čech 复形：
+$$C^p = \bigoplus_{i_0 < i_1 < \cdots < i_p} \mathcal{F}(U_{i_0, \ldots, i_p})$$
+
+对 $\mathcal{F} = \mathcal{O}(m)$ 在 $\mathbb{P}^n$ 上，$C^p$ 的维数为 $\binom{n+1}{p+1}$（因为每个开集上的截面是 Laurent 多项式，维数由 $m$ 决定）。总空间复杂度为：
+$$\text{Space} = O\left(\sum_{p=0}^{n} \binom{n+1}{p+1} \cdot \dim_k k[x_0, \ldots, x_n]_m\right) = O\left(2^{n+1} \cdot \binom{n+m}{n}\right)$$
+
+其中 $\binom{n+m}{n}$ 是 $m$ 次齐次多项式的维数。当 $n$ 和 $m$ 同时增长时，这是指数级的。
+
+**3.2 时间复杂度**
+
+主要计算步骤的时间分解：
+
+| 步骤 | 操作 | 时间复杂度 | 备注 |
+|------|------|-----------|------|
+| 1 | 构造内射消解 $I^*$ | 不可计算（一般情形） | 无有限算法 |
+| 2 | 应用 $\Gamma(X, -)$ | $O(\dim I^k)$ | 取全局截面 |
+| 3 | 取上同调（求商） | $O((\dim C^k)^3)$ | 矩阵秩计算 |
+| 4 | 拼接长正合列 | $O(d \cdot \max_k (\dim H^k)^2)$ | 连接映射 |
+
+用 Čech 复形替代内射消解时，步骤 3 的复杂度变为对 Čech 微分映射的矩阵求核与求商。对 $\mathbb{P}^n$ 上的 $\mathcal{O}(m)$，Čech 复形有 $n+1$ 项，每项是有限维 $k$-向量空间，微分映射的矩阵大小为 $\binom{n+1}{p} \times \binom{n+1}{p+1}$ 乘以截面维数。总时间为：
+$$T = O\left(\sum_{p=0}^{n} \binom{n+1}{p}^2 \cdot \binom{n+1}{p+1} \cdot \binom{n+m}{n}^3\right)$$
+
+这是 $O(n^2 \cdot m^{3n})$ 量级，对固定 $n$ 是 $m$ 的多项式，但对增长 $n$ 是超多项式的。
+
+**3.3 数值误差**
+
+在精确算术（有理数或有限域上的代数计算）中，层上同调的计算没有数值误差——矩阵求秩、求核、求商都是精确操作。但在浮点实现中（如数值代数几何中的近似上同调），误差来源包括：(1) 矩阵秩判定的阈值选择；(2) 长正合列中连接映射的精度传递。若使用条件数为 $\kappa$ 的矩阵，浮点误差放大因子约为 $\kappa \cdot \epsilon_{\text{mach}}$，其中 $\epsilon_{\text{mach}}$ 是机器精度。
+
+<h4>四、数字走查：$\mathbb{P}^1$ 上 $\mathcal{O}(-2)$ 的上同调</h4>
+
+取 $X = \mathbb{P}^1_k$，$\mathcal{F} = \mathcal{O}(-2)$，$d = 1$。
+
+**步骤 1**：取层 $\mathcal{F} = \mathcal{O}(-2)$。
+
+**步骤 2**：选标准覆盖 $\mathfrak{U} = \{U_0, U_1\}$，其中 $U_0 = \{x_0 \neq 0\}$，$U_1 = \{x_1 \neq 0\}$，交集 $U_{01} = U_0 \cap U_1 = \{x_0 x_1 \neq 0\}$。
+
+**步骤 3**：构造 Čech 复形：
+- $C^0 = \mathcal{F}(U_0) \oplus \mathcal{F}(U_1) = k[x_0^{-1}]_{\leq 0} \oplus k[x_1^{-1}]_{\leq 0}$
+
+具体地，$\mathcal{O}(-2)(U_0)$ 的全局截面对应于 $x_0^{-2} \cdot k[x_0]$ 中次数 $\leq 0$ 的部分，即 $\text{span}\{x_0^{-2}\}$，维数为 1。同理 $\mathcal{F}(U_1)$ 维数为 1。交集 $U_{01}$ 上 $\mathcal{F}(U_{01}) = k[x_0^{-1}, x_1^{-1}]$ 中次数 $-2$ 的部分，即 $\text{span}\{x_0^{-2}, x_0^{-1}x_1^{-1}, x_1^{-2}\}$，维数为 3。
+
+**步骤 4**：Čech 复形为 $0 \to C^0 \xrightarrow{\delta} C^1 \to 0$，其中 $C^0$ 维数为 2，$C^1$ 维数为 3。微分 $\delta(s_0, s_1) = s_1|_{U_{01}} - s_0|_{U_{01}}$。
+
+**步骤 5**：计算上同调：
+- $H^0(\mathfrak{U}, \mathcal{O}(-2)) = \ker \delta$：需要 $s_0|_{U_{01}} = s_1|_{U_{01}}$。$s_0 = a \cdot x_0^{-2}$，$s_1 = b \cdot x_1^{-2}$，在 $U_{01}$ 上分别为 $a \cdot x_0^{-2}$ 和 $b \cdot x_1^{-2}$，它们相等要求 $a = b = 0$（因为 $x_0^{-2}$ 和 $x_1^{-2}$ 在 $k[x_0^{-1}, x_1^{-1}]$ 中线性无关）。故 $\ker \delta = 0$。
+- $H^1(\mathfrak{U}, \mathcal{O}(-2)) = C^1 / \text{im}\, \delta = k^3 / \text{im}\, \delta$。$\text{im}\, \delta$ 由 $\delta(x_0^{-2}, 0) = -x_0^{-2}|_{U_{01}}$ 和 $\delta(0, x_1^{-2}) = x_1^{-2}|_{U_{01}}$ 张成，维数为 2。故 $H^1 = k^3 / k^2 \cong k$，维数为 1。
+
+**验证**：由 Serre 对偶，$H^1(\mathbb{P}^1, \mathcal{O}(-2)) \cong H^0(\mathbb{P}^1, \mathcal{O}(0))^* = k^*$，维数 1。与计算一致。
+
+<h4>五、失效条件</h4>
+
+层上同调算法在以下条件下失效或退化：
+
+1. **非 Noetherian 空间**：若 $X$ 不是 Noetherian 拓扑空间，定理 3 的有限性不成立，$H^i(X, \mathcal{F})$ 可能不是有限生成群，算法无法在有限步骤内输出结果。
+
+2. **非相干层**：对一般层（非相干），内射消解不存在有限表示。例如，常层 $\underline{\mathbb{Z}}$ 在流形上的层上同调虽然有限维（由 de Rham 定理保证），但内射消解的构造本身不可计算。
+
+3. **Čech 上同调与导出函子的不一致**：当覆盖 $\mathfrak{U}$ 不是 Leray 覆盖时（即所有有限交 $U_{i_0 \ldots i_p}$ 上的高上同调不为零），Čech 上同调 $H^p(\mathfrak{U}, \mathcal{F})$ 不等于层上同调 $H^p(X, \mathcal{F})$。此时需要精化覆盖或改用其他消解。具体失效判据：存在某个 $p$ 使得 $H^q(U_{i_0 \ldots i_p}, \mathcal{F}) \neq 0$ 对某个 $q > 0$。
+
+4. **高维情形的组合爆炸**：当 $\dim X = n$ 增长时，Čech 复形的项数按 $2^n$ 增长，内射消解的长度按 $n$ 线性增长但每项的复杂度按超多项式增长。对 $n \geq 10$ 的一般概形，直接计算在实践上不可行。
+
+<h4>六、与相邻算法的对照表</h4>
+
+<table>
+<thead>
+<tr>
+<th>特征</th>
+<th>层上同调（Sheaf Cohomology）</th>
+<th>代数消解（Algorithmic Resolution）</th>
+<th>De Rham 上同调</th>
+<th>Tate 谱序列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入</td>
+<td>拓扑空间 $X$，层 $\mathcal{F}$</td>
+<td>多项式环上的模 $M$</td>
+<td>光滑流形 $M$，微分形式</td>
+<td>$G$-模 $M$，Galois 群 $G$</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>Abel 群 $H^i(X, \mathcal{F})$</td>
+<td>$\text{Ext}^i_A(M, N)$ 或 $\text{Tor}_i^A(M, N)$</td>
+<td>de Rham 上同调群 $H^i_{dR}(M)$</td>
+<td>$\hat{H}^i(G, M)$</td>
+</tr>
+<tr>
+<td>核心工具</td>
+<td>内射消解，导出函子</td>
+<td>自由消解（Syzygy 计算）</td>
+<td>外微分算子 $d$</td>
+<td>完全分辨率的 Tate 构造</td>
+</tr>
+<tr>
+<td>时间复杂度</td>
+<td>不可计算（一般）；Čech 替代：$O(2^n \cdot m^{3n})$</td>
+<td>$O(n^3 \cdot d)$（Gröbner 基，$n$ 变量次数 $d$）</td>
+<td>$O(\dim \Omega^k)$ 的线性代数</td>
+<td>$O(|G|^2 \cdot |M|)$（有限群）</td>
+</tr>
+<tr>
+<td>空间复杂度</td>
+<td>内射消解：不可控；Čech：$O(2^n \cdot \binom{n+m}{n})$</td>
+<td>$O(n^2)$（Betti 数有界时）</td>
+<td>$O(\binom{n}{k})$（$n$ 维流形 $k$-形式）</td>
+<td>$O(|G| \cdot |M|)$</td>
+</tr>
+<tr>
+<td>有限性保证</td>
+<td>Noetherian + 相干层 $\Rightarrow$ 有限生成</td>
+<td>Noetherian 环 + 有限生成模 $\Rightarrow$ 有限生成</td>
+<td>紧流形 $\Rightarrow$ 有限维</td>
+<td>有限群 + 有限模 $\Rightarrow$ 有限群</td>
+</tr>
+<tr>
+<td>正确性判据</td>
+<td>长正合列一致性；Euler 示性数交叉验证</td>
+<td>Hilbert-Burch 定理；自由消解的精确性</td>
+<td>Hodge 定理（紧 Kähler）</td>
+<td>Tate 定理（周期定理）</td>
+</tr>
+<tr>
+<td>主要失效模式</td>
+<td>非 Noetherian；非 Leray 覆盖</td>
+<td>非 Noetherian 环；次数爆炸</td>
+<td>非光滑；非紧流形需修正</td>
+<td>无限群；无限模</td>
+</tr>
+<tr>
+<td>典型应用</td>
+<td>代数簇的嵌入定理；Serre 对偶</td>
+<td>交换代数的维数理论</td>
+<td>示性类；Hodge 理论</td>
+<td>Galois 上同调；类域论</td>
+</tr>
+</tbody>
+</table>
+
+<h4>七、复杂度对照的定量说明</h4>
+
+为更清楚地展示层上同调与代数消解之间的复杂度差距，考虑具体例子：计算 $X = \mathbb{P}^3$ 上 $\mathcal{O}(5)$ 的 $H^1$。
+
+- **层上同调（Čech 方法）**：标准覆盖有 4 个开集，Čech 复形有 4 项。$C^p$ 的维数为 $\binom{4}{p+1} \cdot \dim(\text{截面空间})$。截面空间维数为 $\binom{5+3}{3} = 56$。总空间：$C^0$ 维数 $4 \times 56 = 224$，$C^1$ 维数 $6 \times 56^3$（交集上的 Laurent 多项式），$C^2$ 维数 $4 \times 56^6$，$C^3$ 维数 $56^9$。矩阵运算主导项为 $O(56^{18})$，约 $10^{31}$ 次运算。
+
+- **代数消解方法**：将 $\mathbb{P}^3$ 的齐次坐标环 $S = k[x_0, x_1, x_2, x_3]$ 视为分次环，$H^1(\mathbb{P}^3, \mathcal{O}(5))$ 可由局部上同调 $H^1_{\mathfrak{m}}(S)_5$ 计算（Serre 层化与局部上同调的关系）。Gröbner 基方法在此情形下：$S$ 的 Koszul 消解有 4 步，每步的矩阵大小为 $\binom{4}{i} \times \binom{4}{i+1}$，总时间 $O(4^3 \cdot 56) = O(3584)$，约 $10^3$ 次运算。
+
+两者相差约 28 个数量级。这说明：在概情形下，代数消解（通过分次局部上同调）远比直接 Čech 计算高效。层上同调的内射消解方法的价值不在于计算效率，而在于理论结构——长正合列、谱序列、对偶定理等提供了代数消解无法直接给出的几何洞察。
+
+<h4>八、稳定性与鲁棒性</h4>
+
+层上同调算法的稳定性体现在以下方面：
+
+1. **消解无关性**：由定理 1，任意两个内射消解给出典范同构的上同调群。这意味着算法的输出不依赖于消解的具体构造（只要消解存在）。
+
+2. **覆盖无关性**（对 Leray 覆盖）：若 $\mathfrak{U}$ 是 Leray 覆盖，则细化覆盖不改变 Čech 上同调的计算结果。这提供了数值验证的手段：用不同细化覆盖计算，结果应一致。
+
+3. **形变稳定性**：在平坦族 $\mathcal{X} \to S$ 中，若 $\mathcal{F}$ 在纤维上相干且 $S$ 连通，则 $\dim H^i(X_s, \mathcal{F}_s)$ 在 $s$ 变化时下半连续。半连续定理保证了"generic 纤维"的上同调维数不超过特殊纤维，这在数值计算中可用于设定上界。
+
+失效的稳定性条件：当层的支撑不是闭集（或不是紧支集）时，上同调群可能不是有限维的，长正合列中的连接映射可能不收敛（在极限意义下）。此时算法需要截断，引入近似误差。
+
+<h4>九、输入/输出/失败模式总结</h4>
+
+**输入**：
+- 拓扑空间（或概形）$X$，维数 $d = \dim X$；
+- 层 $\mathcal{F}$（相干层、拟凝聚层或其他）；
+- 可选：初始覆盖 $\mathfrak{U}$（用于 Čech 计算）或自由消解（用于代数方法）。
+
+**输出**：
+- 上同调群 $H^i(X, \mathcal{F})$，$i = 0, 1, \ldots, d$；
+- 长正合列中的连接映射（若给定短正合列）；
+- Euler 示性数 $\chi(X, \mathcal{F}) = \sum_{i=0}^d (-1)^i \dim H^i(X, \mathcal{F})$。
+
+**失败模式**：
+- 空间非 Noetherian：有限性失效，输出可能无限生成；
+- 覆盖非 Leray：Čech 上同调不等于层上同调，结果错误；
+- 维数过高（$d > 10$）：组合爆炸，计算不可行；
+- 层非相干：内射消解无有限表示，算法无法启动。
+
+综上，层上同调算法的理论完备性由其范畴论基础保证，但其实际计算能力受限于组合复杂度和有限性条件的满足。在概形几何的实践中，它通常与代数消解方法配合使用：前者提供结构定理，后者提供可执行的计算路径。
+<h3>失效条件、调参与三问自测</h3>
+
+<p>层上同调是代数几何与复几何中最核心的计算工具之一，但其理论框架在实际使用中并非处处适用。本节系统梳理该算法的主要失效条件，给出可操作的调参建议，罗列常见误用情形，并以三问自测收束全篇。理解这些边界条件，是将层上同调从形式化定义转化为有效计算手段的关键。</p>
+
+<h4>一、机制回顾与核心假设</h4>
+
+<p>层上同调的出发点是将全局截面函子 $\Gamma(X,\cdot)$ 的右导出函子定义为上同调群：</p>
+
+$$H^i(X,\mathcal{F})=R^i\Gamma(X,\mathcal{F})$$
+
+<p>具体做法是取层 $\mathcal{F}$ 的一个内射消解 $0 \to \mathcal{F} \to I^0 \to I^1 \to \cdots$，然后对复形 $\Gamma(X,I^\bullet)$ 取第 $i$ 阶上同调。整个流程依赖以下隐含假设：</p>
+
+<p><strong>假设 A1（Grothendieck 范畴条件）：</strong>层范畴 $Sh(X)$ 必须满足 AB5 条件（过滤极限与有限极限交换正合性），从而保证内射消解的存在性。对于一般的拓扑空间，Grothendieck 范畴条件成立，因此内射消解总存在。</p>
+
+<p><strong>假设 A2（全局截面函子的左正合性）：</strong>$\Gamma(X,\cdot)$ 必须是左正合函子。这在层范畴中自动成立：若 $0 \to \mathcal{F} \to \mathcal{G} \to \mathcal{H}$ 正合，则 $0 \to \Gamma(X,\mathcal{F}) \to \Gamma(X,\mathcal{G}) \to \Gamma(X,\mathcal{H})$ 正合。但右正合性一般失败——这正是上同调群非零的来源。</p>
+
+<p><strong>假设 A3（空间的条件）：</strong>为了获得有限维性或零性结果（如有限性定理、Serre 对偶），通常需要 $X$ 是 Noetherian 分离概形、紧复流形或适当概形。在一般拓扑空间中，$H^i(X,\mathcal{F})$ 可能是任意大的 Abel 群，缺乏结构定理。</p>
+
+<h4>二、失效条件（至少三条）</h4>
+
+<p><strong>失效条件 1：非 Noetherian 空间上的有限性失败。</strong></p>
+
+<p>当 $X$ 不是 Noetherian 拓扑空间时，即使 $\mathcal{F}$ 是凝聚层（或拟凝聚层），上同调群 $H^i(X,\mathcal{F})$ 也可能不是有限生成的。经典反例：取 $X$ 为不可数离散空间，$\mathcal{F}$ 为常层 $\underline{\mathbb{Z}}$，则 $\Gamma(X,\mathcal{F}) = \bigoplus_{x \in X} \mathbb{Z}$ 是不可数直和，而 $H^i(X,\mathcal{F}) = 0$（$i > 0$）虽然成立，但 $H^0$ 本身已非有限生成。更深层的失效出现在非拟紧代数空间中：若 $X$ 是非 Noetherian 概形，则拟凝聚层的上同调可能不是有限生成模，Grothendieck 有限性定理失效。</p>
+
+<p><strong>失效条件 2：非紧复流形上无穷维上同调。</strong></p>
+
+<p>在复几何中，Serre 有限性定理要求 $X$ 是紧复流形（或更一般地，是紧的全纯空间）。若 $X$ 非紧，则 $H^i(X,\mathcal{F})$ 通常是无穷维 Fréchet 空间而非有限维向量空间。例如，取 $X = \mathbb{C}$（仿紧复流形），$\mathcal{F} = \mathcal{O}$（全纯函数层），由 Cartan 定理 B，$H^i(\mathbb{C}, \mathcal{O}) = 0$（$i \geq 1$），$H^0(\mathbb{C}, \mathcal{O})$ 是全体整函数构成的无穷维空间。虽然此处高阶上同调为零，但零维空间上的层上同调理论（需要连续上同调或 Dolbeault 上同调的适当版本）与代数情形有本质差异。若取 $X$ 为非Stein的非紧复流形，Dolbeault 上同调群 $H^{p,q}(X)$ 可能无穷维，且 Hodge 分解不再适用。</p>
+
+<p><strong>失效条件 3：导出函子与特定函子不交换（谱序列退化失败）。</strong></p>
+
+<p>层上同调的谱序列计算方法——如 Leray 谱序列——依赖于从纤维化或开覆盖构造的过滤。当过滤不有界或不完备时，谱序列可能不收敛。具体地，对于双复形的谱序列，若第一象限条件（$E_1^{p,q} = 0$ 对 $p < 0$ 或 $q < 0$）不满足，则 $E_\infty$ 页可能不对应目标上同调群。典型失效：在非紧的算术概形上，混合 Hodge 理论的谱序列可能不退化，导致从 $E_2$ 页到 $H^*$ 的收敛需要额外的完备性论证。</p>
+
+<p><strong>失效条件 4：正合列的长正合序列在逆极限下不保持正合。</strong></p>
+
+<p>层的短正合列 $0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$ 诱导长正合列：</p>
+
+$$\cdots \to H^i(X,\mathcal{F}') \to H^i(X,\mathcal{F}) \to H^i(X,\mathcal{F}'') \to H^{i+1}(X,\mathcal{F}') \to \cdots$$
+
+<p>但若对 $X$ 取逆极限（如形式完备化），则上同调与极限不交换。具体地，$\varprojlim H^i(X_n, \mathcal{F}_n)$ 与 $H^i(\hat{X}, \hat{\mathcal{F}})$ 之间可能存在 $R^1\varprojlim$ 项，导致 Grothendieck 存在谱序列出现非零的高阶修正项。这在形式几何和刚性上同调中尤为显著。</p>
+
+<h4>三、调参建议</h4>
+
+<p>层上同调的"调参"主要涉及以下选择：</p>
+
+<p><strong>调参 1：选择消解类型。</strong>内射消解理论上最完美（保证导出函子的良定义性），但实际计算中应优先选择：(a) Flor 消解（对拟凝聚层在仿射开覆盖下逐块构造）；(b) Čech 消解（对好的开覆盖 $\mathfrak{U}$，用 $C^\bullet(\mathfrak{U}, \mathcal{F})$ 计算）；(c) Dolbeault 消解（在复流形上用 $\mathcal{A}^{0,\bullet}$ 层）。选择原则：若目标是理论证明，用内射消解；若目标是具体计算，用 Čech 或 Dolbeault。</p>
+
+<p><strong>调参 2：选择开覆盖的精细度。</strong>Cech 上同调 $H^i(\mathfrak{U}, \mathcal{F})$ 依赖于覆盖 $\mathfrak{U}$ 的选择。覆盖越细，Čech 上同调越接近层上同调。由 Leray 定理：若 $\mathfrak{U}$ 的每个有限交 $U_{\alpha_0 \cdots \alpha_p}$ 对所有 $\mathcal{F}$ 的上同调为零（即 $\mathfrak{U}$ 是 $\mathcal{F}$-acyclic 覆盖），则自然同构 $H^i(\mathfrak{U}, \mathcal{F}) \cong H^i(X, \mathcal{F})$ 对所有 $i$ 成立。实际计算中，取足够细的覆盖即可达到目的，但覆盖的复杂度（交集数目）随精细度指数增长。</p>
+
+<p><strong>调参 3：截断阶数。</strong>计算 $H^i$ 时，若已知 $X$ 的维数为 $n$（如 Noetherian 拓扑空间维数），则 $H^i(X, \mathcal{F}) = 0$（$i > n$）。因此消解只需取到第 $n$ 阶。对于概形 $X$，若 $\dim X = d$，则 $H^i(X, \mathcal{F}) = 0$（$i > d$）对任何拟凝聚层 $\mathcal{F}$ 成立（Grothendieck 零性定理）。</p>
+
+<h4>四、常见误用</h4>
+
+<table>
+<thead>
+<tr>
+<th>误用类型</th>
+<th>错误表述</th>
+<th>正确理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>混淆 Čech 上同调与层上同调</td>
+<td>"对任意开覆盖 $\mathfrak{U}$，$H^i(\mathfrak{U},\mathcal{F}) = H^i(X,\mathcal{F})$"</td>
+<td>仅当 $\mathfrak{U}$ 是 acyclic 覆盖时成立；一般覆盖只给出从 Čech 到层上同调的自然映射</td>
+</tr>
+<tr>
+<td>忽略层的范畴</td>
+<td>"上同调群 $H^i(X,\mathcal{F})$ 与 $\mathcal{F}$ 的 stalk 决定"</td>
+<td>上同调依赖层的全局粘合结构，不由 stalk 单独决定；同型 stalk 的层可有不同上同调</td>
+</tr>
+<tr>
+<td>导出函子与消解选择</td>
+<td>"不同内射消解给出不同的上同调群"</td>
+<td>导出函子与消解选择无关（同伦唯一性）；但 Čech 消解依赖于覆盖</td>
+</tr>
+<tr>
+<td>混淆导出上同调与紧支集上同调</td>
+<td>"$H^i_c$ 与 $H^i$ 总相同"</td>
+<td>$H^i_c(X,\mathcal{F})$ 是 $\Gamma_c$ 的右导出函子，仅在 $X$ 紧时与 $H^i$ 相同</td>
+</tr>
+<tr>
+<td>忽略正合性的方向</td>
+<td>"$\Gamma$ 保持正合列"</td>
+<td>$\Gamma$ 仅左正合；右正合性失败正是 $H^1$ 非零的根源（如 $H^1$ 分类主齐性空间）</td>
+</tr>
+</tbody>
+</table>
+
+<h4>五、数字走查：球面的层上同调</h4>
+
+<p>取 $X = S^2$（二维球面），$\mathcal{F} = \underline{\mathbb{Z}}$（常层）。用标准开覆盖 $\mathfrak{U} = \{U_N, U_S\}$（北极邻域和南极邻域），则 $U_N \cap U_S \simeq S^1 \times (0,1)$。</p>
+
+<p>Cech 复形为：</p>
+
+$$0 \to C^0 \to C^1 \to 0$$
+
+<p>其中 $C^0 = \mathcal{F}(U_N) \oplus \mathcal{F}(U_S) = \mathbb{Z} \oplus \mathbb{Z}$，$C^1 = \mathcal{F}(U_N \cap U_S) = \mathbb{Z}$（因为 $U_N \cap U_S$ 同伦于圆，常层的截面为 $\mathbb{Z}$）。</p>
+
+<p>Coboundary 映射 $\delta: C^0 \to C^1$ 为 $\delta(a,b) = a|_{U_N \cap U_S} - b|_{U_N \cap U_S} = a - b$。</p>
+
+<p>计算：</p>
+<ul>
+<li>$H^0 = \ker \delta = \{(a,b) : a = b\} \cong \mathbb{Z}$（正确：$S^2$ 连通，全局截面为 $\mathbb{Z}$）</li>
+<li>$H^1 = C^1 / \mathrm{im}\,\delta = \mathbb{Z} / \mathbb{Z} = 0$（正确：$H^1(S^2, \underline{\mathbb{Z}}) = 0$）</li>
+<li>$H^2(\mathfrak{U}, \underline{\mathbb{Z}}) = 0$（此覆盖无法检测 $H^2$）</li>
+</ul>
+
+<p>但拓扑上 $H^2(S^2, \underline{\mathbb{Z}}) = \mathbb{Z}$。这说明此覆盖不是 acyclic 覆盖。若取更细的覆盖（如三个可缩开集），则 Čech 上同调完全消失（$H^i = 0$ 对 $i > 0$），但这仍然不能检测到 $H^2$——因为 Čech 上同调与奇异上同调在一般空间上不同。对于 $S^2$，需要取足够多的开集使 nerve 定理适用（覆盖的 nerve 同伦于 $S^2$），才能得到正确的 Čech 上同调。</p>
+
+<p>此例的教训：开覆盖的选择直接决定 Čech 上同调能否正确计算层上同调。覆盖的 nerve 必须捕获空间的同伦型。</p>
+
+<h4>六、输入/输出/失败模式与复杂度对照</h4>
+
+<table>
+<thead>
+<tr>
+<th>计算路径</th>
+<th>输入</th>
+<th>输出</th>
+<th>失败模式</th>
+<th>复杂度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>内射消解法</td>
+<td>层 $\mathcal{F}$，空间 $X$</td>
+<td>$H^i(X,\mathcal{F})$ 对每个 $i$</td>
+<td>内射层不可构造；消解无法截断</td>
+<td>理论上无限步；无有效算法</td>
+</tr>
+<tr>
+<td>Čech 上同调</td>
+<td>开覆盖 $\mathfrak{U}$，层 $\mathcal{F}$</td>
+<td>$H^i(\mathfrak{U},\mathcal{F})$</td>
+<td>覆盖非 acyclic 时结果不等于 $H^i(X,\mathcal{F})$</td>
+<td>$O(n^k)$，$n$ 为开集数，$k$ 为阶数</td>
+</tr>
+<tr>
+<td>Dolbeault 上同调</td>
+<td>紧复流形 $X$，全纯向量丛 $E$</td>
+<td>$H^{p,q}(X,E)$</td>
+<td>非紧流形时椭圆理论失效</td>
+<td>依赖 Hodge 理论；有限维性需紧性</td>
+</tr>
+<tr>
+<td>谱序列法</td>
+<td>纤维化 $f: X \to Y$，层 $\mathcal{F}$</td>
+<td>$H^{p+q}(X,\mathcal{F})$ 的过滤</td>
+<td>谱序列不收敛或退化不确定</td>
+<td>$E_2$ 页计算量取决于纤维和底的拓扑</td>
+</tr>
+<tr>
+<td>Godement 消解</td>
+<td>任意拓扑空间 $X$，层 $\mathcal{F}$</td>
+<td>$H^i(X,\mathcal{F})$（理论值）</td>
+<td>不可计算；仅用于存在性证明</td>
+<td>无有限算法；复杂度不可界定</td>
+</tr>
+</tbody>
+</table>
+
+<h4>七、三问自测</h4>
+
+<p><strong>问题 1（机制）：为什么全局截面函子的右正合性失败是层上同调存在的根本原因？请用一个具体例子说明 $H^1$ 非零如何度量"局部截面拼不起来"的障碍。</strong></p>
+
+<p>参考要点：$\Gamma(X,\cdot)$ 左正合但不右正合。取 $X = S^1$，$\mathcal{F} = \underline{\mathbb{Z}}/n\mathbb{Z}$（常层）。则 $H^0 = \mathbb{Z}/n\mathbb{Z}$，$H^1(S^1, \underline{\mathbb{Z}}/n\mathbb{Z}) \cong \mathbb{Z}/n\mathbb{Z}$。$H^1$ 非零反映：虽然可以在 $S^1$ 的每个单连通开集上取局部截面，但这些截面沿圆周粘合时存在 $n$ 值的拓扑障碍（对应于 $n$ 重覆盖）。更系统地，$H^1(X,\mathcal{F})$ 分类 $\mathcal{F}$-扭（torsor）或主齐性空间，非零元素对应于不可平凡化的扭曲。</p>
+
+<p><strong>问题 2（数字）：计算 $\mathbb{P}^1_{\mathbb{C}}$ 上扭转层 $\mathcal{O}(d)$ 的上同调群 $H^i(\mathbb{P}^1, \mathcal{O}(d))$，$i = 0, 1$，对所有整数 $d$。</strong></p>
+
+<p>参考要点：由 Serre 计算或标准结果：</p>
+<ul>
+<li>$d \geq 0$：$H^0 = \mathbb{C}[d+1]$（$d+1$ 维），$H^1 = 0$</li>
+<li>$d = -1$：$H^0 = 0$，$H^1 = 0$</li>
+<li>$d \leq -2$：$H^0 = 0$，$H^1 = \mathbb{C}[-d-1]$（$-d-1$ 维）</li>
+</ul>
+<p>验证 Euler 示性数：$\chi(\mathcal{O}(d)) = \dim H^0 - \dim H^1 = d + 1$，与 Hilbert 多项式一致。注意 $d = -1$ 是唯一使 $H^0 = H^1 = 0$ 的情形。</p>
+
+<p><strong>问题 3（边界）：层上同调的长正合列在什么条件下不能推广到无穷远点？即，对于非紧空间上的闭开过滤，$H^i$ 的正合性在什么意义下失效？</strong></p>
+
+<p>参考要点：设 $X$ 为非紧复流形，$Z \subset X$ 为闭解析子集，$U = X \setminus Z$。局部上同调序列 $H^i_Z(X,\mathcal{F}) \to H^i(X,\mathcal{F}) \to H^i(U,\mathcal{F})$ 仍正合，但紧支集上同调的长正合列涉及 $H^i_c$，其有限性在 $X$ 非紧时失效。具体地，若 $X$ 非紧，$H^i_c(X,\mathcal{F})$ 可能无穷维（如 $X = \mathbb{R}^n$，$\mathcal{F} = \underline{\mathbb{Z}}$，$H^i_c = \mathbb{Z}$（$i = n$）有限，但系数为常层时的 De Rham 版本涉及 Schwartz 空间，维数无穷）。更本质的失效：在非紧空间中，Poincaré 对偶 $H^i_c(X,\mathcal{F}) \cong H^{n-i}(X,\mathcal{F}^\vee)$ 需要适当的增长条件或构造性导出范畴框架，朴素版本失效。</p>
+
+<p>以上三问覆盖了机制理解（$H^1$ 的障碍解释）、具体数字（$\mathbb{P}^1$ 上的完全计算）和理论边界（非紧空间的失效），构成对层上同调算法的完整自测。</p>

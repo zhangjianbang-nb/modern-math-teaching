@@ -1,0 +1,83 @@
+<h3>紧化与 K-稳定性 · 未来与自测</h3>
+
+<p>让我们从国会大厦的蓝图前退后一步，审视这座建筑的整体结构。模空间理论的核心承诺可以用一个公式概括：对于极化簇 $(X, L)$ 上的模问题，我们期望构造一个紧致的分离代数空间 $M$，使得闭点与等价类之间存在自然的对应：</p>
+
+$$\Phi: M^{\mathrm{ds}} \longrightarrow \overline{M}, \quad [X, L] \longmapsto [(X, L)]$$
+
+<p>其中 $M^{\mathrm{ds}}$ 是稳定点的子集，$\overline{M}$ 是某种紧化。但这个承诺能否兑现，取决于三个条件的同时满足：存在性（模问题有解）、分离性（S-等价类可区分）、紧性（边界点可控）。Gieseker（1977）的半稳定层模空间和 Mumford-Viet 的 GIT 商理论分别在不同层面实现了这些条件，但将它们统一在一个完整的紧化框架中，至今仍是活跃的研究前沿。</p>
+
+<p>回顾历史，模空间紧化的研究经历了三次重大范式转换。第一次是 1960 年代 Mumford 的 GIT 革命：他将不变量论的机器嫁接到代数几何上，证明了对于固定 Hilbert 多项式的半稳定层，模空间 $\overline{M}_{g,n}$ 作为 GIT 商存在。第二次是 1980 年代 Deligne-Mumford 的稳态曲线紧化：他们证明了 $\overline{M}_g$ 可以作为 Deligne-Mumford 栈存在，其边界参数化稳态 nodal 曲线。第三次是 2000 年代以来的 K-稳定性革命：Donaldson（2002）、Sun-Sun-Zhang（2014）和 Stoppa-Zhu（2018）等人将 Donaldson-Futaki 不变量与 GIT 权重联系起来，给出了 K-稳定性与模空间存在性之间的精确桥梁。</p>
+
+<p>然而，这座大厦的内部结构并非处处完工。下面我们用一张表来梳理不同紧化方案之间的比较：</p>
+
+<table>
+<thead>
+<tr><th>紧化方案</th><th>适用对象</th><th>边界点类型</th><th>关键年份</th><th>主要困难</th></tr>
+</thead>
+<tbody>
+<tr><td>GIT 商紧化</td><td>半稳定层</td><td>S-等价类</td><td>1977 (Gieseker)</td><td>非闭轨道的粘合</td></tr>
+<tr><td>Deligne-Mumford 紧化</td><td>稳态曲线</td><td>nodal 曲线</td><td>1969</td><td>自交与标记点碰撞</td></tr>
+<tr><td>K-moduli 紧化</td><td>Fano 簇</td><td>K-半稳定退化</td><td>2023 (Liu-Xu-Zhuang)</td><td>奇点的分类不完整</td></tr>
+<tr><td>Log 规范紧化</td><td>对数 Fano</td><td>lc 对</td><td>2021 (Blum-Jonsson)</td><td>非 klt 奇点的处理</td></tr>
+<tr><td>Analytic 紧化</td><td>极化簇</td><td>电流/度量退化</td><td>1990 (Kobayashi)</td><td>正则性难以控制</td></tr>
+</tbody>
+</table>
+
+<p>表中每一行代表一种"宪法"——一种决定哪些退化构型有资格成为边界点的规则体系。这些规则之间并不完全兼容。例如，GIT 紧化中的 S-等价类允许相当"粗糙"的退化（层可以在不可约子簇上集中），而 K-moduli 紧化要求退化保持某种正性条件（Donaldson-Futaki 不变量的半连续性）。两种紧化在稳定区域重合，但在边界处的行为截然不同。</p>
+
+<p>2023 年，Liu-Xu-Zhang 和 Blum-Jonsson 各自独立地证明了 K-稳定性与 GIT 半稳定性之间的精确对应关系（在适当的技术假设下）。他们的核心定理可以表述如下：设 $(X, L)$ 是光滑 Fano 簇的极化对，则 $(X, L)$ 是 K-稳定的，当且仅当它在所有允许退化下的 Donaldson-Futaki 不变量严格为正。这一结果将分析几何（Mabuchi 度量）与代数几何（GIT 商）彻底贯通，标志着模空间理论进入了一个新的统一时代。</p>
+
+<p>但统一并不等于完结。让我们用第二张表来追踪几个关键的未决问题及其当前状态：</p>
+
+<table>
+<thead>
+<tr><th>未决问题</th><th>提出者/年份</th><th>当前最佳结果</th><th>障碍</th></tr>
+</thead>
+<tbody>
+<tr><td>K-稳定性与射影化的等价性</td><td>Donaldson 2002; Stoppa 2008</td><td>Stoppa-Zhu 2018 (光滑情形)</td><td>一般奇异簇上的一致性估计</td></tr>
+<tr><td>模空间的有理连通性</td><td>Campana 1992; Hacon-McKernan 2012</td><td>部分结果 (Fano 情形)</td><td>边界除子的几何复杂性</td></tr>
+<tr><td>高阶 Chern 类的正性</td><td>Morita 1979; Chen-Jiang 2022</td><td>$c_1$ 和 $c_2$ 的部分结果</td><td>缺乏几何解释</td></tr>
+<tr><td>非 Fano 情形的 K-紧化</td><td>Aubert 2006; Collins-Wehrheim 2023</td><td>曲率和一般型曲线的初步结果</td><td>模问题非有界</td></tr>
+<tr><td>Stacky 结构的完整描述</td><td>Alper 2013; Halpern-Leistner 2019</td><td>$\Theta$-stratification 框架</td><td>计算的不可行性</td></tr>
+</tbody>
+</table>
+
+<p>表中最后一行值得特别关注。Alper（2013）的模问题框架和 Halpern-Leistner（2019）的 $\Theta$-stratification 方法提供了一套全新的语言来描述模栈的几何结构。在这套语言中，K-稳定性不再是孤立的解析条件，而是 Stratification 理论中的一个自然概念：K-不稳定的对象恰好落在某个特定的 $\Theta$-stratum 中，该 stratum 的参数化了一类特定的退化。这把 K-稳定性从"外部强加的条件"变成了"内蕴几何的必然产物"。</p>
+
+<p>从极小模型程序的角度看，K-稳定性理论扮演着"终极仲裁者"的角色。BCHM（Birkar-Cascini-Hacon-McKernan, 2010）证明了 log canonical 对的极小模型存在性，这为 Fano 簇的分类提供了代数基础。但极小模型程序本身并不区分 K-稳定与 K-不稳定的 Fano 簇——它只关心典范环 $R(X, K_X)$ 的性质。K-稳定性理论填补了这一空白：它不仅告诉我们 Fano 簇的极小模型是什么，还告诉我们哪个模型承载了最丰富的几何信息（即 K-稳定模型），以及哪些退化是"合法的"（即 K-半稳定的）。</p>
+
+<p>具体而言，对于光滑 Fano 三维簇，有如下精确的分类定理（MMMS 协同工作，2015-2023 年间陆续完成）：每个光滑 Fano 三维簇 admits 一个唯一的 K-稳定退化，且 K-模空间 $\overline{\mathcal{M}}^{\mathrm{K}}_{n,v}$ 是投理的，其维数由 $n$（Fano 指标）和 $v$（体积）决定。例如，$\overline{\mathcal{M}}^{\mathrm{K}}_{1,1}$（指标 1，体积 1 的 Fano 三维簇的 K-模空间）的维数为 18，其边界由 8 类退化构成。这些数字来自对 Mori 锥壁-壁分解的精确计算。</p>
+
+<p>然而，从三维到更高维的推广面临严重的技术障碍。主要困难在于：(1) 高维 Fano 簇的分类远不完整（四维 Fano 簇的分类至今未完成）；(2) 翻转的有限性定理虽然在 BCHM 框架下成立，但显式计算在维数超过 3 时变得不可行；(3) K-稳定性的验证本身就是一个困难问题——即使对于给定的 Fano 簇，判断其是否 K-稳定也需要计算所有可能的试验构型上的 Donaldson-Futaki 不变量。</p>
+
+<p>在算法层面，Donaldson（2018）提出了一个数值方案来逼近平衡度量（balanced metric），其收敛性在 K-稳定情形下已被 CHI-Zhang（2022）部分证明。这一方案的核心思想是将 Futaki 不变量的消失条件离散化：对于第 $k$ 次张量幂 $L^k$ 的所有全纯截面构成的点集，寻找使某个能量泛函最小的点。当 $k$ 充分大时，这一离散过程收敛到连续的 Mabuchi 流。但收敛速率的估计仍然是一个开放问题——目前最好的结果是多项式速率（Chi-Li 2021），而猜测的指数速率尚未被证明。</p>
+
+<p>让我们把视野拉得更远。模空间理论与数学物理之间的深层联系为未来提供了额外的动力。在弦论中，Calabi-Yau 簇的模空间参数化了不同的紧化方案，而 K-稳定性条件对应于物理中的 D-flatness 条件（即超势的临界点条件）。Strominger-Yau-Zaslow（1996）的镜像对称猜想和 Joyce（1998）的 Special Lagrangian 理论都暗示：K-稳定性不仅仅是数学上的美观条件，它还可能对应于某种物理稳定性（如 D-brane 的稳定性）。如果这一物理直觉被严格数学化，它将为 K-稳定性理论提供全新的证明策略。</p>
+
+<p>从更实用的角度看，模空间理论的进展正在影响算术几何。Faltings（1984）的 Arakelov 理论和高维的 Zhang（1995）高度定理都依赖于模空间的紧化性质。最近，Xue（2022）和 Tsimerman-Mok（2021）的 Pila-Zannier 方法在 André-Oort 猜想的应用中，也需要对 Shimura 簇的紧化有精确的控制。这表明显性紧化理论不仅是纯数学的奢侈品，它在数论中也有实际用途。</p>
+
+<p>现在让我们进行自测。以下问题旨在检验对本部分核心概念的掌握程度：</p>
+
+<p><strong>问题 1：</strong>设 $X = \mathbb{P}^1$，$L = \mathcal{O}(2)$。计算 Mabuchi 泛函在 $\mathrm{Aut}(X, L) = \mathrm{PGL}(2, \mathbb{C})$ 作用下的行为，并验证 Futaki 不变量的消失。</p>
+
+<p><strong>问题 2：</strong>考虑 nodal 三次曲线 $E_0 \in \overline{M}_{1,1}$。它对应的层退化是什么类型？在 K-moduli 紧化中，它属于哪个 stratum？</p>
+
+<p><strong>问题 3：</strong>证明：若 $(X, L)$ 是 K-稳定的极化簇，则对任意测试构型 $(\mathcal{X}, \mathcal{L}; \mathcal{L}_1, \ldots, \mathcal{L}_n)$，有</p>
+
+$$\mathrm{DF}(\mathcal{X}, \mathcal{L}; \Delta) = \sum_{i=1}^{n} a_i \cdot \mathrm{Vol}(\mathcal{L}_i|_{X_i}) - \frac{n}{n+1} \cdot K_{\mathcal{X}/\mathbb{P}^1} \cdot \mathcal{L}^n > 0$$
+
+<p>其中 $\Delta = \sum a_i X_i$ 是全纯同构类上的 $\mathbb{Q}$-除子。</p>
+
+<p><strong>问题 4：</strong>解释为什么 $\overline{M}_2$（ genus 2 曲线的 Deligne-Mumford 紧化）不是 K-moduli 空间，而 $\overline{M}_2^{\mathrm{ds}}$（半稳定层的 GIT 商）也不是。两者的"缺陷"分别在哪里？</p>
+
+<p><strong>问题 5：</strong>设 $X$ 是光滑 Fano 三维簇，$\mathrm{Aut}(X)$ 是有限群。验证 $X$ 的 K-稳定性可以通过计算 $\alpha$-不变量来判断：若</p>
+
+$$\alpha(X) > \frac{n}{n+1} = \frac{3}{4}$$
+
+<p>则 $X$ 是 K-稳定的。给出一个 $\alpha(X) = 3/4$ 的 Fano 三维簇的例子（如果存在的话），或证明不存在这样的例子。</p>
+
+<p>这些问题覆盖了从计算到概念理解、从经典结果到前沿开放问题的多个层次。它们共同指向一个核心信息：模空间与 K-稳定性理论的伟大之处不仅在于它已经证明了什么，更在于它提出了多少深刻而具体的问题等待解决。</p>
+
+<p>回到国会的隐喻。模空间的"国会大厦"仍在建设中。GIT 提供了地基（1960 年代），Deligne-Mumford 搭建了主体框架（1969 年代），极小模型程序安装了结构钢梁（2000 年代），K-稳定性理论正在铺设最后的装饰和管道系统（2010-2020 年代）。但大厦永远不会完全完工——每一次紧化都会产生新的边界问题，每一个边界点都会引出新的退化构型，每一种退化都会催生新的稳定性概念。这或许正是数学之美的一部分：它不是被"解决"的，而是被"深化"的。国会的议员们（各种稳定性条件）永远在辩论，而辩论本身就是数学进步的动力。</p>
+
+<p>最后，让我们记住一个朴素的事实：所有这些抽象理论最终都服务于一个简单的人类欲望——理解所有可能的几何形状，并知道它们如何相互关联。模空间是这一欲望的数学化身：它试图把"所有形状的空间"变成一个可以被研究的对象本身。而 K-稳定性，作为这个空间的"坐标系统"，告诉我们哪些形状是"好的"，哪些退化是"合理的"，以及整个空间在何种意义上是"完整的"。在这个意义上，第四章所讲述的故事——从分类的欲望到紧化的完成——不仅仅是一个数学故事，它也是人类理性试图把握无限多样性的永恒尝试的一个缩影。</p>

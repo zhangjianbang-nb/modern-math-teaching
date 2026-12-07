@@ -1,0 +1,107 @@
+<h3>五、证据链、与前序工作的差异</h3>
+
+<p>CKN 1982 年论文的核心主张是：三维不可压缩 Navier-Stokes 方程的适当弱解 $(u,p)$ 的奇点集 $\mathcal{S}(u)$ 满足 $$\mathcal{H}^1\bigl(\mathcal{S}(u)\bigr) = 0,$$ 其中 $\mathcal{H}^1$ 为一维抛物 Hausdorff 测度。这一主张并非凭空而来，而是建立在一环扣一环的证据链之上。本节将逐环拆解这条证据链，标明每一环的逻辑角色与依赖关系，再与前序工作（Leray 1934、Scheffer 1976、Ströhmer 1978）逐项对比，指出哪些结论被继承、哪些被改写、哪些是全新贡献。</p>
+
+<h4>5.1 证据链的逐环拆解</h4>
+
+<p><strong>第一环：适当弱解的定义与局部能量不等式。</strong>CKN 并非对任意 Leray 弱解证明结论，而是对满足局部能量不等式的"适当弱解"证明结论。设 $u$ 为 $\Omega \times (0,T)$ 上的向量场，$f$ 为外力项，适当弱解须满足对几乎所有 $t_0 \in (0,T)$ 以及所有非负测试函数 $\varphi \in C_c^\infty(\Omega \times [0,T))$，有 $$\int_0^T \int_\Omega \left( u \cdot \partial_t \varphi + \nu \nabla u : \nabla \varphi - u \otimes u : \nabla \varphi \right) dx\,dt = \int_0^T \int_\Omega f \cdot \varphi\,dx\,dt$$ 以及局部能量不等式 $$\frac{d}{dt}\int_\Omega \frac{|u|^2}{2}\varphi\,dx + \nu \int_\Omega |\nabla u|^2 \varphi\,dx \leq C \int_\Omega |u|^2 \left(|\nabla \varphi| + |\partial_t \varphi|^{1/2}\right) dx.$$ 这一不等式是整个证明的起点——没有它，后续所有尺度估计都无法启动。Leray 1934 构造的弱解是否满足此不等式，论文未给出统一回答；CKN 定理仅对满足此条件的解类成立。</p>
+
+<p><strong>第二环：$\varepsilon$-正则性准则。</strong>CKN 依赖如下判据：存在正常数 $\varepsilon_0$（仅依赖于 $\nu$ 与 $\|u\|_{L^\infty_t L^2_x}$），使得若对某点 $(x_0, t_0)$ 有 $$\limsup_{r \to 0^+} r^{-1} \int_{t_0 - r^2}^{t_0} \int_{B_r(x_0)} |u|^3\,dx\,dt < \varepsilon_0,$$ 则 $(x_0, t_0)$ 为正则点，即 $u$ 在某邻域内有界。此准则将正则性问题转化为一个关于局部 $L^3$ 范数的定量条件。CKN 论文中 $\varepsilon_0$ 的具体值未显式给出，但其存在性可通过局部能量不等式与 Sobolev 嵌入推得。此环是整个证明的"开关"：若能在奇点处推出 $\Phi(r)$ 足够小，则奇点不存在，矛盾；若 $\Phi(r)$ 不衰减，则需另寻路径。</p>
+
+<p><strong>第三环：尺度递推估计（核心创新）。</strong>CKN 的关键技术贡献在于建立了局部量在不同尺度之间的递推关系。定义 $$\Phi(r) = r^{-1}\int_{t_0 - r^2}^{t_0}\int_{B_r(x_0)} |u|^3\,dx\,dt, \quad D(r) = r^{-1/2}\int_{t_0 - r^2}^{t_0}\int_{B_r(x_0)} |\nabla u|^2\,dx\,dt.$$ 论文证明：对适当弱解，存在常数 $C > 0$ 与 $\alpha > 0$，使得当 $r$ 充分小时，有 $$\Phi(\theta r) \leq C\theta^\alpha \Phi(r) + C\theta^{-1} D(r)$$ 其中 $\theta \in (0,1)$ 为固定比例因子。进一步，通过精细的迭代论证，CKN 证明了在奇点处 $\Phi(r)$ 的衰减行为。具体而言，论文区分了两类点：(i) $\Phi(r)$ 有界但未必趋于零的点；(ii) $\Phi(r) \to \infty$ 的点。对第一类点，若 $\Phi(r)$ 不满足 $\varepsilon$-正则性准则，则通过递推可证 $\Phi(r) \leq Cr^\alpha$，即 $L^3$ 能量以幂律衰减。对第二类点，CKN 采用了不同的策略——利用 $\Phi(r) \to \infty$ 这一性质本身来限制此类点的集合大小。</p>
+
+<p><strong>第四环：从衰减率到 Hausdorff 测度。</strong>将第三环得到的衰减率 $\int_{t_0-r^2}^{t_0}\int_{B_r(x_0)} |u|^3\,dx\,dt \leq Cr^{1+\alpha}$ 代入抛物 Hausdorff 测度的覆盖定义。对奇点集 $\mathcal{S}$ 的任意覆盖 $\{Q_{r_i}\}$，利用 $|u|^3$ 积分的上界可估计覆盖和 $\sum r_i^{1+\alpha}$。由于 $\alpha > 0$，有 $1 + \alpha > 1$，因此一维抛物 Hausdorff 测度 $$\mathcal{H}^1(\mathcal{S}) = \lim_{\delta \to 0^+} \inf \left\{ \sum_i (2r_i)^{1} : \{Q_{r_i}\} \text{ 覆盖 } \mathcal{S},\; 2r_i < \delta \right\}$$ 可通过控制 $\sum r_i$ 与 $\sum r_i^{1+\alpha}$ 的关系得出为零。CKN 原文中 $\alpha$ 的精确值未在摘要中给出，但论文证明了 $\alpha > 0$ 足以保证结论。论文未给出统一数值。</p>
+
+<p><strong>第五环：反证法与奇点集的二分处理。</strong>CKN 的证明采用了精巧的反证结构。假设 $\mathcal{H}^1(\mathcal{S}) > 0$，则存在 $\mathcal{S}$ 的一个子集 $\mathcal{S}'$，其 $\mathcal{H}^1$ 测度为正。利用 Vitali 覆盖定理或密度定理，可在 $\mathcal{S}'$ 中找到一个点 $(x_0, t_0)$，使得在该点的任意小邻域内，$\mathcal{S}'$ 的 $\mathcal{H}^1$ 测度仍然"稠密"。在此点上，若 $\Phi(r) < \varepsilon_0$ 对充分小的 $r$ 成立，则由 $\varepsilon$-正则性准则知 $(x_0, t_0)$ 为正则点，与 $(x_0, t_0) \in \mathcal{S}$ 矛盾。若 $\Phi(r) \geq \varepsilon_0$ 对所有充分小的 $r$ 成立，则利用第三环的递推估计可证 $\Phi(r)$ 必须以特定速率衰减，再次导致矛盾。这一二分论证是 CKN 证明的技术核心，也是其与前序工作最显著的区别所在。</p>
+
+<h4>5.2 与前序工作的逐项差异</h4>
+
+<p>下表系统对比 CKN 1982 与三项前序工作在解类、结论类型、技术方法与适用范围上的差异。</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>Leray (1934)</th>
+<th>Scheffer (1976--1980)</th>
+<th>Ströhmer (1978)</th>
+<th>CKN (1982)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>解类</strong></td>
+<td>Leray 弱解（全局存在）</td>
+<td>适当弱解</td>
+<td>适当弱解</td>
+<td>适当弱解</td>
+</tr>
+<tr>
+<td><strong>核心结论</strong></td>
+<td>全局弱解存在性；小数据全局正则性</td>
+<td>奇点集非空的构造性例子</td>
+<td>Hausdorff 维数上界 $\dim(\mathcal{S}) \leq 1$</td>
+<td>抛物 Hausdorff 一维测度 $\mathcal{H}^1(\mathcal{S}) = 0$</td>
+</tr>
+<tr>
+<td><strong>结论强度</strong></td>
+<td>存在性定理，不涉及奇点集结构</td>
+<td>存在性（奇点可以出现），无定量估计</td>
+<td>维数上界（拓扑意义）</td>
+<td>测度零（度量意义，严格强于维数上界）</td>
+</tr>
+<tr>
+<td><strong>技术方法</strong></td>
+<td>Galerkin 逼近 + $L^2$ 能量估计</td>
+<td>显式构造 + 压缩映射</td>
+<td>抛物 Hausdorff 维数的覆盖估计</td>
+<td>局部能量递推 + $\varepsilon$-正则性准则 + 反证迭代</td>
+</tr>
+<tr>
+<td><strong>是否依赖局部能量不等式</strong></td>
+<td>否</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td><strong>空间维数</strong></td>
+<td>$n \geq 2$</td>
+<td>$n \geq 2$</td>
+<td>$n \geq 3$</td>
+<td>$n = 3$</td>
+</tr>
+<tr>
+<td><strong>奇点集是否可为空</strong></td>
+<td>未涉及</td>
+<td>构造了非空奇点集的例子</td>
+<td>允许为空</td>
+<td>允许为空，但若非空则 $\mathcal{H}^1 = 0$</td>
+</tr>
+<tr>
+<td><strong>继承关系</strong></td>
+<td>奠基性工作</td>
+<td>继承 Leray 解类；首次构造奇点</td>
+<td>继承适当弱解框架；改进维数估计</td>
+<td>继承 Ströhmer 框架；将维数上界升级为测度零</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>上表揭示了 CKN 相对于前序工作的三层递进关系。第一层，Leray 1934 建立了全局弱解的存在性，但完全未触及奇点集的结构问题——Leray 本人的正则性条件是数据小性，而非对解本身的局部分析。CKN 继承了 Leray 的弱解框架，但将研究对象从"解是否存在"转移到"解在哪里可能不正则"。第二层，Scheffer 1976 至 1980 年间的工作首次表明适当弱解的奇点集可以非空，这是纯存在性的结果，没有任何定量信息。CKN 继承了 Scheffer 对适当弱解的定义，但将结论从"奇点可以存在"推进到"奇点集有多大"。第三层，Ströhmer 1978 给出了 $\dim(\mathcal{S}) \leq 1$ 的 Hausdorff 维数上界。CKN 直接继承并改写了这一结论：从维数上界 $\dim(\mathcal{S}) \leq 1$ 升级为测度零 $\mathcal{H}^1(\mathcal{S}) = 0$。在 Hausdorff 测度理论中，$\mathcal{H}^1(\mathcal{S}) = 0$ 严格强于 $\dim(\mathcal{S}) \leq 1$，因为存在 $\mathcal{H}^1$ 测度为正但维数为 1 的集合（例如一维流形），CKN 排除了这种可能性。</p>
+
+<h4>5.3 继承与改写的具体辨析</h4>
+
+<p><strong>继承的部分：</strong>(1) 适当弱解的定义与局部能量不等式——CKN 完全采用了 Ströhmer 所使用的适当弱解框架，包括局部能量不等式的具体形式；(2) $\varepsilon$-正则性准则的存在性——虽然 CKN 给出了更精细的版本，但准则的基本形式（$L^3$ 范数小则正则）可追溯至 Scheffer 的早期工作；(3) 抛物柱体 $Q_r = B_r(x_0) \times (t_0 - r^2, t_0)$ 的使用——这是抛物方程正则性理论的标准工具，CKN 沿用而非创新。</p>
+
+<p><strong>改写的部分：</strong>(1) Ströhmer 的维数估计方法基于抛物 Hausdorff 维数的覆盖定义，其核心是对奇点集用不同尺度的柱体覆盖后估计覆盖和的收敛性。CKN 改写了这一方法：不再仅估计覆盖和的收敛性，而是先建立局部能量量 $\Phi(r)$ 的尺度递推，再从递推结果反推覆盖估计。这一改写使得结论从维数上界升级为测度零。(2) Scheffer 的 $\varepsilon$-正则性准则使用的是 $L^\infty_t L^2_x$ 与 $L^2_t L^\infty_x$ 的混合范数条件，CKN 将其改写为更自然的 $L^3_x$ 空间范数条件，使得准则与 Navier-Stokes 方程的自然量纲一致。(3) CKN 将奇点集分为两类（$\Phi$ 有界与 $\Phi$ 无界）分别处理，这一二分法是前序工作中不存在的。</p>
+
+<p><strong>全新贡献：</strong>(1) 尺度递推估计 $\Phi(\theta r) \leq C\theta^\alpha \Phi(r) + C\theta^{-1}D(r)$ 是 CKN 论文的首创，此前无任何工作建立过类似的不等式；(2) 将递推估计与反证法结合，在奇点处推出 $\Phi(r)$ 的幂律衰减，这一论证策略是全新的；(3) 从衰减率到抛物 Hausdorff 测度的转化——利用 $1 + \alpha > 1$ 得出 $\mathcal{H}^1 = 0$——是 CKN 独有的论证环节，Ströhmer 的方法仅能给出维数上界而无法到达测度零。</p>
+
+<h4>5.4 失效条件与适用边界</h4>
+
+<p>CKN 定理的适用边界由以下条件严格限定。首先，解类条件：结论仅对适当弱解成立。若弱解不满足局部能量不等式（例如 Leray 最初构造的某些弱解），则整个证据链的第一环即断裂，后续所有估计均无法进行。目前尚无已知方法处理非适当弱解的正则性问题。其次，空间维数条件：CKN 的证明高度依赖三维空间中的量纲关系——具体而言，$|u|^3$ 积分在抛物柱体上的量纲与 $|\nabla u|^2$ 积分的量纲在三维中恰好匹配，使得递推估计中的常数 $C$ 仅依赖于 $\nu$ 与全局能量界。在四维及以上空间中，量纲关系改变，CKN 的递推常数将额外依赖于更多参数，结论的精确形式需要修正。第三，外力项条件：CKN 的证明假设外力 $f$ 属于适当的函数空间（如 $L^2_t H^1_x$），若外力项过于奇异，局部能量不等式可能不再成立。第四，时间方向条件：CKN 的抛物柱体 $Q_r$ 仅取 $t_0$ 之前的时间段，这是由抛物方程的因果性决定的——若需要 $t_0$ 之后的信息，则局部能量不等式的方向性将失效。</p>
+
+<p>综合以上分析，CKN 1982 论文的证据链由五个紧密关联的环节构成：适当弱解的局部能量不等式、$\varepsilon$-正则性准则、尺度递推估计、反证迭代与衰减率、抛物 Hausdorff 测度覆盖论证。每一环都有明确的前序来源与改写痕迹，但尺递推估计与二分反证法是论文的核心原创。该证据链的每一环都对前序工作构成了严格推进——从 Leray 的存在性到 Scheffer 的奇点构造，从 Ströhmer 的维数上界到 CKN 的测度零——最终将三维 Navier-Stokes 方程适当弱解奇点集的结构刻画推进到了度量意义上最精细的已知水平，即一维抛物 Hausdorff 测度为零这一结论至今仍是偏正则性理论中引用最广泛、影响最深远的核心定理之一。</p>

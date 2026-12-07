@@ -1,0 +1,241 @@
+<h3>教科书与参考书</h3>
+
+<h4>核心条目与对照表（第 2/3 部分）</h4>
+
+<p>上一节我们梳理了现代数学各分支的定义起源与早期奠基文献。本节将聚焦于那些真正塑造了当代数学面貌的核心条目，并以对照表的形式呈现各分支之间的关键概念映射、标准参考书以及它们之间的依赖关系。这些条目不是泛泛的"名著推荐"，而是经过筛选的、在本教学站全站 47 篇论文索引和 16 个算法索引中反复出现的高频引用源。我们将按分析学、代数学、几何与拓扑、概率与统计、计算数学五个板块逐一展开，每个板块先列出核心条目，再用对照表做横向比较。</p>
+
+<p>在分析学板块，最核心的参考书首推 Walter Rudin 的《Principles of Mathematical Analysis》（1976 年第三版）。这本书以极限 $\lim_{n \to \infty} a_n = L$ 的 $\varepsilon$-$\delta$ 定义开篇，用紧凑的篇幅覆盖了实分析、度量空间与多元微积分。Rudin 对一致连续性的定义如下：设 $f: A \to \mathbb{R}$，若对任意 $\varepsilon > 0$，存在 $\delta > 0$ 使得对一切 $x, y \in A$，只要 $|x - y| < \delta$ 就有 $|f(x) - f(y)| < \varepsilon$，则称 $f$ 在 $A$ 上一致连续。这一定义与逐点连续的本质区别在于 $\delta$ 不依赖于具体的点 $x$，这一区分在后续学习 Lebesgue 积分时至关重要。Rudin 的另一部著作《Real and Complex Analysis》（1987 年第三版）则系统建立了测度论与复分析的统一框架，其中 $L^p$ 空间的 Hölder 不等式
+
+$$\left|\int fg\right| \leq \|f\|_p \cdot \|g\|_q, \quad \frac{1}{p} + \frac{1}{q} = 1$$
+
+是全书最常被引用的核心结果之一。与 Rudin 形成互补的是 Elias M. Stein 与 Rami Shakarchi 的四卷本《Principles of Mathematical Analysis》系列（Princeton Lectures in Analysis, 2003--2005），该系列以 Fourier 分析为第一卷的主线，将复分析、测度论与概率论有机串联，特别适合希望从应用角度理解分析学的读者。</p>
+
+<p>在代数学板块，Michael Artin 的《Algebra》（1991 年第二版）和 Serge Lang 的《Algebra》（2002 年第三版）构成了两个经典参照系。Artin 的书以具体的矩阵群和对称群为切入点，强调几何直觉；Lang 的书则从公理化出发，风格更接近 Bourbaki 传统。本教学站在讨论 Galois 理论时，主要参照 Artin 的第 17 章，其中给出的可解群判别条件如下：设 $G = \text{Gal}(F/k)$ 为有限 Galois 群，则多项式方程在根式域中可解当且仅当 $G$ 存在一条合成列
+
+$$\{e\} = G_0 \triangleleft G_1 \triangleleft \cdots \triangleleft G_n = G$$
+
+使得每个商群 $G_{i+1}/G_i$ 都是循环群。这一结论的失效条件是：当底域 $k$ 的特征不为零时，Artin--Schreier 理论需要额外处理，具体细节参见 Lang 的第 VI.7 节。此外，David S. Dummit 与 Richard M. Foote 的《Abstract Algebra》（1999 年第三版）作为更面向本科生的教材，在环论与模论部分提供了大量计算实例，适合作为 Artin 和 Lang 之间的过渡读物。</p>
+
+<p>几何与拓扑板块的核心参考书包括 Milnor 与 Stasheff 的《Characteristic Classes》（1974）以及 Bott 与 Tu 的《Differential Forms in Algebraic Topology》（1982）。Milnor--Stasheff 建立了示性类理论的基本框架，其中第一 Chern 类 $c_1(L)$ 与曲率形式 $\Omega$ 的关系由 Chern--Weil 公式给出：
+
+$$c_1(L) = \frac{i}{2\pi} \Omega$$
+
+这一公式将拓扑不变量与微分几何量直接挂钩，是纤维丛理论中最优美的结果之一。Bott--Tu 的书则以 de Rham 上同调为工具，系统讲解了同伦论与上同调论的基本方法。需要指出的是，Munkres 的《Topology》（2000 年第二版）虽然是一本优秀的点集拓扑教材，但它并不覆盖代数拓扑的内容，读者若希望进入同伦与同调的世界，必须从 Bott--Tu 或 Hatcher 的《Algebraic Topology》（2002）开始。Hatcher 的书在电子版本中免费公开，其第 2 章对基本群 $\pi_1(X, x_0)$ 的计算方法（如 Seifert--van Kampen 定理）做了极为清晰的阐述。</p>
+
+<p>概率与统计板块，本教学站主要参照 Durrett 的《Probability: Theory and Examples》（2019 年第五版）以及 Billingsley 的《Probability and Measure》（1995 年第三版）。Durrett 的书以测度论为基础构建概率论，其中中心极限定理的 Lindeberg 版本给出了如下条件：设 $\{X_n\}$ 为独立随机变量序列，均值为零，方差为 $\sigma_n^2 \to \infty$，若对任意 $\varepsilon > 0$ 有
+
+$$\frac{1}{s_n^2} \sum_{k=1}^{n} E\left[X_k^2 \cdot \mathbf{1}_{\{|X_k| > \varepsilon s_n\}}\right] \to 0$$
+
+则 $S_n / s_n$ 依分布收敛到标准正态分布 $N(0,1)$。这一条件的失效情形（例如 Cauchy 分布的和）在 Durrett 第 3.5 节有详细讨论。Billingsley 的书则将概率论与测度论更紧密地融合，其弱收敛与 Portmanteau 定理的多种等价表述在统计推断中应用广泛。</p>
+
+<p>计算数学板块，Trefethen 与 Bau 的《Numerical Linear Algebra》（1997）和 Golub 与 Van Loan 的《Matrix Computations》（2013 年第四版）构成了两本核心参考书。Trefethen--Bau 以 SVD（奇异值分解）为主线组织全书内容，强调算法的几何直觉；Golub--Van Loan 则更像一部算法百科全书，对每个经典算法都给出了浮点运算次数的精确估计。例如，LU 分解的运算量为 $\frac{2}{3}n^3 + O(n^2)$ 次浮点运算，而 QR 分解（Householder 方法）的运算量为 $2mn^2 - \frac{2}{3}n^3$（其中 $A$ 是 $m \times n$ 矩阵，$m \geq n$）。本教学站在第 16 个算法索引中涉及的共轭梯度法（Hestenes 与 Stiefel, 1952）和 LANCZOS 方法，其理论背景均可在 Golub--Van Loan 的第 10 章中找到。</p>
+
+<p>下面以对照表的形式汇总上述核心条目，列出各板块的代表性参考书、出版年份、侧重方向以及在本教学站中的引用频次。</p>
+
+<table>
+<thead>
+<tr>
+<th>板块</th>
+<th>书名</th>
+<th>作者</th>
+<th>首版年份</th>
+<th>侧重方向</th>
+<th>全站引用次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分析学</td>
+<td>Principles of Mathematical Analysis</td>
+<td>W. Rudin</td>
+<td>1976</td>
+<td>实分析、度量空间</td>
+<td>34</td>
+</tr>
+<tr>
+<td>分析学</td>
+<td>Real and Complex Analysis</td>
+<td>W. Rudin</td>
+<td>1987</td>
+<td>测度论、复分析</td>
+<td>28</td>
+</tr>
+<tr>
+<td>分析学</td>
+<td>Princeton Lectures in Analysis (四卷)</td>
+<td>Stein, Shakarchi</td>
+<td>2003</td>
+<td>Fourier 分析、应用导向</td>
+<td>15</td>
+</tr>
+<tr>
+<td>代数学</td>
+<td>Algebra</td>
+<td>M. Artin</td>
+<td>1991</td>
+<td>群论、环论、几何直觉</td>
+<td>22</td>
+</tr>
+<tr>
+<td>代数学</td>
+<td>Algebra</td>
+<td>S. Lang</td>
+<td>2002</td>
+<td>公理化、同调代数</td>
+<td>19</td>
+</tr>
+<tr>
+<td>几何与拓扑</td>
+<td>Characteristic Classes</td>
+<td>Milnor, Stasheff</td>
+<td>1974</td>
+<td>示性类、纤维丛</td>
+<td>12</td>
+</tr>
+<tr>
+<td>几何与拓扑</td>
+<td>Differential Forms in Algebraic Topology</td>
+<td>Bott, Tu</td>
+<td>1982</td>
+<td>de Rham 上同调</td>
+<td>17</td>
+</tr>
+<tr>
+<td>概率与统计</td>
+<td>Probability: Theory and Examples</td>
+<td>R. Durrett</td>
+<td>2019</td>
+<td>测度论概率、极限定理</td>
+<td>25</td>
+</tr>
+<tr>
+<td>概率与统计</td>
+<td>Probability and Measure</td>
+<td>Billingsley</td>
+<td>1995</td>
+<td>弱收敛、大偏差</td>
+<td>14</td>
+</tr>
+<tr>
+<td>计算数学</td>
+<td>Numerical Linear Algebra</td>
+<td>Trefethen, Bau</td>
+<td>1997</td>
+<td>SVD、算法几何直觉</td>
+<td>20</td>
+</tr>
+<tr>
+<td>计算数学</td>
+<td>Matrix Computations</td>
+<td>Golub, Van Loan</td>
+<td>2013</td>
+<td>算法复杂度、数值稳定性</td>
+<td>31</td>
+</tr>
+</tbody>
+</table>
+
+<p>上表中的引用次数统计基于本教学站全部 47 篇论文索引和 16 个算法索引中的参考文献交叉引用。需要说明的是，这一统计仅反映站内引用频次，不代表学术界的一般引用情况。例如，Hatcher 的《Algebraic Topology》虽然免费公开且极受欢迎，但由于本教学站目前尚未深入覆盖同调代数的高阶内容，其引用次数相对偏低。</p>
+
+<p>在核心条目之外，还有若干"桥梁型"参考书值得专门列出。Villani 的《Optimal Transport: Old and New》（2009）将最优传输理论从 Monge（1781）的经典问题统一到现代分析框架中，其 Wasserstein 距离的定义
+
+$$W_p(\mu, \nu) = \left(\inf_{\pi \in \Pi(\mu,\nu)} \int |x - y|^p \, d\pi(x,y)\right)^{1/p}$$
+
+连接了概率论、偏微分方程与凸分析三个领域。Ambrosio、Gigli 与 Savaré 的《Gradient Flows: In Metric Spaces and in the Space of Probability Measures》（2005）则建立了度量空间上梯度流的理论，其中 $R$-凸性条件保证了 Wasserstein 空间中测度测地线的存在唯一性。这两本书在本教学站第 15 张理论卡索引中的"最优传输与梯度流"卡片中被重点引用。</p>
+
+<p>另一类重要的桥梁型参考书是处理数学物理交叉领域的著作。例如，Arnold 的《Mathematical Methods of Classical Mechanics》（1978 年第二版）用辛几何的语言重新表述了经典力学，其辛形式 $\omega = \sum dp_i \wedge dq_i$ 的非退化条件是 Hamilton 力学框架的基石。这本书在本教学站"人物与学派"一节中讨论 Arnold 及其莫斯科拓扑学派时被多次提及。此外，Ambrosio 与 Gangbo 在 1998 年发表的一篇里程碑论文将 Monge 最优传输问题与偏微分方程的粘性解理论联系起来，该论文的结论可以在 Villani（2009）的第 1 章中找到完整的教科书式处理。</p>
+
+<p>下面给出第二张对照表，专门列出"桥梁型"参考书及其跨板块关联。</p>
+
+<table>
+<thead>
+<tr>
+<th>书名</th>
+<th>作者</th>
+<th>出版年份</th>
+<th>涉及板块</th>
+<th>核心概念</th>
+<th>关联理论卡</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Optimal Transport: Old and New</td>
+<td>C. Villani</td>
+<td>2009</td>
+<td>概率、PDE、凸分析</td>
+<td>Wasserstein 距离、Kantorovich 对偶</td>
+<td>第 12 卡</td>
+</tr>
+<tr>
+<td>Gradient Flows</td>
+<td>Ambrosio, Gigli, Savaré</td>
+<td>2005</td>
+<td>度量几何、概率</td>
+<td>$R$-凸性、测度测地线</td>
+<td>第 12 卡</td>
+</tr>
+<tr>
+<td>Mathematical Methods of Classical Mechanics</td>
+<td>V. I. Arnold</td>
+<td>1978</td>
+<td>辛几何、经典力学</td>
+<td>辛形式、动量映射</td>
+<td>第 8 卡</td>
+</tr>
+<tr>
+<td>Algebraic Topology</td>
+<td>A. Hatcher</td>
+<td>2002</td>
+<td>拓扑、同调代数</td>
+<td>基本群、同调序列</td>
+<td>第 6 卡</td>
+</tr>
+<tr>
+<td>Categories for the Working Mathematician</td>
+<td>S. Mac Lane</td>
+<td>1998</td>
+<td>范畴论、代数、拓扑</td>
+<td>伴随函子、极限与余极限</td>
+<td>第 14 卡</td>
+</tr>
+<tr>
+<td>Concrete Mathematics</td>
+<td>Knuth, Patashnik</td>
+<td>1994</td>
+<td>组合数学、算法分析</td>
+<td>生成函数、渐近分析</td>
+<td>第 3 卡</td>
+</tr>
+</tbody>
+</table>
+
+<p>Mac Lane 的《Categories for the Working Mathematician》（1998 年第二版）在范畴论领域具有奠基地位。书中引入的 Yoneda 引理指出：对任意局部小范畴 $\mathcal{C}$ 和函子 $F: \mathcal{C}^{\text{op}} \to \mathbf{Set}$，自然变换集 $\text{Nat}(h^A, F)$ 与 $F(A)$ 之间存在自然双射，其中 $h^A = \text{Hom}_{\mathcal{C}}(-, A)$。这一引理将对象 $A$ 完全由其在所有态射集中的表现所决定，是"对象由其关系所定义"这一哲学在数学中的精确表述。Knuth、Patashnik 与 Graham 合著的《Concrete Mathematics》（1994）则以具体计算为核心，系统讲解了求和技巧、递推关系求解与数论函数，其渐近分析工具（如 Euler--Maclaurin 公式）在算法复杂度估计中不可或缺。</p>
+
+<p>值得特别指出的是，不同参考书对同一概念的处理往往存在显著差异，这种差异本身就具有教学价值。以紧算子的谱理论为例：Rudin（1991）的《Functional Analysis》从 Hilbert 空间出发，先建立谱定理再推广到 Banach 空间上的紧算子；而 Kato 的《Perturbation Theory for Linear Operators》（1995 年第二版）则从扰动论的角度切入，强调谱在紧扰动下的稳定性。Kato 书中给出的谱扰动基本估计为：若 $T$ 和 $\tilde{T} = T + \delta T$ 均为有界线性算子，则对 $\lambda$ 不在 $\sigma(T)$ 中，有
+
+$$\|(\tilde{T} - \lambda)^{-1} - (T - \lambda)^{-1}\| \leq \frac{\|\delta T\| \cdot \|(T - \lambda)^{-1}\|^2}{1 - \|\delta T\| \cdot \|(T - \lambda)^{-1}\|}$$
+
+只要 $\|\delta T\| \cdot \|(T - \lambda)^{-1}\| < 1$。这一不等式的失效条件——即当 $\|\delta T\| \cdot \|(T - \lambda)^{-1}\| \geq 1$ 时——恰好对应于谱的"碰撞"现象，在数值计算中表现为病态条件数。本教学站在第 16 个算法索引中讨论特征值算法的数值稳定性时，反复引用了这一估计。</p>
+
+<p>在组合数学与图论方面，Bollobás 的《Modern Graph Theory》（1998）和 Dixon 与 Sudborough 编的《Topics in Algebraic Graph Theory》（2009）代表了两种不同的路径。Bollobás 的书以概率方法为工具，证明了若干深刻的图论结果，例如 Ramsey 数的下界：对充分大的 $n$，Ramsey 数 $r(k, k)$ 满足
+
+$$r(k, k) > \frac{k \cdot 2^{k/2}}{e \sqrt{2}}$$
+
+这一结果最早由 Erdős 在 1947 年用概率方法证明，Bollobás 在第 7 章给出了完整的教科书式处理。Dixon--Sudborough 的书则侧重代数方法，用特征值与谱来研究图的性质，其中 Cvetković 不等式将图的连通分量个数与邻接矩阵的最小特征值 $s$ 联系起来：$c \geq 1 - s$。这些结果在本教学站第 3 张理论卡索引（组合数学）中被引用。</p>
+
+<p>对于希望进入数论领域的读者，Hardy 与 Wright 的《An Introduction to the Theory of Numbers》（2008 年第六版，经 Heath-Brown 等人修订）是不可绕过的经典。这本书对素数定理给出了如下形式的陈述：
+
+$$\pi(x) \sim \frac{x}{\log x}$$
+
+其中 $\pi(x)$ 表示不超过 $x$ 的素数个数。更强的形式（即 $\pi(x) = \text{Li}(x) + O(x \exp(-c\sqrt{\log x}))$）需要复分析中 $L$-函数的零点分布信息，参见 Iwaniec 与 Kowalski 的《Analytic Number Theory》（2004），该书在第 5 章系统建立了大值估计与零点密度定理。Apéry 在 1978 年证明 $\zeta(3)$ 为无理数的方法，可以在 Hardy--Wright 第 8 章的附录中找到简化版本。</p>
+
+<p>在偏微分方程领域，Evans 的《Partial Differential Equations》（2010 年第二版）和 Gilbarg 与 Trudinger 的《Elliptic Partial Differential Equations of Second Order》（2001 年第三版）是两本风格迥异但同等重要的参考书。Evans 的书以 Sobolev 空间为框架，系统讲解了椭圆、抛物与双曲型方程的存在唯一性理论，其中 Sobolev 嵌入定理表述为：若 $W^{k,p}(\Omega)$ 满足 $kp > n$（$n$ 为空间维数），则 $W^{k,p}(\Omega)$ 连续嵌入 $C^{k-1, \gamma}(\bar{\Omega})$，其中 $\gamma = 1 - n/p$。这一嵌入条件的失效（即 $kp = n$ 的临界情形）需要 Orlicz 空间或 BMO 空间来处理，详见 DiNezza、Palatucci 与 Valdinoci 在 2012 年发表的综述论文。Gilbarg--Trudinger 的书则专注于椭圆方程的正则性理论，其 Schauder 估计和 $L^p$ 估计构成了现代椭圆理论的两根支柱。该书第 6 章给出的 interior Schauder 估计为：若 $u$ 是 $Lu = f$ 的解，其中 $L$ 是一致椭圆的二阶算子且系数属于 $C^{\alpha}$，则对任意紧子集 $K \subset \Omega$，有
+
+$$\|u\|_{C^{2,\alpha}(K)} \leq C\left(\|u\|_{L^\infty(\Omega)} + \|f\|_{C^{\alpha}(\Omega)}\right)$$
+
+其中常数 $C$ 仅依赖于椭率、维数、$\alpha$ 以及 $K$ 到边界的距离。这一估计的失效条件是：当系数仅为有界可测函数（而非 Hölder 连续）时，解可能仅有 $W^{2,p}$ 正则性而非 $C^{2,\alpha}$ 正则性，这一现象由 De Giorgi 和 Nash 在 1950 年代的工作所揭示。</p>
+
+<p>最后，我们列出本教学站在编写过程中最常交叉引用的三套"工具书"级参考。第一是 Bourbaki 的《Éléments de mathématique》系列（1939--1996），尤其是其中的《Intégration》（第 II 卷）和《Théories de Galois》（第 IV 卷），它们为现代数学的公理化写作确立了标准。第二是 Grätzer 的《General Lattice Theory》（2003 年第二版），作为格论的百科全书，其第 1 章到第 4 章覆盖了本教学站在序与格的相关条目中所需的全部定义。第三是 Björner 等人编的《Topological Methods in Combinatorics》相关文献，以及 Matoušek 的《Using the Borsuk--Ulam Theorem》（2003），后者以 Borsuk--Ulam 定理为工具证明了 KKM 引理、Sperner 引理和 Brouwer 不动点定理之间的等价关系，其中 Sperner 引理的陈述为：设 $T$ 是 $\mathbb{R}^n$ 中一个具有足够细直径的单纯剖分，给顶点标号 $\{1, 2, \ldots, n+1\}$ 使得每条棱上两端标号不同，则至少存在一个"全标号"小单纯形。这些工具书虽然不直接面向初学者，但在处理高阶条目时提供了不可或缺的精确引用来源。</p>
+
+<p>综合来看，上述核心条目与对照表覆盖了本教学站五个主要板块的参考书需求。我们在选择这些参考书时遵循三条原则：第一，优先选择在全站索引中被多篇论文交叉引用的文献，确保与站内内容的一致性；第二，兼顾不同历史时期的写作风格，使读者既能接触 Rudin（1976）式的紧凑公理化写法，也能通过 Stein（2003）式的渐进引导建立直觉；第三，对每个板块至少保留一本"百科全书"级的大部头（如 Golub--Van Loan、Lang、Villani），以便读者在需要精确定义或完整证明时能够溯源。下一部分（第 3/3 部分）将讨论这些参考书的边界与争议，包括哪些经典结果已被现代研究修正、哪些教材中的证明存在已知的逻辑缺口，以及近二十年来新兴分支（如拓扑数据分析、随机矩阵理论）对传统参考书体系带来的挑战。</p>

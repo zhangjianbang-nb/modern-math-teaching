@@ -1,0 +1,158 @@
+<h3>三、主公式、变量与推导</h3>
+
+<p>本节系统梳理 Caffarelli-Kohn-Nirenberg (1982) 论文中的核心公式、关键变量及其推导脉络。CKN 定理的主公式为</p>
+
+$$\mathcal{H}^1\bigl(\mathcal{S}(u)\bigr) = 0$$
+
+<p>其中 $\mathcal{S}(u)$ 表示适当弱解 $u$ 的奇点集，$\mathcal{H}^1$ 为一维抛物 Hausdorff 测度。这一公式的精确含义需要结合抛物度量结构来理解：在抛物距离 $d\bigl((x_1,t_1),(x_2,t_2)\bigr) = |x_1 - x_2| + |t_1 - t_2|^{1/2}$ 下，以 $(x_0, t_0)$ 为中心、半径 $r$ 的抛物柱体定义为</p>
+
+$$Q_r(x_0, t_0) = B_r(x_0) \times (t_0 - r^2,\, t_0)$$
+
+<p>其中 $B_r(x_0) \subset \mathbb{R}^3$ 是欧氏半径为 $r$ 的球。抛物柱体的体积为 $|Q_r| = \frac{4}{3}\pi r^3 \cdot r^2 = \frac{4}{3}\pi r^5$，即体积按 $r^5$ 增长，这反映了 Navier-Stokes 方程中时间方向比空间方向"慢一个幂次"的抛物标度特性。一维抛物 Hausdorff 测度 $\mathcal{H}^1$ 的定义为：对集合 $E$，</p>
+
+$$\mathcal{H}^1(E) = \lim_{\delta \to 0^+} \inf \left\{ \sum_{i} (\mathrm{diam}_p\, U_i) : E \subset \bigcup_i U_i,\; \mathrm{diam}_p\, U_i \leq \delta \right\}$$
+
+<p>其中 $\mathrm{diam}_p$ 为抛物直径。CKN 定理断言：对任意适当弱解，其奇点集的 $\mathcal{H}^1$ 测度为零。这意味着奇点集在抛物度量下至多是一个"零长度曲线"——不可能包含正面积的面或正体积的体。</p>
+
+<h4>3.1 适当弱解的定义与局部能量不等式</h4>
+
+<p>推导的第一步是精确界定工作对象。设 $\Omega \subset \mathbb{R}^3$ 为开集，$T > 0$，考虑 Navier-Stokes 方程组：</p>
+
+$$\frac{\partial u}{\partial t} + (u \cdot \nabla) u = \nu \Delta u - \nabla p, \qquad \nabla \cdot u = 0$$
+
+<p>其中 $u: \Omega \times (0,T) \to \mathbb{R}^3$ 为速度场，$p: \Omega \times (0,T) \to \mathbb{R}$ 为压力，$\nu > 0$ 为运动粘性系数。Leray (1934) 证明了此类方程全局弱解的存在性，但弱解的正则性未知。CKN 对弱解附加了"适当性"条件，即要求 $u$ 满足局部能量不等式。对任意测试函数 $\phi \in C_c^\infty(\Omega \times (0,T))$，$\phi \geq 0$，适当弱解满足：</p>
+
+$$\frac{\partial}{\partial t}\frac{|u|^2}{2} + \nabla \cdot \left[\left(\frac{|u|^2}{2} + p\right)u\right] - \nu \Delta \frac{|u|^2}{2} + \nu |\nabla u|^2 \leq 0$$
+
+<p>在分布意义下成立。这一不等式是 CKN 证明的基石——它提供了从 $L^2$ 能量到 $H^1$ 耗散的控制桥梁。没有局部能量不等式，就无法将速度场的尺度信息传递到梯度信息，整个递推链条将断裂。</p>
+
+<h4>3.2 核心变量与量纲分析</h4>
+
+<p>CKN 证明中涉及两组核心局部量，定义在抛物柱体 $Q_r = Q_r(x_0, t_0)$ 上。下面通过变量表给出精确定义：</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>定义式</th>
+<th>量纲（$[u]=L/T$）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$u$</td>
+<td>速度场</td>
+<td>$u: \Omega \times (0,T) \to \mathbb{R}^3$</td>
+<td>$[L][T]^{-1}$</td>
+</tr>
+<tr>
+<td>$p$</td>
+<td>压力</td>
+<td>$p: \Omega \times (0,T) \to \mathbb{R}$</td>
+<td>$[L]^2[T]^{-2}$</td>
+</tr>
+<tr>
+<td>$\nu$</td>
+<td>运动粘性系数</td>
+<td>正常数</td>
+<td>$[L]^2[T]^{-1}$</td>
+</tr>
+<tr>
+<td>$Q_r$</td>
+<td>抛物柱体</td>
+<td>$B_r(x_0) \times (t_0 - r^2, t_0)$</td>
+<td>$[L]^5$（体积）</td>
+</tr>
+<tr>
+<td>$\Phi(r)$</td>
+<td>尺度 $r$ 上的无量纲化 $L^3$ 能量量</td>
+<td>$r^{-1}\displaystyle\int_{t_0-r^2}^{t_0}\int_{B_r(x_0)}|u|^3\,dx\,dt$</td>
+<td>无量纲</td>
+</tr>
+<tr>
+<td>$D(r)$</td>
+<td>尺度 $r$ 上的无量纲化 Dirichlet 积分量</td>
+<td>$r^{1/2}\displaystyle\int_{t_0-r^2}^{t_0}\int_{B_r(x_0)}|\nabla u|^2\,dx\,dt$</td>
+<td>无量纲</td>
+</tr>
+<tr>
+<td>$A(r)$</td>
+<td>尺度 $r$ 上的无量纲化压力振荡量</td>
+<td>$r^{-1}\displaystyle\int_{t_0-r^2}^{t_0}\int_{B_r(x_0)}|p - \bar{p}_r|^{{3}/{2}}\,dx\,dt$</td>
+<td>无量纲</td>
+</tr>
+<tr>
+<td>$\varepsilon_0$</td>
+<td>$\varepsilon$-正则性阈值</td>
+<td>仅依赖 $\nu$ 的正常数</td>
+<td>无量纲</td>
+</tr>
+<tr>
+<td>$\theta$</td>
+<td>尺度缩减因子</td>
+<td>$\theta \in (0,1)$，固定选取</td>
+<td>无量纲</td>
+</tr>
+<tr>
+<td>$\alpha$</td>
+<td>衰减指数</td>
+<td>$\alpha > 0$，由迭代确定</td>
+<td>无量纲</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>关于 $\Phi(r)$ 的无量纲化需要仔细验证。在三维空间中，$|u|^3$ 的量纲为 $[L]^3[T]^{-3}$，积分 $\int_{B_r}|u|^3\,dx$ 的量纲为 $[L]^6[T]^{-3}$，再乘以时间长度 $r^2$ 得 $[L]^6[T]^{-1}$。除以 $r$ 得 $[L]^5[T]^{-1}$——这并非无量纲。实际上，CKN 论文中 $\Phi(r)$ 的定义包含了归一化因子使得量在 Navier-Stokes 的自然标度下不变。Navier-Stokes 方程具有如下标度不变性：若 $u(x,t)$ 是解，则对任意 $\lambda > 0$，$u_\lambda(x,t) = \lambda u(\lambda x, \lambda^2 t)$ 也是解（相应压力做相应变换）。在此标度下，$\int\int_{Q_r}|u|^3\,dx\,dt$ 的量为 $r^{-1}$ 乘以无量纲量，因此 $\Phi(r) = r^{-1}\int\int_{Q_r}|u|^3\,dx\,dt$ 确实无量纲。类似地，$|\nabla u|^2$ 量纲为 $[L]^4[T]^{-4}$，积分后乘以 $r^2$ 得 $[L]^3[T]^{-2}$，乘以 $r^{1/2}$ 后得 $[L]^{7/2}[T]^{-2}$——CKN 实际使用的归一化指数需要精确匹配标度，使得 $D(r)$ 在标度变换下不变。具体地，$D(r) = r^{1/2}\int\int_{Q_r}|\nabla u|^2\,dx\,dt$ 在 $u \to u_\lambda$ 下不变，因为 $\lambda$ 因子恰好抵消 $r$ 的幂次。</p>
+
+<h4>3.3 推导脉络：从局部能量到测度零</h4>
+
+<p>CKN 证明的推导脉络可分为四个层次，每一层建立在前一层之上。</p>
+
+<p><strong>第一层：$\varepsilon$-正则性准则。</strong>这是证明的入口条件。CKN 证明如下命题：存在仅依赖 $\nu$ 的常数 $\varepsilon_0 > 0$，使得若对某点 $(x_0, t_0)$ 有</p>
+
+$$\limsup_{r \to 0^+} \Phi(r) = \limsup_{r \to 0^+} r^{-1}\int_{t_0 - r^2}^{t_0}\int_{B_r(x_0)}|u|^3\,dx\,dt < \varepsilon_0$$
+
+<p>则 $(x_0, t_0)$ 为正则点，即 $u$ 在某邻域内光滑。这一准则的证明思路是：当 $\Phi(r)$ 充分小时，非线性项 $(u \cdot \nabla)u$ 可以被粘性项 $\nu\Delta u$ 控制，从而通过线性抛物方程的 $L^p$ 正则性理论（Serrin 1962 年已证明 $u \in L^p_t L^q_x$ 且 $2/p + 3/q < 1$ 则正则）推出光滑性。CKN 的贡献在于将 $\varepsilon$-正则性与局部能量不等式结合，使得小能量条件可以从能量量 $\Phi$ 而非直接对 $u$ 的 $L^p$ 范数来判定。</p>
+
+<p><strong>第二层：奇点处的尺度递推估计。</strong>设 $(x_0, t_0) \in \mathcal{S}$ 为奇点。由 $\varepsilon$-正则性准则的逆否命题，对充分小的 $r$，$\Phi(r) \geq \varepsilon_0$。CKN 证明的核心技术步骤是建立如下递推不等式：存在常数 $C > 0$（仅依赖 $\nu$ 和全局能量界 $\|u\|_{L^\infty_t L^2_x}$）以及固定比例因子 $\theta \in (0,1)$，使得对所有充分小的 $r > 0$，</p>
+
+$$\Phi(\theta r) \leq C\theta^\alpha \Phi(r)$$
+
+<p>其中 $\alpha > 0$。这一递推关系的推导依赖于以下机制：(i) 利用局部能量不等式控制 $D(r)$；(ii) 利用 Sobolev 嵌入与插值不等式将 $D(r)$ 与 $\Phi(r)$ 联系起来；(iii) 利用压力分解 $p = p_1 + p_2$（其中 $p_1$ 由 $u \otimes u$ 的局部贡献决定，$p_2$ 为调和函数）控制压力项对速度正则性的影响。递推不等式的证明是论文中最技术化的部分，占据了论文的主要篇幅。</p>
+
+<p><strong>第三层：幂律衰减与覆盖。</strong>由递推不等式 $\Phi(\theta r) \leq C\theta^\alpha \Phi(r)$，通过迭代（令 $r_k = \theta^k r_0$）得到</p>
+
+$$\Phi(r_k) \leq C^k \theta^{k\alpha} \Phi(r_0)$$
+
+<p>若 $C\theta^\alpha < 1$（通过选取 $\theta$ 足够小实现），则 $\Phi(r_k) \to 0$ 几何速率衰减。但由奇点假设 $\Phi(r) \geq \varepsilon_0$，这产生矛盾——除非我们修正论证：实际上 CKN 证明的是 $\Phi(r)$ 在奇点处满足</p>
+
+$$\int_{t_0 - r^2}^{t_0}\int_{B_r(x_0)}|u|^3\,dx\,dt \leq C r^{1+\alpha}$$
+
+<p>即 $L^3$ 能量在奇点附近以幂律 $r^{1+\alpha}$ 衰减（而非 $r^1$ 的平凡界）。这一超临界衰减率是连接递推估计与 Hausdorff 测度估计的关键桥梁。</p>
+
+<p><strong>第四层：测度估计。</strong>最后一步是将幂律衰减转化为 $\mathcal{H}^1(\mathcal{S}) = 0$。具体论证如下：对奇点集 $\mathcal{S}$，利用 Vitali 覆盖定理或 5 倍覆盖引理，取可数个抛物柱体 $\{Q_{r_j}\}$ 覆盖 $\mathcal{S}$，使得每个 $Q_{r_j}$ 的半径 $r_j$ 满足 $r_j \leq \delta$。由第三层的衰减估计，</p>
+
+$$\sum_j r_j^{1+\alpha} \leq C^{-1}\sum_j \int_{t_0^{(j)} - r_j^2}^{t_0^{(j)}}\int_{B_{r_j}}|u|^3\,dx\,dt \leq C^{-1}\|u\|^3_{L^3_{loc}}$$
+
+<p>由于 $1 + \alpha > 1$，抛物直径 $\mathrm{diam}_p(Q_{r_j}) \sim r_j$，因此</p>
+
+$$\sum_j (\mathrm{diam}_p\, Q_{r_j})^{1+\alpha} \leq C' \sum_j r_j^{1+\alpha} < \infty$$
+
+<p>这意味着 $\mathcal{S}$ 的 $1+\alpha$ 维抛物 Hausdorff 预测度有限，从而 $\mathcal{H}^{1+\alpha}(\mathcal{S}) = 0$。特别地，由于 $1 + \alpha > 1$，有 $\mathcal{H}^1(\mathcal{S}) = 0$。CKN 论文中 $\alpha$ 的精确值取决于迭代细节与常数 $C$ 的选取，论文未给出统一数值表达式，但证明了 $\alpha > 0$ 足以保证结论成立。实际上，后续文献中 Ströhmer 与 Wang 等人给出了 $\alpha$ 的更精确估计，但 CKN 原文的重点在于存在性而非最优值。</p>
+
+<h4>3.4 条件与失效边界</h4>
+
+<p>CKN 定理的成立依赖以下条件，任一条件的缺失都可能导致结论失效：</p>
+
+<p><strong>条件一：适当性（局部能量不等式）。</strong>这是最关键的条件。Leray 1934 年构造的原始弱解仅满足全局能量不等式，不一定满足局部能量不等式。若弱解不满足局部能量不等式，CKN 证明的第二层递推估计无法建立，整个推导链条断裂。截至目前，对不满足局部能量不等式的弱解，奇点集的结构性质尚无已知结论。</p>
+
+<p><strong>条件二：三维空间。</strong>CKN 的证明高度依赖三维的特殊性质——特别是 $\Phi(r)$ 的无量纲化恰好与 $L^3$ 空间匹配，以及 Sobolev 嵌入在三维中的具体形式。在四维及以上空间中，自然临界空间变为 $L^3$ 在 $n$ 维中对应 $n$ 维的 $L^n$ 空间，$\varepsilon$-正则性准则的形式发生变化，CKN 的递推估计需要根本性修改。关于高维情形的部分正则性，Escauriaza-Seregin-Sverak (2003) 证明了四维及以上 $L^\infty_t L^n_x$ 条件下的正则性，但 CKN 型测度估计在高维的推广仍不完全。</p>
+
+<p><strong>条件三：$\varepsilon_0$ 阈值的存在性。</strong>$\varepsilon$-正则性准则要求 $\Phi(r) < \varepsilon_0$ 时点 $(x_0, t_0)$ 正则。这一准则的证明依赖于将非线性项视为扰动、利用线性理论控制解的论证。若 $\varepsilon_0$ 不存在（即无论 $\Phi(r)$ 多小都不能保证正则），则整个反证法框架失效。$\varepsilon_0$ 的存在性由 Seregin-Sverak 等人的后续工作进一步确认，其值仅依赖 $\nu$ 和空间维度，与解的具体形式无关。</p>
+
+<p><strong>条件四：无外力或外力正则。</strong>CKN 原文处理的是无外力的 Navier-Stokes 方程。若存在外力 $f$，则需要对 $f$ 施加额外正则性条件（如 $f \in L^{5/3}_{t,x}$ 或类似条件），否则外力本身可能引入奇点，使得 $\mathcal{H}^1(\mathcal{S}) = 0$ 的结论不再成立。论文未对外力情形给出统一结果。</p>
+
+<p>综合以上分析，CKN 定理的主公式 $\mathcal{H}^1(\mathcal{S}(u)) = 0$ 是偏正则性理论的基石性结论，其推导从适当弱解的局部能量不等式出发，经过 $\varepsilon$-正则性准则、尺度递推估计、幂律衰减三层递进，最终通过覆盖论证得到测度零结论。整个证明框架的每一个环节都有明确的数学对象与精确条件支撑，同时也存在清晰的失效边界——特别是适当性条件与空间维度的限制，划定了这一经典结果的适用范围。理解这些机制与边界，是进一步阅读后续改进工作（如 Robinson 2011 对边界正则性的处理、Seregin 2013 对 $\varepsilon$-正则性的简化证明）的必要前提。</p>

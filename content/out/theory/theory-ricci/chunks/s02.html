@@ -1,0 +1,191 @@
+<h3>公式、变量与推导</h3>
+
+<p>本节是理论卡《Ricci 流与几何化》的核心部分。我们将逐符号地解释 Ricci 流的主公式，建立完整的变量体系，梳理其推导脉络，并通过具体数值例子展示公式的行为，最后给出公式的适用条件与失效情形。先修知识包括 Sobolev 空间与椭圆正则性理论。</p>
+
+<h4>一、直觉与动机</h4>
+
+<p>Ricci 流的出发点是一个朴素的类比：热方程使得温度分布趋于均匀，那么能否用类似的"扩散"过程来使空间的曲率趋于均匀？Hamilton 在 1982 年的开创性论文中提出了这一想法。考虑一个黎曼流形 $(M, g)$，其上的 Ricci 曲率 $\operatorname{Ric}(g)$ 描述了体积元在方向上的畸变程度。如果某个方向的 Ricci 曲率为正，说明沿该方向的测地线段周围的体积比欧氏空间中小，曲率"集中"。 Ricci 流的基本思想就是：让度量在 Ricci 曲率为正的方向收缩、为负的方向膨胀，从而逐步抹平曲率的不均匀性。</p>
+
+<p>从几何分析的角度看，Ricci 流的本质是一个弱抛物型方程组。虽然它不像标量热方程那样直接抛物，但由于微分同胚不变性的存在，需要通过规范固定（gauge fixing）来恢复抛物性。这一技术困难正是 Ricci 流理论中最深刻的部分之一。</p>
+
+<h4>二、主公式逐符号解释</h4>
+
+<p>Ricci 流的主公式为：</p>
+
+$$\partial_t g_{ij} = -2 R_{ij}$$
+
+<p>其中 $g_{ij}$ 是流形 $M$ 上的黎曼度量的分量，$R_{ij}$ 是 Ricci 曲率张量的分量，$t$ 是演化参数（通常称为"时间"）。下面逐符号解释：</p>
+
+<p><strong>$\partial_t$</strong>：表示对时间参数 $t$ 的偏导数。它描述的是度量随时间变化的速率。在 Ricci 流中，时间 $t$ 是一个辅助参数，并非流形本身的坐标。我们通常从一个初始度量 $g_0$ 出发，向前（$t$ 增大方向）演化度量。</p>
+
+<p><strong>$g_{ij}$</strong>：黎曼度量的协变分量。在局部坐标 $(x^1, \ldots, x^n)$ 下，$g_{ij} = g(\partial_i, \partial_j)$ 定义了切空间上的内积。度量决定了流形上所有的几何量：长度、角度、体积、曲率等。$g_{ij}$ 必须是对称正定矩阵，即 $g_{ij} = g_{ji}$ 且所有特征值为正。</p>
+
+<p><strong>$R_{ij}$</strong>：Ricci 曲率张量。它由 Riemann 曲率张量 $R^l_{ijk}$ 缩合得到：$R_{ij} = R^l_{ijk}$（对第一个和第三个指标缩合）。Ricci 曲率是对称的 2-阶协变张量，它衡量了体积元相对于欧氏空间的偏差。具体地，若 $R_{ij} > 0$ 在某个方向上成立，则沿该方向的体积增长比欧氏空间慢。</p>
+
+<p><strong>系数 $-2$</strong>：这个系数是 Hamilton 的约定选择。它使得 Ricci 流与标量热方程在非紧流形上具有最佳对应关系。例如，在 $\mathbb{R}^n$ 上取 $g_{ij} = \delta_{ij} + h_{ij}$（微扰），线性化的 Ricci 流退化为关于 $h_{ij}$ 的热方程（在 DeTurck 规范下）。系数 $-2$ 的选择保证了这一对应关系的精确成立。</p>
+
+<h4>三、变量表</h4>
+
+<p>下面用表格列出 Ricci 流中涉及的所有关键变量、它们的数学类型、物理含义及初始条件。</p>
+
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>数学类型</th>
+<th>含义</th>
+<th>初始/边界条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$M$</td>
+<td>光滑闭流形（紧致无边界）</td>
+<td>承载几何结构的底空间</td>
+<td>拓扑事先给定，维度 $n$ 固定</td>
+</tr>
+<tr>
+<td>$g_{ij}(x, t)$</td>
+<td>时间依赖的对称 $(0,2)$ 张量场</td>
+<td>黎曼度量，决定几何</td>
+<td>$g_{ij}(x, 0) = (g_0)_{ij}$</td>
+</tr>
+<tr>
+<td>$R_{ij}$</td>
+<td>对称 $(0,2)$ 张量场</td>
+<td>Ricci 曲率张量</td>
+<td>由 $g$ 完全确定，非独立变量</td>
+</tr>
+<tr>
+<td>$R$</td>
+<td>标量函数</td>
+<td>纯量曲率 $R = g^{ij}R_{ij}$</td>
+<td>由 $g$ 确定</td>
+</tr>
+<tr>
+<td>$\operatorname{Rm}$</td>
+<td>$(0,4)$ 曲率张量</td>
+<td>Riemann 曲率张量</td>
+<td>由 $g$ 确定</td>
+</tr>
+<tr>
+<td>$t$</td>
+<td>实参数</td>
+<td>演化时间</td>
+<td>$t \in [0, T)$，$T$ 为奇点时间</td>
+</tr>
+<tr>
+<td>$n$</td>
+<td>正整数</td>
+<td>流形维度</td>
+<td>固定，通常 $n = 2$ 或 $n = 3$</td>
+</tr>
+<tr>
+<td>$\Gamma^k_{ij}$</td>
+<td>联络系数</td>
+<td>Levi-Civita 联络</td>
+<td>由 $g$ 确定：$\Gamma^k_{ij} = \frac{1}{2}g^{kl}(\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij})$</td>
+</tr>
+<tr>
+<td>$\Delta_L$</td>
+<td>Laplace-Beltrami 算子</td>
+<td>度量 $g$ 上的 Laplacian</td>
+<td>由 $g$ 确定</td>
+</tr>
+</tbody>
+</table>
+
+<p>需要特别强调的是，Ricci 流方程中唯一的独立演化变量是度量 $g_{ij}$。所有其他几何量（联络、曲率张量、体积元等）都是 $g$ 的函数。这与 Yang-Mills 流或调和映射热流不同，后者有独立的场变量。</p>
+
+<h4>四、推导脉络</h4>
+
+<h4>4.1 从 Einstein 方程到 Ricci 流</h4>
+
+<p>Ricci 流的物理动机来自广义相对论中的 Einstein 方程。真空 Einstein 方程要求 $\operatorname{Ric}(g) = 0$，即 Ricci 平坦度量。Hamilton 注意到，可以构造一个梯度流使得 Ricci 平坦度量成为能量泛函的临界点。具体地，定义 Einstein-Hilbert 泛函：</p>
+
+$$\mathcal{F}(g) = \int_M R \, dV_g$$
+
+<p>其中 $R$ 是纯量曲率，$dV_g$ 是体积元。在固定拓扑类中，$\mathcal{F}$ 的临界点恰好是 Einstein 度量（$\operatorname{Ric} = \lambda g$）。对这个泛函做形式变分，利用变分公式 $\delta R = -\Delta(\operatorname{tr} \delta g) + \operatorname{div}(\operatorname{div} \delta g) - \langle \operatorname{Ric}, \delta g \rangle$，可以得到梯度流方程。加入 DeTurck 规范项后，即得到标准形式的 Ricci 流。</p>
+
+<h4>4.2 DeTurck 规范与严格抛物性</h4>
+
+<p>原始 Ricci 流 $\partial_t g = -2\operatorname{Ric}(g)$ 不是严格抛物方程。原因在于它的最高阶项具有微分同胚不变性：如果 $\phi_t$ 是 $M$ 上的光滑族微分同胚，则 $\phi_t^* g$ 也满足同一方程（加上 Lie 导数项）。这意味着线性化算子有非零的核方向，无法直接应用抛物 PDE 理论。</p>
+
+<p>DeTurck（1983）的解决方案是引入一个时间依赖的向量场 $V = \operatorname{div}_{g_0}(g) - \operatorname{div}_{g_0}(g_0)$（或等价地，$g$ 关于固定参考联络与自身 Levi-Civita 联络之差），定义修正 Ricci 流：</p>
+
+$$\partial_t g_{ij} = -2R_{ij} + \nabla_i V_j + \nabla_j V_i$$
+
+<p>其中 $V_k = g^{lm}(\Gamma^k_{lm} - \tilde{\Gamma}^k_{lm})$，$\Gamma$ 和 $\tilde{\Gamma}$ 分别是 $g(t)$ 和某个固定参考度量的 Christoffel 符号。修正后的方程是严格抛物系统，可以应用短存在性定理。关键事实是：修正 Ricci 流的解与原始 Ricci 流的解通过一族微分同胚相联系，因此几何意义不变。</p>
+
+<h4>4.3 短存在性定理</h4>
+
+<p>基于严格抛物性，Hamilton 证明了如下基本定理：</p>
+
+<p><strong>定理（短存在性）。</strong>设 $(M, g_0)$ 是光滑闭黎曼流形，则存在 $T > 0$ 和唯一的光滑解 $g(t)$，$t \in [0, T)$，满足 $\partial_t g = -2\operatorname{Ric}(g)$ 且 $g(0) = g_0$。解在 $[0, T)$ 上光滑依赖初始数据。</p>
+
+<p>这里的证明核心是将 Ricci 流视为拟线性抛物系统，利用 Schauder 理论或 $L^p$ 理论建立线性化方程的可解性，再通过压缩映射原理得到非线性方程的解。Sobolev 嵌入定理在此处起关键作用：当维度 $n$ 较低时，Sobolev 嵌入 $W^{k,p} \hookrightarrow C^{m,\alpha}$ 保证了正则性的提升。</p>
+
+<h4>4.4 曲率的演化方程</h4>
+
+<p>Ricci 流最有价值的推论之一是曲率张量本身的演化方程。对 Riemann 曲率张量 $R_{ijkl}$ 应用 Ricci 流，得到：</p>
+
+$$\partial_t R_{ijkl} = \Delta R_{ijkl} + 2(B_{ijkl} - N_{ijkl})$$
+
+<p>其中 $\Delta$ 是 Laplace-Beltrami 算子（关于随时间变化的度量 $g(t)$），$B_{ijkl}$ 是 Riemann 张量的二次缩合项，$N_{ijkl}$ 是与 Ricci 张量相关的项。这个方程的形式是"热算子作用于曲率 = 低阶项"，这使得最大值原理可以应用于曲率估计。</p>
+
+<p>特别地，对纯量曲率 $R$，演化方程为：</p>
+
+$$\partial_t R = \Delta R + 2|\operatorname{Ric}|^2$$
+
+<p>注意 $2|\operatorname{Ric}|^2 \geq 0$，因此纯量曲率满足一个抛物型不等式 $\partial_t R \geq \Delta R$。由最大值原理，$R$ 的最小值在时间上不减：如果初始度量有 $R \geq 0$，则 $R(t) \geq 0$ 对所有 $t$ 成立。这一观察是理解 Ricci 流行为的基础。</p>
+
+<h4>五、数值例子</h4>
+
+<h4>5.1 二维球面 $S^2$</h4>
+
+<p>取 $M = S^2$，初始度量为标准圆度量 $g_0 = d\theta^2 + \sin^2\theta \, d\phi^2$（半径为 1）。此时纯量曲率 $R = 2$（常数），Ricci 张量 $R_{ij} = g_{ij}$（因为二维时 $\operatorname{Ric} = Kg$，$K$ 为 Gauss 曲率，$K = 1$）。代入主公式：</p>
+
+$$\partial_t g_{ij} = -2g_{ij}$$
+
+<p>解为 $g(t) = e^{-2t} g_0$，即度量均匀收缩。球面保持形状不变，只是半径从 $r = 1$ 缩小到 $r(t) = e^{-t}$。纯量曲率 $R(t) = 2e^{2t}$ 随时间增大（因为球面越来越小，曲率越来越大）。解在有限时间 $T = \frac{1}{2}\ln(2/R_0)$ 后曲率 blow up（对半径为 1 的球面，$T = +\infty$ 表示永远不 blow up 向前，但向后演化 $t \to -\infty$ 时度量膨胀）。实际上，对于标准球面，向前演化 $t \to +\infty$ 时度量收缩到一点。</p>
+
+<h4>5.2 三维环面 $T^3$</h4>
+
+<p>取 $M = T^3 = S^1 \times S^1 \times S^1$，初始度量为平坦度量（$g_0 = $ 乘积度量）。此时 $\operatorname{Ric}(g_0) = 0$，$R = 0$，所以 $\partial_t g = 0$。平坦度量是 Ricci 流的静止解。更一般地，任何平坦度量（包括非乘积的平坦环面度量）都是 Ricci 流的不动点。</p>
+
+<p>如果取一个非平坦的初始度量，例如 $g_0 = (1 + \epsilon \cos(2\pi x)) dx^2 + dy^2 + dz^2$（$T^3$ 上 $x, y, z$ 为周期坐标，$\epsilon$ 小），则 Ricci 流会演化这个度量。线性化分析表明，扰动 $h_{ij} = \epsilon \cos(2\pi x) \delta_{i1}\delta_{j1}$ 在 Ricci 流下按 $e^{-8\pi^2 t}$ 衰减（对应 Fourier 模 $k = 2\pi$ 的热扩散率 $|k|^2 = 4\pi^2$，系数为 2 倍）。这展示了 Ricci 流"抹平"曲率不均匀性的基本行为。</p>
+
+<h4>5.3 Ricci 流在三维中的手术流程</h4>
+
+<p>Perelman 的手术程序可以概述如下（伪代码形式）：</p>
+
+<p><strong>输入：</strong>紧致三维流形 $M$，初始度量 $g_0$。<br>
+<strong>步骤 1：</strong>计算当前度量 $g(t)$ 的最大曲率 $\Lambda(t) = \max_M |\operatorname{Rm}|(\cdot, t)$。<br>
+<strong>步骤 2：</strong>如果 $\Lambda(t) \leq r^{-2}$（$\kappa$-非退化且 $\epsilon$-卫星），继续 Ricci 流演化 $\partial_t g = -2\operatorname{Ric}(g)$。<br>
+<strong>步骤 3：</strong>如果在某点曲率接近 $r^{-2}$ 但流形局部不是"$\epsilon$-对称"的，则在该点附近执行手术：切除高曲率颈状区域，用圆柱帽（capsule）粘合。<br>
+<strong>步骤 4：</strong>在手术后的流形上重新缩放度量使最小曲率半径归一化，回到步骤 1。<br>
+<strong>输出：</strong>经过有限次手术后，流形分解为常曲率空间形式的不交并（或双曲流形的粘连）。</p>
+
+<h4>六、关键引理</h4>
+
+<p><strong>引理（Hamilton-Ivey 针垫引理，三维情形）。</strong>设 $(M^3, g(t))$ 是闭三维流形上的 Ricci 流解，$t \in [0, T)$。设 $p$ 是 $|\operatorname{Ric}|$ 最大值的时空点。则在该点的正交标架下， Ricci 特征值 $\lambda_1 \leq \lambda_2 \leq \lambda_3$ 满足 $\lambda_1 + \lambda_2 \geq -\epsilon |\operatorname{Ric}|$，其中 $\epsilon \to 0$ 当 $|\operatorname{Ric}| \to \infty$。换言之，在 blow up 极限中，负曲率至多出现在一个方向上（针垫形）。</p>
+
+<p>这个引理是 Perelman 证明 $\kappa$-非退化性估计的基石。它证明了三维 Ricci 流的奇点模型只能是：(1) 球型奇点（截面为 $S^2$ 的颈缩），(2) 圆柱型奇点（$S^2 \times \mathbb{R}$），(3) 帽型奇点。排除了其他可能的曲率 blow up 模式。</p>
+
+<p><strong>引理（Perelman 的缩减体积单调性）。</strong>定义约化体积 $\bar{\mathcal{V}}(t) = \inf_{\text{maps}} \int_M u \, dV_{g(t)}$，其中下确界取遍所有满足共轭热方程的测试函数。则 $\bar{\mathcal{V}}(t)$ 在 Ricci 流下单调不减。这个单调量是 Perelman 证明 $\kappa$-非退化性的核心工具。</p>
+
+<h4>七、公式的适用条件与失效情形</h4>
+
+<p>Ricci 流 $\partial_t g = -2\operatorname{Ric}(g)$ 作为几何演化方程，其良好行为依赖以下条件：</p>
+
+<p><strong>条件 1：闭流形（紧致无边界）。</strong>短存在性定理要求 $M$ 紧致无边界。对于完备非紧流形，需要额外的增长条件（如有界曲率、有限体积等）才能保证解的存在性。Shi（1989）证明了非紧情形下如果初始曲率有界，则短存在性成立，但长时间行为更加复杂。</p>
+
+<p><strong>条件 2：光滑初始度量。</strong>初始度量 $g_0$ 必须是 $C^\infty$ 的（或至少 $C^{2,\alpha}$ 的）。如果 $g_0$ 仅有 $C^0$ 正则性，解可能不存在或不在经典意义下定义。近年来的工作（Bamler）将理论扩展到了 $L^n$ 有界曲率的度量，但这是高度技术性的推广。</p>
+
+<p><strong>条件 3：有限时间奇点的不可避免性。</strong>Ricci 流一般不会在所有时间内保持光滑。对于许多初始度量（如正曲率的三维流形），解必在有限时间 $T < \infty$ 内发展出曲率 blow up。此时公式 $\partial_t g = -2\operatorname{Ric}(g)$ 在经典意义下失效，需要手术或 Ricci 流的弱解理论（如 Cheeger-Gromov-Hamilton 的 Ricci with bounded curvature）来延拓。</p>
+
+<p><strong>条件 4：维度限制。</strong>Hamilton 的三维几何化纲领仅在 $n = 3$ 时完整。在更高维度（$n \geq 4$），由于奇点模型更加多样（不再是有限的颈缩和帽型），手术程序尚未完成。Perelman 证明了 $n = 3$ 的 Poincare 猜想和几何化猜想，但四维 Ricci 流的奇点结构仍然开放。</p>
+
+<p><strong>条件 5：规范选择的等价性。</strong>使用 DeTurck 修正的 Ricci 流与原始 Ricci 流的解在"模掉微分同胚"的意义下等价。但如果我们关心度量的逐点行为（而非等价类），则必须注意微分同胚的影响。Perelman 的约化体积和熵泛函正是在这一意义下定义的：它们在微分同胚下不变，因此是真正的几何量。</p>
+
+<p>总结而言，Ricci 流 $\partial_t g = -2\operatorname{Ric}(g)$ 是一个强大但并非万能的工具。它在低维（$n \leq 3$）的闭流形上表现最佳，配合手术技术可以完成几何分解。在高维或有边界、非紧等情形下，公式仍然有意义，但需要更多的分析技术来处理奇点和渐近行为。理解这些边界条件对于正确应用 Ricci 流解决几何问题至关重要。</p>
