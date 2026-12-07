@@ -1,3 +1,57 @@
+<h3>题目、标准答案与背景</h3>
 
+<h4>一、完整题干</h4>
+<p>设 $F$ 为虚二次域，$E/F$ 为椭圆曲线，$p$ 为有理素数。请回答下列问题，并给出可核查的论证要点：</p>
+<ol>
+<li>虚二次域上的椭圆曲线是否“都是模的”？请准确陈述 Caraiani–Newton（2023，预印本，引用编号 paper-modularity-iq-2023）所证明结论的适用范围，而不是笼统地肯定或否定。</li>
+<li>写出该工作中用于连接 Galois 变形环与 Hecke 代数的核心同构，并解释其中“tw”上标与 patching 极限的含义。</li>
+<li>说明经典 Taylor–Wiles 方法为何依赖全实域条件；虚二次域缺少实嵌入造成了什么具体障碍，作者用何种策略绕过该障碍。</li>
+<li>给出该定理的至少两条失效条件或未被覆盖的情形，并说明哪些数值型断言属于“预印本主张”而非已确立的定量结论。</li>
+</ol>
 
+<h4>二、背景</h4>
+<p>模性提升的经典路线是：先验证剩余表示 $\bar{\rho}$ 的某个提升具有潜在自守性，再通过 Taylor–Wiles patching 把“潜在自守”提升为“真正自守”。在全实域上，实嵌入的存在使得人们可以选取一组合适的辅助素理想，使局部变形条件与 Hecke 算子的特征值精确匹配，从而构造 patched 模块并比较变形环与 Hecke 代数。虚二次域没有实嵌入，辅助素理想的选取失去了一条自然的“实位”通道，局部条件与整体自守性之间的衔接变得困难，这正是此前完整模性提升定理缺失的核心原因。</p>
+<p>论文的定位不是重复全实域论证，而是把 patching 策略改造为适用于虚二次域的版本：引入新的辅助数据与辅助素理想选取策略，发展 Hecke 代数与变形环之间的新型比较同构，并结合 $p$-adic 族理论与潜在自守性结果，把问题归约到可直接处理的情形。</p>
 
+<h4>三、核心定义与定理</h4>
+<p><strong>定义（模性）。</strong>称 $E/F$ 在 $p$ 处是模的，若存在 $F$ 上的自守表示 $\pi$，使得其 $p$-adic Galois 表示与椭圆曲线的 $p$-adic 表示同构：</p>
+$$\rho_{E,p} \cong \rho_{\pi,p}, \qquad \rho_{E,p}: G_F \longrightarrow \mathrm{GL}_2(\mathbb{Z}_p).$$
+<p><strong>定义（变形环与 Hecke 代数）。</strong>固定剩余表示 $\bar{\rho}: G_F \to \mathrm{GL}_2(\mathbb{F}_p)$，$R_{\bar{\rho}}^{\mathrm{tw}}$ 表示在给定局部变形条件下、带 twisting 的万有变形环；$\mathbb{T}^{\mathrm{tw}}$ 表示相应 level 与 twisting 数据下的 Hecke 代数。二者之间存在自然的局部映射 $R_{\bar{\rho}}^{\mathrm{tw}} \to \mathbb{T}^{\mathrm{tw}}$，模性提升的目标是证明该映射为同构。</p>
+<p><strong>核心定理（预印本主张）。</strong>在论文设定的技术条件下，存在同构</p>
+$$\mathrm{Spec}\, R_{\bar{\rho}}^{\mathrm{tw}} \xrightarrow{\sim} \mathrm{Spec}\, \mathbb{T}^{\mathrm{tw}}.$$
+<p>这里的“tw”表示对变形问题作了 twisting 调整，使局部条件与自守侧的可比较对象对齐；箭头表示谱层面的同构，等价于环同构。该同构即给出相应 Galois 表示的模性，从而得到虚二次域上一大类椭圆曲线的模性。</p>
+
+<h4>四、标准答案（可直接评分）</h4>
+<p>（1）不能回答“所有”。论文证明的是虚二次域上满足其技术条件的一大类椭圆曲线的模性；它建立了新的模性提升框架，但并未断言虚二次域上任意椭圆曲线均已覆盖。把结论表述为“所有虚二次域椭圆曲线都是模的”属于过度推广，应扣分。</p>
+<p>（2）核心同构为 $\mathrm{Spec}\, R_{\bar{\rho}}^{\mathrm{tw}} \xrightarrow{\sim} \mathrm{Spec}\, \mathbb{T}^{\mathrm{tw}}$。其中 $R_{\bar{\rho}}^{\mathrm{tw}}$ 是带 twisting 的万有变形环，$\mathbb{T}^{\mathrm{tw}}$ 是带 twisting 的 Hecke 代数；“tw”用于对齐局部变形条件与自守侧数据，patching 极限则把有限层级的局部-整体比较组织为一个可比较的极限对象，使环同构可以在极限层面建立。</p>
+<p>（3）经典 Taylor–Wiles 论证依赖全实域：实嵌入提供了一组可自由选取的辅助素理想，使得局部变形条件与 Hecke 特征值能够匹配。虚二次域没有实嵌入，辅助素理想的构造缺少这一自然通道，成为核心障碍。作者的策略是引入新的辅助数据与特定的辅助素理想选取策略，配合新型 Hecke 代数比较技术与 $p$-adic 族、潜在自守性结果，绕过实嵌入缺失的困难。</p>
+<p>（4）失效条件包括：剩余表示可约或局部变形条件不满足论文假设；$p$ 在 $F$ 中的分解行为或局部性质落在定理覆盖之外；辅助素理想集合无法按论文策略选取；以及椭圆曲线的局部类型未被技术假设涵盖。论文未给出统一的定量阈值或统一数值；涉及具体范围、密度或计数的主张应标注为“预印本主张”，不能当作已确立的定量定理。</p>
+
+<h4>五、对象与评分对照</h4>
+<table>
+<thead>
+<tr><th>记号</th><th>含义</th><th>在论证中的作用</th></tr>
+</thead>
+<tbody>
+<tr><td>$F$</td><td>虚二次域</td><td>基域；无实嵌入是核心困难来源</td></tr>
+<tr><td>$\bar{\rho}$</td><td>剩余 Galois 表示</td><td>变形问题的起点，需满足不可约性等技术条件</td></tr>
+<tr><td>$R_{\bar{\rho}}^{\mathrm{tw}}$</td><td>带 twisting 的变形环</td><td>参数化满足局部条件的提升</td></tr>
+<tr><td>$\mathbb{T}^{\mathrm{tw}}$</td><td>带 twisting 的 Hecke 代数</td><td>自守侧的可比较对象</td></tr>
+<tr><td>patching</td><td>辅助素理想 patching 极限</td><td>把局部-整体比较化为极限层面的环同构</td></tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+<tr><th>评分点</th><th>要求</th><th>分值</th></tr>
+</thead>
+<tbody>
+<tr><td>结论范围</td><td>指出是“一大类”而非“所有”，并说明过度推广错误</td><td>3</td></tr>
+<tr><td>核心同构</td><td>正确写出谱同构并解释 tw 与 patching 极限</td><td>3</td></tr>
+<tr><td>障碍与策略</td><td>说明实嵌入缺失的具体障碍及作者的绕过策略</td><td>2</td></tr>
+<tr><td>边界意识</td><td>给出至少两条失效条件，区分预印本主张与定量结论</td><td>2</td></tr>
+</tbody>
+</table>
+<p>合计 10 分；未写出核心同构或把结论写成“所有”者，该评分点不得分。</p>
+
+<section class="section" data-quickfix="assess-tables"><h2>附：虚二次域上椭圆曲线的模性：核心概念、公式、证据与边界 的评分细则与自查表</h2><table data-quickfix="rubric"><thead><tr><th>评分维度</th><th>要求</th><th>分值</th></tr></thead><tbody><tr><td>维度 1</td><td>满分 10：准确写出 $L(E,s)=L(f,s)$ 与 $a_{\mathfrak{p}}$ 匹配（3 分）</td><td>—</td></tr><tr><td>维度 2</td><td>说明 Bianchi 模形式与三维流形上同调载体（2 分）</td><td>—</td></tr><tr><td>维度 3</td><td>说明 Taylor–Wiles–Kisin 修补与 $R\to\mathbb{T}$ 同构骨架（2 分）</td><td>—</td></tr><tr><td>维度 4</td><td>列举证据类型（1 分）</td><td>—</td></tr></tbody></table><table data-quickfix="selfcheck"><thead><tr><th>关键要点</th><th>常见错误</th><th>纠正方向</th></tr></thead><tbody><tr><td>模性的定义是 $L$ 函数相等：$L(E,s)=L(f,s)$，等价于几乎所有素理想处 Frobenius 特征值匹配 $a_{\mathfrak{p}}(E)=a_{\mathfrak{p}}(f)$。</td><td>把 $\mathbb{Q}$ 上的模性定理直接照搬到 $K$，忽略 Bianchi 模形式与模曲线几何的差别。</td><td>回到定义与假设逐条核对</td></tr><tr><td>自守侧对象是 Bianchi 模形式（$GL(2)$ 在虚二次域上的自守表示），几何载体是 Bianchi 三维流形的上同调，而非 $\mathbb{Q}$ 上的模曲线。</td><td>把“潜在模性”当成“模性”，混淆基变换后的结论与原椭圆曲线的结论。</td><td>回到定义与假设逐条核对</td></tr><tr><td>证明骨架是 Taylor–Wiles–Kisin 修补：构造最小形变环 $R$ 与 Hecke 代数 $\mathbb{T}$ 并证明 $R\to\mathbb{T}$ 同构。</td><td>认为结论无条件对所有虚二次域上的椭圆曲线成立，忽略剩余表示与 $p$ 处约化类型的假设。</td><td>回到定义与假设逐条核对</td></tr><tr><td>证据类型：基变换、潜在模性、局部-整体相容性、有限范围的上同调与特征值计算。</td><td>只核对有限个 $a_{\mathfrak{p}}$ 就断言 $L$ 函数相等，忽略“几乎所有素理想”以及坏约化处 Euler 因子的处理。</td><td>回到定义与假设逐条核对</td></tr></tbody></table></section>

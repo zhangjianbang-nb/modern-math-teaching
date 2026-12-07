@@ -1,0 +1,23 @@
+{
+ "id": "q-decoupling-2015-38",
+ "level": 3,
+ "module": "paper",
+ "ref": "paper-decoupling-2015",
+ "direction": "pa",
+ "question": "在 Bourgain-Demeter 2015 年关于 $l^2$ 解耦猜想的证明中，抛物面 $P^{n-1}\\subset \\mathbb{R}^n$ 上的解耦不等式标准陈述是什么？临界指数 $p_c$ 等于多少？为什么当 $p>p_c$ 时该不等式失效？",
+ "answer": "设 $\\delta\\in(0,1)$，把 $[0,1]^{n-1}$ 分成边长 $\\delta$ 的 caps $\\theta$，$E_\\theta f$ 为 $f$ 在 $\\theta$ 上的 Fourier 逆变换块。定理断言：对 $2\\le p\\le \\frac{2(n+1)}{n-1}$ 及任意 $\\varepsilon>0$，有 $$\\Big\\|\\sum_{\\theta} E_\\theta f\\Big\\|_{L^p(B_\\delta)}\\le C_\\varepsilon\\,\\delta^{-\\varepsilon}\\Big(\\sum_{\\theta}\\|E_\\theta f\\|_{L^p(w_{B_\\delta})}^2\\Big)^{1/2}.$$ 临界指数为 $p_c=\\frac{2(n+1)}{n-1}$，即 $n=2$ 时 $p_c=6$，$n=3$ 时 $p_c=4$。当 $p>p_c$ 时，取所有 caps 相位对齐（聚焦）的测试函数，可使 $L^p$ 范数远大于右端的 $l^2$ 求和，故不等式失效。",
+ "explanation": "该定理是 Bourgain 与 Demeter 2015 年发表在 Annals of Mathematics 的论文《The proof of the $l^2$ decoupling conjecture》的主定理。它把 $L^p$ 范数拆成 $\\delta$-caps 上各块的 $l^2$ 求和，允许 $\\delta^{-\\varepsilon}$ 损失，因此是 $\\varepsilon$-损失意义下的估计；论文未给出 $C_\\varepsilon$ 的统一数值。证明走“归纳尺度 + 多线性化”路线：先用 Bourgain-Guth 型多线性解耦估计控制“横向”部分，再用 broad-narrow 分解处理窄情形，并借助抛物面的仿射自相似与 Fubini 降维完成归纳。临界指数 $p_c=\\frac{2(n+1)}{n-1}$ 由两类例子共同确定：$p<p_c$ 时随机相位使 $l^2$ 求和与 $L^p$ 范数同阶；$p>p_c$ 时聚焦构造给出反例。该定理推出 Vinogradov 中值定理的 $l^2$ 版本（Bourgain-Demeter-Vinogradov）与离散限制估计。注意锥面 $\\subset\\mathbb{R}^n$ 的临界指数是 $\\frac{2n}{n-1}$，与抛物面不同，不可混用。",
+ "key_points": [
+  "定理形式：$\\delta$-caps 分解、$l^2$ 求和、$\\delta^{-\\varepsilon}$ 损失，适用范围 $2\\le p\\le \\frac{2(n+1)}{n-1}$。",
+  "临界指数 $p_c=\\frac{2(n+1)}{n-1}$，具体值 $n=2$ 时 $p_c=6$、$n=3$ 时 $p_c=4$，由聚焦例子给出失效边界。",
+  "证明机制：归纳尺度、Bourgain-Guth 型多线性解耦、broad-narrow 分解与 Fubini 降维。",
+  "推论：Vinogradov 中值定理的 $l^2$ 版本、离散限制估计与指数和估计。"
+ ],
+ "common_errors": [
+  "把 $l^2$ 解耦写成 $l^\\infty$ 或 $l^p$ 解耦，即把右端误写成 $(\\sum_\\theta\\|E_\\theta f\\|_{L^p}^p)^{1/p}$，混淆求和指数。",
+  "漏掉 $\\delta^{-\\varepsilon}$ 损失，声称常数与 $\\delta$ 无关或给出精确等式。",
+  "把抛物面临界指数 $\\frac{2(n+1)}{n-1}$ 与锥面的 $\\frac{2n}{n-1}$ 混用。",
+  "误认为不等式对所有 $p\\ge 2$ 成立，忽略 $p>p_c$ 时的聚焦反例。"
+ ],
+ "rubric": "满分 10：正确写出解耦不等式（含 $\\delta$-caps 分解、$l^2$ 求和与 $\\varepsilon$ 损失）得 4 分；正确给出临界指数 $p_c=\\frac{2(n+1)}{n-1}$ 及 $n=2,3$ 的具体值得 2 分；说明 $p>p_c$ 时聚焦构造导致失效得 2 分；指出证明机制（归纳尺度、多线性、broad-narrow）与推论（Vinogradov 中值定理）得 2 分。"
+}

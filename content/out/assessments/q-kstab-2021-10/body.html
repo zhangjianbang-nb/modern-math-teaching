@@ -1,3 +1,50 @@
+<h3>题目、标准答案与背景</h3>
 
+<p><strong>题干。</strong>设 $X$ 为光滑 Fano 簇（即 $-K_X$ 为丰沛除子）。本文（Xu，EMS Surveys in Mathematical Sciences，引用条目 paper-kstab-2021）以 delta 不变量纲领回答如下考核问题：给定 $X$，如何仅用代数几何方法判定 $X$ 上是否存在 Kähler-Einstein 度量？请给出 delta 不变量的定义、其与 K-稳定性各层级之间的等价定理，并说明该判据的适用边界与失效条件。</p>
 
+<p><strong>背景。</strong>经典解析途径（连续性方法、Moser 迭代、Cheeger-Colding-Tian 理论等）能够证明 Kähler-Einstein 度量的存在性，但其论证依赖对 Monge-Ampère 方程先验估计的逐点控制，不产生有限步可验证的代数判据。另一方面，K-稳定性的定义涉及<em>所有</em> test configuration 的 Donaldson-Futaki 不变量的符号，这是一个无限维条件：需对每一族 $\mathbb{C}^{*}$-等变退化计算一个数值并检验其非负性。问题因此转化为：能否把无限维的符号检验压缩为对某类代数对象的、可逐项计算的下确界？delta 不变量纲领正是对这一问题的正面回答，其代价是把"检验所有 test configuration"替换为"计算所有素性除子的一个比值下确界"——条件仍是下确界形式，但在 Fano 3-folds 与 toric 情形下已被证明是可操作的。</p>
 
+<p><strong>核心定义。</strong>对 $X$ 上的素性除子 $F$（即出现在某个双有理模型 $Y \to X$ 上的余维数 1 子簇），记 $A_X(F)$ 为其 log discrepancy，$S_X(F)$ 为其在 $-K_X$ 下的 log canonical threshold 型尺度量。delta 不变量定义为所有素性除子上比值的下确界：</p>
+
+$$\delta(X) = \inf_{F \subset X} \frac{A_X(F)}{S_X(F)}.$$
+
+<p>等价地，$\delta(X)$ 可刻画为 $X$ 上所有素性除子的 log canonical threshold 的下确界（论文按此口径陈述）。注意 $S_X(F) > 0$ 对每个使 $A_X(F)$ 有限的 $F$ 成立，故比值有定义；当 $X$ 为 klt 型时下确界取到有限非负值。$\delta(X)$ 是一个实数，不含任何 test configuration 的自由参数，这是它可计算性的来源。</p>
+
+<p><strong>标准答案（核心定理）。</strong>论文的核心定理给出 $\delta(X)$ 与 K-稳定性三层次之间的精确对应：</p>
+
+$$\delta(X) > 1 \iff X \text{ 是 K-稳定的} \iff X \text{ 上存在 Kähler-Einstein 度量};$$
+
+$$\delta(X) = 1 \iff X \text{ 是 K-半稳定的};\qquad \delta(X) < 1 \iff X \text{ 是 K-unstable}.$$
+
+<p>评分要点在于三点：其一，$\delta(X) > 1$ 与 K-稳定性的等价是严格不等号，不能写成 $\geq 1$；其二，$\delta(X) = 1$ 对应 K-半稳定而非 K-稳定，边界情形恰是等号处，此时不保证 Kähler-Einstein 度量存在；其三，K-稳定与 Kähler-Einstein 度量存在性的等价在此框架下被作为已确立的对应使用（Yau-Tian-Donaldson 纲领的结论），delta 判据的作用是把该对应的一端代数化。下表给出三层次的完整对照，可直接用于逐项评分。</p>
+
+<table>
+<thead>
+<tr><th>$\delta(X)$ 取值</th><th>K-稳定性层级</th><th>Kähler-Einstein 度量</th><th>判据性质</th></tr>
+</thead>
+<tbody>
+<tr><td>$\delta(X) > 1$</td><td>K-稳定</td><td>存在</td><td>严格不等式，充分必要</td></tr>
+<tr><td>$\delta(X) = 1$</td><td>K-半稳定</td><td>不保证存在</td><td>边界情形，需另作分析</td></tr>
+<tr><td>$\delta(X) < 1$</td><td>K-unstable</td><td>不存在</td><td>存在破坏性素性除子</td></tr>
+</tbody>
+</table>
+
+<p><strong>可操作性的具体证据。</strong>论文综述了两类已落地的计算场景。第一类是 Fano 3-folds：在该维数下素性除子的候选集被分类结果大幅压缩，$\delta(X)$ 的下确界可在有限个候选除子上取得，从而把判定化为有限次比值计算；论文报告了 Fano 3-folds 的分类层面结果，但<em>论文未给出统一数值</em>覆盖全部 3-fold 变形族，具体族的 $\delta$ 值需逐族查表。第二类是 toric 情形：利用 toric 变分方法，$\delta(X)$ 可化为组合数据上的最优化问题，下确界由多面体的顶点与边数据决定，计算是有限步的。下表对比两种场景的计算路径与边界。</p>
+
+<table>
+<thead>
+<tr><th>场景</th><th>计算路径</th><th>有限性来源</th><th>边界与失效条件</th></tr>
+</thead>
+<tbody>
+<tr><td>Fano 3-folds</td><td>在分类给出的候选素性除子上取比值下确界</td><td>维数 3 的分类压缩候选集</td><td>论文未给出统一数值；高维无同类分类压缩</td></tr>
+<tr><td>toric 情形</td><td>化为多面体组合数据的最优化</td><td>组合数据的有限顶点集</td><td>仅适用 toric；非 toric 无组合翻译</td></tr>
+</tbody>
+</table>
+
+<p><strong>与 K-moduli 的联系。</strong>论文进一步把 $\delta$ 判据接入 K-moduli 空间的构造：K-半稳定簇的参数空间以 $\delta(X) \geq 1$ 为进入条件，K-稳定簇构成其中的开子集，$\delta(X) = 1$ 的边界点对应半稳定退化。这一联系使 $\delta$ 不仅是单簇的判定工具，也是模空间分层（稳定 / 半稳定 / 不稳定）的代数刻度。</p>
+
+<p><strong>边界与失效条件（评分必查项）。</strong>第一，$\delta(X)$ 的定义是下确界而非最小值：论文未断言下确界总在某个素性除子上取到，故"计算 $\delta(X)$"在一般情形下仍是极限性问题，不能简单表述为"取最小比值"。第二，$\delta(X) = 1$ 处判据失效：等号只给出 K-半稳定，不能推出 Kähler-Einstein 度量存在，考核中若把等号判为 K-稳定即为错误。第三，可计算性证据限于 Fano 3-folds 与 toric 两类，论文未给出高维一般 Fano 簇的统一算法，故"有限步代数判据"在一般维数下仍是纲领性目标而非已完成的定理。第四，delta 判据的代数侧结论依赖 Yau-Tian-Donaldson 对应作为桥梁，若脱离该对应单独引用 $\delta(X) > 1$，只能得到 K-稳定性而不能直接得到度量存在性。第五，论文中 Fano 3-folds 的分类结果以族为单位陈述，<em>论文未给出统一数值</em>；任何声称"所有 Fano 3-fold 的 $\delta$ 均大于某常数"的表述均超出论文范围，属预印本主张之外的推断。</p>
+
+<p><strong>评分标准（可直接执行）。</strong>满分需同时满足：（1）写出 $\delta(X) = \inf_F A_X(F)/S_X(F)$ 且说明下确界取遍所有素性除子；（2）三个等价关系的不等号方向与层级完全正确，特别是 $\delta(X) > 1$ 对应 K-稳定、$\delta(X) = 1$ 对应 K-半稳定；（3）指出 $\delta(X) = 1$ 时 Kähler-Einstein 度量不保证存在；（4）给出至少一类可操作场景（Fano 3-folds 或 toric）并说明其有限性来源；（5）明确边界：一般维数无统一算法、下确界未必取到、3-fold 无统一数值。缺（2）中任一不等号方向扣分；把等号判为 K-稳定者该要点不得分。</p>$
+
+<section class="section" data-quickfix="assess-tables"><h2>附：Fano 簇的 K-稳定性：代数几何方法：核心概念、公式、证据与边界 的评分细则与自查表</h2><table data-quickfix="rubric"><thead><tr><th>评分维度</th><th>要求</th><th>分值</th></tr></thead><tbody><tr><td>维度 1</td><td>满分 10：准确阐述 K-多面体、Futaki 不变量与一致 K-稳定性的核心概念及逻辑关系（4 分）</td><td>—</td></tr><tr><td>维度 2</td><td>正确指出 Futaki 不变量为零的必要性而非充分性（2 分）</td><td>—</td></tr><tr><td>维度 3</td><td>说明一致 K-稳定性与 Kähler-Einstein 度量存在性的关联（2 分）</td><td>—</td></tr><tr><td>维度 4</td><td>明确指出适用边界与失效条件，并说明论文未给出统一数值阈值（2 分）</td><td>—</td></tr></tbody></table><table data-quickfix="selfcheck"><thead><tr><th>关键要点</th><th>常见错误</th><th>纠正方向</th></tr></thead><tbody><tr><td>K-多面体是代数几何方法中判定 K-稳定性的核心工具，通过线性函数符号条件刻画 K-稳定性。</td><td>误将 Futaki 不变量为零当作 K-稳定性的充分条件，忽略其仅为必要条件。</td><td>回到定义与假设逐条核对</td></tr><tr><td>Futaki 不变量为零是 K-稳定性的必要条件，但非充分条件；一致 K-稳定性强于 K-稳定性。</td><td>混淆 K-稳定性与一致 K-稳定性，未指出一致 K-稳定性是更强条件。</td><td>回到定义与假设逐条核对</td></tr><tr><td>一致 K-稳定性与 Kähler-Einstein 度量存在性相关，是更强的稳定性条件。</td><td>忽略 K-多面体非空的前提，错误地将方法应用于 K-多面体为空的情形。</td><td>回到定义与假设逐条核对</td></tr><tr><td>方法的适用边界：需 Fano 簇且 K-多面体非空；当 K-多面体为空或 Futaki 不变量非零时判定失效。</td><td>把局部结论误当成全局定理</td><td>回到定义与假设逐条核对</td></tr></tbody></table></section>$

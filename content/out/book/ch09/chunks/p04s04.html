@@ -1,0 +1,34 @@
+<h3>几何流与黑洞稳定性 · 论文串讲</h3>
+
+<p>上一段把几何流与黑洞稳定性放回第九章的主线：弱解、正则性、色散与奇性控制。这一段的写法不是按作者罗列，而是按“定理、机制、失效条件”三件事串讲。Hamilton 1982 年的正 Ricci 曲率定理、Perelman 2002 至 2003 年的熵与手术、Christodoulou 与 Klainerman 1993 年的 Minkowski 稳定性、Price 1972 年的幂律尾、Hintz 与 Vasy 2016 年前后的慢转 Kerr 预印本、Klainerman 与 Szeftel 2020 年前后的小角动量预印本，分别标记了这条线上的不同坐标。它们之间的空白，正是这一段要处理的争议与未决问题。</p>
+
+<p>先看几何流。Hamilton 1982 年的论文《Three-manifolds with positive Ricci curvature》给出了一个干净而强的定理：紧三维流形若具有正 Ricci 曲率，则它微分同胚于球空间形式；在归一化 Ricci 流下，度量收敛到常曲率度量。Ricci 流方程写作
+$$\frac{\partial g_{ij}}{\partial t} = -2 R_{ij}, \qquad g(0)=g_0,$$
+归一化后为
+$$\frac{\partial g_{ij}}{\partial t} = -2 R_{ij} + \frac{2}{n}\bar{R} g_{ij}.$$
+机制是张量型最大值原理：正 Ricci 曲率在演化中保持，曲率夹逼逐步收紧，最终把度量压到常曲率。这里的“定理”不是存在性，而是收敛性与拓扑结论；“机制”是最大值原理与曲率夹逼；“失效条件”也很清楚：维数大于三时没有同样的曲率夹逼，正 Ricci 曲率也不足以控制全部曲率，一般流形会在有限时间形成奇点。Hamilton 1982 年的结果因此是几何流的第一块试金石：它证明流可以“把几何拉直”，但只在强曲率假设下成立。</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>作者与论文</th><th>定理或主张</th><th>机制</th><th>失效条件</th></tr>
+</thead>
+<tbody>
+<tr><td>1982</td><td>Hamilton，正 Ricci 曲率</td><td>紧三维正 Ricci 曲率流形收敛到球空间形式</td><td>张量最大值原理与曲率夹逼</td><td>高维、无正曲率假设、有限时间奇点</td></tr>
+<tr><td>2002</td><td>Perelman，熵公式</td><td>$\mathcal{W}$-熵在耦合流下单调不减</td><td>熵单调与 $\kappa$-非塌缩</td><td>非紧、高维、奇点分类不完整</td></tr>
+<tr><td>2003</td><td>Perelman，带手术的 Ricci 流</td><td>三维紧流形几何化</td><td>典范邻域、手术、非塌缩</td><td>非紧端、高维、手术参数不显式</td></tr>
+<tr><td>1993</td><td>Christodoulou 与 Klainerman，Minkowski 稳定性</td><td>小初值渐近平坦时空测地完备并收敛到 Minkowski</td><td>零条件、能量估计、向量场方法</td><td>大初值、黑洞形成、激波</td></tr>
+<tr><td>1972</td><td>Price，幂律尾</td><td>球对称背景上标量场晚期按 $t^{-(\ell+2)}$ 衰减</td><td>势垒与无穷远之间的反复散射</td><td>线性扰动、固定背景、转动与非线性未覆盖</td></tr>
+<tr><td>2016</td><td>Hintz 与 Vasy，慢转 Kerr 稳定性</td><td>$|a|/M$ 足够小的 subextremal Kerr 非线性稳定</td><td>微局部分析、Fredholm 理论、径向点估计</td><td>非全 subextremal、常数不显式、依赖衰减率</td></tr>
+<tr><td>2020 至 2021</td><td>Klainerman 与 Szeftel，小角动量 Kerr 稳定性</td><td>$|a|/M$ 足够小的 Kerr 非线性稳定；极化 Schwarzschild 稳定</td><td>双零叶状化、规范选择、能量估计、弱零条件</td><td>小角动量、极化扰动、非全 subextremal</td></tr>
+</tbody>
+</table>
+
+<p>Perelman 2002 至 2003 年的三篇预印本把这块试金石推到了三维一般情形。第一篇 arXiv:math/0211159 引入 $\mathcal{W}$-熵：
+$$\mathcal{W}(g,f,\tau) = \int_M \left[ \tau (R + |\nabla f|^2) + f - n \right] (4\pi \tau)^{-n/2} e^{-f} \, dV_g,$$
+并证明在耦合流下单调不减。第二篇 arXiv:math/0303109 建立带手术的 Ricci 流，第三篇 arXiv:math/0307245 证明某些三维流形的有限灭绝时间。机制是“熵单调、非局部塌缩、典范邻域、手术”：熵给出全局控制，$\kappa$-非塌缩排除局部退化，典范邻域识别奇点类型，手术在奇点处切开并粘上标准帽。定理的结论是三维紧流形的几何化。失效条件同样要写清：手术证明针对紧三维流形，非紧情形与高维情形没有同样的典范邻域分类；手术参数依赖初始度量与 $\kappa$，常数不显式；奇点若在无穷远或非紧端出现，手术框架不直接适用。</p>
+
+<p>把 Ricci 流放回“弱解”主线，会发现一个有意思的对照。带手术的 Ricci 流不是古典解，它在手术时刻改变拓扑，类似于弱解在奇点处允许不连续；但它与 PDE 的弱解不同，手术的位置、帽的几何、手术参数都是构造的一部分，不是由方程唯一决定的。Perelman 的单调性提供了“选择手术”的判据，但手术解的唯一性、对初始度量的连续依赖，在预印本中并没有以 PDE 弱解的标准形式给出。这正是几何流与弱解理论的接口：几何流需要自己的“弱解”概念，而这个概念的可接受性由熵与非塌缩来约束。</p>
+
+<p>再看黑洞稳定性。Christodoulou 与 Klainerman 1993 年的书《The Global Nonlinear Stability of the Minkowski Space》证明：足够接近 Minkowski 的渐近平坦初值，在能量范数小的情况下，发展出测地完备的时空，并且收敛到 Minkowski。机制是零条件、能量估计、向量场方法与 Bel-Robinson 张量。零条件让非线性项在零方向上不产生共振，能量估计因此可以闭合；向量场方法把衰减转化为对高阶导数的控制。定理的失效条件是大初值：大能量会导致黑洞形成，Christodoulou 后来的工作表明，即使没有黑洞，非线性波也可能在有限时间形成激波。Minkowski 稳定性因此是“小数据加零条件”的胜利，而不是大数据的全局正则性。</p>
+
+<p>Price 1972 年的论文《Nonspherical perturbations of relativistic gravitational collapse》给出了另一类机制：幂律尾。球对称背景上的无质量标量场，其第 $\ell$ 个多极矩在晚期按 $t^{-(\ell+2)}$

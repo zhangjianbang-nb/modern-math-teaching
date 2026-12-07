@@ -11,6 +11,7 @@ import html as H
 import json
 import os
 import re
+import sys
 import urllib.request
 
 RUN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,6 +19,12 @@ DATA = os.path.join(RUN, "site", "data")
 URL = "http://192.168.3.178:8080/v1/chat/completions"
 KEY = "fWRItqdHSW1Pv2UPbZba4AxCb12kas"
 MODEL = "qwen4"
+PROVIDER = os.environ.get("GEN_PROVIDER", "")
+if PROVIDER:
+    sys.path.insert(0, os.path.join(RUN, "content"))
+    import gen_body
+    URL, KEY, MODEL = gen_body.load_provider(PROVIDER)
+_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 CODEISH = re.compile(r'(<code[\s\S]*?</code>|<pre[\s\S]*?</pre>'
                      r'|<div class="formula">[\s\S]*?</div>|```[\s\S]*?```)', re.I)
@@ -48,15 +55,16 @@ def paragraphs(html):
 
 
 def call(prompt, max_tokens=1200):
-    body = json.dumps({
+    payload = {
         "model": MODEL,
         "messages": [{"role": "user", "content": prompt}],
         "max_tokens": max_tokens, "temperature": 0.7, "top_p": 0.95,
-        "chat_template_kwargs": {"enable_thinking": False},
-    }).encode()
-    req = urllib.request.Request(URL, data=body, headers={
+    }
+    if MODEL == "qwen4" or "DeepSeek" in MODEL:
+        payload["chat_template_kwargs"] = {"enable_thinking": False}
+    req = urllib.request.Request(URL, data=json.dumps(payload).encode(), headers={
         "Content-Type": "application/json", "Authorization": "Bearer " + KEY})
-    with urllib.request.urlopen(req, timeout=240) as r:
+    with _OPENER.open(req, timeout=240) as r:
         return json.loads(r.read())["choices"][0]["message"]["content"].strip()
 
 

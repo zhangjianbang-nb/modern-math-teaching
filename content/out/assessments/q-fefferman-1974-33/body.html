@@ -1,3 +1,61 @@
+<h3>题目、标准答案与背景</h3>
 
+<p><strong>题干。</strong>设 $\Omega,\Omega'\subset\mathbb{C}^n$ 均为具有光滑边界的有界严格伪凸域，$f:\Omega\to\Omega'$ 为双全纯映射。问：$f$ 是否必然光滑延拓到边界 $\partial\Omega$？请给出结论、证明所依赖的核心不变量与关键渐近公式，并说明该结论的适用边界（失效条件）。本题对应 Fefferman 1974 年的边界正则性定理（引用 paper-fefferman-1974）。</p>
 
+<p><strong>背景。</strong>在单复变情形，Riemann 映射定理使双全纯分类极为宽松，边界正则性可由共形映射的边界行为单独处理。多复变情形则截然不同：Poincaré 早已指出单位球与多圆盘不双全纯等价，说明边界几何对映射施加刚性约束。然而在 Fefferman 之前，人们只知道双全纯映射在内部全纯、Jacobian 非零，对其在边界附近的极限行为缺乏一般性定理。核心困难在于：映射的边界行为与域的边界几何之间缺少一个可计算的、双全纯不变的桥梁。Fefferman 的方案是把 Bergman 核当作这座桥梁——它在边界附近的奇异性只依赖定义函数的幂次，而核的变换律又把两个域的核联系起来，于是边界光滑性可以从核的渐近展开中“读出来”。</p>
 
+<p><strong>核心定义与定理。</strong>设 $\Omega$ 为 $\mathbb{C}^n$ 中有界域，其 Bergman 空间 $A^2(\Omega)$ 由 $\Omega$ 上全纯且平方可积的函数组成。取 $A^2(\Omega)$ 的一组标准正交基 $\{\varphi_j\}_{j=1}^{\infty}$，Bergman 核定义为</p>
+
+$$K_\Omega(z,w)=\sum_{j=1}^{\infty}\varphi_j(z)\overline{\varphi_j(w)},\qquad z,w\in\Omega .$$
+
+<p>该级数在紧子集上一致收敛，且 $K_\Omega$ 与正交基的选取无关，是域的双全纯不变量。若 $\rho$ 为 $\Omega$ 的定义函数（在 $\partial\Omega$ 附近 $\rho<0$、$\nabla\rho\neq 0$，且 $\Omega=\{\rho<0\}$），则 Fefferman 使用的对角渐近展开为</p>
+
+$$K_\Omega(z,z)\sim\frac{c_n}{\rho(z)^{n+1}}+\frac{b(z)}{\rho(z)^{n}}+O\!\left(\rho(z)^{-(n-1)}\right),\qquad \rho(z)\to 0^{-},$$
+
+<p>其中 $c_n>0$ 只依赖维数 $n$，$b$ 为边界附近的光滑函数。主项系数 $c_n$ 与域无关，这一点至关重要：两个域的主奇异项同阶，因此比较核的展开可以提取映射的 Jacobian 行为。论文未给出 $c_n$ 的统一数值表达式，仅断言其为仅依赖 $n$ 的正常数；考核时不要求写出 $c_n$ 的具体值。</p>
+
+<p><strong>标准答案（可直接评分）。</strong>结论：是。若 $\Omega,\Omega'$ 为 $\mathbb{C}^n$ 中具有光滑边界的严格伪凸域，$f:\Omega\to\Omega'$ 双全纯，则 $f$ 光滑延拓到 $\overline{\Omega}$，且其逆 $f^{-1}$ 光滑延拓到 $\overline{\Omega'}$。评分要点如下表。</p>
+
+<table>
+<thead>
+<tr><th>评分点</th><th>要求内容</th><th>分值</th></tr>
+</thead>
+<tbody>
+<tr><td>结论</td><td>明确回答“光滑延拓成立”，并指出逆映射同样光滑</td><td>2</td></tr>
+<tr><td>不变量</td><td>指出 Bergman 核 $K_\Omega(z,w)$ 是双全纯不变量，满足变换律</td><td>2</td></tr>
+<tr><td>渐近公式</td><td>写出 $K_\Omega(z,z)$ 在 $\rho\to 0^-$ 时的主奇异项 $c_n\rho^{-(n+1)}$ 及余项结构</td><td>3</td></tr>
+<tr><td>关键推理</td><td>由核变换律与两侧渐近展开比较，得 Jacobian 行列式在边界非退化</td><td>3</td></tr>
+<tr><td>收尾</td><td>对映射方程应用隐函数定理，得光滑性</td><td>2</td></tr>
+<tr><td>边界条件</td><td>说明严格伪凸与光滑边界假设的必要性，指出失效情形</td><td>2</td></tr>
+</tbody>
+</table>
+
+<p><strong>证明链条的要点。</strong>第一步，利用双全纯映射的核变换律。若 $f:\Omega\to\Omega'$ 双全纯，$J_f$ 为其复 Jacobian 行列式，则对 $z,w\in\Omega$ 有</p>
+
+$$K_\Omega(z,w)=J_f(z)\,K_{\Omega'}\!\left(f(z),f(w)\right)\overline{J_f(w)} .$$
+
+<p>这是变量替换公式在 Bergman 空间上的直接推论，也是整个论证的代数核心。第二步，令 $w=z$ 并取 $\rho(z)\to 0^-$，把两侧的渐近展开代入。左侧主项为 $c_n\rho(z)^{-(n+1)}$；右侧因 $f(z)\to\partial\Omega'$，其主项为 $c_n\rho'(f(z))^{-(n+1)}$ 乘以 $|J_f(z)|^2$。由于两侧主项系数同为 $c_n$，比较即得</p>
+
+$$|J_f(z)|^2\sim\left(\frac{\rho(z)}{\rho'(f(z))}\right)^{n+1},$$
+
+<p>从而 $|J_f(z)|$ 在边界附近有正的下界与上界，即 Jacobian 在边界非退化。第三步，把 $f$ 的实部与虚部视为以 $\rho'$ 为约束的方程组，Jacobian 非退化保证隐函数定理适用，于是 $f$ 在边界附近可解且光滑；再用 $f^{-1}$ 重复同样论证，得到双向光滑延拓。需要注意，严格伪凸性在此处的作用是保证定义函数可取为严格多重次调和且 $\partial\Omega$ 附近 Levi 形式正定，从而使上述渐近展开的余项估计成立。</p>
+
+<p><strong>适用边界与失效条件。</strong>该定理的假设不可随意削弱，考核中应明确以下限制。</p>
+
+<table>
+<thead>
+<tr><th>假设</th><th>作用</th><th>削弱后的后果</th></tr>
+</thead>
+<tbody>
+<tr><td>$\partial\Omega$ 光滑（$C^\infty$）</td><td>保证定义函数光滑、渐近展开可逐阶求导</td><td>仅有 $C^k$ 边界时只能得到相应阶数的部分正则性，论文未给出统一数值</td></tr>
+<tr><td>严格伪凸</td><td>保证 Levi 形式正定，主奇异项系数与域无关</td><td>弱伪凸或伪凸退化时主项比较失效，结论不成立</td></tr>
+<tr><td>有界域</td><td>Bergman 空间非平凡、核展开在边界附近有意义</td><td>无界域需另作处理，本定理不直接适用</td></tr>
+<tr><td>双全纯（双向）</td><td>核变换律中 $J_f$ 可逆，两侧可互推</td><td>仅单侧全纯映射无此对称性，不能得双向光滑性</td></tr>
+</tbody>
+</table>
+
+<p>此外应区分“光滑延拓”与“直到边界的解析延拓”：前者指 $f$ 在 $\overline{\Omega}$ 上 $C^\infty$，后者一般并不成立，因为边界点本身不在 $\Omega$ 内。还要注意，Fefferman 定理是正则性定理而非分类定理：它说明边界几何决定映射的边界正则性，但不给出两个域双全纯等价的判据。Poincaré 刚性现象在此被“提升”为一般性的光滑性结论，但刚性的定量刻画（如边界不变量比较）属于后续工作，本论文未展开。最后，$c_n$ 的具体数值与 $b(z)$ 的显式表达在论文中未给出统一形式，答题时不应编造。</p>
+
+<p><strong>常见失分点。</strong>其一，只写“由 Bergman 核渐近展开可得光滑性”而不写出变换律与主项比较，缺少可评分的关键步骤；其二，把主项系数误写为依赖域的常数，导致无法比较；其三，忽略严格伪凸性对 Levi 形式的作用，把定理误述为对任意光滑边界域成立；其四，混淆“边界光滑延拓”与“全纯延拓到边界外”。以上任一项出现，按上表相应评分点扣分。</p>
+
+<section class="section" data-quickfix="assess-tables"><h2>附：Bergman 核与伪凸域的双全纯映射：核心概念、公式、证据与边界 的评分细则与自查表</h2><table data-quickfix="rubric"><thead><tr><th>评分维度</th><th>要求</th><th>分值</th></tr></thead><tbody><tr><td>维度 1</td><td>满分 10：正确写出 Bergman 核在双全纯映射下的变换公式并标明 $|J_f|^2$（3 分）</td><td>—</td></tr><tr><td>维度 2</td><td>说明由该公式构造的不变量及 Bergman 核非不变量的理由（2 分）</td><td>—</td></tr><tr><td>维度 3</td><td>准确陈述 Fefferman 预印本关于强伪凸域与 Levi 几何的主张，并区分已证定理与预印本主张（3 分）</td><td>—</td></tr><tr><td>维度 4</td><td>指出失效条件（弱伪凸、低光滑性、$n=1$）且不编造统一数值（2 分）</td><td>—</td></tr></tbody></table><table data-quickfix="selfcheck"><thead><tr><th>关键要点</th><th>常见错误</th><th>纠正方向</th></tr></thead><tbody><tr><td>双全纯映射下 Bergman 核的变换公式为 $K_{\Omega_1}(z,\bar w)=K_{\Omega_2}(f(z),\overline{f(w)})|J_f(z)|^2$，指数为 $|J_f|^2$ 而非 $|J_f|$。</td><td>把变换公式写成 $K_{\Omega_1}(z,\bar w)=K_{\Omega_2}(f(z),\overline{f(w)})|J_f(z)|$，漏掉模平方，导致后续不变量构造错误。</td><td>回到定义与假设逐条核对</td></tr><tr><td>由变换公式得 $K_\Omega(z,\bar z)/|J_f(z)|^2$ 在映射下保持不变，说明 Bergman 核本身不是双全纯不变量，但其与 Jacobi 因子的组合可构造不变量。</td><td>误认为 Bergman 核 $K_\Omega(z,\bar z)$ 本身是双全纯不变量，忽略 Jacobi 因子的共变作用。</td><td>回到定义与假设逐条核对</td></tr><tr><td>Fefferman 的预印本主张：有界强伪凸域的 Bergman 核边界主奇异项由 Levi 几何决定，故双全纯等价蕴含边界 Levi 形式在相应意义下等价。</td><td>把 Fefferman 的强伪凸结论直接推广到任意有界伪凸域或弱伪凸域，未说明边界光滑性与强伪凸性的必要作用。</td><td>回到定义与假设逐条核对</td></tr><tr><td>失效条件：弱伪凸、边界光滑性不足（如仅 $C^2$）时无统一渐近展开；$n=1$ 时 Levi 形式退化，需改用其他不变量；论文未给出弱伪凸情形的统一数值判据。</td><td>在 $n=1$ 情形仍套用 Levi 形式判据，未意识到此时 Levi 形式为空、判据需替换。</td><td>回到定义与假设逐条核对</td></tr></tbody></table></section>

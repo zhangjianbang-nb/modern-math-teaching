@@ -1,0 +1,64 @@
+<h3>题目、标准答案与背景</h3>
+<p>本题为考核题《凝聚代数层：核心概念、公式、证据与边界》的第 1/3 节，层级 1，模块 paper，引用 paper-fac-1955。题干要求应试者在限定篇幅内，围绕 Serre 1955 年的《凝聚代数层》（Faisceaux algébriques cohérents，FAC）给出可评分的标准答案：准确陈述 Zariski 拓扑上的层与凝聚层定义，写出取值于层的上同调，说明定理 A 与定理 B 的条件与结论，精确计算 $\mathbf{P}^n$ 上 $\mathcal{O}(d)$ 的维数，陈述 canonical 层与 Serre 对偶，并指出失效条件。答案须包含至少两个独立公式与两张表，概念不得与复解析层论混淆。</p>
+
+<h4>一、完整题干</h4>
+<p>请完成以下四项，并给出可直接评分的标准答案。(1) 定义代数簇上的层与凝聚代数层，说明凝聚性在核、像与扩张下保持的含义；(2) 定义取值于层的上同调，证明仿射簇上的定理 A：正次数上同调消失且全局截面生成层；(3) 证明射影簇上的定理 B：凝聚层的上同调有限维，扭层的高次上同调在 twisting 充分大时消失，且扭层由全局截面生成；(4) 精确计算射影空间 $\mathbf{P}^n$ 上 $\mathcal{O}(d)$ 的上同调维数，并用 canonical 层建立 Serre 对偶。答案须写明定理成立的范围、关键机制与失效条件；对论文未给出统一数值的阈值，应明确说明“论文未给出统一数值”，不得编造具体常数。</p>
+
+<h4>二、背景</h4>
+<p>Serre 1955 年的《凝聚代数层》把层论从复分析搬到代数几何。此前 Cartan 的定理 A 与定理 B 是 Stein 流形上的解析层论定理：全纯凸性、单位分解与细层上同调消失是核心工具。Serre 的目标是在 Zariski 拓扑、任意代数闭域框架内建立平行理论。Zariski 拓扑远比解析拓扑粗，开集不足够多，单位分解不成立，因此不能照搬解析论证。Serre 的替换是用 Noether 环的有限生成性代替拓扑单位分解：仿射簇的坐标环是 Noether 环，凝聚层局部由有限生成模给出，有限生成模的核仍有限生成，于是可以用 Noether 归纳与同调代数消解。另一个关键工具是射影空间的齐次坐标覆盖：把 $\mathbf{P}^n$ 写成 $n+1$ 个仿射开集 $U_i=\{x_i\ne 0\}$ 的并，截面在 $U_i$ 上是 Laurent 多项式，Cech 复形化为 Laurent 多项式复形，从而把上同调变成可计算的组合对象。论文由此证明定理 A、定理 B，精确计算 $\mathcal{O}(d)$ 的上同调，并用 canonical 层 $\Omega^n$ 与 Ext 配对建立 Serre 对偶。它奠定了 EGA、SGA、Hartshorne 与后续模空间理论的共同语言。</p>
+
+<h4>三、标准答案</h4>
+<p><strong>1. 层与凝聚层。</strong>在代数簇 $X$ 上取 Zariski 拓扑，结构层 $\mathcal{O}_X$ 的茎是局部环，仿射开集 $U=\operatorname{Spec} A$ 上 $\mathcal{O}_X(U)=A$，一般开集取局部化。$\mathcal{O}_X$-模层 $\mathcal{F}$ 称为凝聚层，若它是有限型，且对任意开集 $U$ 与任意同态 $\mathcal{O}_U^n\to \mathcal{F}|_U$，其核仍是有限型。在 Noether 环上，有限生成模的核有限生成，因此凝聚层等价于有限生成 $\mathcal{O}_X$-模层。凝聚性在核、像与扩张下保持：若 $0\to \mathcal{F}'\to \mathcal{F}\to \mathcal{F}''\to 0$ 中有两个凝聚，则第三个也凝聚；这是定理 A 与定理 B 能使用 Noether 归纳的前提。答题须点明“有限生成”与“核仍有限生成”两个条件，不能只写“有限生成模层”。</p>
+
+<p><strong>2. 上同调与定理 A。</strong>取值于层的上同调用内射消解定义：取内射消解 $0\to \mathcal{F}\to \mathcal{I}^\bullet$，令 $H^q(X,\mathcal{F})=H^q(\Gamma(X,\mathcal{I}^\bullet))$。实际计算用仿射覆盖的 Cech 复形。定理 A 断言：若 $X$ 仿射、$\mathcal{F}$ 凝聚，则对 $q>0$ 有 $H^q(X,\mathcal{F})=0$，且全局截面 $\Gamma(X,\mathcal{F})$ 生成 $\mathcal{F}$。核心公式为
+$$H^q(X,\mathcal{F})=0\quad(q>0)\ \text{for } X \text{ affine},\qquad H^q(\mathbf{P}^n,\mathcal{F}(m))=0\quad(q>0,\ m\gg 0).$$
+证明机制是：仿射开集上凝聚层对应有限生成模，有限生成模的局部化函子精确，Noether 归纳把正次数上同调消去；全局截面生成则来自有限生成模在局部化下的精确性。答题须区分“仿射”与“射影”：定理 A 的消失只在仿射情形无条件成立，射影情形只对 twisting 充分大的扭层成立。</p>
+
+<p><strong>3. 定理 B。</strong>若 $X$ 是射影簇、$\mathcal{F}$ 是凝聚层，则每个 $H^q(X,\mathcal{F})$ 是有限维向量空间；存在阈值 $m_0$（依赖 $\mathcal{F}$），使得 $m\ge m_0$ 时 $\mathcal{F}(m)$ 由全局截面生成，且 $H^q(X,\mathcal{F}(m))=0$ 对 $q>0$ 成立。证明用 $\mathbf{P}^n$ 上的齐次坐标覆盖与 Laurent 多项式复形：扭层 $\mathcal{F}(m)$ 的 Cech 复形中，$m$ 充分大时 Laurent 多项式的负次数项被消去，复形退化为有限维多项式空间，因而上同调有限维并最终消失。阈值 $m_0$ 的具体数值依赖 $\mathcal{F}$，论文未给出统一数值；答题若写“存在 $m_0$”即可得分，若编造统一常数则扣分。</p>
+
+<p><strong>4. $\mathbf{P}^n$ 上 $\mathcal{O}(d)$ 的精确计算。</strong>对 $d\ge 0$，$H^0(\mathbf{P}^n,\mathcal{O}(d))$ 是 $d$ 次齐次多项式空间，维数为 $\binom{n+d}{n}$；对 $d\le -n-1$，只有最高次上同调非零，维数为 $\binom{-d-1}{n}$；中间范围与中间次数上同调为零。核心公式为
+$$h^0(\mathbf{P}^n,\mathcal{O}(d))=\binom{n+d}{n}\quad(d\ge 0),\qquad h^n(\mathbf{P}^n,\mathcal{O}(d))=\binom{-d-1}{n}\quad(d\le -n-1).$$
+完整表为：$d\ge 0$ 时 $H^0$ 非零、其余为零；$-n\le d\le -1$ 时全部为零；$d\le -n-1$ 时 $H^n$ 非零、其余为零；$0<q<n$ 时 $H^q$ 恒为零。答题须写出组合数公式并说明负 $d$ 的范围，不能只写“维数是多项式”。</p>
+
+<p><strong>5. Serre 对偶。</strong>设 $X$ 是 $n$ 维射影簇，canonical 层 $\omega_X=\Omega^n_X$。Serre 对偶给出
+$$H^q(X,\mathcal{F})^\vee \cong \operatorname{Ext}^{n-q}_{\mathcal{O}_X}(\mathcal{F},\omega_X).$$
+在光滑情形，$\operatorname{Ext}$ 可化为 $H^{n-q}(X,\mathcal{F}^\vee\otimes\omega_X)$，于是 $H^q$ 与 $H^{n-q}$ 通过 canonical 层配对。答题须写出 canonical 层、Ext 配对与维数 $n-q$ 的对应；若只写“对偶”而不写层与次数，扣分。</p>
+
+<p><strong>6. 核心机制。</strong>Serre 的替换可概括为三层：结构层由解析层 $\mathcal{O}_{an}$ 换成代数结构层 $\mathcal{O}_X$，局部环由多项式环局部化给出；Stein 流形的全纯凸性换成仿射簇坐标环的 Noether 性，用有限生成模与局部化精确性代替单位分解；凝聚性定义为有限生成且核仍有限生成，使 Noether 归纳成为可能。下表给出对照。</p>
+
+<table>
+<thead>
+<tr><th>层次</th><th>复分析/Stein 侧</th><th>代数侧</th><th>Serre 的替换</th></tr>
+</thead>
+<tbody>
+<tr><td>结构层</td><td>解析结构层 $\mathcal{O}_{an}$</td><td>Zariski 结构层 $\mathcal{O}_X$</td><td>局部环取多项式环的局部化</td></tr>
+<tr><td>凸性/有限性</td><td>全纯凸、单位分解</td><td>坐标环 Noether、有限生成模</td><td>用 Noether 归纳替代细层论证</td></tr>
+<tr><td>凝聚性</td><td>解析凝聚层</td><td>有限型且核有限型</td><td>核、像、扩张下保持</td></tr>
+<tr><td>上同调计算</td><td>细层消解</td><td>仿射覆盖 Cech 复形</td><td>齐次坐标覆盖化为 Laurent 多项式复形</td></tr>
+</tbody>
+</table>
+
+<p><strong>7. 证据与边界。</strong>论文的证据是定理 A、定理 B 的陈述与证明，以及 $\mathbf{P}^n$ 上 $\mathcal{O}(d)$ 的完整上同调表；这些结果在论文设定的代数闭域、Zariski 拓扑、凝聚层范围内成立。失效条件须写明：定理 A 的消失仅对仿射簇成立，射影簇上 $\mathcal{O}(d)$ 的高次上同调一般不为零；定理 B 的“$m\gg 0$”依赖层，论文未给出统一数值；凝聚性定义中的“核有限生成”在非 Noether 环上可能失效，因此不能把任意有限生成模层都当作凝聚层；Zariski 拓扑没有单位分解，解析层的细性论证不可直接搬用；Serre 对偶要求射影簇与 canonical 层，非射影或非 Cohen-Macaulay 情形需额外条件。答题若把定理 A 误写成“所有簇上正次数上同调消失”，或把定理 B 的阈值写成统一常数，均判为概念错误。</p>
+
+<p><strong>8. 影响。</strong>论文把 Cartan 的定理 A/B 从复分析定理改写为交换代数与同调代数定理，使上同调成为代数几何的可计算工具；EGA、SGA、Hartshorne 与模空间理论沿用其语言。答题须点明“Noether 有限生成替代单位分解”与“齐次坐标覆盖化 Laurent 多项式复形”两个机制，否则即使结论正确也只得部分分。</p>
+
+<h4>四、评分细则</h4>
+<p>下表给出可直接执行的评分点。总分 100 分，按点给分；公式与表格缺一项扣对应分；出现编造常数或错误适用范围按“概念错误”扣分。</p>
+
+<table>
+<thead>
+<tr><th>得分点</th><th>要求</th><th>分值</th></tr>
+</thead>
+<tbody>
+<tr><td>层与凝聚层定义</td><td>写出 Zariski 结构层、有限型、核有限型，说明核/像/扩张下保持</td><td>15</td></tr>
+<tr><td>上同调定义</td><td>内射消解或 Cech 复形，写出 $H^q(X,\mathcal{F})$</td><td>10</td></tr>
+<tr><td>定理 A</td><td>仿射、凝聚、$q>0$ 消失、全局截面生成，写出公式</td><td>15</td></tr>
+<tr><td>定理 B</td><td>射影、有限维、$m\gg 0$ 生成与消失，说明阈值依赖层</td><td>15</td></tr>
+<tr><td>$\mathcal{O}(d)$ 计算</td><td>写出两个组合数公式与完整上同调表</td><td>15</td></tr>
+<tr><td>Serre 对偶</td><td>canonical 层、Ext 配对、$n-q$ 对应</td><td>10</td></tr>
+<tr><td>核心机制与边界</td><td>三层替换、失效条件、不得编造统一数值</td><td>15</td></tr>
+<tr><td>表格与公式</td><td>至少两张带 thead 的表，至少两个独立公式</td><td>5</td></tr>
+</tbody>
+</table>
+
+<p>以上标准答案覆盖题干、背景、核心定义、定理、公式、证据与边界；应试者按评分表逐点作答即可直接评分。答题结尾须以“论文未给出统一数值”说明定理 B 阈值，并以句号收束全文。</p>

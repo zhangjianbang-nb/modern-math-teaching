@@ -17,6 +17,10 @@ import gen_body  # noqa: E402
 SPEC = os.path.join(RUN, "content", "specs")
 OUT = os.path.join(RUN, "content", "out")
 
+PROVIDER = os.environ.get("GEN_PROVIDER", "")
+if PROVIDER:
+    gen_body.URL, gen_body.KEY, gen_body.MODEL = gen_body.load_provider(PROVIDER)
+
 
 def main():
     specs = json.load(open(os.path.join(SPEC, "papers.json"), encoding="utf-8"))

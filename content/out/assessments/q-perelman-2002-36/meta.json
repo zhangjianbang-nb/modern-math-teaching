@@ -1,0 +1,23 @@
+{
+ "id": "q-perelman-2002-36",
+ "level": 1,
+ "module": "paper",
+ "ref": "paper-perelman-2002",
+ "direction": "pa",
+ "question": "在 Perelman 2002 年预印本中，Ricci 流的熵泛函 $\\mathcal{W}(g,f,\\tau)$ 如何定义？其单调性公式的具体形式是什么？该单调性在几何上能推出哪些关键结论（如非塌缩、无局部塌缩的尺度估计）？并说明该熵公式在何种条件下失效或需要额外假设。",
+ "answer": "Perelman 定义熵泛函 $\\mathcal{W}(g,f,\\tau)=\\int_M \\left[\\tau(R+|\\nabla f|^2)+f-n\\right](4\\pi\\tau)^{-n/2}e^{-f}\\,dV$，其中 $g$ 为度量，$f$ 为光滑函数，$\\tau>0$。在耦合系统 $\\partial_t g=-2\\mathrm{Ric}$，$\\partial_t f=-\\Delta f+|\\nabla f|^2-R+\\frac{n}{2\\tau}$，$\\partial_t \\tau=-1$ 下，若 $\\int_M (4\\pi\\tau)^{-n/2}e^{-f}\\,dV=1$，则 $\\frac{d}{dt}\\mathcal{W}\\ge 0$，且等号成立当且仅当 $(M,g)$ 为梯度 Ricci 孤立子。该单调性用于证明无局部塌缩定理：存在常数 $\\kappa>0$ 使得在曲率有界的条件下，小球体积有下界 $\\mathrm{Vol}(B(x,r))\\ge \\kappa r^n$；并给出尺度估计，排除奇点处的塌缩。失效条件：若未归一化或 $\\tau$ 不满足演化方程，单调性不成立；在非紧流形上需额外假设（如曲率有界、体积有限）以保证泛函有限及积分收敛。",
+ "explanation": "本题考核对 Perelman 熵泛函 $\\mathcal{W}$ 的定义、单调性公式及其几何应用的掌握。核心是识别 $\\mathcal{W}$ 的精确表达式（含 $\\tau(R+|\\nabla f|^2)+f-n$ 项与高斯测度权重），并写出耦合演化方程下 $\\frac{d}{dt}\\mathcal{W}\\ge 0$ 的结论。单调性直接用于无局部塌缩定理：在 $|\\mathrm{Rm}|\\le r^{-2}$ 的抛物球内，体积下界 $\\mathrm{Vol}(B(x,r))\\ge \\kappa r^n$ 成立，从而排除奇点塌缩。需注意失效边界：归一化条件 $\\int (4\\pi\\tau)^{-n/2}e^{-f}dV=1$ 必须满足；$\\tau$ 须按 $\\partial_t\\tau=-1$ 演化；非紧情形需曲率有界与体积有限等假设。预印本未给出统一数值的 $\\kappa$，其依赖于维数与曲率界。",
+ "key_points": [
+  "熵泛函定义：$\\mathcal{W}(g,f,\\tau)=\\int_M [\\tau(R+|\\nabla f|^2)+f-n](4\\pi\\tau)^{-n/2}e^{-f}dV$",
+  "单调性条件：耦合系统 $\\partial_t g=-2\\mathrm{Ric}$，$\\partial_t f=-\\Delta f+|\\nabla f|^2-R+\\frac{n}{2\\tau}$，$\\partial_t\\tau=-1$，且归一化 $\\int(4\\pi\\tau)^{-n/2}e^{-f}dV=1$",
+  "单调性结论：$\\frac{d}{dt}\\mathcal{W}\\ge 0$，等号当且仅当梯度 Ricci 孤立子",
+  "几何应用：无局部塌缩定理，曲率有界时 $\\mathrm{Vol}(B(x,r))\\ge \\kappa r^n$",
+  "失效边界：未归一化、$\\tau$ 不按方程演化、非紧流形缺少曲率有界与体积有限假设"
+ ],
+ "common_errors": [
+  "遗漏归一化条件 $\\int(4\\pi\\tau)^{-n/2}e^{-f}dV=1$，导致单调性不成立",
+  "混淆 $\\mathcal{W}$ 与 $\\mathcal{F}$ 泛函，或写错 $\\tau$ 的演化方程 $\\partial_t\\tau=-1$",
+  "误认为单调性无条件成立，忽略非紧流形需曲率有界与体积有限等额外假设"
+ ],
+ "rubric": "满分 10：正确写出 $\\mathcal{W}$ 定义（2 分）；正确写出耦合演化方程与归一化条件（2 分）；正确陈述 $\\frac{d}{dt}\\mathcal{W}\\ge 0$ 及等号条件（2 分）；正确说明无局部塌缩结论与体积下界（2 分）；正确指出失效条件或额外假设（2 分）。"
+}

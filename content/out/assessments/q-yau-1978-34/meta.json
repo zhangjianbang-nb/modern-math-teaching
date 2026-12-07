@@ -1,0 +1,23 @@
+{
+ "id": "q-yau-1978-34",
+ "level": 4,
+ "module": "paper",
+ "ref": "paper-yau-1978",
+ "question": "在紧 Kähler 流形上，Ricci 曲率与复 Monge–Ampère 方程如何联系？请写出核心方程、关键定理与适用边界，并说明论文中给出的证据与失效条件。",
+ "answer": "设 $(M,\\omega)$ 为紧 Kähler 流形，$\\omega$ 的 Ricci 形式为 $\\mathrm{Ric}(\\omega)=-\\sqrt{-1}\\partial\\bar\\partial\\log\\det(g_{i\\bar j})$。Yau 1978 证明：给定与 $\\omega$ 同属一个 Kähler 类且体积相同的 Kähler 形式 $\\omega'$，存在唯一的 Kähler 势 $\\varphi$ 使 $\\omega'=\\omega+\\sqrt{-1}\\partial\\bar\\partial\\varphi$，且满足复 Monge–Ampère 方程 $(\\omega+\\sqrt{-1}\\partial\\bar\\partial\\varphi)^n=e^{f}\\omega^n$，其中 $f$ 由 $\\mathrm{Ric}(\\omega')-\\mathrm{Ric}(\\omega)=\\sqrt{-1}\\partial\\bar\\partial f$ 确定。该定理要求 $M$ 紧、$\\omega$ 为 Kähler、$\\omega'$ 与 $\\omega$ 同调且体积匹配；若 $\\omega$ 非 Kähler 或 $\\omega'$ 不在同一 Kähler 类，则结论不适用。论文未给出统一数值，预印本主张唯一性依赖于 $\\varphi$ 的归一化与 $C^0$ 估计。",
+ "explanation": "复 Monge–Ampère 方程是 Kähler 几何中连接 Ricci 曲率与体积形式的桥梁。取 $\\omega$ 的局部坐标表示 $g_{i\\bar j}$，Ricci 形式 $\\mathrm{Ric}(\\omega)$ 的 $\\partial\\bar\\partial$ 上同调类等于第一 Chern 类 $2\\pi c_1(M)$。若 $\\omega'$ 与 $\\omega$ 同属一个 Kähler 类，则差 $\\omega'-\\omega=\\sqrt{-1}\\partial\\bar\\partial\\varphi$ 为恰当形式。方程 $(\\omega+\\sqrt{-1}\\partial\\bar\\partial\\varphi)^n=e^{f}\\omega^n$ 等价于 $\\mathrm{Ric}(\\omega')=\\mathrm{Ric}(\\omega)+\\sqrt{-1}\\partial\\bar\\partial f$。Yau 的证明通过连续性方法，先建立 $C^0$ 估计，再得到 $C^2$ 与 $C^3$ 先验估计，最终由隐函数定理与 Schauder 估计得到解。边界条件包括：$M$ 紧致无界、$\\omega$ 为 Kähler 度量、$\\omega'$ 与 $\\omega$ 同属一个 Kähler 类且体积相等；若 $\\omega$ 仅为 Hermitian 或 $\\omega'$ 不在同一类，方程可能无解。论文未给出统一数值，预印本主张的唯一性依赖于势的归一化与 $C^0$ 估计。",
+ "key_points": [
+  "Ricci 形式定义为 $\\mathrm{Ric}(\\omega)=-\\sqrt{-1}\\partial\\bar\\partial\\log\\det(g_{i\\bar j})$，其上同调类为 $2\\pi c_1(M)$。",
+  "复 Monge–Ampère 方程：$(\\omega+\\sqrt{-1}\\partial\\bar\\partial\\varphi)^n=e^{f}\\omega^n$，其中 $f$ 满足 $\\mathrm{Ric}(\\omega')-\\mathrm{Ric}(\\omega)=\\sqrt{-1}\\partial\\bar\\partial f$。",
+  "Yau 定理：紧 Kähler 流形上，给定同 Kähler 类且体积相同的 $\\omega'$，存在唯一势 $\\varphi$ 使方程成立。",
+  "适用边界：$M$ 紧、$\\omega$ 为 Kähler、$\\omega'$ 与 $\\omega$ 同属一个 Kähler 类且体积相等；非 Kähler 或不同类时结论失效。",
+  "论文未给出统一数值，预印本主张的唯一性依赖于势的归一化与 $C^0$ 估计。"
+ ],
+ "common_errors": [
+  "误将复 Monge–Ampère 方程写成实 Monge–Ampère 方程，忽略 $\\sqrt{-1}\\partial\\bar\\partial$ 的复结构。",
+  "忽略 $\\omega'$ 与 $\\omega$ 必须同属一个 Kähler 类且体积相等的条件，导致错误应用定理。",
+  "将 Ricci 形式的上同调类误认为仅由度量决定，而忘记其等于第一 Chern 类 $2\\pi c_1(M)$。"
+ ],
+ "rubric": "满分 10：正确写出 Ricci 形式定义与复 Monge–Ampère 方程得 3 分；准确陈述 Yau 定理及唯一性得 3 分；说明适用边界与失效条件得 2 分；指出论文未给出统一数值与预印本主张得 2 分。",
+ "direction": "pa"
+}

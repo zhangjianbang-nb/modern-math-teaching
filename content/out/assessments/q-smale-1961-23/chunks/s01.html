@@ -1,0 +1,39 @@
+<h3>题目、标准答案与背景</h3>
+
+<p><strong>题干。</strong>设 $n \geq 5$，$M^n$ 为闭光滑流形。若 $M^n$ 与标准球面 $S^n$ 同伦等价，是否必有 $M^n$ 微分同胚于 $S^n$？请给出该命题的完整陈述、其与经典庞加莱猜想的关系，并说明 Smale 1961 年论文（paper-smale-1961）证明该命题所依赖的核心定理与关键技术，最后指出该结论的维数边界与失效条件。</p>
+
+<p><strong>背景。</strong>庞加莱猜想最初表述为：单连通的闭 $3$ 维流形必同胚于 $S^3$。将其按维数推广，便得到广义庞加莱猜想：若闭 $n$ 维流形 $M$ 满足 $\pi_1(M)=0$ 且 $H_*(M;\mathbb{Z}) \cong H_*(S^n;\mathbb{Z})$，则 $M$ 同胚于 $S^n$。在 Smale 之前，$n=3$ 仅有部分结果，$n=4$ 完全开放，高维情形缺乏系统工具。Smale 1961 年的论文是 20 世纪几何拓扑的里程碑：他发展手术理论并证明 h-协边定理，从而完整解决 $n \geq 5$ 的情形，把猜想彻底归约为维数 $3$ 与维数 $4$ 两个情形。其中维数 $3$ 由 Perelman 于 2003 年解决，维数 $4$ 的光滑版本至今仍是 open problem。</p>
+
+<p><strong>标准答案（可直接评分）。</strong>命题成立：任何与 $S^n$ 同伦等价的闭光滑 $n$ 维流形（$n \geq 5$）必微分同胚于 $S^n$。证明分三步。第一步，在 $M^n$ 中取两个嵌入的 $n$ 维圆盘 $D^n_0, D^n_1$，令 $W = M^n \setminus \mathrm{int}(D^n_0 \cup D^n_1)$，则 $W$ 是以 $\partial D^n_0 \cong S^{n-1}$ 与 $\partial D^n_1 \cong S^{n-1}$ 为两端边界的紧连通流形，且包含映射 $S^{n-1} \hookrightarrow W$ 是同伦等价，即 $W$ 是一个 h-协边。第二步，应用 h-协边定理：由于 $\dim W = n \geq 5$，故 $\dim W \geq 6$ 的条件在 $n+1 \geq 6$ 即 $n \geq 5$ 时满足，于是</p>
+
+$$W^{n+1} \text{ 是 } M^n \text{ 上的 h-协边且 } n \geq 5\text{，则 } W \cong M^n \times [0,1].$$
+
+<p>第三步，将两个圆盘沿 $W$ 的两端粘回，得 $M^n \cong S^n$（微分同胚）。评分要点：（1）正确写出 h-协边定义，即包含映射 $M_0 \hookrightarrow W$ 为同伦等价；（2）正确引用维数条件 $\dim W \geq 6$；（3）说明“挖去两盘得 h-协边”这一构造；（4）指出结论为微分同胚而非仅同胚；（5）指出 $n=3,4$ 不在结论覆盖范围内。</p>
+
+<p><strong>核心定义与定理。</strong>设 $W$ 为连通紧流形带边，$\partial W = M_0 \sqcup M_1$。若包含映射 $M_0 \hookrightarrow W$ 是同伦等价，则称 $W$ 为 $M_0$ 上的 h-协边。h-协边定理断言：若 $\dim W \geq 6$，则 $W$ 微分同胚于 $M_0 \times [0,1]$。证明的关键技术是手术：在流形中嵌入 $S^k \times D^{n-k}$，并沿其边界 $\partial(S^k \times D^{n-k}) = S^k \times S^{n-k-1}$ 粘合 $D^{k+1} \times D^{n-k-1}$，以此消除同伦基或上同调类，将流形逐步简化为球面。手术的可行性依赖维数余量：当 $\dim W \geq 6$ 时，嵌入所需的一般位置与余维数条件均能满足；维数过低时该论证失效。</p>
+
+<p><strong>证据与边界。</strong>Smale 的结果给出的是 $n \geq 5$ 的完整证明，其证据链为“同伦等价 $\Rightarrow$ 挖盘得 h-协边 $\Rightarrow$ h-协边定理 $\Rightarrow$ 粘回得 $S^n$”。边界条件有三：其一，维数下界不可去除，$n=4$ 的光滑版本至今 open，$n=3$ 需 Perelman 的 Ricci 流方法独立解决；其二，h-协边定理要求 $\dim W \geq 6$，故 $n=4$ 时 $\dim W = 5$，手术论证不适用；其三，结论为微分同胚，若仅讨论同胚则需另作处理。论文未给出统一数值刻画 $n=4$ 的障碍，相关主张应视为预印本层面的开放问题陈述。</p>
+
+<table>
+<thead>
+<tr><th>维数 $n$</th><th>广义庞加莱猜想状态</th><th>所用方法</th></tr>
+</thead>
+<tbody>
+<tr><td>$n \geq 5$</td><td>已解决（微分同胚于 $S^n$）</td><td>手术理论 + h-协边定理</td></tr>
+<tr><td>$n = 4$</td><td>光滑版本 open problem</td><td>论文未给出统一数值</td></tr>
+<tr><td>$n = 3$</td><td>已解决（Perelman, 2003）</td><td>Ricci 流</td></tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+<tr><th>对象</th><th>定义或条件</th><th>在证明中的作用</th></tr>
+</thead>
+<tbody>
+<tr><td>h-协边 $W$</td><td>$M_0 \hookrightarrow W$ 为同伦等价，$\partial W = M_0 \sqcup M_1$</td><td>把 $M^n$ 的拓扑问题化为协边问题</td></tr>
+<tr><td>维数条件</td><td>$\dim W \geq 6$</td><td>保证手术可行，是定理的失效边界</td></tr>
+<tr><td>手术</td><td>嵌入 $S^k \times D^{n-k}$，沿边界粘 $D^{k+1} \times D^{n-k-1}$</td><td>消除同伦基，逐步化简为球面</td></tr>
+</tbody>
+</table>
+
+<p>综上，Smale 1961 年的论文以 h-协边定理为枢纽，将 $n \geq 5$ 的广义庞加莱猜想化为可计算的手术操作，结论明确、边界清晰，构成本节考核的标准答案。</p>

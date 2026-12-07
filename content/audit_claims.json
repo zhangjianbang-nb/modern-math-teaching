@@ -1,0 +1,942 @@
+[
+ {
+  "id": "paper-fac-1955",
+  "claims": [
+   "一、问题与历史背景：上一代方法具体卡在哪 1955 年，Serre 在《Annals of Mathematics》第 61 卷第 2 期发表《Faisceaux Algébriques Cohérents》，全文 82 页，页码从 197 到 278。",
+   "第一套是 Weil 在 1946 年《Foundations of Algebraic Geometry》里建立的抽象代数簇理论，它把簇定义成带有赋值环数据、允许在任意域上做交截理论的抽象对象；第二套是 Zariski 与意大利学派延续下来的局部环与赋值论传统，擅长处理局部奇点、双有理等价与线性系；第三套是 Cartan 在巴黎高等师范讨论班里发展出来的解析层论，它把 Leray 的层与谱序列搬到复流形上，建立了 Stein 流形上凝聚解析层的定理 A 与定理 B。",
+   "这个需求在 1950 年代非常迫切，因为 Weil 猜想的研究已经把特征 p 的簇推到前台。",
+   "1955 年之后，Grothendieck 在 1957 年的 Tohoku 论文里用导出函子重写了上同调，在 1960 年代主持 EGA 与 SGA，把 FAC 的层论推广到概形；Serre 自己在 1956 年发表 GAGA，比较代数与解析上同调；Hartshorne 的《Algebraic Geometry》第三章几乎逐条重述定理 A、定理 B 与 Serre 对偶；Hironaka 1964 年的奇点消解论文把 FAC 的上同调当作基本工具。",
+   "它的上同调是 Zariski 上同调，不能给出 Weil 猜想的 Lefschetz 公式；etale 上同调是 1960 年代 Grothendieck 团队的成果。",
+   "etale 上同调是 1960 年代 Grothendieck 团队的成果，它把 Zariski 上同调替换成 etale 拓扑上的上同调，才使得 Weil 猜想有了上同调解释。",
+   "最近的后续是 Serre 自己在 1956 年发表的 GAGA。",
+   "1957 年，Grothendieck 在《Tohoku Mathematical Journal》发表《Sur quelques points d'algèbre homologique》，用导出函子与谱序列重写了同调代数。",
+   "1964 年，Hironaka 发表奇点消解论文，证明特征零的代数簇可以通过一系列 blow-up 变成光滑簇。",
+   "FAC 的 Zariski 上同调看不到有限域上的 Frobenius 作用，Grothendieck 团队于是把 Zariski 拓扑替换成 etale 拓扑，定义 etale 上同调；Deligne 在 1974 年用 etale 上同调完成 Weil 猜想的核心部分（Riemann 假设）。",
+   "Grothendieck 在 1960 年代的对偶理论里引入了 dualizing complex，把 Serre 对偶推广到 proper 态射与奇异簇，但 FAC 本身只覆盖光滑射影情形。",
+   "这个问题在 1950 年代初是公开的，也是 Serre 论文的直接起点。",
+   "可以说，1955 年之后，代数几何的整体语言被永久地改写了。",
+   "这是 1950 年代结构主义数学的典型动作：不追求把对象嵌入一个更大的拓扑空间，而是寻找对象自身携带的有限性，再用同调代数把有限性传播出去。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-tohoku-1957",
+  "claims": [
+   "6.7 一句话总结 Grothendieck 的 Tohoku 论文（1957）将同调代数从具体模范畴提升为 Abel 范畴上的公理化理论，其核心贡献包括：用内射消解的泛性质定义右导出函子 $R^iF$；引入 Grothendieck 公理 AB4/AB5 刻画无穷直和与过滤极限的正合性；建立从双复形到复合导出函子的谱序列收敛定理；给出 Ext 函子的 Yoneda 扩张类解释。",
+   "1.1 层上同调的原始困难 层上同调的概念最早由 Leray 在 1940 年代末至 1950 年代初提出，其动机来自复解析几何中的 Dolbeault 上同调与 de Rham 定理的推广。",
+   "1.2 Cartan–Eilenberg 框架的成就与局限 Cartan 与 Eilenberg 在 1956 年的著作中建立了相对同调代数的基本构造，包括相对射影分解、超同调代数（hyperhomological algebra）以及谱序列的初步理论。",
+   "1.5 谱序列：从辅助工具到结构性定理 在 Grothendieck 之前，谱序列主要被视为一种计算技巧，最早由 Leray 在 1946 年引入，用于计算纤维化的上同调。",
+   "具体而言，1955 年论文中的 Mayer–Vietoris 精确序列与 Leray 层上同调的函子性性质，在 Tohoku 论文中被抽象为 AB5 条件下导出函子的极限交换定理。",
+   "可以说，1955 年工作提供了\"需要什么样的工具\"，而 1957 年工作提供了\"工具本身的构造与证明\"。",
+   "复合导出函子 $R(G \\circ F)$ 与 $RG \\circ RF$ 的比较需要局部化类与 calculus of fractions 的技术，这些在 Verdier (1966) 中才被系统引入。",
+   "Adams (1966) 将谱序列方法引入稳定同伦论，用于计算球面稳定同伦群的 Adams–Eilenberg–Moore 谱序列。",
+   "经典同调代数——无论是 Eilenberg–MacLane 的相对同调代数还是 Cartan–Eilenberg 在 1956 年出版的 Homological Algebra 中的框架——都是在具体模范畴（如 $\\mathbb{Z}$-模范畴 $R\\text{-}\\operatorname{Mod}$ 或群范畴）中发展的。",
+   "Cartan–Eilenberg 在 1956 年给出了谱序列的公理化处理，但他们的表述仍然局限于具体范畴。",
+   "1950 年代初，代数几何正处于一个关键的转折点。",
+   "第三，Grothendieck 未发展导出范畴（derived category）的语言，复合导出函子的同伦不变性需要后续补充（这正是 Verdier 在 1960 年代末的工作所完成的）。",
+   "在 Cartan 与 Eilenberg 1956 年的著作中，$\\operatorname{Ext}^i$ 与 $\\operatorname{Tor}_i$ 的定义依赖于具体范畴中投射消解或内射消解的存在性，整个理论被锁定在模范畴、群表示等具体场景中。",
+   "这一步的直接证据来源是 Cartan 与 Eilenberg（1956）在模范畴中已验证的全部正合性质，Grothendieck 的工作是识别出哪些性质可以剥离元素依赖而仅靠泛性质成立。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-hironaka-1964",
+  "claims": [
+   "在 Hironaka 之前，Zariski（1944）在特征零下完成了维数 $\\le$3 的全局消解，Abhyankar（1957）在正特征下证明了曲面的局部 uniformization；四维及以上在特征零下始终悬而未决。",
+   "一句话总结 Hironaka 于 1964 年在 Annals of Mathematics 上发表的这篇近 200 页的论文，证明了特征零域上任意维数代数簇的奇点消解定理：对任何分离概形 $X$，存在固有双有理态射 $\\pi: X' \\to X$ 使 $X'$ 光滑且 $\\pi$ 在 $X$ 的光滑部分为同构。",
+   "2. 曲面消解：Zariski 的纲领与 Abhyankar 的推进 对曲面（$d=2$）的奇点消解，Zariski 在 1930 年代末提出了纲领性的想法：通过沿奇点的极大奇点轨迹（maximal singular locus）进行爆破，期望每步都降低奇点的复杂度。",
+   "6. 问题的精确陈述与 Hironaka 的突破方向 综合以上历史背景，Hironaka 要解决的问题可以精确陈述如下： 奇点消解定理（Hironaka, 1964）。",
+   "正因如此，正特征域上一般维数的奇点消解问题至今仍是开放问题——Abhyankar 在 1966 年解决了三维情形，但四维及以上的一般情形直到 2010 年代才有部分进展（Cossidente 等人的工作），远未完全解决。",
+   "正特征域上的奇点消解问题至今仅在维数 $d \\leq 3$ 时由 Abhyankar（1966）及部分后续工作解决。",
+   "Hironaka 因此获得 1966 年 Fields 奖，其工作至今仍是理解高维奇点结构与双有理等价关系的经典参照。",
+   "Zariski 在 1930 至 1940 年代通过二次变换（quadratic transformations）对代数曲面完成了局部消解，其核心机制是反复沿奇异 locus 中的闭光滑曲线进行爆破，每次爆破后奇异 locus 的维数严格降低。",
+   "正特征域上一般维数的奇点消解问题，在 Hironaka 之后仍然是开放问题，直到 2010 年代由 Abramovich、Temkin、Wlodarczyk 等人的部分工作才取得进展。",
+   "直到 2010 年代，Cossart、Piltant 等人在三维正特征情形取得了重要进展，但一般维数的正特征域奇点消解仍然是一个开放问题。",
+   "Birkar、Cascini、Hacon 和 McKernan（2012）在高维 MMP 中的工作也隐含地依赖消解定理来处理奇点的消解与控制。",
+   "Temkin（2010s）引入了途径空间（alteration spaces）的方法，试图在更一般的框架下处理消解问题。",
+   "该工作是 20 世纪代数几何最重要的成果之一，为双有理几何、交比理论、Hodge 理论与算术几何奠定了不可或缺的基础，Hironaka 因此获得 1966 年 Fields 奖。",
+   "对域 $k$（$\\operatorname{char}(k)=0$）上的约化曲线 $C$，Oscar Zariski 在 1930 至 1940 年代建立了完整的消解理论。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-weil1-1974",
+  "claims": [
+   "一、问题史与上一代方法的瓶颈 要理解 Deligne 在 1974 年解决的问题为何在之前二十余年间始终悬而未决，必须回溯韦伊猜想的原始形态以及数学家们为攻克它所做的全部尝试。",
+   "1941 年，韦伊利用代数曲线论中的 Riemann-Roch 定理和 Jacobian 簇的理论，证明了曲线情形的全部猜想。",
+   "Weil 在 1940 年代已对超曲面情形独立证明了这一结论（使用 Dwork 的 p-adic 方法或 Weil 自己的雅可比簇方法），Deligne 的框架自然包含这些特例并给出一致结果。",
+   "Deligne 在 1974 年的同一篇论文中仅假设光滑性；对奇异簇的推广需要 Beilinson-Bernstein-Deligne 的交上同调理论（发表于 1982 年）。",
+   "归纳的\"基础情形\"是 $d = 1$（曲线），这由 Weil 在 1948 年的经典工作已经建立——曲线的 Zeta 函数的有理性和黎曼假设是 Weil 曲线的 Riemann-Roch 定理的直接推论。",
+   "基础情形 $d = 1$（曲线）由 Weil 在 1948 年的经典工作完成：对光滑射影曲线，Riemann-Roch 定理与 Riemann 假设（Weil 已证明）直接给出 Zeta 函数的零点估计。",
+   "Weil 在 1948 年对曲线情形的证明本质上是一维代数曲线的函数论方法：利用微分形式的次数、Riemann-Roch 定理和对称原理。",
+   "在 Deligne 之前，韦伊猜想仅在以下特殊情形被证明：(1) 射影曲线（Weil 本人 1948 年利用 Riemann-Roch 定理与 Hodge 指标理论证明）；(2) 阿贝尔簇（Weil 利用代数等价的 Lefschetz 理论处理）；(3) 非奇异超曲面（Dwork 1960 年利用 p-adic 分析中的核函数方法证明）。",
+   "Deligne 在证明韦伊猜想的过程中发展了 Weights 与 $\\ell$-adic Fourier 变换的理论（见其 1977 年论文 \"La conjecture de Weil : II\"），这些工具被 Bhatt-Scholze-Zheng 等人推广到几何 Langlands 对应中。",
+   "1958 至 1960 年间，Bernard Dwork 发展了一套基于 $p$-adic 分析的技术，利用核（nuclear）算子的谱理论来研究 Zeta 函数的解析延拓。",
+   "Alexander Grothendieck 在 1960 年代发展了 étale 上同调理论（详见 SGA 4 与 SGA 5），将代数簇的拓扑不变量用 l-adic 上同调群 $H^i_{\\text{et}}(X, \\mathbb{Q}_l)$（其中 $l \\neq p$ 为素数）来定义。",
+   "Deligne 在后续论文（\"La conjecture de Weil: II\", 1980）中发展了交上同调理论来处理奇异簇。",
+   "Grothendieck 虽然在 1965 年前后利用 étale 上同调与 Lefschetz 迹公式将问题大幅简化，但他需要依赖额外的几何假设（如簇可嵌入良好紧化、存在足够多的有理超平面截面等）才能完成证明。",
+   "权重过滤的概念直接启发了 Fontaine 与 Grothendieck 在 1979-1994 年间发展 $p$-adic Hodge 理论。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-mori-1988",
+  "claims": [
+   "对于更一般的规范奇点（canonical singularities），翻转的存在性更加困难——Kollár 和 Mori 在其合著的专著（1992）中处理了部分情形，但并非完整。",
+   "Kollár 和 Mori 在其合著的专著（1998）中处理了部分情形，但一般规范奇点的翻转存在性并未完全解决。",
+   "终止性是 MMP 的第三个基石，在三维中由 Kollár 等人（1988-1992 系列工作）独立证明。",
+   "截至目前（2024 年），四维翻转的存在性仅在若干特殊情形下被证明（如终端三维纤维化的翻转），一般情形的完整证明仍付之阙如。",
+   "若 $K_S$ 不是 nef 的，则存在 irreducible curve $C$ 使得 $K_S \\cdot C 从曲面到三维，MMP 的蓝图由 Mori（1982年）的锥定理与收缩定理奠基，并由 Mori（1988年）的翻转定理补上关键一环，其目标是将上述曲面程序推广到任意维数。",
+   "1979年，Mori 证明了著名的\"Mori 引理\"：设 $X$ 为三维射影簇，若 $K_X$ 不是 nef 的，则 $X$ 上存在一条有理曲线 $C$ 使得 $$0 这个不等式（Mori 后来将其改进为 $-K_X \\cdot C \\leq \\dim X + 1 = 4$，但1979年的原始界为24）保证了极小曲线的存在性，并且给出了其\"负程度\"的一个上界，从而将问题从无限维的分析空间缩减到了一个有限维的代数问题。",
+   "2016 年 Birkar-Cascini-Hacon-McKernan（BCHM）在证明一般维数 MMP 可行性时，通过引入\"运行 MMP\"（running MMP）的技术绕过了翻转存在性的问题，但并未直接证明四维翻转的存在性。",
+   "Birkar、Cascini、Hacon 和 McKernan 在 2012 年发表的里程碑工作（通常称为 BCHM 定理）证明了函数域上一般维数的 MMP 可行性，即对于任何 log canonical 对 $(X, \\Delta)$ 且 $K_X + \\Delta$ 为大余维数（big）的情形，log minimal model 存在。",
+   "对于代数曲面（维数为2），Enriques 和 Zariski 在1930至1950年代建立了完整的理论框架：任何射影曲面都可以通过有限次双有理变换（吹 blow-up 与逆吹 blow-down）连接到一个极小曲面或一条 ruled surface 上。",
+   "Mori 本人在1979年证明了三维簇上极小曲线必为有理曲线（亏格为零），这一结果排除了高亏格曲线的干扰，但并未解决法丛和奇点的复杂性。",
+   "Mori 在1979年的论文中证明了极小曲线必为有理曲线，但对于奇点的处理仅限于最特殊的情形。",
+   "在二维情形，Artin（1962年）和 Mumford 已经证明了曲面上的翻转（更准确地说，是 rational double point 的消解）总是存在的。",
+   "总结而言，Mori 1988年之前的三维代数几何面临的核心瓶颈是：曲面双有理分类的完整理论无法推广到三维，因为三维极小曲线上的奇点结构（特别是曲线状奇点）使得经典工具——Castelnuno 收缩定理、有理二重奇点分类、标准变形理论——全部失效。",
+   "本节将沿五条主线展开：(1) 极小曲线亏格为零定理的证据基础；(2) 法丛分类的完整覆盖；(3) 非孤立奇点的处理技术；(4) 形式翻转与代数化的衔接；(5) 与前序论文（特别是 Hironaka 1964 的奇点消解工作）的逐项对比。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-bchm-2010",
+  "claims": [
+   "- **有效基类定理的迭代应用**：BCHM 2006 证明了有效基类定理——即存在仅依赖于维数和系数下界的有效整数 $m_0$ 使得 $m_0(K_X + \\Delta)$ 自由——这为本文中的归纳步骤提供了关键输入。",
+   "** Shokurov 在 1990 年代末提出了一整套纲领，其核心思想是：若 $\\Delta$ 的系数属于 DCC 集合，则 log canonical 奇点类具有某种\"有理性\"，从而 MMP 的翻转序列终止。",
+   "** Birkar、Cascini、Hacon 和 McKernan 在 2006 年的里程碑论文中证明了：若 $(X, \\Delta)$ 是 $n$ 维对且 $K_X + \\Delta$ 是大除子，同时 $(X, \\Delta)$ 是端点 (log terminal) 对，则极小模型存在。",
+   "关键在于：$\\kappa(S, K_S + \\Delta_S)$ 可能小于 $\\dim S$，从而需要处理非一般型情形——这正是 Birkar 后续 (2012) 工作填补的空白。",
+   "这一愿景的实现，正是 MMP 自 Mori (1982) 以来三十余年发展的核心动力，而本文的定理是这一宏大叙事中最关键的存在性基石。",
+   "在 BCHM 之前，这一目标仅在三重维数下由 Mori (1982) 和 Kollmorgen-Miyanoka-Kawamata (1988) 等人的工作完成，而在高维中仅在附加假设下成立，最关键的附加假设是 $K_X + \\Delta$ 的大性 (big-ness)。",
+   "Mori (1982) 证明了三维情形下翻转的存在性，其核心工具是弯曲线引理 (bend-and-break)，依赖于 $\\mathbb{P}^1$ 上有理曲线的几何。",
+   "Kawamata (1992) 推广了 Shokurov 的非消失定理到 log terminal 情形。",
+   "三、主公式、变量与推导 本节的核心任务是精确陈述 BCHM (2010) 的主定理，逐一解释其中每个符号的数学含义，并梳理从假设到结论的推导脉络。",
+   "补充：机制对照、数字走查与失效条件 在 BCHM (2010) 的论文中，极小模型存在性的证明并非一步到位，而是通过一条精心设计的归约链条，将一个看似无法处理的\"任意维数、任意系数\"问题逐步削减为可以着手的技术性命题。",
+   "定理（BCHM 2010, Main Theorem）。",
+   "Kawamata (1992) 的工作假设了\"翻转序列终止\"和\"MMP 可以执行\"这两个前提，在这些前提下证明了典范环的有限生成性。",
+   "整个论证依赖特征零域上的正则化定理（de Jong (1996) 和 Temkin (2012) 的嵌入方法），以及 Hodge 理论的部分结果。",
+   "此时问题归结为对数 Fano 型或纤维型情形，需要 Birkar (2012) 的独立工作，其中利用有理性结果和锥定理完成了剩余情形。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-prisms-2022",
+  "claims": [
+   "Fontaine 在 1979 年的开创性工作中，通过引入周期环 $B_{\\mathrm{cris}}$、$B_{\\mathrm{dR}}$、$B_{\\mathrm{st}}$ 等，建立了 p-adic Hodge 理论的比较同构框架。",
+   "关键定理（Berthelot-Ogus，1975 前后的工作）表明：对好的超曲面，crystalline 上同调与 de Rham 上同调之间存在比较同构。",
+   "Faltings 在 1989 年的工作中，通过几乎 étale（almost étale）上同调的部分结果，首次触及了整数层面的比较问题，但其方法依赖于 Faltings 的几乎 étale 态射构造，适用范围有限。",
+   "Tsuji 在 1999 年的工作中，通过对数几何和 Faltings 的几乎 étale 方法，建立了半稳定情形下的整数比较同构，但其证明依赖于大量的谱序列计算和 Faltings 构造的特殊性质，缺乏概念上的统一性。",
+   "Bhatt 与 Scholze 在 2019 年的预印本（后发表于 Annals of Mathematics 2022 年）中提出的棱镜上同调，正是为了回应这一根本性需求。",
+   "在 Bhatt-Scholze 之前，Scholze 本人在 2013-2015 年的讲义和预印本中已经提出了 prismatic cohomology 的纲领性构想，但完整的构造——包括 prisms 的公理化定义、棱镜上同调复形的导出代数几何构造、与经典上同调的系统比较——全部在 2022 年的论文中完成。",
+   "棱镜上同调的 de Rham prism $(A_{\\mathrm{inf}}, \\ker\\theta)$ 直接建立在 Scholze 2012 年引入的 $A_{\\mathrm{inf}}$ 之上。",
+   "Berthelot 与 Grothendieck 在 1970 年代末发展的 crystalline 上同调，是对特征 p 概形的一种\"提升\"上同调理论。",
+   "Kisin 在 2006 年前后的工作中，建立了有限 Galois 表示与 Breuil-Kisin 模之间的等价。",
+   "论文第 9 节建立的棱镜上同调与 Breuil-Kisin 模的等价，在对象层面继承了 Kisin 2006 年的结果：有限分歧 $p$-adic 域的 Galois 表示的晶体性对应于 $\\mathfrak{S}$-模上的 $\\phi$-模结构。",
+   "Tsuji 1999 年的工作建立了 $p$-adic 光滑概形的 $p$-adic étale 上同调与 crystalline 上同调之间的比较同构（在有理系数层面）。",
+   "20 世纪 60 至 80 年代，Grothendieck 在代数几何纲领中提出了标准猜想（standard conjectures），其中 Lefschetz 线性对合与 Hodge 标准猜想暗示：对良好约化的簇，étale 上同调应当与某种\"上同调理论\"之间存在系统比较。",
+   "具体地，对 Galois 表示 $V$（取值于 $\\mathbb{Q}_p$-向量空间），Fontaine 证明了如下基本比较定理： $$V \\otimes_{\\mathbb{Q}_p} B_{\\mathrm{cris}} \\cong H^i_{\\mathrm{\\text{ét}}}(V) \\otimes B_{\\mathrm{cris}}$$ 在适当范畴下成立，其中 $B_{\\mathrm{cris}}$ 是 Fontaine 构造的周期环，携带 Frobenius $\\phi$ 和 Filtration 结构。",
+   "然而，这一比较仅在光滑 proper 情形下成立，对更一般的概形（如非 proper 或具有奇异约化的情形），需要引入对数结构（log crystalline），技术复杂性急剧上升。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-pw-gln-2022",
+  "claims": [
+   "然而，真正使 Hitchin 系统上升为一个纲领性问题的，是 de Cataldo、Hausel 与 Migliorini 于 2016 年在其里程碑论文中提出的 P=W 猜想。",
+   "在 Maulik 与 Shen 的 2022 年工作之前，P=W 猜想的已知情形极为有限。",
+   "Maulik 与 Yun 在 2019 年对 $SL_2$ 的证明引入了一套全新的工具：p-adic 方法与基本引理的几何版本。",
+   "整条证据链的起点是 de Cataldo–Hausel–Migliorini (2016) 建立的分解定理。",
+   "六、创新、局限、影响与三问自测 6.1 核心创新机制 Maulik 与 Shen (2022) 对 $GL_n$ 情形完整证明 P=W 猜想，其核心创新可从三个层面加以理解。",
+   "6.6 一句话总结 Maulik 与 Shen (2022) 通过建立 Langlands 对偶侧的稳定迹公式与 Hitchin 模空间 perverse 滤过之间的精确对应，首次对 $GL_n$（所有 $n$）完整证明了 P=W 猜想，将已知情形从 $SL_2$ 大幅推广，为一般半单群情形的证明奠定了几何 Langlands 与混合 Hodge 模理论的技术基础，是 P=W 猜想研究历程中的关键里程碑。",
+   "一、问题史与上一代方法的瓶颈 Hitchin 系统起源于 Nigel Hitchin 于 1987 年的开创性工作。",
+   "第一个方向是非交换 Hodge 理论： Hausel 与 Rodriguez-Villegas 在 2003 年通过数值计算发现，对于 $SL_n$ 的 Hitchin 模空间，其交上同调的 E-polynomial 具有出人意料的简洁乘积结构，这一结构无法从通常的 Hodge 理论框架中得到解释。",
+   "正因如此，Maulik 与 Shen 在 2022 年的论文中采取了一条全新的路径。",
+   "二、核心思想与架构：把什么换成了什么 Maulik 与 Shen (2022) 的核心策略可以用一句话概括：将关于 Hitchin 模空间 $\\mathcal{M}_H$ 的拓扑问题（perverse 滤过与权重滤过的匹配）转化为关于 Langlands 对偶侧的代数问题（稳定迹公式与共轭类代数的结构）。",
+   "这一归结本身并不困难——它是 de Cataldo–Hausel–Migliorini (2016) 原始论文中的标准推导——但将每个成分与对偶群侧的数据联系起来需要第二层的工具。",
+   "Maulik–Yun (2019) 已对 $SL_2$ 建立了此匹配，但推广到 $GL_n$ 需要处理中心 $GL_1$ 方向的贡献——这是 $SL_2$ 情形中不存在的额外结构。",
+   "5.4 与 Maulik–Yun (2019) 的技术对比 作为最近的前序工作，Maulik–Yun 对 $SL_2$ 情形的证明与本文在技术路线上有显著差异。",
+   "P=W 猜想断言：在适当移位之后，这两种滤过对每个 $k$ 一致，即 $$P_k \\, h_* IC(\\mathcal{M}_H) \\cong W_{k + \\dim \\mathcal{M}_H} \\, h_* IC(\\mathcal{M}_H).$$ 这一猜想的深刻之处在于：perverse 滤过是纯拓扑/代数量（由纤维的连通性与不可约分量决定），而权重滤过是纯算术/Hodge 理论量（由混合 Hodge 结构的权重决定）。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-k3-moduli-2023",
+  "claims": [
+   "Friedman（1988）证明了对于 $d \\leq 3$，非正规退化可以通过有限次翻转（flop）消解为正规退化。",
+   "Alexeev（1996）对 $d \\leq 3$ 证明了 $\\overline{F}_d$ 是射影概，但其方法依赖于对低 $d$ 情形的显式计算，无法推广到一般 $d$。",
+   "首先，它依赖于特征 0 的假设——在正特征 $p > 0$ 中，翻转的存在性和终止性定理（Birkar–Cascini–Hacon–McKernan, 2010）虽然成立，但 K3 曲面在正特征中的行为更为复杂（例如存在不可约的对称群作用导致的额外退化模式）。",
+   "总结而言，Alexeev–Engel 论文的出发点是一个精确的历史缺口：从 1996 年 Alexeev 对 $d \\leq 3$ 的完整结果到 2023 年间，模空间理论界知道 $\\overline{F}_d$ 应当存在且是射影概，但对 $d \\geq 4$ 缺乏系统性的构造方法。",
+   "核心步骤如下： 首先，利用 Kollár 有界性定理（Kollár 1997, Theorem 5.18），证明满足 KSBA 稳定性的 K3 对构成一个有界族。",
+   "选取 $d = 2$ 的理由是：此时所有数值均可显式计算，且 Alexeev (1996) 已给出独立验证，便于与论文一般定理对照。",
+   "Alexeev (1996) 通过对 $d \\leq 3$ 的直接分析证明了相同的分类，而 Alexeev–Engel (2023) 将其推广到任意 $d$，方法上的推进在于使用了 KSBA 框架的系统性工具（而非逐例分析）。",
+   "首先，翻转的存在性在正特征中尚未完全解决（尽管 Birkar 2019 等在特定情形下证明了部分结果），这意味着论文中用于排除非正常退化的关键工具可能失效。",
+   "技术影响与后续工作 本文发表在 Annals of Mathematics (2023) 上，是代数几何领域近年最重要的成果之一。",
+   "极化 K3 曲面的粗模空间 $F_d$ 的存在性由 Dolgachev（1996 年前后的系统化工作）和 Pjatecki-Sapir（1970 年代）建立。",
+   "Friedman（1986, 1988）在这一方向上做出了奠基性工作。",
+   "Kollár 和 Shepherd-Barron（1988）以及 Alexeev（1994, 1996）发展了一套系统化的稳定化框架，将 MMP 中的半对数典范条件与模问题的有界性要求结合。",
+   "Alexeev（1996）对 $d \\leq 3$ 给出了 KSBA 稳定化的完整描述。",
+   "例如，对 $d = 4$，Hacking–Prokhorov（2009）发现退化曲面可以出现 $cA_n$ 奇点（即循环商奇点 $\\mathbb{C}^2/\\mathbb{Z}_n$ 的某种变体），而不仅仅是 ADE 奇点。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-kstab-2021",
+  "claims": [
+   "1. 解析存在性定理及其局限 1978 年，Yau 解决了 Calabi 猜想，证明了对第一 Chern 类 $c_1(X) = 0$ 的 Kähler 流形上存在唯一的 Ricci-flat Kähler 度量。",
+   "2. 不变量方法：从 alpha 到 beta 1987 年，Nadel 提出了一个里程碑式的工作：他将 KE 度量的存在性与 multiplier ideal sheaf 的消没性质联系起来，引入了后来以他名字命名的 alpha 不变量。",
+   "对于 Fano 簇 $X$，Tian 在 1997 年给出了 alpha 不变量的精确表达式： $$\\alpha(X) = \\sup\\left\\{\\alpha \\geq 0 : \\sup_{\\mu \\in \\mathcal{M}} \\int_X e^{-\\alpha \\ell(\\mu) + h} \\, dV \\frac{n}{n+1}$（其中 $n = \\dim X$），则 $X$ 上存在 KE 度量。",
+   "为弥补 $\\alpha$ 不变量的不足，Donaldson（约 2002 年）和 Berman 等人引入了 beta 不变量的概念。",
+   "具体而言，Donaldson 在 2002 年引入了 test configuration 的概念。",
+   "两条进路的汇合点在于：YTD 猜想在 2017 年前后被完全证明。",
+   "5. Chi Li 的突破：从无限维到单一数值 2012 年，Chi Li 引入了一个关键的不变量——后来以他名字命名的 delta 不变量（在 Fano 簇情形下有时也称为全局 log canonical threshold 的倒数）。",
+   "Li 证明了如下核心定理： 定理（Li, 2012）。",
+   "以下定理是本综述的核心结果，由 Chi Li 和 Chenyang Xu 在 2015-2020 年间建立： 定理（Li-Xu）。",
+   "则： (a) $X$ 是 K-半稳定（K-semistable）的当且仅当 $\\delta(X) \\geq 1$； (b) $X$ 是 K-稳定（K-stable）的当且仅当 $\\delta(X) > 1$； (c) $X$ 是 K-不稳定的（K-unstable）当且仅当 $\\delta(X) 结合 YTD 定理（Chen-Donaldson-Sun, 2020），我们得到： 推论。",
+   "第一环：YTD 猜想的解决（Chen-Donaldson-Sun, 2020）。",
+   "对比对象包括：Tian (1997) 的 alpha 不变量方法、Donaldson (2011) 的有限维近似纲领、Chi Li (2012, 2017) 的 delta 不变量原始定义与等价定理、以及 Chen-Donaldson-Sun (2020) 的 YTD 证明。",
+   "以下精确标注各主要结果的来源与本文的处理方式： 完全继承的结果：(1) YTD 定理（CDS 2020）——本文完整陈述但证明仅给出概要；(2) delta 不变量的等价定理（Li 2017, Tian-Wang 2019）——本文给出完整证明思路；(3) Tian alpha 不变量的上下界——本文作为 delta 不变量的弱化版本引入。",
+   "与前序工作（如前序精读 paper-k3-moduli-2023 中讨论的 K-moduli 空间构造）相比，本文提供了更基础的判定工具：在 K-moduli 空间中，每个闭点对应一个 K-polystable Fano 簇，而判断一个给定的 Fano 簇是否出现在 K-moduli 空间中（即是否 K-polystable），正是通过 delta 不变量来实现的。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-wiles-1995",
+  "claims": [
+   "4.5 Ribet 水平降低与维数为零 Ribet 定理（1990）说：若 $\\bar\\rho_{E,5}$ 是可模的（即来自某个权 $2$、水平为 $N_E$ 的 Hecke 特征形式），则可以把它降到 Serre 预测的最小水平，即存在权 $2$、水平 $2$ 的 Hecke 特征形式 $f$，使得 $\\rho_{f,5} \\cong \\bar\\rho_{E,5}$。",
+   "库默尔证明了： 库默尔定理（1850）：若 $p$ 是正则素数，则费马大定理对指数 $p$ 成立。",
+   "1983 年，法尔廷斯（Gerd Faltings）证明了莫德尔猜想（Mordell Conjecture），这是 20 世纪代数几何最重要的成果之一： 法尔廷斯定理（1983）：亏格 $g \\geq 2$ 的代数曲线在有理数域上只有有限多个有理点。",
+   "6. Serre 猜想与 Ribet 水平降低：精确化 Frey 的直觉 Frey 的构造把费马方程转化成了一个关于椭圆曲线模性的命题，但要严格化这一论证，需要两个关键输入： 第一，Serre 的模性猜想（1987）：每条定义在 $\\mathbb{Q}$ 上的椭圆曲线 $E$ 的模 $p$ 伽罗瓦表示 $\\bar\\rho_{E,p}$ 都来自某个权 $k$、水平 $N$ 的模形式，其中 $k$ 和 $N$ 由 $E$ 的算术不变量（特别是 $E$ 的伽罗瓦表示的不变量）明确给出。",
+   "第二，Ribet 的水平降低定理（1990）：Ribet（Ken Ribet）证明了 Serre 猜想在水平方面的一个关键部分。",
+   "5.1 证据链的五环结构 第一环：Frey 构造（1985，继承）。",
+   "第二环：Serre 的 $\\epsilon$-猜想与水平降低（1987–1990，继承）。",
+   "6.6 创新五：费马大定理的完整闭环 Wiles 把 Frey 的构造（1985）、Serre 的 $\\epsilon$-猜想（1987）与 Ribet 的水平降低定理（1990）串联成一条完整的证明链。",
+   "综合来看，Wiles 1995 年论文的证据链在费马大定理的应用中是完整的：从费马解到 Frey 曲线（Frey 1985），从 Frey 曲线到水平 $2$ 权 $2$ 的模表示（Serre 1987 + Ribet 1990），从模表示的存在性到维数零的矛盾（$S_2(\\Gamma_0(2))$ 维数为零），再从模表示的不存在性回到 Wiles 定理的矛盾（半稳定曲线模）。",
+   "这一定理由皮埃尔·德·费马在 1637 年前后提出，但此后三百五十余年间，无数数论学家反复尝试，始终未能找到一条从假设解出发推导出矛盾的完整论证路径。",
+   "2. 欧拉与 $n=3$：分圆整数与非唯一分解 1770 年欧拉宣称证明了 $n=3$ 的情形，但直到 1825 年前后，勒让德和高斯才分别给出完整证明（欧拉的原稿中有一处关键步骤存在缺口，由勒让德补正）。",
+   "1847 年，拉梅曾声称用类似方法证明了费马大定理的一般情形，但刘维尔当场指出：拉梅默认了 $\\mathbb{Z}[\\zeta_p]$ 的唯一分解性，而这一性质对某些素数 $p$ 不成立。",
+   "3. 库默尔与理想数论：正则素数 库默尔（Ernst Kummer）在 1847 年法国科学院的竞争中吸取了拉梅失败的教训，引入了两个革命性概念：理想数（后发展为代数整数环中的理想）和正则素数的概念。",
+   "5. Frey 的构造：从方程到椭圆曲线 转折点出现在 1985 年。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-taylor-wiles-1995",
+  "claims": [
+   "但 Deligne 的构造（1971）表明，每个 Hecke 特征值系统 $\\{a_n\\}$ 对应一个连续的 Galois 表示 $\\rho_f: \\mathrm{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q}) \\to \\mathrm{GL}_2(\\mathcal{O}_f)$，其中 $\\mathcal{O}_f$ 是 $a_n$ 生成的 $\\mathbb{Z}_p$-代数。",
+   "Thorne 的无量纲提升定理（2011-2014）。",
+   "Ribet 在 1986 年证明了这一 $\\epsilon$-猜想（即 Ribet 定理，也称水平下降定理），从而证明：若所有半稳定椭圆曲线的 Galois 表示都是模的，则费马大定理成立。",
+   "该定理通过 Artin 互反律与自守形式之间的 Langlands 对应（在可解情形下由 Tunnell 在 1980 年完成）给出。",
+   "在 Wiles 1995 年第一篇文章中，他仅对\"经典情形\"（classical case）证明了 $R = T$。",
+   "结合 Wiles 1995 年第一篇文章的结果（建立了特定情形下的 $R = T$），以及 Ribet 的下降定理（conjecture level lowering），整个费马大定理的证明得以闭合。",
+   "具体而言，变形环的定义方式、Galois 上同调群与 Selmer 群的关系、以及 Hecke 代数的构造方法，都直接沿用了 Wiles 1990 年的技术路线。",
+   "本文还继承了 Ribet 1990 年的下降定理（level lowering theorem）。",
+   "后续影响的可验证性：本文的 $R = \\mathbb{T}$ 结果被 Khare-Wintenberger（2009/2011）用于证明 Serre 猜想，被 Thorne 用于无量纲模性提升定理。",
+   "以下梳理主要后续发展： Serre 猜想的证明（Khare-Wintenberger 2009-2011）。",
+   "将费马问题归约为模性问题的第一步由 Frey、Serre 和 Ribet 在 1986 年前后完成。",
+   "这一策略的核心思想可以追溯到 1970 年代，由 Tate、Ogg、Shafarevich 以及 Mazur 等人逐步发展。",
+   "Mazur 在 1970 年代末至 1980 年代初建立了变形环理论的基本框架。",
+   "然而，在 Wiles 1995 年第一篇文章之前，$R = T$ 策略面临三个根本性瓶颈。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-gross-zagier-1986",
+  "claims": [
+   "当 $\\epsilon = +1$ 时，$L(f, 1)$ 一般不为零，此时 Gross-Zagier 公式退化为对 $L(f, 1)^2$ 的表述，这与 Waldspurger 公式（1991）相关，而非导数公式。",
+   "正确的表述应涉及 $L(E, 1)$ 本身的平方，与 Waldspurger 公式（1991）相关，后者将 $L(E, \\chi_D)$ 的特殊值与 toric periods 联系起来，而非 L-函数的导数。",
+   "BSD 猜想由 Birch 和 Swinnerton-Dyer 在 1960 年代初期通过大规模数值计算提出，其出发点是一个惊人的经验观察：对于定义在有理数域 $\\mathbb{Q}$ 上的椭圆曲线 $E$，其 Hasse-Weil L-函数 $L(E, s)$ 在 $s = 1$ 处的零点阶恰好等于椭圆曲线有理点群 $E(\\mathbb{Q})$ 的秩。",
+   "从算术到解析的方向（即若 $E(\\mathbb{Q})$ 的秩为正，则 $L(E, 1) = 0$）相对容易：这由模性猜想（在 1990 年代末由 Wiles 证明）和函数方程保证。",
+   "具体而言，Kolyvagin 在 1990 年的工作（受 Gross-Zagier 直接启发）证明了：若 $L(E, 1) = 0$ 且 $L'(E, 1) \\neq 0$，则 $E(\\mathbb{Q})$ 的秩为 1 且 Tate-Shafarevich 群有限。",
+   "正是这一突破，使得 Kolyvagin 能够在 1990 年利用 Euler 系统完成 BSD 猜想在解析秩 0 和 1 情形的证明，也让整个社区看到了将 Gross-Zagier 公式推广到更高秩情形的可能性道路。",
+   "这一补充工作由 Kolyvagin（1990）利用 Euler 系统完成：他证明了当 $L'(E, 1) \\neq 0$ 时，Shafarevich-Tate 群 $\\text{III}(E/\\mathbb{Q})$ 有限，从而结合 Gross-Zagier 公式得到 Mordell-Weil 群的秩恰好为 1。",
+   "Kolyvagin（1990）利用 Euler 系统的方法，结合 Gross-Zagier 公式，最终完成了 BSD 猜想在解析秩为 0 和 1 情形的完整证明，其中包括了 Heegner 点非挠性的论证。",
+   "综上所述，Gross-Zagier（1986）的论文通过建立 Heegner 点的正则 theta 高度与椭圆曲线 L-函数在 $s = 1$ 处导数之间的精确公式，为 BSD 猜想在解析秩为 1 的情形提供了第一个可操作的解析-算术桥梁。",
+   "但当 $L(E, 1) = 0$ 时，需要研究的是导数 $L'(E, 1)$，而这个量在 1986 年之前没有任何已知的算术解释。",
+   "首先，Arakelov 几何（Faltings 在 1984 年的奠基性工作）提供了在算术曲面上定义度量除子类的框架，使得\"正则高度配对\"成为可能。",
+   "第三，Heegner（1952）和 Stark（1975）的工作已经表明，特定虚二次域的类不变量的对数与 L-函数导数之间存在经验关系，但缺乏严格的算术几何框架来证明这一点。",
+   "秩大于等于 2 的情形需要 Kato（2004）的 Euler 系统方法或 Skinner-Urban（2014）的 Iwasawa 理论方法。",
+   "秩大于等于 2 的情形需要 Kato（2004）和 Skinner-Zero 等人的更高级工具，如 Euler 系统的高阶导数和 $p$-adic L-函数理论。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-weil2-1980",
+  "claims": [
+   "这一联合结论如今已被公认为定理，成为 Faltings 证明 Mordell 猜想（1983）、Wiles 证明费马大定理（1995）以及后续 Langlands 对应研究中大量深层结果的基石。",
+   "这一工作由 Deligne 在后续论文（1980年代中期关于模 $l$ 约化的工作）以及 Neeman-Mazur 等人的研究中逐步完成。",
+   "Scholze 的 perfectoid 空间理论（2012）在处理 $p$-adic Hodge 理论时，其基础仍然是 Weil II 所建立的 étale 上同调框架的某种推广。",
+   "一、问题史与问题史与上一代方法的瓶颈 韦伊猜想的诞生可以追溯到塞勒（André Weil）在 1949 年为有限域 $\\mathbb{F}_q$ 上非奇异射影簇提出的四条深刻猜想。",
+   "Grothendieck 在 1960 年代发展了 étale 上同调理论，为韦伊猜想提供了革命性的代数拓扑框架。",
+   "Deligne 在 1974 年发表的划时代论文《La conjecture de Weil: I》（以下简称 Weil I）中，利用代数闭域上的半单性论证完成了核心猜想。",
+   "所有这些准备使得 Weil II 能够在 1980 年及时发表，完成韦伊猜想的最后一块拼图。",
+   "总结而言，Weil I 虽然在 1974 年完成了韦伊猜想的核心证明，但其论证存在两个关键缺口：张量幂半单性的严格性问题，以及单延拓与权重过滤之间关系的系统性处理。",
+   "此后，Faltings（1983）利用韦伊猜想的结论证明了 Mordell 猜想（Abel 簇的 Arakelov 有限性）；Faltings 还证明了 Shard-Tate 猜想（同构的 Abel 簇的有限性）。",
+   "Wiles（1995）证明费马大定理时，其核心工具——Galois 表示的模性提升定理——直接依赖于韦伊猜想对椭圆曲线的 Frobenius 特征值的约束。",
+   "6.6 总结性评估 Deligne 的《韦伊猜想 II》（1980）是韦伊猜想完整证明的最后一块拼图。",
+   "Grothendieck 在 1965 年前后完成了有理性与函数方程的完整证明，但对于最核心的黎曼假设类比——即 Frobenius 特征值的绝对值估计——仅取得了部分进展。",
+   "1970 年代中期，$l$-adic 上同调理论已经相当成熟，Grothendieck 的《SGA 4》（Théorèmes de Lefschetz et dualité）与《SGA 4 1/2》（Cohomologie l-adique et fonctions L）提供了必要的技术基础。",
+   "条件 (1) 和 (2) 由 Grothendieck 在 1965 年证明；条件 (3) 的\"黎曼假设类比\"部分正是 Weil I 和 Weil II 联合完成的。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-zhang-2014",
+  "claims": [
+   "Maynard 的方法（2015 年发表）将间隙上界降至 $600$，随后 Polymath 进一步优化至 $246$。",
+   "后续的 Maynard-Tao 方法（2014，同一期 Annals）正是通过更换整个框架，将常数降至 600，绕开了 Zhang 方法中的数值瓶颈。",
+   "后继工作 Maynard（2015）和 Tao 的合作项目（Polymath 8）正是沿着两个方向改进了 Zhang 的证据链：Maynard 通过引入更高维的多重筛法（multi-dimensional sieve）改进了权函数的构造，将维数 $k$ 的效率大幅提升，最终将间隙上界降至 246（在 GRH 下可降至 6）；Polymath 项目则通过计算机辅助优化 Zhang 框架中的参数，将上界降至 246。",
+   "1940 年，恩里科·兰多（Enrico Landau）提出了四个著名的素数猜想，其中第四个猜想（即存在无穷多个素数 $p$ 使得 $p+2$ 也是素数）至今未解。",
+   "补充：机制对照、数字走查与失效条件 在张益唐（Yitang Zhang）2014年发表于《Annals of Mathematics》的论文\"Bounded Gaps Between Primes\"中，核心突破在于证明了存在某个常数 $C \\leq 7 \\times 10^7$，使得存在无穷多对素数 $p, p'$ 满足 $|p - p'| \\leq C$。",
+   "Maynard（2015）和Polymath项目正是在这一方向上取得了后续突破，将常数推进到 $246$（在Elliott-Halberstam猜想下）。",
+   "5.1 证据链的总览：从素数间隙到可接受元组 整篇论文的终极目标是证明如下定理： 定理 1（Zhang, 2014, Theorem 1）：存在正整数 $H_0 \\leq 70\\,000\\,000$，使得存在无穷多对相邻素数 $p_n$ 与 $p_{n+1}$ 满足 $p_{n+1} - p_n \\leq H_0$。",
+   "GPY 在 2009 年的论文中计算得到 $\\rho_2(4/7) \\approx 1.7$，$\\rho_3(16/31) \\approx 2.4$ 等数值，但关键的限制在于：当 $k$ 增大时，$\\rho_k(\\theta)$ 要达到正值所需的 $\\theta$ 范围受到 Bombieri–Vinogradov 定理可容许的模的均匀分布范围的制约。",
+   "这个问题看似简单，实则困扰了数学界一个多世纪，直到张益唐在 2013 年才首次给出有限答案。",
+   "1914 年，挪威数学家 Viggo Brun 取得了第一个定量突破。",
+   "塞尔伯格（Selberg）在 1950 年代发展了线性筛法，它在处理素数计数问题时非常有效，但存在一个根本性的盲区：线性筛法无法区分素数与两个素数之积。",
+   "1.3 上一代方法的具体瓶颈：从 Brun 到 GPY Brun 的筛法之后，数学家们发展了更强大的工具：GPY 方法（Goldston-Pintz-Yıldırım，2005 年）。",
+   "1.4 为什么此时必须换语言 到 2013 年之前，所有已知方法都面临同一个根本困境：要么使用筛法但被奇偶性问题卡住，要么使用 GPY 框架但无法得到常数上界。",
+   "2014年7月，Polymath8a项目通过优化 $k$ 的选取（取 $k = 1{,}054{,}411$，$m = 50$）和更精细的数值计算，将常数改进为 $C = 4{,}680{,}000$。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-maynard-2015",
+  "claims": [
+   "两者几乎同时（2013-2014年）发展了多维筛法的思想，但技术路线有显著差异。",
+   "1920 年，Brun 利用这种筛法证明了 $$\\liminf_{n \\to \\infty}(p_{n+1} - p_n) \\leq C_0$$ 其中 $C_0$ 是一个有限常数。",
+   "这正是 Maynard 在 2014-2015 年间完成的突破：他将 Selberg 筛法推广到 $k$ 维单纯形上，构造了一组多元光滑权函数，将筛法效率的最大化归结为一个可精确分析的变分问题，最终在 $k=5$ 时得到了 $\\liminf_{n \\to \\infty}(p_{n+1} - p_n) \\leq 600$，将有限上界从 Polymath 8b 的七千万压缩到了六百，实现了约五个数量级的飞跃。",
+   "从学术认可来看，Maynard 因其多维筛法的工作获得了 2016 年 SASTRA Ramanujan 奖和 2022 年 Future of Science 奖（数学类），这些荣誉确认了其工作作为 21 世纪筛法理论最重要突破之一的地位。",
+   "具体而言，存在一个临界分布水平 $\\alpha_c$，当 $\\alpha 综合而言，James Maynard 在 2015 年发表于 Annals of Mathematics 的论文中，发展了一种全新的多维 Selberg 筛法，证明了 $\\liminf_{n \\to \\infty}(p_{n+1} - p_n) \\leq 600$。",
+   "1919 年，Brun 在证明\"素数倒数之和发散但收敛速度极慢\"（$\\sum_{p \\leq N} 1/p \\sim \\log\\log N$）的过程中，发展了一种组合筛法，后来被称为 Brun 纯筛法（Brun's pure sieve）或 Brun 筛法。",
+   "1.3 GPY 方法：突破与未竟 2005 年，Goldston、Pintz 和 Yildirim（GPY）发展了一种全新的方法，其核心创新在于不再试图证明 $\\mathcal{H}$ 中有固定多个素数，而是研究素数计数函数的波动。",
+   "GPY 方法在 2005-2009 年间经历了持续的改进。",
+   "2005 年的初始版本给出了比值 $0.1996$，随后 Goldston、Pintz、Yildirim 和 Ceperley 等人不断改进权函数的选取和筛法参数，到 2009 年将比值推进到 $0.249$。",
+   "1.5 Polymath 8b 与 Tao 的多维突破 2014 年初，Tao 在 Polymath 8b 项目中独立发展了一种新的多维筛法，首次给出了绝对有限上界。",
+   "二、核心思想与架构：把什么换成了什么 在 Maynard 2015 年的论文中，最核心的范式转变可以概括为一句话：将经典的一维 Selberg 筛法推广到 $k$ 维单纯形上的多元光滑权函数族。",
+   "GPY 方法（Goldston-Pintz-Yildirim, 2005-2009）虽然将间隙与素数平均间距之比压到了 $0.249$，但其本质仍是在一维框架内操作。",
+   "6.4 技术影响与后续工作 Maynard 2015 年的工作在三个层面对数论产生了深远影响。",
+   "一维筛法的误差项与主项之比无法在绝对尺度上给出有限常数，而多维框架通过增加\"自由度\"（即单纯形上的维数 $k$），使得主项获得超线性增长。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-geometrization-2021",
+  "claims": [
+   "然而，从 Langlands 在 1960 年代提出这一猜想到 Fargues–Scholze 在 2021 年给出几何化纲领，整整六十年的努力始终面临一个根本性困难：经典方法依赖迹公式与整体–局部比较策略，缺乏对 LLC 本身的内在几何理解。",
+   "Harris–Taylor (2001) 和 Henniart (2000) 独立证明了 $\\mathrm{GL}_n$ 的局部 Langlands–Jacquet–Langlands 对应。",
+   "Scholze (2013) 后来利用完美空间理论给出了一个更简洁的证明，通过局部 Shimura 簇（即 Hodge–Tate 周期域）的几何直接构造了对应。",
+   "Lafforgue (2002) 利用函数域 $X$ 上的模栈 $\\mathrm{Bun}_G$（即 $G$-主丛的模叠）证明了整体 Langlands 对应。",
+   "Kottwitz (1984, 1997) 引入了集合 $B(G)$——$G$ 在 $E$ 上的 $\\sigma$-共轭类的集合——作为局部 LLC 中参数化的基础。",
+   "这一构造的严格性由 Fontaine 与 Fargues 在 2010 年代的前期工作中建立，Fargues–Scholze 论文继承了这一基础，但将其提升到 v-拓扑上同调的层面来使用。",
+   "Fargues 在 2015 年的早期工作中首次提出了在 $\\mathrm{Bun}_G$ 上利用 Hecke 轨道表述 LLC 的想法。",
+   "这一策略在整体上由 Arthur (2013) 通过椭圆迹公式的精细稳定化基本完成，但在局部层面，从迹公式反推 LLC 的双射性质面临严重的技术障碍。",
+   "第三，Fargues (2015) 曾尝试在 $\\mathrm{Bun}_G$ 上直接定义 Hecke 范畴，但缺乏一个合适的\"系数曲线\"来编码 $p$-进 Hodge–Tate 信息，导致框架不完整。",
+   "Fargues–Scholze 的几何化纲领之所以在 2021 年成为可能，依赖于三个此前十年内成熟的技术基础。",
+   "第一，Scholze 的完美空间理论 (perfectoid spaces, 2012) 提供了 Fargues–Fontaine 曲线的严格几何模型，使得 $p$-进 Hodge–Tate 序列可以被几何化为一个完美空间上的层论问题。",
+   "第三，Scholze 的液体向量空间理论 (liquid vector spaces, 2022) 为处理 $p$-进拓扑向量空间提供了与派生几何兼容的语言，解决了\"在什么范畴上工作\"这一基础性问题。",
+   "这一整套架构在 2015 年之前是不可想象的，因为它需要的几何输入（Fargues–Fontaine 曲线的完美空间结构）和代数工具（派生几何与液体向量空间）在当时均不存在或不成熟。",
+   "继承自 Fargues (2015) 的部分。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-modularity-iq-2023",
+  "claims": [
+   "当 $K = \\mathbb{Q}$ 时，这正是 Wiles 在 1995 年为证明费马大定理所建立的核心定理的推广形式。",
+   "Caraiani–Newton (2023) 的工作正是针对虚二次域这一具体而重要的情形，突破了此前方法的核心瓶颈。",
+   "Taylor–Wiles 方法在 $K = \\mathbb{Q}$ 上的成功可以追溯到 Wiles (1995) 的开创性工作。",
+   "Caraiani–Newton (2023) 的核心贡献正是通过发展新的 patching 策略来绕过上述困难。",
+   "在 $K$ 上考虑椭圆曲线 $$E: y^2 + y = x^3 - x$$ 这是一条具有复乘（CM）的椭圆曲线，其 $j$-不变量为 $j(E) = \\frac{8000}{-375 + 1728 \\cdot 0} = \\frac{8000}{-375}$ 经计算得 $j(E) = 0$（实际上对应 $b_2 = 0, b_4 = -1, b_6 = 0$ 的情形，曲线具有自同构群阶 $6$）。",
+   "**继承自 Newton–Thorne (2019) 的部分：** 潜在自守性(potential automorphy)的概念与归约策略——即先证明 Galois 表示在某个有限扩张上是自守的，再通过下降论证推出原域上的自守性——在 Newton–Thorne 的系统中已经成熟。",
+   "六、创新、局限、影响与三问自测 6.1 核心创新 Caraiani 与 Newton (2023) 的工作在模性提升领域实现了三项根本性突破。",
+   "6.6 总结性评价 Caraiani 与 Newton (2023) 的工作代表了模性提升领域自 Taylor–Wiles 方法诞生以来最重要的技术突破之一。",
+   "该方法的核心策略是构造一个从 Hecke 代数 $\\mathbb{T}$ 到 Galois 变形环 $R_{\\bar{\\rho}}$ 的满射，然后通过比较两侧的\"维数\"（更精确地说，是比较两侧作为模的空间的某种度量）来证明这个映射是同构。",
+   "Wiles 的核心论证包含以下关键步骤：首先，建立 Galois 变形环 $R_{\\bar{\\rho}}$ 与 Hecke 代数 $\\mathbb{T}$ 之间的自然映射 $\\phi: R_{\\bar{\\rho}} \\to \\mathbb{T}$；其次，证明这个映射是满射（利用 Taylor–Wiles 的辅助素理想构造）；最后，通过计算两侧的\"切空间维数\"来证明 $\\phi$ 也是单射。",
+   "Taylor–Wiles 引入辅助素理想 $Q_1, \\ldots, Q_q$ 的目的是\"扩大\"变形问题的自由度，使得 patching 论证中的维数计数恰好匹配。",
+   "经典方法中，正是通过实嵌入将全局上同调群归约到实位点处的局部计算，从而获得维数匹配的精确控制。",
+   "他们的方法不再依赖实嵌入来执行上同调消失论证，而是通过以下创新手段实现了虚二次域上的维数匹配：利用 $p$-adic Hodge 理论在复位点处的信息替代实位点的经典贡献；引入新的辅助数据结构来调整变形环的自由度；以及建立 Hecke 代数与变形环之间的新型比较同构。",
+   "Caraiani–Newton 通过在变形条件中引入 Steinberg 条件或适当的最小化条件(minimality)，使得修正后的维数公式能够与 Hecke 代数的 Krull 维数精确匹配。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-andre-oort-2021",
+  "claims": [
+   "这一观察在 1990 年代被 Francisco André 和 Bruno Edixhoven 分别独立地提炼为猜想的形式。",
+   "Yafaev 在 2006 年前后给出了一个基于 Galois 等值定理（Galois equidistribution theorem）的完整证明框架，其核心输入是如下 Galois 轨道下界： 定量 André-Oort 的关键估计。",
+   "6. 小结：范式转换的必要性 综合以上分析，到 2020 年前后，André-Oort 猜想的定量版本面临三重瓶颈：等分布方法的误差项不可控、算术交叉理论的下界类型太弱、显式构造方法的适用范围太窄。",
+   "Binyamini-Schmidt-Yafaev (2021) 的贡献正是在于打破了这一框架限制，将 Pila-Wilkie o-minimal 计数定理系统性地引入 Galois 轨道下界问题，建立了从模型论到算术几何的新桥梁，为 André-Oort 猜想的定量理解开辟了全新的技术路线。",
+   "所幸对 Siegel 模空间，Ax-Lindemann 猜想的完整证明已由 Klingler-Moizard（2019）及 Tsimerman 等人完成，因此本例中的计算是严格的。",
+   "6.7 一句话总结 Binyamini-Schmidt-Yafaev (2021) 为 Shimura 簇上特殊点的伽罗瓦轨道建立了多项式型下界 $|\\mathrm{Gal} \\cdot P| \\geq c(S) \\cdot H(P)^{\\delta(S)-\\varepsilon}$，其核心方法是将 Pila-Wilkie o-minimal 计数定理与 Galois 等值定理结合：先在 o-minimal 参数化下限制有理点计数上界，再通过高度-轨道对偶将上界翻转为下界。",
+   "对于 $A_g$，Ax-Lindemann 已由 Klingler（2017）和 Tsimerman（2018，针对 $A_2$）证明。",
+   "目前已被证明的情形包括：Siegel 模空间（Klingler, 2017）、紧 Hermitian 对称域的情形（Bakker-Tsimerman, 2019 的预印本主张）。",
+   "对 $A_2$，Bakker-Tsimerman（2018）与 Klingler-Moizard 已验证了此条件。",
+   "六、创新、局限、影响与三问自测 本节对 Binyamini-Schmidt-Yafaev (2021) 论文进行综合评价，梳理其核心创新点、方法局限、对后续研究的影响，并通过三问自测检验对关键机制的理解深度。",
+   "每一步近似都引入不可控的误差，这些误差在维数增大时累积放大。",
+   "与猜想的最优指数（如由类数公式预测的 $\\delta \\sim 1/\\dim S$）之间可能存在差距。",
+   "Pila-Wilkie 定理给出：在 o-minimal 结构 $\\mathbb{R}_{\\mathrm{an},\\exp}$ 中，参数空间内高度不超过 $T$ 的有理点（排除正维数半代数子簇后）个数至多为 $$N(T) \\leq c_0 \\cdot T^{\\varepsilon}$$ 取 $\\varepsilon = 0.01$，$T = H(P) \\approx 6.91$，则 $T^{0.01} = 6.91^{0.01} \\approx 1.0195$。",
+   "论文的主定理在更高维 Shimura 簇上的优势更为明显：例如对 $A_5$（维数 15），$\\delta(A_5)$ 可能大于 1，此时轨道下界随 $H(P)$ 增长更快，而经典类数方法仅给出 $D^{1/2-\\varepsilon}$ 型估计。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-duffin-schaeffer-2020",
+  "claims": [
+   "一、Khinchin 定理与 Duffin–Schaeffer 猜想的机制对照 Khinchin 定理（1924）处理的是无互素约束的经典设置。",
+   "一、Khinchin 定理与 Duffin–Schaeffer 猜想的机制差异 Khinchin 定理（1924）处理的是无约束有理逼近：对任意分母 $q$，所有分子 $p\\in\\{0,1,\\ldots,q\\}$ 均允许使用。",
+   "1. Borel–Khinchin 定理：无约束的基准情形 度量丢番图逼近的起点是 Borel 于 1921 年建立的定理。",
+   "具体地，若 $\\sum_q \\psi(q) = \\infty$，则 $|E(\\psi)| = 1$；若 $\\sum_q \\psi(q) 1924 年，Khinchin 将这一结果推广为更精确的形式，即著名的 Khinchin 定理。",
+   "2. 互素约束的引入与 Duffin–Schaeffer 猜想 1941 年，Duffin 与 Schaeffer 提出了一个看似微小的修改：要求逼近所用的分数 $p/q$ 必须是既约的，即 $\\gcd(p, q) = 1$。",
+   "Harsanyi 在 1930 年代证明了分母取素数时的特殊情形。",
+   "6. 为什么此时必须换语言 Koukoulopoulos 与 Maynard 在 2020 年的突破之所以成为可能，关键在于他们引入了一个全新的数学语言：图论。",
+   "Duffin 与 Schaeffer 在 1941 年提出了一个看似微小的推广：将求和条件从 $\\sum \\psi(q)$ 弱化为 $\\sum \\phi(q)\\psi(q)$，其中 $\\phi$ 是 Euler phi 函数。",
+   "Khinchin 在 1924 年证明了以下结果：若 $\\sum_{q=1}^{\\infty} \\psi(q) = \\infty$，则对勒贝格几乎处处的 $x \\in [0,1)$，不等式 $|x - p/q| Khinchin 定理的证明本质上依赖于第二 Borel–Cantelli 引理，其核心是独立性假设。",
+   "Duffin 与 Schaeffer 在 1941 年提出了更精确的猜想：将分子限制为与分母互素的整数。",
+   "回答：当发散条件 $\\sum \\phi(q)\\psi(q) 6.6 一句话总结 Koukoulopoulos 与 Maynard 在 2020 年的论文中通过引入 GCD 图这一组合工具，将 Duffin–Schaeffer 猜想中互素约束带来的算术依赖问题转化为图论中连通分量的规模估计，再结合大筛法不等式与 Fourier 分析完成测度下界的建立，从而彻底证明了这一悬而未决近八十年的度量丢番图逼近核心猜想，开创了组合数论与解析数论深度融合解决经典难题的新范式。",
+   "第三类是 Vaaler 在 1960 年代利用 Selberg 筛法给出的部分结果。",
+   "事实上，2021 年 Patel 等人的后续工作已经开始研究非单调情形，但完整的推广尚未完成。",
+   "这个问题的研究起源可以追溯到 19 世纪末 Dirichlet 逼近定理与 Borel 对正规数的度量刻画。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-analysis-situs-1895",
+  "claims": [
+   "Poincaré 对偶性猜想的后继发展尤为壮观：Alexander 对偶（1930s）将其推广到正则复形，Verdier 对偶（1966）在导出范畴层面建立了最一般的对偶形式，而 Poincaré-Lefschetz 对偶在流形分类中至今仍是核心工具。",
+   "Poincaré 猜想本身驱动了 20 世纪几何拓扑的全部进展：从 Birman、Haken 在三维情形的工作，到 Freedman 对四维拓扑 Poincaré 猜想的证明（1982），再到 Perelman 利用 Ricci 流证明三维光滑 Poincaré 猜想（2003），整个研究脉络都可以追溯到 Poincaré 1995 年提出的那一个问题。",
+   "在高维（$n \\geq 5$）情形，Smale 于 1957 年证明了 $S^3$ 版本的推广（$h$-cobordism 定理），而 Kervaire 和 Milnor 在 1963 年构造了 11 维的反例，表明高维 Poincaré 猜想在 $n \\geq 5$ 时不成立（对光滑范畴）。",
+   "Riemann 在研究黎曼曲面的多连通性时引入了\"连接数\"（Anzahl der Durchschnitte）的概念，后来被他的学生 Betti 在 1871 年推广为 $n$ 维流形的 Betti 数。",
+   "事实上，庞加莱在 1895 年论文的开篇就明确提出了问题：给定一个由有限单纯形拼合而成的空间 $X$，如何定义一组在连续变形下不变的整数，使得不同拓扑类型的空间可以被区分？",
+   "Listing 在 1847 年引入\"Vorspann\"（连通数）概念时已经隐含了对空间洞的计数；Riemann 在 1857 年关于 Riemann 面的论文中引入了 Betti 数（他称为\"连接数\"），用来区分亏格不同的曲面。",
+   "最后，庞加莱本人对对偶定理的原始证明存在缺口——他在 1895 年论文的\"Complément à l'Analysis Situs\"中承认了这一点，并给出了修正方案。",
+   "在 Poincaré 之前，Listing 于 1847 年引入了\"位置分析\"（Analysis Situs）这一名称，Riemann 在研究多连通区域时使用了 Betti 数的概念，但两人均未建立一套系统化的从空间到代数的翻译机制。",
+   "对于非单纯可剖分的空间——如某些无穷维函数空间、不可度量的拓扑空间、或含有\"病态\"点集的空间——需要引入奇异同调（singular homology，由 Eilenberg 于 1952 年系统建立）或 Čech 同调（由 Čech 于 1932 年提出）来替代。",
+   "Poincaré 在 1895 年论文中对对偶定理的论证存在拓扑学严格性上的缺口——他对\"正则邻域\"的存在性假设了未被明确陈述的条件。",
+   "Poincaré 原始猜想（$H_1(M^3) = 0$ 蕴含 $M^3 \\cong S^3$）在三维情形由 Perelman 于 2003 年证明。",
+   "但对三维及以上流形，同调群不足以完全分类：四维中存在具有相同同调群但不同伦型的闭流形（如 $S^2 \\times S^2$ 与某些非平凡 $S^2$-丛），三维 Poincaré 猜想的证明（Perelman 2003）恰恰说明了仅凭同调群条件 $H_1 = 0$ 不足以推出同胚于球面——还需要额外的几何分析工具（Ricci 流）。",
+   "十九世纪中叶，Listing 在 1847 年的 Vorstellungen in der Analysis Situs 中首次使用\"Analysis Situs\"这一术语，指代对空间各部分之间位置关系的定性研究。",
+   "黎曼在 1857 年关于阿贝尔函数的开创性工作中，已经揭示了曲面的拓扑性质（亏格）如何决定其上全纯函数的整体行为。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-milnor-1956",
+  "claims": [
+   "值得注意的是，Milnor 1956 年的工作不依赖于 Smale 的 h-配边定理（1961），后者在时间上晚于本文。",
+   "直接影响二：Smale h-配边定理（1961）与高维 Poincaré 猜想。",
+   "四维的特殊性源于 Donaldson（1983）和 Seiberg–Witten 理论（1994）的发展，但这些都晚于 Milnor 1956 的工作。",
+   "二、核心思想与架构：把什么换成了什么 Milnor 1956 年的论文之所以成为微分拓扑的分水岭，不仅在于它给出了一个异种 7 维球面的显式构造，更在于它建立了一套三层替换的方法论：把一个看似无从下手的抽象光滑结构问题，逐步转化为可以用纸笔验证的代数与数论计算。",
+   "Milnor 1956 年的论文证明了 $\\Theta_7$（7 维定向同伦球面在连通和下的群）是非平凡的，即存在至少一个异种 7 球面。",
+   "Milnor 1956 证明了高维（7 维）存在异种球面，但四维的情况更加复杂。",
+   "一、问题史与上一代方法的瓶颈 1. 光滑结构唯一性问题：从 Poincaré 到四维的未解之谜 微分拓扑学中最根本的问题之一，可以追溯到 Poincaré 在 1904 年提出的猜想。",
+   "Poincaré 注意到，一个紧致 $n$ 维流形如果与 $n$ 维球面 $S^n$ 具有相同的同调群——即所有约化同调群 $\\tilde{H}_i(M^n) = 0$（$0 但 Poincaré 原始猜想在 1956 年之后被证明是错误的。",
+   "Milnor 1956 年的论文正是第一个显式构造了与 $S^7$ 同胚但不同胚（更准确地说，不同微分同胚）的流形，从而证明了 Poincaré 猜想在光滑范畴中的否定回答。",
+   "四维情形 $\\Theta_4$ 的情况最为特殊：已知任何同伦 $S^4$ 如果允许光滑结构，则它同胚于 $S^4$（Freedman 1982 在拓扑范畴中证明了这一点），但光滑四维 Poincaré 猜想至今未解决——即是否存在 $S^4$ 上不可数多种光滑结构，这仍是开放问题。",
+   "$\\Theta_1 = \\Theta_2 = \\Theta_3 = 0$，这些结果分别来自经典的一维、二维分类定理和 Moise（1952）的三维工作。",
+   "Milnor 1956 年的论文正是抓住了这个\"最低非平凡维度\"，用精巧的构造和全新的不变量，第一次证明了异种光滑结构的存在。",
+   "Milnor 1956 年的论文证明了 $\\Theta_7 \\neq 0$，即 $S^7$ 上存在异种光滑结构。",
+   "1952 年 Moise 解决了三维 Poincaré 猜想；1953 年 Serre 用法同伦群和谱序列 revolutionized 了同伦论；1954 年 Atiyah–Singer 指标定理的雏形开始酝酿；1957 年 Adams 开始 spectral sequence 在球面问题上的应用（最终导致 1960 年的平行化球面定理）。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-smale-1961",
+  "claims": [
+   "最后是 Whitehead 定理（1949）：单连通空间的同伦等价可以通过有限次初等 Whitehead 操作（展开、坍缩、交换）来实现。",
+   "这一\"差一维\"（one dimension short）的现象是四维拓扑学根本性困难的技术根源，直到 1982 年 Michael Freedman 才用完全不同的方法（拓扑范畴中的无穷位操作与 Casson handle 理论）解决了四维拓扑庞加莱猜想，而四维光滑庞加莱猜想至今仍是 open problem。",
+   "Freedman 在 1982 年对维数 4 拓扑庞加莱猜想的证明正是采用了拓扑范畴的方法（使用万有覆盖与交叠盘技术），完全绕过了光滑手术。",
+   "Freedman 在 1982 年通过拓扑范畴（而非光滑手术）的方法，利用万有覆盖空间的特殊结构解决了维数 4 的拓扑庞加莱猜想，但维数 4 的光滑庞加莱猜想至今未解。",
+   "最终结论：Smale 的 h-协边定理在 $n \\geq 5$ 时给出了广义庞加莱猜想的完整证明，而 $n = 4$ 的失效不是技术修补可以解决的——它是 Whitney trick 的维数本质障碍，直到 1982 年 Freedman 用完全不同的拓扑范畴方法才解决了 4 维拓扑庞加莱猜想，4 维光滑庞加莱猜想至今仍是未解之谜。",
+   "Freedman 在 1982 年解决了维数 4 的拓扑庞加莱猜想，但光滑版本仍是千禧年问题之外的最大开放问题之一。",
+   "维数 3 的庞加莱猜想直到 2003 年才由 Perelman 利用 Ricci 流方法独立解决，其技术路径与 Smale 完全不同。",
+   "Freedman 1982 年的工作虽然解决了维数 4 的拓扑庞加莱猜想，但其方法（利用判别曲面与交点形式）与 Smale 的手术理论完全不同。",
+   "这一结果将庞加莱猜想彻底归约为维数 3 和维数 4 两个情形，其中维数 3 由 Perelman 于 2003 年利用 Ricci 流解决，维数 4 的拓扑版本由 Freedman 于 1982 年解决，而维数 4 的光滑版本至今仍是 open problem。",
+   "一、问题史与上一代方法的瓶颈 庞加莱猜想（Poincaré Conjecture）的原始表述来自 Henri Poincaré 于 1904 年发表的一篇分析学拓扑奠基性论文中的第六补充。",
+   "1925 年，Cornelius Radó 利用曲面的可三角化定理证明：任何与 $S^2$ 同伦等价的闭曲面必同胚于 $S^2$。",
+   "Hass Whitney 在 1930 至 1940 年代建立了浸入与嵌入的基本维数条件。",
+   "John Milnor 在 1956 年发现了例外光滑结构：他在 $S^7$ 上构造了第一个非平凡的微分结构（即 $S^7$ 上存在与标准光滑结构不相同滑结构），这一发现表明高维球面的光滑结构问题比预想的丰富得多。",
+   "首先是横截性定理（Thom, 1957）：任何连续映射可以通过小的同痕变为横截于给定子流形的浸入映射。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-atiyah-singer-1968",
+  "claims": [
+   "Donaldson（1983）与 Seiberg–Witten 理论（1994）等后继工作则将指标定理应用于 4 维流形的光滑结构问题，展示了这一经典定理的持久生命力。",
+   "4.6 与论文定理的对照 回顾 Atiyah–Singer 论文（1968）的核心定理：对于紧流形 $M$ 上的椭圆算子 $D: \\Gamma(E) \\to \\Gamma(F)$，解析指标等于拓扑指标： $$\\mathrm{ind}(D) = \\mathrm{ind}_{\\mathrm{top}}(D)$$ 在我们的三个例子中： 例 1（$S^2$ 上的 de Rham 算子）：解析指标 $\\mathrm{ind}(d + d^*) = 2$，拓扑指标通过 Euler 类计算为 $\\chi(S^2) = 2$。",
+   "Atiyah、Patodi 与 Singer 在后续工作（1975）中发展了带边流形的指标理论，引入了椭圆边界条件的概念。",
+   "Atiyah–Patodi–Singer 的带边指标定理、Fedosov–Gilkey–Patodi 的局部指标公式、Witten 的物理方法证明（1982 年）等，都是在本文基础上的重要扩展。",
+   "这个等式在 1840 年由 Gauss 猜想、由 Bonnet 局部证明，最终由 Lipschitz 在整体上完成严格论证。",
+   "Gauss–Bonnet 定理揭示了曲率的局部几何量在积分后具有拓扑刚性，这一思想后来被 Chern 在 1944 年推广到高维，建立了 Chern–Gauss–Bonnet 定理：对于 $2n$ 维紧致黎曼流形，Pfaffian 形式的积分等于 Euler 示性数。",
+   "1954 年，F. Hirzebruch 证明了高维版本的 Riemann–Roch 定理（Hirzebruch–Riemann–Roch 定理）。",
+   "第一，Atiyah 与 Singer 本人在 1961 年证明了指标问题在拓扑意义上的一个关键性质：指标是算子符号的同伦不变量。",
+   "第二，M. F. Atiyah 在 1961 年证明了对于 de Rham 复形（$D = d + d^*$），解析指标等于 Euler 示性数，从而在椭圆算子框架下恢复了 Gauss–Bonnet–Chern 定理。",
+   "1968 年发表的本文（系列 I）正是将这一框架系统化的集大成之作，它将此前所有分散的经典指标定理统一为一个定理的特殊情形，并为后续一般情形的完全证明奠定了几何与分析的双重基础。",
+   "正如 Hirzebruch 本人在 1958 年的演讲中所言，Riemann–Roch 定理\"暗示了一个比它自身更深刻的原理\"，但这个原理的确切表述与证明，要等到 Atiyah–Singer 指标定理的完成。",
+   "从碎片化的经典公式到统一的指标定理，数学界等待了将近一个世纪——从 Riemann 1857 年的原始公式到 Atiyah–Singer 1963 年的完全解决，中间经历了配边理论、$K$-理论、伪微分算子与热核方法等一系列革命性工具的酝酿与成熟。",
+   "总结而言，Atiyah–Singer 1968 年本文的证据链是完整的：从 Fredholm 框架出发，经同伦不变性、K-理论拓扑指标定义、解析与拓扑指标的等式证明，最终通过多个经典特例的交叉验证确认了定理的正确性。",
+   "Atiyah 因此获得 2004 年 Abel 奖，与 Singer 共同获得 1983 年 Wolf 奖。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-freedman-1982",
+  "claims": [
+   "Donaldson 定理（1983）证明：若 $M^4$ 是闭单连通光滑四维流形，其交形式偶定（即 $H_2(M;\\mathbb{Z})$ 上所有元素的自交数均为偶数），则交形式同构于某个 $nE_8$ 的直和（$n$ 为正整数）。",
+   "光滑范畴中的四维流形分类远比这复杂：Donaldson 定理（1983）表明光滑流形的交形式受到强烈限制，而 Seiberg-Witten 理论（1994）进一步揭示了光滑结构的丰富性。",
+   "6.4 技术影响与后续工作 Freedman 的工作对后续几何拓扑产生了深远影响，形成了三条主要的影响链： 第一条链：Donaldson 理论（1983）。",
+   "第二条链：Seiberg-Witten 理论（1994）。",
+   "三维的情形更为复杂，但 Thurston 在 1970 至 1980 年代发展了双曲几何结构理论，最终由 Perelman 在 2002 至 2003 年完成几何化猜想的证明，从而给出闭三维流形的完整分类框架。",
+   "Smale 在 1961 至 1963 年利用这一框架证明了 $n \\geq 5$ 时的庞加莱猜想：任何闭单连通 $n$ 维流形若其同调群与 $S^n$ 相同，则同胚于 $S^n$。",
+   "Rochlin 在 1952 年证明了一个关键结果：闭单连通光滑四维流形的签名字段 $\\sigma(M)$ 是 $16$ 的倍数，即 $$\\sigma(M) \\equiv 0 \\pmod{16}.$$ 这一结果排除了签名字段为 $\\pm 1, \\pm 2, \\ldots, \\pm 15$ 的光滑四维流形的存在。",
+   "Rochlin 定理的证明使用了 Rokhlin 在 1958 年发展的维度技巧，后来被 Atiyah-Patodi-Singer 指标定理重新证明。",
+   "1.4 Freedman 之前的具体瓶颈 Freedman 1982 年之前，四维流形理论面临以下具体瓶颈： 瓶颈一：庞加莱猜想的四维情形未解。",
+   "Smale（1961）证明了 $n \\geq 5$ 维的庞加莱猜想，Wall 完成了 $n=4$ 维的手术理论框架但发现障碍无法消除。",
+   "Kirby 和 Siebenmann 在 1969 年发展了高维流形的三角化理论，证明了四维流形的三角化障碍位于 $H^4(M; \\mathbb{Z}/2) \\cong \\mathbb{Z}/2$ 中。",
+   "Quinn 在 1980 年代初期发展了拓扑流形的手术理论框架，特别是证明了拓扑横截性在满足某些条件时成立。",
+   "正是这种整合能力——将 Quinn 的拓扑手术框架、Kirby-Siebenmann 的三角化理论、以及 Freedman 自己独创的手柄构造熔于一炉——使得 1982 年的论文成为四维拓扑的分水岭，将一个困扰数学界数十年的开放问题转化为已解决的定理，同时也为后续的光滑四维流形研究（Donaldson、Seiberg-Witten）确立了明确的对照基准：拓扑分类已经完备，光滑分类的鸿沟究竟在哪里？",
+   "更精确地说，Freedman 证明了以下关键定理： 定理（Freedman, 1982, Casson 手柄定理）：每个 Casson 手柄 $C$ 的边界 $\\partial C$ 同胚于 $S^1 \\times D^2$。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-donaldson-1983",
+  "claims": [
+   "具体困难在于：（a）模空间的紧化行为——Uhlenbeck 紧性定理（1982）表明 ASD 联络序列可能收敛到带奇点的极限，模空间不是紧的；（b）可约联络的存在——当联络可约时（即其结构群约化为子群），模空间在该点附近具有奇异性，维数公式失效；（c）横截性——对于一般度量，模空间可能不是光滑流形，需要更精细的分析。",
+   "Donaldson 本人后来（1990年代）利用 $b_2^+ = 1$ 的情形证明了其他结果，但其方法论与 $b_2^+ \\geq 2$ 的情形有本质区别。",
+   "这一失效不是技术性的，而是结构性的：$b_2^+ = 1$ 的流形（如 $\\mathbb{CP}^2$、$S^2 \\times S^2$）需要 Seiberg-Witten 理论（1994 年）来处理，后者利用单调方程 $F_A^+ = (\\sigma \\otimes \\psi)^+$ 的解空间，其维数公式更简单且在 $b_2^+ = 1$ 时仍然有效。",
+   "这一情形后来由 Witten 的 Seiberg-Witten 理论（1994）替代处理。",
+   "度规依赖性问题直到 Kronheimer-Mrowka 的系列工作（1994-2011）才得到彻底解决，他们通过发展\"S^1-等变横截性\"技术完成了这一论证。",
+   "这一计算困难性直到 Kronheimer-Mrowka 发展了谱序列方法（2011-2020）后才部分克服。",
+   "他证明了以下定理： 定理（Freedman, 1982）：设 $X$ 是闭单连通拓扑四维流形，其交截形式同构于偶 unimodular 二次型。",
+   "Donaldson 在 1983 年论文中给出的核心定理回答了这一问题的一个关键方面。",
+   "其结论可以表述为： 定理（Donaldson, 1983）：设 $X$ 是闭单连通光滑定向四维流形，满足 $b_2^+(X) \\geq 2$。",
+   "他们证明了以下关键结果： 定理（Atiyah-Hitchin-Singer, 1978）：设 $X$ 是闭四维 Riemann 流形，$P$ 是结构群为 $G$ 的主丛。",
+   "例如，Freedman (1982) 构造了 $E_8$-流形，其交截形式为 $E_8$ 格子，拓扑上存在但光滑上不存在，而经典不变量对此完全沉默。",
+   "更精确地，Donaldson 证明了以下定理： 定理（Donaldson 1983）。",
+   "原始论文中，Donaldson 通过 Sard 定理论证 generic 度量的存在性，但完整的泛环横截性（transversality）证明需要 Fredholm 理论与 Baire 范畴论证的精细配合，论文中这一部分的处理存在技术缺口，后续由 Feehan-Tyurin（2004）与 Li-Liu（2005）独立补全。",
+   "4.6 Donaldson 定理的精确陈述与数值验证 Donaldson 在论文中的核心定理可以如下表述（简化版）： **定理（Donaldson 1983）**：设 $X$ 是闭单连通光滑四维流形，$b_2^+ \\geq 2$。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-agol-2013",
+  "claims": [
+   "虽然后续 Wise 的专著（2012 年）部分弥补了这一不足，但某些技术细节仍需读者具备 cubulation 理论的专门知识。",
+   "2. Poincare 猜想到 Thurston 几何化：问题域的扩展 Thurston 在 1970 年代末至 1980 年代初提出了几何化猜想（Geometrization Conjecture），将三维流形的分类问题推向了新的高度。",
+   "Perelman 于 2002 至 2003 年通过证明 Hamilton 的里奇流（Ricci flow）with surgery 方案，完整地证明了 Thurston 几何化猜想。",
+   "这就产生了以下关键性的追问： 3. 虚拟 Haken 猜想的精确表述与历史渊源 Thurston 在 1970 年代末至 1980 年代初提出了一个更深刻的猜想，后来被称为虚拟 Haken 猜想（Virtual Haken Conjecture）。",
+   "其精确表述如下： 猜想（Thurston，约 1979）：每个闭的、可定向的、不可约的三维流形 $M$，若 $M$ 不是闭纤维化的 Seifert 流形，则 $M$ 的某个有限覆叠 $\\tilde{M} \\to M$ 是 Haken 流形。",
+   "方法三：Wise 的 cubulation 理论（部分结果） Daniel Wise 在 2000 年代发展了一套强大的 cubulation 理论，证明了某些三维流形群的 compact CAT(0) cube complex 上的 proper cocompact action 的存在性。",
+   "具体而言，Wise 的若干关键结果（如关于 hyperbolic cube complex 的 completion 和 specialness 的定理）在其专著《Nonpositively curved cube complexes》（2012 年出版）中仍为未发表状态或需要额外的技术假设。",
+   "Agol 在 2013 年的论文中明确指出，他的证明依赖于 Wise 的若干\"即将发表\"的结果，这在一定程度上限制了证明的完全自包含性。",
+   "这些步骤在 Agol 2012 年撰写论文时，部分仍处于\"即将发表\"状态。",
+   "具体而言，Wise 的专著《Nonpositively curved cube complexes》（2012 年由 European Mathematical Society 出版）中的某些定理（如关于 hyperbolic cube complex 的 specialness 的判定准则）在 Agol 论文发表时尚未以同行评审形式完整出版。",
+   "然后利用 Agol 本人关于 compact CAT(0) cube complex 的 virtual fibration 定理（该定理是 Agol 在 2013 年论文中的核心创新之一），证明 $\\pi_1(M)$ 是 virtually fibered 的。",
+   "Agol 证明了如下关键定理： 定理（Agol，2012）：每个闭双曲三维流形的 fundamental group 都是 virtually fibered 的。",
+   "这些结果在 Agol 2013 年发表时为未发表预印本或正在审稿中的论文，这限制了 Agol 证明的完全自包含性。",
+   "4.2 具体走查：Weeks 流形 Weeks 流形（Weeks manifold）是由快照者 Weeks 在 1985 年构造的第一个闭双曲三维流形，也是体积最小的已知闭双曲流形之一。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-manolescu-2016",
+  "claims": [
+   "Kirby–Siebenmann 定理（1977）表明：一个闭拓扑流形 $M^n$（$n \\geq 5$）可三角剖分当且仅当其 Kirby–Siebenmann 类 $\\mathrm{KS}(M) = 0$。",
+   "在 Manolescu 之前，Floer 同调理论已经有若干变体——Instanton Floer 同调（1987）、Heegaard Floer 同调（Ozsváth–Szabó 2004）、以及 monopole Floer 同调（Kronheimer–Mrowka 1994 的框架）——但它们都缺乏足够的对称性来构造取值于偶数群（如 $\\mathbb{Z}/4$ 或 $\\mathbb{Z}$）的精细不变量。",
+   "Galewski–Stern 归约（1979/1980）。",
+   "Matumoto 归约（1978）。",
+   "Frøyshov 的 $h$-不变量（1999）取值于 $\\mathbb{Z}/2$ 或 $\\mathbb{Z}$（取决于设置），本质上是 Seiberg–Witten 方程有限维近似中的修正项（correction term），利用 $S^1$-等变结构的映射锥（mapping cone）来定义。",
+   "Galewski 和 Stern 在 1979/1980 年的工作中证明（也参见 Matumoto 1978 的独立工作）：三角剖分猜想在维数 $n \\geq 5$ 上为假，当且仅当不存在满足以下条件的同调球面 $Y$： $\\mu(Y) = 1$（Rokhlin 不变量为奇数）； $Y \\# Y$ 光滑地界定一个零调四维流形。",
+   "Manolescu 的主定理——不存在 Rokhlin 不变量为 1 的同调 3-球面 $Y$ 使得 $Y \\# Y$ 光滑地界定一个零调 4-流形——结合 Galewski–Stern（1979/1980）与 Matumoto（1978）的归约定理，直接推出：存在不可单纯剖分（non-triangulable）的拓扑流形，维数 $n \\geq 5$。",
+   "1924 年，Tibor Radó 证明了每个拓扑曲面（2-流形）都容许三角剖分。",
+   "Edwin Moise 在 1952 年发表了一篇里程碑式的论文 Triangulating 3-manifolds（Bulletin of the American Mathematical Society, 58, p.472），证明了每个闭的拓扑三维流形都容许唯一的（在某种意义下）单纯剖分。",
+   "Galewski 和 Stern 在论文 Classification of triangulations of a smooth manifold（Proceedings of the National Academy of Sciences, 77, pp.3802–3803, 1980）中证明了一个关键定理：高维三角剖分猜想等价于一个关于三维同调球面的问题。",
+   "具体来说，他们引入了 Rokhlin 不变量 $\\mu(Y) \\in \\mathbb{Z}/2$，定义如下：对于闭的、定向的三维流形 $Y$，其签名（signature）$\\sigma(Y)$ 是 8 的倍数（由 Rokhlin 1952 年的工作保证，当 $Y$ 有自旋结构时），Rokhlin 不变量定义为 $$\\mu(Y) = \\frac{\\sigma(W)}{8} \\mod 2$$ 其中 $W$ 是任何满足 $\\partial W = Y$ 的四维流形。",
+   "Matumoto 在论文 Non-triangulable manifolds in dimensions greater than 5（Topology, 17, pp.393–396, 1978）中独立地得到了类似但稍有不同的归约。",
+   "Seiberg–Witten 方程是四维规范理论中的核心方程，由 Edward Witten 在 1994 年引入以简化 Donaldson 理论。",
+   "Kim Froyshov 在 1990 年代后期引入了一个关键的修正项（correction term），记为 $h(Y, \\mathfrak{s})$，其中 $\\mathfrak{s}$ 是 spin$^c$ 结构。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-telescope-2023",
+  "claims": [
+   "在 1992 年前后，Douglas Ravenel 基于对低高度情形的计算经验，提出了一个影响深远的猜想，试图将 $K(n)$-局部范畴的结构归约为有限数据。",
+   "对高度 $n$，令 $T(n)$ 表示 type $n$ 有限谱的有限 wedge 的和（wedge sum），即满足 $K(m)_*(T(n)) = 0$（对所有 $m 在此背景下，Ravenel 望远镜猜想（Telescope Conjecture, TC）的精确陈述如下： 猜想（Ravenel, 1992）。",
+   "Hopkin 在 1998 年的工作中证明了色同伦不变性定理：对任意有限谱 $X$ 和高度 $n$，函子 $L_n^f$（有限化局部化）满足 $L_n^f(X) \\simeq L_n(X)$，即有限谱上的有限局部化与完全局部化一致。",
+   "总结而言，Ravenel 望远镜猜想被否定的历史意义在于：它揭示了 $K(n)$-局部范畴的真实结构比 Ravenel 在 1992 年基于低高度经验所设想的要复杂得多。",
+   "3.1 望远镜猜想的精确陈述 Ravenel 于 1992 年提出的望远镜猜想可以精确表述如下。",
+   "TC 自 1992 年提出以来，长期被色同伦论社区视为\"应当成立\"的结构性原则。",
+   "一、问题史与上一代方法的瓶颈 色同伦论（chromatic homotopy theory）的诞生根植于 1970 年代对稳定同伦群的深刻观察。",
+   "Ravenel 本人在其 1992 年的原始论文中主要依赖 Adams 谱序列和 $v_n$-自映射的周期性来思考 TC，而没有利用 K-理论的全局信息。",
+   "在框架层面，本文完全继承了 Ravenel (1992) 对 TC 的表述和 $\\mathrm{Sp}_{K(n)}$ 范畴的结构，以及 Hovey–Strickland (1994) 对高度 1 情形的完整理解。",
+   "在策略层面，本文继承了 Gross (2023) 早期工作中\"通过代数 K-理论寻找反例\"的总体思路，但将具体机制从 Tate 余调性改写为 Adams 自映射的 K-理论不变量。",
+   "这个相变的位置取决于素数 $p$，但核心机制是统一的：在足够大的高度 $n$ 处，Adams 自映射 $\\alpha$ 的 $d$ 次迭代（$d$ 与 $p$-典型群 $\\mathbb{G}_m$ 的指数相关）在 $K(n)$-局部范畴中的行为变得足够\"非平凡\"，使得可以构造 $K(n)$-局部谱 $$X = L_{K(n)}\\Sigma^{dV(1)}\\mathbb{S}/p$$ 其中 $V(1)$ 是第二次 Smith 谱（对应高度 1 的复配边谱），$d$ 是特定维数参数。",
+   "更精确地说，作者构造候选反例的核心公式为： $$L_{K(n)}\\Sigma^{dV(1)}\\mathbb{S}/p \\neq L_{K(n)}\\mathbb{S}/p$$ 这里 $V(1)$ 是第二次 Smith 谱（对应高度 1 的复配边谱），$d$ 是与素数 $p$ 和高度 $n$ 相关的特定维数参数，$\\Sigma^{dV(1)}$ 表示用 $V(1)$ 的 $d$ 次悬浮来构造的谱。",
+   "改写的关键之处在于：Gross 的早期工作依赖于形式群的上同调维数来间接推断 TC 的失效，而本文提供了直接的拓扑实现——通过构造显式的谱 $X = \\Sigma^{dV(1)}\\mathbb{S}/p$ 并计算其 $T(n)$-局部化行为，将代数层面的不确定性转化为拓扑层面的确定性结论。",
+   "色同伦收敛定理（chromatic convergence theorem）断言：对有限谱 $X$，自然映射 $X \\to \\underset{n}{\\mathrm{holim}}\\, L_{K(n)}X$ 是等价。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-kervaire-2024",
+  "claims": [
+   "Hill–Hopkins–Ravenel 的凝聚形变定理（2016）以及 C-motivic 谱的 Adams 谱序列计算（Isaksen 等人的工作）提供了新的计算平台。",
+   "综上所述，Lin–Wang–Xu 的 2024 年工作代表了当代代数拓扑中工具整合的典范：它将 1960 年代的 Surgery 理论、2000 年代的等变稳定同伦论、以及 2010 年代的凝聚形变定理与 motivic 同伦论熔于一炉，最终解决了 Kervaire 不变量问题中悬而未决超过半个世纪的 126 维情形。",
+   "Kervaire 在 1960 年引入这一不变量时，目标是构造一个闭的 $2n$ 维流形，其 Stiefel–Whitney 类满足 Poincaré 对偶但不出同伦球面。",
+   "Hill–Hopkins–Ravenel 在 2016 年证明了凝聚形变定理（Condensed Deformation Theorem），建立了 $\\mathrm{Pin}(2)$-等变稳定同伦论与经典稳定同伦群之间的精确联系。",
+   "这一策略的转变不仅是技术性的，更是概念性的：它将一个 1960 年代的 Surgery 问题（关于平行化流形上二次形式的 Arf 不变量）重新表述为一个 2010 年代的等变稳定同伦论问题（关于凝聚形变定理下的元素检测），然后通过精确的回传映射将答案送回原始语境。",
+   "从 Brown–Peterson 的经典 Adams 谱序列方法到 Lin–Wang–Xu 的凝聚形变定理方法，数学工具的代际跃迁使得曾经不可逾越的计算障碍变得可以系统性地攻克，从而完成了 Browder 1969 年框架下 Kervaire 不变量问题的最后一块拼图。",
+   "替换的核心逻辑可以概括为：将\"$\\pi_{126}^s(S^0)$ 中某元素的检测\"替换为\"C-motivic Adams 谱序列中对应提升元素的微分行为分析\"，然后利用凝聚形变定理（Hill–Hopkins–Ravenel, 2016）或实谱对偶性将等变/motivic 信息回传到经典谱。",
+   "Browder（1969）证明了 $c_n$ 仅在 $n = 2^k - 2$（$k \\geq 1$）时可能非零，且此时 $c_n$ 的定义域可以精确地用 Surgery 理论刻画。",
+   "Hill–Hopkins–Ravenel（2016）的定理覆盖了所有 $t - s \\leq 2^{k+1} - 2$ 的范围，对于 $k \\geq 2$ 成立。",
+   "第一步：确认维度条件与 Surgery 设置 Browder（1969）的定理告诉我们，Kervaire 不变量 $c_n$ 仅在以下条件下可能非零：$n$ 为偶数，且 $n + 1$ 是 2 的幂次减 1，即 $n = 2^k - 2$，$k \\geq 1$。",
+   "Lin–Wang–Xu 引入 Hill–Hopkins–Ravenel（2016）的凝聚形变定理作为关键工具，将问题嵌入到 $\\mathrm{C}_2$-等变同伦论或 C-motivic 谱的框架中。",
+   "Browder（1969）的定理精确指出：Kervaire 不变量 $c_n$ 可能非零当且仅当 $n \\equiv 2 \\pmod{4}$ 且 $n = 2^k - 2$。",
+   "Hill–Hopkins–Ravenel（2016）的凝聚形变定理是本文最关键的现代工具。",
+   "与 Brown–Peterson（1972）的工作相比，本文的核心改写在于将经典 Adams 谱序列中的微分分析提升到 C-motivic 框架中完成，再利用凝聚形变定理回传，从而绕过了纯经典方法在 $t - s = 126$ 处的组合爆炸障碍。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-leray-1934",
+  "claims": [
+   "Scheffer（1976-1980）和 Caffarelli-Kohn-Nirenberg（1982）利用 Leray 弱解的局部能量估计，证明了奇异集的维数约束。",
+   "二、核心思想与架构：把什么换成了什么 在 1934 年以前，数学界处理 Navier-Stokes 方程的存在性问题时，遵循的是经典偏微分方程的标准路线：要求初始速度场 $u_0$ 足够光滑（至少属于 $C^{2+\\alpha}$ 或 $H^s$，$s$ 大于某个临界维度），然后在短时间区间上利用压缩映射原理或抛物正则性理论构造唯一的经典解。",
+   "Bourgain（2001）和 Tao（2016）分别证明了：对于某些超临界初始数据空间，Navier-Stokes 方程的整体正则性必然失败。",
+   "在 Leray 1934 年之前，不存在对三维不可压缩 Navier-Stokes 方程非定常解的任何全局存在性定理。",
+   "1982年 Scheffer 和 1984年 Cavendish 等人通过数值模拟和构造性方法探索了可能的奇点行为。",
+   "2019年 Buckmaster 和 Vicol 在特定意义下（非 Leray 弱解框架内）证明了三维 Navier-Stokes 弱解的不唯一性，但这并不否定 Leray 弱解框架下的唯一性问题。",
+   "Leray 1934年的论文之所以成为里程碑，不仅在于它证明了存在性，更在于它精确地划定了已知与未知的边界——哪些已经解决（全局弱解存在），哪些仍然开放（唯一性、正则性、可能的爆破），这一边界至今定义着 Navier-Stokes 正则性问题的研究议程。",
+   "2019 年，Buckmaster 和 Vicol 在特定意义下构造了不满足能量不等式的弱解非唯一性反例，但 Leray 意义下（满足能量不等式）的唯一性仍未解决。",
+   "Caffarelli-Kohn-Nirenberg (1982) 的结果表明，即使在最坏情况下，奇异集的抛物 Hausdorff 维数也至多为 1，这意味着\"坏集\"在三维时空中是极其稀少的。",
+   "一、问题史与上一代方法的瓶颈 要理解 Leray 1934 年工作的革命性意义，必须追溯 Navier-Stokes 方程组从物理直觉走向严格数学的过程中，上一代数学家在哪些环节遇到了不可逾越的障碍。",
+   "1. 从物理方程到数学对象 不可压缩粘性牛顿流体的运动方程最早由 Cauchy（1822）和 Navier（1827）独立建立，后经 Stokes（1845）以更清晰的逻辑重新推导。",
+   "20 世纪 20 年代，随着 Sobolev 空间理论的建立（Sobolev 1935，但思想在 1930 年代初已在苏联数学界传播），数学家开始在函数空间框架下研究偏微分方程。",
+   "这一哲学转变——从\"证明解的光滑性\"到\"在尽可能弱的意义下建立存在性\"——正是 Leray 1934 年论文留给后世最深远的方法论遗产，也为后续七十年间数学家们围绕三维 Navier-Stokes 正则性问题的持续探索设定了基本框架与核心议程。",
+   "Hopf（1951）独立地将 Leray 的方法推广到有界域，但边界处的技术细节显著更复杂。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-hormander-1971",
+  "claims": [
+   "为了在紧流形上建立指标公式，Kohn 与 Nirenberg（1965）引入了拟微分算子（pseudo-differential operators）的概念，随后 Hörmander（1965, 1968）将其系统化，建立了符号类 $S^m_{\\rho,\\delta}$ 与算子演算的完整框架。",
+   "其三，为奇性传播定理提供了精确的算子论工具：FIO 将波前集沿辛关系映射，这一刻画直接服务于 Duistermaat–Hörmander (1972) 的奇性传播定理。",
+   "5.5 证据链的完整性评估 综合以上分析，Hörmander (1971) 的证据链在以下意义上是完整的：从符号类的基本定义出发，经过振荡积分的映射性质、复合封闭性、伴随封闭性，最终到达辛几何对应与奇性传播应用，每一环都有严格的定理支撑，且失效条件被明确标注。",
+   "Duistermaat 与 Hörmander 在 1972 年和 1975 年的系列论文 \"Fourier Integral Operators II\" 中，利用本文建立的 FIO 框架，完整证明了关于对称双曲系统解算子的奇性传播定理：若 $P$ 是阶数为 $m$ 的经典伪微分算子，$U(t)$ 是相应的传播子，则 $$WF(U(t)f) = \\exp(tH_{p_m})(WF(f))$$ 即波前集沿 Hamilton 流精确传播（在椭圆区域外）。",
+   "在 Fourier restriction 猜想和 decoupling 理论中（如 Bourgain-Demeter 2015 年的突破），FIO 的思想以现代形式出现——通过多项式分割（polynomial partitioning）和频率的局部化，将全局问题分解为局部 FIO 型估计的组合。",
+   "6.8 一句话总结 Hörmander (1971) 的这篇论文通过引入一般实值非退化相函数的振荡积分表示，建立了傅里叶积分算子的完整理论——包括符号演算的封闭性、$L^2$ 有界性估计以及与辛几何的深层对应——将伪微分算子作为特例统一在一个更广阔的算子代数中，为精确刻画偏微分方程解的奇性沿特征面传播的几何规律提供了不可替代的算子论基础，是二十世纪微局部分析领域最具奠基性的工作之一。",
+   "1.3 上一代方法的具体瓶颈 在 Hörmander 之前，处理双曲方程奇性传播的主要工具包括： **（一）参数渐近展开法（Lax, 1957; Ludwig, 1966）。",
+   "**（二）Fourier 积分算子的早期版本（Volpert, 1959; Egorov, 1960）。",
+   "2.1 为什么需要傅里叶积分算子 Hörmander 在 1971 年的论文中解决的核心问题是：建立一类足够一般的算子，使得（1）它包含伪微分算子作为特例；（2）它在复合与伴随运算下封闭；（3）它的相函数可以是非平凡的，能够描述奇性沿特征面的传播；（4）它有清晰的几何意义——每个算子对应正则锥流形上的一个辛关系。",
+   "** 伪微分算子 $P \\in \\Psi^m_{1,0}$ 在 $L^2$ 上有界的条件是 $m \\leq 0$（Cordoba–Fefferman, 1974 给出了 $S^0_{1,0}$ 类符号的 $L^2$ 有界性的反例方向）。",
+   "但对于 FIO，$L^2$ 有界性的条件更为精细：当振幅 $a(x,\\xi)$ 的阶数 $m 2.4 Hörmander 的解决方案：系统性奠基 Hörmander (1971) 的核心贡献在于将上述零散的推广统一为一个完整的理论框架。",
+   "他定义了符号类 $S^m_{\\rho,\\delta}$（$0 \\leq \\delta 二、核心思想与架构：把什么换成了什么 从伪微分算子到傅里叶积分算子：一次关键的替换 在 Hörmander (1971) 之前，处理线性偏微分算子局部性质的主力工具是伪微分算子类 $\\Psi^m_{1,0}$。",
+   "Hörmander 1971 年的论文主要处理局部（$\\mathbb{R}^n$ 上）情形，整体流形上的 FIO 理论在后续工作中（如 Duistermaat–Hörmander 1972, 1975 系列）才逐步完善。",
+   "这一结果在 Duistermaat–Hörmander (1972) 中得到了完整证明。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-fefferman-1974",
+  "claims": [
+   "与 Bell-Catlin 有限型理论的时序关系：需要指出，Bell 与 Catlin 的边界正则性理论（1982 年前后）在时间上晚于 Fefferman 1974 年的论文。",
+   "该结果将 Poincaré 1907 年的离散刚性现象提升为连续正则性定理，统一处理了不同维数与不同几何的域，避免了逐一构造。",
+   "Cartan（1930年代）利用自动性群（biholomorphic automorphism group）的结构，证明了有界域的全纯自同构群是紧的李群，并完全分类了一些齐性域（homogeneous domains）。",
+   "Kobayashi（1950-60年代）引入了不变度量（后以他的名字命名），将微分几何的工具引入复分析。",
+   "Kohn（1972）和 Greiner（1972）几乎同时证明了：对于严格伪凸域，$\\bar{\\partial}$-Neumann 问题在 Sobolev 空间中是正则的（即解保持边界的光滑性）。",
+   "三、主公式、变量与推导 Fefferman 1974 年论文的核心成果可以浓缩为一个关于 Bergman 核边界渐近行为的主公式，以及由此推导出的双全纯映射边界正则性定理。",
+   "在此框架下，Bergman 核的渐近展开 $K_\\Omega(z,z) \\sim c_n \\rho(z)^{-(n+1)}$ 不仅是一个分析工具，更是连接域边界几何与内部全纯映射正则性的桥梁——边界的光滑性通过核函数的奇异性结构，精确地传递给了双全纯映射的边界行为，从而将 Poincaré 1907 年的离散刚性现象提升为连续的微分正则性定理。",
+   "Poincaré 1907 年的论证本质上是代数性的：他通过比较单位球 $B^n$ 与多圆柱 $E^n$ 上全纯自同构群的维数，证明二者不可能双全纯等价。",
+   "总结而言，Fefferman 1974 年的工作建立了一个从边界几何到映射正则性的精确传递机制：严格伪凸性保证 Levi 形式正定，正定的 Levi 形式保证 Bergman 核具有可控的 $\\rho^{-(n+1)}$ 奇异性，可控的奇异性通过核变换律约束 Jacobian 行列式的边界行为，非退化的 Jacobian 行列式通过隐函数定理给出光滑延拓。",
+   "Fefferman 1974 年的主定理声称：若 $\\Omega, \\Omega'$ 为 $\\mathbb{C}^n$ 中具有 $C^\\infty$ 边界的严格伪凸域，则任何双全纯映射 $f: \\Omega \\to \\Omega'$ 光滑延拓到边界，且边界延拓为 $C^\\infty$ 微分同构。",
+   "D'Angelo 在 1993 年对有限型域的工作正是为了处理这类退化情形，其方法需要引入域类型的概念来替代严格伪凸性条件。",
+   "Fefferman 1974 年的论文通过精确控制 Bergman 核的边界奇异性，将 Poincaré 1907 年的离散刚性现象提升为连续的正则性定理，其方法论影响贯穿了整个现代多复变分析的发展方向。",
+   "与 Poincare 1907 年工作的本质差异：Poincare 证明 $B^n$ 与 $E^n$ 不等双全纯等价时，使用的是显式构造——他证明了任何将 $B^n$ 映到 $E^n$ 的全纯映射必须将球面边界映到多圆柱边界，但球面是光滑的而多圆柱边界有棱，产生矛盾。",
+   "综合而言，Fefferman 1974 年论文的证据链——从严格伪凸几何、到核渐近展开、到变换律、到奇异性比较、到隐函数定理——是一条逻辑严密的推导链，每一环都有明确的数学前提与结论。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-yau-1978",
+  "claims": [
+   "Tian 本人的工作（2012）则通过 $\\alpha$-不变量的计算，给出了 $\\mathbb{CP}^n$ blow-up 上 Kähler–Einstein 度量不存在的判据，这些判据恰好对应于 Yau 的连续性方法中先验估计失效的情形。",
+   "1.1 Calabi 猜想的精确表述与早期进展 Eugene Calabi 在 1953 年的博士论文及 1954 年的后续工作中，提出了后来以其命名的著名猜想。",
+   "Calabi 本人于 1954 年在若干具有高度对称性的流形上验证了猜想：当 $M = \\mathbb{CP}^n$ 时，Fubini–Study 度量本身就是 Einstein 度量（$\\lambda > 0$）；当 $M$ 为复环面 $\\mathbb{C}^n / \\Lambda$ 时，平坦度量给出 $\\mathrm{Ric} = 0$。",
+   "T. Aubin 于 1976 年（与 Yau 几乎同时）在 ICM 演讲中宣布部分解决了 Calabi 猜想，但其方法要求流形具有一种称为\"标准嵌入\"的条件，本质上要求流形具有足够的自同构。",
+   "1.6 为什么此时必须换语言 到 1970 年代中期，数学界面临一个精确的困境：Calabi 猜想已经被精确地转化为一个完全非线性椭圆偏微分方程的存在性问题，但处理这类方程的现有工具（线性化、摄动理论、标准变分法）全部失效。",
+   "当 $\\lambda > 0$ 且 $\\rho = 0$（Einstein–Kähler 情形）时，Lichnerowicz (1957) 证明了一个必要条件：第一特征值 $\\lambda_1(\\Delta) \\geq \\frac{n+1}{n}\\lambda$ 必须成立。",
+   "Calabi 在 1953–1954 年提出了将 Ricci 曲率问题转化为能量泛函极值问题的思想。",
+   "Aubin 在 1946 年证明了具有连续自同构群的 Kähler 流形上 Einstein 度量的存在性，其方法本质上是通过求解一个关于径向函数的 ODE。",
+   "5.5 与 Lichnerowicz 障碍的关系 Lichnerowicz 在 1957 年证明了 Einstein–Kähler 度量的一个必要条件：若紧 Kähler 流形 $(M, \\omega)$ 上存在 Ricci 曲率满足 $\\mathrm{Ric} = \\lambda\\,\\omega$ 的度量且 $\\lambda > 0$，则第一特征值 $\\lambda_1(\\Delta) \\geq \\frac{\\lambda}{n+1}$（在实维度 $2n$ 下）。",
+   "综合以上分析，Yau 1978 年论文的证据链由五个逻辑上不可分割的环节构成，每一环都有明确的数学内容和失效条件；与前序工作（Calabi、Aubin、Lichnerowicz）的关系既有继承（变分框架、连续性方法思想）也有根本性改写（$C^2$ 估计、$C^0$ 估计、从对称流形到一般流形的推广），其中 $C^2$ 估计是论文最核心的原创贡献，它使得连续性方法的闭合成为可能，从而最终完成了 Calabi 猜想的证明，建立了现代几何分析的基石性定理。",
+   "Yau 因此获得 1982 年 Fields 奖（首位获此殊荣的几何学家），该定理也被视为几何分析学科诞生的标志性成果。",
+   "Perelman 在 2002–2003 年对 Ricci 流的完整分析（证明 Hamilton 的统一几何化猜想）虽然处理的是更一般的 Riemann 情形，但其核心工具——约化体积、非局部熵泛函、$\\kappa$-解的分类——都深受 Yau 先验估计技术的影响。",
+   "在代数几何方向，Chen–Donaldson–Sun (2015) 证明了 Tian 提出的一个重要猜想：Fano 流形上 Kähler–Einstein 度量的存在性等价于代数 K-稳定性。",
+   "Calabi 本人在 1954 年构造的具有 $SU(3)$ holonomy 的例子（定义在 $\\mathbb{CP}^2$ 的 $dP_k$ blow-up 上，$k = 1, 2, 3$）就是典型的非平凡解，这些度量后来被称为 Calabi ansatz 度量，其存在性由 Yau 的定理保证。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-hamilton-1982",
+  "claims": [
+   "这套方法在 Hamilton 后续的 surgery 工作（1992-1995）和 Perelman 的最终证明（2002-2003）中得到了进一步发展，最终完成了 Thurston 几何化纲领在三维中的完整证明。",
+   "具体地，四维中 Ricci 张量的演化方程包含 Weyl 张量的二次项，Hamilton 在后续工作中（1993-1995）才处理了这些额外项。",
+   "与 Thurston 几何化纲领的关系：Thurston 的几何化纲领（1970 年代末至 1980 年代初）预测所有三维流形都可以分解为具有八种标准几何模型之一的片段。",
+   "一、问题史与上一代方法的瓶颈 在 Hamilton 于 1982 年发表这篇论文之前，三维流形的几何分类问题已经困扰了数学界数十年。",
+   "1970 年代末到 1980 年代初，William Thurston 提出了一个雄心勃勃的纲领：所有闭三维流形都可以被分解为若干具有均匀几何（homogeneous geometry）的子块，每一块都携带八种模型几何之一——欧氏几何 $\\mathbf{E}^3$、球面几何 $S^3$、双曲几何 $\\mathbf{H}^3$、$S^2 \\times \\mathbf{R}$、$\\mathbf{H}^2 \\times \\mathbf{R}$、$\\widetilde{SL_2}$、Nil 几何或 Sol 几何。",
+   "Smale 在 1960 年代证明了高维（$n \\geq 5$）的 Poincare 猜想，其核心工具是拓扑手术。",
+   "DeTurck 在 1983 年（实际上他的工作略早于 Hamilton 的发表）证明了：通过添加一个适当的规范项（gauge term），Einstein 方程可以被改写成严格抛物型的。",
+   "Hamilton 在 1981 年的开创性论文\"Three-manifolds with positive Ricci curvature\"的预印本中首先建立了短时间的存在性和唯一性，然后在 1982 年发表于 Journal of Differential Geometry 的本文中将其应用于三维正曲率流形的分类。",
+   "Hamilton 1982 年的论文正是通过同时突破这三个瓶颈——引入非线性抛物演化（分析层面）、利用三维 Weyl 张量为零（代数层面）、建立从正 Ricci 到常曲率收敛的完整论证（拓扑层面）——才实现了三维正 Ricci 曲率流形的完整分类。",
+   "更精确地说，Hamilton 证明了如下定理： 定理（Hamilton 1982）：设 $(M^3, g_0)$ 为紧致三维黎曼流形，若 $\\mathrm{Ric}(g_0) > 0$，则 Ricci 流 $\\partial_t g = -2\\mathrm{Ric}(g)$ 的最大存在时间 $T > 0$，且对所有 $t \\in (0, T)$ 有 $\\mathrm{Ric}(g(t)) > 0$。",
+   "四、带数字的走查 本节将通过具体的数值计算，逐步验证 Hamilton 1982 年论文中核心定理的运作机制。",
+   "Hamilton 通过对张量值函数应用 Hamilton 的 maximum principle（1986 年版本），证明了：若初始时刻 Ricci 张量正定，则在流的整个存在区间上 Ricci 张量保持正定。",
+   "4.5 与论文定理的对照 Hamilton 1982 年论文的核心定理（Theorem 2 或相关陈述）为： 定理（Hamilton 1982）。",
+   "本节将逐一拆解这条证据链的机制，给出关键定理的精确陈述，并通过与前序工作（特别是 Yau 1978 年的 Calabi 猜想解决工作）的逐项对比，厘清 Hamilton 继承了什么、改写了什么、又开创了什么。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-perelman-2002",
+  "claims": [
+   "一、问题史与上一代方法的瓶颈 Ricci 流的概念由 Hamilton 于 1982 年在论文 Three-manifolds with positive Ricci curvature 中正式提出。",
+   "一、与 Hamilton $W$-熵的机制对照 Hamilton 于 1993 年引入了泛函 $$W(g,f,\\tau) = \\int_M \\left[\\tau\\left(|\\nabla f|^2 + R\\right) + f - n\\right] (4\\pi\\tau)^{-n/2} e^{-f}\\, dV$$ 其中 $R$ 为标量曲率，$\\tau$ 为正常数参数，$f$ 为满足归一化条件 $\\int_M (4\\pi\\tau)^{-n/2} e^{-f}\\, dV = 1$ 的光滑函数。",
+   "5.4 与前序工作的继承关系：Hamilton 的遗产 Perelman 的 $\\mathcal{W}$-熵直接继承自 Hamilton 1993 年的工作 \"The Entropy Formula for the Ricci Flow and Its Geometric Applications\" 中提出的单调量。",
+   "与 Hamilton 1982–1995 年的工作相比，Perelman 保留了 Ricci 流的基本演化方程和 $\\mathcal{W}$-熵的核心计算，但将熵公式从一种计算工具提升为几何信息的载体，并通过非坍缩定理和伪局部化将其与流形的整体拓扑联系起来。",
+   "总结本节的核心论点：Hamilton 从 1982 年开始发展的 Ricci 流方法，在三维正 Ricci 曲率情形下取得了辉煌成功，但在处理一般三维流形时遇到了三重瓶颈：（1）逐点估计方法无法提供全局积分控制；（2）奇点分析依赖曲率符号条件，适用范围有限；（3）缺乏区分不同奇点模型的工具。",
+   "二、核心思想与架构：把什么换成了什么 2.1 从单调量到熵泛函：一次对象替换 Hamilton 在 1982 年开创 Ricci 流理论时，使用的核心单调量是 Fisher 信息泛函。",
+   "5.2 与前序工作的逐项差异 Perelman 的工作建立在 Hamilton 1982 年开创的 Ricci 流理论之上，同时在多个关键点上实现了突破。",
+   "这一论证依赖于维数有限（维数为 3）这一关键输入——在高维情形，Perelman 本人未给出非坍缩定理的完整证明，论文未给出统一数值。",
+   "Hamilton 在这篇开创性论文中证明了：对于三维紧流形，若初始度量具有严格正 Ricci 曲率，则 Ricci 流在有限时间内保持这个条件，并且在经过适当规范化（normalized Ricci flow）后，解收敛到常曲率的球面度量。",
+   "这一结果直接推动了 Poincare 猜想在三维情形下的部分证明。",
+   "Hamilton 的完整愿景是通过 Ricci 流来证明 Thurston 几何化猜想（Geometrization Conjecture）。",
+   "这个猜想断言：每个闭三维流形都可以被唯一地分解为若干基本块，每个基本块都具有某种几何结构（共八种模型几何）。",
+   "标准的技术工具是 Hamilton 的迹 Harnack 不等式（trace Harnack inequality），它给出 $$\\frac{\\partial R}{\\partial t} + \\frac{2}{n}R^2 \\geq 0,$$ 其中 $R$ 是纯量曲率，$n$ 是维数。",
+   "没有这样的单调量，就无法在奇点形成时获得紧性（compactness）控制，也无法排除非平凡的奇点模型。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-ckn-1982",
+  "claims": [
+   "1. Leray 弱解的构造（1934） Jean Leray 在 1934 年的开创性工作中，利用 Galerkin 逼近方法与紧性论证，证明了三维 Navier-Stokes 方程在任意有限能量初始数据下全局弱解的存在性。",
+   "Scheffer（1976-1980）构造了可能非正则的三维 Navier-Stokes 弱解，并给出了奇点集 Hausdorff 维数的上界估计。",
+   "为弥补这一不足，Scheffer（1976--1980）引入了\"适当弱解\"（suitable weak solution）的概念。",
+   "在椭圆方程领域，De Giorgi（1957）与 Nash（1958）独立证明了散度形式椭圆方程弱解的内部正则性，其核心技巧是通过迭代改进解的 $L^\\infty$ 估计。",
+   "对于 Leray 1934 年构造的原始弱解（不满足局部能量不等式），CKN 的结论不直接适用。",
+   "2.1 从\"解是否光滑\"到\"奇点集有多大\"：问题对象的替换 Leray 在 1934 年构造的适当弱解 $(u, p)$ 满足 Navier-Stokes 方程组 $$\\frac{\\partial u}{\\partial t} + (u \\cdot \\nabla)u = \\nu \\Delta u - \\nabla p, \\quad \\nabla \\cdot u = 0$$ 以及局部能量不等式。",
+   "Leray (1934) 证明了此类方程全局弱解的存在性，但弱解的正则性未知。",
+   "Leray 1934 年构造的原始弱解仅满足全局能量不等式，不一定满足局部能量不等式。",
+   "关于高维情形的部分正则性，Escauriaza-Seregin-Sverak (2003) 证明了四维及以上 $L^\\infty_t L^n_x$ 条件下的正则性，但 CKN 型测度估计在高维的推广仍不完全。",
+   "Leray 1934 构造的弱解是否满足此不等式，论文未给出统一回答；CKN 定理仅对满足此条件的解类成立。",
+   "第三层，Ströhmer 1978 给出了 $\\dim(\\mathcal{S}) \\leq 1$ 的 Hausdorff 维数上界。",
+   "在 CKN 之前，Scheffer（1976--1980）与 Ströhmer 已经证明三维 Navier-Stokes 适当弱解的奇点集的 Hausdorff 维数满足 $\\dim_H(\\mathcal{S}) \\leq 1$。",
+   "Leray（1934）构造的原始弱解是否一定满足这一局部能量不等式，目前尚不完全清楚。",
+   "Rusyak（1993）给出了 CKN 定理的一个更简洁的证明，利用了局部正则性理论中的 $\\mathcal{L}^p$ 估计。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-decoupling-2015",
+  "claims": [
+   "1. 从限制猜想到解耦猜想的降维 Stein 限制猜想（1976）断言：对于 $n$ 维光滑紧超曲面 $S \\subset \\mathbb{R}^{n+1}$（具有非零 Gauss 曲率），Fourier 扩展算子 $Ef$ 满足$$\\| Ef \\|_{L^p(\\mathbb{R}^{n+1})} \\leq C \\| f \\|_{L^2(S)}$$当 $p > 2(n+1)/n$ 时成立。",
+   "Bourgain-Demeter 后续工作（2016）对此做出了部分推广，但完整的一般情形仍开放。",
+   "一、问题史与上一代方法的瓶颈 Fourier 分析中一个根本性的问题可以追溯到 Stein 在 1976 年提出的限制猜想（Restriction Conjecture）。",
+   "对于一维情形（$n=1$），Weil 在 1948 年利用代数几何方法证明了 Gauss 和的平方根消去：$|\\sum_{a \\bmod q} e^{2\\pi i a^2/q}| \\leq C q^{1/2}$。",
+   "Fefferman（1976）通过 Poisson 核的构造证明了 $n=2$ 时该估计不可能成立，从而表明最优指数必然更高。",
+   "Guth（2016）后来利用多项式分割方法证明了 $p > 2n/(n-1)$ 范围内的 $l^p$ 解耦，但 $p \\leq 2n/(n-1)$ 的情形仍然开放。",
+   "Stein 于 1976 年提出的限制猜想断言，对于具有非零 Gauss 曲率的超曲面 $S$，Fourier 扩展算子 $Ef$ 满足 $$\\|Ef\\|_{L^p(\\mathbb{R}^{n+1})} \\leq C \\|f\\|_{L^2([-1,1]^n)},$$ 当 $p > 2(n+1)/n$ 时成立。",
+   "Fefferman 于 1976 年通过构造 Knah 型反例证明，对于 $n=1$（圆），当 $p Bourgain 在 1990 年代提出了多线性限制的理论框架，将问题分解为若干低维子问题。",
+   "Guth 于 2016 年利用多项式分割方法证明了 $l^p$ 解耦在 $p > 2n/(n-1)$ 时成立，但其方法与本文的 Gauss 和路径完全不同。",
+   "尽管这一指数范围尚未达到最优，但它是 Stein 限制猜想自 1976 年提出以来，在该方向上的首次完整证明，标志着解耦方法作为研究限制问题的强有力工具的确立。",
+   "Guth 于 2016 年通过多项式分割方法证明了 $l^p$ 解耦在 $p > 2n/(n-1)$ 范围内成立，这是一条与 Gauss 和无关的独立路径。",
+   "Fefferman (1976) 的反例设定了限制猜想的最优指数范围，Bourgain-Demeter 的结果恰好落在这个范围内，验证了 Fefferman 边界的紧性。",
+   "Guth (2016) 后来通过多项式分割方法证明了 $l^p$ 解耦在 $p > 2n/(n-1)$ 范围内的成立，但其方法与 Gauss 和无关，说明 Gauss 和是 $l^2$ 解耦的充分条件而非必要条件。",
+   "六、创新、局限、影响与三问自测 6.1 核心创新机制 Bourgain 与 Demeter 于 2015 年发表的这篇论文，其第一项根本性创新在于建立了一条从调和分析到解析数论的精确归约路径。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-hairer-2014",
+  "claims": [
+   "5.4 与 Paracontrolled 方法的关系：继承与超越 Gubinelli-Imkeller-Perkowski 的 paracontrolled 分布理论（2011 预印本，2015 正式发表）是正则性结构最直接的前序。",
+   "Gubinelli 在 2007 年前后提出了\"能量解\"（energy solutions）的概念，用于处理一维随机 Burgers 方程和 $\\Phi^4_1$ 方程。",
+   "T. Lyons 在 1998 年提出的粗糙路径理论（rough path theory）为处理驱动信号高度不规则的 ODE 提供了一套代数-分析框架。",
+   "Hairer 在 2014 年的论文中正是为了填补这一概念空白而提出了正则性结构（regularity structures）的理论。",
+   "3.5 重构定理：从模型到分布 正则性结构理论最核心的分析结果是重构定理（Theorem 3.10 in Hairer 2014）。",
+   "第三，重整化项（分次 $五、证据链、与前序工作的差异 本节系统梳理 Hairer (2014) 正则性结构理论的核心证据链条，并将其与前序工作逐项对照，揭示哪些成分是继承、哪些是改写、哪些是全新构造。",
+   "六、创新、局限、影响与三问自测 6.1 核心创新 Hairer 在 2014 年发表的这篇论文，为随机偏微分方程（SPDE）领域带来了一套全新的分析框架——正则性结构（Regularity Structures）。",
+   "在 $d = 1$ 的特殊情形下，J.B. McNeil、B. Øksendal、T. Zhang 和 E. Hausenblas 等人在 2000 年代初期利用 Malliavin calculus 和 Skorokhod 积分成功处理了一类 SPDE，包括 Burgers 方程和某些反应-扩散方程。",
+   "Gubinelli 在 2004 年将这一思想推广到\"受控粗糙路径\"（controlled rough paths），使得解可以写成驱动信号的\"非线性函数\"。",
+   "论文在 Section 2.3 和 Remark 2.9 中明确指出了这一对应，但未将其发展为完整的\"正则化-QFT 字典\"——这是后续工作（如 Bruned-Chandra-Chevyrev 2016 的 Hairer's module 操作）所扩展的方向。",
+   "5.6 证据链的薄弱环节与后续修补 尽管 Hairer (2014) 的证据链在逻辑上基本完整，但仍有若干技术细节在原文中处理得较为简略，后续文献对此进行了补充： (1) 模型空间的完备性。",
+   "综合而言，Hairer (2014) 的证据链构成了一个从抽象代数结构到具体 SPDE 解的完整通路。",
+   "这些发展表明，Hairer 2014 年的论文不仅是一个独立的技术成果，更标志着一个研究范式的转变：奇异 SPDE 的研究从个案处理转向了统一的代数-分析框架。",
+   "通过建立能量的先验估计，可以在适当的函数空间中构造全局解。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-kakeya-2025",
+  "claims": [
+   "过去二十余年间，围绕这一估计的发展可以分为三个阶段，每个阶段都代表了方法论的重大进步，但也遇到了各自的瓶颈： 第一阶段：多项式分割法的引入（2007-2015）。",
+   "第二阶段：黏性分析与多尺度归纳（2015-2023）。",
+   "第三阶段：投影理论与退化分析（2023-2025）。",
+   "一、问题史与上一代方法的瓶颈 Kakeya 集猜想的起源可追溯至 1917 年日本几何学家小林利彦提出的一个初等但深刻的问题：平面上若一个紧致集合包含每个方向上的单位线段，其面积能否任意小？",
+   "1919 年 Besicovitch 给出了惊人的否定回答——他构造了一族面积趋于零的集合，每个都包含所有方向的单位线段。",
+   "Wolff 的\"hairbrush\"构造与 $5/2$ 指数：Wolff (2000) 在其里程碑式的工作中，通过一种称为\"发刷\"(hairbrush) 的几何构型，证明了三维 Kakeya 极大函数的 $L^p$ 估计在 $p Wolff 公理（也称发刷公理）： 设 $\\mathbb{T}$ 是 $\\delta$-管族，$\\delta$-分离且每根管长 1。",
+   "在 Katz-Tao (1999) 与 Wolff (2000) 之后，三维 Kakeya 猜想的测度下界问题可以精确表述为：若 $K \\subset \\mathbb{R}^3$ 是 Kakeya 集，$\\delta > 0$，则 $$|K_\\delta| \\gtrsim_\\varepsilon \\delta^{5/2 + \\varepsilon}$$ 是否对所有 $\\varepsilon > 0$ 成立？",
+   "Katz-Zahl (2017) 引入了黏性参数（stickiness parameter）的概念，量化了管族在多大程度上\"聚集\"在低维结构周围。",
+   "最近，Guth (2024) 与 Koplic-DeMars (2023) 将 resolved 投影定理与多项式分割深度结合，处理了管族在投影方向上的退化情形。",
+   "Wolff 在 2000 年建立的核心方法论——多项式分割法（polynomial partitioning）——正是围绕这一管族体积估计展开的，通过反复在多尺度上进行分割、归纳，最终将三维 Kakeya 集的 Minkowski 维数下界推进到 $5/2$。",
+   "Wolff (2000) 的经典框架通过多尺度归纳证明了三维 Kakeya 集的测度下界 $|K_\\delta| \\gtrsim_\\varepsilon \\delta^{5/2+\\varepsilon}$，其核心机制是对管族施加\"重叠\"（heavy nesting）分析：若管族在某尺度上大量重叠，则利用组合几何中的多项式分割法将问题归约为更少管子的子问题。",
+   "综合而言，Wang 与 Zahl (2025) 的这项工作通过建立凸集并集的体积下界估计，为三维 Kakeya 集猜想的研究引入了全新的几何视角与技术工具，在经典 $5/2$ 指数上实现了二十余年来首次严格改进。",
+   "二维情形在 1971 年由 Davies 完全证明。",
+   "Katz-Tao (1999) 与 Wolff (2000) 正是在这种切触主导的构型下，建立了三维 Kakeya 问题的经典基准。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-kerr-2023",
+  "claims": [
+   "稳定性猜想的雏形可以追溯到 1957 年前后，物理学家如 Vishveshwara、Price、Davis、Ruffini 等人通过数值实验观察到： Schwarzschild 黑洞在受到扰动后，辐射出引力波（quasinormal modes），最终弛豫到静态的 Schwarzschild 态。",
+   "1967 年 Kerr 发现旋转黑洞解后，物理学家很快提出了更一般的猜想：Kerr 度规在受足够小的扰动后，演化仍收敛到某个 Kerr 解。",
+   "Dafermos、Holzegel、Rodnianski 和 Taylor 在 2021 年的里程碑式工作中，首次严格证明了 Schwarzschild（$a = 0$）情形的非线性稳定性。",
+   "从 1990 年代开始，Klainerman 和 Szeftel 就致力于发展处理 Einstein 方程的技术方法，包括双零度规 foliation 的构造、Klainerman 向量场方法的改进、以及 $r^p$-加权估计框架的发展。",
+   "Klainerman 和 Szeftel 的 2023 年工作虽然仅覆盖了小角动量情形，但其技术方法和思想对整个领域的进展具有深远影响，为最终解决完整的 Kerr 稳定性猜想奠定了关键基础。",
+   "Dafermos–Rodnianski–Szeftel（2021）在线性稳定性证明中发展了 $r^p$-加权估计方法，其核心思想是对远区（$r \\gg M$）引入权重 $r^p$（$0 2. 四层证明架构 整个证明按照以下四层架构组织，每一层建立特定类型的估计，层与层之间通过明确的输入–输出关系衔接。",
+   "6.2 具体定理与数值 论文的主定理可以精确表述如下： 定理（Klainerman–Szeftel 2023，简化表述）。",
+   "继 2019 年 Klainerman–Szeftel 宣布 Schwarzschild 稳定性证明、以及 Dafermos–Holzegel–Rodnianski–Taylor (2021) 在 *Annals of Mathematics* 发表完整证明之后，本文首次严格建立了旋转黑洞的非线性稳定性（在小角动量范围内）。",
+   "1963 年，Roy Kerr 发现了描述旋转黑洞的精确解，将 Schwarzschild 球对称解推广到具有角动量的情形。",
+   "这一现象被 Chandrasekhar 和 Detweiler 等人在 1970 年代系统化，形成了所谓的\"Price 定律\"和\"quasinormal mode 衰减\"的物理图景。",
+   "Dafermos、Rodnianski 和 Szeftel 在 2021 年的工作中，对 slowly rotating Kerr（缓慢旋转 Kerr）情形建立了线性稳定性。",
+   "Klainerman 和 Szeftel 的 2023 年工作将这一框架推进到小但非零的角动量情形。",
+   "这些前期工作为 2023 年的最终突破奠定了坚实基础。",
+   "从 Dafermos–Holzegel–Rodnianski–Taylor (2021) 的 Schwarzschild 里程碑，到本文的小角动量 Kerr 稳定性，再到未来可能的快速旋转情形，这条证据链正在逐步闭合广义相对论中最深刻的数学问题之一。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-ns-nonunique-2019",
+  "claims": [
+   "1934 年，Jean Leray 在其里程碑式的工作中，利用 Galerkin 逼近与紧性论证，证明了上述方程组在全空间 $\\mathbb{R}^3$ 上全局弱解的存在性。",
+   "在 Leray-Hopf 框架下，已知的重要部分正则性结果包括：Scheffer (1976) 与 Friedman (1964) 证明了若解在某个时空区域为零，则其奇点集的空间测度为零；Strain (2001) 将该结果改进为四维抛物测度为零；Caffarelli-Kohn-Nirenberg (1982) 的经典工作进一步证明了三维轴对称情形之外的部分正则性——即奇异集的一维抛物 Hausdorff 测度为零。",
+   "2014 年，他们证明了 Euler 方程在 $C^{1/3+\\epsilon}$ 正则性类中弱解的非唯一性（结合 Isett 与 Buckmaster-De Lellis-Szekelyhidi 的工作）；2017 年，Buckmaster-De Lellis-Szekelyhidi 进一步在 $L^2$ 框架下建立了 Euler 方程弱解的非唯一性，同时给出了 Onsager 耗散猜想的一个反例。",
+   "支持这一观点的证据包括：(i) 二维 Navier-Stokes 方程的弱解已被 Ladyzhenskaya (1959) 证明唯一且正则；(ii) 三维情形下，若初值足够小，解全局唯一（Fujita-Kato 1964, Cannone-Kolicki 等）；(iii) CKN 的部分正则性定理暗示奇点集\"很小\"。",
+   "Tao (2016) 曾构造了一个平均化的 Navier-Stokes 模型，证明了该模型在某种弱解意义下存在有限时间爆破，这进一步削弱了\"唯一性可能成立\"的信念。",
+   "正是在这一学术背景下，Buckmaster 与 Vicol 在 2016 年宣布（arXiv 预印本）并在 2019 年正式发表于 Annals of Mathematics 的工作，以无可辩驳的方式终结了关于 Leray 弱解唯一性的争论。",
+   "Buckmaster、De Lellis 与 Székelyhidi 在 2014 年首次将该方法应用于三维不可压缩 Euler 方程，随后在 2017 年给出了完整的非唯一性与异常耗散构造。",
+   "事实上，对于满足 $v \\in L^3_{t,x}$ 的弱解（即满足 Prodi-Serrin 条件的解），唯一性已由 Leray (1934) 和后续工作建立，本文的构造不触及这一参数范围。",
+   "当 $\\nu \\to 0$ 时，本文的构造退化为 Euler 方程情形（Buckmaster 与 De Lellis, 2014 已处理）。",
+   "这一现象与 Onsager 猜想密切相关：对于 Euler 方程（$\\nu = 0$），若 $v \\in C^{1/3}_t$，则能量守恒（Onsager, 1949; Eyink, 1994; Constantin-E-Titi, 1994）。",
+   "在 Euler 方程的情形（De Lellis-Székelyhidi 2014），逆散度算子的构造相对直接，主要依赖高频平面波振荡的消去性质。",
+   "同时，关于 Onsager 猜想的研究（如 Isett 2018 对 Euler 方程的解决）与本文形成了互补：前者关注能量守恒的临界正则性阈值，后者关注粘性项对弱解结构的影响。",
+   "综上所述，Buckmaster 与 Vicol (2019) 运用 convex integration 方法证明了三维不可压缩 Navier-Stokes 方程在 Leray 弱解类中的非唯一性，其核心贡献在于发展了一套处理粘性项的凸积分技术，将粘性应力与对流非线性统一纳入迭代框架。",
+   "1.2 Leray-Hopf 框架：经典弱解的定义与结构 在 Leray 之后，Eberhard Hopf 在 1950 年代对弱解概念进行了精细化，形成了今天所称的 Leray-Hopf 弱解框架。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-padic-duffin-2021",
+  "claims": [
+   "1941 年，Duffin 与 Schaeffer 提出了一个比经典问题更精细的框架。",
+   "Khintchine 于 1924 年证明了：若 $\\psi$ 单调递减且 $\\sum_q q\\,\\psi(q) = \\infty$（注意这里没有 $\\phi(q)$ 因子，且对所有分数而非仅既约分数计数），则上述集合的 Lebesgue 测度为零或一，取决于级数的收敛性。",
+   "上一代方法的瓶颈：从 Cassels 到 Erdős 在 Koukoulopoulos 与 Maynard 于 2019 年最终证明 Duffin–Schaeffer 猜想之前，数学界积累了大量部分结果，但每一步推进都遇到了本质性障碍。",
+   "Cassels（1955）首先证明了 Duffin–Schaeffer 猜想在受限条件下成立：若 $\\psi(q) = q^{-1-\\epsilon}$（$\\epsilon > 0$），则猜想的发散部分成立。",
+   "Vaaler（1957）给出了第一个去单调性假设的 Khintchine 型定理：若 $\\sum \\psi(q)$ 发散（不要求 $\\psi$ 单调），则零一律成立。",
+   "Erdős（1940 年代）提出了一个重要的简化方向：考虑分母只能取素数的情形。",
+   "Erdős 的猜想后来由 Beresnevich–Velani 于 2006 年证明，但其证明方法（基于柯尔莫哥罗夫模型与 Khintchine 型零一律的精细版本）无法推广到一般分母情形，因为素数之间的独立性在一般分母集合中不复存在。",
+   "Huang（2019）取得了接近最终结果的重要进展：他证明了若 $\\psi$ 满足\"almost monotonicity\"条件且对某些算术约束成立，则 Duffin–Schaeffer 猜想的发散部分成立。",
+   "Koukoulopoulos–Maynard 的突破与遗留问题 2019 年，Koukoulopoulos 与 Maynard 发表了一篇里程碑式的工作，完整证明了经典 Duffin–Schaeffer 猜想。",
+   "de Mathan（1987）首先研究了 $\\mathbb{Q}_p$ 上的 Khintchine 型定理，Beresnevich–Dickinson–Velani（2001）建立了 p 进 Khintchine 定理的完整零一律。",
+   "Kristensen 与 Laursen（2021）的贡献正是在于证明了：超度量结构提供的简化足以补偿既约条件带来的额外困难，使得 Koukoulopoulos–Maynard 的组合框架可以在 p 进设置中完整实现。",
+   "三、主公式、变量与推导 本节逐词拆解 Kristensen 与 Laursen (2021) 的核心定理。",
+   "四、带数字的走查 本节通过具体的数值例子，一步步验证 Kristensen 与 Laursen (2021) 所证明的 p 进 Duffin–Schaeffer 猜想的核心机制。",
+   "五、证据链、与前序工作的差异 本节系统梳理 Kristensen 与 Laursen (2021) 论文的核心证据链：从 p 进丢番图逼近的基本框架出发，经由组合-解析工具的发展，最终组装为 p 进 Duffin–Schaeffer 猜想的完整证明。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-homotopy-families-2024",
+  "claims": [
+   "从历史来看，Adams 于 1966 年在其经典著作中完成了 $\\pi_n(S)$ 在 $n \\leq 64$ 范围内的计算（模去偶数阶部分），并利用 Adams 谱序列证明了 Hopf 不变量 1 不在向量场上存在的关键结果。",
+   "具体数字方面，经典 Adams 谱序列的 $\\mathrm{Ext}_{\\mathcal{A}}^{s,t}$ 在 $s \\leq 4$ 时已完全计算（Adams 1966），$s = 5$ 时由 Adams 和 later work 基本完成，$s = 6$ 时由 Wang、Zheng 等人的工作部分完成。",
+   "Bhattacharya、Bobkova 和 Quigley (2024) 正是在这一背景下，系统地利用 motivic Adams–Novikov 谱序列和 motivic-to-classical 比较映射，在经典方法难以触及的区域建立了新的无限族，从而扩展了对 $\\pi_*(S)$ 的理解。",
+   "$ 四、带数字的走查 本节通过一个完整的数值走查来展示 Bhattacharya、Bobkova 和 Quigley (2024) 的核心方法论。",
+   "五、证据链、与前序工作的差异 本节系统梳理 Bhattacharya–Bobkova–Quigley (2024) 论文的证据链条，逐环检验从 motivic 提升至经典回推的每一步推理是否闭合，并给出本文与前序工作（特别是经典 Adams 谱序列计算传统以及近年 motivic 稳定同伦理论的进展）之间的差异对照。",
+   "5.3 与前序工作的逐项差异 本文的方法论植根于两条前序研究传统：一是经典 Adams 谱序列的计算传统（以 Adams 1966 年的开创性工作为起点，经 Ravenel、Wang–Xu、Bigelow 等人的推进），二是 motivic 稳定同伦理论的计算纲领（以 Morel–Levine 的基础理论、Bachmann 等人的 motivic Steenrod 代数计算、以及 Gheorghe–Wang–Xu 等人的 motivic Adams 谱序列计算为代表）。",
+   "六、创新、局限、影响与三问自测 6.1 核心机制与创新 Bhattacharya、Bobkova 与 Quigley（2024）的核心创新可以从三个层面加以概括：方法论层面的系统性迁移、计算层面的技术突破、以及结果层面的新发现。",
+   "自 Adams 于 1966 年解决向量场问题以来，稳定同伦群的计算一直是同伦论的核心课题。",
+   "motivic 框架通过引入权重过滤 $w$，将 $x$ 提升为 motivic 元素 $\\tilde{x} \\in E_2^{s,w,t}$，并在 MANSS 中利用 motivic Steenrod 代数的额外关系来确定微分。",
+   "在高 $s$ 区域（如 $s \\geq 8$），$\\mathrm{Ext}$ 的计算依赖于大规模计算机辅助计算（如 Bigelow–Bhattacharya 等人的预印本与已发表结果），但微分模式的确定仍然是一个开放问题。",
+   "motivic 稳定同伦理论通过引入权重过滤和 $\\tau$-周期性现象，为突破这些瓶颈提供了新的结构性工具。",
+   "论文正是利用这一关系，将 $\\mathbb{R}$-motivic 中由 $\\tau$-周期性产生的额外微分信息回推到 $\\mathbb{C}$-motivic 设定，再通过 $\\mathbb{C}$-motivic 到经典的比较映射获得经典结果。",
+   "6. 方法论总结：替换的代价与收益 将经典对象替换为 motivic 对象的代价是：引入了额外的计算复杂度（权重指标、$\\tau$-挠问题、motivic Steenrod 代数的更复杂结构）。",
+   "这种替换的本质是用一个更大但更有结构的代数对象（motivic 球面谱）来逼近一个更小但更难理解的对象（经典球面稳定同伦群），通过结构化的中间层获得关于目标对象的精确信息。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-4manifold-counterexamples-2022",
+  "claims": [
+   "在低维情形（$n \\leq 3$），Moise 定理（1952）证明每个拓扑 $n$ 维流形都唯一地容许光滑结构（至多微分同胚意义下），且拓扑与光滑范畴完全等价。",
+   "根据 Freedman 的定理（1982 年），单连通闭拓扑四维流形由其交形式和 Kirby-Siebenmann 不变量完全决定。",
+   "更关键的是 Taubes 的工作（1994-1996 年），他将 Seiberg-Witten 不变量与 Gromov-Invariant 联系起来，证明了辛四维流形的许多性质。",
+   "证据链由以下五个环节依次衔接：第一环是 Freedman 的拓扑分类定理（1982），确立拓扑范畴的完整性；第二环是 Donaldson 定理（1983），揭示光滑范畴与拓扑范畴的断裂；第三环是 Seiberg-Witten 理论（Witten 1994），提供更精细的光滑不变量；第四环是具体的微分结构反例（如 Fintushel-Stern 的 knot surgery、Gluck twist 等）；第五环是稳定化后的非唯一性现象，即本文主公式所表达的核心结论。",
+   "在此之前，四维流形拓扑中的反例分散在数十篇独立的论文中，从 Freedman（1982）对单连通拓扑四维流形的分类，到 Donaldson（1983）利用规范理论证明光滑四维流形的交形式约束，再到 Seiberg-Witten 理论（1994）带来的更强区分工具，这些结果构成了一个庞大但缺乏统一组织的知识体系。",
+   "三维流形的分类虽仍具挑战性（由 Perelman 的几何化定理在 2003 年完成），但至少拓扑与光滑之间的鸿沟不存在。",
+   "具体而言，Freedman 证明了如下定理： 定理（Freedman, 1982）。",
+   "这是因为： 定理（Donaldson, 1983）。",
+   "二、核心思想与架构：把什么换成了什么 Kasprowski、Powell 和 Ray 的这篇论文（arXiv:2203.13332，2022）在方法论上做了一件看似简单却极具策略意义的事情：它不再试图证明新的定理，而是把散落在四维流形拓扑文献中的反例系统地收集、分类并重新组织，形成一份可供引用的\"反例目录\"。",
+   "根据 Freedman（1982）的定理，单连通闭四维流形由其交形式与 $\\mathrm{ks}$ 不变量在拓扑范畴下完全决定。",
+   "4.4 与论文定理的对照 论文（Kasprowski-Powell-Ray, 2022）中关于光滑结构非唯一性的核心陈述可追溯至以下已发表结果。",
+   "Witten 于 1994 年提出的 Seiberg-Witten 方程组为光滑四维流形提供了比 Donaldson 不变量更易计算的规范理论不变量。",
+   "5.2 与前序工作 Donaldson (1983) 的逐项差异 本文的前序工作 Donaldson (1983) 建立了光滑四维流形拓扑分类的第一个重大刚性定理。",
+   "Donaldson (1983) 的定理是一个正面分类结果：它告诉我们具有正定交形式的光滑四维流形必须是标准的。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-schwarzschild-2021",
+  "claims": [
+   "线性化扰动阶段（1970 年代前期）。",
+   "能量估计与衰减的突破（1990 年代至 2000 年代）。",
+   "Christodoulou–Klainerman 的里程碑（2003）。",
+   "一、问题史与上一代方法的瓶颈 1915 年 Einstein 发表场方程，1916 年 Schwarzschild 给出了第一个精确解，描述了静态球对称黑洞的时空几何。",
+   "Moncrief（1974–1981 系列工作）证明了在球对称扰动下，Regge–Wheeler 场的能量沿时间方向有界且最终衰减。",
+   "Blue 和 Soffer（2004）在球对称情形下建立了 Regge–Wheeler 方程的一致衰减估计，证明了局部能量沿未来事件视界 $\\mathcal{H}^+$ 和类时超曲面的积分有限。",
+   "Christodoulou 和 Klainerman 在 1993 年的专著《The Global Nonlinear Stability of the Minkowski Space》中证明了 Minkowski 度规 $\\eta_{\\mu\\nu}$ 在渐近平坦小扰动下的全局非线性稳定性。",
+   "Dafermos（2003）在球对称 Einstein–Maxwell–scalar field 模型中证明了事件视界可以保持稳定（Carnegie 稳定性），但这一结果依赖于高度对称的模型设置，无法直接推广到纯 Einstein 真空方程。",
+   "Regge 和 Wheeler 在 1984 年的专著中系统研究了自旋 $s = 0, 1, 2$ 扰动的 Regge–Wheeler 方程： $$\\frac{\\partial^2 \\psi}{\\partial t^2} - \\frac{\\partial^2 \\psi}{\\partial r^{*2}} + V(r)\\psi = 0$$ 其中 $r^*$ 为 tortoise 坐标，$V(r)$ 为有效势。",
+   "Belinski、Khalatnikov 和 Lifshitz（1970 年代）通过数值和渐近分析预言，在黑洞内部靠近中心奇点处，度规的动力学表现出复杂的振荡行为（Mixmaster 振荡），Gauss–Curvature 项 $|Riem|^2$ 以 $1/(v_{\\text{H}} - v)$ 的速率发散，其中 $v_{\\text{H}}$ 为事件视界对应的时间坐标。",
+   "DHRT（2021）的核心创新在于将外部区域和内部区域的估计统一在一个双曲坐标框架下，从而绕过了标准 Schwarzschild 坐标的视界奇异性。",
+   "二、核心思想与架构：把什么换成了什么 2.1 从 Christodoulou 到 Dafermos–Holzegel–Rodnianski–Taylor：研究对象的根本转变 在理解本文的核心思想之前，必须首先厘清它与 Christodoulou–Klainerman (2003) 之间的对象替换关系。",
+   "Dafermos–Holzegel–Rodnianski–Taylor (2021) 将研究对象从 Minkowski 解替换为 Schwarzschild 解族。",
+   "在 Dafermos–Rodnianski (2009) 的线性稳定性工作中，度规被写为 $g = g_M + \\epsilon h$，其中 $h$ 满足线性化 Einstein 方程（即 Ricci 张量在 $g_M$ 上的线性化）。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ },
+ {
+  "id": "paper-leray-hopf-nonunique-2025",
+  "claims": [
+   "1.1 Leray 存在性定理与弱解框架的确立 1934 年，Jean Leray 发表了关于三维 Navier-Stokes 方程的第一篇奠基性论文。",
+   "1969 年，Jacques-Lions 在更一般的函数空间框架下重新证明了 Leray 定理，并建立了弱-strong 唯一性间隙的经典结果：若 Leray-Hopf 弱解 $u$ 在某个时间区间上额外满足 $u \\in L^p_t L^q_x$ 其中 $$\\frac{2}{p} + \\frac{3}{q} \\leq 1, \\quad 3 （即 Prodi-Serrin 类条件），则该弱解在该区间上是唯一的且光滑的。",
+   "Koch-Tataru (2001) 证明了小初值在 $\\dot{B}^{-1}_{\\infty,\\infty}$ 空间中的全局适定性，Bourgain-Pavlovic (2004) 和 Klainerman-Tataru (2005) 将其推进到更大初值。",
+   "Hou-Li-Kong (2019) 通过高精度数值模拟提出了三维 NS 方程可能出现自相似奇点的证据，特别是涡管的非线性自放大机制。",
+   "Vlad Scheffer 从 2000 年代起发表了一系列论文，构造了二维和三维 NS 方程在有外力项时的弱解非唯一性。",
+   "Cheskidov-Lin-Trivetati (2009) 证明了存在 Leray-Hopf 弱解不满足能量等式（即在正时刻存在严格能量损失），这意味着能量不等式中的等号可以不被饱和。",
+   "Cheskidov (2017) 进一步构造了在特定函数空间中不唯一的弱解，这些解属于 Onsager 临界正则性类之外。",
+   "特别值得注意的是 Tao (2016) 的平均场 NS 爆破构造。",
+   "1.4 凸积分方法与 Buckmaster-Vicol 的突破 2010 年代中期，Camillo De Lellis 与 Laszick 将 D'Arcy Thompson 启发的凸积分 (convex integration) 技术引入流体动力学，引发了该领域的革命性进展。",
+   "Buckmaster 与 Vicol (2019) 利用凸积分方法，严格证明了三维 NS 方程在弱解意义下的非唯一性：存在 $C^\\infty$ 光滑外力 $f \\in C^\\infty_c(\\mathbb{R}^3 \\times (0,T))$，使得无粘 Euler 方程和粘 NS 方程均存在多个属于 $C([0,T]; L^2) \\cap C_w([0,T]; H^1)$ 的弱解共享同一初始数据。",
+   "回顾 Leray (1934) 与 Lions (1969) 的全局弱解存在性定理，明确弱解函数空间 $L^\\infty_t L^2_x \\cap L^2_t \\dot{H}^1_x$ 中的先验估计。",
+   "值得强调的是，本文的架构设计与前序工作（如 Tao 2016 的平均场 NS 爆破构造）存在本质区别。",
+   "Leray (1934) 通过 Galerkin 逼近构造全局弱解，其极限过程仅保证能量不等式成立： $$\\frac{1}{2} \\|u(t)\\|_{L^2}^2 + \\int_0^t \\|\\nabla u(s)\\|_{L^2}^2 \\, ds \\leq \\frac{1}{2} \\|u_0\\|_{L^2}^2, \\quad \\forall \\, t \\in [0, T)$$ 这一不等式是 Leray-Hopf 框架的核心约束：它要求动能加累积耗散不超过初始动能，即能量守恒只能以不等式（耗散方向）的形式成立。",
+   "需要特别指出的是，本文的推导在以下条件下失效：(1) 若初始数据 $u_0$ 具有足够高的对称性或足够小的能量，则非线性放大效应不足以触发分岔，非唯一性构造不适用；(2) 若引入外力项 $f \\in L^2_t H^{-1}_x$，则已有文献中的非唯一性构造（如 Cheskidov 2021）可以在更宽松的框架下工作，本文的无外力设定使得构造难度显著增加；(3) 凸积分技术要求修正项在特定频率尺度上工作，若尺度参数选择不当，修正项可能破坏能量不等式，导致构造解不再是 Leray-Hopf 弱解。"
+  ],
+  "error": "can only concatenate str (not \"re.Pattern\") to str"
+ }
+]

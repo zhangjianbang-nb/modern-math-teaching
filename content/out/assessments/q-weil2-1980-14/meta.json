@@ -1,0 +1,24 @@
+{
+ "id": "q-weil2-1980-14",
+ "level": 4,
+ "module": "paper",
+ "ref": "paper-weil2-1980",
+ "direction": "nt",
+ "question": "请写出光滑射影簇 $X/\\mathbb{F}_q$ 的韦伊 zeta 函数定义，并陈述韦伊猜想 II 的四条核心内容（有理函数性、函数方程、黎曼假设型权重、Betti 数）；说明 Frobenius 特征值“权重”的含义，并指出该猜想框架在奇异簇或非紧簇上的失效边界。",
+ "answer": "定义 $Z(X,t)=\\exp\\left(\\sum_{n\\ge 1} N_n t^n/n\\right)$，其中 $N_n=\\#X(\\mathbb{F}_{q^n})$。四条猜想为：(1) 有理函数性 $Z(X,t)=\\frac{P_1(t)\\cdots P_{2d-1}(t)}{P_0(t)P_2(t)\\cdots P_{2d}(t)}$，$P_i\\in\\mathbb{Z}[t]$，$P_0=1-t$，$P_{2d}=1-q^d t$；(2) 函数方程 $Z(X,1/(q^d t))=\\pm q^{d\\chi/2}t^{\\chi}Z(X,t)$，$\\chi=\\sum_i(-1)^i b_i$；(3) 黎曼假设型：$P_i$ 的根的倒数（Frobenius 特征值）满足 $|\\alpha|=q^{i/2}$；(4) $\\deg P_i=b_i$。权重指：若 $|\\alpha|=q^{i/2}$，则称 $\\alpha$ 的权重为 $i$。边界：奇异或非紧簇须改用紧支上同调 $H^i_c$，此时一般只有权重不等式而非等式，函数方程形式也需修正；$\\ell$-进实现要求 $\\ell\\neq p$。",
+ "explanation": "韦伊猜想 II 的出发点是有限域上代数簇的点计数生成函数。Dwork 用 p-进方法证明有理函数性；Grothendieck 用 $\\ell$-进上同调与 Lefschetz 迹公式把 $N_n$ 写成 Frobenius 作用迹 $\\sum_i(-1)^i\\mathrm{tr}(F^n\\mid H^i_{\\mathrm{et}}(X_{\\bar{\\mathbb{F}}_q},\\mathbb{Q}_\\ell))$，从而把猜想化为上同调的线性代数陈述。Deligne 通过 Lefschetz 铅笔与单值群证明权重等式，即黎曼假设型结论。Betti 数 $b_i$ 是 $\\ell$-进上同调维数，对好约化与复拓扑 Betti 数一致。边界在于：非紧或奇异簇的“正确”对象是 $H^i_c$，权重一般落在区间 $[0,2i]$ 而非单点，且 $Z$ 不再满足同样形式的函数方程；论文未给出统一数值，具体常数依赖簇与约化类型。",
+ "key_points": [
+  "zeta 函数定义与点计数 $N_n=\\#X(\\mathbb{F}_{q^n})$ 的生成函数关系",
+  "四条猜想：有理函数性、函数方程、黎曼假设型权重、Betti 数等于多项式次数",
+  "Frobenius 特征值权重含义：$|\\alpha|=q^{i/2}$ 对应上同调次数 $i$",
+  "Lefschetz 迹公式把点计数化为 Frobenius 在上同调上的迹",
+  "奇异或非紧簇需用紧支上同调 $H^i_c$，权重退化为不等式"
+ ],
+ "common_errors": [
+  "把 $N_n$ 直接当作 $Z(X,t)$ 的取值，混淆点计数与 zeta 函数",
+  "对奇异簇或非紧簇也断言 $|\\alpha|=q^{i/2}$ 的权重等式",
+  "忽略 $\\ell$-进上同调要求 $\\ell\\neq p$ 的条件",
+  "把 Betti 数误认为任意上同调维数，不区分 $\\ell$-进实现与紧支版本"
+ ],
+ "rubric": "满分 10：zeta 函数定义与 $N_n$ 2 分；四条猜想各 1.5 分共 6 分；权重含义 1 分；奇异或非紧簇的失效边界 1 分。缺函数方程或把权重不等式误写为等式各扣 1 分。"
+}

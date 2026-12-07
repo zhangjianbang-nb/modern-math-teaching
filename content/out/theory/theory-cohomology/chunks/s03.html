@@ -1,0 +1,35 @@
+<h3>数字例子与相邻概念对照</h3>
+<p>本节把前两节的抽象定义落到可手算的数字上，并把层上同调与几个最容易混淆的相邻概念并排对照。核心直觉仍是：\(\Gamma(X,-)\) 只左正合，局部截面拼不成整体截面的差额被导出函子 \(R^i\Gamma\) 逐阶记录。下面先给严格表述，再逐步算 \(\mathbb{P}^1\) 上的三个例子，最后列出失效条件。</p>
+
+<h4>一、严格表述与推导要点</h4>
+<p>设 \((X,\mathcal{O}_X)\) 是环化空间，\(\mathcal{F}\) 是 \(\mathcal{O}_X\)-模层。取内射消解 \(0\to\mathcal{F}\to I^0\to I^1\to\cdots\)，作用 \(\Gamma(X,-)\) 得上链复形，定义</p>
+$$H^i(X,\mathcal{F}) := R^i\Gamma(X,\mathcal{F}) = \frac{\ker\left(d^i:\Gamma(X,I^i)\to\Gamma(X,I^{i+1})\right)}{\operatorname{im}\left(d^{i-1}:\Gamma(X,I^{i-1})\to\Gamma(X,I^i)\right)}.$$
+<p>该定义与消解选取无关（比较引理给出链同伦）。对 \(\mathcal{O}_X\)-模层还有 \(H^i(X,\mathcal{F})=\operatorname{Ext}^i_{\mathcal{O}_X}(\mathcal{O}_X,\mathcal{F})\)。关键性质有三条：其一，\(H^0(X,\mathcal{F})=\Gamma(X,\mathcal{F})\)；其二，内射层 \(I\) 满足 \(H^i(X,I)=0\ (i>0)\)，即 \(\Gamma\)-非循环；其三，短正合列 \(0\to\mathcal{F}'\to\mathcal{F}\to\mathcal{F}''\to0\) 给出长正合列</p>
+$$\cdots\to H^i(X,\mathcal{F}')\to H^i(X,\mathcal{F})\to H^i(X,\mathcal{F}'')\xrightarrow{\ \delta\ } H^{i+1}(X,\mathcal{F}')\to\cdots$$
+<p>连接同态 \(\delta\) 正是“障碍升一阶”的严格载体：若 \(s\in H^0(X,\mathcal{F}'')\) 只在局部 \(U_i\) 上能提升为 \(s_i\)，则 \(s_i-s_j\in\Gamma(U_i\cap U_j,\mathcal{F}')\) 构成 Cech 1-上链，其类就是 \(\delta(s)\)；\(\delta(s)=0\) 当且仅当 \(s\) 有全局提升。这就是“缝合失败检测仪”的数学内容。</p>
+
+<h4>二、\(\mathbb{P}^1\) 上的逐步数字计算</h4>
+<p>取标准仿射覆盖 \(U_0=\{x_0\neq0\}\)、\(U_1=\{x_1\neq0\}\)，令 \(t=x_1/x_0\)，则 \(U_0=\operatorname{Spec} k[t]\)，\(U_1=\operatorname{Spec} k[t^{-1}]\)，交集 \(U_{01}=\operatorname{Spec} k[t,t^{-1}]\)。Cech 复形为</p>
+$$0\to \Gamma(U_0,\mathcal{O}(n))\oplus\Gamma(U_1,\mathcal{O}(n))\xrightarrow{\ d^0\ } \Gamma(U_{01},\mathcal{O}(n))\to 0,$$
+<p>其中 \(d^0(f,g)=f-t^{-n}g(1/t)\)（在 \(U_{01}\) 上用基 \(x_0^{\,n}\) 表示截面）。于是 \(h^0=\ker d^0\)，\(h^1=\operatorname{coker} d^0\)。</p>
+<p><strong>例 1：\(\mathcal{O}(-1)\)，即 \(n=-1\)。</strong>此时 \(d^0(f,g)=f-t\,g(1/t)\)。若 \(f=t\,g(1/t)\)，左边是 \(t\) 的多项式，右边是 \(t\) 的负次幂多项式，度数条件迫使 \(f=g=0\)，故 \(h^0(\mathcal{O}(-1))=0\)。像集为 \(k[t]+t\,k[t^{-1}]\)：\(k[t]\) 含全部非负幂，\(t\,k[t^{-1}]\) 含全部负幂（\(t\cdot t^{-m}=t^{1-m}\)，\(m\ge1\) 给出 \(t^0,t^{-1},\dots\)），故像集等于整个 \(k[t,t^{-1}]\)，\(h^1(\mathcal{O}(-1))=0\)。欧拉示性数 \(\chi=0-0=0\)，与 \(\deg\mathcal{O}(-1)+1=0\) 一致。</p>
+<p><strong>例 2：\(\mathcal{O}(-2)\)，即 \(n=-2\)。</strong>\(d^0(f,g)=f-t^2 g(1/t)\)。同样度数条件给 \(h^0=0\)。像集为 \(k[t]+t^2k[t^{-1}]\)：\(k[t]\) 含非负幂，\(t^2k[t^{-1}]\) 含 \(t^{2-m}\ (m\ge1)\)，即 \(t^1,t^0,t^{-1},\dots\)，唯独缺 \(t^{-1}\) 这一项。故余维为 1，\(h^1(\mathcal{O}(-2))=1\)。这个 1 就是 \(\mathbb{P}^1\) 的亏格 \(g=1\)，与 \(\chi=0-1=-1=\deg\mathcal{O}(-2)+1\) 吻合。</p>
+<p><strong>例 3：\(\mathcal{O}\)，即 \(n=0\)。</strong>\(d^0(f,g)=f-g(1/t)\)。\(f=g(1/t)\) 且 \(f\in k[t]\)、\(g\in k[t^{-1}]\) 迫使 \(f=g\) 为常数，故 \(h^0(\mathcal{O})=1\)（常函数）。像集为 \(k[t]+k[t^{-1}]=k[t,t^{-1}]\)，故 \(h^1(\mathcal{O})=0\)，\(\chi=1-0=1\)。三个例子合起来验证了 \(\chi(\mathcal{O}(n))=n+1\)。</p>
+
+<h4>三、对照表：本概念 vs 相邻概念</h4>
+<table>
+<thead>
+<tr><th>对照项</th><th>层上同调 \(H^i(X,\mathcal{F})\)</th><th>相邻概念</th><th>关键差别</th></tr>
+</thead>
+<tbody>
+<tr><td>与 Cech 上同调</td><td>由内射/软消解导出，恒良定义</td><td>\(\check{H}^i(\mathcal{U},\mathcal{F})\) 依赖覆盖 \(\mathcal{U}\)</td><td>分离概形上仿射覆盖的 Cech 复形可替代；非分离时二者出现偏差</td></tr>
+<tr><td>与 de Rham 上同调</td><td>对常层 \(\underline{k}\) 得 \(H^i(X,\underline{k})\)</td><td>\(H^i_{\mathrm{dR}}(X/k)\) 由代数微分形式复形取上同调</td><td>光滑分离概形上经比较定理同构；一般概形不保证</td></tr>
+<tr><td>与 \(\operatorname{Ext}\)</td><td>\(H^i(X,\mathcal{F})=R^i\Gamma(X,\mathcal{F})\)</td><td>\(\operatorname{Ext}^i_{\mathcal{O}_X}(\mathcal{O}_X,\mathcal{F})\)</td><td>对 \(\mathcal{O}_X\)-模层二者相等，是同一对象两种写法</td></tr>
+<tr><td>与 \(H^0\)</td><td>\(H^0=\Gamma(X,\mathcal{F})\) 全局截面</td><td>局部截面 \(\Gamma(U_i,\mathcal{F})\)</td><td>\(H^1\) 恰是局部可拼、整体拼不上的差额</td></tr>
+<tr><td>与消没定理</td><td>\(i>\dim X\) 时 \(H^i=0\)（诺特情形）</td><td>Serre 有限性：真概形上凝聚层各阶有限维</td><td>非诺特或非真时两条结论均可失效</td></tr>
+</tbody>
+</table>
+
+<h4>四、失效条件（必须逐条核对）</h4>
+<p>第一，<strong>非分离概形</strong>：仿射开覆盖的 Cech 复形不再等于导出函子，Cech 上同调与层上同调出现偏差，必须回到内射或 Godement 软消解。第二，<strong>非诺特概形</strong>：结构层未必凝聚，Grothendieck 消没（\(i>\dim X\) 时 \(H^i=0\)）失效，维数论证与有限性定理都不可用。第三，<strong>层不凝聚、仅准凝聚</strong>：Serre 有限性（真概形上凝聚层上同调有限维）失效；例如 \(\mathbb{P}^1\) 上 \(\mathcal{O}(1)\) 的无穷直和，其 \(H^0\) 为无限维。第四，<strong>非真态射</strong>：真性丢失后有限维消失，如 \(\mathbb{A}^2\) 去原点，\(H^1(\mathcal{O})\) 为无限维。第五，<strong>Cech 的适用范围</strong>：只在好覆盖或分离加准凝聚时可靠，一般覆盖需 Leray 谱序列修正。</p>
+<p>与论文的对应：上述导出函子定义、长正合列与 Cech 计算框架，其源头是 Tohoku 1957 的层上同调系统理论（预印本主张，具体数值论文未给出统一数值）；而 \(\mathbb{P}^1\) 上 \(\mathcal{O}(n)\) 的 \(h^0,h^1\) 与 \(\chi=n+1\) 是标准教科书结论，可逐项手算复核，不依赖任何未给出的实验数据。</p>

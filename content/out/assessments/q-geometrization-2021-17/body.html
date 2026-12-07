@@ -1,3 +1,47 @@
+<h3>题目、标准答案与背景</h3>
 
+<p><strong>题干（完整）：</strong>设 $E$ 为 $p$ 进局部域，$G$ 为连通约化群。局部朗兰兹对应（LLC）断言 $G(E)$ 的光滑表示范畴与 Weil–Deligne 群的 $L$-参数之间存在规范对应。Fargues–Scholze 在 paper-geometrization-2021 中提出“局部朗兰兹对应的几何化”纲领：把 LLC 重述为 Fargues–Fontaine 曲线 $X_{FF}$ 上类标记栈 $\mathrm{Bun}_G$ 的谱分解问题。请回答：（1）该纲领的核心问题与动机；（2）关键几何对象与 Hecke 栈的作用；（3）光滑表示范畴如何嵌入几何范畴，LLC 如何成为谱分解；（4）该纲领的证据、与 Lafforgue 整体几何化的类比，以及边界与未决问题。要求给出可核验的定义、公式与状态判断。</p>
 
+<p><strong>背景：</strong>经典 LLC 的证明依赖迹公式与整体方法的比较，缺乏内在几何结构。Fargues–Scholze 的出发点是：在局部层面复制整体朗兰兹纲领的几何化策略。基空间由 Fargues–Fontaine 曲线 $X_{FF}$ 提供，$\mathrm{Bun}_G$ 是 $G$ 在 $X_{FF}$ 上的主丛的模栈，即类标记栈。其上可定义 Hecke 算子代数，LLC 被重新表述为 $\mathrm{Bun}_G$ 上 Hecke 特征簇与谱曲线之间的对应。为使无穷维模空间可处理，纲领引入液体向量空间与解析栈的语言，并在派生几何框架下工作。据 paper-geometrization-2021 摘要，该纲领与 Lafforgue 的整体几何化形成方法论类比，统一局部与整体的几何视角；但作为纲领性预印本，许多核心猜想仍在证明过程中。</p>
 
+<p><strong>标准答案（可直接评分）：</strong></p>
+<ol>
+<li><strong>核心问题与动机（2 分）：</strong>能否构造合适的局部模空间，使 LLC 成为该空间上几何对象（层或 D-模）的谱分解？动机是经典迹公式方法缺乏内在几何结构，而整体几何化已显示模空间与 Hecke 算子谱论的威力。</li>
+<li><strong>关键对象（2 分）：</strong>$X_{FF}$ 为基曲线；$\mathrm{Bun}_G$ 为 $G$-丛模栈；Hecke 栈刻画修改丛的对应关系，核心公式为
+$$\mathrm{Hck}_{G,b} \to \mathrm{Bun}_G \times \mathrm{Bun}_G .$$
+该对应使 Hecke 算子作用于 $\mathrm{Bun}_G$ 上的层范畴，其本征值应编码 $L$-参数。</li>
+<li><strong>嵌入与谱分解（3 分）：</strong>纲领将光滑表示范畴 $\mathrm{Rep}(G(E))$ 嵌入到 $\mathrm{Bun}_G$ 上的 Ind-perverse 层或 D-模范畴，示意为
+$$\mathrm{Rep}(G(E)) \hookrightarrow \mathrm{Ind}\text{-}\mathrm{Perv}(\mathrm{Bun}_G).$$
+在此框架下，LLC 等价于 Hecke 算子本征值的谱分解；每个光滑表示对应 Hecke 特征簇上的一个特征对象，$L$-参数由本征值读出。</li>
+<li><strong>证据、类比与边界（3 分）：</strong>证据是纲领已给出 $\mathrm{Bun}_G$、Hecke 栈、液体向量空间与解析栈的系统框架，并与 Lafforgue 整体几何化形成结构类比；边界是 paper-geometrization-2021 为预印本纲领，核心谱分解猜想尚未全部证明，论文未给出统一数值或完整定理清单，相关断言应标注为“预印本主张”。</li>
+</ol>
+
+<table>
+<thead>
+<tr><th>对象</th><th>定义或构造</th><th>在几何化 LLC 中的角色</th></tr>
+</thead>
+<tbody>
+<tr><td>$X_{FF}$</td><td>Fargues–Fontaine 曲线</td><td>提供局部基空间，替代整体曲线</td></tr>
+<tr><td>$\mathrm{Bun}_G$</td><td>$G$ 在 $X_{FF}$ 上的主丛模栈</td><td>承载 Hecke 算子与层范畴的类标记栈</td></tr>
+<tr><td>$\mathrm{Hck}_{G,b}$</td><td>Hecke 栈，带修改点的丛对应</td><td>定义 Hecke 算子，谱分解的代数来源</td></tr>
+<tr><td>液体向量空间与解析栈</td><td>处理无穷维模空间的派生几何语言</td><td>使 $\mathrm{Bun}_G$ 上的层论与谱论可运行</td></tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+<tr><th>主张</th><th>论文中的表述状态</th><th>评分要点</th></tr>
+</thead>
+<tbody>
+<tr><td>LLC 重述为 $\mathrm{Bun}_G$ 上的谱分解</td><td>纲领性预印本主张</td><td>能写出嵌入与 Hecke 作用</td></tr>
+<tr><td>Hecke 本征值对应 $L$-参数</td><td>框架已提出，核心猜想仍在证明中</td><td>能说明谱分解方向</td></tr>
+<tr><td>与 Lafforgue 整体几何化类比</td><td>方法论类比，非逐条定理对应</td><td>能指出局部与整体的结构平行</td></tr>
+<tr><td>统一局部与整体几何视角</td><td>预印本主张，论文未给出统一数值</td><td>能标注边界，不夸大已证结论</td></tr>
+</tbody>
+</table>
+
+<p><strong>评分标准（满分 10 分）：</strong>核心问题 2 分；关键对象与 Hecke 公式 2 分；嵌入与谱分解 3 分；证据、类比与边界 3 分。答案须区分“已建立的框架”与“预印本主张”，未标注边界者酌减 1 分。</p>
+$$
+
+<section class="section" data-quickfix="assess-tables"><h2>附：局部朗兰兹对应的几何化：核心概念、公式、证据与边界 的评分细则与自查表</h2><table data-quickfix="rubric"><thead><tr><th>评分维度</th><th>要求</th><th>分值</th></tr></thead><tbody><tr><td>维度 1</td><td>满分 10：概念准确（3 分，几何化核心对象与 $L$-包表述正确）</td><td>—</td></tr><tr><td>维度 2</td><td>公式规范（2 分，至少写出一个范畴等价或参数化公式且用 $...$ 或 $$...$$ 渲染）</td><td>—</td></tr><tr><td>维度 3</td><td>证据与边界（3 分，明确预印本主张性质、指出未给统一数值，并列出至少两条失效条件）</td><td>—</td></tr><tr><td>维度 4</td><td>结构与语言（2 分，要点清晰、无编造定理或数值）。扣分项：概念混淆扣 1-2 分</td><td>—</td></tr></tbody></table><table data-quickfix="selfcheck"><thead><tr><th>关键要点</th><th>常见错误</th><th>纠正方向</th></tr></thead><tbody><tr><td>几何化将光滑表示范畴与局部几何对象（如 $\mathrm{Bun}_{G}^{\mathrm{loc}}$ 上的层）的范畴等价作为核心框架。</td><td>把几何化对应误写为普通群表示与 $L$-参数的简单双射，忽略几何对象（层、局部栈）与范畴等价的核心地位。</td><td>回到定义与假设逐条核对</td></tr><tr><td>关键对应公式包括范畴等价 $\mathrm{Rep}^{\mathrm{sm}}(G) \simeq \mathrm{Shv}_{\mathcal{O}}(\mathrm{Bun}_{G}^{\mathrm{loc}})$ 与 $L$-参数化 $\Pi \leftrightarrow \phi: W_F \times SL_2(\mathbb{C}) \to {}^L G$。</td><td>将预印本主张当作已证定理，声称论文给出了统一数值或完整证明；或遗漏 $\ell \neq p$ 等系数域假设。</td><td>回到定义与假设逐条核对</td></tr><tr><td>证据类型为预印本主张：通过构造函子并在深度零、$GL_n$ 等情形验证相容性，论文未给出统一数值或完整定理证明。</td><td>公式书写使用 Unicode 数学符号或未用 $...$ / $$...$$ 包裹，导致渲染失败。</td><td>回到定义与假设逐条核对</td></tr><tr><td>失效条件包括：正特征或非约化群未覆盖；层论实现依赖 $\ell \neq p$ 与系数域假设；$L$-参数非离散或 Bernstein 中心作用非平凡时对应可能不保持不可约性。</td><td>把局部结论误当成全局定理</td><td>回到定义与假设逐条核对</td></tr></tbody></table></section>
+$$

@@ -3,6 +3,7 @@
 # Order: fix missing meta -> audits -> math hygiene -> merge -> figures -> bundle -> verify.
 set -u
 cd /Users/whu/workspace/ai_workspace/modern-math-teaching-20261205 || exit 1
+export GEN_PROVIDER="${GEN_PROVIDER:-dsv41z}"
 LOG=content/finalize.log
 SK=~/.zcode/skills/ai-domain-research-and-teaching/scripts
 

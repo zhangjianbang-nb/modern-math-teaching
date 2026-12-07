@@ -1,0 +1,71 @@
+<h3>题目、标准答案与背景</h3>
+
+<p>本节给出考核题的完整题干、评分用标准答案，以及解题所需的背景概念与定理。题目属于“论文精读与边界判断”层级（层级 5），要求考生不仅复述结论，还要能区分<strong>已证定理</strong>、<strong>条件性估计</strong>与<strong>尚未解决的猜想</strong>，并说明所引公式的失效条件。</p>
+
+<h4>一、完整题干</h4>
+
+<p>设 $K \subset \mathbb{R}^3$ 为紧集，且对每个方向 $\omega \in S^2$，$K$ 都包含一条沿 $\omega$ 方向的单位线段。记 $K_\delta$ 为 $K$ 的 $\delta$-邻域，$\{T_i\}$ 为一族 $\delta$-管状邻域，每根管含一条单位线段。请回答：</p>
+
+<p>(1) 叙述三维 Kakeya 集猜想，并写出其等价的 $\delta$-邻域体积形式；</p>
+<p>(2) 写出 Wang 与 Zahl（2025，预印本）所建立的三维凸集并集体积下界的形式，并说明该估计相对于经典 Wolff 指数的改进含义；</p>
+<p>(3) 说明该工作的核心思想：为何把分析对象从 $\delta$-管族转为管子的凸包之并集，能够获得超越组合计数方法的测度下界；</p>
+<p>(4) 指出该估计的失效条件与边界：它是否解决了三维 Kakeya 猜想？已知最好下界与猜想目标之间差距多大？</p>
+
+<h4>二、背景：Kakeya 问题与 $\delta$-管离散化</h4>
+
+<p>Kakeya 集问题源于旋转针问题：平面上长度固定的针在区域内连续转动 $180^\circ$ 所需的最小面积。Besicovitch 构造表明该面积可以任意小，由此引出“包含所有方向单位线段的集合测度是否可为零”的问题。在 $\mathbb{R}^n$ 中，此类集合称为 Kakeya 集，其核心量是 Hausdorff 维数。三维 Kakeya 集猜想断言：若紧集 $K \subset \mathbb{R}^3$ 包含每个方向上的单位线段，则</p>
+
+$$\dim_H K = 3.$$
+
+<p>该猜想自提出近百年仍未完全解决。其离散化（$\delta$-管形式）是调和分析与几何测度论的标准语言：把每条单位线段替换为半径 $\delta$、长约为 1 的管状邻域 $T_i$，令 $K_\delta = \bigcup_i T_i$，则猜想等价于对任意 $\varepsilon > 0$，</p>
+
+$$|K_\delta| \gtrsim_\varepsilon \delta^{-\varepsilon}, \qquad \delta \to 0.$$
+
+<p>这里 $|K_\delta|$ 表示三维 Lebesgue 测度，$\gtrsim_\varepsilon$ 表示不等式右端隐含常数只依赖 $\varepsilon$。等价性来自测度与维数的标准换算：若 $|K_\delta| \gtrsim \delta^{3 - s}$ 对所有 $\delta$ 成立，则 $\dim_H K \ge s$；猜想要求 $s = 3$，即体积下界几乎为常数阶。</p>
+
+<h4>三、标准答案（可直接评分）</h4>
+
+<p><strong>(1) 猜想与等价形式。</strong>三维 Kakeya 集猜想：$\mathbb{R}^3$ 中若紧集 $K$ 包含每个方向上的单位线段，则 $\dim_H K = 3$。等价地，其 $\delta$-邻域体积满足 $|K_\delta| \gtrsim_\varepsilon \delta^{-\varepsilon}$ 对所有 $\varepsilon > 0$ 成立。评分点：写出“每个方向一条单位线段”得 1 分；写出 $\dim_H K = 3$ 得 1 分；写出 $\delta^{-\varepsilon}$ 形式得 1 分。</p>
+
+<p><strong>(2) 凸集并集体积下界。</strong>Wang 与 Zahl（2025，预印本）建立的估计形如</p>
+
+$$|K_\delta| \gtrsim_\varepsilon \delta^{5/2 + c\varepsilon},$$
+
+<p>其中 $c > 0$ 为与 $\varepsilon$ 无关的绝对常数（论文未给出统一数值，具体常数依赖其多项式分割与黏性参数化的选取）。更准确地说，作者证明的是管族凸包之并集的体积下界：若 $\{T_i\}$ 是 $\delta$-管族、每根管含一条单位线段，则</p>
+
+$$\Big|\bigcup_i \mathrm{Conv}(T_i)\Big| \gtrsim_\varepsilon \delta^{5/2 + c\varepsilon}.$$
+
+<p>由于 $\mathrm{Conv}(T_i) \supset T_i$，故该式蕴含 $|K_\delta|$ 的同阶下界。评分点：写出指数 $5/2 + c\varepsilon$ 得 2 分；说明对象是凸包之并集得 1 分；指出该式蕴含 $K_\delta$ 下界得 1 分。</p>
+
+<p><strong>(3) 核心思想与改进含义。</strong>经典 Wolff 指数在三维给出 $|K_\delta| \gtrsim \delta^{5/2}$（忽略 $\varepsilon$ 损失）。Wang–Zahl 的估计在指数上多出 $c\varepsilon$ 的正增益，即体积下界<strong>严格大于</strong>经典 Wolff 下界（在 $\varepsilon$ 固定、$\delta$ 充分小时）。其核心思想是不直接分析 Kakeya 集本身，而是研究由线段生成的凸集之并集：凸集具有几何刚性（例如凸集的边界曲率受控、凸包运算与投影的交互可量化），使得线段之间的几何交互——而非仅组合计数——被捕获。传统多项式分割法在三维遇到瓶颈，因为两条线可同时高度相切又快速分离，组合计数无法区分这种“黏性”交互；凸集并集的体积估计通过黏性参数化分析与投影理论，把这种交互转化为可积分的测度增益。评分点：指出“凸包之并集”替代“管族”得 2 分；指出几何刚性/交互捕获得 1 分；指出突破组合计数瓶颈得 1 分。</p>
+
+<p><strong>(4) 失效条件与边界。</strong>该估计<strong>没有</strong>解决三维 Kakeya 猜想。它给出的是 $|K_\delta| \gtrsim_\varepsilon \delta^{5/2 + c\varepsilon}$，而猜想要求 $|K_\delta| \gtrsim_\varepsilon \delta^{-\varepsilon}$，两者在 $\delta \to 0$ 时的指数差距为 $5/2 + c\varepsilon$ 对 $-\varepsilon$，即体积下界仍随 $\delta$ 多项式衰减，距离满维数结论有显著差距。失效条件包括：(i) 估计对 $\varepsilon$ 的依赖未统一，$c$ 的具体数值论文未给出统一数值；(ii) 该下界不排除 Kakeya 集维数严格小于 3 的可能性；(iii) 凸包之并集的体积下界本身不直接给出 $K_\delta$ 的更强估计，因为 $\mathrm{Conv}(T_i)$ 可能远大于 $T_i$，从凸包并集回到管并集需要额外的几何控制；(iv) 方法依赖三维特有的投影与黏性结构，向高维推广的适用性论文未给出统一结论。评分点：明确“未解决猜想”得 2 分；写出差距 $5/2 + c\varepsilon$ 对 $-\varepsilon$ 得 1 分；列出至少两条失效条件得 1 分。</p>
+
+<h4>四、核心定义与定理对照表</h4>
+
+<table>
+<thead>
+<tr><th>对象</th><th>定义或陈述</th><th>在本题中的作用</th></tr>
+</thead>
+<tbody>
+<tr><td>Kakeya 集</td><td>$\mathbb{R}^3$ 中包含每个方向单位线段的紧集 $K$</td><td>猜想的主体对象</td></tr>
+<tr><td>$\delta$-管</td><td>半径 $\delta$、长约为 1、沿某方向的管状邻域 $T_i$</td><td>离散化载体</td></tr>
+<tr><td>$K_\delta$</td><td>$K$ 的 $\delta$-邻域，$K_\delta = \bigcup_i T_i$</td><td>体积下界的直接对象</td></tr>
+<tr><td>凸包之并集</td><td>$\bigcup_i \mathrm{Conv}(T_i)$</td><td>Wang–Zahl 的分析对象</td></tr>
+<tr><td>Wolff 指数</td><td>三维中 $|K_\delta| \gtrsim \delta^{5/2}$（忽略 $\varepsilon$ 损失）</td><td>经典基准，被 $c\varepsilon$ 增益超越</td></tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+<tr><th>结论类型</th><th>陈述</th><th>状态</th></tr>
+</thead>
+<tbody>
+<tr><td>三维 Kakeya 猜想</td><td>$\dim_H K = 3$，等价于 $|K_\delta| \gtrsim_\varepsilon \delta^{-\varepsilon}$</td><td>未解决</td></tr>
+<tr><td>经典 Wolff 下界</td><td>$|K_\delta| \gtrsim \delta^{5/2}$</td><td>已证</td></tr>
+<tr><td>Wang–Zahl 凸集并集估计</td><td>$|K_\delta| \gtrsim_\varepsilon \delta^{5/2 + c\varepsilon}$</td><td>预印本主张</td></tr>
+<tr><td>猜想目标下界</td><td>$|K_\delta| \gtrsim_\varepsilon \delta^{-\varepsilon}$</td><td>未达</td></tr>
+</tbody>
+</table>
+
+<p>评分说明：表中“预印本主张”一项要求考生明确标注该结果为预印本结论而非已发表定论；若考生将其表述为“已完全证明的定理”而不加限定，扣 1 分。数值方面，论文未给出统一数值的常数（如 $c$ 的具体取值），考生若编造具体数字，扣 1 分。</p>

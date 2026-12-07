@@ -1,0 +1,40 @@
+<h3>失效条件与常见误用</h3>
+
+<p>层上同调的定义本身是干净的：取内射消解，作用 <span>\(\Gamma(X,-)\)</span>，取上同调。麻烦全部发生在“换一种算法”的时候。最常用的替代算法是 Cech 上同调，它把开覆盖上局部截面的粘合数据写成上链，再取差分映射的上同调。直觉上，Cech 复形就是在直接记录“局部答案之间差多少”，因此它天然对应 H^1 的障碍解释。但这份直觉有前提：覆盖必须“足够细”，或者空间必须“足够好”。前提一旦破裂，Cech 上同调就不再等于导出函子定义的层上同调，两者出现偏差，而偏差本身不会被任何一条长正合列自动修正。</p>
+
+<p>严格地说，对开覆盖 <span>\(\mathcal{U}=\{U_i\}\)</span> 与层 <span>\(\mathcal{F}\)</span>，Cech 复形为</p>
+
+$$0\to \check{C}^0(\mathcal{U},\mathcal{F})\to \check{C}^1(\mathcal{U},\mathcal{F})\to \check{C}^2(\mathcal{U},\mathcal{F})\to\cdots$$
+
+<p>其中 <span>\(\check{C}^p=\prod_{i_0<\cdots<i_p}\mathcal{F}(U_{i_0}\cap\cdots\cap U_{i_p})\)</span>，差分由交错和给出。对分离概形上的准凝聚层，仿射开覆盖的 Cech 上同调与 <span>\(H^i(X,\mathcal{F})\)</span> 同构；这是本节所有数字例子的合法性来源。但对一般环化空间或非分离概形，同构可以失败。此时正确的做法是回到内射消解或 Godement 软消解，而不是继续在 Cech 复形上做维数计算。</p>
+
+<p>下面把常见失效情形与误用整理成表，每一行都给出“在什么假设下会坏”以及对应的反例或修正手段。</p>
+
+<table>
+<thead>
+<tr><th>失效条件</th><th>会坏在哪里</th><th>反例或修正</th></tr>
+</thead>
+<tbody>
+<tr><td>非分离概形</td><td>仿射开覆盖的 Cech 复形不再计算导出函子，<span>\(\check{H}^i\)</span> 与 <span>\(H^i\)</span> 出现偏差</td><td>必须回到内射消解或 Godement 消解；不能直接用仿射覆盖做维数论证</td></tr>
+<tr><td>非诺特概形</td><td>结构层未必凝聚，Grothendieck 消没（<span>\(i>\dim X\)</span> 时 <span>\(H^i=0\)</span>）失效</td><td>维数论证与有限性定理都不可用；需逐例检查凝聚性</td></tr>
+<tr><td>层不凝聚、仅准凝聚</td><td>Serre 有限性（真概形上凝聚层上同调有限维）失效</td><td><span>\(\mathbb{P}^1\)</span> 上 <span>\(\mathcal{O}(1)\)</span> 的无穷直和，<span>\(H^0\)</span> 无限维</td></tr>
+<tr><td>非真态射</td><td>真性丢失后有限维消失</td><td><span>\(\mathbb{A}^2\)</span> 去原点，<span>\(H^1(\mathcal{O})\)</span> 无限维</td></tr>
+<tr><td>覆盖不够好</td><td>Cech 只在好覆盖或分离加准凝聚时可靠</td><td>一般覆盖需 Leray 谱序列修正，不能直接取 <span>\(\check{H}^1\)</span></td></tr>
+</tbody>
+</table>
+
+<p>第一类误用最常见：把“仿射覆盖上的 Cech 计算”当成层上同调的定义。在分离概形上这没问题，因为仿射开集对拟凝聚层是非循环的，Cech 复形与导出函子同构。但非分离概形上，两个仿射开集的交可能不是仿射，Cech 差分映射的像与核不再对应导出函子的核与像，<span>\(\check{H}^1\)</span> 可能比 <span>\(H^1\)</span> 大或小。此时若仍用 Cech 复形算亏格或算线丛分类，得到的数字没有层上同调的意义。</p>
+
+<p>第二类误用是把消没定理当成无条件工具。Grothendieck 消没说的是：诺特概形 <span>\(X\)</span> 上准凝聚层 <span>\(\mathcal{F}\)</span>，当 <span>\(i>\dim X\)</span> 时 <span>\(H^i(X,\mathcal{F})=0\)</span>。这里“诺特”不可省。非诺特概形上结构层可能不凝聚，维数有限也不保证上同调在维数之上消失。更细的失效点是“凝聚”与“准凝聚”的区别：Serre 有限性要求 <span>\(X\)</span> 真、<span>\(\mathcal{F}\)</span> 凝聚，结论是每个 <span>\(H^i\)</span> 有限维。若只准凝聚而不凝聚，有限维可以崩掉。</p>
+
+<p>具体数字例子：在 <span>\(\mathbb{P}^1\)</span> 上取 <span>\(\mathcal{F}=\bigoplus_{n\ge 0}\mathcal{O}(1)\)</span>。每个 <span>\(\mathcal{O}(1)\)</span> 的全局截面是二维的，无穷直和的全局截面是无穷维的，因此 <span>\(H^0\)</span> 无限维，Serre 有限性失效。这不是因为 <span>\(\mathbb{P}^1\)</span> 不真，而是因为该层不凝聚。另一个例子是 <span>\(\mathbb{A}^2\setminus\{0\}\)</span>：它不是真概形，<span>\(H^1(\mathcal{O})\)</span> 无限维，真性丢失后有限维结论不再成立。这两个例子说明，“真”与“凝聚”是两个独立开关，缺一个有限性就断。</p>
+
+<p>第三类误用与连接同态 <span>\(\delta\)</span> 有关。对短正合列</p>
+
+$$0\to \mathcal{F}'\to \mathcal{F}\to \mathcal{F}''\to 0$$
+
+<p>长正合列给出 <span>\(\cdots\to H^1(\mathcal{F}')\to H^1(\mathcal{F})\to H^1(\mathcal{F}'')\xrightarrow{\delta} H^2(\mathcal{F}')\to\cdots\)</span>。常见错误是认为 <span>\(\delta\)</span> 总能通过某个 Cech 1-上链直接算出。这在好覆盖上成立：若 <span>\(\mathcal{F}''\)</span> 的全局截面 <span>\(s\)</span> 在 <span>\(U_i\)</span> 上局部提升为 <span>\(s_i\)</span>，则 <span>\(s_i-s_j\)</span> 落在 <span>\(\mathcal{F}'\)</span> 中，构成 Cech 1-上链，其类就是 <span>\(\delta(s)\)</span>，为零当且仅当 <span>\(s\)</span> 有全局提升。但在覆盖不够好时，这个上链的类未必等于导出函子意义下的 <span>\(\delta(s)\)</span>，需要 Leray 谱序列修正。把 Cech 上链的类直接当作 <span>\(\delta(s)\)</span>，是把“障碍的表示”误当成“障碍本身”。</p>
+
+<p>最后一条边界是覆盖的细度。Cech 上同调对覆盖取极限才趋于层上同调，单个覆盖一般不够。分离概形加准凝聚层时，仿射覆盖恰好够用；一般情形下，必须用 Leray 谱序列把覆盖的 Cech 上同调与真正的层上同调联系起来。误用者常把“某个覆盖上算出的 <span>\(\check{H}^1\)</span> 为零”直接读成“<span>\(H^1\)</span> 为零”，这在覆盖不够细时会给出假消没。正确的表述是：Cech 计算只在好覆盖或分离加准凝聚的假设下可靠，超出这个范围就要回到内射消解或 Godement 消解，并明确写出所用假设。</p>
+
+<p>总结本节：层上同调的定义不依赖覆盖，但所有可计算公式都依赖假设。非分离、非诺特、不凝聚、非真、覆盖不够好，这五类情形各自切断一条常用推理链。写理论卡时，凡出现 <span>\(H^i\)</span> 的具体数字，都应同时标明空间是否分离、是否诺特、层是否凝聚、态射是否真、覆盖是否仿射或好覆盖；缺一项，数字就只是 Cech 复形的数字，而不是层上同调的数字。</p>

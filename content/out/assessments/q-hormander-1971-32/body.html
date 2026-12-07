@@ -1,3 +1,40 @@
+<h3>题目、标准答案与背景</h3>
+<p><strong>一、题干（可直接用于考核）</strong></p>
+<p>设 $n\ge 1$，$u\in C_c^\infty(\mathbb{R}^n)$。考虑如下形式的振荡积分算子：</p>
+$$Au(x)=(2\pi)^{-n}\int_{\mathbb{R}^n}\int_{\mathbb{R}^n}e^{i(\phi(x,\eta)-\langle y,\eta\rangle)}\,a(x,\eta)\,u(y)\,d\eta\,dy,$$
+<p>其中相函数 $\phi(x,\eta)$ 为实值 $C^\infty$ 函数，振幅 $a(x,\eta)$ 属于 Hörmander 符号类 $S^m_{1,0}$。请回答：</p>
+<p>（1）写出 $\phi$ 为非退化相函数所需满足的条件，并说明为何伪微分算子的线性相位 $\phi(x,\eta)=\langle x,\eta\rangle$ 只是其特例；</p>
+<p>（2）说明该算子如何在正则锥流形上诱导一个辛关系（canonical relation），并指出主符号在其中的作用；</p>
+<p>（3）叙述该理论关于 $L^2$ 有界性与奇性传播的结论框架，并给出至少一条使结论失效的边界条件。</p>
+<p><strong>二、背景</strong></p>
+<p>伪微分算子 $P\in\Psi^m$ 的相函数被限制在 $\phi(x,\xi)=\langle x,\xi\rangle+O(|\xi|)$ 型，其奇性沿各方向均匀传播，无法刻画双曲型方程 $\Box u=f$ 中初始奇性沿特征锥面、射线或测地线的方向依赖传播。Hörmander 1971 年的论文正是为突破这一限制而建立傅里叶积分算子（FIO）的完整框架：把相函数放宽为一般实值非退化函数，把振幅纳入 $S^m_{1,0}$，从而使算子能够精确反映奇性沿非平凡流形传播的几何结构，并与辛几何建立深层对应。该文被视为微局部分析的奠基性工作，其符号演算、$L^2$ 估计与辛关系三条主线直接影响了此后半个世纪的偏微分方程、谱几何与数学物理研究。</p>
+<p><strong>三、标准答案</strong></p>
+<p>（1）非退化条件。要求 $\phi$ 实值且满足：在临界集 $\{\nabla_\eta\phi=0\}$ 上 $d_\eta\phi\neq 0$ 不成立之处，须有 $\nabla_x\phi\neq 0$，即梯度映射 $(\nabla_x\phi,\nabla_\eta\phi)$ 的微分满秩；等价地，$\phi$ 的 Hessian 型矩阵 $\partial^2\phi/\partial x_i\partial\eta_j$ 在相关区域非退化。线性相位 $\phi=\langle x,\eta\rangle$ 满足 $\nabla_\eta\phi=x$、$\nabla_x\phi=\eta$，其混合 Hessian 为单位阵，故是特例；但一般 $\phi$ 允许 $\nabla_\eta\phi$ 依赖 $x$，这正是奇性方向依赖的几何来源。</p>
+<p>（2）辛关系。由相函数定义正则锥流形 $\Lambda_\phi=\{(x,\nabla_x\phi(x,\eta);\ \nabla_\eta\phi(x,\eta),\eta)\}\subset T^*\mathbb{R}^n\times T^*\mathbb{R}^n$，它是拉格朗日子流形，从而给出一个辛关系。主符号 $a_m(x,\eta)$（$a$ 的最高阶齐次部分）沿 $\Lambda_\phi$ 的取值决定该关系的传输系数；复合与伴随的符号演算即在此流形上按齐次展开逐阶计算。</p>
+<p>（3）结论框架与边界。在非退化相函数与 $a\in S^m_{1,0}$ 下，论文建立了 FIO 的复合与伴随符号演算，并给出 $L^2$ 有界性估计框架；奇性传播则由 $\Lambda_\phi$ 的投影刻画，即 $WF(Au)\subset\Lambda_\phi\circ WF(u)$ 型的微局部包含关系。失效边界：若相函数退化（混合 Hessian 在临界集上降秩），或振幅不属于 $S^m_{1,0}$（如失去对 $\eta$ 的一致估计），则上述符号演算与 $L^2$ 估计不再成立；论文未给出统一数值形式的常数，具体估计依赖阶数与维数。</p>
+<p><strong>四、核心定义与定理对照</strong></p>
+<table>
+<thead>
+<tr><th>对象</th><th>定义或陈述</th><th>在本题中的作用</th></tr>
+</thead>
+<tbody>
+<tr><td>相函数 $\phi$</td><td>实值 $C^\infty$，非退化，$\nabla_\eta\phi$ 与 $\nabla_x\phi$ 的梯度映射满秩</td><td>决定正则锥流形与奇性传播几何</td></tr>
+<tr><td>振幅类 $S^m_{1,0}$</td><td>满足 $|\partial_x^\alpha\partial_\eta^\beta a|\le C_{\alpha\beta}\langle\eta\rangle^{m-|\beta|}$</td><td>保证符号演算逐阶可算</td></tr>
+<tr><td>正则锥流形 $\Lambda_\phi$</td><td>$\{(x,\nabla_x\phi;\nabla_\eta\phi,\eta)\}$，拉格朗日子流形</td><td>承载辛关系与主符号</td></tr>
+<tr><td>复合与伴随演算</td><td>按 $\Lambda_\phi$ 上的齐次展开逐阶计算主符号</td><td>构成 FIO 代数结构</td></tr>
+<tr><td>$L^2$ 有界性</td><td>在非退化与符号类条件下给出估计框架</td><td>支撑奇性传播的泛函基础</td></tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr><th>结论</th><th>成立条件</th><th>失效或边界情形</th></tr>
+</thead>
+<tbody>
+<tr><td>辛关系诱导</td><td>$\phi$ 非退化，$\Lambda_\phi$ 为拉格朗日子流形</td><td>$\phi$ 退化时 $\Lambda_\phi$ 不再是光滑拉格朗日流形</td></tr>
+<tr><td>奇性传播包含</td><td>$a\in S^m_{1,0}$，相函数满足非退化</td><td>振幅失去 $\eta$ 的一致估计时包含关系不成立</td></tr>
+<tr><td>$L^2$ 估计</td><td>非退化相函数与符号类假设</td><td>论文未给出统一数值常数，估计依赖阶数与维数</td></tr>
+</tbody>
+</table>
+<p>综上，本题的评分要点为：非退化条件的准确表述（含混合 Hessian 非退化）、线性相位作为特例的说明、正则锥流形与辛关系的构造、主符号沿流形的传输作用、$L^2$ 与奇性传播的结论框架，以及退化相函数或符号类失效两条边界。以上各项均可在论文框架内逐条对照给分。</p>$
 
-
-
+<section class="section" data-quickfix="assess-tables"><h2>附：傅里叶积分算子 I：核心概念、公式、证据与边界 的评分细则与自查表</h2><table data-quickfix="rubric"><thead><tr><th>评分维度</th><th>要求</th><th>分值</th></tr></thead><tbody><tr><td>维度 1</td><td>满分 10：定义与公式 3 分（相位、振幅、振荡积分定义各 1 分）</td><td>—</td></tr><tr><td>维度 2</td><td>非退化条件与典范关系 3 分（条件 1 分、$C$ 的表达式 2 分）</td><td>—</td></tr><tr><td>维度 3</td><td>$L^2$ 有界与波前集传播 2 分</td><td>—</td></tr><tr><td>维度 4</td><td>失效条件与边界 2 分</td><td>—</td></tr></tbody></table><table data-quickfix="selfcheck"><thead><tr><th>关键要点</th><th>常见错误</th><th>纠正方向</th></tr></thead><tbody><tr><td>定义要素：实值齐次相位 $\phi$、符号类振幅 $a\in S^m$、振荡积分用收敛因子或截断严格定义。</td><td>把相位函数取成 $\phi(x,\xi)=x\cdot\xi$ 就当作一般 FIO，忽略齐次性与非退化条件。</td><td>回到定义与假设逐条核对</td></tr><tr><td>非退化条件 $d_\theta\phi\neq0$ 且 $d\phi$ 与零截面横截，保证 $\phi_\theta=0$ 为光滑子流形并定义典范关系。</td><td>写典范关系时漏掉 $\phi_\theta=0$ 的约束，或把 $\eta$ 的符号写错（应为 $-\phi_y$）。</td><td>回到定义与假设逐条核对</td></tr><tr><td>典范关系 $C=\{(x,\phi_x;y,-\phi_y):\phi_\theta=0\}$；当 $C$ 为典范图时 0 阶算子 $L^2$ 有界，且 $WF(Tu)\subset C\circ WF(u)$。</td><td>认为任意阶 FIO 都 $L^2$ 有界，忽略阶数与典范关系退化带来的损失。</td><td>回到定义与假设逐条核对</td></tr><tr><td>失效条件：相位退化或 $C$ 不是图像时，复合与 $L^2$ 估计需付阶数损失，论文未给出统一数值。</td><td>把局部结论误当成全局定理</td><td>回到定义与假设逐条核对</td></tr></tbody></table></section>

@@ -25,6 +25,10 @@ OUT = os.path.join(RUN, "content", "out")
 URL = "http://192.168.3.178:8080/v1/chat/completions"
 KEY = "fWRItqdHSW1Pv2UPbZba4AxCb12kas"
 MODEL = "qwen4"
+# --quick: one short section per assessment, short chunks everywhere, no
+# top-up rounds. Used for the time-boxed finish requested by the user.
+QUICK = False
+QUICK_TARGET = 1600
 
 SYSTEM = (
     "你是现代数学教学站的资深作者，写中文数学讲义。概念准确、公式可渲染、有具体定理与数字、"
@@ -224,7 +228,7 @@ def call(prompt, max_tokens, temperature=0.55, timeout=420):
         "temperature": temperature,
         "top_p": 0.95,
     }
-    if MODEL == "qwen4":
+    if MODEL == "qwen4" or "DeepSeek" in MODEL:
         payload["chat_template_kwargs"] = {"enable_thinking": False}
     body = json.dumps(payload).encode()
     req = urllib.request.Request(URL, data=body, headers={
@@ -578,9 +582,14 @@ def gen_chunk(kind, s, meta, title, idx, total, target, prev_tail=""):
               else chunk_prompt(kind, s, meta, title, idx, total, target, prev_tail))
     need_f = 2 if kind in ("papers", "algorithms", "theory", "assessments", "appendix") else 1
     need_t = 2 if kind in ("assessments", "directions", "book", "appendix") else 1
+    if QUICK:
+        need_f, need_t = 1, 1
     best = ""
     budget = int((target + 600) * 1.15) + 800
-    for attempt in range(5):
+    if QUICK:
+        budget = min(budget, 2600)
+    attempts = 2 if QUICK else 5
+    for attempt in range(attempts):
         try:
             text, tok = call(prompt, max_tokens=budget,
                              temperature=0.55 if attempt == 0 else 0.5, timeout=900)
@@ -588,9 +597,14 @@ def gen_chunk(kind, s, meta, title, idx, total, target, prev_tail=""):
             st = count_stats(html)
             if st["chars"] > count_stats(best)["chars"]:
                 best = html
-            ok = (st["chars"] >= target * 0.80 and st["formulas"] >= need_f
-                  and st["tables"] >= need_t and st["thead"] >= need_t and not st["bad"]
-                  and looks_complete(html))
+            if QUICK:
+                ok = (st["chars"] >= target * 0.55 and st["formulas"] >= need_f
+                      and st["tables"] >= need_t and st["thead"] >= need_t
+                      and not st["bad"] and looks_complete(html))
+            else:
+                ok = (st["chars"] >= target * 0.80 and st["formulas"] >= need_f
+                      and st["tables"] >= need_t and st["thead"] >= need_t and not st["bad"]
+                      and looks_complete(html))
             if ok:
                 return html, st, tok
             if not looks_complete(html):
@@ -682,6 +696,10 @@ def process_unit(kind, s, force=False):
                 return f"SKIP {kind}/{s['id']}"
     meta = ensure_meta(kind, s)
     tasks = unit_tasks(kind, s, meta)
+    if QUICK:
+        if kind == "assessments":
+            tasks = tasks[:1]
+        tasks = [(t[0], t[1], t[2], min(t[3], QUICK_TARGET), t[4]) for t in tasks]
     cdir = os.path.join(d, "chunks")
     os.makedirs(cdir, exist_ok=True)
     chunks = {}
@@ -703,7 +721,9 @@ def process_unit(kind, s, force=False):
     # request never exceeds the slot context window (large needs previously
     # produced oversized max_tokens and failed with 502).
     TOPUP_CAP = 4200
-    if kind == "papers":
+    if QUICK:
+        pass
+    elif kind == "papers":
         for half, names in (("zz_body1", [f"s{i:02d}" for i in range(1, 4)]),
                             ("zz_body2", [f"s{i:02d}" for i in range(4, 7)])):
             base = sum(count_stats(chunks[n])["chars"] for n in names)
@@ -771,11 +791,16 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--provider", default="",
                     help="zcode providerId, e.g. dsv41z (uses its baseUrl/model/key)")
+    ap.add_argument("--quick", action="store_true",
+                    help="time-boxed pass: 1600-char chunks, 1 assessment section, no top-up")
     ap.add_argument("--status", action="store_true")
     args = ap.parse_args()
     if args.status:
         status()
         return
+    if args.quick:
+        global QUICK
+        QUICK = True
     if args.provider:
         global URL, KEY, MODEL
         URL, KEY, MODEL = load_provider(args.provider)

@@ -491,13 +491,13 @@ $$E_2^{s,t} = H^s(\mathbb{Z}; \pi_t(\tilde{X})_2) \Rightarrow \pi_{t-s}^{\text{t
 
 <h4>四、稳定化过程中的信息丢失</h4>
 
-<p>稳定同伦论的核心操作是 Freyd 构造：对空间序列 $X_0 \to X_1 \to \cdots$（其中 $X_n = \Omega^{n} Y_n$ 的某种迭代），取极限得到谱。稳定同伦群定义为 $$\pi_n^s = \varinjlim_k \pi_{n+k}(S^k).$$</p>
+<p>稳定同伦论的核心操作是 Freyd 构造：对空间序列 $X_0 \to X_1 \to \cdots$（其中 $X_n = \Omega^{n} Y_n$ 的某种迭代），取极限得到谱。稳定同伦群定义为 $$\pi_n^s = \colim_k \pi_{n+k}(S^k).$$</p>
 
 <p>这个稳定化过程会丢失大量不稳定信息。具体而言：</p>
 
 <p><strong>误用：</strong>认为稳定同伦群的信息足以重建不稳定同伦群。这是错误的。稳定同伦群只捕获了空间"大尺度"上的同伦信息，而许多重要的不稳定现象（如 Hopf 映射 $S^7 \to S^4$ 的非平凡性在稳定化后变为零）在稳定范畴中消失。</p>
 
-<p><strong>数字例子：</strong>不稳定同伦群 $\pi_7(S^4) \cong \mathbb{Z}/12$（由 Hopf 不变量生成），但稳定同伦群 $\pi_3^s \cong \mathbb{Z}/24$。注意 $\pi_7(S^4)$ 中的元素在稳定化映射 $\pi_7(S^4) \to \pi_8(S^5) \to \cdots$ 下的行为：实际上稳定同伦群 $\pi_3^s = \varinjlim_k \pi_{3+k}(S^k)$，而 $\pi_7(S^4) \to \pi_8(S^5) \to \pi_9(S^6) \to \cdots$ 的极限并不简单地等于 $\pi_3^s$。稳定化映射的核包含了纯粹不稳定现象。</p>
+<p><strong>数字例子：</strong>不稳定同伦群 $\pi_7(S^4) \cong \mathbb{Z}/12$（由 Hopf 不变量生成），但稳定同伦群 $\pi_3^s \cong \mathbb{Z}/24$。注意 $\pi_7(S^4)$ 中的元素在稳定化映射 $\pi_7(S^4) \to \pi_8(S^5) \to \cdots$ 下的行为：实际上稳定同伦群 $\pi_3^s = \colim_k \pi_{3+k}(S^k)$，而 $\pi_7(S^4) \to \pi_8(S^5) \to \pi_9(S^6) \to \cdots$ 的极限并不简单地等于 $\pi_3^s$。稳定化映射的核包含了纯粹不稳定现象。</p>
 
 <p>更精确地说，J-homomorphism $J: \pi_k(O) \to \pi_k^s$ 的核和 cokernel 度量了从正交群到稳定同伦群的映射中丢失的信息。例如，$J: \pi_7(SO) \to \pi_7^s$ 即 $\pi_7(SO) \cong \mathbb{Z} \to \pi_7^s \cong 0$，kernel 是整个 $\mathbb{Z}$，说明 $\pi_7(S^4)$ 中的 12-阶元素在稳定化后完全消失（它落在 $J$-homomorphism 的像中，但在稳定同伦群中被湮灭）。</p>
 
@@ -592,7 +592,7 @@ $$E_2^{s,t} = H^s(\mathbb{Z}; \pi_t(\tilde{X})_2) \Rightarrow \pi_{t-s}^{\text{t
 
 <p><strong>直觉回答：</strong>想象你用橡皮筋去测量一个甜甜圈表面的洞。当橡皮筋足够细（映射的维度远小于空间的曲率尺度），绕行的方式之间的"碰撞"变得可以忽略，不同绕行路径的合成就不再依赖于顺序。稳定化的本质就是把球面的维度推向无穷，使得任何有限维空间中的拓扑复杂性都被"稀释"。更严格地说，当 $n$ 增大时，$\pi_{n+k}(S^n)$ 在 $k$ 固定、$n \to \infty$ 的极限下趋于一个与 $n$ 无关的群，这就是稳定同伦群 $\pi_k^s$。在这个极限过程中，Eckmann--Hilton 交换子展开告诉我们，高阶同伦运算的交换子变得平凡，从而群结构自动交换。</p>
 
-<p><strong>严格表述：</strong>Freudenthal 稳定化定理断言：对于任何拓扑空间 $X$，存在一个数 $N(X)$（称为 $X$ 的连通度相关常数），使得对所有 $n > N(X) + 1$，自然映射 $$\pi_{n+1}(S^{n+1} \wedge X) \longrightarrow \pi_n(S^n \wedge X)$$ 是同构。这里 $\wedge$ 表示 smash 积。稳定同伦群因此定义为 $$\pi_k^s = \varinjlim_n \pi_{n+k}(S^n)$$ 这个极限在范畴论意义下是过滤余极限，它存在且有限生成（由 Serre 的经典结果保证）。稳定化消除非交换性的深层原因是：在 smash 积的幺半范畴结构中，对称约束使得高阶交换子自动消失。具体而言，Eckmann--Hilton 定理指出，在 $(r-1)$-连通的空间中，第 $r$ 层 Whitehead 积为零；当 $r$ 随稳定化趋于无穷时，所有交换子运算都变为零操作。</p>
+<p><strong>严格表述：</strong>Freudenthal 稳定化定理断言：对于任何拓扑空间 $X$，存在一个数 $N(X)$（称为 $X$ 的连通度相关常数），使得对所有 $n > N(X) + 1$，自然映射 $$\pi_{n+1}(S^{n+1} \wedge X) \longrightarrow \pi_n(S^n \wedge X)$$ 是同构。这里 $\wedge$ 表示 smash 积。稳定同伦群因此定义为 $$\pi_k^s = \colim_n \pi_{n+k}(S^n)$$ 这个极限在范畴论意义下是过滤余极限，它存在且有限生成（由 Serre 的经典结果保证）。稳定化消除非交换性的深层原因是：在 smash 积的幺半范畴结构中，对称约束使得高阶交换子自动消失。具体而言，Eckmann--Hilton 定理指出，在 $(r-1)$-连通的空间中，第 $r$ 层 Whitehead 积为零；当 $r$ 随稳定化趋于无穷时，所有交换子运算都变为零操作。</p>
 
 <p><strong>关键数字例子：</strong>球面的稳定同伦群是稳定同伦理论的基本计算对象。已知的前几个稳定同伦群为：$\pi_0^s = \mathbb{Z}$（由度数映射给出），$\pi_1^s = \mathbb{Z}/2$（由 Hopf 映射 $\eta$ 生成），$\pi_2^s = \mathbb{Z}/2$（由 $\eta^2$ 生成），$\pi_3^s = \mathbb{Z}/24$（由 Adams 映射相关的元素生成）。注意 $\pi_3^s = \mathbb{Z}/24$ 这个数字来自 Adams 在 1966 年的经典工作，它对应于 $S^0$ 上一个阶为 24 的元素，与 $\frac{1}{24}$ 乘以 $p_1$ 类（第一 Pontryagin 类）的积分公式相联系。这些群可以通过 Adams 谱序列逐页计算：$E_2$ 页是 $\text{Ext}_{\mathcal{A}}(\mathbb{Z}/p, \mathbb{Z}/p)$，其中 $\mathcal{A}$ 是 Steenrod 代数。</p>
 
@@ -712,4 +712,5 @@ $$E_2^{s,t} = H^s(\mathbb{Z}; \pi_t(\tilde{X})_2) \Rightarrow \pi_{t-s}^{\text{t
 
 <h4>一句话总结</h4>
 
-<p>同伦群 $\pi_n(X) = [S^n, X]$ 用球面映射的同伦类精确测量空间在各维度的"洞"，而 Freudenthal 稳定化定理保证当维度足够高时这些群自动交换，形成稳定同伦群 $\pi_k^s = \varinjlim_n \pi_{n+k}(S^n)$——这个从非交换到交换的相变，既是代数拓扑最优美的结构性结果之一，也是连接 Adams 谱序列、chromatic 同伦论和现代望远镜方法（如 <code>paper-telescope-2023</code> 所发展的）的核心枢纽。</p>
+<p>同伦群 $\pi_n(X) = [S^n, X]$ 用球面映射的同伦类精确测量空间在各维度的"洞"，而 Freudenthal 稳定化定理保证当维度足够高时这些群自动交换，形成稳定同伦群 $\pi_k^s = \colim_n \pi_{n+k}(S^n)$——这个从非交换到交换的相变，既是代数拓扑最优美的结构性结果之一，也是连接 Adams 谱序列、chromatic 同伦论和现代望远镜方法（如 <code>paper-telescope-2023</code> 所发展的）的核心枢纽。</p>
+$$

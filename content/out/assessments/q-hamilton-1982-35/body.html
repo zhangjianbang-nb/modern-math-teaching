@@ -1,3 +1,26 @@
+<h3>题目、标准答案与背景</h3>
 
+<h4>一、完整题干</h4>
+<p>设 $(M,g_0)$ 是紧致无边的三维黎曼流形，且其 Ricci 曲率在每一点正定。考虑 Ricci 流 $\partial_t g = -2\,\mathrm{Ric}(g)$ 及其标准化形式。请回答四个问题：(1) Hamilton 1982 年证明的主要定理是什么？(2) 证明为何在三维可行，关键代数事实与估计工具各是什么？(3) 结论给出何种收敛，极限几何是什么？(4) 该定理的适用边界与不能推出的结论是什么？要求写出至少两个演化方程并说明各项含义。</p>
 
+<h4>二、背景</h4>
+<p>Ricci 流是 Hamilton 1982 年引入的几何演化方程，其未标准化形式为</p>
+$$\frac{\partial}{\partial t} g_{ij}(t) = -2 R_{ij}(t), \qquad g(0)=g_0.$$
+<p>三维情形的特殊性在于 Weyl 张量恒为零，Riemann 曲率张量完全由 Ricci 张量决定：</p>
+$$R_{ijkl} = R_{ik}g_{jl} - R_{il}g_{jk} + R_{jl}g_{ik} - R_{jk}g_{il} - \frac{1}{2}R\left(g_{ik}g_{jl} - g_{il}g_{jk}\right).$$
+<p>因此曲率张量的演化方程可以闭合到 Ricci 张量上，这是高维不具备的代数便利。Hamilton 的证明把这一代数事实与张量型 maximum principle 结合，先将问题化为 Ricci 张量的标量估计，再通过标准化与紧致性论证得到收敛。</p>
 
+<h4>三、核心定义与定理</h4>
+<table>
+<thead>
+<tr><th>名称</th><th>陈述要点</th><th>在本证明中的作用</th></tr>
+</thead>
+<tbody>
+<tr><td>Ricci 流</td><td>度量按 $\partial_t g_{ij} = -2 R_{ij}$ 演化。</td><td>提供几何演化过程。</td></tr>
+<tr><td>标准化 Ricci 流</td><td>减去平均数量曲率项，通常写作 $\partial_t g_{ij} = -2 R_{ij} + \frac{2}{3}\bar{R} g_{ij}$，以保持体积。</td><td>排除整体缩放，使收敛有固定尺度。</td></tr>
+<tr><td>正 Ricci 曲率</td><td>对称二形式 $R_{ij}$ 在每点正定。</td><td>初始假设，也是保持性的对象。</td></tr>
+<tr><td>三维 Weyl 张量</td><td>恒为零，Riemann 由 Ricci 表达。</td><td>使曲率方程封闭，是三维证明的代数基础。</td></tr>
+<tr><td>张量 maximum principle</td><td>在曲率锥上保持正性。</td><td>证明正 Ricci 曲率在流下不消失。</td></tr>
+<tr><td>Hamilton 1982 定理</td><td>紧致三维正 Ricci 曲率流收敛到常截面曲率
+
+<section class="section" data-quickfix="assess-tables"><h2>附：正 Ricci 曲率的三维流形：核心概念、公式、证据与边界 的评分细则与自查表</h2><table data-quickfix="rubric"><thead><tr><th>评分维度</th><th>要求</th><th>分值</th></tr></thead><tbody><tr><td>维度 1</td><td>满分 10：定理陈述与球空间形式结论 3 分</td><td>—</td></tr><tr><td>维度 2</td><td>未归一化与归一化 Ricci 流方程 2 分</td><td>—</td></tr><tr><td>维度 3</td><td>极大值原理与曲率夹逼改善的证明机制 2 分</td><td>—</td></tr><tr><td>维度 4</td><td>维数、紧致性、正 Ricci 假设及高维失效边界 2 分</td><td>—</td></tr></tbody></table><table data-quickfix="selfcheck"><thead><tr><th>关键要点</th><th>常见错误</th><th>纠正方向</th></tr></thead><tbody><tr><td>定理陈述：紧致无边三维流形若具有正 Ricci 曲率，则归一化 Ricci 流收敛到常正曲率度量，流形为球空间形式 $S^3/\Gamma$。</td><td>误以为正 Ricci 曲率在任意维数都推出常曲率度量；该结论仅对三维紧致流形成立，高维存在反例。</td><td>回到定义与假设逐条核对</td></tr><tr><td>方程：未归一化 $\partial_t g_{ij}=-2R_{ij}$；归一化 $\partial_t g_{ij}=-2R_{ij}+\frac{2}{3}\bar R\,g_{ij}$。</td><td>把 Ricci 流方程写成 $\partial_t g_{ij}=2R_{ij}$，或归一化时漏掉 $\frac{2}{3}\bar R\,g_{ij}$ 项。</td><td>回到定义与假设逐条核对</td></tr><tr><td>证明机制：三维张量极大值原理保持正 Ricci 曲率并改善曲率夹逼，归一化后排除爆破并取常曲率极限。</td><td>混淆正 Ricci 曲率与正截面曲率，误以为定理需要正截面曲率或正数量曲率即可。</td><td>回到定义与假设逐条核对</td></tr><tr><td>边界条件：维数必须为 3，流形紧致无边，初始 Ricci 严格正；高维中正 Ricci 不推出常曲率，一般 Ricci 流可有有限时间奇点。</td><td>忽略紧致无边与严格正 Ricci 曲率假设，错误地把定理推广到非紧流形或带边流形。</td><td>回到定义与假设逐条核对</td></tr></tbody></table></section>

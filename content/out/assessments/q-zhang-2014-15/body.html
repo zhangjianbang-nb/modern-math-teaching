@@ -1,3 +1,17 @@
+<h3>题目、标准答案与背景</h3>
 
+<h4>一、题干</h4>
+<p>设 $p_n$ 表示第 $n$ 个素数，$g_n = p_{n+1} - p_n$ 为相邻素数间隙。本题要求考生完成四项任务：(1) 给出“有界素数间隙”问题的严格数学表述及其等价刻画；(2) 写出张益唐 2014 年发表于《数学年刊》的论文所证明的无条件上界，并写成极限形式；(3) 说明该证明的核心工具——Goldston–Pintz–Yıldırım (GPY) 多维筛法、van der Corput 恒等式与新的权重函数——如何绕开经典筛法的奇偶性障碍；(4) 指出结论的边界：它不能推出孪生素数猜想，给出的常数并非最优，其成立依赖筛法维度与素数分布水平可取的范围。</p>
 
+<h4>二、背景</h4>
+<p>素数间隙的平均尺度约为 $\log p_n$，但个别间隙可以任意大：对任意 $m$，序列 $m!+2, m!+3, \dots, m!+m$ 给出 $m-1$ 个连续合数，故 $\limsup_{n \to \infty} g_n = \infty$。与之相对，孪生素数猜想断言 $g_n = 2$ 出现无穷多次，至今仍未解决。19 世纪以来，人们希望先退一步，证明 $\liminf_{n \to \infty} g_n$ 有限，即存在与 $n$ 无关的常数 $C$，使无穷多个区间 $[n, n+C]$ 内至少含两个素数。</p>
+<p>经典筛法在此止步。Selberg 筛与 Brun 筛能给出素数个数的上界估计，却无法区分“恰有一个素因子”与“恰有两个素因子”的整数，这就是奇偶性障碍：筛法给出的上界权重大于真实素数计数，无法把“几乎素数”强制降为素数。2005 年，Goldston、Pintz 与 Yıldırım 引入多维筛权，证明若素数在算术级数中的分布水平 $\theta$ 严格大于 $1/2$，则 $\liminf g_n$ 有界；但 Bombieri–Vinogradov 定理只无条件给出 $\theta = 1/2$，因此 GPY 的结论长期停留在条件性结果上。张益唐的突破在于证明：在带光滑截断的加权形式下，存在正的 $\varpi$ 使分布水平达到 $1/2 + \varpi$ 仍足以使主项压过误差项，从而把条件性结论转为无条件结论。</p>
 
+<h4>三、核心定义与定理</h4>
+<p>证明的输入是一组 admissible $k$-元组。称 $\mathcal{H} = \{h_1, \dots, h_k\}$（$h_i$ 为互不相同的非负整数）为 admissible，若对每个素数 $p$，诸 $h_i$ 在模 $p$ 下不占满全部剩余类：</p>
+$$\#\{ h \in \mathcal{H} : h \equiv a \pmod{p} \} < p \quad \text{对所有素数 } p \text{ 与所有剩余类 } a.$$
+<p>直观上，admissible 元组排除了“被小素数必然整除”的局部障碍，使得 $n + h_1, \dots, n + h_k$ 有希望同时为素数。筛法要证明的是：对足够大的 $N$，存在无穷多个 $n \leqslant N$ 使该元组中至少两个元素为素数，于是这两个素数之差不超过元组的直径 $\max h_i - \min h_i$。</p>
+<p>主结论可写成如下极限形式：</p>
+$$\liminf_{n \to \infty} (p_{n+1} - p_n) \leqslant 70{,
+
+<section class="section" data-quickfix="assess-tables"><h2>附：有界素数间隙：核心概念、公式、证据与边界 的评分细则与自查表</h2><table data-quickfix="rubric"><thead><tr><th>评分维度</th><th>要求</th><th>分值</th></tr></thead><tbody><tr><td>维度 1</td><td>满分 10：正确写出 $\liminf(p_{n+1}-p_n)\le 7\times10^{7}$ 并说明“无穷多对小间隙”含义得 3 分</td><td>—</td></tr><tr><td>维度 2</td><td>说明 GPY 筛法与 admissible $k$-元组结构得 3 分</td><td>—</td></tr><tr><td>维度 3</td><td>指出光滑模数上的 Bombieri-Vinogradov 型分布定理与超过 $1/2$ 的分布水平得 2 分</td><td>—</td></tr><tr><td>维度 4</td><td>指出不能推出孪生素数猜想、常数非最优、论文未给出统一最优数值得 2 分</td><td>—</td></tr></tbody></table><table data-quickfix="selfcheck"><thead><tr><th>关键要点</th><th>常见错误</th><th>纠正方向</th></tr></thead><tbody><tr><td>主结论是 $$\liminf_{n\to\infty}(p_{n+1}-p_n)\le 7\times 10^{7},$$ 即存在无穷多对素数其间隙不超过 $7\times 10^{7}$。</td><td>把结论误读为“对所有足够大的 $n$ 都有 $p_{n+1}-p_n\le 7\times10^{7}$”，混淆 $\liminf$ 与最终有界。</td><td>回到定义与假设逐条核对</td></tr><tr><td>证明框架为 GPY 筛法加 admissible $k$-元组，论文取 $k=3.5\times10^{6}$ 量级的元组，通过加权和的下界估计得到两个素数同时落入元组。</td><td>把结论误读为证明了孪生素数猜想或“存在无穷多对间隙为 2 的素数”，忽略筛法只能保证某个有界差值无穷多次出现。</td><td>回到定义与假设逐条核对</td></tr><tr><td>关键技术是对光滑模数建立 Bombieri-Vinogradov 型分布定理，使分布水平超过 $1/2$（论文以 $\varpi=1/584$ 的小量刻画），不依赖 Elliott-Halberstam 猜想。</td><td>把 $7\times10^{7}$ 当作最优常数，或把论文的分布定理等同于完整的 Elliott-Halberstam 猜想。</td><td>回到定义与假设逐条核对</td></tr><tr><td>结论是 $\liminf$ 型的存在性结果，不给出具体素数对，也不蕴含孪生素数猜想；常数 $7\times10^{7}$ 非最优。</td><td>把局部结论误当成全局定理</td><td>回到定义与假设逐条核对</td></tr></tbody></table></section>

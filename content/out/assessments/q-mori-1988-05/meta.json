@@ -1,0 +1,24 @@
+{
+ "id": "q-mori-1988-05",
+ "level": 5,
+ "module": "paper",
+ "ref": "paper-mori-1988",
+ "direction": "ag",
+ "question": "在三维极小模型纲领中，为什么必须引入翻转（flip）？Mori 1988 年论文如何证明三维翻转的存在性，并由此得到三维极小模型的存在性？该结论的适用边界与失效条件是什么？",
+ "answer": "当 $K_X$ 不 nef 时，取 extremal ray $R$ 及其收缩 $f: X \\to Y$。若 $f$ 是 small contraction（例外集余维 $\\ge 2$），则 $K_Y$ 不再是 $\\mathbb{Q}$-Cartier，收缩后无法继续运行 MMP，因此需要 flip $f^+: X^+ \\to Y$：$X^+$ 与 $X$ 在 $Y$ 外同构，且 $K_{X^+}$ 在 $Y$ 上 ample。Mori 在论文中对三维终端奇点的 extremal ray 作分类，用局部形变与形式化邻域技术构造 $X^+$，证明三维翻转存在；再配合锥定理与 Kawamata–Viehweg 基点自由定理，得到三维极小模型的存在性（终端情形）。边界：证明依赖三维分类，不能直接推广到维数 $\\ge 4$；非终端、非 lc 情形不适用；论文未给出统一数值。",
+ "explanation": "极小模型纲领的目标是：若 $K_X$ 不 nef，就沿 $K_X$-负的 extremal ray $R$ 作收缩 $f: X \\to Y$，把 $K_X$ 的正性逐步提高。收缩分三类：纤维型（fiber type）、divisorial 型与小收缩（small contraction）。前两类可直接推进，而小收缩的例外集余维 $\\ge 2$，$K_Y$ 失去 $\\mathbb{Q}$-Cartier 性质，MMP 在此中断，所以必须用 flip 把负的例外集“翻掉”，换成 $K_{X^+}$ 在 $Y$ 上 ample 的新模型。Mori 1988 年的论文正是解决三维情形这一缺口：他对三维终端奇点的 extremal ray 作精细分类，结合局部形变、形式化邻域与锥定理技术，逐类构造出 flip $f^+: X^+ \\to Y$，并证明新模型仍具终端奇点。翻转存在后，配合锥定理、Kawamata–Viehweg 基点自由定理以及三维翻转的终止性论证，即可得到三维极小模型的存在性。需要强调的边界是：该证明本质上是三维的，依赖三维终端奇点与 extremal ray 的分类，不能直接搬到维数 $\\ge 4$；对非终端、非 lc 或任意维数的翻转存在性，论文不提供结论；论文也未给出统一的数值估计。",
+ "key_points": [
+  "MMP 的一步：$K_X$ 不 nef 时取 extremal ray $R$ 与收缩 $f: X \\to Y$，收缩分纤维型、divisorial 型与小收缩三类。",
+  "flip 的定义：对小收缩 $f: X \\to Y$，flip 是 $f^+: X^+ \\to Y$，使 $X^+$ 与 $X$ 在 $Y$ 外同构，且 $K_{X^+}$ 在 $Y$ 上 ample，例外集余维 $\\ge 2$。",
+  "Mori 1988 的证明路线：三维终端奇点 extremal ray 分类 + 局部形变/形式化邻域构造 + 锥定理，逐类证明三维 flip 存在。",
+  "由 flip 存在、锥定理与 Kawamata–Viehweg 基点自由定理，推出三维极小模型的存在性（终端情形），输出仍带终端奇点而非光滑。",
+  "失效条件：方法依赖三维分类，不能直接推广到维数 $\\ge 4$；非终端、非 lc 情形不适用；论文未给出统一数值。"
+ ],
+ "common_errors": [
+  "把 flip 与 flop 混淆：flip 使 $K_{X^+}$ 在 $Y$ 上 ample（改变 $K$ 的正性），flop 则保持 $K$ 的 nef 性、不改变正性。",
+  "误以为翻转定理对所有维数都成立：高维（尤其维数 $\\ge 4$ 的一般情形）翻转存在性并非该论文的结论，论文只处理三维终端情形。",
+  "误以为极小模型一定光滑或唯一：MMP 的输出是带终端奇点的极小模型，奇点与不唯一性都是正常现象。",
+  "把所有 extremal contraction 都当作需要 flip：只有 small contraction 需要 flip，纤维型与 divisorial 型收缩可直接推进 MMP。"
+ ],
+ "rubric": "满分 10：flip 的定义与必要性（small contraction 下 $K_Y$ 非 $\\mathbb{Q}$-Cartier）3 分；Mori 1988 的证明思路（extremal ray 分类、局部形变/形式化邻域、锥定理）3 分；由 flip 存在推出三维极小模型存在（终端情形）2 分；适用边界与失效条件（维数 $\\ge 4$、非终端/非 lc、论文未给出统一数值）2 分。"
+}

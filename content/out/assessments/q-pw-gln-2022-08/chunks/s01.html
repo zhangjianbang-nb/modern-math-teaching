@@ -1,0 +1,72 @@
+<h3>题目、标准答案与背景</h3>
+
+<p><strong>题目（完整题干）</strong>本题为层级 3 的 paper 模块考核题，引用材料为 paper-pw-gln-2022。请围绕“$GL_n$ 的 P=W 猜想”回答以下五个问题，要求概念准确、公式可渲染、逻辑链条完整，并能区分已证结论与不能直接推广的边界。</p>
+
+<p>（1）陈述 $GL_n$ 的 P=W 猜想，写出核心公式，并逐项解释公式中 $P_k$、$W_\bullet$、$IC(\mathcal{M}_H)$、$h_*$ 与 $\dim \mathcal{M}_H$ 的含义。</p>
+
+<p>（2）说明 P=W 猜想的来源、Hitchin 模空间与 Hitchin 映射在猜想中的位置，并列出本文之前已知的典型情形。</p>
+
+<p>（3）概述 Maulik 与 Shen 对 $GL_n$ 的证明策略，说明 Langlands 对偶、轨道积分与稳定迹公式各自承担的作用，并指出“整体层面匹配”与“逐纤维分析”的区别。</p>
+
+<p>（4）给出该结果的边界与失效条件，说明哪些结论不能由本文直接推出，哪些表述属于预印本主张，哪些数值论文未给出统一答案。</p>
+
+<p>（5）列出证明涉及的核心定义与定理，至少包括 Hitchin 模空间、交上同调复形、perverse 滤过、权重滤过、分解定理、Langlands 对偶与稳定迹公式。</p>
+
+<p><strong>背景</strong>P=W 猜想由 de Cataldo–Hausel–Migliorini 提出。设 $G$ 为半单群，$\mathcal{M}_H(G)$ 为 $G$-Hitchin 模空间，$h:\mathcal{M}_H(G)\to \mathcal{B}_G$ 为 Hitchin 映射，也称完全可积系统映射。$h$ 的纤维称为 Hitchin 纤维。分解定理断言，$h_* IC(\mathcal{M}_H)$ 可分解为 $\mathcal{B}_G$ 上的 IC 复形与局部系统的张量积之和。P=W 猜想的核心断言是：该分解中出现的 perverse 滤过，与交上同调的权重滤过，在适当移位后一致。引用材料给出的核心公式为
+$$P_k h_* IC(\mathcal{M}_H) \cong W_{k + \dim \mathcal{M}_H} \, h_* IC(\mathcal{M}_H).$$
+其中 $P_k$ 表示 perverse 滤过，$W_\bullet$ 表示权重滤过，$IC(\mathcal{M}_H)$ 为 $\mathcal{M}_H$ 的交上同调复形，$h_*$ 为沿 Hitchin 映射的推出，$\dim \mathcal{M}_H$ 为模空间维数。移位 $\dim \mathcal{M}_H$ 是整体维数，不是逐纤维的局部移位；这一点是标准答案中必须澄清的边界。</p>
+
+<p>在本文之前，P=W 猜想已知情形局限于 $GL_1$、$SL_2$ 及少数特殊群。对一般 $GL_n$ 的证明面临两大困难：其一，Hitchin 纤维的几何复杂性随 $n$ 增长急剧增加，逐纤维分析难以控制；其二，需要建立 Langlands 对偶下稳定迹公式与 perverse 滤过之间的精确对应。Maulik 与 Shen 2022 年的工作旨在对 $GL_n$ 给出完整证明。据引用材料，作者通过 Langlands 对偶，将 $GL_n$ 的 Hitchin 模空间的拓扑不变量与对偶群侧的轨道积分和稳定迹公式联系起来，从而在整体层面建立两种滤过的匹配。该结果将已知情形从 $SL_2$ 推广到所有 $GL_n$，是 P=W 猜想研究的重要里程碑，并为一般半单群情形奠定了几何 Langlands 与混合 Hodge 模理论的技术基础。</p>
+
+<p><strong>核心定义与定理</strong>标准答案应先固定记号。Hitchin 模空间可示意为
+$$\mathcal{M}_H(G)=\{(E,\varphi)\mid E\text{ 为 }G\text{-丛},\ \varphi\in H^0(X,\mathrm{ad}(E)\otimes K_X)\}/\sim,$$
+其中 $X$ 为光滑射影曲线，$K_X$ 为典范丛，$\varphi$ 为 Higgs 场。Hitchin 映射 $h$ 取 Higgs 场的特征多项式，把 $(E,\varphi)$ 送到基 $\mathcal{B}_G$。分解定理给出 $h_* IC(\mathcal{M}_H)$ 的 perverse 分解；P=W 猜想比较该分解的 perverse 滤过与 $IC(\mathcal{M}_H)$ 的权重滤过。若取整体截面，同一匹配常可表述为
+$$P_k H^\bullet(\mathcal{M}_H) \cong W_{k+\dim \mathcal{M}_H} H^\bullet(\mathcal{M}_H),$$
+但标准答案应以引用材料给出的 $h_* IC$ 形式为主，并把整体上同调形式标为“等价表述”，避免把两种写法混为论文原公式。</p>
+
+<table>
+<thead>
+<tr><th>概念</th><th>含义</th><th>在本题中的作用</th></tr>
+</thead>
+<tbody>
+<tr><td>Hitchin 模空间 $\mathcal{M}_H(G)$</td><td>$G$-Higgs 丛的模空间，带有完全可积系统结构。</td><td>P=W 猜想的几何舞台。</td></tr>
+<tr><td>Hitchin 映射 $h$</td><td>由 Higgs 场特征多项式给出的映射 $h:\mathcal{M}_H(G)\to\mathcal{B}_G$。</td><td>分解定理与 perverse 滤过的来源。</td></tr>
+<tr><td>交上同调复形 $IC(\mathcal{M}_H)$</td><td>$\mathcal{M}_H$ 的 perverse 层，承载混合 Hodge 模的权重滤过。</td><td>公式两侧的共同对象。</td></tr>
+<tr><td>perverse 滤过 $P_k$</td><td>由分解定理中支撑维数给出的滤过。</td><td>公式左侧，编码分解的重数结构。</td></tr>
+<tr><td>权重滤过 $W_\bullet$</td><td>混合 Hodge 模的权重滤过。</td><td>公式右侧，编码上同调的权重。</td></tr>
+<tr><td>Langlands 对偶</td><td>把 $G$ 的几何不变量与对偶群 $\hat G$ 的表示论、轨道积分联系。</td><td>$GL_n$ 自对偶，简化对偶侧构造。</td></tr>
+<tr><td>稳定迹公式</td><td>Arthur–Selberg 迹公式的稳定化形式。</td><td>连接轨道积分与自守谱，支撑整体匹配。</td></tr>
+<tr><td>E-polynomial 与 perverse 数</td><td>混合 Hodge 结构的计数不变量与分解重数数据。</td><td>把拓扑不变量翻译为可比较的组合数据。</td></tr>
+</tbody>
+</table>
+
+<p><strong>标准答案</strong>以下分点给出可直接评分的答案。</p>
+
+<p>第一，陈述猜想。对 $GL_n$，P=W 猜想断言 Hitchin 映射 $h:\mathcal{M}_H(GL_n)\to\mathcal{B}_{GL_n}$ 的推出复形 $h_* IC(\mathcal{M}_H)$ 的 perverse 滤过，与同一复形的权重滤过，在移位 $\dim \mathcal{M}_H$ 后一致，即
+$$P_k h_* IC(\mathcal{M}_H) \cong W_{k + \dim \mathcal{M}_H} \, h_* IC(\mathcal{M}_H).$$
+符号解释必须完整：$P_k$ 是 perverse 滤过，$W_\bullet$ 是权重滤过，$IC(\mathcal{M}_H)$ 是交上同调复形，$h_*$ 是 Hitchin 映射的推出，$\dim \mathcal{M}_H$ 是模空间整体维数。考生若把移位写成逐纤维维数，或漏掉 $h_* IC$ 而只写 $H^\bullet$，应扣分。</p>
+
+<p>第二，背景与已知情形。P=W 猜想由 de Cataldo–Hausel–Migliorini 提出，比较的是分解定理的 perverse 滤过与混合 Hodge 理论的权重滤过。本文之前已知 $GL_1$、$SL_2$ 及少数特殊群情形。$GL_n$ 的困难在于 Hitchin 纤维几何复杂性随 $n$ 增长，且对偶侧的稳定迹公式与 perverse 滤过之间缺少精确对应。Maulik 与 Shen 2022 年的结果把已知情形从 $SL_2$ 推广到所有 $GL_n$，是重要里程碑。</p>
+
+<p>第三，证明策略。据引用材料，作者通过 Langlands 对偶，把 $GL_n$ 的 Hitchin 模空间拓扑不变量与对偶群侧的轨道积分和稳定迹公式联系起来。具体而言，作者利用 Hausel–Yun–Zhang 等人发展的 p-adic 与复代数几何工具，把 E-polynomial、perverse 数等拓扑不变量与对偶侧的轨道积分对应起来。关键步骤是建立 $GL_n$ 情形下 Langlands 对应的几何实现，使 perverse 滤过的组合数据恰好匹配权重滤过。该方法绕过对单个 Hitchin 纤维的逐一分析，转而在整体层面利用自守形式的谱分解。标准答案应明确“整体层面匹配”不等于“每个纤维上逐点匹配”，后者不是本文的结论。</p>
+
+<p>第四，边界与失效条件。本文只证明 $GL_n$ 情形，不能无条件推广到任意半单群 $G$。$GL_n$ 的 Langlands 对偶为 $GL_n$，自对偶性带来简化；一般群的对偶群不同，论文未给出统一的几何实现，因此不能照搬。公式中的移位是整体维数 $\dim \mathcal{M}_H$，不能去掉移位，也不能改成逐纤维移位。本文建立的是 $h_* IC(\mathcal{M}_H)$ 层面的整体同构，不能误读为每个 Hitchin 纤维上的逐点同构。引用材料将结果表述为 Maulik 与 Shen 2022 年的证明；若按预印本引用，应注明“预印本主张”，并以正式版本为准。论文未给出统一数值来量化 perverse 滤过与权重滤过的逐纤维偏差；标准答案不应编造具体重数、维数或误差数值。论文未给出对一般半单群的统一构造，也未给出对所有 $n$ 一致的显式组合公式；这些都属于“论文未给出统一数值/构造”的边界。</p>
+
+<p>第五，核心定义与定理。标准答案应列出：Hitchin 模空间与 Hitchin 映射的定义；交上同调复形 $IC(\mathcal{M}_H)$ 与 perverse 层；分解定理及其 perverse 滤过；混合 Hodge 模的权重滤过；P=W 猜想的公式；Langlands 对偶与 $GL_n$ 自对偶；轨道积分与稳定迹公式；E-polynomial 与 perverse 数作为可比较的拓扑/组合不变量。定理名称应准确写成“分解定理”“稳定迹公式”“Langlands 对应”，不要写成论文未出现的编号定理。</p>
+
+<table>
+<thead>
+<tr><th>评分点</th><th>分值</th><th>评分标准</th></tr>
+</thead>
+<tbody>
+<tr><td>陈述 P=W 猜想并写出核心公式</td><td>5 分</td><td>公式中 $P_k$、$W_{k+\dim \mathcal{M}_H}$、$h_* IC(\mathcal{M}_H)$ 三项齐全，符号解释正确；移位写成整体维数得满分，写成逐纤维维数扣 2 分。</td></tr>
+<tr><td>背景与已知情形</td><td>4 分</td><td>指出 de Cataldo–Hausel–Migliorini 提出猜想；列出 $GL_1$、$SL_2$ 及少数特殊群；说明 $GL_n$ 的两大困难。</td></tr>
+<tr><td>证明策略三要素</td><td>5 分</td><td>准确写出 Langlands 对偶、轨道积分、稳定迹公式三者的作用；说明整体层面匹配与逐纤维分析的区别；提及 Hausel–Yun–Zhang 工具可得加分但不替代三要素。</td></tr>
+<tr><td>边界与失效条件</td><td>4 分</td><td>指出不能直接推广到一般半单群；不能去掉移位；不能误读为逐纤维同构；注明预印本主张与“论文未给出统一数值”。</td></tr>
+<tr><td>核心定义与定理</td><td>2 分</td><td>至少列出 Hitchin 模空间、$IC$ 复形、perverse 滤过、权重滤过、分解定理、Langlands 对偶、稳定迹公式中的五项，名称准确。</td></tr>
+</tbody>
+</table>
+
+<p><strong>常见失分点</strong>一是把 P=W 猜想写成“perverse 滤过等于权重滤过”而不写移位，忽略 $\dim \mathcal{M}_H$ 的整体性。二是把 $GL_n$ 的结论直接说成“对任意半单群成立”，超出论文边界。三是把“整体层面匹配”误读为“每个 Hitchin 纤维上逐点匹配”，这是典型的过度推广。四是编造具体数值，例如声称论文给出某个统一重数或误差估计；引用材料未给出此类数值，应写“论文未给出统一数值”。五是把 Langlands 对偶、轨道积分与稳定迹公式并列罗列，却不说明它们如何把 perverse 组合数据与权重滤过连接起来。六是忽略 $GL_n$ 自对偶带来的简化，误以为一般群可照搬同一构造。七是把预印本主张写成已正式发表的无条件定理；标准答案应保留“据引用材料”与“预印本主张”的限定。八是公式只写整体上同调形式而不写 $h_* IC$ 形式，或反过来，未说明二者是不同层次的表述。以上八点均应在评分中体现，以保证答案可直接评分且边界清晰。</p>
+
+<p>综上，本题的标准答案应以引用材料给出的公式为主轴，先陈述猜想与符号，再交代背景与已知情形，随后按“Langlands 对偶—轨道积分—稳定迹公式—整体谱分解”的顺序说明证明策略，最后明确 $GL_n$ 结论的边界：不能无条件推广到一般半单群，不能去掉整体移位，不能把整体匹配误读为逐纤维匹配，论文未给出统一数值与统一构造，引用时应注明预印本主张。</p>

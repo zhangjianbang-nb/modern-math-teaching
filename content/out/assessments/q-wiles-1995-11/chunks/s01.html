@@ -1,0 +1,42 @@
+<h3>题目、标准答案与背景</h3>
+
+<p><strong>题干（考核用）。</strong>设 $E$ 是有理数域 $\mathbb{Q}$ 上的半稳定椭圆曲线，$p$ 为素数。陈述 Wiles 1995 年论文的主要定理，写出其核心同构公式，说明该定理如何经由 Frey 曲线与 Ribet 水平降低推出费马大定理，并指出证明中的关键判据、两种剩余表示情形的处理方式，以及该结论的适用边界。要求给出可核查的定义与定理名称，不得把预印本主张当作已证结论。</p>
+
+<p><strong>背景。</strong>费马方程 $a^p+b^p=c^p$（$p\ge 3$ 素数，$abc\neq 0$）的直接代数处理在 Kummer 之后长期停滞：一般指数 $p$ 需处理分圆域 $\mathbb{Q}(\zeta_p)$ 的类数与非唯一分解，而 Faltings 定理只给出有理点有限性，不产生矛盾。Frey 的构造把假想解 $(a,b,c,p)$ 变为一条半稳定椭圆曲线，其模 $p$ 伽罗瓦表示 $\bar\rho_{E,p}$ 具有异常小的 Serre 水平与权；Ribet 的水平降低进一步把水平压到 2。于是问题被换语言为：证明所有半稳定椭圆曲线都模。Wiles 的核心交换正是三次换语言：费马方程换成椭圆曲线的伽罗瓦表示；「是否模」换成变形问题，用变形环 $R$ 组织所有提升；再把 $R$ 与 Hecke 代数 $T$ 比较。核心结论可写为</p>
+
+$$R^{\mathrm{univ}}\xrightarrow{\ \cong\ }T,\qquad \rho_{E,p}\cong\rho_{f,p}$$
+
+<p>其中 $\rho_{E,p}$ 是 $E$ 的 $p$ 进伽罗瓦表示，$\rho_{f,p}$ 是某个权 2 的 Hecke 特征形式 $f$ 所给出的表示。$R=T$ 一旦成立，$E$ 的 $p$ 进表示就落在 Hecke 代数给出的模形式族里，故 $E$ 模。</p>
+
+<p><strong>标准答案（可直接评分）。</strong>Wiles 1995 年论文证明：每条定义在 $\mathbb{Q}$ 上的半稳定椭圆曲线都是模的，即其 $p$ 进伽罗瓦表示来自某个权 2 的 Hecke 特征形式，形式化地 $\rho_{E,p}\cong\rho_{f,p}$，等价地 $R^{\mathrm{univ}}\cong T$。证明路线为：先建立变形环 $R$ 与 Hecke 代数 $T$ 之间的自然映射，把模性化为 $R=T$；再用 Selmer 群的切空间维数计数作为判据，比较两侧的切空间维数；然后用 Taylor-Wiles 系统把局部条件「摊平」，使问题化为可解的线性代数计数；最后按剩余表示 $\bar\rho_{E,p}$ 可约与否分情形处理——不可约时用 Taylor-Wiles 系统，可约时借助 Langlands-Tunnell 定理与 3-5 切换把问题降到 $p=3$ 或 $p=5$ 的小水平情形。作为推论：若费马方程有假想解，Frey 曲线给出半稳定 $E$，其 $\bar\rho_{E,p}$ 的水平与权异常小，Ribet 水平降低把它压到水平 2、权 2；而该模形式空间维数为零，与模性矛盾，故无解。评分要点：定理陈述（半稳定、$\mathbb{Q}$ 上、模）、同构公式、Selmer 维数判据、Taylor-Wiles 系统、3-5 切换、Frey-Ribet 推论链、边界条件，缺一扣分。</p>
+
+<p><strong>核心定义与定理（考核范围）。</strong></p>
+
+<table>
+<thead>
+<tr><th>名称</th><th>内容要点</th><th>在证明中的作用</th></tr>
+</thead>
+<tbody>
+<tr><td>模椭圆曲线</td><td>$E/\mathbb{Q}$ 的某条 $p$ 进伽罗瓦表示同构于权 2 Hecke 特征形式的表示</td><td>待证目标</td></tr>
+<tr><td>变形环 $R^{\mathrm{univ}}$</td><td>组织给定剩余表示 $\bar\rho$ 的全部提升，带局部条件</td><td>把「是否模」变成环比较</td></tr>
+<tr><td>Hecke 代数 $T$</td><td>由 Hecke 算子作用于模形式空间生成</td><td>提供模形式一侧的环</td></tr>
+<tr><td>Selmer 群</td><td>满足局部限制的伽罗瓦上同调类</td><td>切空间维数计数判据</td></tr>
+<tr><td>Taylor-Wiles 系统</td><td>引入辅助素数集，摊平局部条件</td><td>把 $R=T$ 化为线性代数计数</td></tr>
+<tr><td>Langlands-Tunnell</td><td>二维可解像表示来自自守形式</td><td>处理可约情形，配合 3-5 切换</td></tr>
+<tr><td>Ribet 水平降低</td><td>降低模表示的水平</td><td>把 Frey 曲线表示压到水平 2</td></tr>
+</tbody>
+</table>
+
+<p>关键判据是 Selmer 群切空间维数的比较：若 $R$ 与 $T$ 的切空间维数在局部与整体计数下相等，则自然映射 $R\to T$ 为同构。Wiles 用 Taylor-Wiles 系统把局部条件摊平成可解的线性代数问题，从而完成计数。两种情形的分工如下表。</p>
+
+<table>
+<thead>
+<tr><th>剩余表示情形</th><th>处理工具</th><th>目标</th></tr>
+</thead>
+<tbody>
+<tr><td>$\bar\rho_{E,p}$ 不可约</td><td>Taylor-Wiles 系统、Selmer 维数计数</td><td>直接证 $R=T$</td></tr>
+<tr><td>$\bar\rho_{E,p}$ 可约</td><td>Langlands-Tunnell、3-5 切换</td><td>降到 $p=3$ 或 $p=5$ 的小水平情形</td></tr>
+</tbody>
+</table>
+
+<p><strong>边界与失效条件。</strong>该定理的陈述限于 $\mathbb{Q}$ 上的半稳定椭圆曲线；非半稳定情形在 1995 年论文中并未以同一形式覆盖，后续工作才逐步扩展，考核时不得把预印本主张或后续推广当作 1995 年论文已证结论。模性提升的结论依赖剩余表示不可约或可约情形分别可处理的前提；若局部条件不满足、Selmer 群计数不闭合，$R=T$ 的论证不成立。Frey-Ribet 推论链还依赖水平 2、权 2 的模形式空间维数为零这一具体事实；论文未给出统一数值，此处只作结构性陈述。定理不直接给出费马方程所有指数的初等证明，也不替代分圆域类数问题的讨论。</p>

@@ -1,0 +1,24 @@
+{
+ "id": "q-atiyah-singer-1968-24",
+ "level": 4,
+ "module": "paper",
+ "ref": "paper-atiyah-singer-1968",
+ "question": "请陈述 Atiyah-Singer 指标定理（1968）对紧致无边偶数维流形上椭圆算子的核心表述，写出指标公式 $\\mathrm{ind}(D)=\\int_{M}\\mathrm{ch}(\\sigma(D))\\wedge\\mathrm{Td}(TM)$ 并逐项解释其含义，同时指出定理成立所需的前提条件，以及至少两种失效或需要修正的边界情形。",
+ "answer": "设 $M$ 为 $n$ 维紧致无边光滑流形，$D:\\Gamma(E)\\to\\Gamma(F)$ 为椭圆（伪）微分算子，$\\sigma(D)$ 为其主象征，可视为余切丛 $T^{*}M$ 上的 K 理论类。定理断言解析指标与拓扑指标相等：$\\mathrm{ind}(D)=\\dim\\ker D-\\dim\\operatorname{coker}D=\\int_{M}\\mathrm{ch}(\\sigma(D))\\wedge\\mathrm{Td}(TM\\otimes\\mathbb{C})$。其中 $\\mathrm{ch}$ 为陈特征，$\\mathrm{Td}$ 为流形切丛复化后的 Todd 类，积分取 $M$ 的基本类。该式把算子层面的解析不变量化为只依赖象征类与流形拓扑的示性类配对。",
+ "explanation": "本题考核对指标定理陈述结构的掌握，而非某一具体算子的计算。要点有三：其一，定理的适用对象是紧致无边流形上的椭圆算子，椭圆性保证 $\\ker D$ 与 $\\operatorname{coker}D$ 有限维，指标才有定义；其二，公式右端只依赖象征类 $[\\sigma(D)]\\in K(T^{*}M)$ 与 $\\mathrm{Td}(TM\\otimes\\mathbb{C})$，因此指标在同伦与协边下不变，这解释了定理的拓扑本质；其三，边界情形必须交代清楚：奇数维流形上（自伴型）椭圆算子指标恒为零，需附加结构才有非平凡结论；带边流形不能直接套用无边公式，需 Atiyah-Patodi-Singer 型边界条件并用 eta 不变量修正边界项；非紧流形须补充完备性与本质谱间隙等分析假设；算子非椭圆时核与余核可能无限维，公式失去意义。论文给出的是紧致无边情形的主定理，对上述修正情形未给出统一数值表述。",
+ "key_points": [
+  "定理对象：紧致无边光滑流形上的椭圆算子 $D:\\Gamma(E)\\to\\Gamma(F)$，椭圆性保证 $\\ker D$ 与 $\\operatorname{coker}D$ 有限维，解析指标 $\\mathrm{ind}(D)=\\dim\\ker D-\\dim\\operatorname{coker}D$ 有定义。",
+  "公式结构：$\\mathrm{ind}(D)=\\int_{M}\\mathrm{ch}(\\sigma(D))\\wedge\\mathrm{Td}(TM\\otimes\\mathbb{C})$，右端只依赖象征类 $[\\sigma(D)]\\in K(T^{*}M)$ 与流形的 Todd 类，体现指标的拓扑不变性。",
+  "证明路线：论文以 K 理论（嵌入与 Bott 周期性、拓扑指标的公理化构造）给出证明，后续热核方法给出另一条解析证明，两者结论一致。",
+  "边界条件：奇数维流形上指标退化；带边流形需 APS 边界条件并加入 eta 不变量修正项；非紧流形需完备性与谱间隙假设。",
+  "适用范围：算子必须椭圆，且象征类需与流形维数匹配（积分只在 $n$ 次分量上非零），否则公式不适用。"
+ ],
+ "common_errors": [
+  "把指标定理误认为只对 Dirac 算子成立：定理对一般椭圆算子成立，Dirac 算子只是最重要且最易计算的特例。",
+  "只写 $\\mathrm{ch}(\\sigma(D))$ 而漏掉 $\\mathrm{Td}(TM\\otimes\\mathbb{C})$ 因子，或把 Todd 类与陈类、$\\hat{A}$ 类混为一谈。",
+  "在带边流形上直接套用无边公式，忽略 APS 边界条件与 eta 不变量修正项，导致结论错误。",
+  "把解析指标与热核系数或谱流混为一谈，未区分 $\\dim\\ker D-\\dim\\operatorname{coker}D$ 与其它不变量。"
+ ],
+ "rubric": "满分 10：正确写出定理陈述与指标公式（含 $\\mathrm{ch}$、$\\mathrm{Td}$、象征类三个因子）得 3 分；逐项解释各因子的数学含义并说明为何右端只依赖拓扑数据得 3 分；给出至少两种失效或需修正的边界情形（奇数维退化、带边 APS 修正、非紧性假设、非椭圆失效）并说明修正方式得 3 分；表述严谨、无概念混淆、符号使用规范得 1 分。",
+ "direction": "top"
+}

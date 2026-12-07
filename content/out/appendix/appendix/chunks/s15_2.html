@@ -1,0 +1,70 @@
+<h3>全站导航</h3>
+
+<p>本部分给出全站核心条目的对照表，按“理论卡—论文—算法—术语”四条线索交叉索引，使读者在阅读任一节时能迅速定位其上游定义、下游应用与相邻条目。第 1 部分已说明导航的定义与起源，第 3 部分将讨论边界、争议与现代发展，此处只做条目罗列与对照。</p>
+
+<h4>一、理论卡与论文对照</h4>
+
+<p>全站 15 张理论卡各自对应一组奠基论文。下表列出卡片编号、核心命题、首篇出处与站内出现节次，便于读者从卡片反查原文。</p>
+
+<table>
+<thead>
+<tr><th>卡片</th><th>核心命题</th><th>首篇出处</th><th>站内节次</th></tr>
+</thead>
+<tbody>
+<tr><td>TC-01 集合与选择</td><td>选择公理与良序定理等价</td><td>Zermelo, 1904, <em>Beweis, dass jede Menge wohlgeordnet werden kann</em></td><td>第 2 节</td></tr>
+<tr><td>TC-02 实数完备性</td><td>确界原理、单调有界、柯西收敛三者等价</td><td>Dedekind, 1872, <em>Stetigkeit und irrationale Zahlen</em></td><td>第 3 节</td></tr>
+<tr><td>TC-03 极限与连续</td><td>$\varepsilon$-$\delta$ 定义与序列刻画等价</td><td>Weierstrass, 1874 年讲座（生前未刊）</td><td>第 4 节</td></tr>
+<tr><td>TC-04 微分中值</td><td>罗尔定理推出拉格朗日与柯西中值定理</td><td>Lagrange, 1797, <em>Théorie des fonctions analytiques</em></td><td>第 5 节</td></tr>
+<tr><td>TC-05 黎曼积分</td><td>可积当且仅当达布上下和之差可任意小</td><td>Riemann, 1854, <em>Über die Darstellbarkeit einer Function durch eine trigonometrische Reihe</em></td><td>第 6 节</td></tr>
+<tr><td>TC-06 一致收敛</td><td>一致收敛保证极限与积分交换</td><td>Weierstrass, 1880, <em>Zur Functionenlehre</em></td><td>第 7 节</td></tr>
+<tr><td>TC-07 度量空间</td><td>完备度量空间上的压缩映射有唯一不动点</td><td>Banach, 1922, <em>Sur les opérations dans les ensembles abstraits</em></td><td>第 8 节</td></tr>
+<tr><td>TC-08 勒贝格测度</td><td>可数可加测度与卡拉泰奥多里可测条件</td><td>Lebesgue, 1902, <em>Intégrale, longueur, aire</em></td><td>第 9 节</td></tr>
+<tr><td>TC-09 希尔伯特空间</td><td>正交投影定理与里斯表示定理</td><td>von Neumann, 1929, <em>Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren</em></td><td>第 10 节</td></tr>
+<tr><td>TC-10 巴拿赫空间</td><td>开映射定理、闭图像定理、一致有界原理</td><td>Banach, 1932, <em>Théorie des opérations linéaires</em></td><td>第 11 节</td></tr>
+<tr><td>TC-11 傅里叶级数</td><td>$L^2$ 收敛与逐点收敛的差别</td><td>Fourier, 1822, <em>Théorie analytique de la chaleur</em></td><td>第 12 节</td></tr>
+<tr><td>TC-12 复分析基础</td><td>柯西积分定理与留数定理</td><td>Cauchy, 1825, <em>Mémoire sur les intégrales définies</em></td><td>第 13 节</td></tr>
+<tr><td>TC-13 常微分方程</td><td>皮卡–林德勒夫存在唯一性</td><td>Picard, 1890, <em>Mémoire sur la théorie des équations aux dérivées partielles</em></td><td>第 14 节</td></tr>
+<tr><td>TC-14 概率公理</td><td>柯尔莫哥洛夫公理与大数定律</td><td>Kolmogorov, 1933, <em>Grundbegriffe der Wahrscheinlichkeitsrechnung</em></td><td>第 15 节</td></tr>
+<tr><td>TC-15 数值稳定性</td><td>条件数与后向误差分析</td><td>Wilkinson, 1963, <em>Rounding Errors in Algebraic Processes</em></td><td>第 16 节</td></tr>
+</tbody>
+</table>
+
+<p>需要说明的是，TC-03 的 $\varepsilon$-$\delta$ 表述通常归到 Weierstrass 1870 年代的柏林讲座，但正式出版物晚于讲座多年，论文未给出统一的首刊年份；站内采用“1874 年讲座”这一通行说法，并标注为“预印本主张”之外的口传整理。TC-15 的条件数概念在 Turing 1948 年的 <em>Rounding-Off Errors in Matrix Processes</em> 中已有雏形，Wilkinson 1963 年系统化，两处不可混为一谈。</p>
+
+<h4>二、算法索引与数值实验对照</h4>
+
+<p>全站 16 个算法索引按“输入—复杂度—失效条件”三列组织，下表抽取其中 8 个与数值实验清单直接挂钩的条目。复杂度一栏中 $n$ 为问题规模，$\kappa$ 为条件数。</p>
+
+<table>
+<thead>
+<tr><th>编号</th><th>算法</th><th>典型复杂度</th><th>失效条件</th><th>对应实验</th></tr>
+</thead>
+<tbody>
+<tr><td>AL-01</td><td>二分法求根</td><td>$O(\log(1/\varepsilon))$ 次迭代</td><td>仅适用于变号区间；重根附近收敛慢</td><td>EXP-01</td></tr>
+<tr><td>AL-02</td><td>牛顿法</td><td>局部二次收敛</td><td>$f'(x_k)$ 接近零或初值远离根时发散</td><td>EXP-02</td></tr>
+<tr><td>AL-03</td><td>辛普森求积</td><td>$O(n)$，误差 $O(h^4)$</td><td>被积函数四阶导数无界时误差估计失效</td><td>EXP-03</td></tr>
+<tr><td>AL-04</td><td>高斯消元（部分主元）</td><td>$O(n^3)$</td><td>矩阵奇异或 $\kappa$ 极大时解不可信</td><td>EXP-04</td></tr>
+<tr><td>AL-05</td><td>幂法求主特征值</td><td>$O(n^2)$ 每步</td><td>主特征值不唯一或模相等时振荡</td><td>EXP-05</td></tr>
+<tr><td>AL-06</td><td>快速傅里叶变换</td><td>$O(n\log n)$</td><td>非 $2$ 的幂长度需补零，精度受影响</td><td>EXP-06</td></tr>
+<tr><td>AL-07</td><td>龙格–库塔四阶</td><td>$O(h^4)$ 局部误差</td><td>刚性方程中步长受稳定性限制</td><td>EXP-07</td></tr>
+<tr><td>AL-08</td><td>蒙特卡洛积分</td><td>误差 $O(N^{-1/2})$</td><td>方差无穷时收敛失效</td><td>EXP-08</td></tr>
+</tbody>
+</table>
+
+<p>AL-04 的失效条件需要强调：部分主元法在 $\kappa(A)$ 超过约 $10^{16}$（双精度）时，舍入误差可淹没真解，此时应改用迭代精化或高精度算术。论文未给出统一的 $\kappa$ 阈值，站内取双精度机器 epsilon 的倒数 $1/\varepsilon_{\mathrm{mach}} \approx 2^{52} \approx 4.5 \times 10^{15}$ 作为量级参考。AL-08 的 $O(N^{-1/2})$ 是均方根误差，若被积函数在积分域上平方不可积，则该速率不成立，实验 EXP-08 专门构造了重尾分布来展示这一失效。</p>
+
+<h4>三、术语表与符号表交叉</h4>
+
+<p>四支术语表（分析、代数、几何拓扑、概率统计）与符号表存在多对多映射。下表列出 6 个高频术语在四支中的不同含义，提醒读者跨节阅读时勿混淆。</p>
+
+<table>
+<thead>
+<tr><th>术语</th><th>分析支</th><th>代数支</th><th>几何拓扑支</th><th>概率统计支</th></tr>
+</thead>
+<tbody>
+<tr><td>核（kernel）</td><td>积分算子 $K(x,y)$</td><td>同态映射的零空间</td><td>核函数用于再生核希尔伯特空间</td><td>马尔可夫核（转移概率）</td></tr>
+<tr><td>紧（compact）</td><td>序列有收敛子列</td><td>模的有限生成性条件</td><td>开覆盖有有限子覆盖</td><td>紧支撑分布（测度）</td></tr>
+<tr><td>谱（spectrum）</td><td>算子 $\lambda I - T$ 不可逆的 $\lambda$ 集</td><td>环的素理想集</td><td>拉普拉斯–贝尔特拉米谱</td><td>随机矩阵特征值分布</td></tr>
+<tr><td>范数（norm）</td><td>向量空间上的齐次三角不等式函数</td><td>代数数域的绝对值的幂</td><td>黎曼度量的长度</td><td>$L^p$ 范数用于矩估计</td></tr>
+<tr><td>测度（measure）</td><td>可数可加集函数</td><td>模的秩的推广</td><td>豪斯多夫测度</td><td>概率测度</td></tr>
+<tr><td>收敛（convergence）</td><td>依范数、弱收敛、一致收敛</td><td>滤子的极限</td><td>格罗斯–豪斯多夫收敛</td

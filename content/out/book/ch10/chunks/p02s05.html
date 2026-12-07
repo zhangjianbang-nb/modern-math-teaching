@@ -1,0 +1,66 @@
+<h3>朗兰兹：最大的桥 · 算法与计算</h3>
+
+<p>上一段停在 Lafforgue 2002 年的两篇《Chtoucas de Drinfeld et correspondance de Langlands》。那项工作把函数域上 $\mathrm{GL}(n)$ 的全局 Langlands 对应从猜想变成定理，但它给出的是一条存在性证明：对每个 $n$ 维不可约 Galois 表示，存在一个自守表示与之匹配。存在性不等于可计算性。一个表示具体长什么样、它的 Satake 参数如何从 Galois 侧读出、给定一个 Hecke 特征值能否反推出局部参数，这些问题在 Lafforgue 的证明里没有答案。朗兰兹桥之所以被称为“最大的桥”，不仅因为它连接的两岸最宽，更因为桥面上还没有铺好可走的路。算法与计算，正是这条桥从“有桥”走向“能过桥”的关键一段。</p>
+
+<p>要理解这段路为什么难，得回到 Langlands 1967 年 1 月 5 日写给 Weil 的那封信。信里提出的不是一条定理，而是一整套对应：伽罗瓦群的表示、自守表示、L 函数与 epsilon 因子应当彼此咬合，而函子性（functoriality）把这一切组织成一个范畴层面的网络。Langlands 本人在信中已经意识到，这套对应若要成为数学工具，就必须在局部层面给出可操作的规则。局部 Langlands 对应因此成为整个纲领的“接口”：一边是 $p$ 进域 $F$ 上 $\mathrm{GL}_n(F)$ 的不可约 admissible 表示，另一边是 Weil-Deligne 群 $W_F$ 的 $n$ 维半单表示。接口的规格由两个不变量写死：</p>
+
+$$
+\mathrm{rec}:\ \mathrm{Irr}\big(\mathrm{GL}_n(F)\big)\ \longrightarrow\ \Phi_n(F),\qquad
+L(s,\pi)=L\big(s,\mathrm{rec}(\pi)\big),\qquad
+\varepsilon(s,\pi,\psi)=\varepsilon\big(s,\mathrm{rec}(\pi),\psi\big).
+$$
+
+<p>这两个等式看起来只是“匹配”，实际上它们是极强的约束。$L$ 因子和 $\varepsilon$ 因子在表示侧由 Rankin-Selberg 积分或 Godement-Jacquet 理论定义，在 Galois 侧由局部 epsilon 常数的 Tate 理论定义。要求两侧对所有扭曲（twist）都相等，等于要求对应在每一个特征标扭曲下都保持同步。Henniart 2000 年的工作正是从这里切入：他证明满足这组等式的对应至多只有一个，从而把“唯一性”从猜想变成定理。唯一性一旦确立，存在性就成了唯一剩下的问题，而 Harris-Taylor 2001 年的《The geometry and cohomology of some simple Shimura varieties》用 Shimura 簇的上同调构造出了对应，补上了存在性。这两步合起来，使 $\mathrm{GL}_n(F)$ 的局部 Langlands 对应在 $n$ 任意时成为定理。</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>作者</th><th>工作</th><th>解决的问题</th><th>状态</th></tr>
+</thead>
+<tbody>
+<tr><td>1967</td><td>Langlands</td><td>致 Weil 的信</td><td>提出函子性与局部对应框架</td><td>猜想</td></tr>
+<tr><td>1993</td><td>Bushnell-Kutzko</td><td>《The admissible dual of GL(N) via compact open subgroups》</td><td>用类型理论显式描述 admissible 对偶</td><td>已证</td></tr>
+<tr><td>2000</td><td>Henniart</td><td>局部对应唯一性</td><td>$\mathrm{GL}(n)$ 局部对应至多一个</td><td>已证</td></tr>
+<tr><td>2001</td><td>Harris-Taylor</td><td>《The geometry and cohomology of some simple Shimura varieties》</td><td>$\mathrm{GL}(n)$ 局部对应存在性</td><td>已证</td></tr>
+<tr><td>2002</td><td>Lafforgue</td><td>《Chtoucas de Drinfeld et correspondance de Langlands》</td><td>函数域 $\mathrm{GL}(n)$ 全局对应</td><td>已证</td></tr>
+<tr><td>2008</td><td>Ngô Bảo Châu</td><td>基本引理证明</td><td>函子性所需的关键引理</td><td>已证</td></tr>
+</tbody>
+</table>
+
+<p>然而，定理的存在不等于算法的存在。Harris-Taylor 的构造经由 Shimura 簇的上同调，本质上是“存在一个表示使得等式成立”，而不是“给定参数，按步骤算出表示”。Bushnell-Kutzko 1993 年的类型理论朝另一个方向走：他们把 $\mathrm{GL}_n(F)$ 的 admissible 表示按紧开子群的类型分类，给出了一套可以逐层拆解的结构。对 $\mathrm{GL}_2$ 而言，这套结构足够细，能写出显式的局部对应；对一般的 $n$，类型给出了表示的“骨架”，但把骨架翻译成 Weil-Deligne 参数仍需要额外的计算，尤其是当表示是超cuspidal 且深度较大时，参数的计算会涉及复杂的域扩张与特征标运算。这就是“显式局部对应”至今仍是开放问题的原因：不是不知道对应存在，而是不知道如何一般地、可终止地算出它。</p>
+
+<p>计算数论从另一侧逼近这座桥。Booker、Strömbergsson 与 Venkatesh 在 2006 年的《Effective computation of Maass cusp forms》里给出了一套计算 $\mathrm{GL}_2$ 上 Maass 尖形式的有效算法：用 Selberg 迹公式把特征值问题转化为线性代数，再结合谱理论的界控制误差。这套算法不只是算数值，它反过来能证明定理。2015 年，三人发表《On the Ramanujan conjecture over number fields》，用计算加迹公式论证：对固定无穷远类型的 $\mathrm{GL}_2$ 上 Maass 形式，除有限多个例外，Ramanujan 猜想成立。这里的逻辑值得细看：计算给出有限范围内的验证，迹公式给出范围之外的解析控制，两者拼接成一条完整证明。这是“计算驱动定理”的典型样本，也是朗兰兹桥上一个少见的、算法真正参与证明的案例。</p>
+
+<p>Ramanujan 猜想在局部层面的表述最清楚。对 $\mathrm{GL}_2$ 的一个未分歧主序列表示，Satake 参数记为 $\alpha_p$ 与 $\beta_p$，Hecke 特征值 $a_p=\alpha_p+\beta_p$。Ramanujan 猜想等价于说这两个参数的绝对值都等于 $1$，从而给出经典的界：</p>
+
+$$
+|\alpha_p|=|\beta_p|=1
+\quad\Longleftrightarrow\quad
+|a_p|\le 2\sqrt{p}.
+$$
+
+<p>这个不等式在模形式一侧是 Deligne 1974 年证明的（作为 Weil 猜想的一部分），在 Maass 形式一侧则长期只有 Selberg 的 $1/4$ 界与 Kim-Sarnak 的 $7/64$ 改进。Booker-Strömbergsson-Venkatesh 的工作把“除有限多个例外”这一限定写进了定理，而例外集合的大小依赖于计算范围与迹公式的误差项。换句话说，算法给出的是一个带条件的结论：算得越远，例外越少，但永远不能靠计算本身消灭全部例外。这正是计算与证明之间的张力，也是本段要强调的失效条件之一。</p>
+
+<p>数据库是另一条路径。LMFDB（L-functions and Modular Forms Database）2007 年前后开始筹划，2013 年正式上线，把椭圆曲线、模形式、数域、L 函数及其局部参数组织成可查询的结构。它的意义不只是“存数据”，而是把朗兰兹对应的两侧放进同一个索引：一条椭圆曲线的 $a_p$ 序列、它的 $L$ 函数、它对应的模形式、以及它在各处的局部参数，可以在同一个页面上对照。这种对照让“对应”从定理变成可检验的对象。研究者可以拿数据库里的实例去测试函子性的预测，也可以从异常中反推出新的结构。数据库因此成为朗兰兹桥上的“实测站”：它不能证明桥存在，但能告诉你桥面哪里裂了缝。</p>
+
+<table>
+<thead>
+<tr><th>年份</th><th>项目或作者</th><th>内容</th><th>与朗兰兹的关系</th><th>性质</th></tr>
+</thead>
+<tbody>
+<tr><td>2006</td><td>Booker-Strömbergsson-Venkatesh</td><td>Maass 尖形式有效计算</td><td>$\mathrm{GL}_2$ 谱侧数值与证明</td><td>算法加定理</td></tr>
+<tr><td>2013</td><td>LMFDB</td><td>L 函数与模形式数据库上线</td><td>对应两侧的实例对照</td><td>基础设施</td></tr>
+<tr><td>2015</td><td>Booker-Strömbergsson-Venkatesh</td><td>数域上 Ramanujan 猜想除有限例外成立</td><td>$\mathrm{GL}_2$ 局部界的证明</td><td>已证（带例外）</td></tr>
+<tr><td>2000 年代</td><td>Kedlaya</td><td>$p$ 进上同调计点算法</td><td>有限域上 Galois 侧的计算</td><td>算法</td></tr>
+<tr><td>2006</td><td>Kapustin-Witten</td><td>几何 Langlands 的物理启发</td><td>桥的量子化版本</td><td>预印本主张</td></tr>
+</tbody>
+</table>
+
+<p>有限域一侧的计算有更长的历史。Kedlaya 在 2000 年代初提出用 $p$ 进上同调计算有限域上代数曲线的点数，把原本指数级的枚举换成多项式时间的算法；Wan 随后给出了计算 zeta 函数的替代路线。这些算法服务于函数域上的 Langlands 对应：Lafforgue 的定理说对应存在，而计算则试图把对应的具体参数算出来。函数域的好处是几何工具齐全，坏处是 Drinfeld shtuka 的结构复杂，实际计算仍停留在低维与低秩。数域一侧没有 shtuka 的类比，算法更是零散：椭圆曲线有 Cremona 数据库与模符号算法，$\mathrm{GL}_2$ 的 Maass 形式有迹公式方法，但 $\mathrm{GL}_n$（$n\ge 3$）的自守形式计算基本没有通用工具。这就是“最大的桥”在算法上的现状：低秩有路，高秩无路。</p>
+
+<p>几何 Langlands 把计算问题推到另一个层面。Kapustin 与 Witten 2006 年的预印本从量子场论出发，提出几何 Langlands 对应可以看作某个拓扑场论的边界条件；这一主张在物理上极具启发性，在数学上则仍是预印本主张，尚未成为定理。它带来的“计算”不是数值计算，而是范畴计算：把对应的两侧都看成某个无穷维代数结构的表示范畴，再用同调代数的方法比较。这条路对理解桥的结构有帮助，但对“给定参数算出表示”没有直接帮助。Ngô Bảo Châu 2008 年证明基本引理，为函子性提供了关键工具，但基本引理本身也是存在性陈述，不是算法。</p>
+
+<p>争议集中在“算法性”这个词上。一种观点认为，Langlands 对应作为定理已经足够，算法问题是工程问题，不属于纲领的核心；另一种观点认为，没有算法，对应就无法在具体问题中发挥作用，桥就只是风景。Vogan 曾多次撰文指出，局部 Langlands 对应的标准陈述是一个猜想，而不是一个算法，把猜想当成算法是范畴错误。Henniart 与 Harris-Taylor 的工作解决了存在性与唯一性，但没有解决“如何算”。Bushnell-Kutzko 的类型理论给出了结构，但没有给出从类型到参数的通用映射。这些工作之间的缝隙，正是算法问题的所在。争论的实质不是“要不要算法”，而是“算法是否属于数学定理的一部分”。计算驱动的证明（如 Booker-Strömbergsson-Venkatesh）给出了一个折中答案：算法可以是证明的组成部分，但算法本身不能替代证明。</p>
+
+<p>失效条件需要写清楚。第一，计算验证只覆盖有限范围，Ramanujan 猜想的“除有限例外”不能靠加大计算量变成“无例外”。第二，局部对应的显式构造对 $\mathrm{GL}_n$（$n\ge 3$）仍不完整，深度较大的超cuspidal 表示没有通用算法。第三，函子性没有已知算法：即使两侧的对应存在，把函子性应用到具体表示上仍需要额外构造。第四，有限域上的算法不能直接搬到数域，shtuka 与 Shimura 簇的几何差异使两侧的计算工具不通用。第五，几何 Langlands 的物理启发仍是预印本主张，不能当作定理使用。这些失效条件不是细节，而是桥面上真实的断口。</p>
+
+<p>把这一段放回全书的主线，可以看到朗兰兹桥的特殊位置。几何-数论之桥靠上同调连接，几何-拓扑之桥靠不变量连接，分析-几何之桥靠谱理论连接，表示论之桥靠特征标连接，计算之桥靠算法连接。朗兰兹桥同时踩在这几条线上：它的局部对应是表示论的，它的全局对应是数论的，它的构造是几何的，它的验证是计算的。算法与计算因此不是朗兰兹纲领的附属品，而是它能否从“存在”走向“可用”的试金石。桥已经架起，桥面还在铺。下一段将转向几何化，看分析的桥如何用几何语言重写。</p>

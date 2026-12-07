@@ -1,0 +1,48 @@
+<h3>题目、标准答案与背景</h3>
+
+<h4>一、题干</h4>
+<p>设 $\Omega\subset\mathbb{R}^3$ 为有界光滑区域，$T>0$。设 $u$ 是三维不可压缩 Navier–Stokes 方程在 $\Omega\times(0,T)$ 上的一个适当弱解，记 $\mathcal{S}(u)\subset\Omega\times(0,T)$ 为其奇点集，即 $u$ 在该时空点附近不满足局部有界性的点所成集合。请回答以下四问：(1) 陈述 Caffarelli–Kohn–Nirenberg（1982）关于 $\mathcal{S}(u)$ 的抛物 Hausdorff 测度的主要定理；(2) 写出证明中使用的局部能量量 $\Phi(r)$ 与局部 Dirichlet 量 $D(r)$ 的定义，并说明 $\varepsilon$-正则性准则的内容；(3) 概述由局部能量不等式出发，经尺度递推、反证迭代到覆盖论证的证明逻辑；(4) 指出该定理能够推出什么、不能推出什么。</p>
+
+<h4>二、背景</h4>
+<p>三维不可压缩 Navier–Stokes 方程的适当弱解由 Leray 于 1934 年构造，其全局存在性已经解决，但解是否全局正则仍是未决问题。既然无法排除奇点的出现，一个自然的替代问题是：奇点集究竟有多大？能否给出其 Hausdorff 维数或测度的上界？Caffarelli–Kohn–Nirenberg 在 1982 年的论文中给出了肯定回答：三维适当弱解的奇点集的一维抛物 Hausdorff 测度为零。这一结论把“奇点可能存在”与“奇点不能太多”区分开来，奠定了偏正则性理论的基础，也是 Navier–Stokes 正则性研究中引用最广泛的经典结果之一。需要强调的是，该结果是条件性的测度估计，并不解决全局正则性猜想。</p>
+
+<h4>三、核心定义与定理</h4>
+<p>适当弱解除满足通常的弱形式外，还满足全局能量不等式与局部能量不等式，后者是尺度递推估计的出发点。以 $(x_0,t_0)$ 为中心、尺度为 $r$ 的抛物柱记为 $Q_r$。局部能量量与局部 Dirichlet 量分别定义为</p>
+$$\Phi(r)=r^{-1}\int\int_{Q_r}|u|^3\,dx\,dt,\qquad D(r)=r^{1-3/2}\int\int_{Q_r}|\nabla u|^2\,dx\,dt .$$
+<p>$\varepsilon$-正则性准则是证明的枢纽：存在正常数 $\varepsilon_0$，使得若</p>
+$$\limsup_{r\to 0} r^{-1}\int\int_{Q_r}|u|^3\,dx\,dt<\varepsilon_0 ,$$
+<p>则 $(x_0,t_0)$ 是正则点。论文未给出统一的 $\varepsilon_0$ 数值，只断言其存在性。CKN 的主要定理可写为</p>
+$$\mathcal{H}^1\bigl(\mathcal{S}(u)\bigr)=0 .$$
+<p>这里 $\mathcal{H}^1$ 是一维抛物 Hausdorff 测度，用抛物柱覆盖来定义，与欧氏 Hausdorff 测度不同。</p>
+
+<table>
+<thead>
+<tr><th>符号</th><th>含义</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>$u$</td><td>三维不可压缩 Navier–Stokes 方程的适当弱解</td><td>满足局部能量不等式</td></tr>
+<tr><td>$\mathcal{S}(u)$</td><td>奇点集</td><td>$\mathcal{S}(u)\subset\Omega\times(0,T)$</td></tr>
+<tr><td>$\mathcal{H}^1$</td><td>一维抛物 Hausdorff 测度</td><td>由抛物柱覆盖定义</td></tr>
+<tr><td>$\Phi(r)$</td><td>局部 $L^3$ 能量量</td><td>$\Phi(r)=r^{-1}\int\int_{Q_r}|u|^3$</td></tr>
+<tr><td>$D(r)$</td><td>局部 Dirichlet 量</td><td>$D(r)=r^{-1/2}\int\int_{Q_r}|\nabla u|^2$</td></tr>
+<tr><td>$\varepsilon_0$</td><td>正则性阈值</td><td>论文未给出统一数值</td></tr>
+</tbody>
+</table>
+
+<h4>四、标准答案</h4>
+<p>(1) 结论陈述：对三维 Navier–Stokes 方程的任一适当弱解 $u$，其奇点集满足 $\mathcal{H}^1(\mathcal{S}(u))=0$，即奇点集的一维抛物 Hausdorff 测度为零。等价地说，奇点至多是孤立时间点或低维集合，不能占据正的抛物一维测度。</p>
+<p>(2) 关键量：局部能量量 $\Phi(r)$ 度量 $u$ 在抛物柱 $Q_r$ 上的 $L^3$ 平均大小，局部 Dirichlet 量 $D(r)$ 度量速度梯度的局部 $L^2$ 大小。证明通过适当弱解满足的局部能量不等式，建立 $\Phi$ 与 $D$ 随尺度 $r$ 变化的递推关系，使二者在同一尺度上被同时控制。</p>
+<p>(3) 证明逻辑：先由局部能量不等式得到尺度递推估计；再选取尺度参数 $r$，利用 $\varepsilon$-正则性准则，证明若 $\mathcal{S}(u)$ 非空，则必存在某个尺度使 $\Phi$ 与 $D$ 同时很小，从而解在该尺度附近正则，与奇点定义矛盾；反证迭代进一步推出能量量在奇点附近以幂律衰减；最后用抛物柱覆盖奇点集，由幂律衰减估计覆盖的总测度，得到 $\mathcal{H}^1(\mathcal{S}(u))=0$。</p>
+<p>(4) 边界：该定理只给出奇点集的测度上界，不能推出 $\mathcal{S}(u)$ 为空集，因而不能解决三维 Navier–Stokes 方程的全局正则性问题；它不给出奇点的具体位置或个数，也不给出 $\varepsilon_0$ 的统一数值。结论适用于适当弱解，对不满足局部能量不等式的一般弱解不能直接套用。</p>
+
+<table>
+<thead>
+<tr><th>评分点</th><th>分值</th><th>满分判定</th><th>常见失分</th></tr>
+</thead>
+<tbody>
+<tr><td>定理陈述</td><td>2</td><td>写出 $\mathcal{H}^1(\mathcal{S}(u))=0$ 并说明是一维抛物测度</td><td>误写为三维测度或欧氏测度</td></tr>
+<tr><td>关键量定义</td><td>2</td><td>$\Phi(r)$ 与 $D(r)$ 的表达式及含义均正确</td><td>指数写错或漏掉梯度项</td></tr>
+<tr><td>$\varepsilon$-正则性准则</td><td>2</td><td>写出 $\limsup$ 条件并指出 $\varepsilon_0$ 存在但无数值</td><td>声称 $\varepsilon_0$ 有具体数值</td></tr>
+<tr><td>证明逻辑</td><td>2</td><td>覆盖递推、反证迭代、幂律衰减、覆盖论证四环节</td><td>只写结论不写逻辑</td></tr>
+<tr><td>边界说明</td><td>2</td><td>指出不推出全局正则性、不给出奇点位置</td><td>把测度零误读为无奇点</td></tr>
+</

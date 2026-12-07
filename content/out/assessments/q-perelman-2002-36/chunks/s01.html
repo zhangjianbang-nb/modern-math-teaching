@@ -1,0 +1,19 @@
+<h3>题目、标准答案与背景</h3>
+
+<p><strong>题干。</strong>设 $(M^n,g)$ 为闭流形，$f$ 为光滑函数，$\tau>0$。请完成下列各问：（1）写出 Perelman 的 $\mathcal{W}$-熵泛函 $\mathcal{W}(g,f,\tau)$ 的完整定义，并说明其中各项的几何含义；（2）写出 $\mathcal{W}$ 沿 Ricci 流的单调性公式，指出其时间导数由哪一个修正 Hessian 的加权 $L^2$-范数给出；（3）说明如何由 $\mathcal{W}$ 的单调性得到 $\mu$-熵的时间单调性，并陈述 $\kappa$-非坍缩定理的内容；（4）给出该单调性与非坍缩结论至少一个失效条件或适用边界。本题依据预印本 paper-perelman-2002，要求概念准确、公式完整、边界清楚。</p>
+
+<p><strong>背景。</strong>Ricci 流 $\partial_t g=-2\mathrm{Ric}$ 在演化中可能于有限时间形成曲率奇点，使经典解无法继续。Hamilton 的手术方案需要在奇点附近切开并粘合流形，其先验前提是解不能被任意压扁：在曲率有界的区域内，球的体积不能小于欧氏球同阶。Perelman 在 2002 年预印本中引入依赖于尺度参数 $\tau$ 的 $\mathcal{W}$-熵，证明它沿 Ricci 流（经 DeTurck 修正）单调不减，由此建立 $\mu$-熵单调性与 $\kappa$-非坍缩定理。该熵泛函同时充当 Ricci 流的 Lyapunov 函数，为奇点分析和渐近孤子刻画提供工具。需要强调，预印本给出的是定理框架与单调性机制，$\kappa$ 的具体数值依赖于维数、曲率上界与时间区间等假设，论文未给出统一数值。</p>
+
+<p><strong>标准答案。</strong></p>
+
+<p><strong>（1）$\mathcal{W}$-熵的定义。</strong>对闭流形 $M^n$、度量 $g$、光滑函数 $f$ 与尺度 $\tau>0$，定义
+$$\mathcal{W}(g,f,\tau)=\int_M\left[\tau\left(|\nabla f|^2+R\right)+f-n\right](4\pi\tau)^{-n/2}e^{-f}\,dV.$$
+其中 $R$ 为数量曲率，$|\nabla f|^2$ 为 $f$ 的梯度模方，$f-n$ 为熵势项，$(4\pi\tau)^{-n/2}e^{-f}$ 为共轭热核归一化权重。该泛函可视为加权体积、曲率能与熵势的组合。$f$ 通常取共轭热方程的解，使泛函在变分下具有良好性质。</p>
+
+<p><strong>（2）单调性公式。</strong>沿 Ricci 流并令 $\tau$ 随反向时间演化，$\mathcal{W}$ 的时间导数等于修正 Hessian $\mathrm{Hess}\,f+\mathrm{Ric}-\frac{g}{2\tau}$ 的加权 $L^2$-范数平方：
+$$\frac{d}{d\tau}\mathcal{W}(g(\tau),f(\tau),\tau)=2\tau\int_M\left|\mathrm{Hess}\,f+\mathrm{Ric}-\frac{g}{2\tau}\right|^2(4\pi\tau)^{-n/2}e^{-f}\,dV\ge 0.$$
+因此 $\mathcal{W}$ 单调不减；等号成立当且仅当 $\mathrm{Hess}\,f+\mathrm{Ric}-\frac{g}{2\tau}=0$，即度量—势函数对构成梯度 Ricci 孤子。该公式是 Perelman 熵方法的核心恒等式，也是 $\mathcal{W}$ 作为 Lyapunov 函数的直接证据。</p>
+
+<p><strong>（3）$\mu$-熵与 $\kappa$-非坍缩。</strong>令
+$$\mu(g,\tau)=\inf_f \mathcal{W}(g,f,\tau).$$
+由 $\mathcal{W}$ 的单调性可得 $\mu(g(\tau),\tau)$ 关于 $\tau$ 单调不减；在孤子度量下 $\mu$ 取常值。进一步，若 Ricci 流在时间区间 $[0,T]$ 上曲率有界，则存在 $\kappa>0$，使得对任意 $t\in[0,T]$、任意 $x\in M$ 与 $r>0$，当球 $B(x,r)$ 上

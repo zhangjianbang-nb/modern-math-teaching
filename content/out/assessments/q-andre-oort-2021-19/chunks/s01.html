@@ -1,0 +1,88 @@
+<h3>题目、标准答案与背景</h3>
+
+<p><strong>一、完整题干</strong></p>
+
+<p>设 $S$ 为定义在数域上的 Shimura 簇，$\Sigma \subset S(\overline{\mathbb{Q}})$ 为特殊点集合。对每个特殊点 $P \in \Sigma$，记 $H(P)$ 为其 Weil 高度，$\mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q}) \cdot P$ 为其在绝对伽罗瓦群作用下的轨道。考核要求：</p>
+
+<p>(1) 陈述 Binyamini–Schmidt–Yafaev（2021）关于伽罗瓦轨道下界的主定理，写清常数 $c(S)$、指数 $\delta(S)$ 与 $\varepsilon$ 的地位；</p>
+
+<p>(2) 说明点计数方法的两步结构：o-minimal 参数化下的有理点计数上界，以及经由高度–轨道对偶把上界翻转为下界；</p>
+
+<p>(3) 给出该下界成立的边界条件，并指出哪些环节依赖 Ax–Lindemann–Weierstrass 型性质、哪些环节依赖 Galois 等分布；</p>
+
+<p>(4) 判断该结果与 André–Oort 猜想定量版本的关系，说明它是否足以单独推出 André–Oort 猜想。</p>
+
+<p><strong>二、背景</strong></p>
+
+<p>André–Oort 猜想断言：Shimura 簇中特殊点集的 Zariski 闭包由有限个特殊子簇构成。其定性形式不提供任何定量信息。定量版本关心的是：当特殊点的高度 $H(P)$ 趋于无穷时，其伽罗瓦轨道 $\mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q}) \cdot P$ 必须增长得多快。直观上，若轨道过小，则 $P$ 的算术复杂度低，应被某个低维特殊子簇“捕获”；反之，轨道越大，点越“一般”。这一对偶是点计数方法能够生效的算术基础。</p>
+
+<p>Binyamini–Schmidt–Yafaev（2021，预印本）给出的主张是多项式型下界。其形式为</p>
+
+$$|\mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q}) \cdot P| \geq c(S) \cdot H(P)^{\delta(S) - \varepsilon}$$
+
+<p>其中 $c(S)>0$ 与 $\delta(S)>0$ 只依赖 Shimura 簇 $S$，$\varepsilon>0$ 任意小。需要强调：论文未给出 $c(S)$ 与 $\delta(S)$ 的统一数值；它们是存在性常数，其显式计算在预印本中并未统一给出。因此考核中不得把 $\delta(S)$ 写成某个具体数字（如 $1/2$ 或 $1$），也不得声称 $c(S)$ 可有效计算，除非另有引用。</p>
+
+<p><strong>三、核心定义与定理</strong></p>
+
+<p><strong>定义 1（Weil 高度）</strong>：对 $P \in S(\overline{\mathbb{Q}})$，取其在某射影嵌入下的坐标 $[x_0:\cdots:x_n]$，令</p>
+
+$$H(P) = \prod_{v \in M_K} \max_{i} |x_i|_v^{[K_v:\mathbb{Q}_v]/[K:\mathbb{Q}]}$$
+
+<p>此处 $K$ 为 $P$ 的定义域。高度的对数 $\log H(P)$ 与射影嵌入的选取只差有界量，故“多项式型增长”这一陈述与嵌入无关。</p>
+
+<p><strong>定义 2（特殊点）</strong>：$P$ 为特殊点，当且仅当存在一个特殊子簇 $Z \subseteq S$（即由 Shimura 数据给出的、由 CM 点组成的轨道闭包），使得 $P$ 是 $Z$ 中的 CM 点。等价刻画：$P$ 的 Mumford–Tate 群为环面。</p>
+
+<p><strong>定理 A（Pila–Wilkie 计数定理，o-minimal 形式）</strong>：设 $X \subseteq \mathbb{R}^n$ 为 o-minimal 结构中可定义的集合，$X^{\mathrm{alg}}$ 为其包含的正维数半代数子集的并。则对任意 $\varepsilon>0$，存在常数 $c=c(X,\varepsilon)$，使得</p>
+
+$$N(X \setminus X^{\mathrm{alg}}, T) \leq c \cdot T^{\varepsilon}$$
+
+<p>其中 $N(\cdot,T)$ 计高度不超过 $T$ 的有理点个数。该定理的要点是：除去半代数“胖”部分后，有理点是稀疏的。这正是把超越论计数搬进算术问题的接口。</p>
+
+<p><strong>定理 B（Galois 等分布，论文所引形式）</strong>：特殊点的伽罗瓦轨道在 $S$ 上等分布，且轨道大小与高度的对数之间存在对偶估计。论文将其作为输入之一，用于把“有理点计数上界”翻译为“轨道下界”。考核中应说明：等分布本身不直接给出多项式下界，必须与计数定理联用。</p>
+
+<p><strong>定理 C（主定理，预印本主张）</strong>：对上述 $S$ 与 $\Sigma$，存在 $c(S)>0$、$\delta(S)>0$，使得对任意 $\varepsilon>0$ 与所有高度充分大的 $P \in \Sigma$，有</p>
+
+$$|\mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q}) \cdot P| \geq c(S) \cdot H(P)^{\delta(S)-\varepsilon}$$
+
+<p><strong>四、标准答案（可直接评分）</strong></p>
+
+<p>第一步（计数上界）：取 $S$ 的一个 o-minimal 参数化 $\pi: U \to S$，其中 $U$ 为 o-minimal 可定义集。利用 Ax–Lindemann–Weierstrass 性质，特殊点在该参数化下的原像落在 $U$ 的半代数部分之外（否则会被正维数半代数子簇捕获，与特殊点的刚性矛盾）。于是对高度不超过 $T$ 的特殊点，其参数化原像的有理点计数满足定理 A 的上界 $O(T^{\varepsilon})$。</p>
+
+<p>第二步（对偶翻转）：设 $P$ 的高度为 $H(P)=T$。若轨道 $|\mathrm{Gal}\cdot P|$ 很小，则由定理 B 的等分布与高度–轨道对偶，$P$ 在参数化下的原像会贡献过多有理点，违反第一步的上界。定量化后即得 $|\mathrm{Gal}\cdot P| \geq c(S) T^{\delta(S)-\varepsilon}$。翻转的关键在于：上界是关于“点个数”的，下界是关于“单个轨道大小”的，两者通过“每个轨道贡献至少一个原像”这一计数关系连接。</p>
+
+<p>第三步（边界条件）：(a) 必须排除 $P$ 落在正维数特殊子簇内，否则 $U$ 的半代数部分会吞掉计数，上界失效；(b) $\varepsilon$ 不可去除，因为定理 A 的 $T^{\varepsilon}$ 损失在现有技术下无法消去，故主定理只能给出 $\delta(S)-\varepsilon$ 而非 $\delta(S)$；(c) $c(S)$ 与 $\delta(S)$ 的存在性依赖 $S$ 的几何（维数、特殊子簇的分布），论文未给出统一数值；(d) 结论只对高度充分大的 $P$ 成立，小高度点需单独处理，不影响渐近陈述。</p>
+
+<p>第四步（与 André–Oort 的关系）：该下界是 André–Oort 定量版本的关键输入，但它本身不推出定性 André–Oort 猜想。原因：下界只控制轨道增长，不直接排除无限多个特殊点落在非特殊子簇上；要完成定性猜想，仍需结合特殊子簇的分类与 Zariski 闭包的论证。论文的贡献在于减少了对额外等分布假设的依赖，并为模型论方法在算术几何中的应用提供范例。</p>
+
+<p><strong>五、评分要点表</strong></p>
+
+<table>
+<thead>
+<tr><th>评分项</th><th>满分</th><th>给分标准</th></tr>
+</thead>
+<tbody>
+<tr><td>主定理陈述</td><td>3</td><td>写出 $|\mathrm{Gal}\cdot P| \geq c(S) H(P)^{\delta(S)-\varepsilon}$，且说明 $c(S),\delta(S)$ 为存在性常数、无数值</td></tr>
+<tr><td>计数上界环节</td><td>3</td><td>正确引用 Pila–Wilkie 的 $O(T^{\varepsilon})$ 形式，并指出需除去半代数部分</td></tr>
+<tr><td>对偶翻转环节</td><td>3</td><td>说明上界与下界通过“每轨道至少一个原像”连接，且用到 Galois 等分布</td></tr>
+<tr><td>边界条件</td><td>3</td><td>至少写出 $\varepsilon$ 不可去、排除正维数特殊子簇、仅对高高度成立三点中的两点</td></tr>
+<tr><td>与 André–Oort 关系</td><td>2</td><td>明确“是关键输入但不单独推出定性猜想”</td></tr>
+<tr><td>不得编造数值</td><td>1</td><td>未把 $\delta(S)$ 或 $c(S)$ 写成具体数字，未虚构论文未给出的定理</td></tr>
+</tbody>
+</table>
+
+<p><strong>六、常见失分与失效条件表</strong></p>
+
+<table>
+<thead>
+<tr><th>失分情形</th><th>性质</th><th>纠正</th></tr>
+</thead>
+<tbody>
+<tr><td>把 $\delta(S)$ 写成 $1/2$ 或 $1$</td><td>编造数值</td><td>论文未给出统一数值，只能写存在性</td></tr>
+<tr><td>声称去掉 $\varepsilon$ 得到 $H(P)^{\delta(S)}$</td><td>越界主张</td><td>定理 A 的 $T^{\varepsilon}$ 损失未消去，只能到 $\delta(S)-\varepsilon$</td></tr>
+<tr><td>用等分布单独推出下界</td><td>逻辑缺口</td><td>必须与计数定理联用，等分布只提供对偶的一端</td></tr>
+<tr><td>忽略正维数特殊子簇</td><td>失效条件</td><td>半代数部分会吞掉计数，上界不成立</td></tr>
+<tr><td>声称该定理推出 André–Oort 猜想</td><td>过度主张</td><td>仅为定量输入，定性猜想仍需独立论证</td></tr>
+</tbody>
+</table>
+
+<p>综上，本题的评分核心是：公式写对、两步结构讲清、边界条件说明白、不编造数值与定理。满足这四点即可得满分；任一环节缺失按上表扣分。</p>

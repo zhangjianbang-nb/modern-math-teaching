@@ -10,6 +10,7 @@ import concurrent.futures
 import json
 import os
 import re
+import sys
 import urllib.request
 
 RUN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,6 +20,12 @@ RESULT = os.path.join(RUN, "content", "audit_math.json")
 URL = "http://192.168.3.178:8080/v1/chat/completions"
 KEY = "fWRItqdHSW1Pv2UPbZba4AxCb12kas"
 MODEL = "qwen4"
+PROVIDER = os.environ.get("GEN_PROVIDER", "")
+if PROVIDER:
+    sys.path.insert(0, os.path.join(RUN, "content"))
+    import gen_body
+    URL, KEY, MODEL = gen_body.load_provider(PROVIDER)
+_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 SYSTEM = ("你是数学论文审稿人，专长是代数几何、数论、拓扑与 PDE。"
           "你只输出 JSON，不要解释性前后缀。判断公式时优先看符号、量词、假设条件与结论方向；"
@@ -26,16 +33,17 @@ SYSTEM = ("你是数学论文审稿人，专长是代数几何、数论、拓扑
 
 
 def call(prompt, max_tokens=1200):
-    body = json.dumps({
+    payload = {
         "model": MODEL,
         "messages": [{"role": "system", "content": SYSTEM},
                      {"role": "user", "content": prompt}],
         "max_tokens": max_tokens, "temperature": 0.2, "top_p": 0.9,
-        "chat_template_kwargs": {"enable_thinking": False},
-    }).encode()
-    req = urllib.request.Request(URL, data=body, headers={
+    }
+    if MODEL == "qwen4" or "DeepSeek" in MODEL:
+        payload["chat_template_kwargs"] = {"enable_thinking": False}
+    req = urllib.request.Request(URL, data=json.dumps(payload).encode(), headers={
         "Content-Type": "application/json", "Authorization": "Bearer " + KEY})
-    with urllib.request.urlopen(req, timeout=180) as r:
+    with _OPENER.open(req, timeout=180) as r:
         return json.loads(r.read())["choices"][0]["message"]["content"].strip()
 
 

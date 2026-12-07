@@ -1,0 +1,23 @@
+{
+ "id": "q-bchm-2010-06",
+ "level": 1,
+ "module": "paper",
+ "ref": "paper-bchm-2010",
+ "direction": "ag",
+ "question": "在 Birkar-Cascini-Hacon-McKernan 2010 年关于对数一般型簇极小模型存在性的论文中，主定理的精确陈述是什么？请写出 klt 对、边界除子 big 条件、$K_X+\\Delta$ 的 $\\mathbb{R}$-Cartier 假设与结论，并说明该定理为何被称为“对数一般型”情形。",
+ "answer": "主定理可表述为：设 $(X,\\Delta)$ 是 klt 对，$\\Delta$ 是 big 的 $\\mathbb{R}$-除子，且 $K_X+\\Delta$ 为 $\\mathbb{R}$-Cartier，则 $(X,\\Delta)$ 存在极小模型；在同一假设下论文还证明对数典范环 $R(X,K_X+\\Delta)$ 有限生成。称其为“对数一般型”，是因为 $K_X+\\Delta$ 为 big 正是经典一般型条件“$K_X$ 为 big”在对数对框架下的推广：当 $\\Delta=0$ 且 $X$ 光滑时即退化为经典一般型情形。",
+ "explanation": "证明走维数归纳与极小模型程序路线：先在对数一般型假设下运行带尺度的 MMP（MMP with scaling），用 Shokurov 的特殊终止（special termination）控制翻转链条在 lc 中心上的行为；再借助伴随（adjunction）与对 lc 中心取邻接，把问题化归到低一维的对数一般型对，从而闭合归纳。论文以维数不超过 3 的 MMP 结果作为归纳基础，并由此推出对数典范环的有限生成。需要强调的边界是：klt 假设不可去掉，$\\Delta$ 为 big 是定理成立的本质条件；论文的结论不覆盖 $K_X+\\Delta$ 伪有效但非 big 的情形，该情形在高维仍属未解决的问题。",
+ "key_points": [
+  "主定理：klt 对 $(X,\\Delta)$，$\\Delta$ 为 big 的 $\\mathbb{R}$-除子，$K_X+\\Delta$ 为 $\\mathbb{R}$-Cartier，则 $(X,\\Delta)$ 存在极小模型。",
+  "同一假设下对数典范环 $R(X,K_X+\\Delta)$ 有限生成，这是极小模型存在最重要的推论之一。",
+  "证明技术：对维数归纳、带尺度 MMP、Shokurov 特殊终止、伴随与 lc 中心降维。",
+  "边界条件：klt 不可弱化为 lc 而不加额外假设；$\\Delta$ 为 big 不可省略；伪有效非 big 情形不在结论之内。",
+  "术语：“对数一般型”指 $K_X+\\Delta$ 为 big，是经典一般型条件 $K_X$ 为 big 的对数推广。"
+ ],
+ "common_errors": [
+  "把 klt 写成 lc，或漏掉 $\\Delta$ 为 big 的条件，把定理误述为对任意伪有效 klt 对成立。",
+  "把“极小模型存在”与“丰沛模型或典范模型存在”混为一谈；极小模型只要求 $K_Y$ 相对 nef。",
+  "误认为定理给出唯一极小模型或显式构造算法；论文是存在性证明，未给出统一数值或构造步骤。"
+ ],
+ "rubric": "满分 10：定理陈述（klt、$\\Delta$ 为 big、$K_X+\\Delta$ 为 $\\mathbb{R}$-Cartier、极小模型含义）4 分；证明思路（维数归纳、带尺度 MMP、特殊终止、伴随降维）3 分；边界与失效条件（klt 不可省、big 不可省、伪有效情形未覆盖）2 分；推论与术语（对数典范环有限生成、“对数一般型”含义）1 分。"
+}

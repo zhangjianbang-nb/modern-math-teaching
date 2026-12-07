@@ -1,3 +1,58 @@
+<h3>题目、标准答案与背景</h3>
 
+<p>题干：论与 7 维球同胚的流形，核心概念、公式、证据与边界。要求回答：$S^7$ 上是否存在与标准光滑结构不相容的异种微分结构；给出 Milnor 1956 年论文中的显式构造、关键不变量与结论；说明该论证的适用范围与失效条件。层级 2，模块 paper，引用 paper-milnor-1956。</p>
 
+<h4>背景</h4>
+<p>1956 年以前，拓扑流形与光滑流形的区分主要停留在“能否赋予光滑结构”的问题上。$S^7$ 的特殊性在于其切丛平凡，即 $S^7$ 可平行化；经典的示性类与 obstruction theory 在判断其光滑结构时失效。Milnor 的目标不是仅证明存在性，而是给出可计算、可检验的显式构造。他把 $S^7$ 写成两个 $D^4\times S^3$ 沿公共边界 $S^3\times S^3$ 的粘合，并用四元数左乘的幂次定义粘合映射。设 $u,v$ 为单位四元数，令</p>
 
+$$S^7=\left(D^4\times S^3\right)\cup_{S^3\times S^3}\left(D^4\times S^3\right),\qquad f_k(u,v)=(u,u^k v),\quad u,v\in S^3\subset\mathbb{H}.$$
+
+<p>由此得到以 $S^4=\mathbb{H}P^1$ 为底、以 $S^3$ 为纤维的丛 $M^7_k\to S^4$。当 $k$ 为奇数时，$M^7_k$ 同胚于 $S^7$；当 $k=1$ 时，$M^7_1$ 与 $S^7$ 不微分同胚。这一构造把“$S^7$ 的光滑结构是否唯一”转化为“$S^4$ 上 $S^3$-纤维丛的粘合类是否给出不同光滑结构”的问题。</p>
+
+<h4>核心定义与定理</h4>
+<p>Milnor 的关键不变量是 $\lambda(M^7)$。设 $W^8$ 是以 $M^7$ 为边界的 spin 8-流形，$\sigma(W^8)$ 为其签名，则定义</p>
+
+$$\lambda(M^7)=\frac{\sigma(W^8)}{8}\pmod 7,\qquad \lambda(S^7)=0,\quad \lambda(M^7_1)=1.$$
+
+<p>若两个闭 7-流形微分同胚，则其 $\lambda$ 值相等；因此 $\lambda(M^7_1)\neq\lambda(S^7)$ 推出 $M^7_1$ 不微分同胚于 $S^7$。这里“spin”条件不可省略：$W^8$ 必须是以 $M^7$ 为边界的 spin 流形，$\sigma(W^8)$ 才能被 8 整除并取模 7。论文的结论可概括为</p>
+
+$$M^7_k\cong S^7\quad(k\ \text{为奇数}),\qquad M^7_1\not\cong_{\mathrm{Diff}} S^7.$$
+
+<p>下表列出本节涉及的对象与论文中的断言，便于核对概念。</p>
+
+<table>
+<thead>
+<tr><th>对象或符号</th><th>含义</th><th>论文中的断言或数值</th></tr>
+</thead>
+<tbody>
+<tr><td>$S^7$</td><td>标准 7 维球面，四元数平面 $\mathbb{H}^2$ 的单位球面</td><td>标准光滑结构，$\lambda(S^7)=0$</td></tr>
+<tr><td>$D^4\times S^3$</td><td>粘合构造的两块 4 维圆盘与 3 维球面之积</td><td>公共边界为 $S^3\times S^3$</td></tr>
+<tr><td>$f_k$</td><td>粘合映射 $f_k(u,v)=(u,u^k v)$</td><td>$k$ 为奇数时得到同胚于 $S^7$ 的流形</td></tr>
+<tr><td>$M^7_k$</td><td>由 $f_k$ 粘合得到的闭 7-流形，纤维化 $M^7_k\to S^4$</td><td>$k=1$ 时 $M^7_1$ 不微分同胚于 $S^7$</td></tr>
+<tr><td>$W^8$</td><td>以 $M^7$ 为边界的 spin 8-流形</td><td>用于定义 $\lambda(M^7)$</td></tr>
+<tr><td>$\sigma(W^8)$</td><td>8-流形 $W^8$ 的签名</td><td>$\lambda(M^7)=\sigma(W^8)/8\pmod 7$</td></tr>
+<tr><td>$\Theta_7$</td><td>7 维 h-协边球群</td><td>Kervaire–Milnor 1963 证明 $|\Theta_7|=28$</td></tr>
+</tbody>
+</table>
+
+<h4>标准答案</h4>
+<p>标准答案应包含以下五步。第一步，写出粘合构造：$S^7$ 由两个 $D^4\times S^3$ 沿 $S^3\times S^3$ 粘合，粘合映射为 $f_k(u,v)=(u,u^k v)$，得到 $M^7_k$。第二步，说明同胚条件：$k$ 为奇数时 $M^7_k$ 同胚于 $S^7$。第三步，定义不变量：对以 $M^7$ 为边界的 spin 8-流形 $W^8$，令 $\lambda(M^7)=\sigma(W^8)/8\pmod 7$。第四步，计算关键值：$\lambda(S^7)=0$，$\lambda(M^7_1)=1$。第五步，推出结论：若 $M^7_1$ 与 $S^7$ 微分同胚，则 $\lambda$ 应相等，矛盾；故 $M^7_1$ 与 $S^7$ 同胚但不微分同胚，$S^7$ 上存在异种光滑结构。</p>
+
+<p>评分可按下表执行，总分 10 分；答对核心构造与不变量即可得主要分数。</p>
+
+<table>
+<thead>
+<tr><th>评分点</th><th>分值</th><th>可接受答案</th><th>常见错误</th></tr>
+</thead>
+<tbody>
+<tr><td>粘合构造</td><td>2</td><td>写出两块 $D^4\times S^3$ 沿 $S^3\times S^3$ 粘合，粘合映射含 $u^k v$</td><td>只写“粘两个圆盘”，未写边界与映射</td></tr>
+<tr><td>同胚条件</td><td>2</td><td>$k$ 为奇数时 $M^7_k$ 同胚于 $S^7$</td><td>误称所有 $k$ 都同胚</td></tr>
+<tr><td>$\lambda$ 定义</td><td>2</td><td>$\lambda(M^7)=\sigma(W^8)/8\pmod 7$，$W^8$ 为 spin 且以 $M^7$ 为边界</td><td>漏掉 spin 条件或漏掉“以 $M^7$ 为边界”</td></tr>
+<tr><td>关键数值</td><td>2</td><td>$\lambda(S^7)=0$，$\lambda(M^7_1)=1$</td><td>把 $\lambda$ 当作同伦不变量，或数值写反</td></tr>
+<tr><td>结论与边界</td><td>2</td><td>同胚但不微分同胚；$\lambda$ 只给出部分区分，$|\Theta_7|=28$ 属后续结果</td><td>声称论文已给出全部 $k$ 的完整分类</td></tr>
+</tbody>
+</table>
+
+<p>边界与失效条件：$\lambda$ 是边界不变量，能区分 $M^7_1$ 与 $S^7$，但论文未给出所有 $k$ 的完整微分同胚分类；$k$ 与 $-k$ 的对应关系在论文中未给出统一数值。$|\Theta_7|=28$ 是 Kervaire–Milnor 1963 年的后续结论，不应写成 Milnor
+
+<section class="section" data-quickfix="assess-tables"><h2>附：论与 7 维球同胚的流形：核心概念、公式、证据与边界 的评分细则与自查表</h2><table data-quickfix="rubric"><thead><tr><th>评分维度</th><th>要求</th><th>分值</th></tr></thead><tbody><tr><td>维度 1</td><td>满分 10：正确说出核心概念（同胚但不微分同胚）得 2 分</td><td>—</td></tr><tr><td>维度 2</td><td>写出球面丛构造 $S^3 \to M^7 \to S^4$ 得 2 分</td><td>—</td></tr><tr><td>维度 3</td><td>说明用不变量区分微分结构、并指出拓扑同胚性需另行证明得 2 分</td><td>—</td></tr><tr><td>维度 4</td><td>明确论文未给出 exotic 7-sphere 总数、后续计数属其他主张得 2 分</td><td>—</td></tr></tbody></table><table data-quickfix="selfcheck"><thead><tr><th>关键要点</th><th>常见错误</th><th>纠正方向</th></tr></thead><tbody><tr><td>核心概念：同胚但不微分同胚的流形（exotic sphere）</td><td>把“同胚于 $S^7$”误当作“微分同胚于标准 $S^7$”</td><td>回到定义与假设逐条核对</td></tr><tr><td>构造：以 $S^3$ 为纤维、$S^4$ 为底空间的球面丛 $S^3 \to M^7 \to S^4$</td><td>把后续文献确定的 exotic 7-sphere 计数错误地归为 Milnor 1956 的结论</td><td>回到定义与假设逐条核对</td></tr><tr><td>结论：存在与 $S^7$ 同胚但不与标准光滑 $S^7$ 微分同胚的 7 维流形</td><td>认为同胚分类已经足够，忽略光滑结构这一层信息</td><td>回到定义与假设逐条核对</td></tr><tr><td>方法：用球面丛的不变量区分微分结构，拓扑同胚性另行证明</td><td>把不变量说成能给出完整分类，而它实际只用于否定微分同胚</td><td>回到定义与假设逐条核对</td></tr></tbody></table></section>

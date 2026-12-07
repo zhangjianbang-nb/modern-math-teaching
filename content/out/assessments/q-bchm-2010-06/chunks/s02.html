@@ -1,0 +1,128 @@
+<h3>逐步解析与公式推导</h3>
+<p>本节把论文 summary 中的定理拆成五个可复核的步骤：问题形式化、典范环有限生成、端点归结、翻转终止、边界核对。每一步给出中间结论、理由与失效条件，避免把“存在极小模型”直接当作黑箱。论文的原始表述是：设 $X$ 是特征零代数闭域上的正规代数簇，$\Delta$ 是有效 $\mathbb{R}$-除子，若 $\kappa(X,K_X+\Delta)=\dim X$，则存在双有理映射 $X\dashrightarrow X'$，使得 $K_{X'}+\Delta'$ 是 nef 的。以下逐条解析，并给出可评分的中间结论。</p>
+
+<p><strong>第一步：把“对数一般型”写成可计算条件。</strong> 对数典范大度 $\kappa(X,K_X+\Delta)$ 取值为 $-\infty$ 或 $0,\ldots,\dim X$。条件 $\kappa=\dim X$ 等价于 $K_X+\Delta$ 是 big 且达到最大增长阶。形式化写作
+$$ \kappa(X,K_X+\Delta)=\dim X \quad\Longleftrightarrow\quad K_X+\Delta \text{ 是 big 且 } \kappa \text{ 取最大值}. $$
+理由：$\kappa$ 的定义是典范环的超越次数；当它等于 $\dim X$ 时，典范环的 $\operatorname{Proj}$ 与 $X$ 同维，故诱导的有理映射是双有理的。这一步只用到定义，不依赖奇点消解。失效条件：若 $\kappa<\dim X$，则 $K_X+\Delta$ 不是 big，后续“一般型”论证不适用；若 $\Delta$ 非有效，$\kappa$ 的通常定义与论文设定不一致。论文未给出统一数值来判定 $\kappa=\dim X$，该条件必须逐例验证。</p>
+
+<p><strong>第二步：定理的精确结论。</strong> 论文主张存在双有理映射 $X\dashrightarrow X'$，其中 $X'$ 正规射影，$\Delta'$ 是 $\Delta$ 在该双有理变换下的有效 $\mathbb{R}$-除子，且 $(X',\Delta')$ 仍为对数典范对，满足
+$$ K_{X'}+\Delta' \text{ 是 nef}. $$
+理由：极小模型的定义要求 $K_{X'}+\Delta'$ 数值有效（nef），并且 $X'$ 相对于某个基簇具有极端收缩结构；在一般型情形，$K_{X'}+\Delta'$ 还是半丰沛的，因此可由典范环的 $\operatorname{Proj}$ 读出。注意“nef”是数值性质，不是“$\mathbb{Q}$-有效”；问题陈述中把二者并列容易混淆，后文表 2 会澄清。失效条件：论文未给出统一的维数上限或统一的扰动常数；结论对任意维数成立是论文主张，不是逐维验证的数值结论。若把“nef”误读为“$\mathbb{Q}$-有效”，会高估结论；极小模型只保证数值非负，不保证某个整数倍线性等价于有效除子。</p>
+
+<p><strong>第三步：核心中间结论是典范环有限生成。</strong> 定义
+$$ R(K_X+\Delta)=\bigoplus_{m\ge 0} H^0\bigl(X,\mathcal{O}_X(\lfloor m(K_X+\Delta)\rfloor)\bigr). $$
+论文证明该分次环有限生成。理由：若 $R$ 有限生成，则 $Y=\operatorname{Proj} R$ 是射影簇，自然有理映射 $X\dashrightarrow Y$ 在一般型时是双有理的；$Y$ 上的典范除子由 $R$ 的分次部分给出，因而 $K_Y+\Delta_Y$ 是 nef 且半丰沛。于是 $Y$ 就是所需的极小模型。反过来，极小模型存在时，$K_{X'}+\Delta'$ 半丰沛，故 $R$ 有限生成。这一步把几何存在性问题转化为环的有限生成性问题，是整条证明链的枢纽。失效条件：有限生成结论依赖 $\Delta$ 的有效性与 $\kappa=\dim X$；对非一般型，典范环可能不是有限生成，论文不主张该情形。论文未给出有限生成的统一次数上界，只主张存在性。</p>
+
+<p><strong>第四步：归结到端点为有理数的端簇。</strong> 论文的核心策略不是直接对 $X$ 做 MMP，而是分析对数典范中心（log canonical centers）。设 $(X,\Delta)$ 对数典范，取一个端点 $Z$，在其附近把 $\Delta$ 的系数扰动为
+$$ \Delta_\epsilon=\sum_i (1-\epsilon_i)a_i D_i,\qquad 0<\epsilon_i\ll 1, $$
+其中 $a_i$ 是 $\Delta$ 在素除子 $D_i$ 上的系数。理由：扰动后 $(X,\Delta_\epsilon)$ 成为 $\epsilon$-log terminal 对，系数有正下界；Shokurov 的有理性与有界性思想保证这些扰动后的阈值不会无限累积，从而可以在端点附近构造统一的翻转序列。论文未给出统一的 $\epsilon$ 数值，只主张存在足够小的扰动。失效条件：若 $\Delta$ 的系数无下界或端点不是有理数，扰动论证不能直接套用；论文用有理性处理这一困难。端点分析必须使用 adjunction 技术，把高维问题降到低维端点，而不能依赖三维曲面分类。</p>
+
+<p><strong>第五步：翻转终止性。</strong> 当 $K_{X'}+\Delta'$ 不 nef 时，存在一条负极端点曲线 $C$，满足
+$$ (K_{X'}+\Delta')\cdot C<0. $$
+理由：负曲线给出收缩 $X'\to Z$，若收缩是翻转型，则得到翻转 $X'\dashrightarrow X^+$；翻转后 $K_{X^+}+\Delta^+$ 的奇点类型不恶化，且某个数值不变量严格下降。论文用 Shokurov 的 ACC（对数典范阈值的升链条件）与有界性控制翻转序列，使其不能无限进行。任意维数下不能依赖三维的曲面分类，因此终止性必须由高维的端点分析与有界性论证提供。失效条件：若允许任意实系数的无限累积，终止性论证失效；论文的“有下界”扰动正是为避免此点。论文未给出翻转次数的统一上界，因此不能把该定理读作有效算法。</p>
+
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入</th>
+<th>中间结论</th>
+<th>关键理由</th>
+<th>失效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>形式化</td>
+<td>$(X,\Delta)$ 对数典范，$\Delta$ 有效</td>
+<td>$\kappa(X,K_X+\Delta)=\dim X$ 即 $K_X+\Delta$ 为 big</td>
+<td>$\kappa$ 为典范环超越次数，达到 $\dim X$ 时 $\operatorname{Proj}$ 双有理</td>
+<td>$\kappa<\dim X$ 或 $\Delta$ 非有效</td>
+</tr>
+<tr>
+<td>典范环</td>
+<td>一般型对 $(X,\Delta)$</td>
+<td>$R(K_X+\Delta)$ 有限生成</td>
+<td>有限生成后 $\operatorname{Proj}$ 给出半丰沛典范除子</td>
+<td>非一般型时论文不主张</td>
+</tr>
+<tr>
+<td>端点归结</td>
+<td>对数典范中心与端点</td>
+<td>扰动为 $\epsilon$-log terminal 对，系数有正下界</td>
+<td>Shokurov 有理性与有界性控制阈值累积</td>
+<td>系数无下界或端点非有理</td>
+</tr>
+<tr>
+<td>翻转终止</td>
+<td>负极端点曲线 $C$</td>
+<td>翻转序列不能无限进行</td>
+<td>ACC 与有界性使数值不变量严格下降</td>
+<td>允许任意实系数无限累积</td>
+</tr>
+<tr>
+<td>结论</td>
+<td>上述中间结论</td>
+<td>存在 $X'$ 使 $K_{X'}+\Delta'$ 为 nef</td>
+<td>极小模型定义只要求 nef，一般型下还半丰沛</td>
+<td>正特征或非有效 $\Delta$ 未覆盖</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>公式推导：从有限生成到 nef。</strong> 设 $R$ 有限生成，$Y=\operatorname{Proj} R$。对充分大的 $m$，$m(K_Y+\Delta_Y)$ 由 $R_m$ 的全局截面给出，故 $K_Y+\Delta_Y$ 半丰沛。半丰沛蕴含 nef，因为对任意曲线 $C\subset Y$，存在 $m>0$ 使 $m(K_Y+\Delta_Y)$ 无基点，从而 $(K_Y+\Delta_Y)\cdot C=\frac{1}{m}(m(K_Y+\Delta_Y))\cdot C\ge 0$。于是
+$$ R(K_X+\Delta) \text{ 有限生成} \implies \exists\, Y \text{ 使 } K_Y+\Delta_Y \text{ 半丰沛} \implies K_Y+\Delta_Y \text{ 是 nef}. $$
+理由：半丰沛除子的交数非负；这一步不要求 $Y$ 光滑，只要求 $Y$ 正规且 $K_Y+\Delta_Y$ 为 $\mathbb{R}$-除子。失效条件：若 $R$ 不有限生成，则 $\operatorname{Proj} R$ 可能不是有限型，不能作为极小模型；若 $K_Y+\Delta_Y$ 只是 nef 而不半丰沛，则不能由截面环直接读出，但极小模型定义只要求 nef。该推导也说明：一般型情形得到的极小模型同时是典范模型，因而比一般 nef 极小模型更强。</p>
+
+<p><strong>逆命题与证据强度。</strong> 逆命题“极小模型存在则典范环有限生成”在一般型下成立，因为极小模型的 $K_{X'}+\Delta'$ 半丰沛，其截面环即典范环。但逆命题不能推广到所有对数典范对：非一般型时极小模型可能存在而典范环未必有限生成，论文不处理该情形。证据链是：有效基类定理提供 big 除子的截面增长控制；Shokurov 有理性提供阈值离散性；adjunction 技术把高维问题降到端点；翻转终止性把 MMP 收束。若其中任一环节失效，例如 $\kappa<\dim X$、$\Delta$ 非有效、或基域特征为正，则定理不直接适用。正特征情形在论文中未解决，不能写成“已覆盖”。论文未给出统一数值，任何具体维数上的常数都应视为该维数专门论证的结果，不能从本文直接读出。</p>
+
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>准确含义</th>
+<th>在定理中的角色</th>
+<th>常见误读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对数一般型</td>
+<td>$\kappa(X,K_X+\Delta)=\dim X$</td>
+<td>定理的唯一大前提</td>
+<td>误读为“$K_X+\Delta$ 丰沛”</td>
+</tr>
+<tr>
+<td>nef</td>
+<td>对任意曲线 $C$ 有 $(K_{X'}+\Delta')\cdot C\ge 0$</td>
+<td>极小模型的结论性质</td>
+<td>误读为“$\mathbb{Q}$-有效”</td>
+</tr>
+<tr>
+<td>$\mathbb{Q}$-有效</td>
+<td>存在 $m>0$ 使 $mD$ 线性等价于有效除子</td>
+<td>一般型极小模型还半丰沛，故常同时成立</td>
+<td>误读为 nef 的定义</td>
+</tr>
+<tr>
+<td>对数典范中心</td>
+<td>使 $(X,\Delta)$ 在该处非 klt 的极小闭子集</td>
+<td>端点分析的局部对象</td>
+<td>误读为“奇点消解的中心”</td>
+</tr>
+<tr>
+<td>$\epsilon$-log terminal</td>
+<td>系数有正下界且奇点受控的对数终端对</td>
+<td>扰动后保证翻转终止</td>
+<td>误读为“$\epsilon$ 有统一数值”</td>
+</tr>
+<tr>
+<td>ACC</td>
+<td>对数典范阈值的升链条件</td>
+<td>控制翻转序列不能无限累积</td>
+<td>误读为“所有阈值有限”</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>评分要点与结论。</strong> 能写出 $\kappa=\dim X$ 与 $K_{X'}+\Delta'$ nef 的蕴含链；能说明典范环有限生成如何通过 $\operatorname{Proj}$ 推出极小模型；能指出扰动与端点分析是避免无限翻转的关键；能区分 nef 与 $\mathbb{Q}$-有效；能说明论文未给出统一数值与正特征边界。以上五点对应本节的可评分结论。最后强调：本定理是存在性定理，不是算法；它不给出极小模型的唯一性，也不给出翻转次数的统一上界。论文主张对任意维数成立，但所有具体常数与算法复杂度均未在 summary 中给出，引用时应写“论文未给出统一数值”或“预印本主张”，不能编造数值。</p>

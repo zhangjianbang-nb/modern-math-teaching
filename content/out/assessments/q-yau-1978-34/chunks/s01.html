@@ -1,0 +1,50 @@
+<h3>题目、标准答案与背景</h3>
+
+<p><strong>题干。</strong>设 $(M,\omega)$ 为紧 Kähler 流形，$\dim_{\mathbb{C}}M=n$，$\rho$ 为给定的光滑闭实 $(1,1)$-形式，且其 de Rham 上同调类满足 $[\rho]\in H^{1,1}(M,\mathbb{R})$。Calabi 猜想断言：存在唯一的实常数 $\lambda$ 与光滑 Kähler 势 $\varphi$，使得 $\omega+\sqrt{-1}\,\partial\bar{\partial}\varphi>0$ 且
+$$\mathrm{Ric}\big(\omega+\sqrt{-1}\,\partial\bar{\partial}\varphi\big)=\lambda\,\omega-\rho .$$
+请说明该猜想如何化归为复 Monge–Ampère 方程，陈述 Yau 1978 年论文所证明的定理，并给出连续性方法中三类先验估计的作用与各自的失效边界。</p>
+
+<p><strong>背景。</strong>Calabi 于 1950 年代提出这一猜想，其几何含义是：在紧 Kähler 流形上，Ricci 曲率形式在允许的上同调约束下可以被任意预先指定。这一猜想若成立，则 $c_1(M)=0$ 的紧 Kähler 流形上必存在 Ricci 平坦的 Kähler 度量，即 Calabi–Yau 度量，从而为代数几何中的 Calabi–Yau 流形与弦论中的紧化模型提供严格基础。Yau 在 1978 年的论文中给出了完整证明，核心是把几何问题转化为一个完全非线性的复 Monge–Ampère 方程，并用连续性方法配合 $C^0$、$C^2$ 与高阶先验估计完成开闭性论证。需要说明的是，论文对一般 $\rho$ 情形给出的常数 $\lambda$ 由上同调关系确定，论文未给出统一数值；具体数值依赖于 $(M,\omega)$ 与 $[\rho]$ 的相交数。</p>
+
+<p><strong>标准答案（可直接评分）。</strong></p>
+
+<p>第一步，化归方程。设 $\omega=\sqrt{-1}\,g_{i\bar{j}}\,dz^i\wedge d\bar{z}^j$，目标度量为 $\omega_\varphi=\omega+\sqrt{-1}\,\partial\bar{\partial}\varphi$。Ricci 形式定义为
+$$\mathrm{Ric}(\omega_\varphi)=-\sqrt{-1}\,\partial\bar{\partial}\log\det\big(g_{i\bar{j}}+\varphi_{i\bar{j}}\big).$$
+要求 $\mathrm{Ric}(\omega_\varphi)=\lambda\omega-\rho$，两边取 $\sqrt{-1}\partial\bar{\partial}$ 并利用 $\rho$ 闭，可得局部方程
+$$\det\big(g_{i\bar{j}}+\varphi_{i\bar{j}}\big)=\det(g_{i\bar{j}})\,e^{F(z)+t\,\varphi(z)},$$
+其中 $F$ 由 $\rho$ 与 $\lambda\omega$ 的势之差决定，$t$ 为连续性方法中的形变参数。此即论文给出的核心方程形式。该方程是完全非线性的椭圆方程，其未知函数 $\varphi$ 的 Hessian $\varphi_{i\bar{j}}$ 与固定背景 $g_{i\bar{j}}$ 相加后须保持正定，这是方程的定义域约束。</p>
+
+<p>第二步，陈述定理。Yau 1978 年论文证明：在任意紧 Kähler 流形上，对满足上同调约束的给定 $(1,1)$-形式，存在唯一的 Kähler 度量使其 Ricci 曲率形式等于该给定形式（减去一个与规范相关的比例项）。当 $\rho=0$、$\lambda=0$ 时即得 Calabi–Yau 定理：$c_1(M)=0$ 的紧 Kähler 流形上存在 Ricci 平坦 Kähler 度量。唯一性在相差常数规范化（即 $\varphi$ 加常数）的意义下成立。</p>
+
+<p>第三步，连续性方法。构造参数族方程 $P_t(\varphi)=0$，$t\in[0,1]$。$t=0$ 时方程退化为可解的线性方程（$\Delta\varphi=F$ 型），解集非空。令 $S=\{t\in[0,1]: P_t\text{ 可解}\}$。开性由隐函数定理与线性化算子的可逆性给出；闭性由先验估计给出，即解在 $t\to t_0$ 时不爆破，从而可取出收敛子列并取极限。$S$ 非空、开且闭，故 $S=[0,1]$，$t=1$ 即目标方程可解。</p>
+
+<p>第四步，三类估计的作用与边界。$C^0$ 估计控制 $\varphi$ 的上界与下界（规范化后 $\sup\varphi=0$，需证 $\inf\varphi$ 有界），其边界条件是 $\omega_\varphi>0$ 且背景度量固定；若流形非紧或 $\rho$ 不闭，则该估计失效。$C^2$ 估计控制 $\varphi_{i\bar{j}}$ 的上界，从而保证 $\omega_\varphi$ 的正定性不退化，其推导依赖 Chern–Ricci 曲率的有界性与 $\rho$ 的光滑性；若 $\rho$ 仅有 $L^\infty$ 正则性，则二阶估计的常数可能爆破。高阶估计（$C^{k,\alpha}$，$k\ge 3$）由椭圆正则性与 Schauder 理论给出，依赖方程系数足够光滑；若 $F$ 不光滑或边界为空，高阶估计不适用。三类估计共同保证解列在 $C^\infty$ 中紧，闭性论证得以完成。</p>
+
+<p>下表汇总核心定义与定理的对应关系，便于评分核对。</p>
+
+<table>
+<thead>
+<tr><th>对象</th><th>定义或陈述</th><th>在证明中的角色</th></tr>
+</thead>
+<tbody>
+<tr><td>Kähler 势 $\varphi$</td><td>$\omega_\varphi=\omega+\sqrt{-1}\partial\bar{\partial}\varphi>0$</td><td>未知函数，方程的定义域约束</td></tr>
+<tr><td>Ricci 形式</td><td>$\mathrm{Ric}(\omega_\varphi)=-\sqrt{-1}\partial\bar{\partial}\log\det(g_{i\bar{j}}+\varphi_{i\bar{j}})$</td><td>几何目标量，化为方程右端</td></tr>
+<tr><td>复 Monge–Ampère 方程</td><td>$\det(g_{i\bar{j}}+\varphi_{i\bar{j}})=\det(g_{i\bar{j}})e^{F+t\varphi}$</td><td>完全非线性椭圆方程，连续性方法的中心对象</td></tr>
+<tr><td>Calabi–Yau 定理</td><td>$\rho=0,\ \lambda=0$ 时存在 Ricci 平坦 Kähler 度量</td><td>猜想的重要特例，几何与分析的应用出口</td></tr>
+</tbody>
+</table>
+
+<p>下表列出三类先验估计及其失效条件，作为评分要点。</p>
+
+<table>
+<thead>
+<tr><th>估计</th><th>控制量</th><th>成立所需条件</th><th>失效边界</th></tr>
+</thead>
+<tbody>
+<tr><td>$C^0$ 估计</td><td>$\sup\varphi$ 与 $\inf\varphi$</td><td>$\omega_\varphi>0$，$\rho$ 闭，规范化 $\sup\varphi=0$</td><td>非紧流形；$\rho$ 不闭</td></tr>
+<tr><td>$C^2$ 估计</td><td>$\varphi_{i\bar{j}}$ 上界，正定性不退化</td><td>Chern–Ricci 曲率有界，$\rho$ 光滑</td><td>$\rho$ 仅 $L^\infty$ 正则；曲率无界</td></tr>
+<tr><td>高阶估计</td><td>$C^{k,\alpha}$ 范数，$k\ge 3$</td><td>方程系数光滑，椭圆正则性可用</td><td>$F$ 不光滑；无边界或边界退化</td></tr>
+</tbody>
+</table>
+
+<p>评分时应注意三点：其一，方程右端指数中的 $F$ 必须由 $\rho$ 与 $\lambda\omega$ 的势之差确定，不能任意指定；其二，常数 $\lambda$ 由上同调约束确定，论文未给出统一数值，答题者若编造具体数值应扣分；其三，唯一性仅在相差常数意义下成立，遗漏规范化条件应视为不完整。以上构成第 1/3 节的标准答案与背景。</p>

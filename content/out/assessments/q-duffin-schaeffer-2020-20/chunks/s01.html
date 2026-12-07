@@ -1,0 +1,85 @@
+<h3>题目、标准答案与背景</h3>
+
+<p>本节给出考核题的完整题干、可直接评分的标准答案，以及支撑答案的背景概念与定理。引用材料为论文 <em>paper-duffin-schaeffer-2020</em>（Koukoulopoulos 与 Maynard，2020）。</p>
+
+<h4>一、完整题干</h4>
+
+<p><strong>题目。</strong>设 $\psi:\mathbb{N}\to\mathbb{R}^{+}$ 为单调递减函数。定义集合</p>
+
+$$
+A(\psi)=\left\{x\in[0,1):\ \left|x-\frac{p}{q}\right|<\frac{\psi(q)}{q}\ \text{对无穷多既约 }(p,q)\text{ 成立}\right\}.
+$$
+
+<p>（1）叙述 Duffin–Schaeffer 猜想，并写出其发散条件；（2）说明该猜想为何不能直接由 Khinchin 定理推出；（3）概述 Koukoulopoulos 与 Maynard 证明的核心工具与逻辑链条；（4）指出该证明结论的适用边界，即哪些情形属于猜想之外、需要另行处理。</p>
+
+<h4>二、标准答案（可直接评分）</h4>
+
+<p><strong>（1）猜想与发散条件。</strong>Duffin–Schaeffer 猜想断言：对单调递减的 $\psi:\mathbb{N}\to\mathbb{R}^{+}$，若</p>
+
+$$
+\sum_{q=1}^{\infty}\phi(q)\,\psi(q)=\infty,
+$$
+
+<p>则 $A(\psi)$ 的 Lebesgue 测度等于 $1$，即 $|A(\psi)|=1$。这里 $\phi$ 为 Euler 函数，$\phi(q)$ 计数 $1\le a\le q$ 中与 $q$ 互素的整数个数。该猜想由 Duffin 与 Schaeffer 于 1941 年提出，至 2020 年方获完全解决，悬置近八十年。评分要点：写出发散条件（2 分）、写出测度为 1 的结论（2 分）、指明 $\psi$ 单调递减（1 分）。</p>
+
+<p><strong>（2）不能直接套用 Khinchin 定理的理由。</strong>Khinchin 定理处理的是形如 $|x-p/q|<\psi(q)/q$ 且分母 $q$ 不受互素约束的逼近，其证明依赖不同分母区间上事件近似独立的假设，从而可用 Borel–Cantelli 型论证。而 Duffin–Schaeffer 的集合要求 $(p,q)$ 既约，即分母与分子互素，这使各分母对应的事件之间产生算术相关性：同一个 $x$ 可能同时被多个具有公共因子的分母逼近，独立性假设失效。因此 Khinchin 定理的框架不能直接给出测度为 1 的结论，必须处理分母之间的公共因子结构。评分要点：指出互素约束（2 分）、指出独立性失效（2 分）。</p>
+
+<p><strong>（3）核心工具与逻辑链条。</strong>Koukoulopoulos 与 Maynard 引入 <strong>GCD 图</strong>（最大公约数图）：以分母为顶点，当两个分母含有非平凡公因子时连边。他们证明该图的连通分量规模可控，从而把连续的测度问题归约为对有理数分母之间公共因子结构的离散组合分析，再化归为一个筛法估计，最终借助大筛法不等式与 Fourier 分析完成证明。逻辑链条可概括为：测度问题 $\to$ GCD 图的组合结构 $\to$ 连通分量受控 $\to$ 筛法估计 $\to$ 大筛法与 Fourier 分析。评分要点：GCD 图定义（2 分）、连通分量可控（2 分）、筛法与大筛法（2 分）。</p>
+
+<p><strong>（4）适用边界。</strong>该证明针对单调递减的 $\psi$ 与发散条件成立的情形，结论为 $|A(\psi)|=1$。当发散条件不成立，即 $\sum_q\phi(q)\psi(q)<\infty$ 时，猜想不作出测度为 1 的断言，此时集合测度可能为 0，属于猜想之外的收敛侧情形，需由其他工具（如 Borel–Cantelli 型上界估计）处理。此外，论文的结论限于 $\psi$ 单调递减的设定；对非单调或更一般的权函数，论文未给出统一结论。评分要点：发散侧结论（2 分）、收敛侧不属猜想断言（2 分）、单调性限制（1 分）。</p>
+
+<h4>三、背景：核心定义与定理</h4>
+
+<p><strong>定义 1（Euler 函数）。</strong>对正整数 $q$，$\phi(q)$ 为 $1\le a\le q$ 中与 $q$ 互素的整数个数。当 $q=p_1^{a_1}\cdots p_r^{a_r}$ 时，</p>
+
+$$
+\phi(q)=q\prod_{i=1}^{r}\left(1-\frac{1}{p_i}\right).
+$$
+
+<p><strong>定义 2（GCD 图）。</strong>顶点集为参与分析的分母集合，两顶点 $q_1,q_2$ 连边当且仅当 $\gcd(q_1,q_2)>1$。该图刻画了分母之间通过公共素因子产生的相关性，是把测度问题离散化的关键载体。</p>
+
+<p><strong>定理（Duffin–Schaeffer 猜想，2020 年证明）。</strong>设 $\psi:\mathbb{N}\to\mathbb{R}^{+}$ 单调递减。若</p>
+
+$$
+\sum_{q=1}^{\infty}\phi(q)\,\psi(q)=\infty,
+$$
+
+<p>则</p>
+
+$$
+\left|\left\{x\in[0,1):\ \left|x-\frac{p}{q}\right|<\frac{\psi(q)}{q}\ \text{对无穷多既约 }(p,q)\right\}\right|=1.
+$$
+
+<p>该定理即论文 <em>paper-duffin-schaeffer-2020</em> 的主结果。需注意：论文摘要所述为“彻底证明 Duffin–Schaeffer 猜想”，其证明路线为 GCD 图归约加筛法估计；论文未给出统一数值形式的定量误差项，故本讲义不引用具体常数。</p>
+
+<h4>四、评分量表</h4>
+
+<table>
+<thead>
+<tr><th>评分项</th><th>分值</th><th>达标标准</th></tr>
+</thead>
+<tbody>
+<tr><td>发散条件</td><td>2</td><td>正确写出 $\sum_q\phi(q)\psi(q)=\infty$</td></tr>
+<tr><td>结论表述</td><td>2</td><td>正确写出 $|A(\psi)|=1$</td></tr>
+<tr><td>互素约束分析</td><td>2</td><td>指出既约条件导致独立性失效</td></tr>
+<tr><td>GCD 图</td><td>2</td><td>给出顶点、连边规则与作用</td></tr>
+<tr><td>证明链条</td><td>2</td><td>写出图归约、筛法、大筛法与 Fourier 分析</td></tr>
+<tr><td>边界意识</td><td>2</td><td>区分发散侧与收敛侧，指出单调性限制</td></tr>
+</tbody>
+</table>
+
+<h4>五、常见失分点对照</h4>
+
+<table>
+<thead>
+<tr><th>失分点</th><th>典型错误</th><th>纠正</th></tr>
+</thead>
+<tbody>
+<tr><td>混淆定理归属</td><td>把结论归于 Khinchin 定理</td><td>Khinchin 定理不含互素约束，不能直接推出</td></tr>
+<tr><td>误写条件</td><td>写成 $\sum_q\psi(q)=\infty$</td><td>条件含权因子 $\phi(q)$，不可省略</td></tr>
+<tr><td>越界断言</td><td>声称收敛侧也测度为 1</td><td>收敛侧不属猜想断言，需另行估计</td></tr>
+<tr><td>工具描述空泛</td><td>只写“用图论方法”</td><td>须点明 GCD 图、连通分量受控与筛法估计</td></tr>
+</tbody>
+</table>
+
+<p>以上题干、答案与量表构成本节的可评分框架，后续两节将分别展开 GCD 图的组合细节与筛法、Fourier 分析的技术步骤。</p>

@@ -1,3 +1,64 @@
+<h3>题目、标准答案与背景</h3>
 
+<p>本节给出考核题的完整题干、背景铺垫、标准答案要点与评分锚点。题目层级为 3，模块为 paper，引用条目为 <code>paper-decoupling-2015</code>。该条目对应的文献是 Bourgain 与 Demeter 于 2015 年发表在 <em>Annals of Mathematics</em> 上的工作，其摘要主张：对 $n$ 维抛物面，在临界指数 $p=2n(n+1)/(n-1)$ 处，频率块分解后的 $l^2$ 解耦不等式成立；证明的核心创新是把调和分析中的解耦问题归约为解析数论中的多维 Gauss 和估计，并通过 broad-narrow 分解把频率块分为宽贡献与窄贡献，分别用 Gauss 和的平方根消去与多线性限制归纳处理。以下题干与答案均以该摘要与所给公式、核心思路、问题陈述为唯一依据，不引入摘要之外的定量结论。</p>
 
+<h4>一、完整题干</h4>
 
+<p>设 $n\ge 2$，考虑 $n$ 维抛物面</p>
+$$S=\left\{(\omega,|\omega|^2):\ \omega\in[-1,1]^n\right\}\subset\mathbb{R}^{n+1}.$$
+<p>对光滑超曲面 $S$（具有非零 Gauss 曲率），定义 Fourier 扩展算子 $Ef$。将频率空间按 $\delta$-尺度分割为若干小块 $\theta\in\mathcal{P}_\delta$，并把 $f$ 相应地分解为 $f_\theta$。考核题要求考生回答下列三个问题：</p>
+<p>（1）陈述 $l^2$ 解耦不等式的标准形式，并说明其中 $R^\varepsilon$ 损失、权重 $w_{B_R}$ 与块分解 $\mathcal{P}_\delta$ 各自的作用；</p>
+<p>（2）说明 Bourgain-Demeter 所主张的临界指数 $p=2n(n+1)/(n-1)$ 的含义，以及为何称其为临界值；</p>
+<p>（3）概述证明的两大支柱：broad-narrow 分解与多维 Gauss 和估计，并指出该证明方法论的适用边界与失效条件。</p>
+
+<h4>二、背景</h4>
+
+<p>解耦问题源自限制猜想（restriction conjecture）的研究。经典限制猜想关心的是：把 $L^p$ 函数限制到超曲面上再做 Fourier 逆变换，能否得到 $L^q$ 估计。解耦不等式则把整体 $L^p$ 范数与“按频率块分解后各块 $L^p$ 范数的 $l^2$ 组合”相比较，因而是一种更强的、带平方和结构的估计。所给公式为</p>
+$$\left\| f \right\|_{L^p(B_R)} \lesssim_\varepsilon R^\varepsilon \left( \sum_{\theta \in \mathcal{P}_\delta} \left\| f_\theta \right\|_{L^p(w_{B_R})}^2 \right)^{1/2}.$$
+<p>其中 $B_R$ 是半径 $R$ 的球，$w_{B_R}$ 是与之相配的权重，$\mathcal{P}_\delta$ 是 $\delta$-尺度的频率块族。不等式的含义是：整体 $L^p$ 范数被各块 $L^p$ 范数的平方和（再开方）控制，允许 $R^\varepsilon$ 的任意小幂次损失。对抛物面而言，频率空间被划分为 $\delta^{1/2}$-尺度的方块，解耦不等式中的关键量可以用 Gauss 和来控制，这正是 Bourgain-Demeter 把几何问题与算术估计精确对应的切入点。</p>
+
+<p>在问题陈述中，Bourgain-Demeter 猜想：对抛物面，最优指数为 $p=2n(n+1)/(n-1)$，且该指数是临界值。所谓“临界”，是指在低于该指数的 $p$ 上，解耦型不等式一般不能以所给形式成立；而在该指数处，带 $R^\varepsilon$ 损失的 $l^2$ 解耦成立。需要强调的是，摘要只主张临界指数处的 $l^2$ 解耦成立，并未给出所有 $p$ 区间上的统一最优常数；论文未给出统一数值的常数下界，考生不应臆造具体常数。</p>
+
+<h4>三、标准答案</h4>
+
+<p><strong>（1）不等式形式与要素。</strong>标准答案应写出上式，并逐项解释：左端是 $f$ 在球 $B_R$ 上的 $L^p$ 范数；右端是对频率块 $\theta\in\mathcal{P}_\delta$ 的 $l^2$ 求和，每块取加权 $L^p$ 范数 $\|f_\theta\|_{L^p(w_{B_R})}$；$\lesssim_\varepsilon R^\varepsilon$ 表示对任意 $\varepsilon>0$ 成立、常数可依赖 $\varepsilon$ 的估计。权重 $w_{B_R}$ 的作用是把局部化到 $B_R$ 的贡献计入；$\mathcal{P}_\delta$ 的尺度选择与抛物面的几何（Gauss 曲率非零）相匹配，对抛物面取 $\delta^{1/2}$-尺度方块。</p>
+
+<p><strong>（2）临界指数。</strong>$p=2n(n+1)/(n-1)$ 是猜想的临界指数。答案应说明：该指数由维数 $n$ 决定，随 $n$ 增大而趋于 $2(n+1)$ 量级；称其“临界”，是因为它是解耦不等式能否以 $l^2$ 形式成立的分界指数。考生应避免把“临界”误读为“唯一可行指数”，摘要只主张在该指数处成立。</p>
+
+<p><strong>（3）证明两大支柱与边界。</strong>证明的核心创新是把解耦问题归约为解析数论中的多维 Gauss 和估计。具体路径是 broad-narrow 分解：把频率块分为宽贡献与窄贡献；宽贡献用 Gauss 和的平方根消去处理，窄贡献用多线性限制归纳处理。由此建立 $l^2$ 解耦。方法论边界在于：该归约依赖抛物面的代数结构（Gauss 曲率非零、频率块可按 $\delta^{1/2}$ 划分），对一般光滑超曲面不能直接照搬；摘要未给出一般超曲面的统一临界指数，论文未给出统一数值。失效条件包括：当 $p$ 低于临界指数时，所给形式的 $l^2$ 解耦一般不成立；当超曲面退化为低维或曲率退化时，Gauss 和估计的对应关系断裂，broad-narrow 分解不再提供有效控制。</p>
+
+<h4>四、评分锚点</h4>
+
+<table>
+<thead>
+<tr><th>评分项</th><th>分值</th><th>达标要求</th></tr>
+</thead>
+<tbody>
+<tr><td>写出解耦不等式</td><td>3</td><td>公式结构完整，含 $R^\varepsilon$、$w_{B_R}$、$\mathcal{P}_\delta$ 与 $l^2$ 求和</td></tr>
+<tr><td>解释临界指数</td><td>2</td><td>写出 $p=2n(n+1)/(n-1)$，说明其临界含义，不夸大适用范围</td></tr>
+<tr><td>broad-narrow 分解</td><td>2</td><td>说明宽、窄贡献的划分及各自处理手段</td></tr>
+<tr><td>Gauss 和归约</td><td>2</td><td>说明关键量由多维 Gauss 和控制的逻辑</td></tr>
+<tr><td>边界与失效条件</td><td>1</td><td>指出对一般超曲面不直接适用、低于临界指数失效</td></tr>
+</tbody>
+</table>
+
+<h4>五、核心定义与定理对照</h4>
+
+<table>
+<thead>
+<tr><th>概念</th><th>含义</th><th>在本题中的作用</th></tr>
+</thead>
+<tbody>
+<tr><td>抛物面 $S$</td><td>$S=\{(\omega,|\omega|^2):\omega\in[-1,1]^n\}$</td><td>解耦问题的标准模型曲面，Gauss 曲率非零</td></tr>
+<tr><td>频率块 $\mathcal{P}_\delta$</td><td>$\delta$-尺度（抛物面取 $\delta^{1/2}$）的频率分割</td><td>右端 $l^2$ 求和的索引对象</td></tr>
+<tr><td>$l^2$ 解耦不等式</td><td>整体 $L^p$ 被各块 $L^p$ 的平方和控制，允许 $R^\varepsilon$ 损失</td><td>本题要陈述与证明的核心命题</td></tr>
+<tr><td>临界指数</td><td>$p=2n(n+1)/(n-1)$</td><td>猜想成立的分界指数</td></tr>
+<tr><td>broad-narrow 分解</td><td>把频率块分为宽贡献与窄贡献</td><td>证明的结构性拆分手段</td></tr>
+<tr><td>多维 Gauss 和估计</td><td>用 Gauss 和平方根消去控制宽贡献</td><td>调和分析归约到数论的关键桥梁</td></tr>
+</tbody>
+</table>
+
+<p>综上，本题要求考生在准确复述公式的前提下，把“几何解耦—算术估计”的对应关系讲清楚，并对临界指数与方法边界作出不越界的判断。凡摘要未给出的定量常数或一般超曲面的统一指数，均应标注为“论文未给出统一数值”，不得编造。</p>
+
+<section class="section" data-quickfix="assess-tables"><h2>附：l² 解耦猜想的证明：核心概念、公式、证据与边界 的评分细则与自查表</h2><table data-quickfix="rubric"><thead><tr><th>评分维度</th><th>要求</th><th>分值</th></tr></thead><tbody><tr><td>维度 1</td><td>满分 10：正确写出解耦不等式（含 $\delta$-caps 分解、$l^2$ 求和与 $\varepsilon$ 损失）得 4 分</td><td>—</td></tr><tr><td>维度 2</td><td>正确给出临界指数 $p_c=\frac{2(n+1)}{n-1}$ 及 $n=2,3$ 的具体值得 2 分</td><td>—</td></tr><tr><td>维度 3</td><td>说明 $p&gt;p_c$ 时聚焦构造导致失效得 2 分</td><td>—</td></tr><tr><td>维度 4</td><td>指出证明机制（归纳尺度、多线性、broad-narrow）与推论（Vinogradov 中值定理）得 2 分</td><td>—</td></tr></tbody></table><table data-quickfix="selfcheck"><thead><tr><th>关键要点</th><th>常见错误</th><th>纠正方向</th></tr></thead><tbody><tr><td>定理形式：$\delta$-caps 分解、$l^2$ 求和、$\delta^{-\varepsilon}$ 损失，适用范围 $2\le p\le \frac{2(n+1)}{n-1}$。</td><td>把 $l^2$ 解耦写成 $l^\infty$ 或 $l^p$ 解耦，即把右端误写成 $(\sum_\theta\|E_\theta f\|_{L^p}^p)^{1/p}$，混淆求和指数。</td><td>回到定义与假设逐条核对</td></tr><tr><td>临界指数 $p_c=\frac{2(n+1)}{n-1}$，具体值 $n=2$ 时 $p_c=6$、$n=3$ 时 $p_c=4$，由聚焦例子给出失效边界。</td><td>漏掉 $\delta^{-\varepsilon}$ 损失，声称常数与 $\delta$ 无关或给出精确等式。</td><td>回到定义与假设逐条核对</td></tr><tr><td>证明机制：归纳尺度、Bourgain-Guth 型多线性解耦、broad-narrow 分解与 Fubini 降维。</td><td>把抛物面临界指数 $\frac{2(n+1)}{n-1}$ 与锥面的 $\frac{2n}{n-1}$ 混用。</td><td>回到定义与假设逐条核对</td></tr><tr><td>推论：Vinogradov 中值定理的 $l^2$ 版本、离散限制估计与指数和估计。</td><td>误认为不等式对所有 $p\ge 2$ 成立，忽略 $p&gt;p_c$ 时的聚焦反例。</td><td>回到定义与假设逐条核对</td></tr></tbody></table></section>
+$$

@@ -1,3 +1,49 @@
+<h3>题目、标准答案与背景</h3>
 
+<h4>一、完整题干</h4>
+<p>考核题：小角动量下的Kerr稳定性：核心概念、公式、证据与边界。层级1，模块paper，引用paper-kerr-2023。请围绕Klainerman与Szeftel于2023年发表在Pure and Applied Mathematics Quarterly的论文，完成以下任务：(1) 陈述该文所解决的问题及其主要困难；(2) 写出Kerr度规与Teukolsky方程，说明其中各量的含义；(3) 概述证明的核心思路与关键技术组件；(4) 给出结论的适用边界与失效条件；(5) 明确指出论文未给出统一数值之处，不得编造定量阈值。</p>
 
+<h4>二、背景</h4>
+<p>Kerr度规是爱因斯坦真空方程的旋转黑洞解，由质量$M$与角动量参数$a$刻画。当$a=0$时退化为Schwarzschild解。Dafermos、Holzegel与Rodnianski等人在2021年前后完成了Schwarzschild黑洞非线性稳定性的证明，建立了从一般小扰动回到Schwarzschild族的整体演化框架。旋转情形则长期开放：角动量破坏了球对称性，使角动量算子与波动算子不交换，标准球谐分解与交换子方法不能直接照搬；同时Kerr时空含有ergoregion与trapped region，能量方法在强场区失效。Klainerman与Szeftel的论文主张：对小角动量$|a|$足够小的Kerr$(M,a)$，任意足够小的渐近平坦初始数据扰动下，爱因斯坦真空方程的解整体存在并收敛到另一个Kerr解。该工作被视为Schwarzschild稳定性证明的自然推广，解决了旋转黑洞稳定性这一长期开放问题的重要特例。论文未给出统一的“足够小”数值阈值，相关小性条件以存在性形式陈述。</p>
 
+<h4>三、核心定义与定理</h4>
+<p>Kerr度规在Boyer–Lindquist坐标下可写为</p>
+$$ds^2=-\left(1-\frac{2Mr}{\rho^2}\right)dt^2-\frac{4Mar\sin^2\theta}{\rho^2}dt\,d\varphi+\frac{\rho^2}{\Delta}dr^2+\rho^2 d\theta^2+\left(r^2+a^2+\frac{2Ma^2r\sin^2\theta}{\rho^2}\right)\sin^2\theta\,d\varphi^2,$$
+<p>其中$\rho^2=r^2+a^2\cos^2\theta$，$\Delta=r^2-2Mr+a^2$。$a$的小性意味着旋转引起的项可作为微扰处理。论文控制的Weyl曲率极端分量满足Teukolsky方程</p>
+$$\Box_g \psi+\frac{s(2s-1)\mathbf{K}^{(s)}}{\Delta}\psi=0,$$
+<p>其中$s$为自旋，$\mathbf{K}^{(s)}$为由Kerr几何与自旋决定的实值函数，$\psi$为自旋$\pm2$的Weyl曲率分量（如$\alpha$或$\underline{\alpha}$）。非线性稳定性的含义是：存在Kerr背景的邻域，使得该邻域内足够小的渐近平坦初始数据演化整体存在、渐近平坦，并满足</p>
+$$\|g(t)-g_{\mathrm{Kerr}}(M',a')\|_{H^s}\to 0,\quad t\to\infty,$$
+<p>其中$(M',a')$为与初值相应的另一Kerr参数。定理（论文主张）：存在$a_0>0$（论文未给出统一数值），对$|a|<a_0$的Kerr$(M,a)$，上述稳定性成立。证明不覆盖一般角动量，也不覆盖极端Kerr情形。</p>
+
+<h4>四、标准答案</h4>
+<p>第一，问题界定。需要证明Kerr族中小角动量成员的非线性稳定性，而非线性不稳定性；困难有三：trapped region与ergoregion使标准能量估计失效；旋转破坏球对称，角动量算子与波动算子不交换；Ricci系数与Weyl曲率分量耦合，需同时控制。</p>
+<p>第二，证明结构。论文将非线性问题分解为若干耦合线性方程：Teukolsky方程控制Weyl曲率极端分量，Bianchi恒等式层级控制其余分量，Ricci系数方程控制联络。然后在Kerr背景上建立一致能量估计与衰减估计。关键技术包括：利用Carter张量$Q$与Killing矢量场构造守恒量；在trapped surface附近使用red-shift估计；用物理空间方法与Fourier分析结合处理高频与低频；用$r^p$-加权估计框架处理远区衰减。角动量$a$的小性使旋转项可视为微扰，最后用非线性Duhamel迭代与连续性论证闭合估计。</p>
+<p>第三，结论与边界。结论是整体存在、渐近平坦并收敛到另一Kerr解。适用边界为：$|a|$足够小但非零；初始数据足够小且渐近平坦；背景非极端；证明为存在性论证，未给出统一的小性阈值。失效条件包括：一般角动量、极端Kerr、大初值扰动、以及需要定量阈值的情形。论文未给出统一数值，凡涉及具体上界均应标注“论文未给出统一数值”或“预印本主张”。</p>
+
+<table>
+<thead>
+<tr><th>技术组件</th><th>控制的量</th><th>在证明中的作用</th></tr>
+</thead>
+<tbody>
+<tr><td>Teukolsky方程能量估计</td><td>Weyl曲率极端分量</td><td>给出主分量的线性衰减与一致性</td></tr>
+<tr><td>Bianchi恒等式层级</td><td>其余Weyl分量</td><td>由主分量反推完整曲率控制</td></tr>
+<tr><td>red-shift估计</td><td>trapped region附近能量</td><td>补偿强场区退化，阻止能量聚集</td></tr>
+<tr><td>$r^p$-加权衰减</td><td>远区场</td><td>处理慢衰减与角动量项</td></tr>
+<tr><td>Carter张量与Killing场</td><td>守恒量</td><td>构造可控能量泛函</td></tr>
+<tr><td>连续性论证</td><td>非线性迭代</td><td>从小$a$出发闭合整体估计</td></tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+<tr><th>评分维度</th><th>分值</th><th>评分标准</th></tr>
+</thead>
+<tbody>
+<tr><td>题干复述与问题界定</td><td>2</td><td>准确说出小角动量Kerr稳定性及三重困难，缺一项扣0.5分</td></tr>
+<tr><td>核心定义与公式</td><td>3</td><td>写出Kerr度规、Teukolsky方程并解释$\Delta$、$\mathbf{K}^{(s)}$、$\psi$，缺一项扣1分</td></tr>
+<tr><td>证明结构与技术组件</td><td>3</td><td>覆盖Teukolsky、Bianchi、Ricci耦合、red-shift、$r^p$加权、连续性，缺两项扣1分</td></tr>
+<tr><td>边界与失效条件</td><td>1.5</td><td>指出小$a$、非极端、小初值、未给统一数值，缺一项扣0.4分</td></tr>
+<tr><td>引用与表述规范</td><td>0.5</td><td>正确引用paper-kerr-2023，不编造数值，否则扣0.5分</td></tr>
+</tbody$
+
+<section class="section" data-quickfix="assess-tables"><h2>附：小角动量下的 Kerr 稳定性：核心概念、公式、证据与边界 的评分细则与自查表</h2><table data-quickfix="rubric"><thead><tr><th>评分维度</th><th>要求</th><th>分值</th></tr></thead><tbody><tr><td>维度 1</td><td>满分 10：概念层正确区分线性/非线性稳定性并说明小 $a$ 近似（2 分）</td><td>—</td></tr><tr><td>维度 2</td><td>公式层写出 Kerr 度规、Teukolsky 方程或准正规模判据且符号正确（3 分）</td><td>—</td></tr><tr><td>维度 3</td><td>证据层准确说明证据类型为预印本主张/数值与模分析而非严格证明（2 分）</td><td>—</td></tr><tr><td>维度 4</td><td>边界层指出近 extremal、超辐射、高 $m$、非线性长时间等失效条件并声明论文未给出统一数值（2 分）</td><td>—</td></tr></tbody></table><table data-quickfix="selfcheck"><thead><tr><th>关键要点</th><th>常见错误</th><th>纠正方向</th></tr></thead><tbody><tr><td>区分线性/模稳定性与非线性稳定性，小 $a/M$ 时 Kerr 可视为 Schwarzschild 的小扰动</td><td>把数值演化中“未见指数增长”直接当作稳定性定理，忽略有限时间与分辨率限制</td><td>回到定义与假设逐条核对</td></tr><tr><td>核心公式为 Kerr 度规、Teukolsky 方程与准正规模判据 $\mathrm{Im}\,\omega\le 0$、扰动能量有界</td><td>把小角动量 $a/M\ll 1$ 的结论无条件外推到近 extremal Kerr 或超辐射频段</td><td>回到定义与假设逐条核对</td></tr><tr><td>证据以预印本中的线性模分析、数值准正规模与非线性数值演化为主，非完整严格证明</td><td>混淆线性稳定性与非线性稳定性，认为线性模有界即完整 Einstein 方程稳定</td><td>回到定义与假设逐条核对</td></tr><tr><td>失效边界：$a/M\to 1$ 近 extremal、超辐射频段、高 $m$ 模、非线性长时间与临界情形；论文未给出统一数值阈值</td><td>把论文未给出的具体临界自旋数值当作论文结论引用</td><td>回到定义与假设逐条核对</td></tr></tbody></table></section>

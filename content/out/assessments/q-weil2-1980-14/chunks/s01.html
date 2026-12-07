@@ -1,0 +1,45 @@
+<h3>题目、标准答案与背景</h3>
+
+<p><strong>一、题干。</strong>设 $X$ 为 $\mathbb{F}_q$ 上的分离有限型概形，$\mathcal{F}$ 为 $X_{\overline{\mathbb{F}}_q}$ 上的 $\overline{\mathbb{Q}}_l$-可构造层（$l\neq p$），$F^*$ 表示几何 Frobenius 在上同调上的作用。请回答下列三问，并给出可核查的论证要点：</p>
+<p>（1）陈述韦伊猜想 II 所证明的权重估计，说明其中 $i$ 与 $q$ 的含义，并指出该估计对 $\mathcal{F}$ 所要求的条件；</p>
+<p>（2）说明 Weil I（1974）遗留的两个技术缺口是什么，Deligne 在 Weil II（1980）中分别用什么工具修补；</p>
+<p>（3）写出 Deligne 关于单延拓保持纯性的主张，并说明“谱序列在 $E_2$ 页退化”这一结论在论证链条中的位置。</p>
+
+<p><strong>二、背景。</strong>Weil I 处理的是常数层 $\overline{\mathbb{Q}}_l$ 的情形，其核心是几何 Frobenius 在上同调上的特征值绝对值估计。当层 $\mathcal{F}$ 本身带有权重结构时，问题变为：$\mathcal{F}$ 的“纯性”能否在上同调的六个运算下保持。Deligne 在 Weil II 中把“权重”提升为一个范畴层面的概念，对 $D^b_c(X,\overline{\mathbb{Q}}_l)$ 中的复形定义纯性与混合性，并证明这些性质在 $f^*$、$f_!$、$\otimes^L$ 等运算下的传递规则。这一语言此后成为算术几何的标准语言，并直接支撑 Faltings 的 Mordell 猜想证明与 Wiles 的费马大定理证明中关于 Galois 表示权重与上同调实现的论证。</p>
+
+<p><strong>三、标准答案。</strong></p>
+<p>（1）权重估计的标准形式为：若 $\mathcal{F}$ 为纯权重 $w$ 的 $\overline{\mathbb{Q}}_l$-可构造层，则对每个 $i$，$H^i_c(X_{\overline{\mathbb{F}}_q},\mathcal{F})$ 上 $F^*$ 的每个特征值 $\alpha$ 满足</p>
+$$|\alpha| \leq q^{(i+w)/2}.$$
+<p>当 $\mathcal{F}=\overline{\mathbb{Q}}_l$（权重 $w=0$）时即化为经典形式</p>
+$$|\alpha| \leq q^{i/2} \quad \text{for every eigenvalue } \alpha \text{ of } F^* \text{ on } H^i_c(X_{\overline{\mathbb{F}}_q}, \mathcal{F}).$$
+<p>此处 $i$ 为上同调次数，$q$ 为基域基数，绝对值取 $\overline{\mathbb{Q}}_l$ 上某个固定嵌入所诱导的复绝对值。条件是 $\mathcal{F}$ 可构造且纯；若 $\mathcal{F}$ 仅为混合权重，则只能得到逐层的不等式，不能写成单一上界。论文未给出统一数值形式的更强估计。</p>
+
+<p>（2）两个缺口及其修补。第一，常数层张量幂的半单性：Weil I 在底域非代数闭、几何 Frobenius 作用的情形下，对 $\mathcal{F}^{\otimes n}$ 的半单性论证不完整。Weil II 通过把半单性归结为纯复形在 $E_2$ 页退化后的半单线性代数事实来补齐。第二，单延拓与权重过滤的关系：Weil I 对开簇嵌入 $j:U\hookrightarrow X$ 的单延拓 $j_{!*}$ 处理不系统，奇异簇紧化时权重估计存在逻辑缺口。Weil II 系统引入单延拓并证明其保持纯性，使紧化情形下的权重估计闭合。</p>
+
+<p>（3）核心主张：若 $K$ 是纯复形，则其单延拓 $j_{!*}K$ 仍为纯复形，且权重不增。论证链条为：先证权重过滤诱导的谱序列在 $E_2$ 页退化，于是高阶扩展消失，问题化归为分次 pieces 上的半单线性代数；再由退化谱序列读出 $j_{!*}K$ 各上同调层的权重界。需注意，“$E_2$ 退化”是论文中的定理性主张，其成立依赖 $K$ 的纯性与嵌入的几何条件，并非对任意复形无条件成立。</p>
+
+<p><strong>四、评分要点与边界。</strong>满分按三问均分：第（1）问须写出含 $w$ 的一般形式与 $w=0$ 的特例，缺一扣分；第（2）问须点名两个缺口并各配一个工具；第（3）问须写出纯性保持主张并说明退化定理的位置。失效条件：$\mathcal{F}$ 非可构造、$l=p$、或 $K$ 非纯时，上述估计与退化结论均不适用；混合情形不得套用单一上界。</p>
+
+<table>
+<thead>
+<tr><th>概念</th><th>符号</th><th>作用</th><th>失效条件</th></tr>
+</thead>
+<tbody>
+<tr><td>权重</td><td>$w$</td><td>控制 Frobenius 特征值模长</td><td>非纯层无统一下界</td></tr>
+<tr><td>纯复形</td><td>$K$</td><td>使退化定理可用</td><td>混合复形不保证 $E_2$ 退化</td></tr>
+<tr><td>单延拓</td><td>$j_{!*}$</td><td>保持纯性、闭合紧化缺口</td><td>嵌入非开浸入时不适用</td></tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+<tr><th>运算</th><th>权重传递</th><th>备注</th></tr>
+</thead>
+<tbody>
+<tr><td>$f^*$</td><td>保持纯性</td><td>无需额外条件</td></tr>
+<tr><td>$f_!$</td><td>权重上界可读</td><td>依赖紧化与单延拓</td></tr>
+<tr><td>$\otimes^L$</td><td>权重相加</td><td>半单性论证的关键环节</td></tr>
+</tbody>
+</table>
+
+<p>综上，Weil II 的贡献不在于给出新的数值估计，而在于把 Weil I 的估计置于纯复形与单延拓的范畴语言之下，使权重论证在一般可构造层上可复现。答题时若把“$E_2$ 退化”误写为对所有复形成立，或把混合权重情形套入单一不等式，均按失效条件扣分。</p>

@@ -19,6 +19,12 @@ SPEC = os.path.join(RUN, "content", "specs")
 URL = "http://192.168.3.178:8080/v1/chat/completions"
 KEY = "fWRItqdHSW1Pv2UPbZba4AxCb12kas"
 MODEL = "qwen4"
+PROVIDER = os.environ.get("GEN_PROVIDER", "")
+if PROVIDER:
+    sys.path.insert(0, os.path.join(RUN, "content"))
+    import gen_body
+    URL, KEY, MODEL = gen_body.load_provider(PROVIDER)
+_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 SYSTEM = ("你是数学教学站的审稿人。只输出 JSON 对象，不要解释。补写的字段必须具体、"
           "带年份/人名/定理名，不编造数值；不确定的细节用限定语，不写空话。")
@@ -42,16 +48,17 @@ EXP = {"papers": {"datasets": 1, "baselines": 1, "results": 10, "limits": 10}}
 
 
 def call(prompt, max_tokens=3000):
-    body = json.dumps({
+    payload = {
         "model": MODEL,
         "messages": [{"role": "system", "content": SYSTEM},
                      {"role": "user", "content": prompt}],
         "max_tokens": max_tokens, "temperature": 0.45, "top_p": 0.9,
-        "chat_template_kwargs": {"enable_thinking": False},
-    }).encode()
-    req = urllib.request.Request(URL, data=body, headers={
+    }
+    if MODEL == "qwen4" or "DeepSeek" in MODEL:
+        payload["chat_template_kwargs"] = {"enable_thinking": False}
+    req = urllib.request.Request(URL, data=json.dumps(payload).encode(), headers={
         "Content-Type": "application/json", "Authorization": "Bearer " + KEY})
-    with urllib.request.urlopen(req, timeout=300) as r:
+    with _OPENER.open(req, timeout=300) as r:
         return json.loads(r.read())["choices"][0]["message"]["content"].strip()
 
 

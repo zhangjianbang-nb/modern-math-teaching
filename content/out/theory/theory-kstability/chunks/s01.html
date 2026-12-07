@@ -1,0 +1,38 @@
+<h3>直觉与严格定义</h3>
+
+<p>K-稳定性回答的是一个分析问题：一个 Fano 流形上到底有没有 Kähler-Einstein 度量？所谓 Kähler-Einstein 度量，指 Kähler 形式 $\omega$ 满足 $\operatorname{Ric}(\omega)=\lambda\omega$，其中 $\lambda$ 与 $X$ 的第一陈类同号。Fano 流形取 $\lambda>0$，此时 $-K_X$ 是 ample 的，可以取 $L=-K_X$ 作为极化线丛。分析学家关心的是 Monge-Ampère 方程能否解出，代数几何学家则关心能否用有限维的代数数据给出等价判据。K-稳定性正是把"解方程"翻译成"检验所有测试配置的符号"的桥梁。</p>
+
+<p>直觉上，一个极化流形 $(X,L)$ 的"稳定性"来自几何不变量理论（GIT）：如果 $X$ 在某个射影空间里的嵌入点被某个 $\mathbb{C}^*$ 作用退化，那么我们可以用 Hilbert-Mumford 权来衡量这个退化方向是否"坏"。测试配置就是这种退化的代数封装：一族以 $\mathbb{C}^*$ 为参数的流形 $\pi:\mathcal{X}\to\mathbb{C}$，一般纤维同构于 $X$，中心纤维 $X_0$ 是退化极限。K-稳定性要求每一个非平凡的退化方向都给出严格正的 Donaldson-Futaki 数值。若某个方向给出零或负值，就说明存在"破坏对称性"的平坦方向，Kähler-Einstein 度量要么不存在，要么不唯一。</p>
+
+<p>严格表述分两层。第一层是 Futaki 障碍。设 $X$ 为 $n$ 维光滑投影簇，$L$ ample，$\omega\in c_1(L)$ 为 Kähler 形式。对全纯向量场 $c\in H^0(X,T_X)$，记 $\hat{s}_c$ 为 $c$ 所对应的实全纯函数在标量曲率意义下的归一化（减去其 $\omega^n$ 均值），则 Futaki 不变量定义为</p>
+
+$$\operatorname{Fut}_L(c)=\int_X \hat{s}_c\,\omega^n .$$
+
+<p>这个量在 $c$ 模去约化自同构子代数后良定义，且不依赖于 $\omega$ 在 $c_1(L)$ 中的选取。若 $X$ 上存在 Kähler-Einstein 度量，则对一切 $c$ 有 $\operatorname{Fut}_L(c)=0$；反之 Futaki 非零就是存在性的硬障碍。第二层是 Donaldson-Futaki 不变量。对测试配置 $\pi:\mathcal{X}\to\mathbb{C}$，设中心纤维为 $X_0$、退化率为 $r$，则</p>
+
+$$\operatorname{DF}(\mathcal{X},L)=\frac{\operatorname{Fut}(X_0,L_0)}{r}.$$
+
+<p>K-稳定要求对每个非平凡正规测试配置 $\operatorname{DF}>0$；$\operatorname{DF}\geq 0$ 则称 K-半稳定。注意这里的符号约定：正号对应稳定，零对应半稳定，负号对应不稳定。</p>
+
+<p>定义中的每个条件都不是装饰。$L$ ample 保证 Kähler 类非空，否则 Futaki 积分无从谈起；$X$ 光滑投影保证全纯向量场空间有限维、测试配置可用代数几何语言处理；$b_1(X)=0$（Fano 流形自动满足）保证约化子代数选取不引入歧义，否则 Futaki 只是商空间上的函数；正规性条件排除中心纤维含非正规奇点的病态退化，使 DF 不变量有定义。与相邻概念的分界也要说清：Futaki 不变量是 K-稳定性的"一阶障碍"，只检验连续自同构群方向；K-稳定性则检验所有 $\mathbb{C}^*$ 退化方向，是"全阶"判据。K-半稳定弱于 K-稳定，它允许 DF 取零，对应 Kähler-Ricci 流收敛到锥 Kähler-Einstein 度量而非光滑度量。</p>
+
+<p>推导线索来自 Einstein 方程的变分结构。固定 Kähler 类，Einstein 方程等价于 Monge-Ampère 方程</p>
+
+$$\det\left(g_{i\bar{j}}+\phi_{i\bar{j}}\right)=e^{\lambda\phi-h}\det\left(g_{i\bar{j}}\right),$$
+
+<p>其解是某个 C-能量泛函在 Kähler 势空间上的临界点。Futaki 不变量正是该泛函在复化自同构群作用下的动量映射：若泛函有临界点，动量映射在该点必须取零值。Donaldson 的贡献是把无穷维的稳定性离散化：每个测试配置给出一个有限维的凸性条件，DF 就是测试配置上的"斜率"，K-稳定即要求所有斜率同号。Berman、Darvas、Lu 等人的工作进一步把 DF 与 Ding 不变量、测地线凸性联系起来，但论文未给出统一的高维数值判据。</p>
+
+<p>数字例子。取 $X=\mathbb{P}^1$，$n=1$，$L=\mathcal{O}(1)$，$-K_X=\mathcal{O}(2)$，Fano 指标为 2。Fubini-Study 度量的常曲率为 2，故 $\mathbb{P}^1$ 是 Kähler-Einstein 的。$\operatorname{Aut}(\mathbb{P}^1)=\operatorname{PGL}(2,\mathbb{C})$，其李代数 $\mathfrak{sl}(2,\mathbb{C})$ 是单李代数，不含环面因子，Futaki 不变量恒为零。取 $X=\mathbb{P}^2$，$n=2$，$L=\mathcal{O}(1)$，$\operatorname{Aut}=\operatorname{PGL}(3,\mathbb{C})$ 同样线性，Futaki 为零；Siu-Yau 定理保证 $\mathbb{P}^2$ 上存在 Kähler-Einstein 度量，且 $\mathbb{P}^2$ 是 K-稳定的。再看 $\mathbb{P}^1\times\mathbb{P}^1$：它也是 Fano 的，自同构群含环面因子，存在非平凡测试配置使 DF 恰为零，因此它只是 K-半稳定而非 K-稳定，对应的乘积度量存在但在自同构意义下不唯一。下表对比这三种情形。</p>
+
+<table>
+<thead>
+<tr><th>流形</th><th>复维数 $n$</th><th>Fano 指标</th><th>Futaki 不变量</th><th>K-稳定性</th><th>KE 度量</th></tr>
+</thead>
+<tbody>
+<tr><td>$\mathbb{P}^1$</td><td>1</td><td>2</td><td>恒为零</td><td>K-稳定</td><td>Fubini-Study，曲率 2</td></tr>
+<tr><td>$\mathbb{P}^2$</td><td>2</td><td>3</td><td>恒为零</td><td>K-稳定</td><td>存在（Siu-Yau）</td></tr>
+<tr><td>$\mathbb{P}^1\times\mathbb{P}^1$</td><td>2</td><td>2</td><td>零（含环面方向）</td><td>仅 K-半稳定</td><td>乘积度量，非唯一</td></tr>
+</tbody>
+</table>
+
+<p>失效条件必须逐条交代。其一，Futaki 不变量在 $b_1(X)\neq 0$ 时并非典范地良定义，需先选取约化子代数，否则积分依赖向量场的代表元。其二，K-稳定性作为 Kähler-Einstein 存在性的充要判据，目前只在复维数 2 的曲面上有完整解析证明（Tian、Donaldson-Fefferman 等），高维情形仍部分开放，论文未给出统一数值。其三，Donaldson 的离散化要求测试配置正规，对非正规或形式配置的处理仍在研究中，此时 DF 可能无定义或符号不可靠。其四，高维 Fano 流形上显式计算 Futaki 不变量通常极其困难，需要显式全纯向量场与标量势，实际检验多依赖对称性约化。其五，K-半稳定（$\operatorname{DF}\geq 0$）只对应 Kähler-Ricci 流收敛到锥 Kähler-Einstein 度量，不能推出光滑 KE 度量存在；把半稳定误读为稳定是常见错误。最后，DF 的符号约定在不同文献中可能相差一个整体符号，引用具体数值时必须核对约定，论文未给出统一数值之处不应臆造。</p>
