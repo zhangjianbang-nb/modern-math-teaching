@@ -1,0 +1,97 @@
+{
+ "searched": {
+  "google_scholar": {
+   "status": "blocked",
+   "fallback": "arXiv API + Crossref DOI 直查 + OpenAlex 窄查询",
+   "queries": [
+    "modern mathematics survey algebraic geometry number theory topology PDE",
+    "Fermat modularity Hecke deformation",
+    "Kakeya Navier-Stokes nonuniqueness",
+    "Kervaire invariant 126",
+    "prismatic cohomology local Langlands"
+   ],
+   "date": "2026-12-05"
+  },
+  "semantic_scholar": {
+   "status": "blocked",
+   "fallback": "Crossref + arXiv",
+   "queries": [
+    "rate limited 429"
+   ],
+   "date": "2026-12-05"
+  },
+  "arxiv": {
+   "status": "ok",
+   "queries": [
+    "cat:math.AG",
+    "cat:math.NT",
+    "cat:math.GT",
+    "cat:math.AP",
+    "all:Kervaire",
+    "all:telescope conjecture",
+    "all:Kakeya",
+    "all:Navier-Stokes nonuniqueness",
+    "all:geometric Langlands"
+   ],
+   "date": "2026-12-05"
+  },
+  "crossref": {
+   "status": "ok",
+   "queries": [
+    "DOI 直查 27 条经典论文",
+    "精确标题与简化标题查询"
+   ],
+   "date": "2026-12-05"
+  },
+  "openalex": {
+   "status": "partial",
+   "fallback": "宽泛查询 504，仅用窄查询补充",
+   "queries": [
+    "algebraic geometry 2021-2026",
+    "number theory modularity"
+   ],
+   "date": "2026-12-05"
+  },
+  "chatgpt": {
+   "status": "partial",
+   "sessions": 0,
+   "archive": "research/chatgpt/",
+   "note": "Phase C 复核待执行；当前结论未引用 ChatGPT"
+  },
+  "youtube": {
+   "status": "partial",
+   "videos": 0,
+   "note": "未做视频检索；本站以论文与教科书表述为主"
+  }
+ },
+ "covered_directions": [
+  "ag",
+  "nt",
+  "top",
+  "pa"
+ ],
+ "gaps": [
+  {
+   "item": "正特征奇点消解",
+   "reason": "仍是开放问题，缺少统一教材式表述，本站只给问题与已知边界。"
+  },
+  {
+   "item": "朗兰兹函子性的一般情形",
+   "reason": "依赖 Langlands 猜想与迹公式，超出单站精读范围。"
+  },
+  {
+   "item": "三维 Navier–Stokes 全局正则性",
+   "reason": "千禧年问题未解，本站只讲弱解、部分正则性与非唯一性。"
+  },
+  {
+   "item": "四维光滑庞加莱猜想与 11/8 猜想",
+   "reason": "四维光滑结构仍是开放前沿，本站讲 Freedman/Donaldson/Seiberg–Witten 的已知边界。"
+  },
+  {
+   "item": "形式化证明与数值实验",
+   "reason": "Lean/Coq 形式化与高精度数值不是本站主线，只在附录给检查清单。"
+  }
+ ],
+ "limitations": "检索以 arXiv、Crossref 与 OpenAlex 为主，Google Scholar 与 Semantic Scholar 受访问限制；经典论文的 DOI 与年份经 Crossref 核验，但正文精读依据摘要、引言与标准教科书表述重述，未逐行核对原文证明；近年预印本的结论可能随后续版本修订，本站把“预印本主张”与“已发表定理”分开标注；中文术语以国内通行译名为准，少数名词保留英文以便检索。正文为 AI 辅助的教学重述，公式已做 KaTeX 语法校验并抽样复核，但不等同于同行评议；关键公式与定理条件请以原文或标准教科书为准。",
+ "verified_at": "2026-12-05"
+}
